@@ -18,7 +18,9 @@ export const PICKEM_TEAMS = {
   colts: { sport: 'football/nfl', id: '11' },
   chiefs: { sport: 'football/nfl', id: '12' },
 }
-const SCHEDULE_EVERY_MS = 30 * 60_000 // schedules and finals
+const SCHEDULE_EVERY_MS = 30 * 60_000 // schedules and finals, for every team
+const LIVE_EVERY_MS = 2 * 60_000      // scores, for teams with a game on right now
+const LIVE_SPAN_MS = 8 * 3600_000     // a game that started this long ago and isn't final yet still counts as on
 const LINE_EVERY_MS = 20 * 60_000     // lines, for games coming up
 const LINE_WINDOW_MS = 10 * 86400_000 // only ask for lines this close to the game
 
@@ -49,6 +51,29 @@ function logoOf(sport, c) {
   return t.id ? `https://a.espncdn.com/i/teamlogos/ncaa/500/${t.id}.png` : null
 }
 
+/**
+ * A home line from one of ESPN's odds entries (scoreboard/schedule `competitions[0].odds[]` or the core odds
+ * list). `spread` is normally from the home side already; the favorite flags settle it when they're present.
+ */
+function homeLineOf(o) {
+  const n = Number(o?.spread)
+  if (!o || o.spread === null || o.spread === '' || !Number.isFinite(n)) return null
+  const a = Math.abs(n)
+  if (o.homeTeamOdds?.favorite === true) return -a
+  if (o.awayTeamOdds?.favorite === true) return a
+  return n
+}
+const firstLine = (list) => { for (const o of Array.isArray(list) ? list : []) { const l = homeLineOf(o); if (l != null) return l } return null }
+
+/** College lines are often missing from the game summary; ESPN's core odds list usually has them. */
+async function coreLine(team, id) {
+  const [sport, league] = PICKEM_TEAMS[team].sport.split('/')
+  const res = await fetch(`https://sports.core.api.espn.com/v2/sports/${sport}/leagues/${league}/events/${id}/competitions/${id}/odds`,
+    { cf: { cacheTtl: 300 }, headers: { accept: 'application/json' } })
+  if (!res.ok) return null
+  return firstLine((await res.json())?.items)
+}
+
 /** One schedule event as a row (no line: that comes from the summary). */
 function gameRow(team, e) {
   const comp = e.competitions?.[0] ?? {}
@@ -60,37 +85,83 @@ function gameRow(team, e) {
     id: String(e.id), team, starts_at: new Date(e.date).toISOString(),
     home: nameOf(home), away: nameOf(away),
     home_abbr: home?.team?.abbreviation ?? null, away_abbr: away?.team?.abbreviation ?? null,
-    status, home_score: status === 'final' ? scoreOf(home) : null, away_score: status === 'final' ? scoreOf(away) : null,
+    status, home_score: status === 'pre' ? null : scoreOf(home), away_score: status === 'pre' ? null : scoreOf(away),
+    line: firstLine(comp.odds),
+    detail: status === 'in' ? (type.shortDetail || type.detail || null) : null,
     home_logo: logoOf(PICKEM_TEAMS[team].sport, home), away_logo: logoOf(PICKEM_TEAMS[team].sport, away),
   }
+}
+
+/** Teams with a game on right now (started, not final yet). */
+async function liveTeams(DB) {
+  const t = Date.now()
+  const rows = (await DB.prepare(`select distinct team from pickem_games
+      where status in ('pre', 'in') and starts_at <= ? and starts_at > ?`)
+    .bind(new Date(t).toISOString(), new Date(t - LIVE_SPAN_MS).toISOString()).all()).results
+  return rows.map((r) => r.team)
+}
+
+async function stamp(DB, key) {
+  await DB.prepare('insert into pickem_meta (key, value) values (?, ?) on conflict (key) do update set value = excluded.value').bind(key, now()).run()
+}
+async function staleSince(DB, key, ms) {
+  const meta = await DB.prepare('select value from pickem_meta where key = ?').bind(key).first()
+  return !meta || Date.now() - Date.parse(meta.value) > ms
+}
+
+/** Reads these teams' schedules from ESPN and stores games, scores (live and final) and status. */
+async function syncSchedules(DB, teams) {
+  for (const team of teams) {
+    const t = PICKEM_TEAMS[team]
+    for (const seasontype of [2, 3]) {
+      let data
+      try { data = await espn(`${t.sport}/teams/${t.id}/schedule?seasontype=${seasontype}`) } catch (e) { console.error('pickem schedule', team, e); continue }
+      const rows = (data.events ?? []).map((e) => gameRow(team, e))
+      if (!rows.length) continue
+      await DB.batch(rows.map((r) => DB.prepare(`insert into pickem_games
+          (id, team, starts_at, home, away, home_abbr, away_abbr, status, home_score, away_score, checked_at)
+          values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        on conflict (id) do update set starts_at = excluded.starts_at, home = excluded.home, away = excluded.away,
+          home_abbr = excluded.home_abbr, away_abbr = excluded.away_abbr, status = excluded.status,
+          home_score = coalesce(excluded.home_score, pickem_games.home_score),
+          away_score = coalesce(excluded.away_score, pickem_games.away_score), checked_at = excluded.checked_at`)
+        .bind(r.id, r.team, r.starts_at, r.home, r.away, r.home_abbr, r.away_abbr, r.status, r.home_score, r.away_score, now())))
+      await DB.batch([
+        ...rows.map((r) => DB.prepare(`insert into pickem_logos (game_id, home_logo, away_logo) values (?, ?, ?)
+          on conflict (game_id) do update set home_logo = excluded.home_logo, away_logo = excluded.away_logo`)
+          .bind(r.id, r.home_logo, r.away_logo)),
+        ...rows.filter((r) => r.status === 'pre' && r.line != null).map((r) => DB.prepare(`update pickem_games
+          set home_line = ?, line_at = ? where id = ? and home_line is null`).bind(r.line, now(), r.id)),
+        ...rows.filter((r) => r.status !== 'pre').map((r) => DB.prepare(`insert into pickem_live (game_id, detail, updated_at) values (?, ?, ?)
+          on conflict (game_id) do update set detail = excluded.detail, updated_at = excluded.updated_at`)
+          .bind(r.id, r.detail, now())),
+      ])
+    }
+  }
+}
+
+/**
+ * Just the scores of games on right now, when they're more than a couple of minutes old: a few small ESPN
+ * calls, quick enough to wait for before answering. Returns whether it looked.
+ */
+export async function syncLive(env) {
+  const DB = env.DB
+  const teams = await liveTeams(DB)
+  if (!teams.length || !(await staleSince(DB, 'live_at', LIVE_EVERY_MS))) return false
+  await stamp(DB, 'live_at')
+  await syncSchedules(DB, teams)
+  return true
 }
 
 /** Brings the games, lines and finals up to date, at most every so often. Safe to call on every request. */
 export async function syncPickem(env) {
   const DB = env.DB
-  const meta = await DB.prepare("select value from pickem_meta where key = 'schedules_at'").first()
-  const stale = !meta || Date.now() - Date.parse(meta.value) > SCHEDULE_EVERY_MS
-  if (stale) {
-    await DB.prepare("insert into pickem_meta (key, value) values ('schedules_at', ?) on conflict (key) do update set value = excluded.value").bind(now()).run()
-    for (const [team, t] of Object.entries(PICKEM_TEAMS)) {
-      for (const seasontype of [2, 3]) {
-        let data
-        try { data = await espn(`${t.sport}/teams/${t.id}/schedule?seasontype=${seasontype}`) } catch { continue }
-        const rows = (data.events ?? []).map((e) => gameRow(team, e))
-        if (!rows.length) continue
-        await DB.batch(rows.map((r) => DB.prepare(`insert into pickem_games
-            (id, team, starts_at, home, away, home_abbr, away_abbr, status, home_score, away_score, checked_at)
-            values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-          on conflict (id) do update set starts_at = excluded.starts_at, home = excluded.home, away = excluded.away,
-            home_abbr = excluded.home_abbr, away_abbr = excluded.away_abbr, status = excluded.status,
-            home_score = coalesce(excluded.home_score, pickem_games.home_score),
-            away_score = coalesce(excluded.away_score, pickem_games.away_score), checked_at = excluded.checked_at`)
-          .bind(r.id, r.team, r.starts_at, r.home, r.away, r.home_abbr, r.away_abbr, r.status, r.home_score, r.away_score, now())))
-        await DB.batch(rows.map((r) => DB.prepare(`insert into pickem_logos (game_id, home_logo, away_logo) values (?, ?, ?)
-          on conflict (game_id) do update set home_logo = excluded.home_logo, away_logo = excluded.away_logo`)
-          .bind(r.id, r.home_logo, r.away_logo)))
-      }
-    }
+  if (await staleSince(DB, 'schedules_at', SCHEDULE_EVERY_MS)) {
+    await stamp(DB, 'schedules_at')
+    await stamp(DB, 'live_at')
+    await syncSchedules(DB, Object.keys(PICKEM_TEAMS))
+  } else {
+    await syncLive(env)
   }
   // Lines for what's coming up (and the closing line for anything that started without one on file).
   const soon = new Date(Date.now() + LINE_WINDOW_MS).toISOString()
@@ -98,7 +169,7 @@ export async function syncPickem(env) {
   const need = (await DB.prepare(`select id, team from pickem_games
       where starts_at <= ? and status <> 'off' and (line_checked_at is null or line_checked_at < ?)
         and (status = 'pre' or home_line is null) and starts_at > ?
-      order by starts_at limit 12`)
+      order by starts_at limit 6`)
     .bind(soon, since, new Date(Date.now() - 3 * 86400_000).toISOString()).all()).results
   for (const g of need) {
     let line = null
@@ -107,8 +178,15 @@ export async function syncPickem(env) {
       const s = await espn(`${PICKEM_TEAMS[g.team].sport}/summary?event=${g.id}`)
       const pc = (s.pickcenter ?? []).find((p) => typeof p.spread === 'number') ?? null
       line = pc ? pc.spread : null
+      // College games: the summary often has no pickcenter, so try its odds list, then ESPN's core odds.
+      if (line == null) line = firstLine(s.header?.competitions?.[0]?.odds) ?? firstLine(s.odds)
+      if (line == null) line = await coreLine(g.team, g.id).catch(() => null)
       stats = statsOf(s)
-    } catch { continue }
+    } catch (e) {
+      console.error('pickem summary', g.id, e)
+      await DB.prepare('update pickem_games set line_checked_at = ? where id = ?').bind(now(), g.id).run()
+      continue
+    }
     // The matchup facts ride along on the same summary. A value ESPN stops sending (the win chance and
     // recent form disappear once a game is over) keeps the last one on file.
     if (stats) {
@@ -180,8 +258,10 @@ async function board(env, uid, url) {
   const season = Number(url.searchParams.get('season')) || seasonOf(now())
   const from = new Date(Date.UTC(season, 7, 1)).toISOString(), to = new Date(Date.UTC(season + 1, 7, 1)).toISOString()
   const games = (await DB.prepare(`select g.*, l.home_logo, l.away_logo,
-        st.home_record, st.away_record, st.home_split, st.away_split, st.home_form, st.away_form, st.home_chance, st.away_chance
+        st.home_record, st.away_record, st.home_split, st.away_split, st.home_form, st.away_form, st.home_chance, st.away_chance,
+        lv.detail
       from pickem_games g left join pickem_logos l on l.game_id = g.id left join pickem_stats st on st.game_id = g.id
+        left join pickem_live lv on lv.game_id = g.id
       where g.starts_at >= ? and g.starts_at < ? and g.status <> 'off' order by g.starts_at`)
     .bind(from, to).all()).results
   const ids = games.map((g) => g.id)
@@ -244,8 +324,11 @@ export async function routePickem(req, env, ctx, uid, parts, url) {
   if (m === 'GET' && parts.length === 1) {
     // Bring things up to date. The first visit waits for it; after that it runs in the background.
     const any = await env.DB.prepare('select 1 from pickem_games limit 1').first()
-    if (any) ctx.waitUntil(syncPickem(env).catch((e) => console.error('pickem sync', e)))
-    else await syncPickem(env).catch((e) => console.error('pickem sync', e))
+    // While a game is on, its score is fetched before answering so the page shows it as it stands.
+    if (any) {
+      await syncLive(env).catch((e) => console.error('pickem live', e))
+      ctx.waitUntil(syncPickem(env).catch((e) => console.error('pickem sync', e)))
+    } else await syncPickem(env).catch((e) => console.error('pickem sync', e))
     return json(await board(env, uid, url))
   }
   if (m === 'PUT' && parts.length === 3 && parts[2] === 'pick') return pick(req, env, uid, parts[1])

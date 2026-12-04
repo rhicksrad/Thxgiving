@@ -9,7 +9,7 @@
 import { CORS, fail, json, text } from './http.js'
 import * as files from './files.js'
 import * as dm from './dm.js'
-import { routePickem } from './pickem.js'
+import { routePickem, syncPickem } from './pickem.js'
 
 export { Live } from './live.js'
 
@@ -25,6 +25,11 @@ export default {
       if (/constraint/i.test(e?.message)) return text('That doesn\'t fit (too long, or missing something)', 400)
       return text(`Server error: ${e?.message}`, 500)
     }
+  },
+  // Every few minutes (wrangler.toml [triggers]): Pick'em scores, finals and lines stay current even when
+  // nobody has the page open, so results and standings are right the next time someone looks.
+  async scheduled(_event, env, ctx) {
+    ctx.waitUntil(syncPickem(env).catch((e) => console.error('pickem cron', e)))
   },
 }
 
