@@ -23,6 +23,7 @@ type PGame = {
   home_chance?: number | null; away_chance?: number | null   // ESPN's win chance in percent, before the game
   home_line: number | null; status: 'pre' | 'in' | 'final'
   home_score: number | null; away_score: number | null
+  detail?: string | null
   locked: boolean; count: number
   mine: { side: Side; line: number; result: Result } | null
   picks: { user_id: string; side: Side; line: number; result: Result }[]
@@ -49,8 +50,9 @@ export default function Pickem() {
     if (data) { setBoard(data); setErr(null) } else setErr(error?.message ?? 'Could not load the games')
   }, [])
   useEffect(() => { load() }, [load])
-  // Lines move and games start: check again every couple of minutes while the page is open.
-  useEffect(() => { const t = setInterval(load, 120_000); return () => clearInterval(t) }, [load])
+  // Lines move and games start: check again every couple of minutes while the page is open, every minute while a game is on.
+  const live = board?.games.some((g) => g.status === 'in' || (g.status === 'pre' && g.locked)) ?? false
+  useEffect(() => { const t = setInterval(load, live ? 60_000 : 120_000); return () => clearInterval(t) }, [load, live])
 
   const choose = async (g: PGame, side: Side | null) => {
     setBusy(g.id); setErr(null)
@@ -151,7 +153,7 @@ function GameCard({ g, profiles, busy, onPick }: {
         <span className="pk-name">{s === 'home' ? g.home : g.away}</span>
         <TeamStats record={s === 'home' ? g.home_record : g.away_record} split={s === 'home' ? g.home_split : g.away_split}
           where={s} form={final ? null : s === 'home' ? g.home_form : g.away_form} />
-        {final && <span className="pk-score">{s === 'home' ? g.home_score : g.away_score}</span>}
+        {(final || g.status === 'in') && <span className="pk-score">{s === 'home' ? g.home_score : g.away_score}</span>}
         <span className="pk-line">{l == null ? 'No line yet' : fmt(l)}</span>
         {picked && <span className="pk-check"><Check size={14} aria-hidden="true" /></span>}
         {g.locked && who.length > 0 && (
@@ -173,7 +175,7 @@ function GameCard({ g, profiles, busy, onPick }: {
       <div className="pk-top">
         <span className="pk-tag"><i />{team.what}</span>
         <span className="pk-time">
-          {g.status === 'in' ? 'In progress' : final ? 'Final' : <><Clock size={13} aria-hidden="true" />{timeFmt.format(new Date(g.starts_at))}</>}
+          {g.status === 'in' ? (g.detail || 'In progress') : final ? 'Final' : <><Clock size={13} aria-hidden="true" />{timeFmt.format(new Date(g.starts_at))}</>}
           {g.locked && !final && <><Lock size={12} aria-hidden="true" /> locked</>}
         </span>
       </div>

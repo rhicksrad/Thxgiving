@@ -379,3 +379,10 @@ create table if not exists pickem_stats (
   away_chance real,
   checked_at  text
 );
+-- Pick'em: the game clock as ESPN shows it ("Q3 5:12", "Half", "Final/OT") for games on now or done.
+-- Scores for games in progress go in pickem_games.home_score/away_score; only finals are graded.
+create table if not exists pickem_live (
+  game_id    text primary key references pickem_games(id) on delete cascade,
+  detail     text,
+  updated_at text not null
+);
