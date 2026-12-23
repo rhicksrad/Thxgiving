@@ -1,4 +1,8 @@
 import React, { useMemo, useState } from 'react'
+import {
+  HISTORICAL_CONFLICTS,
+  HISTORICAL_TOWN_FOUNDINGS,
+} from '../data/familyHistoricalMapData'
 
 export interface PeriodEraSpec {
   id: 'sail' | 'colonial' | 'steel' | 'midcentury' | 'modern'
@@ -153,15 +157,34 @@ export function PlacesPeriodAtmosphere({
   playYear,
   surface,
   onOpenDoc,
+  onSelectPerson,
 }: {
   isTimeMode: boolean
   playYear: number
   surface: 'paper' | 'dark'
   onOpenDoc?: (docId: string) => void
+  onSelectPerson?: (personId: string) => void
 }) {
   const [cartoucheMinimized, setCartoucheMinimized] = useState(false)
 
   const weights = useMemo(() => computePeriodEraWeights(playYear), [playYear])
+
+  const liveMapStatus = useMemo(() => {
+    const activeConflict =
+      HISTORICAL_CONFLICTS.find(
+        (c) => playYear >= c.startYear - 0.3 && playYear <= c.endYear + 0.6
+      ) ?? null
+
+    let latestTown = null as (typeof HISTORICAL_TOWN_FOUNDINGS)[number] | null
+    for (const tw of HISTORICAL_TOWN_FOUNDINGS) {
+      if (tw.foundedYear >= 1555 && tw.foundedYear <= playYear + 0.2) {
+        if (!latestTown || tw.foundedYear >= latestTown.foundedYear) {
+          latestTown = tw
+        }
+      }
+    }
+    return { activeConflict, latestTown }
+  }, [playYear])
 
   const dominantEra = useMemo(() => {
     let best = PERIOD_MAP_ERAS[0]
@@ -511,6 +534,54 @@ export function PlacesPeriodAtmosphere({
               <div className="ppa-roman">{dominantEra.romanLabel}</div>
               <div className="ppa-title">{dominantEra.eraTitle}</div>
               <div className="ppa-note">{dominantEra.cartographyNote}</div>
+              {liveMapStatus.activeConflict && (
+                <button
+                  type="button"
+                  onClick={() => onSelectPerson?.(liveMapStatus.activeConflict!.primaryPersonId)}
+                  style={{
+                    marginTop: 6,
+                    width: '100%',
+                    textAlign: 'left',
+                    appearance: 'none',
+                    border: '1px solid rgba(181, 52, 38, 0.36)',
+                    background: 'rgba(181, 52, 38, 0.1)',
+                    color: 'inherit',
+                    borderRadius: 7,
+                    padding: '3.5px 7px',
+                    fontSize: 10,
+                    fontWeight: 700,
+                    lineHeight: 1.25,
+                    cursor: 'pointer',
+                  }}
+                  title={liveMapStatus.activeConflict.ancestorNote}
+                >
+                  ⚔ {liveMapStatus.activeConflict.title}
+                </button>
+              )}
+              {liveMapStatus.latestTown && (
+                <button
+                  type="button"
+                  onClick={() => onSelectPerson?.(liveMapStatus.latestTown!.primaryPersonId)}
+                  style={{
+                    marginTop: 4,
+                    width: '100%',
+                    textAlign: 'left',
+                    appearance: 'none',
+                    border: '1px solid rgba(186, 122, 34, 0.34)',
+                    background: 'rgba(186, 122, 34, 0.09)',
+                    color: 'inherit',
+                    borderRadius: 7,
+                    padding: '3.5px 7px',
+                    fontSize: 10,
+                    fontWeight: 600,
+                    lineHeight: 1.25,
+                    cursor: 'pointer',
+                  }}
+                  title={liveMapStatus.latestTown.familySignificance}
+                >
+                  ✦ Town Added: <strong>{liveMapStatus.latestTown.name}</strong> ({liveMapStatus.latestTown.foundedYear})
+                </button>
+              )}
             </div>
           </div>
         )}

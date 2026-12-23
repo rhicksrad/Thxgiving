@@ -18,6 +18,7 @@ export interface PlacesTimelapsePlayerProps {
   playSpeed: 0.5 | 1 | 2 | 4 | 8
   autoSlowCrossings: boolean
   followCamera: boolean
+  showHistoricalCartography?: boolean
   clarityLens: TimelapseClarityLens
   milestoneHeadline: string
   aliveCount: number
@@ -35,6 +36,7 @@ export interface PlacesTimelapsePlayerProps {
   onChangeSpeed: (speed: 0.5 | 1 | 2 | 4 | 8) => void
   onToggleAutoSlow: () => void
   onToggleFollowCamera: () => void
+  onToggleHistoricalCartography?: () => void
   onChangeClarityLens: (lens: TimelapseClarityLens) => void
   onFocusTheater?: (theater: AtlasTheaterFocus) => void
   onSelectPerson: (personId: string) => void
@@ -116,6 +118,7 @@ export function PlacesTimelapsePlayer({
   playSpeed,
   autoSlowCrossings,
   followCamera,
+  showHistoricalCartography = true,
   clarityLens,
   milestoneHeadline,
   aliveCount,
@@ -133,6 +136,7 @@ export function PlacesTimelapsePlayer({
   onChangeSpeed,
   onToggleAutoSlow,
   onToggleFollowCamera,
+  onToggleHistoricalCartography,
   onChangeClarityLens,
   onSelectPerson,
 }: PlacesTimelapsePlayerProps) {
@@ -714,23 +718,38 @@ export function PlacesTimelapsePlayer({
                 ))}
               </div>
 
-              {followCamera ? (
-                <span
-                  className="ptp-row4-kicker"
-                  style={{ opacity: 0.78, fontStyle: 'italic', whiteSpace: 'nowrap' }}
-                >
-                  🎥 Auto-framing living geography
-                </span>
-              ) : (
-                <button
-                  type="button"
-                  className="ptp-theater-chip"
-                  onClick={onToggleFollowCamera}
-                  title="Resume gentle automatic zoom framing all living ancestors"
-                >
-                  🎥 Resume Auto-Zoom
-                </button>
-              )}
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                {onToggleHistoricalCartography && (
+                  <button
+                    type="button"
+                    className={`ptp-toggle-pill ${showHistoricalCartography ? 'is-copper' : ''}`}
+                    onClick={onToggleHistoricalCartography}
+                    aria-pressed={showHistoricalCartography}
+                    title="Fade historical borders & territorial ownership, family conflicts, and family towns onto the map as they are founded"
+                  >
+                    <span aria-hidden="true">🗺️</span>
+                    <span>Borders, Wars &amp; Towns</span>
+                  </button>
+                )}
+
+                {followCamera ? (
+                  <span
+                    className="ptp-row4-kicker"
+                    style={{ opacity: 0.78, fontStyle: 'italic', whiteSpace: 'nowrap' }}
+                  >
+                    🎥 Auto-framing
+                  </span>
+                ) : (
+                  <button
+                    type="button"
+                    className="ptp-theater-chip"
+                    onClick={onToggleFollowCamera}
+                    title="Resume gentle automatic zoom framing all living ancestors"
+                  >
+                    🎥 Resume Auto-Zoom
+                  </button>
+                )}
+              </div>
             </div>
           </div>
         )}

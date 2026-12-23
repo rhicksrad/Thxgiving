@@ -82,6 +82,7 @@ import {
   computePeriodEraWeights,
   computePeriodTileFilterCss,
 } from './PlacesPeriodAtmosphere'
+import { PlacesHistoricalCartography } from './PlacesHistoricalCartography'
 import { isProvisionalNode } from './FanChartExplorer'
 
 export type EvidenceGradeLabel =
@@ -2170,6 +2171,7 @@ export function WarmPlacesAtlasView({
   const [playSpeed, setPlaySpeed] = useState<0.5 | 1 | 2 | 4 | 8>(1)
   const [autoSlowCrossings, setAutoSlowCrossings] = useState<boolean>(true)
   const [followCamera, setFollowCamera] = useState<boolean>(true)
+  const [showHistoricalCartography, setShowHistoricalCartography] = useState<boolean>(true)
   const [clarityLens, setClarityLens] = useState<TimelapseClarityLens>('smart')
   const [mapProjTick, setMapProjTick] = useState<number>(0)
 
@@ -2395,16 +2397,21 @@ export function WarmPlacesAtlasView({
 
     const w = computePeriodEraWeights(eraStyleBucketYear)
 
-    // Cross-fade 4 distinct historical map styles across 1555 -> 2026:
-    // 1. 1555-1645 (Sail): Natural Physical Vellum Coastlines & Bathymetry (0.96)
-    // 2. 1646-1789 (Colonial): Physical Relief + Hand-Tinted Engraved Survey Blend
-    // 3. 1790-1899 (Steel Engraving): Classic Engraved Shaded-Relief & Buff Borders (0.92)
-    // 4. 1900-1965 (Mid-Century): Topographic Contour & Corridor Plotting Atlas (0.88)
-    // 5. 1966-2026 (Modern): Crisp NYT Editorial Gazetteer
-    const reliefOp = Math.min(0.96, w.sail * 0.96 + w.colonial * 0.46)
-    const natGeoOp = Math.min(0.92, w.colonial * 0.56 + w.steel * 0.92 + w.midcentury * 0.16)
-    const topoOp = Math.min(0.88, w.midcentury * 0.88 + w.modern * 0.06)
-    const refOp = Math.max(0.08, w.modern * 0.78 + w.midcentury * 0.12)
+    // When `showHistoricalCartography` is active, keep `World_Physical_Map` (pure natural relief &
+    // ocean bathymetry with ZERO anachronistic modern 50-state borders or 1950s cities) dominant
+    // through 1895 so our historical sovereignties (Dutch New Netherland, Plymouth Colony, Penn's Pa.,
+    // French Louisiana, 1787 Northwest Territory, 1803 Louisiana Purchase, 1816 Indiana, 1821 Missouri,
+    // 1861-65 Union/Border/Confederacy), wars, and newly-founded family towns own the cartography cleanly!
+    const reliefOp = showHistoricalCartography
+      ? Math.min(0.96, w.sail * 0.96 + w.colonial * 0.9 + w.steel * 0.72 + w.midcentury * 0.14)
+      : Math.min(0.96, w.sail * 0.96 + w.colonial * 0.46)
+    const natGeoOp = showHistoricalCartography
+      ? Math.min(0.55, w.colonial * 0.12 + w.steel * 0.34 + w.midcentury * 0.16)
+      : Math.min(0.92, w.colonial * 0.56 + w.steel * 0.92 + w.midcentury * 0.16)
+    const topoOp = Math.min(0.86, w.midcentury * 0.84 + w.modern * 0.06)
+    const refOp = showHistoricalCartography
+      ? Math.max(0, w.modern * 0.78 + w.midcentury * 0.08)
+      : Math.max(0.08, w.modern * 0.78 + w.midcentury * 0.12)
 
     relief.setOpacity(Number(reliefOp.toFixed(3)))
     natGeo.setOpacity(Number(natGeoOp.toFixed(3)))
@@ -2414,7 +2421,7 @@ export function WarmPlacesAtlasView({
     if (tilePane) {
       tilePane.style.filter = computePeriodTileFilterCss(eraStyleBucketYear, surface, true)
     }
-  }, [isTimeMode, eraStyleBucketYear, surface])
+  }, [isTimeMode, eraStyleBucketYear, surface, showHistoricalCartography])
 
   // Helper: compute target center & quarter-step zoom for the Gaussian-smoothed living ancestor envelope
   const computeAutoCameraTarget = useCallback(
@@ -2678,6 +2685,20 @@ export function WarmPlacesAtlasView({
     return list
   }, [isTimeMode, selectedHub, portraitTracks, playYear])
 
+  const populatedHubCoordsAtYear = useMemo(() => {
+    if (!isTimeMode) return []
+    const yrBucket = Math.round(playYear)
+    const activeIds = new Set<string>()
+    for (const tr of portraitTracks) {
+      if (yrBucket >= tr.birthYear && (tr.isLiving || yrBucket <= tr.deathYear)) {
+        activeIds.add(tr.person.id)
+      }
+    }
+    return overlayHubs
+      .filter((h) => h.peopleIds.some((pid) => activeIds.has(pid)))
+      .map((h) => ({ lat: h.lat, lng: h.lng }))
+  }, [isTimeMode, Math.round(playYear), portraitTracks, overlayHubs])
+
   const eraLabels: Record<typeof eraFilter, string> = {
     all: 'All years',
     pre1700: 'Before 1700',
@@ -2693,6 +2714,21 @@ export function WarmPlacesAtlasView({
       <div ref={mapElRef} className="utv-places-map" />
 
       {/* =================================================================== */}
+      {/* TRACK 1B: FADING HISTORICAL BORDERS/OWNERSHIP, CONFLICTS & TOWNS    */}
+      {/* =================================================================== */}
+      <PlacesHistoricalCartography
+        map={mapRef.current}
+        projTick={mapProjTick}
+        isTimeMode={isTimeMode}
+        enabled={showHistoricalCartography}
+        playYear={playYear}
+        zoomLevel={zoomLevel}
+        surface={surface}
+        populatedHubCoords={populatedHubCoordsAtYear}
+        onSelectPerson={onSelectPerson}
+      />
+
+      {/* =================================================================== */}
       {/* TRACK 4: CROSS-FADING HISTORICAL PERIOD MAP ATMOSPHERE & ARTWORK    */}
       {/* =================================================================== */}
       <PlacesPeriodAtmosphere
@@ -2700,6 +2736,7 @@ export function WarmPlacesAtlasView({
         playYear={playYear}
         surface={surface}
         onOpenDoc={onOpenDoc}
+        onSelectPerson={onSelectPerson}
       />
 
       {/* =================================================================== */}
@@ -2732,6 +2769,7 @@ export function WarmPlacesAtlasView({
         playSpeed={playSpeed}
         autoSlowCrossings={autoSlowCrossings}
         followCamera={followCamera}
+        showHistoricalCartography={showHistoricalCartography}
         clarityLens={clarityLens}
         milestoneHeadline={timeHudStats.milestoneHeadline}
         aliveCount={timeHudStats.aliveCount}
@@ -2755,6 +2793,7 @@ export function WarmPlacesAtlasView({
         onChangeSpeed={(spd) => setPlaySpeed(spd)}
         onToggleAutoSlow={() => setAutoSlowCrossings((v) => !v)}
         onToggleFollowCamera={() => setFollowCamera((v) => !v)}
+        onToggleHistoricalCartography={() => setShowHistoricalCartography((v) => !v)}
         onChangeClarityLens={setClarityLens}
         onSelectPerson={onSelectPerson}
       />
