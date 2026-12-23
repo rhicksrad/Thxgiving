@@ -2,6 +2,14 @@ export type StorySegment =
   | { kind: 'text'; value: string }
   | { kind: 'person'; personId: string; label: string }
   | { kind: 'em'; value: string }
+  | { kind: 'note'; noteId: number; term: string }
+
+export interface StoryFootnote {
+  id: number
+  chapterLabel: string
+  term: string
+  explanation: string
+}
 
 export interface StoryBlock {
   type: 'paragraph' | 'recordQuote'
@@ -37,6 +45,7 @@ export const COHESIVE_STORY_FRONTISPIECE: CohesiveIllustration = {
 const t = (value: string): StorySegment => ({ kind: 'text', value })
 const p = (personId: string, label: string): StorySegment => ({ kind: 'person', personId, label })
 const em = (value: string): StorySegment => ({ kind: 'em', value })
+const fn = (noteId: number, term: string): StorySegment => ({ kind: 'note', noteId, term })
 
 const para = (...segments: StorySegment[]): StoryBlock => ({
   type: 'paragraph',
@@ -70,18 +79,24 @@ export const COHESIVE_STORY_CHAPTERS: CohesiveChapter[] = [
         p('gov-william-bradford', 'William Bradford'),
         t(' was carried to the stone font at Austerfield. Before he was eighteen, Bradford was walking twelve miles across wet pasture on Sundays to hear dissenting preachers—above all the Cambridge theologian '),
         p('john-robinson-leiden', 'John Robinson'),
-        t(', who had surrendered his pulpit rather than bow to bishops’ courts.')
+        t(', who had surrendered his pulpit rather than bow to '),
+        fn(1, 'bishops’ courts'),
+        t('.')
       ),
       para(
         t('Harried by King James’s constables in 1608, the congregation slipped across the North Sea and settled by 1609 among the brick canals of Leiden. For eleven years their lives revolved around the Green Gate courtyard across narrow Bell Alley from the tall Gothic nave of the Pieterskerk, where '),
         p('john-robinson-leiden', 'Pastor Robinson'),
         t(' taught three hundred English exiles. Around him gathered the tradesmen who would carry the congregation’s wager across the Atlantic: '),
         p('francis-cooke', 'Francis Cooke'),
-        t(', a woolcomber resident in Leiden since 1603 with his Walloon Huguenot wife, '),
+        t(', a woolcomber resident in Leiden since 1603 with his '),
+        fn(2, 'Walloon Huguenot'),
+        t(' wife, '),
         p('hester-mahieu', 'Hester Mahieu'),
         t(', and '),
         p('thomas-rogers-mayflower', 'Thomas Rogers'),
-        t(', a camlet merchant from Watford—six miles from the Bliss anvil near Daventry—who sold his house on the Barbarasteeg in April 1620 to outfit himself and his seventeen-year-old son, '),
+        t(', a '),
+        fn(3, 'camlet merchant'),
+        t(' from Watford—six miles from the Bliss anvil near Daventry—who sold his house on the Barbarasteeg in April 1620 to outfit himself and his seventeen-year-old son, '),
         p('joseph-rogers', 'Joseph'),
         t('.')
       ),
@@ -115,7 +130,9 @@ export const COHESIVE_STORY_CHAPTERS: CohesiveChapter[] = [
       ),
       quote(
         'William Bradford, Of Plimoth Plantation, Book II (1620)',
-        t('A lusty young man called John Howland, coming upon some occasion above the gratings, was, with a seele of the ship, thrown into sea; but it pleased God that he caught hold of the topsail halyards which hung overboard and ran out at length. Yet he held his hold, though he was sundry fathoms under water, till he was hauled up by the same rope to the brim of the water, and then with a boat hook and other means got into the ship again.')
+        t('A lusty young man called John Howland, coming upon some occasion above the gratings, was, with a '),
+        fn(4, 'seele of the ship'),
+        t(', thrown into sea; but it pleased God that he caught hold of the topsail halyards which hung overboard and ran out at length. Yet he held his hold, though he was sundry fathoms under water, till he was hauled up by the same rope to the brim of the water, and then with a boat hook and other means got into the ship again.')
       ),
       para(
         t('Dropping anchor inside Provincetown Harbor on November 11, 1620, forty-one men gathered in the great cabin to sign a civil covenant before going ashore. Six of those signers were direct grandfathers in the room that morning: '),
@@ -141,7 +158,9 @@ export const COHESIVE_STORY_CHAPTERS: CohesiveChapter[] = [
         p('john-howland', 'Howland'),
         t(', and '),
         p('john-tilley', 'John Tilley'),
-        t(' were out in an icy December shallop sounding Plymouth Harbor, Bradford’s young wife, Dorothy May, drowned at the anchorage. Between January and March, '),
+        t(' were out in an icy December '),
+        fn(5, 'shallop'),
+        t(' sounding Plymouth Harbor, Bradford’s young wife, Dorothy May, drowned at the anchorage. Between January and March, '),
         p('thomas-rogers-mayflower', 'Thomas Rogers'),
         t(' and both '),
         p('john-tilley', 'John'),
@@ -229,7 +248,9 @@ export const COHESIVE_STORY_CHAPTERS: CohesiveChapter[] = [
         t(' on the borderlands of Swansea.')
       ),
       para(
-        t('Swansea and Rehoboth bore the first fury of King Philip’s War in June 1675. '),
+        t('Swansea and Rehoboth bore the first fury of '),
+        fn(6, 'King Philip’s War'),
+        t(' in June 1675. '),
         p('john-tomson', 'Lieutenant John Tomson'),
         t(' held a fortified frontier garrison, '),
         p('gov-william-bradford', 'Governor Bradford'),
@@ -243,7 +264,9 @@ export const COHESIVE_STORY_CHAPTERS: CohesiveChapter[] = [
       ),
       quote(
         'Last Will of Elizabeth (Tilley) Howland, Swansea, December 17, 1686',
-        t('Item, I give unto my daughter Hannah Bosworth twenty shillings, and to every one of my grandchildren, the children of my son-in-law Jonathan Bosworth, five shillings apiece.')
+        t('Item, I give unto my daughter Hannah Bosworth '),
+        fn(7, 'twenty shillings'),
+        t(', and to every one of my grandchildren, the children of my son-in-law Jonathan Bosworth, five shillings apiece.')
       ),
       para(
         t('Farther west in Connecticut, Huntingdonshire joiner '),
@@ -275,7 +298,9 @@ export const COHESIVE_STORY_CHAPTERS: CohesiveChapter[] = [
       ),
       quote(
         'Massachusetts Revolutionary War Muster Rolls, April 19, 1775',
-        t('Dunham, Abiel, Attleborough. Drummer, Capt. Caleb Richardson’s co., Col. Timothy Walker’s regt., which marched on the alarm of April 19, 1775; service, 12 days.')
+        t('Dunham, Abiel, Attleborough. Drummer, Capt. Caleb Richardson’s co., Col. Timothy Walker’s regt., which marched on the '),
+        fn(8, 'alarm of April 19, 1775'),
+        t('; service, 12 days.')
       ),
       para(
         t('Every cousin line stepped forward beside him. In Rehoboth, '),
@@ -308,11 +333,15 @@ export const COHESIVE_STORY_CHAPTERS: CohesiveChapter[] = [
       para(
         t('Across the Atlantic during those same decades, an Ulster tenant farmer born around 1760 named '),
         p('john-hicks-sr-drumbullion', 'John Hix Snr.'),
-        t(' worked a drumlin hillside called Drumbullion in Killashandra Parish, County Cavan—eight miles up the Erne valley from Kilkannan, where '),
+        t(' worked a '),
+        fn(9, 'drumlin hillside'),
+        t(' called Drumbullion in Killashandra Parish, County Cavan—eight miles up the Erne valley from Kilkannan, where '),
         p('john-hickes-kilkannan', 'John Hickes'),
         t(' had proved a will in 1707. On December 1, 1838, seventy-eight-year-old '),
         p('john-hicks-sr-drumbullion', 'John Hix Snr.'),
-        t(' assigned his two-lives Drumbullion lease to his younger son '),
+        t(' assigned his '),
+        fn(10, 'two-lives Drumbullion lease'),
+        t(' to his younger son '),
         p('john-hicks-drumbullion-jr', 'John Hix Jnr.'),
         t(' in House 22 without landlord consent, prompting Henry Maxwell, seventh Baron Farnham, to seize the deed and endorse its back.')
       ),
@@ -325,7 +354,9 @@ export const COHESIVE_STORY_CHAPTERS: CohesiveChapter[] = [
         p('elizabeth-hicks-mccormick', 'Elizabeth McCormick'),
         t('’s House 25. Two doors over in House 23 stood the shop of his elder son, '),
         p('richard-hicks', 'Richard Hix'),
-        t(', a fifty-year-old master cartmaker whose household return survived on the sole extant 1841 census parish in County Cavan—recording both '),
+        t(', a fifty-year-old master cartmaker whose household return survived on the '),
+        fn(11, 'sole extant 1841 census parish'),
+        t(' in County Cavan—recording both '),
         p('richard-hicks', 'Richard'),
         t(' and his forty-five-year-old wife, '),
         p('ann-hicks-cavan', 'Ann'),
@@ -338,9 +369,13 @@ export const COHESIVE_STORY_CHAPTERS: CohesiveChapter[] = [
       para(
         t('When potato blight blackened Cavan after 1845, '),
         p('richard-hicks', 'Richard Hix'),
-        t(' held fast as a registered ten-pound freeholder through March 1847, but four sons looked across the sea. Eldest brother '),
+        t(' held fast as a registered '),
+        fn(12, 'ten-pound freeholder'),
+        t(' through March 1847, but four sons looked across the sea. Eldest brother '),
         p('james-b-hicks', 'James Hicks'),
-        t('—enumerated down the lane in Corradarren House 38 in 1841—sailed from Liverpool with his wife Isabella, twelve-year-old Jane, and six-year-old William aboard the packet '),
+        t('—enumerated down the lane in Corradarren House 38 in 1841—sailed from Liverpool with his wife Isabella, twelve-year-old Jane, and six-year-old William aboard the '),
+        fn(13, 'packet'),
+        t(' '),
         em('Kate Hunter'),
         t(', landing in New York on January 10, 1849. Nine weeks later in Killeshandra, on March 15, 1849, '),
         p('robert-hicks-sr', 'Robert Hicks'),
@@ -389,7 +424,9 @@ export const COHESIVE_STORY_CHAPTERS: CohesiveChapter[] = [
         p('jacob-bliss', 'Jacob Bliss'),
         t('—bound out at eleven after his mother '),
         p('elizabeth-bullock', 'Elizabeth Bullock'),
-        t(' died—had bought his freedom four months early by clearing four acres of heavy timber at an acre a month, his famous “freedom job,” before farming Stratford with '),
+        t(' died—had bought his freedom four months early by clearing four acres of heavy timber at an acre a month, his famous '),
+        fn(14, '“freedom job,”'),
+        t(' before farming Stratford with '),
         p('eunice-bennett', 'Eunice Bennett'),
         t(' (daughter of Fairfield Patriot officer '),
         p('capt-najah-bennett', 'Captain Najah Bennett'),
@@ -397,7 +434,9 @@ export const COHESIVE_STORY_CHAPTERS: CohesiveChapter[] = [
         p('samuel-l-bliss', 'Lieutenant Samuel L. Bliss'),
         t(', married '),
         p('sarah-dockstader', 'Sarah Dockstader'),
-        t('—daughter of German Flatts Palatine descendants '),
+        t('—daughter of German Flatts '),
+        fn(15, 'Palatine descendants'),
+        t(' '),
         p('heinrich-doxtader', 'Heinrich Doxtader'),
         t(' and '),
         p('maria-casselman', 'Maria Casselman'),
@@ -450,7 +489,9 @@ export const COHESIVE_STORY_CHAPTERS: CohesiveChapter[] = [
         p('johann-heinrich-wilhelm-schroer', 'Johann Heinrich Wilhelm Schroer'),
         t(' and '),
         p('maria-elsabein-kuck', 'Maria Elsabein Kuck'),
-        t(' had cleared land in 1837 alongside 1833 Lippe-Detmold pioneer '),
+        t(' had cleared land in 1837 alongside 1833 '),
+        fn(16, 'Lippe-Detmold'),
+        t(' pioneer '),
         p('friedrich-biesemeyer', 'Friedrich Biesemeyer'),
         t(', and in 1849 '),
         p('christian-friedrich-biesemeier', 'Christian Friedrich Biesemeier'),
@@ -470,7 +511,9 @@ export const COHESIVE_STORY_CHAPTERS: CohesiveChapter[] = [
         p('christian-gerding', 'Christian Heinrich Gerding'),
         t('—who had married Kleekamp-born '),
         p('louise-keisker', 'Louise Marie Keisker'),
-        t(' in Franklin County on June 14, 1852—enrolled at Washington on August 15, 1862 in Company I of the 54th Enrolled Missouri Militia to guard rail bridges and river landings through Price’s 1864 Raid, while across the river orphaned Lippe immigrant '),
+        t(' in Franklin County on June 14, 1852—enrolled at Washington on August 15, 1862 in Company I of the '),
+        fn(17, '54th Enrolled Missouri Militia'),
+        t(' to guard rail bridges and river landings through Price’s 1864 Raid, while across the river orphaned Lippe immigrant '),
         p('conrad-biesemeier-5th-iowa', 'Corporal Conrad Friedrich Anton Biesemeier'),
         t(' rode four full years in Company D of the 5th Iowa Volunteer Cavalry (“Curtis Horse”) and his younger brother Friedrich Christian Biesemeier gave his life from Union combat wounds in 1865.')
       ),
@@ -516,7 +559,9 @@ export const COHESIVE_STORY_CHAPTERS: CohesiveChapter[] = [
         p('henry-p-leeper', 'Henry P. Leeper'),
         t(' sailed out of County Donegal in northwestern Ulster—just thirty-five miles down the Erne river basin from Killashandra—married '),
         p('mary-polly-meyers', 'Mary (“Polly”) Meyers'),
-        t(' in New Jersey, and in 1795 blazed “tomahawk rights” with a hatchet along the West Fork of the Monongahela at Yellow Rock Ford (Monongah), where he co-founded the settlement’s first church in 1803 and watched his son '),
+        t(' in New Jersey, and in 1795 blazed '),
+        fn(18, '“tomahawk rights”'),
+        t(' with a hatchet along the West Fork of the Monongahela at Yellow Rock Ford (Monongah), where he co-founded the settlement’s first church in 1803 and watched his son '),
         p('william-harrison-leeper', 'William Harrison Leeper'),
         t(' marry '),
         p('eleanor-miller-leeper', 'Eleanor (“Nelley”) Miller'),
@@ -545,7 +590,9 @@ export const COHESIVE_STORY_CHAPTERS: CohesiveChapter[] = [
       para(
         t('In the Kentucky hills of Estill and Powell Counties, Union soldier '),
         p('john-b-kimbrell', 'Private John B. Kimbrell'),
-        t(' of the 14th Kentucky Infantry and 4th Kentucky Mounted Infantry survived imprisonment inside Confederate Andersonville and returned home to '),
+        t(' of the 14th Kentucky Infantry and 4th Kentucky Mounted Infantry survived imprisonment inside Confederate '),
+        fn(19, 'Andersonville'),
+        t(' and returned home to '),
         p('tempa-kimbrell', 'Tempa Kimbrell'),
         t(' to name their newborn July 1865 son '),
         p('grant-kimbrell', 'Ulysses Grant Kimbrell'),
@@ -652,7 +699,9 @@ export const COHESIVE_STORY_CHAPTERS: CohesiveChapter[] = [
         p('charles-hicks', 'Charles'),
         t(' reported to Eastman Kodak’s Naval Ordnance Division on a project rivaling the Manhattan Project in secrecy: the Mark 53 VT radio-proximity fuze. Engineers had packed a miniature vacuum-tube Doppler radar into the nose cone of a five-inch anti-aircraft shell so reflected radio waves would detonate it within seventy feet of an enemy plane. Every glass tube had to survive twenty thousand Gs of firing shock and spin at four hundred and fifty revolutions per second without bursting prematurely—yet testing a fuze destroyed it. '),
         p('charles-hicks', 'Charles'),
-        t(' designed the mathematical acceptance-sampling trials that certified millions of fuzes for the fleet while earning his 1944 physics master’s and welcoming eldest son '),
+        t(' designed the mathematical '),
+        fn(20, 'acceptance-sampling trials'),
+        t(' that certified millions of fuzes for the fleet while earning his 1944 physics master’s and welcoming eldest son '),
         p('bill-hicks', 'Bill'),
         t('.')
       ),
@@ -726,7 +775,9 @@ export const COHESIVE_STORY_CHAPTERS: CohesiveChapter[] = [
         p('susie-mccord', 'Susie'),
         t(' with '),
         p('jane-holt', 'Jane'),
-        t(', and on January 8, 1956, became the charter first official scorer in USAC history—spending decades in the Indianapolis 500 timing tower clocking roadsters to the thousandth of a second. Over in Boonville, Missouri, '),
+        t(', and on January 8, 1956, became the charter first '),
+        fn(21, 'official scorer in USAC'),
+        t(' history—spending decades in the Indianapolis 500 timing tower clocking roadsters to the thousandth of a second. Over in Boonville, Missouri, '),
         p('leroy-gerding', 'Leroy'),
         t(' and '),
         p('carrie-biesemeyer', 'Carrie Gerding'),
@@ -743,7 +794,9 @@ export const COHESIVE_STORY_CHAPTERS: CohesiveChapter[] = [
         p('bob-hicks', 'Bob Hicks'),
         t(' married '),
         p('sarah-kimbrell', 'Sarah Jane Kimbrell'),
-        t('. Graduating Purdue in 1975 and named a Sagamore of the Wabash by Governor Otis R. Bowen at twenty-six in October 1976, '),
+        t('. Graduating Purdue in 1975 and named a '),
+        fn(22, 'Sagamore of the Wabash'),
+        t(' by Governor Otis R. Bowen at twenty-six in October 1976, '),
         p('bob-hicks', 'Bob'),
         t(' devoted thirty-eight years to teaching and serving as Athletic Director at Southwestern and Wea Ridge Middle Schools, stood as 2002 nominee for Indiana House District 27, and chaired the Tippecanoe County Republican Party for six years from 2007 to 2013 as “Campaign Bob”—spending summer weeks with '),
         p('sarah-kimbrell', 'Sarah'),
@@ -788,5 +841,162 @@ export const COHESIVE_STORY_CHAPTERS: CohesiveChapter[] = [
         t(' was born in 1981 at the meeting point of all sixteen generations, four centuries of Atlantic gales, Rehoboth anvils, Cavan turf carts, Missouri bluffs, and Wabash workshops carry straight on into the road ahead.')
       ),
     ],
+  },
+]
+
+export const COHESIVE_STORY_FOOTNOTES: StoryFootnote[] = [
+  {
+    id: 1,
+    chapterLabel: 'Chapter 1 · 1606',
+    term: 'Bishops’ courts',
+    explanation:
+      'Church of England ecclesiastical courts under King James I that fined, jailed, or stripped unlicensed "Separatist" and Puritan ministers of their pulpits—and fined parishioners who skipped their local state church to hear dissenting sermons.',
+  },
+  {
+    id: 2,
+    chapterLabel: 'Chapter 1 · 1603',
+    term: 'Walloon Huguenot',
+    explanation:
+      'Walloons were French-speaking Calvinist Protestants ("Huguenots") from the southern Low Countries—modern southern Belgium and northern France around Lille and Avesnes—who fled Spanish Catholic persecution into sanctuary cities like Canterbury and Leiden.',
+  },
+  {
+    id: 3,
+    chapterLabel: 'Chapter 1 · 1620',
+    term: 'Camlet merchant',
+    explanation:
+      'Camlet was a prized, tightly woven, nearly waterproof early-modern cloth spun from fine wool blended with silk or Angora goat hair—used for cloaks that had to shed cold North Sea and English rain.',
+  },
+  {
+    id: 4,
+    chapterLabel: 'Chapter 1 · 1620',
+    term: 'Seele of the ship (& bare poles / topsail halyards)',
+    explanation:
+      'A "seele" is a sudden, violent sideways roll of a wooden ship in heavy seas. Sailing "under bare poles" meant every sail was furled because canvas would rip apart in the gale; the "topsail halyards" were the long hemp ropes used to hoist upper sail yards, trailing overboard in the storm.',
+  },
+  {
+    id: 5,
+    chapterLabel: 'Chapter 1 · Dec. 1620',
+    term: 'Shallop',
+    explanation:
+      'A roughly thirty-foot open wooden coastal workboat fitted with oars and a single mast. The Pilgrims stowed their shallop cut into sections between the Mayflower’s decks and reassembled it at Cape Cod to explore shallow bays the ocean ship could not enter.',
+  },
+  {
+    id: 6,
+    chapterLabel: 'Chapter 2 · 1675–1676',
+    term: 'King Philip’s War',
+    explanation:
+      'Named for Metacom ("King Philip"), Sachem of the Pokanoket Wampanoag, this 1675–1676 war across New England was proportionally the deadliest conflict in American history, destroying or burning more than half of New England’s frontier towns—starting directly in Swansea and Rehoboth.',
+  },
+  {
+    id: 7,
+    chapterLabel: 'Chapter 2 · 1686',
+    term: 'Twenty shillings',
+    explanation:
+      'In pre-decimal British currency, twenty shillings equaled £1 sterling (12 pence to a shilling, 20 shillings to a pound). In 1680s frontier New England—where silver coin was scarce and most trades ran on barter—twenty shillings equaled roughly the value of a milk cow or two weeks of skilled carpentry.',
+  },
+  {
+    id: 8,
+    chapterLabel: 'Chapter 2 · April 19, 1775',
+    term: 'Alarm of April 19, 1775',
+    explanation:
+      'Massachusetts towns maintained mounted alarm riders and pre-signed militia "minute rolls"; when British regulars marched on Lexington and Concord before dawn, church bells and drumbeats relayed the alarm southward to Bristol County within hours.',
+  },
+  {
+    id: 9,
+    chapterLabel: 'Chapter 3 · County Cavan',
+    term: 'Drumlin hillside',
+    explanation:
+      'From the Irish droimnín ("little ridge"): steep, tear-shaped, whale-backed hills of compacted glacial clay left by Ice Age glaciers. County Cavan lies in the middle of Ireland’s dense drumlin belt—a maze of small green hills, winding lanes, and lakes. ("Drumbullion" itself comes from Droim Bhuilín.)',
+  },
+  {
+    id: 10,
+    chapterLabel: 'Chapter 3 · 1838–1839',
+    term: 'Two-lives Drumbullion lease (& alienation)',
+    explanation:
+      'Instead of lasting a fixed number of years (like 30 years), an Irish "lease for lives" lasted for as long as two or three specific people named in the deed remained alive. "Alienation" is property-law shorthand for transferring or sub-assigning that lease to someone else—even your own son—which Baron Farnham’s strict landlord covenant forbade without his personal signature, letting him seize the deed back.',
+  },
+  {
+    id: 11,
+    chapterLabel: 'Chapter 3 · June 6, 1841',
+    term: 'Sole extant 1841 census parish in County Cavan',
+    explanation:
+      'Almost all of Ireland’s nineteenth-century household census returns were pulped during World War I paper shortages or destroyed when the Public Record Office at Dublin’s Four Courts exploded on June 30, 1922. By pure archival luck, the original 1841 enumerators’ books for Killashandra Parish in County Cavan survived intact—preserving Richard Hix’s House 23 family sheet word for word.',
+  },
+  {
+    id: 12,
+    chapterLabel: 'Chapter 3 · 1847',
+    term: 'Ten-pound freeholder',
+    explanation:
+      'When Britain passed Catholic Emancipation in 1829, Parliament simultaneously raised the Irish rural voting requirement fivefold—from a 40-shilling (£2) lease to a £10 freehold—wiping out 80% of rural voters overnight. Qualifying as a registered "£10 freeholder" meant county assessors certified Richard Hix’s holding was worth at least £10 a year above his rent, placing a village cartmaker well above landless day-laborers even during the Famine.',
+  },
+  {
+    id: 13,
+    chapterLabel: 'Chapter 3 · 1849–1851',
+    term: 'Packet (ship)',
+    explanation:
+      'Originally named for carrying royal mail "packets," a mid-1800s Liverpool packet was a fast, square-rigged transatlantic sailing ship operating on a fixed departure timetable—rain or shine, full hold or not—carrying freight and hundreds of steerage emigrants in below-deck wooden bunks across to Castle Garden in 4 to 6 weeks.',
+  },
+  {
+    id: 14,
+    chapterLabel: 'Chapter 3 · c. 1803',
+    term: '“Freedom job” (& bound out)',
+    explanation:
+      'When a colonial or early-republic parent died, town selectmen or guardians routinely "bound out" (indentured) children around age ten or eleven to a local farmer or tradesman for room, board, and schooling until their 21st birthday. Four months shy of twenty-one, young Jacob Bliss struck a bargain with his master to buy out his remaining indenture early by axe-clearing four acres of virgin forest at one acre per month.',
+  },
+  {
+    id: 15,
+    chapterLabel: 'Chapter 3 · 1709–1710',
+    term: 'Palatine descendants',
+    explanation:
+      'Over 3,000 German Protestant refugees from the Rhine Palatinate (Kurpfalz)—devastated by French armies and the brutal freeze of 1708–1709—were shipped by Britain’s Queen Anne to New York in 1710 to make pine tar for the Royal Navy before striking out inland to pioneer the Schoharie and Mohawk Valleys (including German Flatts).',
+  },
+  {
+    id: 16,
+    chapterLabel: 'Chapter 4 · 1833–1849',
+    term: 'Lippe-Detmold (& the Missouri Rhineland)',
+    explanation:
+      'Lippe-Detmold was a small independent German principality beside Westphalia at the edge of the Teutoburg Forest. Inspired by Gottfried Duden’s 1829 glowing book comparing the Missouri River bluffs west of St. Louis to the Rhine, thousands of Westphalian and Lippe families settled Franklin and Warren Counties—creating a fiercely anti-slavery, Union-loyal German corridor inside a slaveholding Border State.',
+  },
+  {
+    id: 17,
+    chapterLabel: 'Chapter 4 · 1862–1864',
+    term: '54th Enrolled Missouri Militia',
+    explanation:
+      'Created by Union General John Schofield’s General Order No. 19 in July 1862, the Enrolled Missouri Militia (E.M.M.) drafted loyal Missouri men into local county regiments that could be called into active field service at an hour’s notice to defend rail bridges, river steamboat landings, and courthouses against Confederate guerrillas and Gen. Sterling Price’s 1864 invasion.',
+  },
+  {
+    id: 18,
+    chapterLabel: 'Chapter 4 · 1795',
+    term: '“Tomahawk rights”',
+    explanation:
+      'On the late-1700s trans-Allegheny frontier of western Virginia, pioneers staked informal homestead claims ahead of official government land surveyors by girdling ("deadening") a ring of boundary trees around a spring head and chopping their initials into the bark with a tomahawk or hatchet—a customary claim Virginia land commissioners later recognized if the settler built a cabin and planted corn.',
+  },
+  {
+    id: 19,
+    chapterLabel: 'Chapter 4 · 1864–1865',
+    term: 'Andersonville',
+    explanation:
+      'Officially Camp Sumter in southwestern Georgia, Andersonville was the deadliest prisoner-of-war stockade of the Civil War: an open, treeless timber pen crammed with up to 33,000 enlisted Union soldiers at once, where polluted water, starvation, and exposure killed nearly 13,000 of the 45,000 Union prisoners held there.',
+  },
+  {
+    id: 20,
+    chapterLabel: 'Chapter 5 · 1942–1945',
+    term: 'Acceptance-sampling trials (& Mark 53 VT proximity fuze)',
+    explanation:
+      'Code-named "VT" ("Variable Time") to hide how it worked, the proximity fuze packed a miniature Doppler radar transmitter/receiver of ruggedized glass vacuum tubes into an artillery shell’s nose so it exploded automatically near an enemy warplane—increasing anti-aircraft lethality five- to tenfold. Because firing a fuze destroyed it, you could not test 100% of production; Charles Hicks designed mathematical statistical sampling plans proving whole factory lots would survive 20,000 Gs of cannon shock without misfiring.',
+  },
+  {
+    id: 21,
+    chapterLabel: 'Chapter 6 · Jan. 8, 1956',
+    term: 'Official scorer in USAC',
+    explanation:
+      'Formed in late 1955 after the AAA exited auto racing, the United States Auto Club (USAC) became the official governing body of the Indianapolis 500 and National Championship racing. Before electronic transponders, the Chief Official Scorer directed teams of lap-chart auditors in the Speedway Pagoda to track 33 cars at 140+ mph lap-by-lap without error.',
+  },
+  {
+    id: 22,
+    chapterLabel: 'Chapter 6 · Oct. 1976',
+    term: 'Sagamore of the Wabash',
+    explanation:
+      'Created in the 1940s, the Sagamore of the Wabash is the highest civilian honor an Indiana Governor can bestow—comparable to a Kentucky Colonel, but reserved for distinguished civic leadership and service to the state. "Sagamore" was the Northeastern Algonquian title for a wise tribal leader and counselor to the chief.',
   },
 ]

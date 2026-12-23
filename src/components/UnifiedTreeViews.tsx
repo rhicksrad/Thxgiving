@@ -16,6 +16,7 @@ import {
 } from '../data/familyTreeDocs'
 import {
   COHESIVE_STORY_CHAPTERS,
+  COHESIVE_STORY_FOOTNOTES,
   COHESIVE_STORY_FRONTISPIECE,
   type CohesiveIllustration,
   type StorySegment,
@@ -1590,135 +1591,300 @@ interface PlaceHub {
 const PLACE_HUBS: PlaceHub[] = [
   {
     id: 'hub-lafayette',
-    label: 'Lafayette & Purdue',
-    regionSub: 'Tippecanoe & Montgomery Co., Indiana',
+    label: 'Lafayette, Purdue & Wingate',
+    regionSub: 'Tippecanoe, Montgomery, Fountain & Clinton Co., Indiana',
     lat: 40.4167,
     lng: -86.8753,
     imageUrl: './docs/tree/purdue-university-arch.jpg',
     summary:
-      'Heartland convergence of all four branches: Purdue University, 1016 S. 22nd St., Lafayette School Corporation, Tippecanoe School Corporation, and nearby Wingate, Hillsboro, and Darlington.',
-    keywords: ['lafayette', 'purdue', 'tippecanoe', 'wingate', 'hillsboro', 'darlington', 'fountain', 'montgomery co., ind', 'clinton co., ind', 'kirklin', 'howard co., ind', 'delphi', 'valparaiso'],
+      'Heartland convergence of all four branches: Purdue University, 1016 S. 22nd St., Lafayette School Corporation, Tippecanoe School Corporation, and nearby Wingate, Hillsboro, Darlington, and Kirklin.',
+    keywords: ['lafayette', 'purdue', 'tippecanoe', 'wingate', 'hillsboro', 'darlington', 'fountain co', 'montgomery co., ind', 'clinton co., ind', 'kirklin', 'frankfort, ind', 'russiaville', 'howard co., ind', 'delphi', 'indianapolis'],
+  },
+  {
+    id: 'hub-valparaiso',
+    label: 'Valparaiso & NW Indiana',
+    regionSub: 'Porter Co., Indiana',
+    lat: 41.4731,
+    lng: -87.0611,
+    imageUrl: './docs/tree/purdue-bell-tower.jpg',
+    summary:
+      'Northwestern Indiana home of Kevin & Cindy Hicks and fourth-generation Purdue Boilermaker Avery Hicks alongside Carson, Xavier, and Maddie Hicks.',
+    keywords: ['valparaiso', 'porter co'],
   },
   {
     id: 'hub-selma-muncie',
-    label: 'Selma & East-Central Ind.',
-    regionSub: 'Delaware & Decatur Co., Indiana',
+    label: 'Selma, Muncie & SE Indiana',
+    regionSub: 'Delaware, Decatur, Grant & Switzerland Co., Indiana',
     lat: 40.1934,
     lng: -85.2689,
     imageUrl: './docs/tree/indiana-courthouse-square.jpg',
     summary:
-      'Hoosier farmsteads and country churches of the Holt, Leeper, Shrack, Ferrell, and Coy families across Selma, Muncie, Liberty Township, and Decatur County.',
-    keywords: ['selma', 'muncie', 'delaware co., ind', 'decatur co., ind', 'switzerland co., ind', 'vermillion co., ind', 'danville'],
+      'East-central and southeastern Hoosier farmsteads of the Holt, Leeper, Shrack, Ferrell, and Coy families across Selma, Muncie, Swayzee, Decatur County, Switzerland County, and the Wabash-Vermilion border.',
+    keywords: ['selma', 'muncie', 'delaware co., ind', 'decatur co', 'switzerland co', 'swayzee', 'grant co., ind', 'vermillion co', 'danville'],
   },
   {
-    id: 'hub-cavan',
-    label: 'Ulster: Cavan & Donegal',
-    regionSub: 'Co. Cavan (Hicks & Cassidy) · Co. Donegal (Leeper), Ireland',
-    lat: 54.22,
-    lng: -7.68,
-    imageUrl: './docs/tree/ai-drumbullion-cavan-1841.jpg',
+    id: 'hub-ohio',
+    label: 'Highland, Clinton & Greene Co., Ohio',
+    regionSub: 'Southern Ohio Free-Soil Quaker & Pioneer Corridor',
+    lat: 39.3512,
+    lng: -83.6918,
+    imageUrl: './docs/tree/fountain-county-courthouse-in.jpg',
     summary:
-      'Dual Ulster Irish homeland across both parents’ trees: on Dad’s side, the Killashandra & Drumbullion drumlins of County Cavan (cartmakers John Hicks Sr. & Richard Hicks, and Famine emigrants Robert Hicks & Mary Anne Cassidy); on Mom’s side, neighboring County Donegal up the River Erne basin, birthplace of 1795 Monongah tomahawk-right pioneer Henry P. Leeper (c. 1770–1822).',
-    keywords: ['cavan', 'drumbullion', 'killeshandra', 'killashandra', 'drumconlester', 'corradarren', 'kilkannan', 'donegal', 'ulster', 'ireland'],
+      'Free-soil southern Ohio farmsteads settled after 1804 by North Carolina Quakers Edom Ratcliff Sr. & Jr., Berkeley Co. pioneer John C. Pitzer, Union soldier Pvt. John Andrew Pittser (60th Ohio Inf.), and Samuel Thompson Shrack.',
+    keywords: ['highland co', 'clinton co., ohio', 'dodson twp', 'lynchburg', 'greene co., ohio', 'jamestown, greene', 'cincinnati', 'ross co', 'carroll co., ohio', 'delaware co., ohio', 'butler co., ohio', ', ohio'],
+  },
+  {
+    id: 'hub-kentucky',
+    label: 'Estill, Clark & Madison Co., Ky.',
+    regionSub: 'Bluegrass & Kentucky River Hills',
+    lat: 37.7626,
+    lng: -84.0868,
+    imageUrl: './docs/tree/wm-kentucky-river-palisades-clark-estill.jpg',
+    summary:
+      'Kentucky River palisades and mountain hollows of Union Andersonville survivor Pvt. John B. Kimbrell (14th Ky. Inf.), Tempa Curtis, Ulysses Grant Kimbrell, Martin Van Buren Howard, Mary Elizabeth Fritts, and early Coy pioneers.',
+    keywords: ['estill', 'powell co', 'clay city', 'clark co., ky', 'madison co., ky', 'garrard', 'kentucky', ', ky.'],
+  },
+  {
+    id: 'hub-west-virginia',
+    label: 'Monongah, Fairmont & Preston Co.',
+    regionSub: 'Marion, Monongalia, Preston, Harrison & Berkeley Co., W.Va.',
+    lat: 39.4851,
+    lng: -80.1426,
+    imageUrl: './docs/tree/wm-monongahela-river-fairmont-bridge-wv.jpg',
+    summary:
+      'Monongahela and Cheat River ridges of County Donegal tomahawk-right settler Henry P. Leeper (1795), Squire Edward Hartley, Union Capt. Samuel Holt (17th W.Va. Inf.), frontier ranger Capt. Nathaniel Cochran, Rev. William Stutler, Pvt. Peter Miller, and John C. Pitzer.',
+    keywords: ['preston co', 'masontown', 'newburg', 'marion co., w.va', 'marion co., va', 'monongah', 'fairmont', 'monongalia', 'harrison co., va', 'berkeley co', 'w.va', 'west virginia'],
+  },
+  {
+    id: 'hub-maryland-va',
+    label: 'Maryland & Tidewater Virginia',
+    regionSub: 'Prince George’s & Montgomery Co., Md. · Jamestown & Petersburg, Va.',
+    lat: 38.7985,
+    lng: -76.9682,
+    imageUrl: './docs/tree/jamestown-1607-church-tower.jpg',
+    summary:
+      'Potomac and Chesapeake settlements: Piscataway in Prince George’s & Montgomery Co., Maryland (Samuel Upton, Mary Ann Lanham, Pvt. William David Coy), Stephen Hopkins’s 1610–1614 Jamestown years, and the 1864 Petersburg Union siege lines.',
+    keywords: ['piscataway', "prince george's", 'prince george’s', 'montgomery co., md', 'baltimore', 'maryland', ', md.', 'jamestown, va', 'jamestown (1610', 'petersburg'],
+  },
+  {
+    id: 'hub-north-carolina',
+    label: 'Chatham & Dobbs Co., N.C.',
+    regionSub: 'North Carolina Quaker Piedmont',
+    lat: 35.7212,
+    lng: -79.2754,
+    imageUrl: './docs/tree/shenandoah-ridge-virginia.jpg',
+    summary:
+      'Chatham and Dobbs County Quaker clearings of Edom Ratcliff Sr. (1761–1823), Rachel Cashatt, and Edom Ratcliff Jr. prior to their 1804 anti-slavery Quaker migration north to free-state Highland County, Ohio.',
+    keywords: ['chatham co', 'dobbs co', 'north carolina', ', n.c.'],
+  },
+  {
+    id: 'hub-pennsylvania',
+    label: 'Bucks Co. & Pennsylvania',
+    regionSub: 'Buckingham Quaker MM, Philadelphia & Cumberland Valley, Pa.',
+    lat: 40.3368,
+    lng: -75.0596,
+    imageUrl: './docs/tree/shenandoah-ridge-virginia.jpg',
+    summary:
+      'Pennsylvania Quaker and German pioneer corridor: Buckingham Monthly Meeting in Solebury, Bucks County (Joseph Hartley Sr. & Elizabeth Wasson) and the Cumberland & Washington County wagon roads west.',
+    keywords: ['solebury', 'buckingham mm', 'bucks co', 'philadelphia', 'cumberland co., pa', 'washington co., pa', 'pennsylvania', ', pa.'],
+  },
+  {
+    id: 'hub-new-jersey',
+    label: 'Somerset Co., New Jersey',
+    regionSub: 'Pluckemin, Raritan, Bridgewater & Basking Ridge, N.J.',
+    lat: 40.6654,
+    lng: -74.6391,
+    imageUrl: './docs/tree/summary-art/cp-1777-pluckemin-artillery.jpg',
+    summary:
+      'Shared colonial valley where Dad’s Teeple/Dippel & Montanye ancestors (Pluckemin & Bridgewater) and Mom’s William Miller, British POW martyr Capt. Garrett Miller Sr., Pvt. Peter Miller, and Polly Meyers (Raritan & Basking Ridge) lived five miles apart.',
+    keywords: ['pluckemin', 'basking ridge', 'raritan', 'bridgewater', 'bedminster', 'somerset co., n.j', 'morristown', 'woodbury, n.j', 'new jersey', ', n.j.'],
+  },
+  {
+    id: 'hub-nyc-harlem',
+    label: 'New Amsterdam, Harlem & Brooklyn',
+    regionSub: 'Manhattan, Flatbush & Castle Garden, New York City',
+    lat: 40.758,
+    lng: -73.965,
+    imageUrl: './docs/tree/ai-castle-garden-packet-1851.jpg',
+    summary:
+      'Three centuries on Manhattan and Long Island: Dr. Johannes de la Montagne’s 1637 Vredendahl farm in New Harlem, Isaac & Johannes Vermilye, Theunis Idens Van Huyse in Bloomingdale & Flatbush, and the 1849–1851 Castle Garden landings of the Cavan Hicks brothers.',
+    keywords: ['new amsterdam', 'new harlem', 'harlem', 'vredendahl', 'bloomingdale', 'manhattan', 'flatbush', 'new utrecht', 'kings co', 'brooklyn', 'castle garden', 'new york harbor', 'orange co., n.y', 'goshen, orange'],
   },
   {
     id: 'hub-herkimer',
-    label: 'Salisbury & Mohawk Valley',
-    regionSub: 'Herkimer, Fulton & Montgomery Co., New York',
+    label: 'Salisbury, Mohawk Valley & Albany',
+    regionSub: 'Herkimer, Fulton, Montgomery, Schoharie & Fort Orange, N.Y.',
     lat: 43.1412,
     lng: -74.7925,
     imageUrl: './docs/tree/ai-salisbury-center-1889.jpg',
     summary:
-      'Adirondack foothill and Mohawk River settlements of Salisbury Center, Oppenheim, Stratford, German Flatts, Fonda, and Sloansville — uniting Cavan Hicks immigrants with Bliss, Dockstader, and Teeple pioneers.',
-    keywords: ['salisbury', 'herkimer', 'oppenheim', 'stratford, fulton', 'german flatts', 'fonda', 'sloansville', 'schoharie', 'little falls', 'wanakena'],
+      'Adirondack foothill, Mohawk, and Hudson settlements of Salisbury Center, Stratford, Norway, Oppenheim, German Flatts, Fonda, Sloansville, and Fort Orange (Albany) — uniting Cavan Hicks immigrants with Bliss, Dockstader, Teeple, and de la Montagne pioneers.',
+    keywords: ['salisbury', 'herkimer', 'oppenheim', 'stratford, fulton', 'emmonsburg', 'norway, herkimer', 'town of norway', 'german flatts', 'fonda', 'sloansville', 'schoharie', 'little falls', 'fairfield, herkimer', 'fort orange', 'albany'],
+  },
+  {
+    id: 'hub-wanakena',
+    label: 'Wanakena & Northern Adirondacks',
+    regionSub: 'Cranberry Lake & Oswegatchie River, St. Lawrence Co., N.Y.',
+    lat: 44.1389,
+    lng: -74.9183,
+    imageUrl: './docs/tree/wanakena-footbridge-adirondacks.jpg',
+    summary:
+      'Northern Adirondack pine woods along the Oswegatchie River and Cranberry Lake at Wanakena — Bob and Sarah Hicks’s cherished annual summer family camp eighty miles north of old Salisbury Center.',
+    keywords: ['wanakena', 'cranberry lake', 'st. lawrence co'],
   },
   {
     id: 'hub-syracuse',
-    label: 'Syracuse & Truxton',
-    regionSub: 'Onondaga & Cortland Co., New York',
+    label: 'Syracuse, Truxton & Erie Canal',
+    regionSub: 'Onondaga, Cortland, Wayne & Allegany Co., New York',
     lat: 43.0481,
     lng: -76.1474,
     imageUrl: './docs/tree/syracuse-clinton-square.jpg',
     summary:
-      'Erie Canal and Salt City home of Seward & Abbie (Teeple) Hicks, Dr. Charles R. Hicks, and the Muller, Spencer, Jutton, Call, Buell, and Bosworth families of Syracuse and Truxton.',
-    keywords: ['syracuse', 'onondaga', 'truxton', 'cortland', 'dewitt', 'fabius'],
+      'Salt City, Erie Canal, and central/western NY hills of Seward & Abbie (Teeple) Hicks, Dr. Charles R. & Ruth (Muller) Hicks (221 McLennan Ave. & Syracuse University), and the Call, Buell, Bosworth, Spencer, and Jutton lines in Truxton, Lyons, and Rushford.',
+    keywords: ['syracuse', 'onondaga', 'truxton', 'cortland', 'dewitt', 'fabius', 'lyons', 'wayne co', 'rushford', 'allegany co'],
   },
   {
     id: 'hub-plymouth',
     label: 'Plymouth & Cape Cod',
-    regionSub: 'Plymouth, Eastham, Duxbury & Barnstable, Mass.',
+    regionSub: 'Plymouth, Duxbury, Eastham, Middleborough & Barnstable, Mass.',
     lat: 41.9584,
     lng: -70.6673,
     imageUrl: './docs/tree/mayflower-harbor-1882.jpg',
     summary:
-      '1620 harbor of our ten Mayflower passengers — Bradford, Howland, Tilley, Cooke, Hopkins, and Rogers — and the Cape Cod & South Shore towns of Eastham, Middleborough, Plympton, Hingham, and Barnstable.',
-    keywords: ['plymouth', 'mayflower', 'eastham', 'barnstable', 'middleborough', 'plympton', 'halifax', 'duxbury', 'hingham', 'scituate', 'rochester, mass', 'charlestown', 'malden', 'braintree', 'colrain'],
+      '1620 harbor of all ten Mayflower passengers — Bradford, Howland, Tilley (3), Cooke, Hopkins (2), and Rogers (2) — and the Cape Cod & Plymouth Colony towns of Eastham, Barnstable, Middleborough, Plympton, Halifax, Duxbury, and Rochester.',
+    keywords: ['plymouth', 'mayflower', 'eastham', 'cape cod', 'provincetown', 'barnstable', 'middleborough', 'plympton', 'halifax', 'duxbury', 'rocky nook', 'scituate', 'rochester, mass'],
+  },
+  {
+    id: 'hub-boston-bay',
+    label: 'Boston, Hingham, Salem & Weymouth',
+    regionSub: 'Massachusetts Bay & North Shore',
+    lat: 42.345,
+    lng: -70.985,
+    imageUrl: './docs/tree/summary-art/cp-1648-hingham-ship-church.jpg',
+    summary:
+      'Massachusetts Bay settlements surrounding Boston Harbor: Hingham Old Ship Parish (Rev. Peter Hobart & William Ripley), Weymouth & Dorchester (Thomas & Welthian Richards, Thomas Bliss), Charlestown & Malden (Call & Blodgett), and Salem Village & Chelmsford (Samuel Abbe & Edward Spalding).',
+    keywords: ['boston', 'dorchester', 'weymouth', 'hingham', 'charlestown', 'malden', 'woburn', 'cambridge, mass', 'braintree', 'mount wollaston', 'salem', 'wenham', 'ipswich', 'chelmsford'],
   },
   {
     id: 'hub-rehoboth',
-    label: 'Rehoboth & Swansea',
-    regionSub: 'Bristol Co., Massachusetts',
+    label: 'Rehoboth, Swansea & Attleborough',
+    regionSub: 'Bristol Co., Massachusetts & Rhode Island Border',
     lat: 41.8404,
     lng: -71.2495,
     imageUrl: './docs/tree/king-philips-war-1675.jpg',
     summary:
-      '1643 Seekonk ring-town founded by blacksmith Thomas Bliss, Richard Bowen, and Richard Bullock, and defended through the 1675–76 burning of Swansea and Rehoboth by the Bliss, Bosworth, Ormsbee, and Kendrick families.',
-    keywords: ['rehoboth', 'swansea', 'attleboro', 'lanesborough', 'cheshire'],
+      '1643 Seekonk ring-town co-founded by blacksmith Thomas Bliss, Richard Bowen, and Richard Bullock; frontier Swansea (where Elizabeth Tilley Howland died in 1687); and Attleborough (where Drummer Abial Dunham marched on April 19, 1775).',
+    keywords: ['rehoboth', 'swansea', 'attleborough', 'attleboro', 'norton, bristol', 'rhode island'],
+  },
+  {
+    id: 'hub-pioneer-valley-vt',
+    label: 'Springfield, Colrain, Berkshires & Vt.',
+    regionSub: 'Western Massachusetts & Green Mountains, Vermont',
+    lat: 42.58,
+    lng: -72.72,
+    imageUrl: './docs/tree/colrain-franklin-county-ma.jpg',
+    summary:
+      'Connecticut River and western hill towns: Longmeadow & Springfield (Quartermaster George Colton), Colrain (Pvt. Stoddard Totman, Joel Call Sr., Abial Dunham Jr.), Cheshire in the Berkshires (Jacob Bliss’s "freedom job"), and Woodstock/Bridgewater, Vermont (Pvt. John Bosworth).',
+    keywords: ['longmeadow', 'springfield', 'colrain', 'lanesborough', 'lanesboro', 'cheshire', 'berkshire', 'oxford, mass', 'oxford, worcester', 'woodstock, vt', 'bridgewater, vt', 'vermont'],
   },
   {
     id: 'hub-connecticut',
-    label: 'Windsor, Killingworth & Windham',
+    label: 'Windsor, Killingworth, Windham & Fairfield',
     regionSub: 'Connecticut Colony',
-    lat: 41.7104,
-    lng: -72.2052,
-    imageUrl: './docs/tree/pilgrims-going-to-church.jpg',
+    lat: 41.68,
+    lng: -72.45,
+    imageUrl: './docs/tree/windsor-connecticut-colonial.jpg',
     summary:
-      'Connecticut River and eastern upland towns settled by master joiner William Buell, Deputy Edward Griswold, Deacon Thomas Bingham, Hannah (Bradford) Ripley, Capt. John Blodgett, and Capt. Najah Bennett.',
-    keywords: ['windsor', 'killingworth', 'windham', 'norwich', 'stafford', 'somers', 'saybrook', 'weston', 'easton', 'stratford, conn', 'woodstock'],
+      'Four corners of colonial Connecticut: Windsor & Killingworth (master joiner William Buell, Deputy Edward Griswold, and the William Stevens 7th-cousin bridge), Windham & Stafford (physician Hannah Bradford Ripley, Joshua Ripley, Deacon Thomas Bingham, Samuel Abbe, Capt. John Blodgett), and Fairfield/Weston (Capt. Najah Bennett).',
+    keywords: ['windsor', 'killingworth', 'kenilworth', 'windham', 'norwich', 'stafford', 'somers, conn', 'saybrook', 'guilford', 'new haven, conn', 'weston', 'easton', 'stratfield', 'stratford, conn', 'fairfield co'],
   },
   {
-    id: 'hub-wv-ky',
-    label: 'Appalachia & Bluegrass',
-    regionSub: 'Preston & Marion Co., W.Va. · Estill & Powell Co., Ky.',
-    lat: 38.925,
-    lng: -80.045,
-    imageUrl: './docs/tree/shenandoah-ridge-virginia.jpg',
+    id: 'hub-mo-rhineland',
+    label: 'Missouri Rhineland (Franklin & Warren Co.)',
+    regionSub: 'Washington, New Haven, Pinckney, Holstein & Marthasville, Mo.',
+    lat: 38.63,
+    lng: -91.18,
+    imageUrl: './docs/tree/wm-new-haven-missouri-river.jpg',
     summary:
-      'Allegheny ridges and Kentucky river valleys of Union Capt. Samuel Holt (17th W.Va. Inf.), Andersonville survivor Pvt. John B. Kimbrell (14th Ky. Inf.), the McGee & Fortney pioneers, and tomahawk-right settler Henry P. Leeper.',
-    keywords: ['preston', 'marion co', 'monongalia', 'w.va', 'west virginia', 'estill', 'powell co', 'clark co., ky', 'kentucky', 'highland co., ohio', 'greene co., ohio'],
+      '1833–1849 German Evangelical settlements on opposite limestone bluffs of the lower Missouri River: Pvt. Christian Heinrich & Louise (Keisker) Gerding in Boeuf Twp./New Haven (Franklin Co.) and the Biesemeier, Schroer, and Dieckmann pioneers in Pinckney, Holstein, Marthasville, and Warrenton (Warren Co.).',
+    keywords: ['boeuf', 'new haven, franklin', 'new haven, mo', 'washington, franklin', 'franklin co., mo', 'pinckney', 'holstein', 'marthasville', 'warrenton', 'elkhorn', 'warren co., mo', 'new orleans'],
   },
   {
-    id: 'hub-missouri',
-    label: 'Boonville & Kansas City',
-    regionSub: 'Cooper, Warren & Jackson Co., Missouri',
+    id: 'hub-boonville-mizzou',
+    label: 'Boonville, New Franklin & Mizzou',
+    regionSub: 'Cooper, Howard & Boone Co., Central Missouri',
     lat: 38.9736,
-    lng: -92.7432,
+    lng: -92.64,
     imageUrl: './docs/tree/boonville-missouri-river.jpg',
     summary:
-      'Missouri River bluffs settled after 1848 by Westphalian immigrants Heinrich Gerding, Friedrich Biesemeyer, and the Schroer & Keisker families — today home to Ryan & Kelly (Hicks) Gerding and sons Jack, Kyle, and Nick.',
-    keywords: ['boonville', 'cooper co', 'new franklin', 'warren co., mo', 'lee’s summit', 'kansas city', 'columbia', 'mizzou', 'bates co., mo'],
+      'Central Missouri Katy Trail & Boonslick heartland: New Franklin & Immanuel Evangelical Church (John Rudolph & Emma Dickmann Gerding; Simon & Ottilie Schroer Biesemeyer), Boonville (WWII Navy veteran Leroy & Carrie Gerding), Lake of the Ozarks, and Mizzou’s Francis Quadrangle in Columbia (where Kelly Hicks and Ryan Gerding met).',
+    keywords: ['boonville', 'cooper co', 'new franklin', 'howard co., mo', 'fayette, mo', 'columbia, mo', 'mizzou', 'boone co., mo', 'ozarks'],
+  },
+  {
+    id: 'hub-kc-lees-summit',
+    label: 'Lee’s Summit, Raytown & St. Joseph',
+    regionSub: 'Jackson & Buchanan Co., Western Missouri (& Neb.)',
+    lat: 38.96,
+    lng: -94.42,
+    imageUrl: './docs/tree/wm-lees-summit-historic-downtown.jpg',
+    summary:
+      'Western Missouri communities: Raytown (Merle & Mickey Woody, WWII Army veteran Ronald H. & W. Louise Woody, early home of Mike & Linda Woody Gerding), St. Joseph (Charles Henry Tiedt & Adria Harris), Sterling/David City, Nebraska (Cpl. Conrad Biesemeier), and Lee’s Summit (home of Mike & Linda Gerding and Ryan, Kelly, Jack, Kyle & Nick Gerding).',
+    keywords: ['lee’s summit', "lee's summit", 'raytown', 'kansas city', 'jackson co., mo', 'st. joseph', 'buchanan co', 'bates co., mo', 'nebraska', 'neb.'],
+  },
+  {
+    id: 'hub-cavan',
+    label: 'County Cavan, Ulster',
+    regionSub: 'Drumbullion, Drumconlester & Killashandra, Ireland',
+    lat: 54.0169,
+    lng: -7.5298,
+    imageUrl: './docs/tree/ai-drumbullion-cavan-1841.jpg',
+    summary:
+      'Dad’s Ulster drumlin and Erne lake homeland: Kilkannan (1707), Drumbullion Houses 22–25 (John Hix Snr., master cartmaker Richard & Ann Hix), Drumconlester (William Cassidy), and Killashandra Parish Church (March 15, 1849 marriage of Robert Hicks & Mary Anne Cassidy).',
+    keywords: ['cavan', 'drumbullion', 'killeshandra', 'killashandra', 'drumconlester', 'corradarren', 'kilkannan', 'belturbet'],
+  },
+  {
+    id: 'hub-donegal',
+    label: 'County Donegal, Ulster',
+    regionSub: 'Northwestern Ulster, Ireland (Mom’s Leeper Line)',
+    lat: 54.6542,
+    lng: -8.1096,
+    imageUrl: './docs/tree/cavan-belturbet-erne.jpg',
+    summary:
+      'Mom’s Ulster Irish homeland thirty-five miles down the River Erne corridor from County Cavan: c. 1770 birthplace of 5th-great-grandfather Henry P. Leeper before his crossing to New Jersey and 1795 tomahawk-right settlement at Monongah, West Virginia.',
+    keywords: ['donegal'],
   },
   {
     id: 'hub-england',
-    label: 'England',
-    regionSub: 'Yorkshire, Northamptonshire, Bedfordshire & Warwickshire',
+    label: 'England & South Wales',
+    regionSub: 'Yorkshire, Northamptonshire, Bedfordshire, Warwickshire, Somerset & Gower',
     lat: 52.3555,
     lng: -1.1743,
     imageUrl: './docs/tree/austerfield-st-helena-church.jpg',
     summary:
-      'English market towns and stone parish fonts of Austerfield (Bradford & Hanson), Henlow (Tilley & Hurst), Fenstanton (Howland), Daventry & Watford (Bliss & Rogers), Earl Shilton (Puffer), and Honington (Spencer & Hyatt).',
-    keywords: ['england', 'yorkshire', 'austerfield', 'northamptonshire', 'daventry', 'watford', 'preston parva', 'bedfordshire', 'henlow', 'huntingdonshire', 'fenstanton', 'hampshire', 'hursley', 'clatford', 'warwickshire', 'honington', 'brailes', 'sussex', 'shipley', 'somerset', 'leicestershire', 'kent'],
+      'English and Welsh ancestral parishes: Austerfield & Scrooby (Bradford & Robinson), Henlow & Fenstanton (Tilley, Hurst & Howland), Daventry & Watford (Bliss & Rogers), Honington (Spencer, Hyatt & Griswold), Wrington (Carpenter), Shipley (Jutton), East Anglia (Hobart, Ripley, Blodgett, Call), and Gower, Wales (Richard Bowen).',
+    keywords: ['england', 'yorkshire', 'austerfield', 'nottinghamshire', 'scrooby', 'sturton', 'northamptonshire', 'daventry', 'watford', 'preston parva', 'bedfordshire', 'henlow', 'huntingdonshire', 'fenstanton', 'chesterton', 'hampshire', 'hursley', 'clatford', 'warwickshire', 'honington', 'brailes', 'sussex', 'shipley', 'somerset, england', 'wrington', 'pitminster', 'leicestershire', 'earl shilton', 'suffolk', 'norfolk', 'kent', 'wales', 'glamorgan'],
   },
   {
-    id: 'hub-continent',
-    label: 'Leiden, Lille & Rhineland',
-    regionSub: 'The Netherlands, French Flanders & Westphalia',
-    lat: 52.1575,
-    lng: 4.4876,
+    id: 'hub-netherlands-france',
+    label: 'Leiden, Flanders & Huguenot France',
+    regionSub: 'The Netherlands · Walloon Lille & Avesnes · Sedan & Saintes, France',
+    lat: 50.95,
+    lng: 3.45,
     imageUrl: './docs/tree/leiden-pieterskerk.jpg',
     summary:
-      'Continental European roots: Leiden’s Pieterskerk refugee sanctuary (1609–1620), Walloon Lille (Jacques le Mahieu), Krefeld on the Rhine (Peter D. Muller Sr.), the Palatinate (Dippel & Dockstader), and Westphalia (Gerding & Biesemeyer).',
-    keywords: ['leiden', 'holland', 'netherlands', 'delfshaven', 'lille', 'walloon', 'flanders', 'westphalia', 'prussia', 'germany', 'krefeld', 'crefelt', 'palatine'],
+      'Refugee cities of Reformed Europe: Leiden’s Pieterskerk & Delfshaven (1609–1620 Pilgrim congregation & Leiden University), Walloon Lille & Avesnes-sur-Helpe (Hester Mahieu & Jessé de Forest), and French Huguenot Sedan & Saintes (Marie du Cloux & Dr. Johannes Mousnier de la Montagne).',
+    keywords: ['leiden', 'holland', 'netherlands', 'delfshaven', 'lille', 'avesnes', 'montcornet', 'walloon', 'flanders', 'sedan', 'saintes', 'france', 'guiana'],
+  },
+  {
+    id: 'hub-germany',
+    label: 'Westphalia, Lippe & Rhineland',
+    regionSub: 'Hille, Minden, Extertal (Lippe-Detmold), Krefeld, Palatinate & Württemberg',
+    lat: 51.85,
+    lng: 8.55,
+    imageUrl: './docs/tree/wm-hille-westphalia-windmill-farm.jpg',
+    summary:
+      'German ancestral homelands: Hille & Minden-Ravensberg (Gerding, Stelze, Dieckmann, Keisker, Schroer), Hummerbruch & Extertal in Lippe-Detmold (Biesemeier), Krefeld on the Rhine (Peter D. Muller Sr.), the Palatinate & Westerwald (Dippel/Teeple & Dockstader), and Tailfingen, Württemberg (Bitzer/Pitzer).',
+    keywords: ['westphalia', 'hille', 'minden', 'lippe', 'detmold', 'extertal', 'hummerbruch', 'kleekamp', 'ladbergen', 'prussia', 'germany', 'krefeld', 'crefelt', 'palatine', 'palatinate', 'westerwald', 'württemberg', 'wurttemberg', 'bremen'],
   },
 ]
 
@@ -1818,10 +1984,18 @@ export function WarmPlacesAtlasView({
     const primaryWorldLabelIds = new Set([
       'hub-lafayette',
       'hub-cavan',
+      'hub-donegal',
       'hub-herkimer',
+      'hub-nyc-harlem',
+      'hub-new-jersey',
       'hub-plymouth',
-      'hub-missouri',
+      'hub-west-virginia',
+      'hub-kentucky',
+      'hub-boonville-mizzou',
+      'hub-kc-lees-summit',
       'hub-england',
+      'hub-netherlands-france',
+      'hub-germany',
     ])
 
     group.clearLayers()
@@ -2048,8 +2222,14 @@ export function CohesiveSummaryView({
   const [activeChapterId, setActiveChapterId] = useState<string>(
     COHESIVE_STORY_CHAPTERS[0]?.id ?? 'chapter-1'
   )
+  const [openNoteId, setOpenNoteId] = useState<number | null>(null)
   const [downloadOpen, setDownloadOpen] = useState(false)
   const scrollWrapRef = useRef<HTMLDivElement | null>(null)
+
+  const footnoteById = useMemo(
+    () => new Map(COHESIVE_STORY_FOOTNOTES.map((n) => [n.id, n])),
+    []
+  )
 
   const handleScroll = useCallback(() => {
     const wrap = scrollWrapRef.current
@@ -2076,6 +2256,27 @@ export function CohesiveSummaryView({
   const renderSegment = (seg: StorySegment, idx: number) => {
     if (seg.kind === 'text') return <span key={idx}>{seg.value}</span>
     if (seg.kind === 'em') return <em key={idx}>{seg.value}</em>
+    if (seg.kind === 'note') {
+      const note = footnoteById.get(seg.noteId)
+      const isOpen = openNoteId === seg.noteId
+      return (
+        <span key={idx} id={`fn-ref-${seg.noteId}`} className="utv-fn-wrap">
+          <button
+            type="button"
+            className={`utv-fn-trigger ${isOpen ? 'is-open' : ''}`}
+            onClick={(e) => {
+              e.stopPropagation()
+              setOpenNoteId((cur) => (cur === seg.noteId ? null : seg.noteId))
+            }}
+            title={note ? `${note.term}: ${note.explanation}` : 'Read historical note'}
+            aria-expanded={isOpen}
+          >
+            <span>{seg.term}</span>
+            <sup className="utv-fn-sup">{seg.noteId}</sup>
+          </button>
+        </span>
+      )
+    }
     const exists = Boolean(PEOPLE_MAP[seg.personId])
     if (!exists) return <span key={idx}>{seg.label}</span>
     return (
@@ -2184,20 +2385,87 @@ export function CohesiveSummaryView({
               )}
 
               <div className="utv-book-prose">
-                {ch.blocks.map((blk, bIdx) =>
-                  blk.type === 'paragraph' ? (
-                    <p key={bIdx}>{blk.segments.map(renderSegment)}</p>
-                  ) : (
-                    <blockquote key={bIdx} className="utv-book-quote">
-                      <p>{blk.segments.map(renderSegment)}</p>
-                      {blk.citation && <cite>{blk.citation}</cite>}
-                    </blockquote>
+                {ch.blocks.map((blk, bIdx) => {
+                  const blockNotes = blk.segments
+                    .filter((s): s is Extract<StorySegment, { kind: 'note' }> => s.kind === 'note')
+                    .map((s) => footnoteById.get(s.noteId))
+                    .filter((n): n is NonNullable<typeof n> => Boolean(n))
+                  const activeNoteInBlock = blockNotes.find((n) => n.id === openNoteId)
+
+                  return (
+                    <div key={bIdx} className="utv-book-block-wrap">
+                      {blk.type === 'paragraph' ? (
+                        <p>{blk.segments.map(renderSegment)}</p>
+                      ) : (
+                        <blockquote className="utv-book-quote">
+                          <p>{blk.segments.map(renderSegment)}</p>
+                          {blk.citation && <cite>{blk.citation}</cite>}
+                        </blockquote>
+                      )}
+                      {activeNoteInBlock && (
+                        <aside
+                          className="utv-fn-inline-card"
+                          role="note"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <div className="utv-fn-card-head">
+                            <span className="utv-fn-badge">Note {activeNoteInBlock.id}</span>
+                            <strong className="utv-fn-card-term">{activeNoteInBlock.term}</strong>
+                            <span className="utv-fn-card-ch">{activeNoteInBlock.chapterLabel}</span>
+                            <button
+                              type="button"
+                              className="utv-fn-close"
+                              onClick={() => setOpenNoteId(null)}
+                              aria-label="Close footnote"
+                            >
+                              ✕
+                            </button>
+                          </div>
+                          <p className="utv-fn-card-body">{activeNoteInBlock.explanation}</p>
+                        </aside>
+                      )}
+                    </div>
                   )
-                )}
+                })}
               </div>
             </section>
           )
         })}
+
+        {/* Numbered Historical Footnotes & Archaic Terms Glossary (1–22) */}
+        <section className="utv-fn-endnotes" aria-label="Historical footnotes">
+          <div className="utv-book-chapter-rule" />
+          <div className="utv-book-kicker">Historical Terms &amp; Explanations</div>
+          <h3 className="utv-book-chapter-title" style={{ fontSize: 24, marginBottom: 18 }}>
+            Footnotes to the Chronicle
+          </h3>
+          <ol className="utv-fn-list">
+            {COHESIVE_STORY_FOOTNOTES.map((note) => (
+              <li key={note.id} id={`fn-end-${note.id}`} className="utv-fn-item">
+                <div className="utv-fn-item-head">
+                  <span className="utv-fn-num">{note.id}.</span>
+                  <strong>{note.term}</strong>
+                  <span className="utv-fn-item-ch">({note.chapterLabel})</span>
+                  <button
+                    type="button"
+                    className="utv-fn-back"
+                    onClick={() => {
+                      setOpenNoteId(note.id)
+                      document.getElementById(`fn-ref-${note.id}`)?.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'center',
+                      })
+                    }}
+                    title="Jump back to this passage in the story"
+                  >
+                    ↩ Back to text
+                  </button>
+                </div>
+                <p className="utv-fn-item-p">{note.explanation}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
 
         {/* Quiet Archival Colophon: Evidentiary Rules, Free Repositories & Master GEDCOM */}
         <footer className="utv-book-colophon">
