@@ -5683,11 +5683,15 @@
   color: #EAE6DD;
   display: flex;
   flex-direction: column;
-  padding: 18px 24px 22px;
+  padding: max(18px, calc(env(safe-area-inset-top, 0px) + 10px)) 24px max(22px, calc(env(safe-area-inset-bottom, 0px) + 14px));
   font-family: 'Libre Franklin', sans-serif;
+  overflow: hidden;
 }
 
 .utv-mlb-topbar {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -5727,13 +5731,6 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) 365px;
   gap: 24px;
-}
-
-@media (max-width: 960px) {
-  .utv-mlb-grid {
-    grid-template-columns: 1fr;
-    overflow-y: auto;
-  }
 }
 
 .utv-mlb-stage {
@@ -5912,6 +5909,71 @@
   font-size: 12.5px;
   line-height: 1.58;
   color: #D7D1C6;
+}
+
+@media (max-width: 960px) {
+  .utv-mlb-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 12px;
+  }
+
+  .utv-mlb-stage {
+    flex: 0 0 auto;
+    min-height: auto;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 16px;
+    padding: 10px 10px 10px;
+  }
+
+  .utv-mlb-canvas {
+    flex: 0 0 auto;
+    height: min(40dvh, 330px);
+    min-height: 210px;
+    max-height: 40dvh;
+    padding: 4px 40px;
+  }
+
+  .utv-mlb-nav {
+    top: calc(50% - 16px);
+    background: rgba(18, 18, 16, 0.82);
+    border-color: rgba(255, 255, 255, 0.24);
+  }
+
+  .utv-mlb-nav.is-prev {
+    left: 8px;
+  }
+
+  .utv-mlb-nav.is-next {
+    right: 8px;
+  }
+
+  .utv-mlb-footer {
+    padding-top: 8px;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* Avoid duplicating the 4-line title & citation right above the provenance card on stacked screens */
+  .utv-mlb-caption-block .utv-mlb-italic-title,
+  .utv-mlb-caption-block .utv-mlb-subcite {
+    display: none;
+  }
+
+  .utv-mlb-caption-block {
+    text-align: left;
+  }
+
+  .utv-mlb-sidebar {
+    flex: 0 0 auto;
+    overflow: visible;
+  }
 }
 
 /* ------------------------------------------------------------------------- */
@@ -7882,19 +7944,57 @@
     width: 100%;
   }
 
-  /* Mobile Fullscreen Museum Lightbox */
+  /* Single-row horizontal touch-scroll filter bar on Artifacts mobile */
+  .utv-filter-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    width: 100%;
+    padding-bottom: 2px;
+  }
+
+  .utv-filter-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .utv-chip {
+    flex-shrink: 0;
+  }
+
+  /* Mobile Fullscreen Museum Lightbox (safe-area aware for iOS PWA / Dynamic Island) */
   .utv-museum-lightbox {
-    padding: 12px 12px calc(14px + env(safe-area-inset-bottom, 0px));
+    padding: calc(env(safe-area-inset-top, 0px) + 12px) 14px calc(env(safe-area-inset-bottom, 0px) + 14px);
+  }
+
+  .utv-mlb-topbar {
+    padding-bottom: 9px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .utv-mlb-circle-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.22);
   }
 
   .utv-mlb-canvas {
-    min-height: 38dvh;
-    max-height: 46dvh;
-    padding: 8px 34px;
+    height: min(38dvh, 300px);
+    min-height: 195px;
+    max-height: 38dvh;
+    padding: 4px 42px;
   }
 
   .utv-mlb-sidebar {
-    padding: 15px;
+    padding: 16px;
+  }
+
+  .utv-mlb-side-title {
+    font-size: 20px;
+    line-height: 1.24;
   }
 }
 
