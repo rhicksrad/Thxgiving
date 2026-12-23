@@ -9,11 +9,29 @@ export interface StoryBlock {
   citation?: string // optional subtle citation under a recordQuote
 }
 
+export interface CohesiveIllustration {
+  docId: string
+  plateLabel: string
+  imageUrl: string
+  alt: string
+  caption: string
+}
+
 export interface CohesiveChapter {
   id: string
   kicker: string // e.g. "Chapter 1 · 1562–1621"
   title: string  // e.g. "Ten passengers on the Mayflower"
+  illustration?: CohesiveIllustration
   blocks: StoryBlock[]
+}
+
+export const COHESIVE_STORY_FRONTISPIECE: CohesiveIllustration = {
+  docId: 'doc-summary-art-frontispiece',
+  plateLabel: 'Frontispiece · 1562–2026',
+  imageUrl: './docs/tree/summary-art/frontispiece-convergence.jpg',
+  alt: 'Editorial copperplate etching and watercolor triptych tracing the Mayflower crossing, the Rehoboth blacksmith forge, the Salisbury Center covered bridge, and the Wabash River sycamores in Indiana.',
+  caption:
+    'Four centuries on one stream: Atlantic square-riggers of 1620, the Bliss riverside smithy at Rehoboth, Salisbury Center’s 1875 covered bridge over Spruce Creek, and autumn sycamores along the Wabash in Lafayette.',
 }
 
 const t = (value: string): StorySegment => ({ kind: 'text', value })
@@ -36,6 +54,14 @@ export const COHESIVE_STORY_CHAPTERS: CohesiveChapter[] = [
     id: 'chapter-1',
     kicker: 'Chapter 1 · 1562–1621',
     title: 'Ten passengers on the Mayflower',
+    illustration: {
+      docId: 'doc-summary-art-ch1',
+      plateLabel: 'Plate I · North Atlantic, Autumn 1620',
+      imageUrl: './docs/tree/summary-art/ch1-mayflower-1620.jpg',
+      alt: 'Etching and watercolor illustration of twenty-eight-year-old John Howland clinging to trailing topsail halyards aboard the storm-tossed Mayflower in a mid-Atlantic gale.',
+      caption:
+        'Mid-ocean aboard the Mayflower, autumn 1620: twenty-eight-year-old John Howland catches the trailing topsail halyards in a North Atlantic gale before signing the November 11 Compact alongside five fellow direct grandfathers.',
+    },
     blocks: [
       para(
         t('In the middle years of Queen Elizabeth’s reign, along the limestone ridge of western Northamptonshire just south of Daventry, '),
@@ -143,6 +169,14 @@ export const COHESIVE_STORY_CHAPTERS: CohesiveChapter[] = [
     id: 'chapter-2',
     kicker: 'Chapter 2 · 1638–1783',
     title: 'Forges in Rehoboth and the drum at Lexington',
+    illustration: {
+      docId: 'doc-summary-art-ch2',
+      plateLabel: 'Plate II · Rehoboth & Attleborough, 1643–1775',
+      imageUrl: './docs/tree/summary-art/ch2-rehoboth-lexington.jpg',
+      alt: 'Etching and watercolor diptych showing the glowing colonial Bliss blacksmith hearth beside the Seekonk River opening onto an April 1775 stone-walled Massachusetts lane where Drummer Abial Dunham marches.',
+      caption:
+        'Five generations of Bliss hammers beside the Seekonk River in Rehoboth (left), and Attleborough drummer Abial Dunham answering the Lexington alarm along the Boston road on April 19, 1775 (right).',
+    },
     blocks: [
       para(
         t('Seventeen years after that first Plymouth spring, '),
@@ -262,6 +296,14 @@ export const COHESIVE_STORY_CHAPTERS: CohesiveChapter[] = [
     id: 'chapter-3',
     kicker: 'Chapter 3 · 1760–1889',
     title: 'The cartmaker of Drumbullion and two packets from Liverpool',
+    illustration: {
+      docId: 'doc-summary-art-ch3',
+      plateLabel: 'Plate III · County Cavan to Spruce Creek, 1841–1889',
+      imageUrl: './docs/tree/summary-art/ch3-drumbullion-salisbury.jpg',
+      alt: 'Etching and watercolor panorama joining Richard Hix’s stone cartmaker cottage in Drumbullion, County Cavan, and Liverpool packet ships at sea with the 1875 Salisbury Center covered bridge and general store in Herkimer County, New York.',
+      caption:
+        'From master cartmaker Richard Hix’s House 23 workshop on the drumlins of Killashandra, County Cavan, and the Liverpool packets Kate Hunter (1849) and President (1851) to Salisbury Center’s 1875 covered bridge and Robert H. Hicks’s village store.',
+    },
     blocks: [
       para(
         t('Across the Atlantic during those same decades, an Ulster tenant farmer born around 1760 named '),
@@ -388,6 +430,14 @@ export const COHESIVE_STORY_CHAPTERS: CohesiveChapter[] = [
     id: 'chapter-4',
     kicker: 'Chapter 4 · 1833–1930',
     title: 'Up the Missouri River, ten Union banners, and the Indiana prairies',
+    illustration: {
+      docId: 'doc-summary-art-ch4',
+      plateLabel: 'Plate IV · The Missouri Rhineland & Wabash Prairie, 1848–1920',
+      imageUrl: './docs/tree/summary-art/ch4-missouri-union.jpg',
+      alt: 'Etching and watercolor panorama of a sidewheel steamer passing the limestone bluffs of the Missouri River, Union cavalry and infantry marching under Stars-and-Stripes banners, and autumn Indiana farmsteads.',
+      caption:
+        'Steaming past the limestone bluffs of Franklin and Warren Counties, Missouri (1848), eleven ancestors marching exclusively under Union blue across New York, Indiana, Ohio, Kentucky, West Virginia, and Missouri (1861–1865), and the Wingate and Hillsboro farmsteads of west-central Indiana.',
+    },
     blocks: [
       para(
         t('In the winter of 1848—the same revolutionary year that turned the Cavan brothers toward Liverpool—twenty-year-old '),
@@ -540,6 +590,14 @@ export const COHESIVE_STORY_CHAPTERS: CohesiveChapter[] = [
     id: 'chapter-5',
     kicker: 'Chapter 5 · 1918–1953',
     title: '221 McLennan Avenue, a secret radar shell, and Tokyo Bay',
+    illustration: {
+      docId: 'doc-summary-art-ch5',
+      plateLabel: 'Plate V · Syracuse, Rochester & the Pacific Fleet, 1940–1948',
+      imageUrl: './docs/tree/summary-art/ch5-radar-pacific.jpg',
+      alt: 'Etching and watercolor illustration of Charles R. Hicks’s lamp-lit statistical notebooks and cutaway vacuum-tube Mark 53 VT proximity fuze nose cone beside U.S. Navy destroyers and Pacific anti-aircraft searchlights.',
+      caption:
+        'Mathematical acceptance-sampling notebooks and a cutaway miniature vacuum-tube Mark 53 VT radio-proximity fuze certified by Charles R. Hicks during World War II, defending Pacific waters sailed by Seaman Leroy Gerding and entered at Tokyo Bay by Les Kimbrell.',
+    },
     blocks: [
       para(
         t('Born beside Salisbury Center’s covered bridge in 1895, '),
@@ -621,6 +679,14 @@ export const COHESIVE_STORY_CHAPTERS: CohesiveChapter[] = [
     id: 'chapter-6',
     kicker: 'Chapter 6 · 1953–2026',
     title: 'Two workshops on the Wabash, and the road forward',
+    illustration: {
+      docId: 'doc-summary-art-ch6',
+      plateLabel: 'Plate VI · Lafayette, Boonville, Columbia & Wanakena, 1953–2026',
+      imageUrl: './docs/tree/summary-art/ch6-wabash-road-ahead.jpg',
+      alt: 'Etching and watercolor autumn panorama of the Wabash River valley linking Les Kimbrell’s USAC stopwatch and garage workbench, Purdue’s brick clocktower, the six Columns of Mizzou’s Francis Quadrangle, and Adirondack pines beside a Wanakena footbridge.',
+      caption:
+        'Across the Wabash and beyond: Les Kimbrell’s USAC timing stopwatch and garage workbench, Purdue’s brick tower, the six Columns on Francis Quadrangle at the University of Missouri where Kelly Hicks and Ryan Gerding met, and northern Adirondack pines at Wanakena.',
+    },
     blocks: [
       para(
         t('In the autumn of 1953, two workshops opened on opposite sides of the Wabash River with the same ethic of honest measurement. Moving into 1016 South 22nd Street in Lafayette with '),

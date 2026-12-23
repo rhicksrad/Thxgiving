@@ -343,6 +343,7 @@ export default function FamilyTree() {
             <CohesiveSummaryView
               surface={surface}
               onSelectPerson={openPersonCard}
+              onOpenDoc={setLightboxDocId}
             />
           )}
         </div>

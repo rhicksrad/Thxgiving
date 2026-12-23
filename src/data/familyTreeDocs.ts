@@ -1103,6 +1103,112 @@ export const ARCHIVAL_DOCS: ArchivalDoc[] = [
       'Exhaustive screening of all 807 HICKS records in NARA Collection CGIC (1820–1912) and CastleGarden.org (1849–1855) proves no combined Robert+Mary+Christopher family unit entered New York under Hicks: either Robert sailed ahead with brothers William and Samuel on the President (03/07/1851, with cursive "Robt." indexed as "Rich.", age 29, while brother Richard Jr. b. 1827 was only 24) and Mary Anne Cassidy + infant Christopher followed separately, or the young family entered northern New York via the unindexed St. Lawrence / Quebec timber packet route.',
     relatedPersonIds: ['robert-hicks-sr', 'william-hicks-salisbury', 'samuel-hicks', 'mary-cassidy', 'christopher-hicks'],
   },
+  // --- BESPOKE EDITORIAL ETCHING & WATERCOLOR PLATES FOR THE SUMMARY CHRONICLE ---
+  {
+    id: 'doc-summary-art-frontispiece',
+    title: 'Frontispiece: Four Centuries Converging on the Wabash (1562–2026)',
+    year: '1562–2026 · Folio Frontispiece',
+    era: 'modern',
+    mediaKind: 'artwork',
+    repository: 'Hicks & Gerding Family Archive · Commissioned Summary Chronicle Folio',
+    citation: 'Summary Chronicle Frontispiece Plate — Copperplate Ink & Watercolor Study on Rag Paper',
+    imageUrl: './docs/tree/summary-art/frontispiece-convergence.jpg',
+    summary:
+      'Panoramic editorial frontispiece uniting the 1620 North Atlantic crossing, the Rehoboth riverside blacksmith forge of Thomas and Jonathan Bliss, Salisbury Center’s 1875 covered bridge over Spruce Creek, and autumn sycamores along the Wabash River in Lafayette, Indiana.',
+    abstractNotes:
+      'Created as the opening frontispiece vignette for the six-chapter Summary chronicle ("The Hicks Family"), tracing sixteen generations from Elizabethan England, County Cavan, and Westphalia to Indiana and Missouri.',
+    relatedPersonIds: ['ryan-hicks', 'bob-hicks', 'sarah-kimbrell', 'gov-william-bradford', 'thomas-bliss-rehoboth', 'robert-h-hicks'],
+  },
+  {
+    id: 'doc-summary-art-ch1',
+    title: 'Plate I: John Howland and the Mayflower in Mid-Atlantic Gale (1620)',
+    year: 'Autumn 1620 · Chapter 1 Plate',
+    era: 'mayflower',
+    mediaKind: 'artwork',
+    repository: 'Hicks & Gerding Family Archive · Commissioned Summary Chronicle Folio',
+    citation: 'Summary Chronicle Chapter 1 Plate — After Gov. William Bradford, Of Plimoth Plantation, Book II',
+    imageUrl: './docs/tree/summary-art/ch1-mayflower-1620.jpg',
+    summary:
+      'Editorial etching and watercolor study depicting twenty-eight-year-old John Howland catching the trailing topsail halyards after being pitched overboard from the storm-tossed Mayflower in autumn 1620.',
+    abstractNotes:
+      'Accompanies Chapter 1 ("Ten passengers on the Mayflower"), honoring all ten direct Mayflower passengers in the tree: Gov. William Bradford, John Howland, Elizabeth Tilley, John & Joan (Hurst) Tilley, Francis Cooke, Stephen & Constance Hopkins, and Thomas & Joseph Rogers.',
+    relatedPersonIds: ['john-howland', 'elizabeth-tilley', 'gov-william-bradford', 'stephen-hopkins', 'francis-cooke', 'thomas-rogers-mayflower'],
+  },
+  {
+    id: 'doc-summary-art-ch2',
+    title: 'Plate II: The Bliss Forge at Rehoboth & Drummer Abial Dunham at the Lexington Alarm',
+    year: '1643–1775 · Chapter 2 Plate',
+    era: 'colonial',
+    mediaKind: 'artwork',
+    repository: 'Hicks & Gerding Family Archive · Commissioned Summary Chronicle Folio',
+    citation: 'Summary Chronicle Chapter 2 Plate — Seekonk River Smithy & April 19, 1775 Attleborough March',
+    imageUrl: './docs/tree/summary-art/ch2-rehoboth-lexington.jpg',
+    summary:
+      'Editorial diptych linking five generations of Bliss blacksmiths working iron beside the Seekonk River in Rehoboth (1643) with Attleborough militia drummer Abial Dunham marching on the Lexington alarm of April 19, 1775.',
+    abstractNotes:
+      'Accompanies Chapter 2 ("Forges in Rehoboth and the drum at Lexington"), bridging King Philip’s War in Swansea and Rehoboth to the New England Revolutionary War musters of Abial Dunham, Levi Bliss, Stoddard Totman, and Capt. John Blodgett.',
+    relatedPersonIds: ['jonathan-bliss', 'thomas-bliss-rehoboth', 'levi-bliss', 'abial-dunham-sr', 'john-blodgett', 'stoddard-totman'],
+  },
+  {
+    id: 'doc-summary-art-ch3',
+    title: 'Plate III: Richard Hix’s Drumbullion Cartshop & Salisbury Center’s 1875 Covered Bridge',
+    year: '1841–1889 · Chapter 3 Plate',
+    era: 'herkimer',
+    mediaKind: 'artwork',
+    repository: 'Hicks & Gerding Family Archive · Commissioned Summary Chronicle Folio',
+    citation: 'Summary Chronicle Chapter 3 Plate — Killashandra Parish, County Cavan to Spruce Creek, Herkimer Co., N.Y.',
+    imageUrl: './docs/tree/summary-art/ch3-drumbullion-salisbury.jpg',
+    summary:
+      'Editorial panorama joining master cartmaker Richard Hix’s stone cottage and cartwright shed on Drumbullion hill in County Cavan (1841 census House 23) and the Liverpool packets Kate Hunter (1849) and President (1851) with Salisbury Center’s 1875 covered bridge and Robert H. Hicks’s general store.',
+    abstractNotes:
+      'Accompanies Chapter 3 ("The cartmaker of Drumbullion and two packets from Liverpool"), celebrating the 1889 marriage of Postmaster Robert H. Hicks and schoolteacher Ina A. Bliss beside Spruce Creek.',
+    relatedPersonIds: ['richard-hicks', 'robert-hicks-sr', 'mary-cassidy', 'james-b-hicks', 'robert-h-hicks', 'ina-bliss'],
+  },
+  {
+    id: 'doc-summary-art-ch4',
+    title: 'Plate IV: Steamboats on the Missouri Rhineland, Ten Union Banners & the Indiana Prairies',
+    year: '1848–1920 · Chapter 4 Plate',
+    era: 'herkimer',
+    mediaKind: 'artwork',
+    repository: 'Hicks & Gerding Family Archive · Commissioned Summary Chronicle Folio',
+    citation: 'Summary Chronicle Chapter 4 Plate — Missouri River Bluffs, 100% Union Roll of Honor & Hoosier Farmsteads',
+    imageUrl: './docs/tree/summary-art/ch4-missouri-union.jpg',
+    summary:
+      'Editorial heartland panorama portraying an 1848 Missouri River sidewheel steamer off the limestone bluffs of Franklin and Warren Counties, eleven family soldiers marching under Union Stars-and-Stripes banners (1861–1865), and the Wingate and Hillsboro farmsteads of west-central Indiana.',
+    abstractNotes:
+      'Accompanies Chapter 4 ("Up the Missouri River, ten Union banners, and the Indiana prairies"), connecting the German-Missouri Gerding, Biesemeyer, Schroer, and Dieckmann pioneers with the Indiana Kimbrell, Pittser, Holt, and Leeper lines.',
+    relatedPersonIds: ['christian-gerding', 'conrad-biesemeier-5th-iowa', 'john-b-kimbrell', 'capt-samuel-holt', 'pvt-adam-ferrell', 'mart-kimbrell', 'florence-pittser'],
+  },
+  {
+    id: 'doc-summary-art-ch5',
+    title: 'Plate V: Charles R. Hicks’s Mark 53 VT Proximity Fuze Notebooks & the WWII Fleet',
+    year: '1940–1948 · Chapter 5 Plate',
+    era: 'modern',
+    mediaKind: 'artwork',
+    repository: 'Hicks & Gerding Family Archive · Commissioned Summary Chronicle Folio',
+    citation: 'Summary Chronicle Chapter 5 Plate — 221 McLennan Ave., Naval Ordnance Division & Pacific Searchlights',
+    imageUrl: './docs/tree/summary-art/ch5-radar-pacific.jpg',
+    summary:
+      'Editorial wartime study contrasting Charles R. Hicks’s lamp-lit statistical acceptance-sampling notebooks and cutaway miniature vacuum-tube Mark 53 VT radio-proximity fuze nose cone against U.S. Navy destroyers and Pacific anti-aircraft searchlights.',
+    abstractNotes:
+      'Accompanies Chapter 5 ("221 McLennan Avenue, a secret radar shell, and Tokyo Bay"), uniting Charles & Ruth (Muller) Hicks in Syracuse/Rochester with Seaman Leroy Gerding in the U.S. Navy, Ronald H. Woody in the U.S. Army, and Les Kimbrell in Tokyo Bay.',
+    relatedPersonIds: ['charles-hicks', 'ruth-muller', 'leroy-gerding', 'carrie-biesemeyer', 'les-kimbrell', 'jane-holt', 'ronald-h-woody'],
+  },
+  {
+    id: 'doc-summary-art-ch6',
+    title: 'Plate VI: Two Workshops on the Wabash, the Mizzou Columns & Wanakena Pines',
+    year: '1953–2026 · Chapter 6 Plate',
+    era: 'modern',
+    mediaKind: 'artwork',
+    repository: 'Hicks & Gerding Family Archive · Commissioned Summary Chronicle Folio',
+    citation: 'Summary Chronicle Chapter 6 Plate — Lafayette, Boonville, Raytown, Columbia & the Adirondacks',
+    imageUrl: './docs/tree/summary-art/ch6-wabash-road-ahead.jpg',
+    summary:
+      'Autumn panorama across the Wabash River valley bringing together Les Kimbrell’s USAC Indy 500 timing stopwatch and garage workbench, Purdue University’s brick clocktower, the six Columns on Mizzou’s Francis Quadrangle where Kelly Hicks and Ryan Gerding met, and the northern Adirondack pines at Wanakena.',
+    abstractNotes:
+      'Accompanies Chapter 6 ("Two workshops on the Wabash, and the road forward"), celebrating Bob & Sarah (Kimbrell) Hicks, Mike & Linda (Woody) Gerding, Kevin & Cindy Hicks, Ryan & Kelly (Hicks) Gerding, Ryan Hicks, and the seventeenth generation.',
+    relatedPersonIds: ['bob-hicks', 'sarah-kimbrell', 'ryan-hicks', 'kelly-gerding', 'ryan-gerding', 'kevin-hicks', 'mike-gerding', 'linda-gerding'],
+  },
   ...EXPANDED_ARCHIVAL_DOCS,
 ]
 

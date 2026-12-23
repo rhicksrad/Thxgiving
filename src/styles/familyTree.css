@@ -6401,6 +6401,82 @@
   margin: 0 0 28px;
 }
 
+.utv-book-figure {
+  margin: 22px -64px 34px;
+  text-align: center;
+}
+
+.utv-book-figure.is-frontispiece {
+  margin: 28px -76px 14px;
+}
+
+@media (max-width: 860px) {
+  .utv-book-figure,
+  .utv-book-figure.is-frontispiece {
+    margin: 18px 0 28px;
+  }
+}
+
+.utv-book-img-btn {
+  appearance: none;
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  cursor: zoom-in;
+  border-radius: 6px;
+  overflow: hidden;
+  transition: transform 0.22s cubic-bezier(0.2, 0.85, 0.3, 1), filter 0.22s ease;
+}
+
+.utv-book-img-btn:hover {
+  transform: translateY(-1.5px);
+}
+
+.utv-book-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.utv-book-scroll.is-paper .utv-book-img {
+  mix-blend-mode: multiply;
+}
+
+.utv-book-figcaption {
+  max-width: 590px;
+  margin: 11px auto 0;
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.54;
+  color: rgba(29, 27, 24, 0.68);
+  text-align: center;
+}
+
+.utv-book-scroll.is-dark .utv-book-figcaption {
+  color: rgba(242, 238, 228, 0.68);
+}
+
+.utv-book-plate-label {
+  display: inline-block;
+  font-family: var(--nyt-font-sans, 'Libre Franklin', sans-serif);
+  font-style: normal;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #8E5B3A;
+  margin-right: 8px;
+}
+
+.utv-book-scroll.is-dark .utv-book-plate-label {
+  color: #D79D71;
+}
+
 .utv-book-prose p {
   font-family: 'Newsreader', Georgia, serif;
   font-size: 18.5px;

@@ -15,6 +15,8 @@ import {
 } from '../data/familyTreeDocs'
 import {
   COHESIVE_STORY_CHAPTERS,
+  COHESIVE_STORY_FRONTISPIECE,
+  type CohesiveIllustration,
   type StorySegment,
 } from '../data/familyCohesiveStory'
 import {
@@ -1915,9 +1917,11 @@ export function WarmPlacesAtlasView({
 export function CohesiveSummaryView({
   surface,
   onSelectPerson,
+  onOpenDoc,
 }: {
   surface: 'paper' | 'dark'
   onSelectPerson: (personId: string) => void
+  onOpenDoc?: (docId: string) => void
 }) {
   const [activeChapterId, setActiveChapterId] = useState<string>(
     COHESIVE_STORY_CHAPTERS[0]?.id ?? 'chapter-1'
@@ -1998,32 +2002,78 @@ export function CohesiveSummaryView({
         <header className="utv-book-title-block">
           <h1 className="utv-book-main-title">The Hicks Family</h1>
           <div className="utv-book-divider" />
+          <figure className="utv-book-figure is-frontispiece">
+            <button
+              type="button"
+              className="utv-book-img-btn"
+              onClick={() => onOpenDoc?.(COHESIVE_STORY_FRONTISPIECE.docId)}
+              title="Open full-resolution editorial plate in archive viewer"
+            >
+              <img
+                src={COHESIVE_STORY_FRONTISPIECE.imageUrl}
+                alt={COHESIVE_STORY_FRONTISPIECE.alt}
+                className="utv-book-img"
+                loading="eager"
+              />
+            </button>
+            <figcaption className="utv-book-figcaption">
+              <span className="utv-book-plate-label">
+                {COHESIVE_STORY_FRONTISPIECE.plateLabel}
+              </span>
+              {COHESIVE_STORY_FRONTISPIECE.caption}
+            </figcaption>
+          </figure>
         </header>
 
-        {COHESIVE_STORY_CHAPTERS.map((ch, idx) => (
-          <section
-            key={ch.id}
-            id={`cohesive-${ch.id}`}
-            className="utv-book-chapter"
-          >
-            {idx > 0 && <div className="utv-book-chapter-rule" />}
-            <div className="utv-book-kicker">Hicks · {ch.kicker}</div>
-            <h2 className="utv-book-chapter-title">{ch.title}</h2>
+        {COHESIVE_STORY_CHAPTERS.map((ch, idx) => {
+          const ill: CohesiveIllustration | undefined = ch.illustration
+          return (
+            <section
+              key={ch.id}
+              id={`cohesive-${ch.id}`}
+              className="utv-book-chapter"
+            >
+              {idx > 0 && <div className="utv-book-chapter-rule" />}
+              <div className="utv-book-kicker">Hicks · {ch.kicker}</div>
+              <h2 className="utv-book-chapter-title">{ch.title}</h2>
 
-            <div className="utv-book-prose">
-              {ch.blocks.map((blk, bIdx) =>
-                blk.type === 'paragraph' ? (
-                  <p key={bIdx}>{blk.segments.map(renderSegment)}</p>
-                ) : (
-                  <blockquote key={bIdx} className="utv-book-quote">
-                    <p>{blk.segments.map(renderSegment)}</p>
-                    {blk.citation && <cite>{blk.citation}</cite>}
-                  </blockquote>
-                )
+              {ill && (
+                <figure className="utv-book-figure">
+                  <button
+                    type="button"
+                    className="utv-book-img-btn"
+                    onClick={() => onOpenDoc?.(ill.docId)}
+                    title={`Inspect ${ill.plateLabel} in full resolution`}
+                  >
+                    <img
+                      src={ill.imageUrl}
+                      alt={ill.alt}
+                      className="utv-book-img"
+                      loading="lazy"
+                    />
+                  </button>
+                  <figcaption className="utv-book-figcaption">
+                    <span className="utv-book-plate-label">{ill.plateLabel}</span>
+                    {ill.caption}
+                  </figcaption>
+                </figure>
               )}
-            </div>
-          </section>
-        ))}
+
+              <div className="utv-book-prose">
+                {ch.blocks.map((blk, bIdx) =>
+                  blk.type === 'paragraph' ? (
+                    <p key={bIdx}>{blk.segments.map(renderSegment)}</p>
+                  ) : (
+                    <blockquote key={bIdx} className="utv-book-quote">
+                      <p>{blk.segments.map(renderSegment)}</p>
+                      {blk.citation && <cite>{blk.citation}</cite>}
+                    </blockquote>
+                  )
+                )}
+              </div>
+            </section>
+          )
+        })}
 
         {/* Quiet Archival Colophon: Evidentiary Rules, Free Repositories & Master GEDCOM */}
         <footer className="utv-book-colophon">
