@@ -8222,7 +8222,7 @@
 }
 
 .utv-places-map .leaflet-tile-pane {
-  transition: filter 0.22s linear;
+  will-change: filter;
 }
 
 .ppa-cartouche-card {

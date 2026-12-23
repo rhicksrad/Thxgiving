@@ -2143,12 +2143,19 @@ export function WarmPlacesAtlasView({
   const mapRef = useRef<L.Map | null>(null)
   const markersRef = useRef<L.LayerGroup | null>(null)
   const reliefLayerRef = useRef<L.TileLayer | null>(null)
+  const natGeoLayerRef = useRef<L.TileLayer | null>(null)
   const topoLayerRef = useRef<L.TileLayer | null>(null)
   const modernBaseLayerRef = useRef<L.TileLayer | null>(null)
   const modernRefLayerRef = useRef<L.TileLayer | null>(null)
   const playYearRef = useRef<number>(1555)
   const isPlayingRef = useRef<boolean>(false)
   const isProgrammaticCameraRef = useRef<boolean>(false)
+  const lastAutoFlyRef = useRef<{ lat: number; lng: number; z: number; ts: number }>({
+    lat: 0,
+    lng: 0,
+    z: 0,
+    ts: 0,
+  })
 
   const [eraFilter, setEraFilter] = useState<'all' | 'pre1700' | '1700_1850' | 'post1850'>('all')
   const [eraMenuOpen, setEraMenuOpen] = useState(false)
@@ -2256,12 +2263,13 @@ export function WarmPlacesAtlasView({
 
   useEffect(() => {
     if (!mapElRef.current || mapRef.current) return
+    const initMinZoom = mapElRef.current.clientWidth >= 1024 ? 4 : 3
     const map = L.map(mapElRef.current, {
       center: [44.5, -43.0],
       zoom: 4,
-      minZoom: 2.2,
+      minZoom: initMinZoom,
       maxZoom: 13,
-      zoomSnap: 0,
+      zoomSnap: 0.25,
       zoomDelta: 0.5,
       wheelPxPerZoomLevel: 110,
       maxBounds: EURO_AMERICAN_BOUNDS,
@@ -2272,10 +2280,9 @@ export function WarmPlacesAtlasView({
     })
 
     const updateDynamicMinZoom = () => {
-      const corridorMinZ = Math.max(2.2, map.getBoundsZoom(EURO_AMERICAN_BOUNDS, false))
-      map.setMinZoom(corridorMinZ)
+      const w = mapElRef.current?.clientWidth ?? 1200
+      map.setMinZoom(w >= 1024 ? 4 : 3)
     }
-    updateDynamicMinZoom()
 
     const baseUrl =
       surface === 'dark'
@@ -2286,30 +2293,41 @@ export function WarmPlacesAtlasView({
         ? 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}'
         : 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}'
 
-    // Mount bounded Euro-American tiles (noWrap + bounds eliminates Russia, China & duplicate wrapping continents)
-    const tileBoundsOpts: L.TileLayerOptions = {
+    // Keep tiles buffered (`keepBuffer: 6`, `updateWhenZooming: false`, `noWrap: true`) so zooming/panning
+    // never aborts or blanks in-flight tiles, while `maxBounds` on `L.map` locks out Russia & China.
+    const tileOpts: L.TileLayerOptions = {
       maxZoom: 16,
       noWrap: true,
-      bounds: EURO_AMERICAN_BOUNDS,
+      keepBuffer: 6,
+      updateWhenZooming: false,
     }
-    const modernBase = L.tileLayer(baseUrl, { ...tileBoundsOpts, opacity: 1 }).addTo(map)
+    // Era V (1966–2026) & All-Years Base: Crisp NYT Light/Dark Gray Editorial Gazetteer
+    const modernBase = L.tileLayer(baseUrl, { ...tileOpts, opacity: 1 }).addTo(map)
+    // Era I (1555–1645 Age of Sail): Natural Vellum Physical Coastlines, Rivers & Bathymetry (zero modern roads/borders)
     const physicalRelief = L.tileLayer(
       'https://server.arcgisonline.com/ArcGIS/rest/services/World_Physical_Map/MapServer/tile/{z}/{y}/{x}',
-      { ...tileBoundsOpts, maxNativeZoom: 8, opacity: 0 }
+      { ...tileOpts, maxNativeZoom: 8, opacity: 0 }
     ).addTo(map)
+    // Era II & III (1646–1899 Colonial Survey & 19th-Century Steel-Engraved Atlas): Shaded Relief & Classic Engraved Borders
+    const natGeoAtlas = L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/NatGeo_World_Map/MapServer/tile/{z}/{y}/{x}',
+      { ...tileOpts, maxNativeZoom: 12, opacity: 0 }
+    ).addTo(map)
+    // Era IV (1900–1965 Mid-Century Plotting Atlas): Detailed Topographic Contour & Corridor Survey
     const topoSurvey = L.tileLayer(
       'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
-      { ...tileBoundsOpts, opacity: 0 }
+      { ...tileOpts, maxNativeZoom: 15, opacity: 0 }
     ).addTo(map)
-    const modernRef = L.tileLayer(refUrl, { ...tileBoundsOpts, opacity: 0.75 }).addTo(map)
+    const modernRef = L.tileLayer(refUrl, { ...tileOpts, opacity: 0.75 }).addTo(map)
 
     modernBaseLayerRef.current = modernBase
     reliefLayerRef.current = physicalRelief
+    natGeoLayerRef.current = natGeoAtlas
     topoLayerRef.current = topoSurvey
     modernRefLayerRef.current = modernRef
 
     markersRef.current = L.layerGroup().addTo(map)
-    map.fitBounds(TRANSATLANTIC_FIT_BOUNDS, { padding: [26, 26], maxZoom: 5.2, animate: false })
+    map.fitBounds(TRANSATLANTIC_FIT_BOUNDS, { padding: [26, 26], maxZoom: 5.25, animate: false })
     const syncOverlay = () => {
       setZoomLevel(map.getZoom())
       setZoomPct(Math.round((map.getZoom() / 8) * 100))
@@ -2347,103 +2365,120 @@ export function WarmPlacesAtlasView({
       markersRef.current = null
       modernBaseLayerRef.current = null
       reliefLayerRef.current = null
+      natGeoLayerRef.current = null
       topoLayerRef.current = null
       modernRefLayerRef.current = null
     }
   }, [surface])
 
-  // Continuously cross-fade historical basemap tile layers & period color-grade filters as playYear moves
+  // Quantize era cross-fade updates to 0.5-year increments so historical basemaps & sepia filters
+  // cross-dissolve smoothly across all 5 eras without 60fps GPU filter re-rasterization
+  const eraStyleBucketYear = isTimeMode ? Math.round(playYear * 2) / 2 : 0
+
   useEffect(() => {
     const map = mapRef.current
     const relief = reliefLayerRef.current
+    const natGeo = natGeoLayerRef.current
     const topo = topoLayerRef.current
     const modRef = modernRefLayerRef.current
-    if (!map || !relief || !topo || !modRef) return
+    if (!map || !relief || !natGeo || !topo || !modRef) return
 
     const tilePane = map.getPane('tilePane')
     if (!isTimeMode) {
       relief.setOpacity(0)
+      natGeo.setOpacity(0)
       topo.setOpacity(0)
       modRef.setOpacity(0.75)
       if (tilePane) tilePane.style.filter = 'none'
       return
     }
 
-    const w = computePeriodEraWeights(playYear)
-    const darkScale = surface === 'dark' ? 0.34 : 1.0
+    const w = computePeriodEraWeights(eraStyleBucketYear)
 
-    const reliefOp = Math.min(0.84, (w.sail * 0.82 + w.colonial * 0.56 + w.steel * 0.16) * darkScale)
-    const topoOp = Math.min(0.72, (w.colonial * 0.28 + w.steel * 0.62 + w.midcentury * 0.44) * darkScale)
-    const refOp = Math.max(0.14, 0.75 - (w.sail * 0.58 + w.colonial * 0.36))
+    // Cross-fade 4 distinct historical map styles across 1555 -> 2026:
+    // 1. 1555-1645 (Sail): Natural Physical Vellum Coastlines & Bathymetry (0.96)
+    // 2. 1646-1789 (Colonial): Physical Relief + Hand-Tinted Engraved Survey Blend
+    // 3. 1790-1899 (Steel Engraving): Classic Engraved Shaded-Relief & Buff Borders (0.92)
+    // 4. 1900-1965 (Mid-Century): Topographic Contour & Corridor Plotting Atlas (0.88)
+    // 5. 1966-2026 (Modern): Crisp NYT Editorial Gazetteer
+    const reliefOp = Math.min(0.96, w.sail * 0.96 + w.colonial * 0.46)
+    const natGeoOp = Math.min(0.92, w.colonial * 0.56 + w.steel * 0.92 + w.midcentury * 0.16)
+    const topoOp = Math.min(0.88, w.midcentury * 0.88 + w.modern * 0.06)
+    const refOp = Math.max(0.08, w.modern * 0.78 + w.midcentury * 0.12)
 
     relief.setOpacity(Number(reliefOp.toFixed(3)))
+    natGeo.setOpacity(Number(natGeoOp.toFixed(3)))
     topo.setOpacity(Number(topoOp.toFixed(3)))
     modRef.setOpacity(Number(refOp.toFixed(3)))
 
     if (tilePane) {
-      tilePane.style.filter = computePeriodTileFilterCss(playYear, surface, true)
+      tilePane.style.filter = computePeriodTileFilterCss(eraStyleBucketYear, surface, true)
     }
-  }, [isTimeMode, playYear, surface])
+  }, [isTimeMode, eraStyleBucketYear, surface])
 
-  // Continuous, slow, gentle living-envelope camera auto-zoom (`zoomSnap: 0` + exponential damping)
-  // Expands automatically across the Atlantic as voyages depart and contracts onto North America by 1876.
-  useEffect(() => {
-    if (!isTimeMode || !followCamera) return
-    const map = mapRef.current
-    if (!map) return
-
-    let rafId = 0
-    let lastTs = performance.now()
-
-    const stepCamera = (now: number) => {
-      const m = mapRef.current
-      if (!m) return
-      const dt = Math.min(0.09, Math.max(0.001, (now - lastTs) / 1000))
-      lastTs = now
-
-      const env = getAutoFramingBoundsForYear(portraitTracks, playYearRef.current)
+  // Helper: compute target center & quarter-step zoom for the Gaussian-smoothed living ancestor envelope
+  const computeAutoCameraTarget = useCallback(
+    (m: L.Map, yr: number): { lat: number; lng: number; z: number } => {
+      const env = getAutoFramingBoundsForYear(portraitTracks, yr)
       const targetBounds = L.latLngBounds([env.south, env.west], [env.north, env.east])
-
       const minZ = m.getMinZoom()
       const maxAutoZ = 6.25
       const rawZ = m.getBoundsZoom(targetBounds, false, L.point(56, 78))
-      const targetZ = Math.max(minZ, Math.min(maxAutoZ, rawZ))
-
-      // Nudge center latitude slightly north so top cinema dock never crowds northern medallions
+      const clampedZ = Math.max(minZ, Math.min(maxAutoZ, rawZ))
+      const z = Math.round(clampedZ * 4) / 4
       const spanLat = Math.max(2, env.north - env.south)
-      const targetLat = (env.south + env.north) * 0.5 + spanLat * 0.055
-      const targetLng = (env.west + env.east) * 0.5
+      const lat = Number(((env.south + env.north) * 0.5 + spanLat * 0.05).toFixed(3))
+      const lng = Number(((env.west + env.east) * 0.5).toFixed(3))
+      return { lat, lng, z }
+    },
+    [portraitTracks]
+  )
 
-      const curCenter = m.getCenter()
-      const curZ = m.getZoom()
+  const flyToLivingEnvelope = useCallback(
+    (yr: number, durationSec = 2.2) => {
+      const m = mapRef.current
+      if (!m) return
+      const cam = computeAutoCameraTarget(m, yr)
+      lastAutoFlyRef.current = { ...cam, ts: performance.now() }
+      isProgrammaticCameraRef.current = true
+      m.flyTo([cam.lat, cam.lng], cam.z, {
+        duration: durationSec,
+        easeLinearity: 0.42,
+      })
+      isProgrammaticCameraRef.current = false
+    },
+    [computeAutoCameraTarget]
+  )
 
-      const dLat = targetLat - curCenter.lat
-      const dLng = targetLng - curCenter.lng
-      const dZ = targetZ - curZ
+  // Gentle, tile-safe living-envelope auto-zoom using Leaflet's native `flyTo` (`e.flyTo = true`,
+  // which preserves all in-flight tile downloads instead of calling `_abortLoading()`).
+  const autoZoomBucketYear = isTimeMode && followCamera ? Math.round(playYear) : -1
 
-      const settled =
-        Math.abs(dLat) < 0.003 && Math.abs(dLng) < 0.003 && Math.abs(dZ) < 0.0025
+  useEffect(() => {
+    if (!isTimeMode || !followCamera || autoZoomBucketYear < 0) return
+    const m = mapRef.current
+    if (!m) return
 
-      if (!settled) {
-        // Gentle exponential damping (~0.95s time constant) for buttery continuous expansion & contraction
-        const alpha = 1 - Math.exp(-dt * 1.08)
-        const nextLat = curCenter.lat + dLat * alpha
-        const nextLng = curCenter.lng + dLng * alpha
-        const nextZ = curZ + dZ * alpha
+    const now = performance.now()
+    const prev = lastAutoFlyRef.current
+    const cam = computeAutoCameraTarget(m, playYearRef.current)
 
-        isProgrammaticCameraRef.current = true
-        m.setView([nextLat, nextLng], nextZ, { animate: false })
-        isProgrammaticCameraRef.current = false
+    const distDeg = Math.hypot(cam.lat - prev.lat, (cam.lng - prev.lng) * 0.72)
+    const zoomDiff = Math.abs(cam.z - prev.z)
+
+    // When paused (user clicked a bookmark chip, stepped years, or released scrubber), glide smoothly right away
+    if (!isPlaying) {
+      if (distDeg > 0.35 || zoomDiff >= 0.25 || prev.ts === 0) {
+        flyToLivingEnvelope(playYearRef.current, 1.35)
       }
-
-      if (isPlayingRef.current || !settled) {
-        rafId = requestAnimationFrame(stepCamera)
-      }
+      return
     }
 
-    rafId = requestAnimationFrame(stepCamera)
-    return () => cancelAnimationFrame(rafId)
-  }, [isTimeMode, followCamera, portraitTracks, playYear])
+    // While playing, issue smooth 2.3s glides at most every 2.4s so tiles load & stay 100% crisp
+    if (prev.ts === 0 || (now - prev.ts >= 2450 && (distDeg >= 1.15 || zoomDiff >= 0.25))) {
+      flyToLivingEnvelope(playYearRef.current, 2.3)
+    }
+  }, [isTimeMode, followCamera, isPlaying, autoZoomBucketYear, computeAutoCameraTarget, flyToLivingEnvelope])
 
   useEffect(() => {
     const map = mapRef.current
@@ -2572,15 +2607,17 @@ export function WarmPlacesAtlasView({
     setPlayYear(targetYr)
     setFollowCamera(true)
     setIsPlaying(true)
-  }, [playYear])
+    flyToLivingEnvelope(targetYr, 1.45)
+  }, [playYear, flyToLivingEnvelope])
 
   const exitTimeLapse = useCallback(() => {
     setIsPlaying(false)
     setIsTimeMode(false)
     setFollowCamera(false)
+    lastAutoFlyRef.current = { lat: 0, lng: 0, z: 0, ts: 0 }
     mapRef.current?.fitBounds(TRANSATLANTIC_FIT_BOUNDS, {
       padding: [28, 28],
-      maxZoom: 5.2,
+      maxZoom: 5.25,
       animate: true,
     })
   }, [])
@@ -2601,7 +2638,8 @@ export function WarmPlacesAtlasView({
     setPlayYear(1555)
     setFollowCamera(true)
     setIsPlaying(true)
-  }, [])
+    flyToLivingEnvelope(1555, 1.35)
+  }, [flyToLivingEnvelope])
 
   const handleStepYears = useCallback((delta: number) => {
     setIsPlaying(false)
@@ -2706,7 +2744,13 @@ export function WarmPlacesAtlasView({
         onExitTimeLapse={exitTimeLapse}
         onTogglePlay={handleTogglePlay}
         onRestart={handleRestart}
-        onChangeYear={(nextYr) => setPlayYear(nextYr)}
+        onChangeYear={(nextYr) => {
+          playYearRef.current = nextYr
+          setPlayYear(nextYr)
+          if (followCamera && !isPlayingRef.current) {
+            flyToLivingEnvelope(nextYr, 1.25)
+          }
+        }}
         onStepYears={handleStepYears}
         onChangeSpeed={(spd) => setPlaySpeed(spd)}
         onToggleAutoSlow={() => setAutoSlowCrossings((v) => !v)}

@@ -133,16 +133,18 @@ export function computePeriodTileFilterCss(
   if (!isTimeMode) return 'none'
   const w = computePeriodEraWeights(year)
   if (surface === 'dark') {
-    const sepia = (w.sail * 0.48 + w.colonial * 0.34 + w.steel * 0.2 + w.midcentury * 0.08).toFixed(3)
-    const sat = (1 + w.sail * 0.25 + w.colonial * 0.15 - w.midcentury * 0.1).toFixed(3)
-    const contrast = (1 + w.sail * 0.08 + w.steel * 0.06).toFixed(3)
-    return `sepia(${sepia}) saturate(${sat}) contrast(${contrast})`
+    const histWeight = Math.min(1, w.sail + w.colonial + w.steel + w.midcentury)
+    const sepia = (w.sail * 0.52 + w.colonial * 0.38 + w.steel * 0.26 + w.midcentury * 0.1).toFixed(3)
+    const sat = (1.0 + w.sail * 0.16 - w.steel * 0.12 - w.midcentury * 0.16).toFixed(3)
+    const contrast = (1.0 + histWeight * 0.1).toFixed(3)
+    const bright = (1.0 - histWeight * 0.34).toFixed(3)
+    return `sepia(${sepia}) saturate(${sat}) contrast(${contrast}) brightness(${bright})`
   }
-  const sepia = (w.sail * 0.62 + w.colonial * 0.44 + w.steel * 0.26 + w.midcentury * 0.12).toFixed(3)
-  const sat = (1.0 + w.sail * 0.28 + w.colonial * 0.18 + w.steel * 0.05 - w.midcentury * 0.12).toFixed(3)
-  const contrast = (1.0 + w.sail * 0.09 + w.colonial * 0.07 + w.steel * 0.08 + w.midcentury * 0.04).toFixed(3)
-  const bright = (1.0 - w.sail * 0.05 - w.colonial * 0.03 - w.steel * 0.01).toFixed(3)
-  const hue = (w.sail * -6 + w.colonial * -3 + w.steel * 4 + w.midcentury * 10).toFixed(1)
+  const sepia = (w.sail * 0.58 + w.colonial * 0.44 + w.steel * 0.3 + w.midcentury * 0.14).toFixed(3)
+  const sat = (1.0 + w.sail * 0.22 - w.colonial * 0.04 - w.steel * 0.14 - w.midcentury * 0.12).toFixed(3)
+  const contrast = (1.0 + w.sail * 0.08 + w.colonial * 0.07 + w.steel * 0.08 + w.midcentury * 0.04).toFixed(3)
+  const bright = (1.0 - w.sail * 0.04 - w.colonial * 0.02 - w.steel * 0.01).toFixed(3)
+  const hue = (w.sail * -5 + w.colonial * -2 + w.steel * 3 + w.midcentury * 8).toFixed(1)
   return `sepia(${sepia}) saturate(${sat}) contrast(${contrast}) brightness(${bright}) hue-rotate(${hue}deg)`
 }
 
