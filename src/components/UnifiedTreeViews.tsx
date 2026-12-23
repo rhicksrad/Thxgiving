@@ -348,6 +348,7 @@ export function PersonSlideOverDrawer({
       role="dialog"
       aria-label={`${person.name} profile`}
     >
+      <div className="utv-mobile-grabber" aria-hidden="true" />
       {/* Top Header Bar */}
       <header className="utv-drawer-header">
         <div className="utv-drawer-id">

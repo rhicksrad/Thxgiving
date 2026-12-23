@@ -5,7 +5,6 @@ import {
   useRef,
   useState,
   type MouseEvent as ReactMouseEvent,
-  type WheelEvent as ReactWheelEvent,
 } from 'react'
 import {
   ARCHIVAL_DOCS,
@@ -168,7 +167,23 @@ export function FanChartExplorer({
   const [zoom, setZoom] = useState<number>(1)
   const [pan, setPan] = useState<{ x: number; y: number }>({ x: 0, y: 0 })
   const [isDragging, setIsDragging] = useState(false)
-  const dragStartRef = useRef<{ x: number; y: number; panX: number; panY: number; moved: boolean } | null>(null)
+
+  const shellRef = useRef<HTMLDivElement | null>(null)
+  const viewportRef = useRef<HTMLDivElement | null>(null)
+  const svgRef = useRef<SVGSVGElement | null>(null)
+  const viewStateRef = useRef<{ zoom: number; x: number; y: number }>({ zoom: 1, x: 0, y: 0 })
+  const dragStartRef = useRef<{
+    clientX: number
+    clientY: number
+    svgX: number
+    svgY: number
+    panX: number
+    panY: number
+    moved: boolean
+  } | null>(null)
+  const gestureMovedRef = useRef<boolean>(false)
+  const isTouchInteractionRef = useRef<boolean>(false)
+  const lastBgTapRef = useRef<{ time: number; x: number; y: number } | null>(null)
 
   const [egoMenuOpen, setEgoMenuOpen] = useState(false)
   const [kinMenuOpen, setKinMenuOpen] = useState(false)
@@ -316,39 +331,274 @@ export function FanChartExplorer({
     [hoveredWedge]
   )
 
-  const handleWheel = (e: ReactWheelEvent<HTMLDivElement>) => {
-    if (chartStyle !== 'fan') return
-    e.preventDefault()
-    const delta = e.deltaY < 0 ? 1.12 : 0.89
-    setZoom((z) => Math.min(3.4, Math.max(0.55, Number((z * delta).toFixed(2)))))
-  }
+  useEffect(() => {
+    viewStateRef.current = { zoom, x: pan.x, y: pan.y }
+  }, [zoom, pan])
+
+  // Convert screen client coordinates into exact SVG root viewBox coordinates (-800..800, -788..180)
+  const clientToSvgRoot = useCallback((clientX: number, clientY: number): [number, number] => {
+    const svg = svgRef.current
+    if (!svg) return [0, 0]
+    const ctm = svg.getScreenCTM()
+    if (ctm && ctm.a !== 0 && ctm.d !== 0) {
+      return [(clientX - ctm.e) / ctm.a, (clientY - ctm.f) / ctm.d]
+    }
+    const r = svg.getBoundingClientRect()
+    const scale = Math.min(r.width / 1600, r.height / 968) || 1
+    const ox = r.left + r.width / 2
+    const oy = r.top + r.height / 2 + 304 * scale
+    return [(clientX - ox) / scale, (clientY - oy) / scale]
+  }, [])
+
+  const applyZoomAtSvgPoint = useCallback((targetZoomRaw: number, svgX: number, svgY: number) => {
+    const cur = viewStateRef.current
+    const nextZoom = Math.min(6.5, Math.max(0.55, Number(targetZoomRaw.toFixed(4))))
+    const worldX = (svgX - cur.x) / cur.zoom
+    const worldY = (svgY - cur.y) / cur.zoom
+    const nextX = svgX - nextZoom * worldX
+    const nextY = svgY - nextZoom * worldY
+    viewStateRef.current = { zoom: nextZoom, x: nextX, y: nextY }
+    setZoom(nextZoom)
+    setPan({ x: nextX, y: nextY })
+  }, [])
+
+  const zoomAroundViewportCenter = useCallback(
+    (factor: number) => {
+      const vp = viewportRef.current
+      if (!vp) {
+        const nextZ = Math.min(6.5, Math.max(0.55, Number((viewStateRef.current.zoom * factor).toFixed(2))))
+        setZoom(nextZ)
+        return
+      }
+      const r = vp.getBoundingClientRect()
+      const [cx, cy] = clientToSvgRoot(r.left + r.width / 2, r.top + r.height / 2)
+      applyZoomAtSvgPoint(viewStateRef.current.zoom * factor, cx, cy)
+    },
+    [clientToSvgRoot, applyZoomAtSvgPoint]
+  )
+
+  // Prevent iOS Safari native page pinch-zoom anywhere inside the Fan Chart shell so HUD controls stay locked on screen
+  useEffect(() => {
+    const shell = shellRef.current
+    if (!shell) return
+    const blockSafariGesture = (e: Event) => {
+      if (chartStyle === 'fan') e.preventDefault()
+    }
+    shell.addEventListener('gesturestart', blockSafariGesture, { passive: false })
+    shell.addEventListener('gesturechange', blockSafariGesture, { passive: false })
+    shell.addEventListener('gestureend', blockSafariGesture, { passive: false })
+    return () => {
+      shell.removeEventListener('gesturestart', blockSafariGesture)
+      shell.removeEventListener('gesturechange', blockSafariGesture)
+      shell.removeEventListener('gestureend', blockSafariGesture)
+    }
+  }, [chartStyle])
+
+  // Non-passive Wheel + 2-Finger Pinch-Zoom + 1-Finger Touch Pan on the Fan Chart viewport
+  useEffect(() => {
+    const vp = viewportRef.current
+    if (!vp || chartStyle !== 'fan') return
+
+    let pinchSession: {
+      startDist: number
+      startZoom: number
+      worldX: number
+      worldY: number
+    } | null = null
+
+    let singleSession: {
+      startClientX: number
+      startClientY: number
+      startSvgX: number
+      startSvgY: number
+      startPanX: number
+      startPanY: number
+    } | null = null
+
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault()
+      const factor = e.ctrlKey
+        ? Math.exp(-e.deltaY * 0.011)
+        : e.deltaY < 0
+          ? 1.14
+          : 0.88
+      const [sx, sy] = clientToSvgRoot(e.clientX, e.clientY)
+      applyZoomAtSvgPoint(viewStateRef.current.zoom * factor, sx, sy)
+    }
+
+    const beginPinch = (t0: Touch, t1: Touch) => {
+      const dist = Math.max(12, Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY))
+      const midClientX = (t0.clientX + t1.clientX) / 2
+      const midClientY = (t0.clientY + t1.clientY) / 2
+      const [mx, my] = clientToSvgRoot(midClientX, midClientY)
+      const cur = viewStateRef.current
+      pinchSession = {
+        startDist: dist,
+        startZoom: cur.zoom,
+        worldX: (mx - cur.x) / cur.zoom,
+        worldY: (my - cur.y) / cur.zoom,
+      }
+      singleSession = null
+      gestureMovedRef.current = true
+    }
+
+    const beginSingle = (t: Touch, preserveMoved: boolean) => {
+      const [sx, sy] = clientToSvgRoot(t.clientX, t.clientY)
+      const cur = viewStateRef.current
+      singleSession = {
+        startClientX: t.clientX,
+        startClientY: t.clientY,
+        startSvgX: sx,
+        startSvgY: sy,
+        startPanX: cur.x,
+        startPanY: cur.y,
+      }
+      pinchSession = null
+      if (!preserveMoved) {
+        gestureMovedRef.current = false
+      }
+    }
+
+    const onTouchStart = (e: TouchEvent) => {
+      isTouchInteractionRef.current = true
+      setHoveredWedge(null)
+      if (e.touches.length >= 2) {
+        e.preventDefault()
+        beginPinch(e.touches[0], e.touches[1])
+      } else if (e.touches.length === 1) {
+        beginSingle(e.touches[0], false)
+      }
+    }
+
+    const onTouchMove = (e: TouchEvent) => {
+      if (e.touches.length >= 2) {
+        e.preventDefault()
+        if (!pinchSession) {
+          beginPinch(e.touches[0], e.touches[1])
+          return
+        }
+        const t0 = e.touches[0]
+        const t1 = e.touches[1]
+        const dist = Math.max(12, Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY))
+        const midClientX = (t0.clientX + t1.clientX) / 2
+        const midClientY = (t0.clientY + t1.clientY) / 2
+        const [mx, my] = clientToSvgRoot(midClientX, midClientY)
+
+        const nextZoom = Math.min(
+          6.5,
+          Math.max(0.55, Number((pinchSession.startZoom * (dist / pinchSession.startDist)).toFixed(4)))
+        )
+        const nextX = mx - nextZoom * pinchSession.worldX
+        const nextY = my - nextZoom * pinchSession.worldY
+        viewStateRef.current = { zoom: nextZoom, x: nextX, y: nextY }
+        setZoom(nextZoom)
+        setPan({ x: nextX, y: nextY })
+      } else if (e.touches.length === 1 && singleSession) {
+        const t = e.touches[0]
+        const pxDist = Math.hypot(
+          t.clientX - singleSession.startClientX,
+          t.clientY - singleSession.startClientY
+        )
+        if (pxDist > 7) {
+          gestureMovedRef.current = true
+        }
+        // Prevent browser scroll/pull-to-refresh so the Fan Chart pans smoothly while HUD controls stay fixed
+        e.preventDefault()
+        const [sx, sy] = clientToSvgRoot(t.clientX, t.clientY)
+        const nextX = singleSession.startPanX + (sx - singleSession.startSvgX)
+        const nextY = singleSession.startPanY + (sy - singleSession.startSvgY)
+        viewStateRef.current = { ...viewStateRef.current, x: nextX, y: nextY }
+        setPan({ x: nextX, y: nextY })
+      }
+    }
+
+    const onTouchEnd = (e: TouchEvent) => {
+      if (e.touches.length === 1) {
+        // Transitioning smoothly from 2-finger pinch down to 1-finger pan without coordinate jump
+        beginSingle(e.touches[0], true)
+        return
+      }
+      if (e.touches.length === 0) {
+        // Check double-tap on empty background canvas to zoom in / reset
+        if (!gestureMovedRef.current && e.changedTouches.length === 1) {
+          const targetEl = e.target as Element | null
+          const hitWedgeOrCenter = targetEl?.closest('.tb-wedge-group, .tb-ego-medallion')
+          if (!hitWedgeOrCenter) {
+            const ct = e.changedTouches[0]
+            const now = Date.now()
+            const prev = lastBgTapRef.current
+            if (prev && now - prev.time < 320 && Math.hypot(ct.clientX - prev.x, ct.clientY - prev.y) < 30) {
+              lastBgTapRef.current = null
+              if (viewStateRef.current.zoom > 1.85) {
+                viewStateRef.current = { zoom: 1, x: 0, y: 0 }
+                setZoom(1)
+                setPan({ x: 0, y: 0 })
+              } else {
+                const [sx, sy] = clientToSvgRoot(ct.clientX, ct.clientY)
+                applyZoomAtSvgPoint(2.5, sx, sy)
+              }
+            } else {
+              lastBgTapRef.current = { time: now, x: ct.clientX, y: ct.clientY }
+            }
+          }
+        }
+        pinchSession = null
+        singleSession = null
+        // Clear gestureMovedRef slightly after synthetic click fires if a drag/pinch occurred
+        if (gestureMovedRef.current) {
+          window.setTimeout(() => {
+            gestureMovedRef.current = false
+          }, 80)
+        }
+      }
+    }
+
+    vp.addEventListener('wheel', onWheel, { passive: false })
+    vp.addEventListener('touchstart', onTouchStart, { passive: false })
+    vp.addEventListener('touchmove', onTouchMove, { passive: false })
+    vp.addEventListener('touchend', onTouchEnd)
+    vp.addEventListener('touchcancel', onTouchEnd)
+
+    return () => {
+      vp.removeEventListener('wheel', onWheel)
+      vp.removeEventListener('touchstart', onTouchStart)
+      vp.removeEventListener('touchmove', onTouchMove)
+      vp.removeEventListener('touchend', onTouchEnd)
+      vp.removeEventListener('touchcancel', onTouchEnd)
+    }
+  }, [chartStyle, clientToSvgRoot, applyZoomAtSvgPoint])
 
   const handleMouseDown = (e: ReactMouseEvent<HTMLDivElement>) => {
     if (chartStyle !== 'fan' || e.button !== 0) return
+    isTouchInteractionRef.current = false
     setIsDragging(true)
+    const [sx, sy] = clientToSvgRoot(e.clientX, e.clientY)
     dragStartRef.current = {
-      x: e.clientX,
-      y: e.clientY,
-      panX: pan.x,
-      panY: pan.y,
+      clientX: e.clientX,
+      clientY: e.clientY,
+      svgX: sx,
+      svgY: sy,
+      panX: viewStateRef.current.x,
+      panY: viewStateRef.current.y,
       moved: false,
     }
   }
 
   const handleMouseMove = (e: ReactMouseEvent<HTMLDivElement>) => {
-    if (hoveredWedge) {
+    if (hoveredWedge && !isTouchInteractionRef.current) {
       setHoverPos({ x: e.clientX, y: e.clientY })
     }
     if (!isDragging || !dragStartRef.current) return
-    const dx = e.clientX - dragStartRef.current.x
-    const dy = e.clientY - dragStartRef.current.y
-    if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+    const pxDx = e.clientX - dragStartRef.current.clientX
+    const pxDy = e.clientY - dragStartRef.current.clientY
+    if (Math.abs(pxDx) > 5 || Math.abs(pxDy) > 5) {
       dragStartRef.current.moved = true
     }
-    setPan({
-      x: dragStartRef.current.panX + dx,
-      y: dragStartRef.current.panY + dy,
-    })
+    const [sx, sy] = clientToSvgRoot(e.clientX, e.clientY)
+    const nextX = dragStartRef.current.panX + (sx - dragStartRef.current.svgX)
+    const nextY = dragStartRef.current.panY + (sy - dragStartRef.current.svgY)
+    viewStateRef.current = { ...viewStateRef.current, x: nextX, y: nextY }
+    setPan({ x: nextX, y: nextY })
   }
 
   const handleMouseUp = () => {
@@ -356,6 +606,7 @@ export function FanChartExplorer({
   }
 
   const resetView = () => {
+    viewStateRef.current = { zoom: 1, x: 0, y: 0 }
     setZoom(1)
     setPan({ x: 0, y: 0 })
   }
@@ -414,6 +665,7 @@ export function FanChartExplorer({
 
   return (
     <div
+      ref={shellRef}
       className={`tb-tree-shell is-${surface}`}
       onClick={() => {
         setEgoMenuOpen(false)
@@ -437,7 +689,9 @@ export function FanChartExplorer({
             }}
             aria-expanded={egoMenuOpen}
           >
-            <span className="tb-serif-title">Family Tree</span>
+            <span className="tb-serif-title">
+              <span className="tb-hide-mobile">Family </span>Tree
+            </span>
             <span className="tb-pill-divider" />
             <img
               src={resolveAvatar(egoPerson)}
@@ -445,8 +699,12 @@ export function FanChartExplorer({
               className="tb-mini-avatar"
             />
             <span className="tb-ego-label">
-              {shortDisplayName(egoPerson, false)}
-              {loggedInName ? ' (You)' : ''}
+              {getPersonFirstName(egoPerson)}
+              <span className="tb-hide-mobile">
+                {' '}
+                {getPersonSurname(egoPerson)}
+                {loggedInName ? ' (You)' : ''}
+              </span>
             </span>
             <span className="tb-caret">▾</span>
           </button>
@@ -494,7 +752,9 @@ export function FanChartExplorer({
             }}
             aria-expanded={kinMenuOpen}
           >
-            <span>Siblings, Kids &amp; Gerding Kin</span>
+            <span>
+              <span className="tb-hide-mobile">Siblings, Kids &amp; Gerding </span>Kin
+            </span>
             <span className="tb-caret">▾</span>
           </button>
 
@@ -582,11 +842,12 @@ export function FanChartExplorer({
           type="button"
           className="tb-pill tb-search-pill"
           onClick={onOpenSearch}
-          title="Search all 137 relatives and 874 archival records (Ctrl+K / ⌘K)"
+          title="Search all relatives and archival records (Ctrl+K / ⌘K)"
+          aria-label="Search relatives and records"
         >
           <span aria-hidden="true">⌕</span>
-          <span>Search</span>
-          <kbd className="tb-kbd">⌘K</kbd>
+          <span className="tb-hide-mobile">Search</span>
+          <kbd className="tb-kbd tb-hide-mobile">⌘K</kbd>
         </button>
 
         <button
@@ -605,8 +866,8 @@ export function FanChartExplorer({
       {/* =================================================================== */}
       {chartStyle === 'fan' && (
         <div
+          ref={viewportRef}
           className={`tb-fan-viewport ${isDragging ? 'is-dragging' : ''}`}
-          onWheel={handleWheel}
           onMouseDown={handleMouseDown}
           onMouseMove={handleMouseMove}
           onMouseUp={handleMouseUp}
@@ -616,12 +877,13 @@ export function FanChartExplorer({
           }}
         >
           <svg
+            ref={svgRef}
             className="tb-fan-svg"
             viewBox="-800 -788 1600 968"
             preserveAspectRatio="xMidYMid meet"
           >
-            <g transform={`translate(${pan.x / zoom}, ${pan.y / zoom}) scale(${zoom})`}>
-              {/* Radial Ancestor Wedges (Up to 16 Generations — Colored by Last Name, First Names Only) */}
+            <g transform={`translate(${pan.x.toFixed(2)}, ${pan.y.toFixed(2)}) scale(${zoom.toFixed(4)})`}>
+              {/* Radial Ancestor Wedges (Up to 17 Generations — Colored by Last Name, First Names Only) */}
               {wedges.map((w) => {
                 const wSurname = getPersonSurname(w.person)
                 const matchesSurnameFilter = !focusSurname || wSurname === focusSurname
@@ -641,16 +903,30 @@ export function FanChartExplorer({
                 const midDeg = (w.a0 + w.a1) / 2
                 const midR = (w.r0 + w.r1) / 2
                 const [tx, ty] = polarToCartesian(midR, midDeg)
-                const arcSpanPx = ((w.a1 - w.a0) * Math.PI * midR) / 180
+                const effectiveSpanDeg = Math.max(
+                  w.a1 - w.a0,
+                  w.r0 > 540 ? 0.55 : w.r0 > 430 ? 0.42 : 0
+                )
+                const arcSpanSvg = (effectiveSpanDeg * Math.PI * midR) / 180
+                const ringDepth = w.r1 - w.r0
 
                 // Strictly FIRST NAME ONLY inside every box
                 const labelText = getPersonFirstName(w.person)
 
+                // Progressive disclosure: as you pinch-zoom deep (up to 650%), even 15th–17th gen first names appear cleanly
                 const showLabel =
                   w.gen <= 2 ||
-                  (w.gen <= 4 && arcSpanPx >= 13) ||
-                  (w.gen <= 8 && arcSpanPx * zoom >= 14) ||
-                  (w.gen <= 13 && arcSpanPx * zoom >= 16)
+                  (w.gen <= 4 && arcSpanSvg >= 13) ||
+                  arcSpanSvg * zoom >= 12.5
+
+                const computedFontSize =
+                  w.gen === 1
+                    ? 13.5
+                    : w.gen === 2
+                      ? 12.5
+                      : w.gen === 3
+                        ? 11
+                        : Math.min(9.2, Math.max(2.1, Math.min(ringDepth * 0.34, arcSpanSvg * 0.72)))
 
                 const isTangential = w.gen <= 2
                 const textRot = isTangential
@@ -669,12 +945,13 @@ export function FanChartExplorer({
                       transition: 'opacity 0.16s ease',
                     }}
                     onMouseEnter={(e) => {
+                      if (isTouchInteractionRef.current) return
                       setHoveredWedge(w)
                       setHoverPos({ x: e.clientX, y: e.clientY })
                     }}
                     onClick={(e) => {
                       e.stopPropagation()
-                      if (dragStartRef.current?.moved) return
+                      if (dragStartRef.current?.moved || gestureMovedRef.current) return
                       setHoveredWedge(null)
                       onOpenPersonCard(w.person.id)
                     }}
@@ -694,7 +971,7 @@ export function FanChartExplorer({
                         dominantBaseline="central"
                         className="tb-wedge-label"
                         fill={textPrimary}
-                        fontSize={w.gen === 1 ? 13.5 : w.gen === 2 ? 12.5 : w.gen === 3 ? 11 : 9.2}
+                        fontSize={computedFontSize}
                         fontWeight={w.gen <= 2 ? 600 : 500}
                         style={{ pointerEvents: 'none' }}
                       >
@@ -712,10 +989,11 @@ export function FanChartExplorer({
                 </clipPath>
               </defs>
               <g
+                className="tb-ego-medallion"
                 style={{ cursor: 'pointer' }}
                 onClick={(e) => {
                   e.stopPropagation()
-                  if (dragStartRef.current?.moved) return
+                  if (dragStartRef.current?.moved || gestureMovedRef.current) return
                   onOpenPersonCard(egoPerson.id)
                 }}
               >
@@ -1020,7 +1298,10 @@ export function FanChartExplorer({
                   <span>{focusSurname}</span>
                 </>
               ) : (
-                <span>● {fanSurnames.length} surnames</span>
+                <span>
+                  ● {fanSurnames.length}
+                  <span className="tb-hide-mobile"> surnames</span>
+                </span>
               )}
               <span className="tb-caret">▾</span>
             </button>
@@ -1069,7 +1350,10 @@ export function FanChartExplorer({
                 setStyleMenuOpen(false)
               }}
             >
-              <span>◈ {maxGen + 1} generations</span>
+              <span>
+                <span className="tb-hide-mobile">◈ {maxGen + 1} generations</span>
+                <span className="tb-show-mobile-inline">{maxGen + 1}g</span>
+              </span>
               <span className="tb-caret">▾</span>
             </button>
             {genMenuOpen && (
@@ -1102,13 +1386,24 @@ export function FanChartExplorer({
             }}
           >
             <span>
-              {chartStyle === 'fan'
-                ? '◐ Fan chart'
-                : chartStyle === 'generations'
-                  ? '⊞ Generations'
-                  : chartStyle === 'lifespans'
-                    ? '▤ Lifespans'
-                    : '⑃ Lineage paths'}
+              <span className="tb-hide-mobile">
+                {chartStyle === 'fan'
+                  ? '◐ Fan chart'
+                  : chartStyle === 'generations'
+                    ? '⊞ Generations'
+                    : chartStyle === 'lifespans'
+                      ? '▤ Lifespans'
+                      : '⑃ Lineage paths'}
+              </span>
+              <span className="tb-show-mobile-inline">
+                {chartStyle === 'fan'
+                  ? 'Fan'
+                  : chartStyle === 'generations'
+                    ? 'Gens'
+                    : chartStyle === 'lifespans'
+                      ? 'Span'
+                      : 'Paths'}
+              </span>
             </span>
             <span className="tb-caret">▾</span>
           </button>
@@ -1163,7 +1458,7 @@ export function FanChartExplorer({
             <div className="tb-pill tb-zoom-pill">
               <button
                 type="button"
-                onClick={() => setZoom((z) => Math.max(0.55, Number((z - 0.2).toFixed(2))))}
+                onClick={() => zoomAroundViewportCenter(0.8)}
                 aria-label="Zoom out"
               >
                 −
@@ -1171,7 +1466,7 @@ export function FanChartExplorer({
               <span>{Math.round(zoom * 100)}%</span>
               <button
                 type="button"
-                onClick={() => setZoom((z) => Math.min(3.4, Number((z + 0.2).toFixed(2))))}
+                onClick={() => zoomAroundViewportCenter(1.25)}
                 aria-label="Zoom in"
               >
                 +

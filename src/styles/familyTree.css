@@ -4311,7 +4311,7 @@
 .tb-fan-svg {
   width: 100%;
   height: 100%;
-  max-height: calc(100% - 70px);
+  max-height: 100%;
   display: block;
 }
 
@@ -6500,4 +6500,303 @@
 .utv-page-scroll.is-paper::-webkit-scrollbar-thumb {
   background: rgba(120, 110, 95, 0.28);
   border-radius: 999px;
+}
+
+
+/* ========================================================================= */
+/* MOBILE TOUCH, PINCH-ZOOM & PINNED HUD CONTROLS OPTIMIZATION               */
+/* ========================================================================= */
+
+.tb-show-mobile-inline {
+  display: none;
+}
+
+.utv-mobile-grabber {
+  display: none;
+}
+
+/* Lock touch gestures to the Fan Chart SVG stage so pinching zooms ONLY the tree while HUD stays pinned */
+.tb-fan-viewport {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  overscroll-behavior: none;
+}
+
+.tb-tree-shell {
+  overscroll-behavior: none;
+}
+
+@media (max-width: 720px) {
+  .tb-hide-mobile {
+    display: none !important;
+  }
+
+  .tb-show-mobile-inline {
+    display: inline !important;
+  }
+
+  .nyt-tree-root.is-canvas-mode {
+    min-height: 0;
+    height: calc(var(--app-h, 100dvh) - var(--topbar-h, 56px));
+  }
+
+  /* Compact, non-colliding Top HUD row on phones */
+  .tb-float-tl {
+    top: 10px;
+    left: 10px;
+    gap: 6px;
+    flex-wrap: nowrap;
+    max-width: calc(100vw - 104px);
+  }
+
+  .tb-float-tr {
+    top: 10px;
+    right: 10px;
+    gap: 6px;
+  }
+
+  .tb-pill {
+    height: 36px;
+    padding: 0 11px;
+    font-size: 12px;
+    gap: 6px;
+  }
+
+  .tb-search-pill,
+  .tb-icon-pill {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .tb-serif-title {
+    font-size: 15.5px;
+  }
+
+  .tb-mini-avatar {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* Contextual Top-Center Segmented Pill (Gallery|Index, Timeline Lenses) sits cleanly below top row */
+  .utv-float-tc {
+    top: 54px;
+    max-width: calc(100vw - 20px);
+  }
+
+  .utv-seg-pill .tb-dock-tab {
+    padding: 5px 11px;
+    font-size: 11.5px;
+  }
+
+  /* Single slim horizontal control strip right above the 5-tab dock */
+  .tb-float-br {
+    left: 10px;
+    right: 10px;
+    bottom: calc(54px + env(safe-area-inset-bottom, 0px));
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 5px;
+  }
+
+  .tb-float-br .tb-pill {
+    height: 33px;
+    padding: 0 9px;
+    font-size: 11.5px;
+    gap: 4px;
+  }
+
+  .tb-float-br .tb-icon-pill {
+    width: 33px;
+    height: 33px;
+    padding: 0;
+    flex-shrink: 0;
+  }
+
+  .tb-zoom-pill {
+    padding: 0 4px !important;
+    gap: 1px !important;
+  }
+
+  .tb-zoom-pill button {
+    width: 24px;
+    height: 24px;
+    font-size: 15px;
+  }
+
+  .tb-zoom-pill span {
+    min-width: 36px;
+    font-size: 11px;
+  }
+
+  /* Pinned Bottom 5-Tab Dock — all 5 tabs fit cleanly across 350px+ screens */
+  .tb-bottom-dock {
+    left: 10px;
+    right: 10px;
+    transform: none;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    justify-content: space-between;
+    max-width: none;
+    padding: 3px;
+  }
+
+  .tb-bottom-dock .tb-dock-tab {
+    flex: 1;
+    text-align: center;
+    padding: 7px 6px;
+    font-size: 12px;
+  }
+
+  /* Full-bleed Fan Chart SVG stage behind floating translucent pills */
+  .tb-fan-svg {
+    max-height: 100%;
+    padding-bottom: 0;
+  }
+
+  /* Clamp all dropdown popovers safely inside phone screen bounds */
+  .tb-popover {
+    position: fixed;
+    top: 114px;
+    left: 12px;
+    right: 12px;
+    width: auto !important;
+    min-width: 0;
+    max-width: calc(100vw - 24px);
+    max-height: 60dvh;
+    overflow-y: auto;
+    z-index: 95;
+  }
+
+  .tb-up-popover {
+    top: auto;
+    bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    left: 12px;
+    right: 12px;
+  }
+
+  .tb-kin-pop-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Native-style rounded Bottom Sheet for Person Drawer & Place Drawer on phones */
+  .utv-person-drawer {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: min(76dvh, calc(var(--app-h, 100dvh) - var(--topbar-h, 56px) - 52px));
+    border-radius: 22px 22px 0 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    z-index: 1190;
+    animation: utvSheetUp 0.22s cubic-bezier(0.2, 0.85, 0.3, 1);
+  }
+
+  .utv-place-drawer {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: min(68dvh, calc(var(--app-h, 100dvh) - var(--topbar-h, 56px) - 60px));
+    border-radius: 22px 22px 0 0;
+    padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+    z-index: 40;
+  }
+
+  @keyframes utvSheetUp {
+    from {
+      opacity: 0;
+      transform: translateY(36px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .utv-mobile-grabber {
+    display: block;
+    width: 38px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(130, 120, 105, 0.34);
+    margin: 8px auto 0;
+    flex-shrink: 0;
+  }
+
+  .utv-drawer-header {
+    padding: 10px 14px 10px;
+  }
+
+  .utv-drawer-name {
+    font-size: 18.5px;
+  }
+
+  .utv-icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .utv-drawer-tabs {
+    margin: 0 14px 8px;
+  }
+
+  .utv-drawer-tab {
+    font-size: 11.5px;
+    padding: 6px 4px;
+  }
+
+  .utv-drawer-body {
+    padding: 8px 15px 24px;
+  }
+
+  .utv-doc-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Subview Mobile Spacing & 16px Inputs (prevents iOS Safari input auto-zoom) */
+  .utv-page-scroll {
+    padding: 96px 16px calc(106px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .utv-book-scroll {
+    padding-top: 64px;
+  }
+
+  .utv-book-prose p {
+    font-size: 17px;
+    line-height: 1.68;
+  }
+
+  .utv-museum-table {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 14px;
+  }
+
+  .utv-inline-search,
+  .tb-cmd-input-row input {
+    font-size: 16px !important;
+  }
+
+  .utv-inline-search {
+    width: 100%;
+  }
+
+  /* Mobile Fullscreen Museum Lightbox */
+  .utv-museum-lightbox {
+    padding: 12px 12px calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .utv-mlb-canvas {
+    min-height: 38dvh;
+    max-height: 46dvh;
+    padding: 8px 34px;
+  }
+
+  .utv-mlb-sidebar {
+    padding: 15px;
+  }
 }

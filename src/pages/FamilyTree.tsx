@@ -180,7 +180,9 @@ export default function FamilyTree() {
                 onClick={() => setEgoMenuOpen((o) => !o)}
                 aria-expanded={egoMenuOpen}
               >
-                <span className="tb-serif-title">Family Tree</span>
+                <span className="tb-serif-title">
+                  <span className="tb-hide-mobile">Family </span>Tree
+                </span>
                 <span className="tb-pill-divider" />
                 <img
                   src={resolveAvatar(egoPerson.id)}
@@ -285,10 +287,11 @@ export default function FamilyTree() {
               type="button"
               className="tb-pill tb-search-pill"
               onClick={() => setSearchOpen(true)}
+              aria-label="Search relatives and records"
             >
               <span aria-hidden="true">⌕</span>
-              <span>Search</span>
-              <kbd className="tb-kbd">⌘K</kbd>
+              <span className="tb-hide-mobile">Search</span>
+              <kbd className="tb-kbd tb-hide-mobile">⌘K</kbd>
             </button>
 
             <button
