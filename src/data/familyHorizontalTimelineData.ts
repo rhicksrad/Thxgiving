@@ -1201,31 +1201,31 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
     yearSort: 1862.5,
     axisYearLabel: '1861',
     yearsSpanLabel: '1861–1865',
-    locationLabel: 'NY · IN · OH · Divided Border States KY, W.Va. & MO · IA',
+    locationLabel: 'NY · MI · IN · OH · Divided Border States KY, W.Va. & MO · IA',
     eraZoneId: 'era-5-civil-war-rails',
     kind: 'war',
     lenses: ['wars'],
-    categoryBadge: '100% UNION · CIVIL WAR',
+    categoryBadge: '100% UNION · 47 KIN · 0 CSA',
     accentHex: '#224B7D',
-    headline: 'The American Civil War — Why 100% of Our 11 Soldiers Across 7 States Wore Union Blue',
-    stakesBadge: '10 Roll of Honor entries (11 Union soldiers) · 0 Confederate · 3 Border States',
+    headline: 'The American Civil War — 47 Direct, Brother & First-Cousin Union Servicemen (and 0 Confederates) Across 8 States',
+    stakesBadge: '47 Uniformed Union Kin (+1 Draft & +7 2nd Cousins) · 0 Confederate · 8 Gold-Star Wartime Dead',
     popupHook:
-      'Even inside bitterly divided slaveholding Border States (Kentucky, Western Virginia & Missouri), every single soldier on both the Hicks and Gerding trees fought for the Union.',
+      'An exhaustive audit of every brother, stepbrother, uncle, and male first cousin across Free and divided Border States uncovered 47 uniformed Union servicemen (+7 second cousins) — and 0 Confederates.',
     imageUrl: './docs/tree/civil-war-16th-ny-artillery.jpg',
     imageCaption:
-      'Union volunteer artilleryman — representing 11 documented Union soldiers (and 0 Confederates) across Upstate New York, Indiana, Ohio, Kentucky, West Virginia, Missouri, and Iowa.',
+      'Union volunteer artilleryman — representing 47 verified direct, brother, uncle, and first-cousin Union soldiers & sailors (plus 7 second cousins and 0 Confederates) across NY, MI, IN, OH, KY, W.Va., MO, and IA.',
     imageDocId: 'doc-civil-war-16th-ny',
     showCivilWarUnionBreakdown: true,
     worldWhyItHappened: [
       'When eleven Southern slaveholding states seceded after Abraham Lincoln’s election and fired on Fort Sumter in April 1861, the survival of the United States and the fate of four million enslaved people hung on whether the free states could hold the strategic Border States — Maryland, western Virginia, Kentucky, and Missouri.',
-      'Inside those Border States, the war was an intimate neighborhood struggle: Confederate raiders burned B&O Railroad bridges in western Virginia, Confederate armies invaded Kentucky, and bushwhackers terrorized pro-Union German farmsteads along the Missouri River.',
+      'Inside those Border States, the war was an intimate neighborhood struggle that regularly split brothers and cousins onto opposite sides: Confederate raiders burned B&O Railroad bridges in western Virginia, Confederate armies invaded Kentucky, and bushwhackers terrorized pro-Union German farmsteads along the Missouri River.',
     ],
     familyHowAndWhy: [
-      'Why did 100% of our documented soldiers (11 men across 10 Roll of Honor entries, 0 Confederate) stand with the United States? Their earlier migrations tell the whole story: in Upstate New York, recent County Cavan famine immigrant Pvt. James B. Hicks enlisted around age fifty in the 16th N.Y. Heavy Artillery while brother Robert Hicks Sr. registered on the July 1863 Stratford Union draft, Lt. Samuel L. Bliss mustered in Herkimer militia, and 17-year-old Jesse M. Buell joined the Union Navy.',
-      'Across the Ohio and Border States, generations of free-soil Quaker and upland yeoman convictions held firm under fire: Indiana farmer Pvt. Adam Ferrell marched with the 34th Indiana ("Morton Rifles"); Quaker grandson Pvt. John Andrew Pittser enlisted in the 60th Ohio; Capt. Samuel Holt broke with secessionist Richmond to help defend the new free state of West Virginia (6th & 17th W.Va. Inf.); Kentucky mountaineer Pvt. John B. Kimbrell chose the 14th & 4th Ky. Union Infantry; and in Missouri, German "Forty-Eighter" immigrants Pvt. Christian Heinrich Gerding (54th Enrolled Mo. Militia) and Cpl. Conrad Biesemeier (5th Iowa Cavalry, alongside martyred Union brother Friedrich Christian Biesemeier) fiercely opposed slavery and defended the Union along the Missouri River.',
+      'Checking not only direct grandfathers but every brother, stepbrother, brother-in-law, uncle, and male first cousin across the tree yielded an extraordinary verdict: 47 uniformed Union servicemen (plus July 1863 Union draft registrant Robert Hicks Sr. and 7 verified second-cousin Union soldiers) and 0 Confederates — 100.0% Union blue. On the paternal New York & New England side (15 uniformed + 1 draft), Cavan immigrant Pvt. James B. Hicks (16th N.Y. Heavy Art.), Lt. Samuel L. Bliss, and Seaman Jesse M. Buell (U.S. Navy) stood alongside Sarah Dockstader Bliss’s three brothers — Gold-Star Pvt. Daniel Doxtader (36th Ind., d. Nashville 1862), Deep Bottom amputee Pvt. Philander Doxtader (115th N.Y.), and Shiloh survivor Sgt. Albert Doxtader — plus Henry DeWitt Call’s six Purinton first cousins, including 1st Lt. Alfred B. Purinton (4th Mich. Cav., present at the May 10, 1865 capture of Confederate President Jefferson Davis) and Pvts. Thomas & Oscar Purinton, who served in the exact same 6th West Virginia Union Infantry as maternal ancestor Capt. Samuel Holt!',
+      'Across Indiana, Ohio, and the slaveholding Border States of Kentucky, West Virginia, and Missouri, free-soil Quaker, upland mountaineer, and German "Forty-Eighter" convictions held 100% firm (32 uniformed Union kin, 0 Confederate): Vicksburg martyr Pvt. Adam Ferrell (34th Ind.), Pvt. John A. Pittser (60th Ohio), Andersonville survivor Pvt. John B. Kimbrell (14th Ky. Cav. & 4th Ky. Mtd. Inf.) and his brother Cpl. David B. Kimbrell (8th Ky. Inf., Lookout Mountain), Capt. Samuel Holt (6th & 17th W.Va. Inf.) with 14 McGee, Gandy, Howard, Hartley, Orr, Stutler, Upton & Cochran brothers and cousins (including Andersonville martyr Pvt. Joseph N. Stutler), and in Missouri/Iowa Pvt. Christian H. Gerding (54th Enrolled Mo. Militia), Cpl. Conrad Biesemeier & Gold-Star brother Pvt. Friedrich Christian Biesemeier (5th Iowa Cav., DOW Jan. 1865), Cpl. August Altheide (4th Mo. Cav., Pea Ridge), and Pvt. Herman Lefholz (49th Mo. Inf.).',
     ],
     primaryProof:
-      'Compiled Union Military Service & Pension Files (NARA): 34th Ind. Inf., 14th/4th Ky. Inf., 6th/17th W.Va. Inf., 60th Ohio Inf., 16th N.Y. Heavy Art., 54th Enrolled Mo. Militia & 5th Iowa Vol. Cavalry.',
+      'NARA CMSR & Pension Files; Official AG Rosters of NY, MI, IN (Terrell), OH, KY (Speed), W.Va., MO & IA (5th Iowa Cav.): 47 verified immediate-kin Union servicemen (+1 Union draftee, +7 2nd cousins), 0 CSA/MSG.',
     participants: [
       {
         personId: 'capt-samuel-holt',

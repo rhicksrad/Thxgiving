@@ -468,14 +468,14 @@ export const COHESIVE_STORY_CHAPTERS: CohesiveChapter[] = [
   {
     id: 'chapter-4',
     kicker: 'Chapter 4 · 1833–1930',
-    title: 'Up the Missouri River, ten Union banners, and the Indiana prairies',
+    title: 'Up the Missouri River, forty-seven Union banners, and the Indiana prairies',
     illustration: {
       docId: 'doc-summary-art-ch4',
       plateLabel: 'Plate IV · The Missouri Rhineland & Wabash Prairie, 1848–1920',
       imageUrl: './docs/tree/summary-art/ch4-missouri-union.jpg',
       alt: 'Etching and watercolor panorama of a sidewheel steamer passing the limestone bluffs of the Missouri River, Union cavalry and infantry marching under Stars-and-Stripes banners, and autumn Indiana farmsteads.',
       caption:
-        'Steaming past the limestone bluffs of Franklin and Warren Counties, Missouri (1848), eleven ancestors marching exclusively under Union blue across New York, Indiana, Ohio, Kentucky, West Virginia, and Missouri (1861–1865), and the Wingate and Hillsboro farmsteads of west-central Indiana.',
+        'Steaming past the limestone bluffs of Franklin and Warren Counties, Missouri (1848), forty-seven direct, brother, uncle, and first-cousin servicemen marching exclusively under Union blue across eight states (1861–1865, 0 Confederates), and the Wingate and Hillsboro farmsteads of west-central Indiana.',
     },
     blocks: [
       para(
@@ -502,7 +502,13 @@ export const COHESIVE_STORY_CHAPTERS: CohesiveChapter[] = [
         t(' and seven children from Extertal in Lippe-Detmold to Pinckney, dying there in the July 1849 cholera epidemic. Together those German Evangelical townships west of St. Louis—Boeuf Township, New Haven, Pinckney, Holstein, and Marthasville—formed the Missouri Rhineland.')
       ),
       para(
-        t('When the Civil War broke over America in April 1861, our ancestors lived not only in Northern free states like New York, Indiana, and Ohio, but straight across three bitterly divided slaveholding Border States—Missouri, Kentucky, and western Virginia. Yet the archival record leaves zero ambiguity about which side our family fought on: one hundred percent of every documented Civil War soldier across Ryan Hicks’s paternal New York lines (four of four), Ryan Hicks’s maternal Indiana, Ohio, Kentucky, and West Virginia lines (four of four), and Mike Gerding’s German-Missouri lines (two Roll of Honor entries representing three brothers) wore Union blue—ten Roll of Honor entries (eleven soldiers) for the United States and zero for the Confederacy, while Linda (Woody) Gerding’s verified Jackson County and St. Joseph Missouri lines record zero Civil War combatants on either side prior to her father '),
+        t('When the Civil War broke over America in April 1861, our families lived not only in Northern free states like New York, Michigan, Indiana, and Ohio, but straight across three bitterly divided slaveholding Border States—Missouri, Kentucky, and western Virginia. Yet an exhaustive audit of every direct grandfather, brother, stepbrother, brother-in-law, uncle, and male first cousin across the entire tree leaves zero ambiguity about which side our family fought on: one hundred percent of every documented Civil War serviceman—forty-seven uniformed immediate-kin Union soldiers and sailors (fifteen plus one July 1863 Union draftee on Ryan Hicks’s paternal lines, twenty-seven on Ryan Hicks’s maternal lines, and five on Mike Gerding’s German-Missouri lines, plus seven verified second-cousin Union soldiers) and zero Confederates—wore Union blue. Eight close kin gave their lives in Union uniform from Vicksburg, Nashville, and Pulaski to Andersonville Prison; '),
+        p('sarah-dockstader', 'Sarah Dockstader Bliss'),
+        t(' lost one brother at Nashville while two more survived Shiloh wounds and a Virginia battlefield amputation; '),
+        p('henry-call', 'Henry DeWitt Call'),
+        t('’s first cousin First Lieutenant Alfred B. Purinton rode with the 4th Michigan Cavalry in the May 1865 capture of fleeing Confederate President Jefferson Davis while two of Alfred’s brothers served in the 6th West Virginia Union Infantry—the exact same regiment as maternal ancestor '),
+        p('capt-samuel-holt', 'Captain Samuel Holt'),
+        t('—and Linda (Woody) Gerding’s verified Jackson County and St. Joseph Missouri lines record zero Civil War combatants on either side prior to her father '),
         p('ronald-h-woody', 'Ronald Harold Woody'),
         t('’s 1945–1947 World War II United States Army service.')
       ),
@@ -858,7 +864,7 @@ export const COHESIVE_STORY_CHAPTERS: CohesiveChapter[] = [
         t(' stepped into the uniform of the United States Navy, carrying the unbroken 1760 County Cavan Hicks surname back onto blue water four centuries after '),
         p('john-howland', 'John Howland'),
         t(' caught a trailing topsail halyard in a mid-Atlantic gale, a century and a half after Union Seaman '),
-        p('jesse-m-buell', 'Jesse M. Buell'),
+        p('clara-buell', 'Jesse M. Buell'),
         t(', and eighty years after great-grandfathers '),
         p('leroy-gerding', 'Leroy Gerding'),
         t(' and '),

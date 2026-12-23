@@ -25,10 +25,26 @@ export interface OverlayHubInput {
   peopleIds: string[]
 }
 
+export interface CustomBookViewport {
+  width: number
+  height: number
+  spineX: number
+  projectLatLng: (
+    lat: number,
+    lng: number
+  ) => {
+    x: number
+    y: number
+    pane: 'west' | 'east'
+    inOwnPane: boolean
+  }
+}
+
 export interface PlacesTimelapseOverlayProps {
   map: L.Map | null
   eastMap?: L.Map | null
   splitSeamX?: number | null
+  bookViewport?: CustomBookViewport | null
   projTick: number
   surface: 'paper' | 'dark'
   zoomLevel: number
@@ -1255,6 +1271,7 @@ export function PlacesTimelapseOverlay({
   map,
   eastMap = null,
   splitSeamX = null,
+  bookViewport = null,
   projTick,
   surface,
   zoomLevel,
@@ -1302,15 +1319,20 @@ export function PlacesTimelapseOverlay({
   }, [])
 
   const frameLayout = useMemo(() => {
-    if (!map) return null
+    if (!map && !bookViewport) return null
     void projTick
 
-    const westSize = map.getSize()
-    const isSplit = Boolean(eastMap && splitSeamX !== null && splitSeamX > 0)
-    const eastSize = isSplit && eastMap ? eastMap.getSize() : null
-    const seamX = isSplit ? splitSeamX! : null
-    const viewW = isSplit ? seamX! + (eastSize?.x || 480) : westSize.x || 1200
-    const viewH = westSize.y || 800
+    const westSize = map ? map.getSize() : null
+    const isBook = Boolean(bookViewport && bookViewport.width > 0 && bookViewport.height > 0)
+    const isSplit = isBook || Boolean(eastMap && splitSeamX !== null && splitSeamX > 0)
+    const eastSize = !isBook && isSplit && eastMap ? eastMap.getSize() : null
+    const seamX = isBook ? bookViewport!.spineX : isSplit ? splitSeamX! : null
+    const viewW = isBook
+      ? bookViewport!.width
+      : isSplit
+        ? seamX! + (eastSize?.x || 480)
+        : westSize?.x || 1200
+    const viewH = isBook ? bookViewport!.height : westSize?.y || 800
     const pad = 160
     const inPaddedView = (x: number, y: number) =>
       x >= -pad && x <= viewW + pad && y >= -pad && y <= viewH + pad
@@ -1319,7 +1341,10 @@ export function PlacesTimelapseOverlay({
       lat: number,
       lng: number
     ): { x: number; y: number; pane: 'west' | 'east'; inOwnPane: boolean } => {
-      if (isSplit && eastMap && seamX !== null) {
+      if (isBook && bookViewport) {
+        return bookViewport.projectLatLng(lat, lng)
+      }
+      if (isSplit && eastMap && seamX !== null && map) {
         if (lng < -30) {
           const p = map.latLngToContainerPoint([lat, lng])
           const inOwn = p.x >= -28 && p.x <= seamX - 4 && p.y >= -40 && p.y <= viewH + 40
@@ -1330,7 +1355,7 @@ export function PlacesTimelapseOverlay({
         const inOwn = sx >= seamX + 4 && sx <= viewW + 28 && p.y >= -40 && p.y <= viewH + 40
         return { x: sx, y: p.y, pane: 'east', inOwnPane: inOwn }
       }
-      const p = map.latLngToContainerPoint([lat, lng])
+      const p = map!.latLngToContainerPoint([lat, lng])
       return {
         x: p.x,
         y: p.y,
@@ -1347,12 +1372,15 @@ export function PlacesTimelapseOverlay({
     const maxHaloPerSettlement =
       clarityLens === 'movers'
         ? 0
-        : isWide
-          ? 3
-          : isRegional
-            ? 5
-            : 9
-    const haloMedallionSize = isWide ? 27 : isRegional ? 30 : 33
+        : isBook && zoomLevel < 5.2
+          ? 2
+          : isWide
+            ? 3
+            : isRegional
+              ? 5
+              : 9
+    const haloMedallionSize =
+      isBook && zoomLevel < 5.2 ? 23 : isWide ? 27 : isRegional ? 30 : 33
 
     // 1. Evaluate all active tracks at `playYear`
     const settledEntries: EvaluatedEntry[] = []
@@ -1595,12 +1623,16 @@ export function PlacesTimelapseOverlay({
       }
 
       const shownStackFaces = Math.min(3, count)
-      const avatarSize = isWide ? 34 : 38
+      const avatarSize = isBook && zoomLevel < 5.2 ? 28 : isWide ? 34 : 38
       const stackWidth =
         avatarSize +
         (shownStackFaces - 1) * (avatarSize - 11) +
         (count > 3 ? 22 : 0)
-      const vessel = resolveConvoyVesselSprite(bucket.kind, playYear, lead, isWide)
+      const rawVessel = resolveConvoyVesselSprite(bucket.kind, playYear, lead, isWide)
+      const vessel =
+        rawVessel && isBook && zoomLevel < 5.2
+          ? { ...rawVessel, widthPx: Math.max(46, rawVessel.widthPx - 12) }
+          : rawVessel
 
       convoys.push({
         id: `convoy-${lead.track.person.id}`,
@@ -2028,6 +2060,7 @@ export function PlacesTimelapseOverlay({
     map,
     eastMap,
     splitSeamX,
+    bookViewport,
     projTick,
     zoomLevel,
     playYear,
@@ -2038,7 +2071,7 @@ export function PlacesTimelapseOverlay({
     hideFloatingInset,
   ])
 
-  if (!map || !frameLayout) return null
+  if ((!map && !bookViewport) || !frameLayout) return null
 
   // Resolve active hover/pinned tooltip (either a Convoy Roster or a Solo Medallion Card)
   const effectiveConvoyId = pinnedConvoyId ?? hoveredConvoyId

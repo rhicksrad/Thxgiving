@@ -429,7 +429,7 @@ const GAZETTEER: GazetteerMatch[] = [
     docId: 'doc-photo-westphalia-farm',
   },
   {
-    keywords: ['krefeld', 'crefelt', 'rhineland'],
+    keywords: ['krefeld', 'crefelt', 'lower rhineland', 'rhineland, germany', 'rhineland, prussia'],
     canonical: 'Krefeld (Crefelt) & the Lower Rhineland, Germany',
     lat: 51.3388,
     lng: 6.5853,
@@ -1039,7 +1039,7 @@ const GAZETTEER: GazetteerMatch[] = [
     docId: 'doc-wm-new-haven-missouri-river',
   },
   {
-    keywords: ['holstein', 'pinckney', 'marthasville', 'charrette', 'kruegerville', 'krugerville', 'augusta', 'big spring', 'montgomery co., mo'],
+    keywords: ['holstein', 'pinckney', 'marthasville', 'charrette', 'kruegerville', 'krugerville', 'augusta', 'big spring', 'rhineland district', 'rhineland, mo', 'montgomery co., mo', 'montgomery & warren'],
     canonical: 'Holstein, Pinckney & Marthasville, Southern Warren Co., Missouri',
     lat: 38.6592,
     lng: -91.1574,

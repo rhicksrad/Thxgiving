@@ -238,16 +238,16 @@ export const WORLD_TIMELINE: WorldTimelineEvent[] = [
     shortYear: '1861',
     category: 'war',
     categoryLabel: 'Epidemic & Civil War',
-    headline: 'The American Civil War (1861–1865) — 100% Union Across Free & Divided Border States',
-    metricBadge: '10 of 10 Roll of Honor Entries Union (0 Confederate) · NY · IN · OH · KY · WV · MO · IA',
+    headline: 'The American Civil War (1861–1865) — 47 Direct, Brother & First-Cousin Union Soldiers (0 Confederate)',
+    metricBadge: '47 Uniformed Union Kin (+1 Draft & +7 2nd Cousins) · 0 Confederate · NY · MI · IN · OH · KY · WV · MO · IA',
     imageUrl: './docs/tree/civil-war-16th-ny-artillery.jpg',
     imageCaption:
-      '16th New York Heavy Artillery soldier — standing alongside Pvt. Adam Ferrell (34th Ind., d. Vicksburg 1863), Andersonville survivor Pvt. John B. Kimbrell (14th & 4th Ky.), Capt. Samuel Holt (17th W.Va.), Pvt. John Andrew Pittser (60th Ohio), Pvt. Christian H. Gerding (54th Mo. Militia), and Cpl. Conrad Biesemeier (5th Iowa Cavalry).',
+      '16th New York Heavy Artillery soldier — standing alongside 47 verified direct, brother, uncle, and first-cousin Union servicemen (and 0 Confederates), including 8 Gold-Star wartime Union dead across Vicksburg, Nashville, Andersonville, and Pulaski.',
     imageDocId: 'doc-civil-war-16th-ny',
     worldContext:
       'Virulent pre-antibiotic waves of rural diphtheria and scarlet fever preceded the American Civil War (1861–1865), which tore Border States like Kentucky, western Virginia, and Missouri house against house and claimed more than 620,000 lives from Vicksburg and Andersonville to Petersburg.',
     familyParticipation:
-      'Which side our family fought on — 100% Union (10 documented Roll of Honor entries [11 soldiers], 0 Confederate): (1) Ryan Hicks’s Paternal New York Lines (4 of 4 Union): County Cavan immigrant Pvt. James B. Hicks (16th N.Y. Heavy Artillery, Fort Fisher), brother Robert Hicks Sr. (July 1863 N.Y. Union Draft Roll), Lt. Samuel L. Bliss (N.Y. Militia), and Seaman Jesse M. Buell (U.S. Navy). (2) Ryan Hicks’s Maternal Lines (4 of 4 Union across Indiana, Ohio, Kentucky & West Virginia): Vicksburg martyr Pvt. Adam Ferrell (Co. H, 34th Ind. Inf., d. July 26, 1863), Pvt. John Andrew Pittser (Co. E, 60th Ohio Inf.), Andersonville POW survivor Pvt. John B. Kimbrell (14th Ky. Inf. & 4th Ky. Mtd. Inf., who named his July 1865 son Ulysses Grant Kimbrell), and Capt. Samuel Holt (6th & Co. I, 17th W.Va. Inf.). (3) Mike Gerding’s German-Missouri Lines (2 Roll of Honor entries [3 soldiers], 100% Union): Westphalian immigrant Pvt. Christian Heinrich Gerding (Co. I, 54th Enrolled Mo. Militia) and Lippe-Detmold immigrant Cpl. Conrad Friedrich Anton Biesemeier (Co. D, 5th Iowa Cavalry — whose younger brother Friedrich Christian Biesemeier also died of Union wounds in 1865). (4) Linda (Woody) Gerding’s Missouri Branch: 0 Civil War soldiers (neither Union nor Confederate) identified in verified Jackson Co. / St. Joseph generations, whose documented military roll begins with father Ronald Harold Woody’s 1945–1947 WWII U.S. Army service.',
+      'Exhaustive Direct, Brother, Uncle & First-Cousin Audit — 100% Union (47 uniformed immediate-kin Union servicemen + 1 July 1863 Union Draft registrant + 7 verified 2nd-cousin Union soldiers = 55 Union men, 0 Confederate): (1) Ryan Hicks’s Paternal NY / New England Lines (15 uniformed + 1 draft, 0 CSA): Pvt. James B. Hicks (16th N.Y. Heavy Art.), brother Robert Hicks Sr. (July 1863 N.Y. Draft), Lt. Samuel L. Bliss (N.Y. Militia), Seaman Jesse M. Buell (U.S. Navy), Sarah Dockstader Bliss’s 3 brothers (Pvt. Daniel Doxtader [36th Ind., d. Nashville 1862], amputee Pvt. Philander Doxtader [115th N.Y.] & Shiloh survivor Sgt. Albert Doxtader), Pvt. Dexter E. Buell (14th N.Y. Heavy Art.), Maj. M. D. L. Buell (144th Ohio), 1st Lt. Homer D. Call (76th N.Y. POW), and Henry DeWitt Call’s 6 Purinton 1st cousins (including 1st Lt. Alfred B. Purinton [4th Mich. Cav., capture of Jefferson Davis] and Pvts. Thomas & Oscar Purinton in the 6th W.Va. Inf.). (2) Ryan Hicks’s Maternal IN, OH, KY & W.Va. Lines (27 uniformed Union, 0 CSA): Vicksburg martyr Pvt. Adam Ferrell (34th Ind.), Pvt. John A. Pittser (60th Ohio), Andersonville survivor Pvt. John B. Kimbrell (14th Ky. Cav. & 4th Ky. Mtd. Inf.) & brother Cpl. David B. Kimbrell (8th Ky. Inf., Lookout Mountain), Capt. Samuel Holt (6th & 17th W.Va. Inf.), plus 22 Ratcliff, Coy, Pitzer, Shrack, Stutler, Upton, McGee, Gandy, Howard, Hartley, Orr & Cochran brothers and 1st cousins (including Gold-Star dead Pvt. George A. Coy, Pvt. John Coy, Andersonville martyr Pvt. Joseph N. Stutler & Pvt. William H. Cochran). (3) Mike Gerding’s German-Missouri Lines (5 uniformed Union, 0 CSA/MSG): Pvt. Christian H. Gerding (54th Enrolled Mo. Militia), Cpl. Conrad Biesemeier & Gold-Star brother Pvt. Friedrich Christian Biesemeier (5th Iowa Cav., DOW Jan. 1865), Cpl. August Altheide (4th Mo. Cav., Pea Ridge), and Pvt. Herman Lefholz (49th Mo. Inf., Spanish Fort). (4) Linda (Woody) Gerding’s Missouri Branch: 0 verified Civil War combatants on either side prior to Ronald H. Woody’s 1945–47 WWII U.S. Army service.',
     ancestorIds: [
       'pvt-adam-ferrell',
       'john-b-kimbrell',
@@ -603,13 +603,13 @@ export const FAMILY_WARS: WarRollChapter[] = [
     id: 'war-civil-1861',
     warTitle: 'The American Civil War',
     years: '1861–1865',
-    eraBadge: '10 Union Roll of Honor Entries (11 Soldiers) · 0 Confederate · 100% Union',
+    eraBadge: '47 Uniformed Union Kin (+1 Draft & +7 2nd Cousins) · 0 Confederate · 100% Union',
     heroImageUrl: './docs/tree/civil-war-16th-ny-artillery.jpg',
     heroCaption:
-      'Union defenders across every family quadrant — from Vicksburg (34th Ind.), Andersonville (14th & 4th Ky.), West Virginia (17th W.Va.), and Ohio (60th Ohio) to Fort Fisher (16th N.Y.), Missouri (54th Mo. Militia), and the 5th Iowa Cavalry.',
+      'Union defenders across every family quadrant — 47 verified direct, brother, stepbrother, uncle, and first-cousin Union soldiers & sailors (plus 7 second cousins and 0 Confederates) across 8 states, including 8 Gold-Star wartime Union dead.',
     heroDocId: 'doc-civil-war-16th-ny',
     historicalOverview:
-      'Exact Side Breakdown — 100% Union (10 Roll of Honor entries representing 11 Union soldiers; 0 Confederate): 100% of Ryan Hicks’s paternal Upstate New York lines (4 of 4: 16th N.Y. Heavy Artillery, N.Y. Union Draft, N.Y. Militia & U.S. Navy), 100% of Ryan Hicks’s maternal Indiana, Ohio, Kentucky & West Virginia lines (4 of 4: 34th Ind. Inf., 60th Ohio Inf., 14th/4th Ky. Inf. & 6th/17th W.Va. Inf.), and 100% of Mike Gerding’s German-Missouri lines (2 entries / 3 brothers: 54th Enrolled Mo. Militia & 5th Iowa Cavalry) fought for the United States — even across three bitterly divided slaveholding Border States (Kentucky, breakaway Western Virginia, and Missouri). On Linda (Woody) Gerding’s verified Jackson Co. / St. Joseph Missouri branch, 0 Civil War soldiers (Union or Confederate) appear in verified generations, with military service beginning in World War II (Ronald H. Woody, U.S. Army, 1945–47).',
+      'Exhaustive Brother, Uncle & First-Cousin Audit — 100% Union (47 uniformed immediate-kin Union servicemen + 1 July 1863 Union Draft registrant + 7 verified 2nd-cousin Union soldiers; 0 Confederate): Checking every verified brother, stepbrother, brother-in-law, uncle, and male first cousin across all branches confirms 15 uniformed Union servicemen (+1 Union draftee) on Ryan Hicks’s paternal NY/MI/W.Va. lines, 27 uniformed Union servicemen on Ryan Hicks’s maternal IN/OH/KY/W.Va. lines, and 5 uniformed Union servicemen on Mike Gerding’s German-Missouri lines — with 0 Confederates or Missouri State Guardsmen anywhere on the verified tree, even across three slaveholding Border States (Kentucky, Western Virginia, and Missouri). Eight immediate kin gave their lives in Union uniform (Pvt. Adam Ferrell at Vicksburg, Pvt. Friedrich Christian Biesemeier after Pulaski, Pvt. Daniel Doxtader at Nashville, Pvt. Joseph N. Stutler inside Andersonville Prison, Pvt. George A. Coy, Pvt. John Coy, Pvt. Joel C. Purinton & Pvt. William H. Cochran), and seven relatives from both sides of Ryan’s parents’ tree served inside the single 6th West Virginia Union Infantry Regiment.',
     soldiers: [
       {
         personId: 'pvt-adam-ferrell',
@@ -625,14 +625,14 @@ export const FAMILY_WARS: WarRollChapter[] = [
       },
       {
         personId: 'john-b-kimbrell',
-        rankAndName: 'Pvt. / Cpl. John B. Kimbrell (c. 1827–1894)',
-        branchOfService: 'Union Army · Kentucky Volunteers (POW Survivor)',
-        unitOrProgram: 'Co. D, 14th Kentucky Inf. & Co. C, 4th Kentucky Mounted Inf.',
-        yearsServed: '1862–1865 (Andersonville POW Survivor)',
-        theater: 'Cumberland Gap, Georgia Campaign & Andersonville Prison, Ga.',
-        relationNote: '3rd-Great-Grandfather (Direct Maternal Kimbrell Line)',
+        rankAndName: 'Pvt. / Cpl. John B. Kimbrell (c. 1827–1894) & Brother Cpl. David B. Kimbrell (1835–1908)',
+        branchOfService: 'Union Army · Kentucky Volunteers (POW Survivor & Lookout Mountain)',
+        unitOrProgram: 'Co. D, 14th Kentucky Vol. Cavalry & Co. C, 4th Ky. Mounted Inf. (Brother: Co. A, 8th Ky. Vol. Inf.)',
+        yearsServed: '1861–1865 (Andersonville POW Survivor)',
+        theater: 'Cumberland Gap, Stones River, Lookout Mountain, Georgia & Andersonville Prison, Ga.',
+        relationNote: '3rd-Great-Grandfather & 3rd-Great-Granduncle (Maternal Kimbrell Line)',
         serviceStory:
-          'Loyal Union mountaineer from divided Border-State Kentucky (Clark, Estill & Powell Counties) who enlisted at Mount Sterling on Aug. 18, 1862 in the 14th Ky. Infantry and 4th Ky. Mounted Infantry, survived Confederate captivity at Camp Sumter (Andersonville Prison), and returned home to name his son born July 12, 1865 Ulysses Grant Kimbrell.',
+          'Loyal Union mountaineers from divided Border-State Kentucky (Clark, Estill & Powell Counties): John B. Kimbrell enlisted at Mount Sterling on Aug. 18, 1862 in Co. D, 14th Ky. Vol. Cavalry and Co. C, 4th Ky. Mounted Infantry, survived Confederate captivity at Camp Sumter (Andersonville Prison), and named his July 12, 1865 son Ulysses Grant Kimbrell — while full brother Cpl. David B. Kimbrell fought with Co. A, 8th Ky. Union Infantry through Stones River, Chickamauga, and the "Battle Above the Clouds" on Lookout Mountain.',
         docId: 'doc-vault-kimbrell-40',
       },
       {
@@ -721,15 +721,51 @@ export const FAMILY_WARS: WarRollChapter[] = [
       },
       {
         personId: 'clara-buell',
-        rankAndName: 'Seaman Jesse M. Buell (1846–1925, Brother of Clara Buell)',
+        rankAndName: 'Seaman Jesse M. Buell (Oct. 13, 1847 – Oct. 25, 1889, Brother of Clara Buell)',
         branchOfService: 'United States Navy (Union)',
         unitOrProgram: 'Union Naval Blockade & River Squadron',
         yearsServed: '1863–1865',
         theater: 'Atlantic / Riverine Naval Operations',
         relationNote: '3rd-Great-Granduncle (Son of John H. & Susan Bosworth Buell)',
         serviceStory:
-          'Enlisted out of Lyons, Wayne County, at age seventeen in the Union Navy while sister Clara Estelle Buell kept watch on the Erie Canal home front.',
+          'Enlisted out of Lyons, Wayne County, as a teenager in the Union Navy while sister Clara Estelle Buell kept watch on the Erie Canal home front, alongside uncle Pvt. Dexter E. Buell (27th N.Y. Inf. & 14th N.Y. Heavy Art.) and first cousin Maj. Marquis de Lafayette Buell (38th & 144th Ohio Inf.).',
         docId: 'doc-art-civil-war-navy',
+      },
+      {
+        personId: 'christian-ernst-biesemeier',
+        rankAndName: 'Pvt. / Cpl. Friedrich Christian Biesemeier (1844–Jan. 14, 1865) · Gold-Star Union Martyr',
+        branchOfService: 'United States Volunteer Cavalry (Union Army)',
+        unitOrProgram: 'Company D, 5th Iowa Volunteer & Veteran Cavalry ("Curtis Horse")',
+        yearsServed: '1861–Jan. 14, 1865 (Died of Wounds)',
+        theater: 'Fort Donelson, Tennessee & Hood’s Nashville–Pulaski Campaign',
+        relationNote: 'Elder Brother of Christian Ernst Biesemeier (Mike Gerding Line)',
+        serviceStory:
+          'Enlisted alongside elder brother Cpl. Conrad Biesemeier in Co. D, 5th Iowa Cavalry; mortally wounded in action against Hood’s retreating Confederate army at Pulaski, Tennessee (Dec. 25, 1864), and died of his combat wounds on Jan. 14, 1865 at age twenty — while Missouri kin Cpl. August Phillip Altheide (Co. D, 4th Mo. Cav., Pea Ridge) and Pvt. Herman Rudolph Lefholz (Co. K, 49th Mo. Inf., Spanish Fort) also fought for the Union.',
+        docId: 'doc-vault-5th-iowa-cavalry-conrad-biesemeier',
+      },
+      {
+        personId: 'sarah-dockstader',
+        rankAndName: 'Pvt. Daniel Doxtader (d. 1862), Pvt. Philander Doxtader & Sgt. Albert Doxtader',
+        branchOfService: 'Union Army · Indiana & New York Volunteers',
+        unitOrProgram: 'Co. K, 36th Indiana Vol. Inf. & Co. E, 115th New York Vol. Inf. ("Iron Hearted Regiment")',
+        yearsServed: '1861–1865 (1 Died in Service, 2 Severely Wounded)',
+        theater: 'Shiloh, Nashville, Harpers Ferry, Olustee & Deep Bottom (Petersburg)',
+        relationNote: 'Three Brothers of 3rd-Great-Grandmother Sarah (Dockstader) Bliss',
+        serviceStory:
+          'All three brothers of Herkimer County matriarch Sarah (Dockstader) Bliss paid in blood for the Union: Pvt. Daniel Doxtader died in service at Nashville on Nov. 5, 1862 (Nashville National Cemetery); Sgt. Albert Doxtader was shot and left for dead for 24+ hours on the battlefield of Shiloh (April 7, 1862) before recovering to finish the war; and Pvt. Philander Doxtader survived 1862 POW capture at Harpers Ferry only to lose his right arm in combat at Deep Bottom, Virginia, on Aug. 16, 1864.',
+        docId: 'doc-bliss-1881-ina',
+      },
+      {
+        personId: 'henry-call',
+        rankAndName: '1st Lt. Alfred B. Purinton & Five Purinton / Call Union First Cousins',
+        branchOfService: 'Union Army · Michigan, New York & West Virginia Volunteers',
+        unitOrProgram: '4th Mich. Cav., 28th Mich. Inf., 9th Mich. Cav., 61st & 76th N.Y. Inf., 6th W.Va. Inf.',
+        yearsServed: '1861–1865 (Capture of Jefferson Davis & 1 Died in Service)',
+        theater: 'Fredericksburg, Wilderness, B&O Railroad (W.Va.), Atlanta & Irwinville, Ga.',
+        relationNote: 'Seven First Cousins of 2nd-Great-Grandfather Henry DeWitt Call',
+        serviceStory:
+          'Six sons of Henry DeWitt Call’s uncle Thomas Purinton wore Union blue: 1st Lt. Alfred B. Purinton (Co. I, 4th Michigan Cavalry) rode in the May 10, 1865 detachment that captured fleeing Confederate President Jefferson Davis at Irwinville, Georgia; Pvt. Joel C. Purinton (61st N.Y. Inf.) died in Union service in 1864; Capt. & Brevet Maj. David B. Purinton led Co. C, 28th Mich. Inf.; Pvt. John R. Purinton rode in the 9th Mich. Cav.; and Pvts. Thomas L. & Oscar D. Purinton served in the 6th West Virginia Union Infantry — the exact same regiment as maternal ancestor Capt. Samuel Holt! Probable first cousin 1st Lt. Homer D. Call (76th N.Y. Inf.) was wounded at Fredericksburg, captured at the Wilderness, and later elected New York State Treasurer.',
+        docId: 'doc-civil-war-16th-ny',
       },
     ],
   },

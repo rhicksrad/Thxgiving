@@ -818,28 +818,28 @@ export function HorizontalEventTimeline({
                   <div className="utv-civil-allegiance-box" style={{ marginTop: 8, marginBottom: 16 }}>
                     <div className="utv-civil-allegiance-head">
                       <span className="utv-union-badge">
-                        ★ 100% UNION (UNITED STATES) · 10 ROLL OF HONOR ENTRIES (11 SOLDIERS) · 0 CONFEDERATE
+                        ★ 100% UNION (UNITED STATES) · 47 UNIFORMED UNION KIN (+1 DRAFT &amp; +7 2ND COUSINS) · 0 CONFEDERATE
                       </span>
                     </div>
                     <p className="utv-civil-allegiance-lead">
-                      <strong>Exact Side Breakdown Across Every Branch:</strong> 100% of documented Civil War soldiers across <strong>Ryan Hicks’s paternal &amp; maternal lines</strong> (8 of 8 Union) and <strong>Mike Gerding’s German-Missouri lines</strong> (2 entries / 3 soldiers Union) wore <strong>Union blue</strong>—with <strong>0 Confederates</strong> anywhere on the verified tree, even inside three bitterly divided slaveholding Border States (<strong>Kentucky</strong>, <strong>breakaway Western Virginia</strong>, and <strong>Missouri</strong>):
+                      <strong>Exhaustive Direct, Brother, Uncle &amp; First-Cousin Audit Across Every Branch:</strong> Expanding beyond direct ancestors to every verified brother, stepbrother, brother-in-law, uncle, and male first cousin across 8 states reveals <strong>47 uniformed Union soldiers &amp; sailors</strong> (plus <strong>1 July 1863 Union Draft registrant</strong> and <strong>7 verified 2nd-cousin Union soldiers</strong> = <strong>54 uniformed Union men</strong>) and <strong>0 Confederates</strong>—even across bitterly divided slaveholding Border States (<strong>Kentucky</strong>, <strong>breakaway Western Virginia</strong>, and <strong>Missouri</strong>):
                     </p>
                     <div className="utv-civil-state-grid">
                       <div className="utv-civil-state-item">
-                        <strong>Ryan Hicks Paternal · Upstate New York (4 of 4 Union)</strong>
-                        <span>Pvt. James B. Hicks (16th N.Y. Heavy Artillery, Fort Fisher), brother Robert Hicks Sr. (July 1863 N.Y. Union Draft), Lt. Samuel L. Bliss (N.Y. Militia), and Seaman Jesse M. Buell (U.S. Navy).</span>
+                        <strong>Ryan Hicks Paternal · NY, MI, OH &amp; W.Va. (15 Uniformed + 1 Draft · 0 CSA)</strong>
+                        <span>Pvt. James B. Hicks (16th N.Y. Heavy Art.), brother Robert Hicks Sr. (July 1863 N.Y. Draft), Lt. Samuel L. Bliss (N.Y. Militia), Seaman Jesse M. Buell (U.S. Navy), Sarah Dockstader Bliss’s 3 brothers—Pvt. Daniel Doxtader (36th Ind., d. Nashville 1862), Pvt. Philander Doxtader (115th N.Y., arm lost Deep Bottom) &amp; Shiloh survivor Sgt. Albert Doxtader (36th Ind.)—plus Pvt. Dexter E. Buell (14th N.Y. Heavy Art.), Maj. M. D. L. Buell (144th Ohio), 1st Lt. Homer D. Call (76th N.Y. POW), and Henry Call’s 6 Purinton 1st cousins (led by 1st Lt. Alfred B. Purinton, 4th Mich. Cav. at Jefferson Davis’s capture, Pvt. Joel Purinton [61st N.Y., d. 1864], and Pvts. Thomas &amp; Oscar Purinton in the 6th W.Va. Inf.).</span>
                       </div>
                       <div className="utv-civil-state-item">
-                        <strong>Ryan Hicks Maternal · IN, OH, KY &amp; W.Va. (4 of 4 Union)</strong>
-                        <span>Pvt. Adam Ferrell (34th Ind. Inf., died at Vicksburg), Pvt. John Andrew Pittser (60th Ohio Inf.), Andersonville POW survivor Pvt. John B. Kimbrell (14th &amp; 4th Ky. Inf.), and Capt. Samuel Holt (6th &amp; 17th W.Va. Inf.).</span>
+                        <strong>Ryan Hicks Maternal · IN, OH, KY &amp; W.Va. (27 Uniformed Union · 0 CSA)</strong>
+                        <span>Direct ancestors Pvt. Adam Ferrell (34th Ind., d. Vicksburg 1863), Pvt. John A. Pittser (60th Ohio), Andersonville survivor Pvt. John B. Kimbrell (14th Ky. Cav. &amp; 4th Ky. Mtd. Inf.) &amp; Capt. Samuel Holt (6th &amp; 17th W.Va. Inf.), plus 23 brothers &amp; 1st cousins: brother Cpl. David B. Kimbrell (8th Ky. Inf., Lookout Mountain), uncle Cpl. Edom Ratcliff III (101st Ind.), Gold-Star kin Pvt. George A. Coy (123rd Ind., d. 1864), Pvt. John Coy (Ind. Inf.), Andersonville martyr Pvt. Joseph N. Stutler (W.Va., d. 1864) &amp; Pvt. William H. Cochran (4th W.Va. Cav., d. 1865), alongside 17 more Pitzer, Shrack, Stutler, Upton, McGee, Gandy, Howard, Hartley, Orr &amp; Cochran Union soldiers.</span>
                       </div>
                       <div className="utv-civil-state-item">
-                        <strong>Mike Gerding German-Missouri · MO &amp; IA (100% Union)</strong>
-                        <span>Pvt. Christian Heinrich Gerding (Co. I, 54th Enrolled Mo. Militia, Franklin Co.) &amp; Cpl. Conrad Biesemeier (Co. D, 5th Iowa Cavalry; brother Friedrich Christian also died of Union wounds in 1865).</span>
+                        <strong>Mike Gerding German-Missouri · MO &amp; IA (5 Uniformed Union · 0 CSA / 0 MSG)</strong>
+                        <span>Pvt. Christian Heinrich Gerding (Co. I, 54th Enrolled Mo. Militia), Cpl. Conrad Biesemeier (Co. D, 5th Iowa Cav.), Gold-Star brother Pvt. Friedrich Christian Biesemeier (Co. D, 5th Iowa Cav., mortally wounded Pulaski, d. Jan. 14, 1865), Gerding son-in-law Cpl. August Phillip Altheide (Co. D, 4th Mo. Cav., Pea Ridge), and Schroer brother-in-law Pvt. Herman Rudolph Lefholz (Co. K, 49th Mo. Inf., Spanish Fort).</span>
                       </div>
                       <div className="utv-civil-state-item">
-                        <strong>Linda (Woody) Gerding Branch · Western Missouri (0 Civil War Soldiers)</strong>
-                        <span>0 Civil War soldiers (Union or Confederate) appear in verified Jackson Co. / St. Joseph generations; military service begins in WWII with U.S. Army veteran Ronald H. Woody (1945–47).</span>
+                        <strong>Linda (Woody) Gerding Branch · Western Missouri (0 Civil War Combatants)</strong>
+                        <span>Tiedt ancestors immigrated from Germany post-war; pre-1900 offline vital-record brick walls behind Merle/Mickey Woody &amp; Adria Harris link to 0 Union or Confederate soldiers, with military service beginning in WWII (Ronald H. Woody, U.S. Army 1945–47).</span>
                       </div>
                     </div>
                   </div>

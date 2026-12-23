@@ -15139,7 +15139,7 @@ export const PEOPLE: PersonNode[] = [
     "birth": "c. 1828 · Clark Co., Ky.",
     "death": "July 14, 1894 · Clay City, Powell Co., Ky.",
     "places": "Clark & Estill Cos., Ky. -> Andersonville Prison, Ga. -> Clay City, Powell Co., Ky.",
-    "role": "Union Soldier, Co. D, 14th Ky. Inf. & Co. C, 4th Ky. Mounted Inf. (Andersonville POW)",
+    "role": "Union Soldier, Co. D, 14th Ky. Vol. Cavalry & Co. C, 4th Ky. Mounted Inf. (Andersonville POW)",
     "branch": "kimbrell",
     "badges": [
       "WAR VETERAN"

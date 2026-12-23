@@ -5,6 +5,7 @@ import {
   HISTORICAL_TOWN_FOUNDINGS,
   resolveHistoricalTownName,
 } from '../data/familyHistoricalMapData'
+import { resolveOpenBookSpreadPair } from '../data/familyOpenBookEpochs'
 
 export interface PeriodEraSpec {
   id: 'sail' | 'colonial' | 'steel' | 'midcentury' | 'modern'
@@ -1019,7 +1020,7 @@ export function PlacesEraSidebarCard({
   onSelectPerson?: (personId: string) => void
 }) {
   const weights = useMemo(() => computePeriodEraWeights(playYear), [playYear])
-  const epochPair = useMemo(() => computeActiveEpochPair(playYear), [playYear])
+  const bookPair = useMemo(() => resolveOpenBookSpreadPair(playYear), [playYear])
 
   const dominantEra = useMemo(() => {
     let best = PERIOD_MAP_ERAS[0]
@@ -1092,9 +1093,9 @@ export function PlacesEraSidebarCard({
             marginBottom: 2,
           }}
         >
-          🗺️ {epochPair.dominant.mediumTag}
+          📖 {bookPair.dominant.mediumTag}
         </div>
-        <div className="utv-psb-era-title">{epochPair.dominant.title}</div>
+        <div className="utv-psb-era-title">{bookPair.dominant.title}</div>
         <p className="utv-psb-milestone">{milestoneHeadline}</p>
 
         {(liveMapStatus.activeConflict || liveMapStatus.latestTown) && (

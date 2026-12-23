@@ -6503,7 +6503,7 @@
 
 /* Consolidated Right-Hand Sidebar (Zero Map Overlap!) */
 .utv-places-sidebar {
-  width: 386px;
+  width: 352px;
   flex-shrink: 0;
   height: 100%;
   z-index: 530;

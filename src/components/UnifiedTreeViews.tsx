@@ -81,6 +81,7 @@ import {
   computePeriodEraWeights,
   computePeriodTileFilterCss,
 } from './PlacesPeriodAtmosphere'
+import { PlacesOpenBookStage } from './PlacesOpenBookStage'
 import { PlacesHistoricalCartography } from './PlacesHistoricalCartography'
 import { HorizontalEventTimeline } from './HorizontalEventTimeline'
 import { isProvisionalNode } from './FanChartExplorer'
@@ -1810,7 +1811,7 @@ const TIMELAPSE_MILESTONES: { start: number; end: number; headline: string }[] =
   { start: 1790, end: 1815, headline: '1795–1805 · Henry P. Leeper’s Donegal→Monongah Tomahawk Rights; N.C. Quakers Move to Free-Soil Ohio' },
   { start: 1816, end: 1846, headline: '1816–1845 · Erie Canal & Mohawk Foothills, Indiana Frontier Clearings & First Lippe Pioneers in Missouri' },
   { start: 1847, end: 1860, headline: '1848–1851 · Cavan Hicks Brothers Sail Liverpool Packets to N.Y.; Christian Gerding Steams Up the Missouri' },
-  { start: 1861, end: 1866, headline: '1861–1865 · Civil War: Eleven Family Soldiers March Under 100% Union Blue Across Six States' },
+  { start: 1861, end: 1866, headline: '1861–1865 · Civil War: 47 Direct, Brother & First-Cousin Soldiers March Under 100% Union Blue (0 Confederate)' },
   { start: 1867, end: 1913, headline: '1875–1910 · Salisbury Center General Store, Katy Railroad to New Franklin & Hoosier Farmsteads' },
   { start: 1914, end: 1940, headline: '1918–1940 · Syracuse, Boonville, Raytown, Wingate, Hillsboro & Selma Converge Toward Mid-Century' },
   { start: 1941, end: 1951, headline: '1941–1948 · WWII: Mark 53 Proximity Fuze in Syracuse/Rochester, U.S. Navy Fleet & Tokyo Bay' },
@@ -1903,6 +1904,9 @@ export function WarmPlacesAtlasView({
   })
 
   const [eraFilter, setEraFilter] = useState<'all' | 'pre1700' | '1700_1850' | 'post1850'>('all')
+  const [atlasEngineMode, setAtlasEngineMode] = useState<'book' | 'gis'>('book')
+  const [starterSpreadYear, setStarterSpreadYear] = useState<number>(1570)
+  const [bookZoom, setBookZoom] = useState<number>(1)
   const [starterRenaissance, setStarterRenaissance] = useState<boolean>(true)
   const [splitAtlasMode, setSplitAtlasMode] = useState<SplitAtlasMode>('auto')
   const [splitSeamX, setSplitSeamX] = useState<number>(600)
@@ -2731,102 +2735,147 @@ export function WarmPlacesAtlasView({
       }`}
     >
       {/* =================================================================== */}
-      {/* LEFT COLUMN: 100% UNOBSTRUCTED HISTORICAL & GAZETTEER MAP CANVAS    */}
+      {/* LEFT COLUMN: FULL-ART OPEN HEIRLOOM BOOK ATLAS (DEFAULT) OR GIS MAP */}
       {/* =================================================================== */}
-      <div className={`utv-places-map-column ${isSplitActive ? 'is-split-atlas' : 'is-single-atlas'}`}>
-        {/* LEFT PANE: North America (57% width when split) OR Full Single Theater (100% width) */}
-        <div className={`utv-split-pane is-west ${isSplitActive ? 'is-split' : 'is-full'}`}>
-          <div ref={mapElRef} className="utv-places-map" />
-
-          <PlacesHistoricalCartography
-            map={mapRef.current}
-            projTick={mapProjTick}
+      <div
+        className={`utv-places-map-column ${
+          atlasEngineMode === 'book'
+            ? 'is-open-book-mode'
+            : isSplitActive
+              ? 'is-split-atlas'
+              : 'is-single-atlas'
+        }`}
+      >
+        {atlasEngineMode === 'book' && (
+          <PlacesOpenBookStage
+            surface={surface}
             isTimeMode={isTimeMode}
-            enabled={showHistoricalCartography}
             playYear={playYear}
-            zoomLevel={zoomLevel}
-            surface={surface}
-            hemisphereFilter={isSplitActive ? 'west' : 'all'}
-            populatedHubCoords={populatedHubCoordsWest}
-            onSelectPerson={onSelectPerson}
-          />
-        </div>
-
-        {/* RIGHT PANE: Old World — Britain, Ulster, Holland, France & Germany (43% width when split) */}
-        <div
-          className={`utv-split-pane is-east ${isSplitActive ? 'is-open' : 'is-folded'}`}
-          aria-hidden={!isSplitActive}
-        >
-          <div ref={eastMapElRef} className="utv-places-map" />
-
-          {isSplitActive && (
-            <PlacesHistoricalCartography
-              map={eastMapRef.current}
-              projTick={mapProjTick}
-              isTimeMode={isTimeMode}
-              enabled={showHistoricalCartography}
-              playYear={playYear}
-              zoomLevel={eastZoomLevel}
-              surface={surface}
-              hemisphereFilter="east"
-              populatedHubCoords={populatedHubCoordsEast}
-              onSelectPerson={onSelectPerson}
-            />
-          )}
-        </div>
-
-        {/* ENGRAVED ATLANTIC FOLD SEAM (Cuts out ~2,600 miles of open ocean; ships sail right over it!) */}
-        {isSplitActive && (
-          <div
-            className="utv-atlantic-fold-seam"
-            style={{ left: `${splitSeamX}px` }}
-            aria-hidden="true"
-          >
-            <div className="utv-atlantic-fold-gutter" />
-            <div className="utv-atlantic-fold-rule" />
-            <div className="utv-atlantic-fold-header">
-              <span className="utv-afh-side">◀ North America</span>
-              <span className="utv-afh-cut">≈ 2,600 mi Ocean Folded ≈</span>
-              <span className="utv-afh-side">Old World ▶</span>
-            </div>
-          </div>
-        )}
-
-        <PlacesPeriodAtmosphere
-          map={mapRef.current}
-          eastMap={isSplitActive ? eastMapRef.current : null}
-          splitSeamX={isSplitActive ? splitSeamX : null}
-          projTick={mapProjTick}
-          zoomLevel={zoomLevel}
-          isTimeMode={isTimeMode}
-          starterRenaissance={starterRenaissance}
-          playYear={playYear}
-          surface={surface}
-          hideFloatingCartouche
-          onOpenDoc={onOpenDoc}
-          onSelectPerson={onSelectPerson}
-        />
-
-        {isTimeMode && (
-          <PlacesTimelapseOverlay
-            map={mapRef.current}
-            eastMap={isSplitActive ? eastMapRef.current : null}
-            splitSeamX={isSplitActive ? splitSeamX : null}
-            projTick={mapProjTick}
-            surface={surface}
-            zoomLevel={zoomLevel}
-            playYear={playYear}
+            starterSpreadYear={starterSpreadYear}
+            bookZoom={bookZoom}
+            onChangeBookZoom={setBookZoom}
+            showHistoricalMarkers={showHistoricalCartography}
             clarityLens={clarityLens}
             tracks={portraitTracks}
-            hubs={overlayHubs}
+            overlayHubs={overlayHubs}
+            staticHubs={hubsWithCounts}
             selectedHubId={selectedHubId}
-            hideFloatingInset
             onSelectHub={(hubId) => setSelectedHubId(hubId)}
             onSelectPerson={onSelectPerson}
           />
         )}
 
-        <div className="utv-map-credit">{activePeriodCredit}</div>
+        {/* GIS Leaflet Panes (hidden when in Full-Art Open-Book mode so ZERO GIS overlay touches the artwork!) */}
+        <div
+          style={
+            atlasEngineMode === 'book'
+              ? {
+                  position: 'absolute',
+                  inset: 0,
+                  visibility: 'hidden',
+                  pointerEvents: 'none',
+                  zIndex: -1,
+                }
+              : { position: 'absolute', inset: 0 }
+          }
+        >
+          {/* LEFT PANE: North America (57% width when split) OR Full Single Theater (100% width) */}
+          <div className={`utv-split-pane is-west ${isSplitActive ? 'is-split' : 'is-full'}`}>
+            <div ref={mapElRef} className="utv-places-map" />
+
+            {atlasEngineMode === 'gis' && (
+              <PlacesHistoricalCartography
+                map={mapRef.current}
+                projTick={mapProjTick}
+                isTimeMode={isTimeMode}
+                enabled={showHistoricalCartography}
+                playYear={playYear}
+                zoomLevel={zoomLevel}
+                surface={surface}
+                hemisphereFilter={isSplitActive ? 'west' : 'all'}
+                populatedHubCoords={populatedHubCoordsWest}
+                onSelectPerson={onSelectPerson}
+              />
+            )}
+          </div>
+
+          {/* RIGHT PANE: Old World — Britain, Ulster, Holland, France & Germany (43% width when split) */}
+          <div
+            className={`utv-split-pane is-east ${isSplitActive ? 'is-open' : 'is-folded'}`}
+            aria-hidden={!isSplitActive}
+          >
+            <div ref={eastMapElRef} className="utv-places-map" />
+
+            {atlasEngineMode === 'gis' && isSplitActive && (
+              <PlacesHistoricalCartography
+                map={eastMapRef.current}
+                projTick={mapProjTick}
+                isTimeMode={isTimeMode}
+                enabled={showHistoricalCartography}
+                playYear={playYear}
+                zoomLevel={eastZoomLevel}
+                surface={surface}
+                hemisphereFilter="east"
+                populatedHubCoords={populatedHubCoordsEast}
+                onSelectPerson={onSelectPerson}
+              />
+            )}
+          </div>
+
+          {atlasEngineMode === 'gis' && isSplitActive && (
+            <div
+              className="utv-atlantic-fold-seam"
+              style={{ left: `${splitSeamX}px` }}
+              aria-hidden="true"
+            >
+              <div className="utv-atlantic-fold-gutter" />
+              <div className="utv-atlantic-fold-rule" />
+              <div className="utv-atlantic-fold-header">
+                <span className="utv-afh-side">◀ North America</span>
+                <span className="utv-afh-cut">≈ 2,600 mi Ocean Folded ≈</span>
+                <span className="utv-afh-side">Old World ▶</span>
+              </div>
+            </div>
+          )}
+
+          {atlasEngineMode === 'gis' && (
+            <PlacesPeriodAtmosphere
+              map={mapRef.current}
+              eastMap={isSplitActive ? eastMapRef.current : null}
+              splitSeamX={isSplitActive ? splitSeamX : null}
+              projTick={mapProjTick}
+              zoomLevel={zoomLevel}
+              isTimeMode={isTimeMode}
+              starterRenaissance={starterRenaissance}
+              playYear={playYear}
+              surface={surface}
+              hideFloatingCartouche
+              onOpenDoc={onOpenDoc}
+              onSelectPerson={onSelectPerson}
+            />
+          )}
+
+          {atlasEngineMode === 'gis' && isTimeMode && (
+            <PlacesTimelapseOverlay
+              map={mapRef.current}
+              eastMap={isSplitActive ? eastMapRef.current : null}
+              splitSeamX={isSplitActive ? splitSeamX : null}
+              projTick={mapProjTick}
+              surface={surface}
+              zoomLevel={zoomLevel}
+              playYear={playYear}
+              clarityLens={clarityLens}
+              tracks={portraitTracks}
+              hubs={overlayHubs}
+              selectedHubId={selectedHubId}
+              hideFloatingInset
+              onSelectHub={(hubId) => setSelectedHubId(hubId)}
+              onSelectPerson={onSelectPerson}
+            />
+          )}
+
+          {atlasEngineMode === 'gis' && <div className="utv-map-credit">{activePeriodCredit}</div>}
+        </div>
 
         {sidebarCollapsed && (
           <button
@@ -2861,22 +2910,32 @@ export function WarmPlacesAtlasView({
                 <button
                   type="button"
                   onClick={() => {
-                    setFollowCamera(false)
-                    mapRef.current?.zoomOut(0.6)
-                    if (isSplitActive) eastMapRef.current?.zoomOut(0.6)
+                    if (atlasEngineMode === 'book') {
+                      setBookZoom((z) => Math.max(1, Number((z - 0.25).toFixed(2))))
+                    } else {
+                      setFollowCamera(false)
+                      mapRef.current?.zoomOut(0.6)
+                      if (isSplitActive) eastMapRef.current?.zoomOut(0.6)
+                    }
                   }}
                   aria-label="Zoom out"
                   title="Zoom out"
                 >
                   −
                 </button>
-                <span>{zoomPct}%</span>
+                <span>
+                  {atlasEngineMode === 'book' ? `${Math.round(bookZoom * 100)}%` : `${zoomPct}%`}
+                </span>
                 <button
                   type="button"
                   onClick={() => {
-                    setFollowCamera(false)
-                    mapRef.current?.zoomIn(0.6)
-                    if (isSplitActive) eastMapRef.current?.zoomIn(0.6)
+                    if (atlasEngineMode === 'book') {
+                      setBookZoom((z) => Math.min(2.75, Number((z + 0.25).toFixed(2))))
+                    } else {
+                      setFollowCamera(false)
+                      mapRef.current?.zoomIn(0.6)
+                      if (isSplitActive) eastMapRef.current?.zoomIn(0.6)
+                    }
                   }}
                   aria-label="Zoom in"
                   title="Zoom in"
@@ -2888,8 +2947,15 @@ export function WarmPlacesAtlasView({
               <button
                 type="button"
                 className="utv-psb-icon-btn"
-                onClick={fitAll}
-                title="Show full transatlantic view"
+                onClick={() => {
+                  if (atlasEngineMode === 'book') {
+                    setBookZoom(1)
+                    setSelectedHubId(null)
+                  } else {
+                    fitAll()
+                  }
+                }}
+                title="Reset full two-page open book spread"
                 aria-label="Reset map view"
               >
                 ⛶
@@ -2947,62 +3013,135 @@ export function WarmPlacesAtlasView({
               onSelectPerson={onSelectPerson}
             />
 
-            <div className="utv-psb-split-switch" role="group" aria-label="Atlantic ocean split-screen mode">
+            <div className="utv-psb-style-switch" role="group" aria-label="Atlas rendering engine">
               <button
                 type="button"
-                className={`utv-psb-style-btn ${splitAtlasMode === 'auto' ? 'is-active' : ''}`}
-                onClick={() => {
-                  setSplitAtlasMode('auto')
-                  if (isTimeMode) setFollowCamera(true)
-                }}
-                title="Automatically split North America (left) & Old World (right) to cut out 2,600 miles of open ocean whenever relatives live on both sides of the Atlantic"
+                className={`utv-psb-style-btn ${atlasEngineMode === 'book' ? 'is-active' : ''}`}
+                onClick={() => setAtlasEngineMode('book')}
+                title="Unified full-art open-book historical atlas spreads (43 era plates cross-fading with zero GIS tile overlay)"
               >
-                ✂️ Auto Split
+                📖 Illustrated Book
               </button>
               <button
                 type="button"
-                className={`utv-psb-style-btn ${splitAtlasMode === 'split' ? 'is-active' : ''}`}
+                className={`utv-psb-style-btn ${atlasEngineMode === 'gis' ? 'is-active' : ''}`}
                 onClick={() => {
-                  setSplitAtlasMode('split')
-                  if (isTimeMode) setFollowCamera(true)
+                  setAtlasEngineMode('gis')
+                  window.setTimeout(() => {
+                    mapRef.current?.invalidateSize({ animate: false })
+                    eastMapRef.current?.invalidateSize({ animate: false })
+                  }, 40)
                 }}
-                title="Always show North America on left and Old World on right"
+                title="Interactive street-level zoomable GIS map"
               >
-                🌎 Always Split
-              </button>
-              <button
-                type="button"
-                className={`utv-psb-style-btn ${splitAtlasMode === 'single' ? 'is-active' : ''}`}
-                onClick={() => {
-                  setSplitAtlasMode('single')
-                  if (isTimeMode) setFollowCamera(true)
-                }}
-                title="Single continuous map including full North Atlantic ocean"
-              >
-                🗺️ Full Ocean
+                🗺️ Street-Zoom GIS
               </button>
             </div>
 
+            {atlasEngineMode === 'gis' && (
+              <div className="utv-psb-split-switch" role="group" aria-label="Atlantic ocean split-screen mode">
+                <button
+                  type="button"
+                  className={`utv-psb-style-btn ${splitAtlasMode === 'auto' ? 'is-active' : ''}`}
+                  onClick={() => {
+                    setSplitAtlasMode('auto')
+                    if (isTimeMode) setFollowCamera(true)
+                  }}
+                  title="Automatically split North America (left) & Old World (right) to cut out 2,600 miles of open ocean whenever relatives live on both sides of the Atlantic"
+                >
+                  ✂️ Auto Split
+                </button>
+                <button
+                  type="button"
+                  className={`utv-psb-style-btn ${splitAtlasMode === 'split' ? 'is-active' : ''}`}
+                  onClick={() => {
+                    setSplitAtlasMode('split')
+                    if (isTimeMode) setFollowCamera(true)
+                  }}
+                  title="Always show North America on left and Old World on right"
+                >
+                  🌎 Always Split
+                </button>
+                <button
+                  type="button"
+                  className={`utv-psb-style-btn ${splitAtlasMode === 'single' ? 'is-active' : ''}`}
+                  onClick={() => {
+                    setSplitAtlasMode('single')
+                    if (isTimeMode) setFollowCamera(true)
+                  }}
+                  title="Single continuous map including full North Atlantic ocean"
+                >
+                  🗺️ Full Ocean
+                </button>
+              </div>
+            )}
+
+            {!isTimeMode && atlasEngineMode === 'book' && (
+              <div
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  gap: 4,
+                }}
+                role="group"
+                aria-label="Preview historical book era"
+              >
+                {[
+                  { yr: 1570, label: '1570 Sea Monsters' },
+                  { yr: 1675, label: '1675 Woodcut' },
+                  { yr: 1755, label: '1755 Colonial' },
+                  { yr: 1848, label: '1848 Colton' },
+                  { yr: 1863, label: '1863 Civil War' },
+                  { yr: 1944, label: '1944 Radar' },
+                  { yr: 2015, label: 'Modern' },
+                ].map((chip) => (
+                  <button
+                    key={chip.yr}
+                    type="button"
+                    onClick={() => setStarterSpreadYear(chip.yr)}
+                    style={{
+                      appearance: 'none',
+                      padding: '3px 7px',
+                      borderRadius: 999,
+                      border: '1px solid rgba(132, 98, 62, 0.28)',
+                      background:
+                        starterSpreadYear === chip.yr
+                          ? '#8E5B3A'
+                          : 'rgba(132, 98, 62, 0.08)',
+                      color: starterSpreadYear === chip.yr ? '#FAF8F3' : 'inherit',
+                      fontSize: 10,
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    {chip.label}
+                  </button>
+                ))}
+              </div>
+            )}
+
             {!isTimeMode && (
               <>
-                <div className="utv-psb-style-switch" role="group" aria-label="Starter map style">
-                  <button
-                    type="button"
-                    className={`utv-psb-style-btn ${starterRenaissance ? 'is-active' : ''}`}
-                    onClick={() => setStarterRenaissance(true)}
-                    title="16th-century Renaissance vellum chart with North Atlantic sea monsters & wind cherubs"
-                  >
-                    🐉 Renaissance Chart
-                  </button>
-                  <button
-                    type="button"
-                    className={`utv-psb-style-btn ${!starterRenaissance ? 'is-active' : ''}`}
-                    onClick={() => setStarterRenaissance(false)}
-                    title="Clean modern reference gazetteer"
-                  >
-                    🗺️ Modern Map
-                  </button>
-                </div>
+                {atlasEngineMode === 'gis' && (
+                  <div className="utv-psb-style-switch" role="group" aria-label="Starter map style">
+                    <button
+                      type="button"
+                      className={`utv-psb-style-btn ${starterRenaissance ? 'is-active' : ''}`}
+                      onClick={() => setStarterRenaissance(true)}
+                      title="16th-century Renaissance vellum chart with North Atlantic sea monsters & wind cherubs"
+                    >
+                      🐉 Renaissance Chart
+                    </button>
+                    <button
+                      type="button"
+                      className={`utv-psb-style-btn ${!starterRenaissance ? 'is-active' : ''}`}
+                      onClick={() => setStarterRenaissance(false)}
+                      title="Clean modern reference gazetteer"
+                    >
+                      🗺️ Modern Map
+                    </button>
+                  </div>
+                )}
 
                 <div className="utv-psb-era-filter" role="group" aria-label="Filter places by era">
                   {(['all', 'pre1700', '1700_1850', 'post1850'] as const).map((k) => (
