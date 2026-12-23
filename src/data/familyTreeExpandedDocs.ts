@@ -1271,21 +1271,23 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
   },
   {
     "id": "doc-sagamore-wabash-1976",
-    "title": "October 1976 Commission: Sagamore of the Wabash — Bestowed Upon Robert P. 'Bob' Hicks by Gov. Otis R. Bowen, M.D.",
-    "year": "Highest Civilian Distinction of th",
+    "title": "Oct. 13, 1976 Framed Gubernatorial Commission: Sagamore of the Wabash — Bestowed Upon Robert P. Hicks by Gov. Otis R. Bowen, M.D.",
+    "year": "Oct. 13, 1976",
     "era": "modern",
     "mediaKind": "scan",
-    "repository": "State Of Indiana · Executive Department · Indianapolis",
-    "citation": "Executive Commission of the Governor of Indiana, October 1976 (Lafayette / Indianapolis)",
-    "sheetHeader": "STATE OF INDIANA · EXECUTIVE DEPARTMENT · INDIANAPOLIS",
-    "imageUrl": "./docs/tree/plates/doc-sagamore-wabash-1976.svg",
-    "summary": "Commissioned in October 1976 by Governor Otis R. Bowen, M.D., recognizing twenty-six-year-old Purdue graduate and educator Robert P. Hicks as a Sagamore of the Wabash for distinguished service to the State of Indiana.",
-    "abstractNotes": "Recipient: Robert Peter 'Bob' Hicks of Lafayette, Tippecanoe County, Indiana (Age 26) | Conferring Governor: Governor Otis Ray Bowen, M.D. (44th Governor of Indiana, 1973–1981) | Date of Commission: October 1976 · Bicentennial Year | Distinction: Sagamore of the Wabash — Personal Tribute for Distinguished Service to Indiana | Title Meaning: Algonquian 'Sagamore': Great leader & counselor to whom the chief looks for wisdom",
+    "repository": "Hicks Family Original Framed Parchment · Council of the Sagamores of the Wabash, Indianapolis",
+    "citation": "Original Framed Commission Signed by Gov. Otis R. Bowen, M.D., Indianapolis, Indiana, 13th Day of October, 1976 (Gold Embossed Seal & Ribbons)",
+    "sheetHeader": "STATE OF INDIANA · COUNCIL OF THE SAGAMORES OF THE WABASH",
+    "imageUrl": "./docs/tree/bob-hicks-sagamore-of-the-wabash-1976.jpg",
+    "summary": "Original framed parchment certificate dated October 13, 1976 and personally signed by Indiana Governor Otis R. Bowen, M.D., appointing twenty-six-year-old Purdue graduate and educator Robert P. 'Bob' Hicks a Chieftain upon his staff with the rank and title of Sagamore of the Wabash — Indiana’s highest civilian honor.",
+    "abstractNotes": "Verbatim Inscription: 'STATE OF INDIANA · COUNCIL OF THE SAGAMORES OF THE WABASH · OTIS R. BOWEN, Governor of the State of Indiana · Know All Men by These Presents: ... there has endeared himself to the Citizens of Indiana, one Robert P. Hicks, distinguished by his Humanity in Living, his Loyalty in Friendship, his Wisdom in Council, and his Inspiration in Leadership: NOW, THEREFORE recognizing his greatness and desiring to avail myself of his counsel, I do hereby appoint him a Chieftain upon my Staff with the rank and title of SAGAMORE of the WABASH. WITNESS my hand and the Seal of the Council of the Sagamores, at Indianapolis, Indiana, this the 13th day of October, in the Year of Our Lord, Nineteen Hundred and 76. — Otis R. Bowen M.D., Governor of the State of Indiana.'",
     "relatedPersonIds": [
       "bob-hicks",
       "sarah-kimbrell",
       "charles-hicks",
-      "ryan-hicks"
+      "ryan-hicks",
+      "kelly-gerding",
+      "kevin-hicks"
     ]
   },
   {

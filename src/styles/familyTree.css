@@ -8029,3 +8029,241 @@
   line-height: 1.48;
   opacity: 0.72;
 }
+
+/* Framed Primary Document Inset in Summary Chronicle (1976 Sagamore Certificate) */
+.utv-book-figure.is-primary-doc-inset {
+  margin: 26px auto 34px;
+  max-width: 480px;
+}
+
+.utv-book-img.is-framed-doc {
+  mix-blend-mode: normal !important;
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(22, 18, 14, 0.22);
+}
+
+/* ============================================================================
+   CROSS-FADING HISTORICAL PERIOD MAP ATMOSPHERE & ARTWORK CARTOUCHE (1555–2026)
+   ============================================================================ */
+.ppa-atmosphere-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 410;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ppa-era-wash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  transition: opacity 0.18s linear;
+}
+
+.ppa-atmosphere-layer.is-dark .ppa-era-wash {
+  mix-blend-mode: screen;
+}
+
+.ppa-svg-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition: opacity 0.22s linear;
+}
+
+.utv-places-map .leaflet-tile-pane {
+  transition: filter 0.22s linear;
+}
+
+.ppa-cartouche-card {
+  position: absolute;
+  left: 16px;
+  bottom: 72px;
+  z-index: 525;
+  pointer-events: auto;
+  max-width: 248px;
+}
+
+.ppa-cartouche-inner {
+  border-radius: 13px;
+  overflow: hidden;
+  background: rgba(250, 247, 240, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(124, 96, 66, 0.28);
+  box-shadow: 0 10px 28px rgba(24, 19, 13, 0.18);
+}
+
+.ppa-cartouche-card.is-dark .ppa-cartouche-inner {
+  background: rgba(24, 22, 19, 0.92);
+  border-color: rgba(215, 195, 165, 0.22);
+  color: #EDE8DF;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+.ppa-art-stack {
+  position: relative;
+  width: 246px;
+  height: 112px;
+  background: #E8DFCE;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.ppa-cartouche-card.is-dark .ppa-art-stack {
+  background: #23201C;
+}
+
+.ppa-art-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.25s linear, transform 0.35s ease;
+}
+
+.ppa-art-stack:hover .ppa-art-img {
+  transform: scale(1.03);
+}
+
+.ppa-min-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 4;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(24, 20, 16, 0.62);
+  color: #FAF8F3;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ppa-min-btn:hover {
+  background: rgba(24, 20, 16, 0.85);
+}
+
+.ppa-ai-fineprint {
+  position: absolute;
+  left: 7px;
+  bottom: 4px;
+  z-index: 3;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(20, 17, 14, 0.56);
+  color: rgba(250, 248, 243, 0.86);
+  font-family: 'Libre Franklin', sans-serif;
+  font-size: 8px;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+.ppa-meta {
+  padding: 8px 11px 9px;
+  border-top: 2px solid var(--ppa-accent, #8E5B3A);
+}
+
+.ppa-roman {
+  font-family: 'Libre Franklin', sans-serif;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--ppa-accent, #8E5B3A);
+  margin-bottom: 2px;
+}
+
+.ppa-cartouche-card.is-dark .ppa-roman {
+  color: #E3B88C;
+}
+
+.ppa-title {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.22;
+  margin-bottom: 2px;
+}
+
+.ppa-note {
+  font-family: 'Libre Franklin', sans-serif;
+  font-size: 10px;
+  opacity: 0.68;
+  line-height: 1.3;
+}
+
+.ppa-cartouche-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(124, 96, 66, 0.3);
+  background: rgba(250, 247, 240, 0.94);
+  backdrop-filter: blur(12px);
+  color: #26221D;
+  font-family: 'Libre Franklin', sans-serif;
+  font-size: 11px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(24, 19, 13, 0.14);
+}
+
+.ppa-cartouche-card.is-dark .ppa-cartouche-pill {
+  background: rgba(24, 22, 19, 0.92);
+  border-color: rgba(215, 195, 165, 0.22);
+  color: #EDE8DF;
+}
+
+.ppa-pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ppa-pill-era {
+  font-weight: 800;
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  opacity: 0.72;
+}
+
+.ppa-pill-title {
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+@media (max-width: 980px) {
+  .ppa-cartouche-card {
+    left: auto;
+    right: 12px;
+    bottom: 118px;
+    max-width: 196px;
+  }
+  .ppa-art-stack {
+    width: 194px;
+    height: 84px;
+  }
+}
+
+@media (max-width: 600px) {
+  .ppa-cartouche-card:not(.is-minimized) .ppa-art-stack {
+    width: 158px;
+    height: 68px;
+  }
+  .ppa-cartouche-card {
+    max-width: 160px;
+    bottom: 112px;
+  }
+}

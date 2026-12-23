@@ -31,6 +31,48 @@ interface GazetteerMatch {
 }
 
 const GAZETTEER: GazetteerMatch[] = [
+  // --- NEXT-GENERATION GLOBAL & NAVAL POSTS (BERLIN, HEIDELBERG, PEPPERDINE, U.S. NAVY) ---
+  {
+    keywords: ['berlin'],
+    canonical: 'Berlin, Germany (Berlin Opera Academy)',
+    lat: 52.52,
+    lng: 13.405,
+    zoom: 11,
+    imageUrl: './docs/tree/wm-hille-westphalia-windmill-farm.jpg',
+    caption: 'Berlin, Germany — where bass vocalist Nick Gerding performed Mozart’s Die Zauberflöte with the Berlin Opera Academy, returning to Germany nearly two centuries after his Westphalian and Rhineland ancestors emigrated.',
+    docId: 'doc-wm-hille-westphalia-windmill-farm',
+  },
+  {
+    keywords: ['heidelberg'],
+    canonical: 'Heidelberg, Baden-Württemberg, Germany',
+    lat: 49.3988,
+    lng: 8.6724,
+    zoom: 11,
+    imageUrl: './docs/tree/wm-hille-westphalia-windmill-farm.jpg',
+    caption: 'Heidelberg, Germany — where Pepperdine baritone vocalist Jack Gerding studied classical music abroad near his maternal and paternal Rhineland ancestral homelands.',
+    docId: 'doc-wm-hille-westphalia-windmill-farm',
+  },
+  {
+    keywords: ['malibu', 'pepperdine'],
+    canonical: 'Pepperdine University, Malibu, California',
+    lat: 34.0355,
+    lng: -118.7098,
+    zoom: 12,
+    imageUrl: './docs/tree/purdue-bell-tower.jpg',
+    caption: 'Pepperdine University overlooking the Pacific at Malibu, California — collegiate music and opera alma mater of brothers Jack Gerding and Nick Gerding.',
+    docId: 'doc-photo-pepperdine',
+  },
+  {
+    keywords: ['united states navy'],
+    canonical: 'United States Navy · Atlantic & Fleet Operations (Norfolk, Va.)',
+    lat: 36.9466,
+    lng: -76.3253,
+    zoom: 9,
+    imageUrl: './docs/tree/wwii-proximity-fuze-plate.jpg',
+    caption: 'United States Navy fleet waters — active-duty naval service of Xavier Hicks, continuing four centuries of family seafaring from the 1620 Mayflower and 1864 Union Navy to World War II.',
+    docId: 'doc-wwii-proximity-fuze',
+  },
+
   // --- COUNTY CAVAN & COUNTY DONEGAL, ULSTER, IRELAND ---
   {
     keywords: ['donegal'],

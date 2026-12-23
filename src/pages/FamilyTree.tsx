@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router'
 import '../styles/familyTree.css'
 import { useAuth } from '../auth'
 import { useSignedUrls } from '../lib/signedUrls'
@@ -54,13 +55,25 @@ const EGO_SWITCHER_IDS = [
 
 export default function FamilyTree() {
   const { me, profiles } = useAuth()
+  const [searchParams] = useSearchParams()
 
   const autoEgoId = useMemo(
     () => resolveLoggedInPersonId(me?.display_name),
     [me?.display_name]
   )
 
-  const [activeTab, setActiveTab] = useState<ActiveTab>('tree')
+  const initialTabParam = searchParams.get('tab')
+  const validInitialTab: ActiveTab =
+    initialTabParam === 'tree' ||
+    initialTabParam === 'artifacts' ||
+    initialTabParam === 'timeline' ||
+    initialTabParam === 'places' ||
+    initialTabParam === 'summary'
+      ? initialTabParam
+      : 'tree'
+  const initialLangParam = searchParams.get('lang') === 'fa' ? 'fa' : 'en'
+
+  const [activeTab, setActiveTab] = useState<ActiveTab>(validInitialTab)
   const [surface, setSurface] = useState<'paper' | 'dark'>('paper')
   const [artifactsMode, setArtifactsMode] = useState<'gallery' | 'index'>('gallery')
   const [timelineLens, setTimelineLens] = useState<'all' | 'wars' | 'crossed' | 'crises'>('all')
@@ -68,8 +81,33 @@ export default function FamilyTree() {
   const [searchOpen, setSearchOpen] = useState<boolean>(false)
   const [egoPersonId, setEgoPersonId] = useState<string>(autoEgoId)
   const [hasManualEgo, setHasManualEgo] = useState<boolean>(false)
-  const [selectedPersonId, setSelectedPersonId] = useState<string | null>(null)
-  const [lightboxDocId, setLightboxDocId] = useState<string | null>(null)
+  const [selectedPersonId, setSelectedPersonId] = useState<string | null>(() => {
+    const p = searchParams.get('person')
+    return p && PEOPLE_MAP[p] ? p : null
+  })
+  const [lightboxDocId, setLightboxDocId] = useState<string | null>(() => searchParams.get('doc'))
+
+  // Honor external deep-link changes (?tab=, ?person=, ?doc=) from shared PDF or messages
+  useEffect(() => {
+    const t = searchParams.get('tab')
+    if (
+      t === 'tree' ||
+      t === 'artifacts' ||
+      t === 'timeline' ||
+      t === 'places' ||
+      t === 'summary'
+    ) {
+      setActiveTab(t)
+    }
+    const p = searchParams.get('person')
+    if (p && PEOPLE_MAP[p]) {
+      setSelectedPersonId(p)
+    }
+    const d = searchParams.get('doc')
+    if (d) {
+      setLightboxDocId(d)
+    }
+  }, [searchParams])
 
   // Global Cmd+K / Ctrl+K shortcut for instant search across relatives, towns, wars & manifests
   useEffect(() => {
@@ -334,6 +372,7 @@ export default function FamilyTree() {
           {activeTab === 'places' && (
             <WarmPlacesAtlasView
               surface={surface}
+              liveAvatarByPersonId={liveAvatarByPersonId}
               onSelectPerson={openPersonCard}
               onOpenDoc={setLightboxDocId}
             />
@@ -342,6 +381,7 @@ export default function FamilyTree() {
           {activeTab === 'summary' && (
             <CohesiveSummaryView
               surface={surface}
+              initialLang={initialLangParam}
               onSelectPerson={openPersonCard}
               onOpenDoc={setLightboxDocId}
             />

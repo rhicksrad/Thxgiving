@@ -63,8 +63,8 @@ export const PEOPLE: PersonNode[] = [
     "gen": 0,
     "genTitle": "Younger Generation · Son of Ryan & Kelly Gerding",
     "years": "Living",
-    "places": "Lee’s Summit & Kansas City, Mo.",
-    "role": "Uniting the Hicks–Kimbrell–Mayflower & Gerding–Biesemeyer Lines",
+    "places": "Lee’s Summit, Mo. -> Malibu (Pepperdine), Calif. & Heidelberg, Germany -> Kansas City, Mo.",
+    "role": "Pepperdine Applied Music Baritone (B.A. 2022) · Heidelberg Scholar · Kantorei KC Vocalist",
     "branch": "gerding",
     "badges": [
       "MIZZOU / KC"
@@ -201,8 +201,8 @@ export const PEOPLE: PersonNode[] = [
     "gen": 0,
     "genTitle": "Younger Generation · Son of Ryan & Kelly Gerding",
     "years": "Living",
-    "places": "Lee’s Summit & Kansas City, Mo.",
-    "role": "Uniting the Hicks–Kimbrell–Mayflower & Gerding–Biesemeyer Lines",
+    "places": "Lee’s Summit, Mo. -> Malibu (Pepperdine), Calif. -> Berlin, Germany (Berlin Opera Academy)",
+    "role": "Classical & Operatic Bass Vocalist · Berlin Opera Academy (Die Zauberflöte) & Pepperdine Music",
     "branch": "gerding",
     "badges": [
       "MIZZOU / KC"
@@ -215,8 +215,8 @@ export const PEOPLE: PersonNode[] = [
       "nicholas gerding"
     ],
     "evidenceGrade": "Established",
-    "primarySource": "Robert P. 'Bob' Hicks Memorial Roll (June 2019); Hicks–Gerding Family Register (Lee’s Summit, Mo.).",
-    "bio": "Son of Ryan Gerding and Kelly (Hicks) Gerding of Lee’s Summit, Missouri; avid angler whose grandfather Bob Hicks famously braved a Missouri January just to take him fishing; great-grandson of WWII veterans Leroy George Gerding (U.S. Navy), Les Kimbrell (U.S. Army), and proximity-fuze engineer Dr. Charles R. Hicks.",
+    "primarySource": "Berlin Opera Academy Production Roll (Theater im Delphi, Berlin, Germany: Mozart’s Die Zauberflöte); Pepperdine University Music & NATS Honors; Robert P. 'Bob' Hicks Memorial Roll (June 2019).",
+    "bio": "Son of Ryan Gerding and Kelly (Hicks) Gerding of Lee’s Summit, Missouri; classical and operatic bass vocalist who trained at Pepperdine University and performed Mozart’s Die Zauberflöte on stage in Berlin, Germany, with the Berlin Opera Academy — returning the family’s voice to Germany nearly two centuries after his Westphalian and Rhineland ancestors emigrated — and avid angler whose grandfather Bob Hicks famously braved a Missouri January to take him fishing.",
     "docIds": [
       "doc-portrait-ryan-gerding",
       "doc-mizzou-columns",
@@ -358,12 +358,13 @@ export const PEOPLE: PersonNode[] = [
     "id": "xavier-hicks",
     "name": "Xavier Hicks",
     "gen": 0,
-    "genTitle": "Younger Generation · Child of Kevin & Cindy Hicks",
+    "genTitle": "Younger Generation · United States Navy · Son of Kevin & Cindy Hicks",
     "years": "Living",
-    "places": "Valparaiso, Ind.",
-    "role": "16th Generation of the Hicks–Bliss–Mayflower–Kimbrell Tree",
+    "places": "Valparaiso, Ind. -> United States Navy",
+    "role": "United States Navy Sailor · 16th Generation of the Hicks–Bliss–Mayflower–Kimbrell Tree",
     "branch": "hicks",
     "badges": [
+      "WAR VETERAN",
       "PURDUE / LAFAYETTE"
     ],
     "fatherId": "kevin-hicks",
@@ -373,8 +374,8 @@ export const PEOPLE: PersonNode[] = [
       "xavier hicks"
     ],
     "evidenceGrade": "Established",
-    "primarySource": "Hippensteel Memorial Tribute of Robert P. 'Bob' Hicks (Lafayette, June 27, 2019); Valparaiso Hicks Family Vital Register.",
-    "bio": "Raised in Valparaiso, Indiana, by Kevin and Cindy Hicks alongside Avery, Carson, and Maddie; always ready with curious questions for his grandfather Bob Hicks — and carries the direct paternal Hicks surname unbroken from 1760 Drumbullion, County Cavan, Ireland.",
+    "primarySource": "United States Navy Active Service Roll; Hippensteel Memorial Tribute of Robert P. 'Bob' Hicks (Lafayette, June 27, 2019); Valparaiso Hicks Family Vital Register.",
+    "bio": "Raised in Valparaiso, Indiana, by Kevin and Cindy Hicks alongside Avery, Carson, and Maddie, and serves in the United States Navy — carrying the unbroken 1760 Drumbullion, County Cavan paternal Hicks surname and four centuries of family maritime heritage (from 1620 Mayflower passenger John Howland and 1864 Union Seaman Jesse M. Buell to WWII Naval Ordnance statistician Dr. Charles R. Hicks) back out onto the world’s oceans.",
     "docIds": [
       "doc-portrait-bob-hicks",
       "doc-bob-hicks-service-honors",
@@ -851,10 +852,11 @@ export const PEOPLE: PersonNode[] = [
       "Sarah Jane Kimbrell (m. Aug. 1970, First Baptist Church, Lafayette)"
     ],
     "evidenceGrade": "Established",
-    "primarySource": "Harlow Dunham Curtis, Descendants of Thomas (5) Buell (1956), p. 145; Gov. Otis R. Bowen Sagamore of the Wabash Commission (Oct. 1976); Hippensteel Memorial (June 27, 2019).",
-    "bio": "Born Jan. 12, 1950 in Syracuse, N.Y., moving at age three to 1016 S. 22nd Street in Lafayette (recorded at age six in the 1956 Buell Genealogy alongside brothers Bill and John). Married Sarah Jane Kimbrell at First Baptist Church in Aug. 1970 and graduated Purdue University in 1975. Spent 38 years as a beloved teacher and Athletic Director in the Tippecanoe School Corporation — most notably at Southwestern and Wea Ridge Middle Schools — and was named a Sagamore of the Wabash by Gov. Otis R. Bowen, M.D. in October 1976 at age 26. Stood as the 2002 Republican nominee for Indiana House District 27, chaired the Tippecanoe County Republican Party for six years beginning in 2007 (2007–2013), and managed scores of local campaigns as \"C.B.\" (\"Campaign Bob\"), while spending cherished summers at the family camp in Wanakena in the Adirondacks and cheering on his seven grandchildren as \"GrandBob.\"",
+    "primarySource": "Harlow Dunham Curtis, Descendants of Thomas (5) Buell (1956), p. 145; Original Framed Gov. Otis R. Bowen Sagamore of the Wabash Commission (Oct. 13, 1976); Hippensteel Memorial (June 27, 2019).",
+    "bio": "Born Jan. 12, 1950 in Syracuse, N.Y., moving at age three to 1016 S. 22nd Street in Lafayette (recorded at age six in the 1956 Buell Genealogy alongside brothers Bill and John). Married Sarah Jane Kimbrell at First Baptist Church in Aug. 1970 and graduated Purdue University in 1975. Commissioned a Sagamore of the Wabash by Gov. Otis R. Bowen, M.D. on Oct. 13, 1976 at age 26 ('distinguished by his Humanity in Living, his Loyalty in Friendship, his Wisdom in Council, and his Inspiration in Leadership'), he spent 38 years as a beloved teacher and Athletic Director in the Tippecanoe School Corporation (Southwestern and Wea Ridge Middle Schools). Stood as the 2002 Republican nominee for Indiana House District 27, chaired the Tippecanoe County Republican Party for six years beginning in 2007 (2007–2013), and managed scores of local campaigns as \"C.B.\" (\"Campaign Bob\"), while spending cherished summers at the family camp in Wanakena in the Adirondacks and cheering on his seven grandchildren as \"GrandBob.\"",
     "docIds": [
       "doc-portrait-bob-hicks",
+      "doc-sagamore-wabash-1976",
       "doc-bob-hicks-service-honors",
       "doc-buell-1956-hicks",
       "doc-photo-syracuse",
@@ -881,7 +883,6 @@ export const PEOPLE: PersonNode[] = [
       "doc-photo-downtown-lafayette",
       "doc-photo-hilton-head",
       "doc-photo-pepperdine",
-      "doc-sagamore-wabash-1976",
       "doc-vital-birth-ryan-hicks",
       "doc-modern-residence-ryan-hicks",
       "doc-vital-birth-kelly-gerding",

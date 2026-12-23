@@ -94,11 +94,11 @@ export const CURATED_RESIDENCES: Record<string, CensusAddressEntry[]> = {
       "sourceCitation": "Tippecanoe County Marriage Records; Purdue University Alumni Roll (1975)"
     },
     {
-      "year": "Oct. 1976",
-      "recordType": "Gubernatorial State Commission — Sagamore of the Wabash",
-      "addressOrPlace": "Indiana Statehouse, Indianapolis & Lafayette, Ind.",
-      "householdOrNote": "Recognized at age twenty-six by Indiana Governor Otis R. Bowen, M.D. as a \"Sagamore of the Wabash\" — the highest civilian honor bestowed by the Governor of Indiana — for service to the State of Indiana.",
-      "sourceCitation": "Office of Gov. Otis R. Bowen, M.D. Commission (Oct. 1976); Hippensteel Memorial"
+      "year": "Oct. 13, 1976",
+      "recordType": "Original Framed Gubernatorial Commission — Sagamore of the Wabash",
+      "addressOrPlace": "Council of the Sagamores of the Wabash, Indianapolis & Lafayette, Ind.",
+      "householdOrNote": "Commissioned at age twenty-six on the 13th day of October, 1976 by Indiana Governor Otis R. Bowen, M.D. as a \"Sagamore of the Wabash\" — Indiana’s highest civilian honor — cited for \"his Humanity in Living, his Loyalty in Friendship, his Wisdom in Council, and his Inspiration in Leadership.\"",
+      "sourceCitation": "Original Framed Commission Signed by Gov. Otis R. Bowen, M.D. (Oct. 13, 1976)"
     },
     {
       "year": "1975–2013 (38 Years)",
@@ -905,11 +905,18 @@ export const CURATED_RESIDENCES: Record<string, CensusAddressEntry[]> = {
       "sourceCitation": "Hippensteel Funeral Service Memorial Tribute (June 2019)"
     },
     {
-      "year": "2020s",
-      "recordType": "University Enrollment",
-      "addressOrPlace": "Pepperdine University, Malibu, Los Angeles County, California",
-      "householdOrNote": "Collegiate scholar uniting sixteen generations of the Hicks–Mayflower–Cavan and Gerding–Biesemeyer–Woody lines.",
-      "sourceCitation": "Hicks–Gerding Family Chronicle"
+      "year": "2018–2022",
+      "recordType": "Pepperdine Applied Music Degree & Heidelberg Conservatory Program",
+      "addressOrPlace": "Pepperdine University (Malibu, Calif.) & Heidelberg, Baden-Württemberg, Germany",
+      "householdOrNote": "Graduated from Pepperdine University (B.A. in Applied Music, 2022), studying abroad in Heidelberg, Germany, and performing lead baritone roles in Die Fledermaus, Le nozze di Figaro, and Gianni Schicchi.",
+      "sourceCitation": "Pepperdine University Applied Music & Kantorei KC Artist Roster"
+    },
+    {
+      "year": "2022–2026",
+      "recordType": "Professional Choral Baritone",
+      "addressOrPlace": "Kantorei KC, Kansas City & Lee’s Summit, Missouri",
+      "householdOrNote": "Performs as a baritone vocalist with Kansas City professional choral ensemble Kantorei KC.",
+      "sourceCitation": "Kantorei KC Roster & Hicks–Gerding Family Archive"
     }
   ],
   "kyle-gerding": [
@@ -965,11 +972,61 @@ export const CURATED_RESIDENCES: Record<string, CensusAddressEntry[]> = {
       "sourceCitation": "Robert P. 'Bob' Hicks Memorial Tribute (June 27, 2019)"
     },
     {
-      "year": "2024–2026",
-      "recordType": "Family Chronicle Milestone",
-      "addressOrPlace": "Lee’s Summit & Kansas City, Missouri",
-      "householdOrNote": "Member of the youngest documented generation uniting all four WWII veteran great-grandfathers across Missouri, Indiana, and New York.",
-      "sourceCitation": "Hicks–Gerding Family Archive (2026)"
+      "year": "2020s–2026",
+      "recordType": "Pepperdine Opera & Berlin Opera Academy (Germany)",
+      "addressOrPlace": "Pepperdine University (Malibu, Calif.) & Theater im Delphi, Berlin, Germany",
+      "householdOrNote": "Classical and operatic bass vocalist; performed in Germany with the Berlin Opera Academy as Second Priest / Zweiter Geharnischter Mann in Mozart’s Die Zauberflöte at Berlin’s Theater im Delphi alongside NATS vocal honors and Pepperdine stage productions — bringing the family back to Germany nearly two centuries after his Westphalian and Rhineland ancestors emigrated.",
+      "sourceCitation": "Berlin Opera Academy Production Roll (Theater im Delphi, Berlin) & Pepperdine Music Archives"
+    }
+  ],
+  "xavier-hicks": [
+    {
+      "year": "2000s–2019",
+      "recordType": "Birth & Valparaiso Upbringing",
+      "addressOrPlace": "Valparaiso, Porter County, Indiana",
+      "householdOrNote": "Son of Kevin Hicks and Cindy Hicks, raised in Valparaiso alongside Avery, Carson, and Maddie Hicks; remembered in grandfather Bob Hicks’s June 2019 memorial for his lively curiosity and questions.",
+      "sourceCitation": "Hippensteel Memorial Tribute of Robert P. 'Bob' Hicks (June 27, 2019)"
+    },
+    {
+      "year": "2020s–2026",
+      "recordType": "Active Naval Service — United States Navy",
+      "addressOrPlace": "United States Navy",
+      "householdOrNote": "Serving sailor in the United States Navy, carrying the unbroken 1760 County Cavan paternal Hicks surname back out to sea in succession from Mayflower passenger John Howland (1620), Civil War Union Seaman Jesse M. Buell (1864), WWII Navy Seaman Leroy Gerding, and WWII Naval Ordnance proximity-fuze statistician Dr. Charles R. Hicks.",
+      "sourceCitation": "Hicks Family Active Service Roll (2026)"
+    }
+  ],
+  "avery-hicks": [
+    {
+      "year": "2000s",
+      "recordType": "Birth & Valparaiso Upbringing",
+      "addressOrPlace": "Valparaiso, Porter County, Indiana",
+      "householdOrNote": "Raised in Valparaiso by Kevin and Cindy Hicks alongside Carson, Xavier, and Maddie.",
+      "sourceCitation": "Hicks Family Vital Register"
+    },
+    {
+      "year": "2019–2020s",
+      "recordType": "Multi-Generational Purdue University Boilermaker",
+      "addressOrPlace": "Purdue University, West Lafayette, Tippecanoe County, Indiana",
+      "householdOrNote": "Enrolled at Purdue University — celebrated in grandfather Bob Hicks’s June 2019 memorial — following great-grandfathers Dr. Charles R. Hicks and Les Kimbrell ’53, great-uncle Bill Hicks ’66, and grandfather Bob Hicks ’75 onto the West Lafayette campus.",
+      "sourceCitation": "Hippensteel Memorial Tribute of Robert P. 'Bob' Hicks (June 27, 2019)"
+    }
+  ],
+  "carson-hicks": [
+    {
+      "year": "2000s–2026",
+      "recordType": "Valparaiso Residence & Historical Travels",
+      "addressOrPlace": "Valparaiso, Porter County, Indiana",
+      "householdOrNote": "Raised in Valparaiso by Kevin and Cindy Hicks alongside Avery, Xavier, and Maddie; celebrated in grandfather Bob Hicks’s June 2019 memorial for their shared love of exploring historic landmarks.",
+      "sourceCitation": "Hippensteel Memorial Tribute of Robert P. 'Bob' Hicks (June 27, 2019)"
+    }
+  ],
+  "maddie-hicks": [
+    {
+      "year": "2000s–2026",
+      "recordType": "Valparaiso Residence & Family Chronicle",
+      "addressOrPlace": "Valparaiso, Porter County, Indiana",
+      "householdOrNote": "Raised in Valparaiso by Kevin and Cindy Hicks alongside Avery, Carson, and Xavier; coined grandfather Bob Hicks’s cherished family title \"GrandBob\" and was affectionately nicknamed \"Bobbette\" in return.",
+      "sourceCitation": "Hippensteel Memorial Tribute of Robert P. 'Bob' Hicks (June 27, 2019)"
     }
   ],
   "linda-gerding": [
@@ -9003,7 +9060,7 @@ export const FEATURED_ARTICLES: Record<string, Omit<PersonNytArticle, 'residence
     "dateline": "LAFAYETTE, Ind.",
     "paragraphs": [
       "If you grew up anywhere on the south side of Tippecanoe County between the Gerald Ford administration and the late 2010s, odds were high that Robert Peter \"Bob\" Hicks had either taught your middle-school class, scheduled and officiated your seventh-grade game as Athletic Director, or shaken your hand outside a polling place before 7 a.m. Born in Syracuse, New York, on January 12, 1950, to future Purdue professor Dr. Charles R. Hicks and Ruth Frances (Muller) Hicks, Bob arrived in Indiana at age three, growing up at 1016 South 22nd Street in Lafayette between older brother Bill (later of Indianapolis, with wife Charlotte) and younger brother John (later of Swayzee, with wife Tammy) — a boyhood trio already recorded in print when Bob was six years old on page 145 of Harlow Dunham Curtis’s 1956 Buell Genealogy.",
-      "In August 1970, while working toward his Purdue University degree (Class of 1975), he stood at the altar of First Baptist Church in downtown Lafayette to marry Sarah Jane Kimbrell, uniting an Upstate New York statistician’s son with the daughter of Lafayette garage proprietor and Indy 500 charter scorer Les Kimbrell. Barely a year out of Purdue, in October 1976, Indiana Governor Otis R. Bowen, M.D. commissioned twenty-six-year-old Bob Hicks a Sagamore of the Wabash — the highest civilian honor an Indiana governor can bestow — for his service to the State of Indiana.",
+      "In August 1970, while working toward his Purdue University degree (Class of 1975), he stood at the altar of First Baptist Church in downtown Lafayette to marry Sarah Jane Kimbrell, uniting an Upstate New York statistician’s son with the daughter of Lafayette garage proprietor and Indy 500 charter scorer Les Kimbrell. Barely a year out of Purdue, on October 13, 1976, Indiana Governor Otis R. Bowen, M.D. signed and sealed the parchment commissioning twenty-six-year-old Robert P. Hicks a Sagamore of the Wabash — Indiana’s highest civilian honor — praising \"his Humanity in Living, his Loyalty in Friendship, his Wisdom in Council, and his Inspiration in Leadership.\"",
       "Across thirty-eight years in the Tippecanoe School Corporation, most notably at Southwestern Middle School and Wea Ridge Middle School, Bob served as both classroom teacher and Athletic Director, channeling a lifelong love of sports into generations of twelve-, thirteen-, and fourteen-year-olds. Outside school hours, his knack for shoe-leather organization made him one of Greater Lafayette’s central political quarterbacks: he ran as the 2002 Republican nominee for Indiana House District 27, took the gavel in 2007 for a six-year tenure as Chairman of the Tippecanoe County Republican Party (2007–2013), and managed the campaigns of so many local candidates that courthouse veterans simply called him \"C.B.\" — short for \"Campaign Bob.\"",
       "Yet his compass always pointed back to family and upstate water. Every summer, Bob and Sarah returned for weeks to the family camp at Wanakena, New York — tucked deep inside the northern Adirondack pines less than eighty miles north of where his Irish immigrant great-great-grandfather Robert Hicks Sr. had kept store in Salisbury — alongside annual family beach weeks on Hilton Head Island and a treasured 2016 trip to Hawaii. Above all, he relished being grandpa to seven grandchildren (and, as the family joked, seven granddogs): beaming over Avery’s enrollment at Purdue and Jack’s scholarship at Pepperdine, exploring historic sites with Carson, texting Kyle after football and baseball games, braving a Missouri January to take Nick fishing, fielding Xavier’s endless questions, and trading \"GrandBob\" and \"Bobbette\" nicknames with Maddie right up until his passing on June 27, 2019, when memorials in his honor supported Purdue’s Tyler Trent Cancer Research Endowment."
     ],
@@ -9446,18 +9503,18 @@ export const FEATURED_ARTICLES: Record<string, Omit<PersonNytArticle, 'residence
     }
   },
   "jack-gerding": {
-    "rubric": "Missouri & Pacific Profiles · Lee’s Summit to Pepperdine · Generation 0",
-    "headline": "Four World War II Grandfathers, Two Rivers of Heritage, and a View Above Malibu",
-    "deck": "Eldest son of Ryan Gerding and Kelly (Hicks) Gerding in Lee’s Summit, Missouri, Jack Gerding carried sixteen generations of New England, Ulster, Hoosier, and Westphalian-Missouri history onto the coastal bluffs of Pepperdine University.",
-    "dateline": "LEE’S SUMMIT, Mo.",
+    "rubric": "Missouri, Pacific & German Profiles · Lee’s Summit to Malibu & Heidelberg · Generation 0",
+    "headline": "From Lee’s Summit to Pepperdine, Heidelberg, and the Concert Halls of Kansas City",
+    "deck": "Eldest son of Ryan Gerding and Kelly (Hicks) Gerding, baritone vocalist Jack Gerding earned his Applied Music degree at Pepperdine University, studied in Heidelberg, Germany, and sings professionally with Kantorei KC.",
+    "dateline": "KANSAS CITY, Mo.",
     "paragraphs": [
       "When Jack Gerding earned scholarship admission to Pepperdine University, nobody beamed wider than his maternal grandfather in Lafayette, Indiana, thirty-eight-year middle-school teacher and Athletic Director Robert P. \"Bob\" Hicks. Growing up in Lee’s Summit on the eastern edge of Greater Kansas City as the eldest son of Mizzou student-government leaders Ryan Gerding and Kelly (Hicks) Gerding — alongside younger brothers Kyle and Nick — Jack stood at the meeting point of two deep Midwestern family chronicles that had first converged beneath the six limestone Columns of Francis Quadrangle in Columbia.",
-      "Through his mother Kelly, his roots run east through Lafayette classrooms, the timing tower above the Indianapolis Motor Speedway’s Yard of Bricks, Eastman Kodak’s wartime proximity-fuze laboratories in upstate New York, an 1849 famine wedding in Killeshandra, County Cavan, and ten passengers aboard the 1620 Mayflower. Through his father Ryan, every road follows the Missouri River upstream from its German-speaking limestone bluffs: from Minden-Ravensberg and Lippe-Detmold cottages in Westphalia to Union militia posts in Franklin County, MKT rail-corridor farmsteads around New Franklin, abstract-title vaults in Boonville, and carpet showrooms in Raytown.",
+      "At Pepperdine, where he graduated in 2022 with his Bachelor of Arts in Applied Music, Jack’s baritone voice carried him across major operatic roles — including Count Almaviva in Le nozze di Figaro, Dr. Falke in Die Fledermaus, and the title role in Gianni Schicchi — and across the Atlantic to Pepperdine’s music program in Heidelberg, Germany, returning to ancestral German soil before joining the professional choral ensemble Kantorei KC back home in Kansas City.",
       "Remarkably, all four of Jack’s great-grandfathers answered the call of World War II simultaneously before building postwar civic lives across Indiana and Missouri: Seaman Leroy George Gerding at sea in the United States Navy, Raytown track star Ronald Harold \"Woody\" Woody in the United States Army, mechanical engineer Leslie M. \"Les\" Kimbrell on the ground with the U.S. Army in Occupied Japan, and statistician Dr. Charles Robert Hicks testing classified radar nose cones for U.S. Naval Ordnance."
     ],
     "pullQuote": {
-      "quote": "Uniting the 1620 Mayflower and 1760 County Cavan Hicks lineages with the 1833–1849 Lippe and Westphalian Missouri River pioneers of Warren, Franklin, Howard, Cooper, and Jackson Counties.",
-      "attribution": "Hicks–Gerding Family Archive · Lee’s Summit, Mo. & Lafayette, Ind."
+      "quote": "Pepperdine Applied Music Baritone (B.A. 2022) · Heidelberg Music Program · Kantorei KC Vocalist · Uniting the 1620 Mayflower, 1760 Cavan, and 1833–1849 Westphalian Missouri Lines.",
+      "attribution": "Hicks–Gerding Family Archive · Lee’s Summit, Malibu, Heidelberg & Kansas City"
     }
   },
   "kyle-gerding": {
@@ -9476,18 +9533,76 @@ export const FEATURED_ARTICLES: Record<string, Omit<PersonNytArticle, 'residence
     }
   },
   "nick-gerding": {
-    "rubric": "Regional Profiles · Lee’s Summit & Missouri Waters · Generation 0",
-    "headline": "A January Cast on Cold Missouri Water, and Six Generations Along the Big Muddy",
-    "deck": "Youngest son of Ryan and Kelly (Hicks) Gerding in Lee’s Summit, Nick Gerding shares an angler’s patience with grandfathers and great-grandfathers who knew every bend from the Adirondacks to the Lake of the Ozarks.",
-    "dateline": "LEE’S SUMMIT, Mo.",
+    "rubric": "Transatlantic Profiles · Lee’s Summit to Malibu & Berlin Opera · Generation 0",
+    "headline": "Two Centuries After Bremen, a Bass Voice Returns to the Berlin Opera Stage",
+    "deck": "Youngest son of Ryan and Kelly (Hicks) Gerding, classical bass vocalist Nick Gerding has carried the family’s musical heritage from Lee’s Summit and Pepperdine onto the stage of the Berlin Opera Academy in Germany.",
+    "dateline": "BERLIN & LEE’S SUMMIT, Mo.",
     "paragraphs": [
-      "Family lore in both Lee’s Summit and Lafayette preserves one midwinter snapshot above all others: Robert P. \"Bob\" Hicks — a man accustomed to summer pines at his family camp in Wanakena in the northern Adirondacks — bundling up against a biting Missouri January wind simply because his grandson Nick Gerding wanted to go fishing. Patience with a rod and line bridged two states and two generations without needing many words.",
-      "Love of Missouri water was equally second nature on Nick’s paternal side. His great-grandfather Ronald Harold \"Woody\" Woody of Raytown and Lee’s Summit was an avid lifelong fisherman and hunter who spent thirty-seven seasons with his wife Louise at their family home on the Lake of the Ozarks, while great-grandfather Seaman Leroy George Gerding grew up where Howard County’s rich bottomland creeks empty into the Missouri River opposite Boonville before sailing ocean waters in the World War II United States Navy.",
-      "Growing up in Lee’s Summit alongside older brothers Jack and Kyle, Nick carries forward the blended legacy of four World War II great-grandfathers, nineteenth-century Westphalian and Lippe pioneers who cleared timber along Boeuf Creek and Charrette Creek, and colonial New England and Ulster settlers whose descendants met on the University of Missouri campus."
+      "Between 1833 and 1854, Nick Gerding’s German ancestors — Christian Heinrich Gerding and Louise Keisker from Hille in Westphalia, Simon Henrich Biesemeier from Lippe-Detmold, Friedrich Wilhelm Schroer, Hermann Heinrich Dieckmann, and Rhinelandweaver descendant Peter D. Muller — boarded sailing ships at Bremen and along the Rhine, convinced they were leaving Germany behind forever for the limestone bluffs of the Missouri River and upstate New York. Nearly two centuries later, Nick Gerding crossed the Atlantic in the opposite direction to step onto the stage of Berlin’s historic Theater im Delphi with the Berlin Opera Academy, singing Mozart’s Die Zauberflöte (The Magic Flute) in the very language his Missouri ancestors had once spoken in their Franklin and Warren County churches.",
+      "Trained as a classical and operatic bass at Pepperdine University — where he earned NATS vocal honors and performed leading collegiate opera and musical-theater roles alongside his older brother Jack — Nick balances stagecraft with the quiet outdoorsman’s patience long cherished in family lore. Both Lee’s Summit and Lafayette still remember the freezing January morning when his grandfather Robert P. \"Bob\" Hicks bundled up against a biting Missouri winter wind simply because Nick wanted to go fishing, echoing great-grandfather Ronald H. \"Woody\" Woody’s thirty-seven angling seasons on the Lake of the Ozarks.",
+      "Standing in the youngest generation of the combined Hicks–Kimbrell–Gerding archive, Nick brings four centuries of transatlantic crossings full circle — linking 1620 Plymouth Harbor, 1849 County Cavan, and 1848 Westphalia to contemporary German opera houses."
     ],
     "pullQuote": {
-      "quote": "Braving a Missouri January morning with fishing rods in hand — connecting Wanakena’s Adirondack lakes, the Lake of the Ozarks, and the Missouri River bluffs.",
-      "attribution": "Family Memorial Chronicle · Lee’s Summit & Lafayette (2019)"
+      "quote": "Performing Mozart’s Die Zauberflöte on stage in Berlin with the Berlin Opera Academy — returning a Westphalian-Missouri and Rhineland family voice to Germany nearly two centuries after the Bremen crossings.",
+      "attribution": "Berlin Opera Academy & Pepperdine Music Roll · Nick Gerding"
+    }
+  },
+  "xavier-hicks": {
+    "rubric": "Naval Service Profiles · Valparaiso to the Fleet · Generation 0",
+    "headline": "Four Centuries After the Mayflower Gale, Another Hicks Heads Out to Sea",
+    "deck": "Raised in Valparaiso by Kevin and Cindy Hicks, United States Navy sailor Xavier Hicks carries an unbroken 1760 County Cavan surname and four hundred years of family maritime service onto modern ocean waters.",
+    "dateline": "AT SEA · U.S. NAVY",
+    "paragraphs": [
+      "When Xavier Hicks took the oath of the United States Navy, he stepped onto a deck crowded with four centuries of family history. In the autumn of 1620, his thirteenth-great-grandfather John Howland was pitched overboard into a raging mid-Atlantic storm from the Mayflower and hauled back over the rail by a trailing topsail halyard. In 1864, his ancestor Seaman Jesse M. Buell served aboard the Union Navy’s Civil War fleet, and during World War II his great-grandfather Dr. Charles Robert Hicks engineered statistical acceptance trials for U.S. Naval Ordnance’s top-secret Mark 53 proximity fuze while his cousins’ great-grandfather Seaman Leroy Gerding sailed with the wartime Navy.",
+      "Raised in Valparaiso, Indiana, by Kevin and Cindy Hicks alongside Avery, Carson, and Maddie, Xavier was fondly remembered in his grandfather Robert P. \"Bob\" Hicks’s June 2019 Lafayette memorial as the grandson always ready with sharp, curious questions — the same investigative instinct that had animated his Purdue statistician great-grandfather Charles Hicks and USAC chief-scorer great-grandfather Les Kimbrell.",
+      "Uniquely among his generation, Xavier also carries the direct paternal Hicks surname down an unbroken documented line from eighteenth-century Drumbullion townland in Killashandra Parish, County Cavan — from John Hicks Sr. (c. 1760–1840) and cartmaker Richard Hicks to 1849 Castle Garden immigrant Robert Hicks Sr., Salisbury postmaster Robert H. Hicks, Seward Bliss Hicks, Dr. Charles R. Hicks, Bob Hicks, and Kevin Hicks — taking that Ulster name out across the world’s oceans under the United States flag."
+    ],
+    "pullQuote": {
+      "quote": "From the 1620 Mayflower, the 1864 Union Navy, and World War II Naval Ordnance to active duty in the modern United States Navy.",
+      "attribution": "Naval Service Roll · Xavier Hicks (Valparaiso, Ind. · U.S. Navy)"
+    }
+  },
+  "avery-hicks": {
+    "rubric": "Campus Profiles · Valparaiso to West Lafayette · Generation 0",
+    "headline": "A Fourth Generation Walks the Brick Paths Under Purdue’s Bell Tower",
+    "deck": "From Dr. Charles R. Hicks and Les Kimbrell ’53 to Bill Hicks ’66, Bob Hicks ’75, and Avery Hicks, seventy years of Boilermaker classrooms meet in one family line.",
+    "dateline": "WEST LAFAYETTE, Ind.",
+    "paragraphs": [
+      "When Avery Hicks arrived on the Purdue University campus in West Lafayette from Valparaiso, every brick walkway carried a family echo stretching back to the autumn of 1953. That was the semester Avery’s paternal great-grandfather Dr. Charles Robert Hicks arrived from Syracuse to teach statistics and head Purdue’s Department of Education — and the exact same year maternal great-grandfather Leslie M. \"Les\" Kimbrell earned his Purdue Bachelor of Science in Mechanical Engineering on the World War II GI Bill.",
+      "A generation later, great-uncle William S. \"Bill\" Hicks graduated in Purdue’s Class of 1966, and grandfather Robert P. \"Bob\" Hicks earned his Purdue degree in 1975 before spending thirty-eight years teaching and directing middle-school athletics across Tippecanoe County. As Bob’s June 2019 memorial recorded, watching Avery carry that Boilermaker torch onto the West Lafayette campus was one of the proudest milestones of \"GrandBob’s\" life.",
+      "Raised in Valparaiso by Kevin and Cindy Hicks alongside Carson, U.S. Navy sailor Xavier, and Maddie, Avery stands in the youngest generation of a sixteen-generation archive uniting Plymouth Colony, County Cavan, and the Wabash Valley."
+    ],
+    "pullQuote": {
+      "quote": "Continuing a Purdue University family tradition begun in 1953 by both great-grandfathers on opposite sides of the Wabash River.",
+      "attribution": "Purdue Boilermaker Roll · 1953–2026"
+    }
+  },
+  "carson-hicks": {
+    "rubric": "Family Profiles · Valparaiso & Historic Trails · Generation 0",
+    "headline": "Tracing Old Landmarks With \"GrandBob\" Across Sixteen Generations",
+    "deck": "Growing up in Valparaiso alongside Avery, Xavier, and Maddie, Carson Hicks shared his grandfather Bob Hicks’s lifelong fascination with the historic places that shaped the country.",
+    "dateline": "VALPARAISO, Ind.",
+    "paragraphs": [
+      "Long before four centuries of parish registers, ship manifests, and frontier deeds were gathered into a single family archive, Carson Hicks was already walking historic ground alongside his grandfather Robert P. \"Bob\" Hicks. In Bob’s June 2019 Lafayette memorial tribute, the family singled out how much \"GrandBob\" loved exploring historical places with Carson — a natural bond between a thirty-eight-year Tippecanoe County teacher and a grandson curious about how the past fits together.",
+      "Raised in Valparaiso, Porter County, Indiana, by Kevin and Cindy Hicks alongside Boilermaker sibling Avery, United States Navy brother Xavier, and sister Maddie, Carson stands at the convergence of ten 1620 Mayflower passengers, 1775 Lexington Alarm minutemen, eleven Union Civil War soldiers, County Cavan cartmakers, and County Donegal frontier pioneers."
+    ],
+    "pullQuote": {
+      "quote": "Sharing a grandfather’s love for historic places — in a family tree whose own footsteps cross Plymouth Rock, Pluckemin, Monongah, Salisbury Center, and the Wabash.",
+      "attribution": "Hicks Family Chronicle · Valparaiso & Lafayette, Indiana"
+    }
+  },
+  "maddie-hicks": {
+    "rubric": "Family Profiles · Valparaiso, Indiana · Generation 0",
+    "headline": "The Granddaughter Who Named \"GrandBob\" — and Became His \"Bobbette\"",
+    "deck": "In Valparaiso, Maddie Hicks coined the title that thirty-eight-year educator and county chairman Robert P. Hicks cherished above every civic honor.",
+    "dateline": "VALPARAISO, Ind.",
+    "paragraphs": [
+      "Across a forty-year public career in Tippecanoe County, Robert Peter Hicks accumulated plenty of formal titles: Sagamore of the Wabash commissioned by Governor Otis R. Bowen in 1976, Athletic Director, legislative nominee, six-year County Chairman, and \"Campaign Bob.\" Yet as his 2019 memorial recorded with affection, his favorite title of all was bestowed by his granddaughter Maddie Hicks of Valparaiso, who christened him \"GrandBob\" — earning the reciprocal nickname \"Bobbette\" whenever the family gathered between Lafayette, Valparaiso, Wanakena, and Hilton Head.",
+      "Raised in Valparaiso by Kevin and Cindy Hicks alongside Avery, Carson, and U.S. Navy sailor Xavier, Maddie carries sixteen documented generations of New England, Ulster Irish, Mohawk Valley, and Hoosier heritage forward into the next chapter of the family story."
+    ],
+    "pullQuote": {
+      "quote": "Of every title bestowed across four decades of Indiana public life, none meant more than 'GrandBob' — coined by granddaughter Maddie ('Bobbette').",
+      "attribution": "Hippensteel Memorial Tribute · June 27, 2019"
     }
   },
   "mike-gerding": {
