@@ -1634,6 +1634,23 @@ function buildCuratedHistoricalLegs(
  * Automatic chronological motion-leg builder for any ancestor without a custom showcase override,
  * turning standardized journey stops into non-overlapping sea, river, and pioneer overland legs.
  */
+function extractTransatlanticYearFromBio(
+  bio: string,
+  birthYear: number,
+  deathYear: number
+): number | null {
+  const re =
+    /\b(?:sailed|emigrat\w*|immigrat\w*|arrived|landed|crossed|aboard|came to|passenger|migrated)\b[^.;]{0,65}?\b(1[6-9]\d{2})\b/gi
+  let m: RegExpExecArray | null
+  while ((m = re.exec(bio)) !== null) {
+    const yr = Number(m[1])
+    if (yr >= Math.max(1607, birthYear) && yr <= deathYear) {
+      return yr
+    }
+  }
+  return null
+}
+
 function buildStandardMotionLegs(
   person: PersonNode,
   stops: PersonJourneyStop[],
@@ -1665,10 +1682,27 @@ function buildStandardMotionLegs(
     const sTo = distinctStops[i + 1]
     const frac = (i + 0.5) / legCount
     const defaultAnchor = Math.round(usableStart + (usableEnd - usableStart) * frac)
-    const parsedYear =
+    let parsedYear =
       sTo.stage === 'travel'
         ? parseYearHint(sTo.yearLabel, sTo.placeTitle, person.places, defaultAnchor)
         : parseYearHint('', sTo.placeTitle, person.places, defaultAnchor)
+
+    // For Europe -> North America ocean crossings, mine `person.bio` for documented voyage years
+    // and prevent post-arrival U.S. census dates (e.g. 1860 census in `places`) from turning into Civil-War ocean voyages!
+    const isEuroToAmerica = sFrom.lng > -25 && sTo.lng < -50 && person.gen >= 3
+    if (isEuroToAmerica) {
+      const bioYr = extractTransatlanticYearFromBio(person.bio, birthYear, deathYear)
+      if (bioYr !== null) {
+        parsedYear = bioYr
+      } else if (birthYear < 1630 && sTo.lat > 39.8 && parsedYear < 1629) {
+        // Pre-Mayflower-born Great Migration colonists (e.g. Henry Wolcott 1630) crossed in 1630–1638, never in 1600!
+        parsedYear = Math.min(deathYear - 1, Math.max(birthYear + 2, 1633))
+      } else if (birthYear >= 1790 && birthYear <= 1848 && parsedYear > 1853) {
+        // Antebellum German/Irish/English pioneers (e.g. Charlotte Dothage Schroer b. 1839 in Warren Co., Mo.) crossed by 1848–1852
+        parsedYear = Math.min(deathYear - 1, Math.max(birthYear + 5, 1848))
+      }
+    }
+
     const anchorYear = Math.max(birthYear + 1, Math.min(deathYear - 1, parsedYear))
 
     const { kind, path } = expandHistoricalCorridor(
@@ -2222,6 +2256,220 @@ export function getAutoFramingBoundsForYear(
     west: b0.west + (b1.west - b0.west) * t,
     north: b0.north + (b1.north - b0.north) * t,
     east: b0.east + (b1.east - b0.east) * t,
+  }
+}
+
+export const ATLANTIC_SPLIT_LNG = -30
+
+export interface SplitAtlasFrame {
+  shouldSplit: boolean
+  activeSingleHemisphere: 'west' | 'east'
+  westBounds: GeoEnvelopeBox
+  eastBounds: GeoEnvelopeBox
+}
+
+interface CachedSplitSeries {
+  westSmoothed: GeoEnvelopeBox[]
+  eastSmoothed: GeoEnvelopeBox[]
+  shouldSplitByYear: boolean[]
+  singleHemiByYear: ('west' | 'east')[]
+}
+
+let _cachedSplitSeries: CachedSplitSeries | null = null
+let _cachedSplitTracksLen = -1
+
+function buildSplitAtlasSeries(tracks: PersonPortraitTrack[]): CachedSplitSeries {
+  const span = ENVELOPE_MAX_YEAR - ENVELOPE_MIN_YEAR + 1
+  const rawWest = new Array<GeoEnvelopeBox>(span)
+  const rawEast = new Array<GeoEnvelopeBox>(span)
+  const hasWest = new Array<boolean>(span).fill(false)
+  const hasEast = new Array<boolean>(span).fill(false)
+
+  let carryWest: GeoEnvelopeBox = {
+    south: 36.2,
+    north: 43.8,
+    west: -79.0,
+    east: -66.5,
+  }
+  let carryEast: GeoEnvelopeBox = {
+    south: 48.2,
+    north: 55.8,
+    west: -10.8,
+    east: 11.8,
+  }
+
+  for (let i = 0; i < span; i++) {
+    const yr = ENVELOPE_MIN_YEAR + i
+    let wMinLat = Infinity
+    let wMaxLat = -Infinity
+    let wMinLng = Infinity
+    let wMaxLng = -Infinity
+    let wCount = 0
+
+    let eMinLat = Infinity
+    let eMaxLat = -Infinity
+    let eMinLng = Infinity
+    let eMaxLng = -Infinity
+    let eCount = 0
+
+    const addPt = (lat: number, lng: number) => {
+      if (lng < -105.5 || lng > 20.5 || lat < 21.5 || lat > 59.8) return
+      if (lng < ATLANTIC_SPLIT_LNG) {
+        if (lat < wMinLat) wMinLat = lat
+        if (lat > wMaxLat) wMaxLat = lat
+        if (lng < wMinLng) wMinLng = lng
+        if (lng > wMaxLng) wMaxLng = lng
+        wCount++
+      } else {
+        if (lat < eMinLat) eMinLat = lat
+        if (lat > eMaxLat) eMaxLat = lat
+        if (lng < eMinLng) eMinLng = lng
+        if (lng > eMaxLng) eMaxLng = lng
+        eCount++
+      }
+    }
+
+    for (const tr of tracks) {
+      if (yr < tr.birthYear) continue
+      if (!tr.isLiving && yr >= tr.deathYear) continue
+      const snap = evaluateTrackAtYear(tr, yr)
+      if (!snap || snap.state === 'died') continue
+
+      if (snap.state === 'traveling' && snap.activeLeg && snap.activeLeg.path.length >= 2) {
+        const p0 = snap.activeLeg.path[0]
+        const pN = snap.activeLeg.path[snap.activeLeg.path.length - 1]
+        if ((p0.lng < ATLANTIC_SPLIT_LNG) !== (pN.lng < ATLANTIC_SPLIT_LNG)) {
+          // Transatlantic crossing activates & frames BOTH departure & arrival harbors!
+          addPt(p0.lat, p0.lng)
+          addPt(pN.lat, pN.lng)
+          continue
+        }
+      }
+      addPt(snap.lat, snap.lng)
+    }
+
+    hasWest[i] = wCount > 0
+    hasEast[i] = eCount > 0
+
+    if (wCount > 0) {
+      const spanLat = Math.max(3.6, wMaxLat - wMinLat)
+      const spanLng = Math.max(6.4, wMaxLng - wMinLng)
+      const latPad = Math.max(1.8, spanLat * 0.19)
+      const lngPad = Math.max(2.6, spanLng * 0.16)
+      // Keep coastal Atlantic harbor water (~-65.5W) visible during transatlantic centuries so ships arrive cleanly
+      const coastalEast = yr <= 1865 ? Math.max(-65.5, wMaxLng + lngPad) : wMaxLng + lngPad
+      carryWest = {
+        south: Math.max(24.2, wMinLat - latPad),
+        north: Math.min(48.8, wMaxLat + latPad),
+        west: Math.max(-101.5, wMinLng - lngPad),
+        east: Math.min(-59.5, coastalEast),
+      }
+    }
+    if (eCount > 0) {
+      const spanLat = Math.max(3.6, eMaxLat - eMinLat)
+      const spanLng = Math.max(6.4, eMaxLng - eMinLng)
+      const latPad = Math.max(1.6, spanLat * 0.2)
+      const lngPad = Math.max(2.4, spanLng * 0.18)
+      // Keep Irish/Channel coastal water (~-11.2W) visible on the left edge next to the Atlantic Fold Seam
+      carryEast = {
+        south: Math.max(44.5, eMinLat - latPad),
+        north: Math.min(57.8, eMaxLat + latPad),
+        west: Math.max(-14.5, Math.min(-11.0, eMinLng - lngPad)),
+        east: Math.min(16.8, eMaxLng + lngPad),
+      }
+    }
+
+    rawWest[i] = carryWest
+    rawEast[i] = carryEast
+  }
+
+  // Morphological gap-closing (bridge gaps <= 16 years) so split mode never toggles back and forth
+  const rawSplit = new Array<boolean>(span)
+  for (let i = 0; i < span; i++) {
+    rawSplit[i] = hasWest[i] && hasEast[i]
+  }
+  const closedSplit = [...rawSplit]
+  let lastTrue = -999
+  for (let i = 0; i < span; i++) {
+    if (rawSplit[i]) {
+      if (lastTrue >= 0 && i - lastTrue <= 18) {
+        for (let k = lastTrue + 1; k < i; k++) closedSplit[k] = true
+      }
+      lastTrue = i
+    }
+  }
+
+  const singleHemiByYear: ('west' | 'east')[] = new Array(span)
+  for (let i = 0; i < span; i++) {
+    singleHemiByYear[i] = !hasWest[i] && hasEast[i] ? 'east' : 'west'
+  }
+
+  const SIGMA = 4.6
+  const RADIUS = 11
+  const weights: number[] = []
+  for (let k = -RADIUS; k <= RADIUS; k++) {
+    weights.push(Math.exp(-(k * k) / (2 * SIGMA * SIGMA)))
+  }
+
+  const smoothBoxes = (arr: GeoEnvelopeBox[]): GeoEnvelopeBox[] => {
+    const out = new Array<GeoEnvelopeBox>(span)
+    for (let i = 0; i < span; i++) {
+      let wSum = 0
+      let s = 0
+      let w = 0
+      let n = 0
+      let e = 0
+      for (let k = -RADIUS; k <= RADIUS; k++) {
+        const idx = Math.max(0, Math.min(span - 1, i + k))
+        const wt = weights[k + RADIUS]
+        const b = arr[idx]
+        wSum += wt
+        s += b.south * wt
+        w += b.west * wt
+        n += b.north * wt
+        e += b.east * wt
+      }
+      out[i] = { south: s / wSum, west: w / wSum, north: n / wSum, east: e / wSum }
+    }
+    return out
+  }
+
+  return {
+    westSmoothed: smoothBoxes(rawWest),
+    eastSmoothed: smoothBoxes(rawEast),
+    shouldSplitByYear: closedSplit,
+    singleHemiByYear,
+  }
+}
+
+export function getSplitAtlasFrameForYear(
+  tracks: PersonPortraitTrack[],
+  year: number
+): SplitAtlasFrame {
+  if (!_cachedSplitSeries || _cachedSplitTracksLen !== tracks.length) {
+    _cachedSplitSeries = buildSplitAtlasSeries(tracks)
+    _cachedSplitTracksLen = tracks.length
+  }
+  const { westSmoothed, eastSmoothed, shouldSplitByYear, singleHemiByYear } = _cachedSplitSeries
+  const clamped = Math.max(ENVELOPE_MIN_YEAR, Math.min(ENVELOPE_MAX_YEAR, year))
+  const fIdx = clamped - ENVELOPE_MIN_YEAR
+  const i0 = Math.max(0, Math.min(westSmoothed.length - 1, Math.floor(fIdx)))
+  const i1 = Math.max(0, Math.min(westSmoothed.length - 1, i0 + 1))
+  const iRound = Math.max(0, Math.min(westSmoothed.length - 1, Math.round(fIdx)))
+  const t = fIdx - i0
+
+  const lerpBox = (a: GeoEnvelopeBox, b: GeoEnvelopeBox): GeoEnvelopeBox => ({
+    south: a.south + (b.south - a.south) * t,
+    west: a.west + (b.west - a.west) * t,
+    north: a.north + (b.north - a.north) * t,
+    east: a.east + (b.east - a.east) * t,
+  })
+
+  return {
+    shouldSplit: shouldSplitByYear[iRound],
+    activeSingleHemisphere: singleHemiByYear[iRound],
+    westBounds: lerpBox(westSmoothed[i0], westSmoothed[i1]),
+    eastBounds: lerpBox(eastSmoothed[i0], eastSmoothed[i1]),
   }
 }
 

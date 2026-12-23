@@ -54,12 +54,15 @@ import {
   getRelationshipToEgo,
 } from '../data/familyTreeStories'
 import {
+  ATLANTIC_SPLIT_LNG,
   buildAllPortraitTracks,
   computeAdaptiveTempoFactor,
   evaluateTrackAtYear,
   getAutoFramingBoundsForYear,
   getLiveChronicleFeed,
+  getSplitAtlasFrameForYear,
   getTimelapseWaveHistogram,
+  type GeoEnvelopeBox,
 } from '../data/familyTimelapseRoutes'
 import {
   PlacesTimelapseOverlay,
@@ -1827,6 +1830,28 @@ const TRANSATLANTIC_FIT_BOUNDS: L.LatLngBoundsExpression = [
   [55.2, 11.5],
 ]
 
+const NORTH_AMERICA_MAX_BOUNDS: L.LatLngBoundsExpression = [
+  [20.5, -108.0],
+  [55.5, -51.0],
+]
+
+const NORTH_AMERICA_FIT_BOUNDS: L.LatLngBoundsExpression = [
+  [32.2, -95.6],
+  [45.0, -67.0],
+]
+
+const OLD_WORLD_MAX_BOUNDS: L.LatLngBoundsExpression = [
+  [40.5, -18.0],
+  [60.5, 21.0],
+]
+
+const OLD_WORLD_FIT_BOUNDS: L.LatLngBoundsExpression = [
+  [47.8, -10.8],
+  [55.6, 11.6],
+]
+
+export type SplitAtlasMode = 'auto' | 'split' | 'single'
+
 export function WarmPlacesAtlasView({
   surface,
   liveAvatarByPersonId,
@@ -1845,23 +1870,48 @@ export function WarmPlacesAtlasView({
   const reliefLayerRef = useRef<L.TileLayer | null>(null)
   const modernBaseLayerRef = useRef<L.TileLayer | null>(null)
   const modernRefLayerRef = useRef<L.TileLayer | null>(null)
+
+  const eastMapElRef = useRef<HTMLDivElement | null>(null)
+  const eastMapRef = useRef<L.Map | null>(null)
+  const eastMarkersRef = useRef<L.LayerGroup | null>(null)
+  const eastOceanTerrainLayerRef = useRef<L.TileLayer | null>(null)
+  const eastReliefLayerRef = useRef<L.TileLayer | null>(null)
+  const eastModernBaseLayerRef = useRef<L.TileLayer | null>(null)
+  const eastModernRefLayerRef = useRef<L.TileLayer | null>(null)
+
   const playYearRef = useRef<number>(1555)
   const isPlayingRef = useRef<boolean>(false)
   const isProgrammaticCameraRef = useRef<boolean>(false)
-  const lastAutoFlyRef = useRef<{ lat: number; lng: number; z: number; ts: number }>({
+  const lastAutoFlyRef = useRef<{
+    lat: number
+    lng: number
+    z: number
+    eLat: number
+    eLng: number
+    eZ: number
+    split: boolean
+    ts: number
+  }>({
     lat: 0,
     lng: 0,
     z: 0,
+    eLat: 0,
+    eLng: 0,
+    eZ: 0,
+    split: false,
     ts: 0,
   })
 
   const [eraFilter, setEraFilter] = useState<'all' | 'pre1700' | '1700_1850' | 'post1850'>('all')
   const [starterRenaissance, setStarterRenaissance] = useState<boolean>(true)
+  const [splitAtlasMode, setSplitAtlasMode] = useState<SplitAtlasMode>('auto')
+  const [splitSeamX, setSplitSeamX] = useState<number>(600)
   const [hubQuery, setHubQuery] = useState<string>('')
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(false)
   const [selectedHubId, setSelectedHubId] = useState<string | null>(null)
-  const [zoomLevel, setZoomLevel] = useState<number>(4)
-  const [zoomPct, setZoomPct] = useState<number>(50)
+  const [zoomLevel, setZoomLevel] = useState<number>(5)
+  const [eastZoomLevel, setEastZoomLevel] = useState<number>(5)
+  const [zoomPct, setZoomPct] = useState<number>(62)
 
   // Playable Portrait-Medallion & Cross-Fading Period Cartography State (1555 → 2026)
   const [isTimeMode, setIsTimeMode] = useState<boolean>(false)
@@ -1954,6 +2004,27 @@ export function WarmPlacesAtlasView({
     [hubsWithCounts, selectedHubId]
   )
 
+  const splitFrameAtYear = useMemo(
+    () => getSplitAtlasFrameForYear(portraitTracks, playYear),
+    [portraitTracks, playYear]
+  )
+
+  const isSplitActive = useMemo(() => {
+    if (splitAtlasMode === 'single') return false
+    if (splitAtlasMode === 'split') return true
+    if (!isTimeMode) {
+      const hasWestHub = hubsWithCounts.some((h) => h.lng < ATLANTIC_SPLIT_LNG)
+      const hasEastHub = hubsWithCounts.some((h) => h.lng >= ATLANTIC_SPLIT_LNG)
+      return hasWestHub && hasEastHub
+    }
+    return splitFrameAtYear.shouldSplit
+  }, [splitAtlasMode, isTimeMode, hubsWithCounts, splitFrameAtYear.shouldSplit])
+
+  const isSplitActiveRef = useRef<boolean>(isSplitActive)
+  useEffect(() => {
+    isSplitActiveRef.current = isSplitActive
+  }, [isSplitActive])
+
   useEffect(() => {
     playYearRef.current = playYear
   }, [playYear])
@@ -1963,27 +2034,8 @@ export function WarmPlacesAtlasView({
   }, [isPlaying])
 
   useEffect(() => {
-    if (!mapElRef.current || mapRef.current) return
-    const initMinZoom = mapElRef.current.clientWidth >= 1024 ? 4 : 3
-    const map = L.map(mapElRef.current, {
-      center: [44.5, -43.0],
-      zoom: 4,
-      minZoom: initMinZoom,
-      maxZoom: 13,
-      zoomSnap: 0.25,
-      zoomDelta: 0.5,
-      wheelPxPerZoomLevel: 110,
-      maxBounds: EURO_AMERICAN_BOUNDS,
-      maxBoundsViscosity: 1.0,
-      worldCopyJump: false,
-      zoomControl: false,
-      attributionControl: false,
-    })
-
-    const updateDynamicMinZoom = () => {
-      const w = mapElRef.current?.clientWidth ?? 1200
-      map.setMinZoom(w >= 1024 ? 4 : 3)
-    }
+    if (!mapElRef.current || !eastMapElRef.current || mapRef.current) return
+    const initSplit = isSplitActiveRef.current
 
     const baseUrl =
       surface === 'dark'
@@ -1994,26 +2046,37 @@ export function WarmPlacesAtlasView({
         ? 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}'
         : 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}'
 
-    // Keep tiles buffered (`keepBuffer: 6`, `updateWhenZooming: false`, `noWrap: true`) so zooming/panning
-    // never aborts or blanks in-flight tiles, while `maxBounds` on `L.map` locks out Russia & China.
     const tileOpts: L.TileLayerOptions = {
       maxZoom: 16,
       noWrap: true,
       keepBuffer: 6,
       updateWhenZooming: false,
     }
-    // 1. High-zoom 100% borderless, label-free physical coastlines, rivers, shaded relief & ocean bathymetry
-    //    (guarantees ZERO anachronistic modern state borders or modern cities during 1555–1958 Time-Lapse!)
+
+    // 1. LEFT MAP (North America when split; Full Active Theater when single)
+    const map = L.map(mapElRef.current, {
+      center: [39.5, -80.5],
+      zoom: 4.5,
+      minZoom: 3,
+      maxZoom: 13,
+      zoomSnap: 0.25,
+      zoomDelta: 0.5,
+      wheelPxPerZoomLevel: 110,
+      maxBounds: initSplit ? NORTH_AMERICA_MAX_BOUNDS : EURO_AMERICAN_BOUNDS,
+      maxBoundsViscosity: 1.0,
+      worldCopyJump: false,
+      zoomControl: false,
+      attributionControl: false,
+    })
+
     const oceanTerrain = L.tileLayer(
       'https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}',
       { ...tileOpts, maxNativeZoom: 10, opacity: 0 }
     ).addTo(map)
-    // 2. Painted natural physical Earth & ocean relief (zero political borders, zero cities)
     const physicalRelief = L.tileLayer(
       'https://server.arcgisonline.com/ArcGIS/rest/services/World_Physical_Map/MapServer/tile/{z}/{y}/{x}',
       { ...tileOpts, maxNativeZoom: 8, opacity: 0 }
     ).addTo(map)
-    // 3. Modern Gazetteer Base & Reference (shown in All-Years mode, and faded in ONLY after 1959 in Time-Lapse!)
     const modernBase = L.tileLayer(baseUrl, { ...tileOpts, opacity: 1 }).addTo(map)
     const modernRef = L.tileLayer(refUrl, { ...tileOpts, opacity: 0.75 }).addTo(map)
 
@@ -2021,57 +2084,120 @@ export function WarmPlacesAtlasView({
     reliefLayerRef.current = physicalRelief
     modernBaseLayerRef.current = modernBase
     modernRefLayerRef.current = modernRef
-
     markersRef.current = L.layerGroup().addTo(map)
-    map.fitBounds(TRANSATLANTIC_FIT_BOUNDS, { padding: [26, 26], maxZoom: 5.25, animate: false })
+
+    // 2. RIGHT MAP (Old World: Britain, Ireland, Holland, France & Germany)
+    const eastMap = L.map(eastMapElRef.current, {
+      center: [52.0, 1.5],
+      zoom: 5.0,
+      minZoom: 3.5,
+      maxZoom: 13,
+      zoomSnap: 0.25,
+      zoomDelta: 0.5,
+      wheelPxPerZoomLevel: 110,
+      maxBounds: OLD_WORLD_MAX_BOUNDS,
+      maxBoundsViscosity: 1.0,
+      worldCopyJump: false,
+      zoomControl: false,
+      attributionControl: false,
+    })
+
+    const eastOceanTerrain = L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}',
+      { ...tileOpts, maxNativeZoom: 10, opacity: 0 }
+    ).addTo(eastMap)
+    const eastPhysicalRelief = L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Physical_Map/MapServer/tile/{z}/{y}/{x}',
+      { ...tileOpts, maxNativeZoom: 8, opacity: 0 }
+    ).addTo(eastMap)
+    const eastModernBase = L.tileLayer(baseUrl, { ...tileOpts, opacity: 1 }).addTo(eastMap)
+    const eastModernRef = L.tileLayer(refUrl, { ...tileOpts, opacity: 0.75 }).addTo(eastMap)
+
+    eastOceanTerrainLayerRef.current = eastOceanTerrain
+    eastReliefLayerRef.current = eastPhysicalRelief
+    eastModernBaseLayerRef.current = eastModernBase
+    eastModernRefLayerRef.current = eastModernRef
+    eastMarkersRef.current = L.layerGroup().addTo(eastMap)
+
+    if (initSplit) {
+      map.fitBounds(NORTH_AMERICA_FIT_BOUNDS, { padding: [22, 26], maxZoom: 5.5, animate: false })
+      eastMap.fitBounds(OLD_WORLD_FIT_BOUNDS, { padding: [22, 26], maxZoom: 5.75, animate: false })
+    } else {
+      map.fitBounds(TRANSATLANTIC_FIT_BOUNDS, { padding: [26, 26], maxZoom: 5.25, animate: false })
+      eastMap.fitBounds(OLD_WORLD_FIT_BOUNDS, { padding: [22, 26], maxZoom: 5.75, animate: false })
+    }
+
     const syncOverlay = () => {
+      const westW = mapElRef.current?.clientWidth ?? 640
+      setSplitSeamX(westW)
       setZoomLevel(map.getZoom())
+      setEastZoomLevel(eastMap.getZoom())
       setZoomPct(Math.round((map.getZoom() / 8) * 100))
       setMapProjTick((t) => t + 1)
     }
-    const onResize = () => {
-      updateDynamicMinZoom()
-      syncOverlay()
-    }
+
     const onUserManualCamera = () => {
       if (!isProgrammaticCameraRef.current) {
         setFollowCamera(false)
       }
     }
-    const el = mapElRef.current
+    const westEl = mapElRef.current
+    const eastEl = eastMapElRef.current
     const onWheelOrPinch = (ev: WheelEvent | TouchEvent) => {
       if ('touches' in ev && ev.touches.length < 2) return
       setFollowCamera(false)
     }
-    el.addEventListener('wheel', onWheelOrPinch, { passive: true })
-    el.addEventListener('touchstart', onWheelOrPinch, { passive: true })
-    map.on('zoomend move zoom viewreset', syncOverlay)
-    map.on('resize', onResize)
+    westEl.addEventListener('wheel', onWheelOrPinch, { passive: true })
+    westEl.addEventListener('touchstart', onWheelOrPinch, { passive: true })
+    eastEl.addEventListener('wheel', onWheelOrPinch, { passive: true })
+    eastEl.addEventListener('touchstart', onWheelOrPinch, { passive: true })
+
+    map.on('zoomend move zoom viewreset resize', syncOverlay)
     map.on('dragstart', onUserManualCamera)
+    eastMap.on('zoomend move zoom viewreset resize', syncOverlay)
+    eastMap.on('dragstart', onUserManualCamera)
+
     mapRef.current = map
+    eastMapRef.current = eastMap
+    syncOverlay()
 
     const ro =
       typeof ResizeObserver !== 'undefined'
         ? new ResizeObserver(() => {
             map.invalidateSize({ animate: false })
+            eastMap.invalidateSize({ animate: false })
+            const w = mapElRef.current?.clientWidth ?? 640
+            setSplitSeamX(w)
+            setMapProjTick((t) => t + 1)
           })
         : null
-    ro?.observe(el)
+    ro?.observe(westEl)
+    ro?.observe(eastEl)
 
     return () => {
       ro?.disconnect()
-      el.removeEventListener('wheel', onWheelOrPinch)
-      el.removeEventListener('touchstart', onWheelOrPinch)
-      map.off('zoomend move zoom viewreset', syncOverlay)
-      map.off('resize', onResize)
+      westEl.removeEventListener('wheel', onWheelOrPinch)
+      westEl.removeEventListener('touchstart', onWheelOrPinch)
+      eastEl.removeEventListener('wheel', onWheelOrPinch)
+      eastEl.removeEventListener('touchstart', onWheelOrPinch)
+      map.off('zoomend move zoom viewreset resize', syncOverlay)
       map.off('dragstart', onUserManualCamera)
+      eastMap.off('zoomend move zoom viewreset resize', syncOverlay)
+      eastMap.off('dragstart', onUserManualCamera)
       map.remove()
+      eastMap.remove()
       mapRef.current = null
       markersRef.current = null
       oceanTerrainLayerRef.current = null
       reliefLayerRef.current = null
       modernBaseLayerRef.current = null
       modernRefLayerRef.current = null
+      eastMapRef.current = null
+      eastMarkersRef.current = null
+      eastOceanTerrainLayerRef.current = null
+      eastReliefLayerRef.current = null
+      eastModernBaseLayerRef.current = null
+      eastModernRefLayerRef.current = null
     }
   }, [surface])
 
@@ -2080,124 +2206,241 @@ export function WarmPlacesAtlasView({
   const eraStyleBucketYear = isTimeMode ? Math.round(playYear * 2) / 2 : 0
 
   useEffect(() => {
-    const map = mapRef.current
-    const ocean = oceanTerrainLayerRef.current
-    const relief = reliefLayerRef.current
-    const modBase = modernBaseLayerRef.current
-    const modRef = modernRefLayerRef.current
-    if (!map || !ocean || !relief || !modBase || !modRef) return
-
-    const tilePane = map.getPane('tilePane')
-    if (!isTimeMode) {
-      if (starterRenaissance) {
-        // Starter Renaissance Mariner's Chart: borderless physical relief & ocean tinted in warm 1585 Ortelius vellum!
-        const zoomReliefBlend = zoomLevel <= 5.5 ? 0.9 : zoomLevel <= 7 ? 0.62 : 0.34
-        ocean.setOpacity(1)
-        relief.setOpacity(zoomReliefBlend)
-        modBase.setOpacity(0)
-        modRef.setOpacity(0)
-        if (tilePane) {
-          tilePane.style.filter = computePeriodTileFilterCss(1585, surface, true)
+    const applyToMap = (
+      m: L.Map | null,
+      ocean: L.TileLayer | null,
+      relief: L.TileLayer | null,
+      modBase: L.TileLayer | null,
+      modRef: L.TileLayer | null,
+      zLvl: number
+    ) => {
+      if (!m || !ocean || !relief || !modBase || !modRef) return
+      const tilePane = m.getPane('tilePane')
+      if (!isTimeMode) {
+        if (starterRenaissance) {
+          const zoomReliefBlend = zLvl <= 5.5 ? 0.9 : zLvl <= 7 ? 0.62 : 0.34
+          ocean.setOpacity(1)
+          relief.setOpacity(zoomReliefBlend)
+          modBase.setOpacity(0)
+          modRef.setOpacity(0)
+          if (tilePane) {
+            tilePane.style.filter = computePeriodTileFilterCss(1585, surface, true)
+          }
+        } else {
+          ocean.setOpacity(0)
+          relief.setOpacity(0)
+          modBase.setOpacity(1)
+          modRef.setOpacity(0.75)
+          if (tilePane) tilePane.style.filter = 'none'
         }
-      } else {
-        ocean.setOpacity(0)
-        relief.setOpacity(0)
-        modBase.setOpacity(1)
-        modRef.setOpacity(0.75)
-        if (tilePane) tilePane.style.filter = 'none'
+        return
       }
-      return
+
+      const tModern =
+        eraStyleBucketYear <= 1959
+          ? 0
+          : eraStyleBucketYear >= 1974
+            ? 1
+            : ((eraStyleBucketYear - 1959) / 15) ** 2 * (3 - (2 * (eraStyleBucketYear - 1959)) / 15)
+
+      const zoomReliefBlend = zLvl <= 5.5 ? 0.9 : zLvl <= 7 ? 0.62 : 0.32
+      ocean.setOpacity(Number((1 - tModern * 0.85).toFixed(3)))
+      relief.setOpacity(Number(((1 - tModern) * zoomReliefBlend).toFixed(3)))
+      modBase.setOpacity(Number(tModern.toFixed(3)))
+      modRef.setOpacity(Number((tModern * 0.76).toFixed(3)))
+
+      if (tilePane) {
+        tilePane.style.filter = computePeriodTileFilterCss(eraStyleBucketYear, surface, true)
+      }
     }
 
-    // Strictly hide modern 50-state & modern city tiles until 1959+ so states/cities NEVER appear before they existed!
-    const tModern =
-      eraStyleBucketYear <= 1959
-        ? 0
-        : eraStyleBucketYear >= 1974
-          ? 1
-          : ((eraStyleBucketYear - 1959) / 15) ** 2 * (3 - (2 * (eraStyleBucketYear - 1959)) / 15)
+    applyToMap(
+      mapRef.current,
+      oceanTerrainLayerRef.current,
+      reliefLayerRef.current,
+      modernBaseLayerRef.current,
+      modernRefLayerRef.current,
+      zoomLevel
+    )
+    applyToMap(
+      eastMapRef.current,
+      eastOceanTerrainLayerRef.current,
+      eastReliefLayerRef.current,
+      eastModernBaseLayerRef.current,
+      eastModernRefLayerRef.current,
+      eastZoomLevel
+    )
+  }, [isTimeMode, starterRenaissance, eraStyleBucketYear, zoomLevel, eastZoomLevel, surface])
 
-    const zoomReliefBlend = zoomLevel <= 5.5 ? 0.9 : zoomLevel <= 7 ? 0.62 : 0.32
-    ocean.setOpacity(Number((1 - tModern * 0.85).toFixed(3)))
-    relief.setOpacity(Number(((1 - tModern) * zoomReliefBlend).toFixed(3)))
-    modBase.setOpacity(Number(tModern.toFixed(3)))
-    modRef.setOpacity(Number((tModern * 0.76).toFixed(3)))
-
-    if (tilePane) {
-      tilePane.style.filter = computePeriodTileFilterCss(eraStyleBucketYear, surface, true)
-    }
-  }, [isTimeMode, starterRenaissance, eraStyleBucketYear, zoomLevel, surface])
-
-  // Helper: compute target center & quarter-step zoom for the Gaussian-smoothed living ancestor envelope
-  const computeAutoCameraTarget = useCallback(
-    (m: L.Map, yr: number): { lat: number; lng: number; z: number } => {
-      const env = getAutoFramingBoundsForYear(portraitTracks, yr)
+  // Helper: compute target center & quarter-step zoom for any GeoEnvelopeBox on a Leaflet map
+  const computeBoxCameraTarget = useCallback(
+    (m: L.Map, env: GeoEnvelopeBox, padX = 36, padY = 54): { lat: number; lng: number; z: number } => {
       const targetBounds = L.latLngBounds([env.south, env.west], [env.north, env.east])
       const minZ = m.getMinZoom()
       const maxAutoZ = 6.25
-      const rawZ = m.getBoundsZoom(targetBounds, false, L.point(56, 78))
-      const clampedZ = Math.max(minZ, Math.min(maxAutoZ, rawZ))
+      const rawZ = m.getBoundsZoom(targetBounds, false, L.point(padX, padY))
+      const clampedZ = Math.max(minZ, Math.min(maxAutoZ, Number.isFinite(rawZ) ? rawZ : 4.75))
       const z = Math.round(clampedZ * 4) / 4
       const spanLat = Math.max(2, env.north - env.south)
-      const lat = Number(((env.south + env.north) * 0.5 + spanLat * 0.05).toFixed(3))
+      const lat = Number(((env.south + env.north) * 0.5 + spanLat * 0.04).toFixed(3))
       const lng = Number(((env.west + env.east) * 0.5).toFixed(3))
       return { lat, lng, z }
     },
-    [portraitTracks]
+    []
   )
 
   const flyToLivingEnvelope = useCallback(
-    (yr: number, durationSec = 2.2) => {
+    (yr: number, durationSec = 2.0) => {
       const m = mapRef.current
+      const em = eastMapRef.current
       if (!m) return
-      const cam = computeAutoCameraTarget(m, yr)
-      lastAutoFlyRef.current = { ...cam, ts: performance.now() }
+
+      const splitInfo = getSplitAtlasFrameForYear(portraitTracks, yr)
+      const wantSplit =
+        splitAtlasMode === 'split'
+          ? true
+          : splitAtlasMode === 'single'
+            ? false
+            : splitInfo.shouldSplit
+
       isProgrammaticCameraRef.current = true
-      m.flyTo([cam.lat, cam.lng], cam.z, {
-        duration: durationSec,
-        easeLinearity: 0.42,
-      })
+      if (wantSplit && em) {
+        const wCam = computeBoxCameraTarget(m, splitInfo.westBounds, 28, 46)
+        const eCam = computeBoxCameraTarget(em, splitInfo.eastBounds, 24, 46)
+        lastAutoFlyRef.current = {
+          lat: wCam.lat,
+          lng: wCam.lng,
+          z: wCam.z,
+          eLat: eCam.lat,
+          eLng: eCam.lng,
+          eZ: eCam.z,
+          split: true,
+          ts: performance.now(),
+        }
+        m.flyTo([wCam.lat, wCam.lng], wCam.z, { duration: durationSec, easeLinearity: 0.42 })
+        em.flyTo([eCam.lat, eCam.lng], eCam.z, { duration: durationSec, easeLinearity: 0.42 })
+      } else {
+        const singleBox =
+          splitAtlasMode === 'auto'
+            ? splitInfo.activeSingleHemisphere === 'east'
+              ? splitInfo.eastBounds
+              : splitInfo.westBounds
+            : getAutoFramingBoundsForYear(portraitTracks, yr)
+        const cam = computeBoxCameraTarget(m, singleBox, 48, 68)
+        lastAutoFlyRef.current = {
+          ...cam,
+          eLat: 0,
+          eLng: 0,
+          eZ: 0,
+          split: false,
+          ts: performance.now(),
+        }
+        m.flyTo([cam.lat, cam.lng], cam.z, { duration: durationSec, easeLinearity: 0.42 })
+      }
       isProgrammaticCameraRef.current = false
     },
-    [computeAutoCameraTarget]
+    [portraitTracks, splitAtlasMode, computeBoxCameraTarget]
   )
 
-  // Gentle, tile-safe living-envelope auto-zoom using Leaflet's native `flyTo` (`e.flyTo = true`,
-  // which preserves all in-flight tile downloads instead of calling `_abortLoading()`).
+  // Sync map bounds & refit cleanly whenever `isSplitActive` toggles (e.g. 1608 Split Opens, 1885 America Expands, or user toggles mode)
+  useEffect(() => {
+    const m = mapRef.current
+    const em = eastMapRef.current
+    if (!m || !em) return
+
+    m.setMaxBounds(isSplitActive ? NORTH_AMERICA_MAX_BOUNDS : EURO_AMERICAN_BOUNDS)
+    const timer = window.setTimeout(() => {
+      m.invalidateSize({ animate: false })
+      em.invalidateSize({ animate: false })
+      const westW = mapElRef.current?.clientWidth ?? 640
+      setSplitSeamX(westW)
+      setMapProjTick((t) => t + 1)
+
+      if (!isTimeMode) {
+        isProgrammaticCameraRef.current = true
+        if (isSplitActive) {
+          m.fitBounds(NORTH_AMERICA_FIT_BOUNDS, { padding: [22, 26], maxZoom: 5.5, animate: false })
+          em.fitBounds(OLD_WORLD_FIT_BOUNDS, { padding: [22, 26], maxZoom: 5.75, animate: false })
+        } else {
+          m.fitBounds(TRANSATLANTIC_FIT_BOUNDS, { padding: [26, 26], maxZoom: 5.25, animate: false })
+        }
+        isProgrammaticCameraRef.current = false
+      } else if (followCamera) {
+        flyToLivingEnvelope(playYearRef.current, 1.05)
+      }
+    }, 35)
+
+    return () => window.clearTimeout(timer)
+  }, [isSplitActive, isTimeMode, followCamera, flyToLivingEnvelope])
+
+  // Gentle, tile-safe living-envelope auto-zoom using Leaflet's native `flyTo`
   const autoZoomBucketYear = isTimeMode && followCamera ? Math.round(playYear) : -1
 
   useEffect(() => {
     if (!isTimeMode || !followCamera || autoZoomBucketYear < 0) return
     const m = mapRef.current
+    const em = eastMapRef.current
     if (!m) return
 
     const now = performance.now()
     const prev = lastAutoFlyRef.current
-    const cam = computeAutoCameraTarget(m, playYearRef.current)
+    const splitInfo = getSplitAtlasFrameForYear(portraitTracks, playYearRef.current)
+    const wantSplit = isSplitActive
 
-    const distDeg = Math.hypot(cam.lat - prev.lat, (cam.lng - prev.lng) * 0.72)
-    const zoomDiff = Math.abs(cam.z - prev.z)
+    let distDeg = 0
+    let zoomDiff = 0
+    if (wantSplit && em) {
+      const wCam = computeBoxCameraTarget(m, splitInfo.westBounds, 28, 46)
+      const eCam = computeBoxCameraTarget(em, splitInfo.eastBounds, 24, 46)
+      const wDist = Math.hypot(wCam.lat - prev.lat, (wCam.lng - prev.lng) * 0.72)
+      const eDist = Math.hypot(eCam.lat - prev.eLat, (eCam.lng - prev.eLng) * 0.72)
+      distDeg = Math.max(wDist, eDist)
+      zoomDiff = Math.max(Math.abs(wCam.z - prev.z), Math.abs(eCam.z - prev.eZ))
+    } else {
+      const singleBox =
+        splitAtlasMode === 'auto'
+          ? splitInfo.activeSingleHemisphere === 'east'
+            ? splitInfo.eastBounds
+            : splitInfo.westBounds
+          : getAutoFramingBoundsForYear(portraitTracks, playYearRef.current)
+      const cam = computeBoxCameraTarget(m, singleBox, 48, 68)
+      distDeg = Math.hypot(cam.lat - prev.lat, (cam.lng - prev.lng) * 0.72)
+      zoomDiff = Math.abs(cam.z - prev.z)
+    }
 
-    // When paused (user clicked a bookmark chip, stepped years, or released scrubber), glide smoothly right away
+    const splitChanged = prev.split !== wantSplit
+
     if (!isPlaying) {
-      if (distDeg > 0.35 || zoomDiff >= 0.25 || prev.ts === 0) {
-        flyToLivingEnvelope(playYearRef.current, 1.35)
+      if (splitChanged || distDeg > 0.35 || zoomDiff >= 0.25 || prev.ts === 0) {
+        flyToLivingEnvelope(playYearRef.current, 1.25)
       }
       return
     }
 
-    // While playing, issue smooth 2.3s glides at most every 2.4s so tiles load & stay 100% crisp
-    if (prev.ts === 0 || (now - prev.ts >= 2450 && (distDeg >= 1.15 || zoomDiff >= 0.25))) {
-      flyToLivingEnvelope(playYearRef.current, 2.3)
+    if (prev.ts === 0 || splitChanged || (now - prev.ts >= 2450 && (distDeg >= 1.1 || zoomDiff >= 0.25))) {
+      flyToLivingEnvelope(playYearRef.current, 2.2)
     }
-  }, [isTimeMode, followCamera, isPlaying, autoZoomBucketYear, computeAutoCameraTarget, flyToLivingEnvelope])
+  }, [
+    isTimeMode,
+    followCamera,
+    isPlaying,
+    autoZoomBucketYear,
+    isSplitActive,
+    splitAtlasMode,
+    portraitTracks,
+    computeBoxCameraTarget,
+    flyToLivingEnvelope,
+  ])
 
   useEffect(() => {
     const map = mapRef.current
     const group = markersRef.current
+    const eastMap = eastMapRef.current
+    const eastGroup = eastMarkersRef.current
     if (!map || !group) return
 
     group.clearLayers()
+    eastGroup?.clearLayers()
     if (isTimeMode) return
 
     const primaryWorldLabelIds = new Set([
@@ -2218,9 +2461,13 @@ export function WarmPlacesAtlasView({
     ])
 
     hubsWithCounts.forEach((hub) => {
+      const useEast = isSplitActive && hub.lng >= ATLANTIC_SPLIT_LNG && Boolean(eastMap && eastGroup)
+      const targetMap = useEast ? eastMap! : map
+      const targetGroup = useEast ? eastGroup! : group
+      const zHere = useEast ? eastZoomLevel : zoomLevel
+
       const isSelected = hub.id === selectedHubId
-      const showLabel =
-        zoomLevel >= 5 || isSelected || primaryWorldLabelIds.has(hub.id)
+      const showLabel = zHere >= 4.75 || isSelected || primaryWorldLabelIds.has(hub.id)
       const size = Math.min(60, Math.max(34, 30 + Math.round(Math.sqrt(hub.totalRecords) * 2.15)))
       const bg = isSelected ? '#7C5A3B' : '#3D3C38'
       const labelColor = surface === 'dark' ? '#E8E4DA' : '#2C2925'
@@ -2243,13 +2490,13 @@ export function WarmPlacesAtlasView({
         `,
         iconSize: [0, 0],
       })
-      const marker = L.marker([hub.lat, hub.lng], { icon }).addTo(group)
+      const marker = L.marker([hub.lat, hub.lng], { icon }).addTo(targetGroup)
       marker.on('click', () => {
         setSelectedHubId(hub.id)
-        map.flyTo([hub.lat, hub.lng], Math.max(map.getZoom(), 6), { duration: 0.65 })
+        targetMap.flyTo([hub.lat, hub.lng], Math.max(targetMap.getZoom(), 6), { duration: 0.65 })
       })
     })
-  }, [hubsWithCounts, selectedHubId, surface, zoomLevel, isTimeMode])
+  }, [hubsWithCounts, selectedHubId, surface, zoomLevel, eastZoomLevel, isTimeMode, isSplitActive])
 
   // Live summary counts, milestone headline & Live Family Chronicle feed at `playYear`
   const timeHudStats = useMemo(() => {
@@ -2330,12 +2577,17 @@ export function WarmPlacesAtlasView({
     setIsPlaying(false)
     setIsTimeMode(false)
     setFollowCamera(false)
-    lastAutoFlyRef.current = { lat: 0, lng: 0, z: 0, ts: 0 }
-    mapRef.current?.fitBounds(TRANSATLANTIC_FIT_BOUNDS, {
-      padding: [28, 28],
-      maxZoom: 5.25,
-      animate: true,
-    })
+    lastAutoFlyRef.current = { lat: 0, lng: 0, z: 0, eLat: 0, eLng: 0, eZ: 0, split: false, ts: 0 }
+    if (isSplitActiveRef.current) {
+      mapRef.current?.fitBounds(NORTH_AMERICA_FIT_BOUNDS, { padding: [22, 26], maxZoom: 5.5, animate: true })
+      eastMapRef.current?.fitBounds(OLD_WORLD_FIT_BOUNDS, { padding: [22, 26], maxZoom: 5.75, animate: true })
+    } else {
+      mapRef.current?.fitBounds(TRANSATLANTIC_FIT_BOUNDS, {
+        padding: [28, 28],
+        maxZoom: 5.25,
+        animate: true,
+      })
+    }
   }, [])
 
   const handleTogglePlay = useCallback(() => {
@@ -2369,11 +2621,16 @@ export function WarmPlacesAtlasView({
   const fitAll = () => {
     setSelectedHubId(null)
     setFollowCamera(false)
-    mapRef.current?.fitBounds(TRANSATLANTIC_FIT_BOUNDS, {
-      padding: [28, 28],
-      maxZoom: 5.2,
-      animate: true,
-    })
+    if (isSplitActive) {
+      mapRef.current?.fitBounds(NORTH_AMERICA_FIT_BOUNDS, { padding: [22, 26], maxZoom: 5.5, animate: true })
+      eastMapRef.current?.fitBounds(OLD_WORLD_FIT_BOUNDS, { padding: [22, 26], maxZoom: 5.75, animate: true })
+    } else {
+      mapRef.current?.fitBounds(TRANSATLANTIC_FIT_BOUNDS, {
+        padding: [28, 28],
+        maxZoom: 5.2,
+        animate: true,
+      })
+    }
   }
 
   // When a settlement hub is open during Time-Lapse, highlight who is living/moving there in `playYear`
@@ -2428,13 +2685,37 @@ export function WarmPlacesAtlasView({
     )
   }, [hubsWithCounts, hubQuery])
 
-  const selectAndFlyToHub = useCallback((hub: (typeof hubsWithCounts)[number]) => {
-    setSelectedHubId(hub.id)
-    setFollowCamera(false)
-    mapRef.current?.flyTo([hub.lat, hub.lng], Math.max(mapRef.current?.getZoom() ?? 4, 6), {
-      duration: 0.65,
-    })
-  }, [])
+  const populatedHubCoordsWest = useMemo(
+    () =>
+      isSplitActive
+        ? populatedHubCoordsAtYear.filter((c) => c.lng < ATLANTIC_SPLIT_LNG)
+        : populatedHubCoordsAtYear,
+    [isSplitActive, populatedHubCoordsAtYear]
+  )
+
+  const populatedHubCoordsEast = useMemo(
+    () => populatedHubCoordsAtYear.filter((c) => c.lng >= ATLANTIC_SPLIT_LNG),
+    [populatedHubCoordsAtYear]
+  )
+
+  const selectAndFlyToHub = useCallback(
+    (hub: (typeof hubsWithCounts)[number]) => {
+      setSelectedHubId(hub.id)
+      setFollowCamera(false)
+      if (isSplitActive && hub.lng >= ATLANTIC_SPLIT_LNG && eastMapRef.current) {
+        eastMapRef.current.flyTo(
+          [hub.lat, hub.lng],
+          Math.max(eastMapRef.current.getZoom(), 6),
+          { duration: 0.65 }
+        )
+      } else {
+        mapRef.current?.flyTo([hub.lat, hub.lng], Math.max(mapRef.current?.getZoom() ?? 4.5, 6), {
+          duration: 0.65,
+        })
+      }
+    },
+    [isSplitActive]
+  )
 
   const eraLabels: Record<typeof eraFilter, string> = {
     all: 'All years',
@@ -2452,23 +2733,69 @@ export function WarmPlacesAtlasView({
       {/* =================================================================== */}
       {/* LEFT COLUMN: 100% UNOBSTRUCTED HISTORICAL & GAZETTEER MAP CANVAS    */}
       {/* =================================================================== */}
-      <div className="utv-places-map-column">
-        <div ref={mapElRef} className="utv-places-map" />
+      <div className={`utv-places-map-column ${isSplitActive ? 'is-split-atlas' : 'is-single-atlas'}`}>
+        {/* LEFT PANE: North America (57% width when split) OR Full Single Theater (100% width) */}
+        <div className={`utv-split-pane is-west ${isSplitActive ? 'is-split' : 'is-full'}`}>
+          <div ref={mapElRef} className="utv-places-map" />
 
-        <PlacesHistoricalCartography
-          map={mapRef.current}
-          projTick={mapProjTick}
-          isTimeMode={isTimeMode}
-          enabled={showHistoricalCartography}
-          playYear={playYear}
-          zoomLevel={zoomLevel}
-          surface={surface}
-          populatedHubCoords={populatedHubCoordsAtYear}
-          onSelectPerson={onSelectPerson}
-        />
+          <PlacesHistoricalCartography
+            map={mapRef.current}
+            projTick={mapProjTick}
+            isTimeMode={isTimeMode}
+            enabled={showHistoricalCartography}
+            playYear={playYear}
+            zoomLevel={zoomLevel}
+            surface={surface}
+            hemisphereFilter={isSplitActive ? 'west' : 'all'}
+            populatedHubCoords={populatedHubCoordsWest}
+            onSelectPerson={onSelectPerson}
+          />
+        </div>
+
+        {/* RIGHT PANE: Old World — Britain, Ulster, Holland, France & Germany (43% width when split) */}
+        <div
+          className={`utv-split-pane is-east ${isSplitActive ? 'is-open' : 'is-folded'}`}
+          aria-hidden={!isSplitActive}
+        >
+          <div ref={eastMapElRef} className="utv-places-map" />
+
+          {isSplitActive && (
+            <PlacesHistoricalCartography
+              map={eastMapRef.current}
+              projTick={mapProjTick}
+              isTimeMode={isTimeMode}
+              enabled={showHistoricalCartography}
+              playYear={playYear}
+              zoomLevel={eastZoomLevel}
+              surface={surface}
+              hemisphereFilter="east"
+              populatedHubCoords={populatedHubCoordsEast}
+              onSelectPerson={onSelectPerson}
+            />
+          )}
+        </div>
+
+        {/* ENGRAVED ATLANTIC FOLD SEAM (Cuts out ~2,600 miles of open ocean; ships sail right over it!) */}
+        {isSplitActive && (
+          <div
+            className="utv-atlantic-fold-seam"
+            style={{ left: `${splitSeamX}px` }}
+            aria-hidden="true"
+          >
+            <div className="utv-atlantic-fold-gutter" />
+            <div className="utv-atlantic-fold-rule" />
+            <div className="utv-atlantic-fold-header">
+              <span className="utv-afh-side">◀ North America</span>
+              <span className="utv-afh-cut">≈ 2,600 mi Ocean Folded ≈</span>
+              <span className="utv-afh-side">Old World ▶</span>
+            </div>
+          </div>
+        )}
 
         <PlacesPeriodAtmosphere
           map={mapRef.current}
+          eastMap={isSplitActive ? eastMapRef.current : null}
+          splitSeamX={isSplitActive ? splitSeamX : null}
           projTick={mapProjTick}
           zoomLevel={zoomLevel}
           isTimeMode={isTimeMode}
@@ -2483,6 +2810,8 @@ export function WarmPlacesAtlasView({
         {isTimeMode && (
           <PlacesTimelapseOverlay
             map={mapRef.current}
+            eastMap={isSplitActive ? eastMapRef.current : null}
+            splitSeamX={isSplitActive ? splitSeamX : null}
             projTick={mapProjTick}
             surface={surface}
             zoomLevel={zoomLevel}
@@ -2534,6 +2863,7 @@ export function WarmPlacesAtlasView({
                   onClick={() => {
                     setFollowCamera(false)
                     mapRef.current?.zoomOut(0.6)
+                    if (isSplitActive) eastMapRef.current?.zoomOut(0.6)
                   }}
                   aria-label="Zoom out"
                   title="Zoom out"
@@ -2546,6 +2876,7 @@ export function WarmPlacesAtlasView({
                   onClick={() => {
                     setFollowCamera(false)
                     mapRef.current?.zoomIn(0.6)
+                    if (isSplitActive) eastMapRef.current?.zoomIn(0.6)
                   }}
                   aria-label="Zoom in"
                   title="Zoom in"
@@ -2615,6 +2946,42 @@ export function WarmPlacesAtlasView({
               onChangeClarityLens={setClarityLens}
               onSelectPerson={onSelectPerson}
             />
+
+            <div className="utv-psb-split-switch" role="group" aria-label="Atlantic ocean split-screen mode">
+              <button
+                type="button"
+                className={`utv-psb-style-btn ${splitAtlasMode === 'auto' ? 'is-active' : ''}`}
+                onClick={() => {
+                  setSplitAtlasMode('auto')
+                  if (isTimeMode) setFollowCamera(true)
+                }}
+                title="Automatically split North America (left) & Old World (right) to cut out 2,600 miles of open ocean whenever relatives live on both sides of the Atlantic"
+              >
+                ✂️ Auto Split
+              </button>
+              <button
+                type="button"
+                className={`utv-psb-style-btn ${splitAtlasMode === 'split' ? 'is-active' : ''}`}
+                onClick={() => {
+                  setSplitAtlasMode('split')
+                  if (isTimeMode) setFollowCamera(true)
+                }}
+                title="Always show North America on left and Old World on right"
+              >
+                🌎 Always Split
+              </button>
+              <button
+                type="button"
+                className={`utv-psb-style-btn ${splitAtlasMode === 'single' ? 'is-active' : ''}`}
+                onClick={() => {
+                  setSplitAtlasMode('single')
+                  if (isTimeMode) setFollowCamera(true)
+                }}
+                title="Single continuous map including full North Atlantic ocean"
+              >
+                🗺️ Full Ocean
+              </button>
+            </div>
 
             {!isTimeMode && (
               <>

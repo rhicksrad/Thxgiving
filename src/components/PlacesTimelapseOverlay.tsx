@@ -27,6 +27,8 @@ export interface OverlayHubInput {
 
 export interface PlacesTimelapseOverlayProps {
   map: L.Map | null
+  eastMap?: L.Map | null
+  splitSeamX?: number | null
   projTick: number
   surface: 'paper' | 'dark'
   zoomLevel: number
@@ -59,8 +61,16 @@ interface EvaluatedEntry {
   state: AncestorEvalState
   lat: number
   lng: number
+  pane: 'west' | 'east' | 'bridge'
   screenX: number
   screenY: number
+  screenHeadingRight?: boolean
+  bridgeArc?: {
+    start: ScreenPoint
+    ctrl: ScreenPoint
+    end: ScreenPoint
+    progress: number
+  }
   age: number
   placeLabel: string
   activityText: string
@@ -84,6 +94,7 @@ interface TravelWakeRender {
 interface MergedSettlementCluster {
   id: string
   primaryHubId: string | null
+  pane: 'west' | 'east'
   label: string
   shortLabel: string
   x: number
@@ -125,6 +136,14 @@ interface DisplayedOrbitalMedallion {
   showTether: boolean
 }
 
+interface ConvoyVesselSpriteRender {
+  src: string
+  label: string
+  widthPx: number
+  flipX: boolean
+  watercraft: boolean
+}
+
 interface DisplayedConvoy {
   id: string
   members: EvaluatedEntry[]
@@ -137,6 +156,7 @@ interface DisplayedConvoy {
   y: number
   avatarSize: number
   stackWidth: number
+  vessel: ConvoyVesselSpriteRender | null
   pillPlacement: { dx: number; dy: number } | null
 }
 
@@ -204,6 +224,163 @@ function getTransportLabel(kind: ChronoMotionKind): string {
   }
 }
 
+interface RawVesselSpec {
+  src: string
+  label: string
+  baseWidth: number
+  facesRight: boolean
+  watercraft: boolean
+}
+
+function resolveConvoyVesselSprite(
+  kind: ChronoMotionKind,
+  playYear: number,
+  lead: EvaluatedEntry,
+  isWide: boolean
+): ConvoyVesselSpriteRender | null {
+  const leg = lead.activeLeg
+  const routeText = `${leg?.fromLabel ?? ''} ${leg?.toLabel ?? ''} ${leg?.narrative ?? ''} ${lead.activityText ?? ''}`.toLowerCase()
+  const fromPt = leg && leg.path.length > 0 ? leg.path[0] : null
+  const toPt = leg && leg.path.length > 1 ? leg.path[leg.path.length - 1] : null
+
+  let headingRight = false
+  if (typeof lead.screenHeadingRight === 'boolean') {
+    headingRight = lead.screenHeadingRight
+  } else if (lead.completedPath && lead.completedPath.length >= 2) {
+    const prev = lead.completedPath[lead.completedPath.length - 2]
+    const dLocal = lead.lng - prev.lng
+    if (Math.abs(dLocal) > 0.08) {
+      headingRight = dLocal > 0
+    } else if (fromPt && toPt) {
+      headingRight = toPt.lng - fromPt.lng >= 0
+    }
+  } else if (fromPt && toPt) {
+    headingRight = toPt.lng - fromPt.lng >= 0
+  }
+
+  let spec: RawVesselSpec | null = null
+  if (kind === 'ocean') {
+    if (playYear < 1690) {
+      spec = {
+        src: './docs/tree/plates/vessels/vessel-1620-mayflower-galleon.png',
+        label: '17th-Century Merchant Galleon',
+        baseWidth: 70,
+        facesRight: true,
+        watercraft: true,
+      }
+    } else if (playYear < 1836) {
+      spec = {
+        src: './docs/tree/plates/vessels/vessel-1710-colonial-brigantine.png',
+        label: '18th-Century Colonial Brigantine',
+        baseWidth: 68,
+        facesRight: true,
+        watercraft: true,
+      }
+    } else if (playYear < 1910) {
+      spec = {
+        src: './docs/tree/plates/vessels/vessel-1849-liverpool-packet.png',
+        label: 'Transatlantic Packet Clipper',
+        baseWidth: 70,
+        facesRight: false,
+        watercraft: true,
+      }
+    } else {
+      spec = {
+        src: './docs/tree/plates/vessels/vessel-1944-wwii-navy-ship.png',
+        label: 'Ocean Transport / Naval Ship',
+        baseWidth: 72,
+        facesRight: false,
+        watercraft: true,
+      }
+    }
+  } else if (kind === 'river') {
+    if (
+      playYear < 1838 ||
+      (/canal|erie|syracuse|onondaga|mohawk|albany|wabash/.test(routeText) && playYear < 1858)
+    ) {
+      spec = {
+        src: './docs/tree/plates/vessels/vessel-1825-erie-canal-boat.png',
+        label: 'Canal Packet Barge',
+        baseWidth: 68,
+        facesRight: true,
+        watercraft: true,
+      }
+    } else {
+      spec = {
+        src: './docs/tree/plates/vessels/vessel-1848-missouri-steamboat.png',
+        label: 'River Paddlewheel Steamboat',
+        baseWidth: 68,
+        facesRight: false,
+        watercraft: true,
+      }
+    }
+  } else if (kind === 'military') {
+    const spanLng = fromPt && toPt ? Math.abs(toPt.lng - fromPt.lng) : 0
+    const isNavalOrOverseas =
+      spanLng > 16 ||
+      /navy|naval|uss\b|ship|destroyer|pacific|pearl|hawaii|atlantic|france|europe|convoy/.test(
+        routeText
+      )
+    if (isNavalOrOverseas) {
+      spec =
+        playYear >= 1905
+          ? {
+              src: './docs/tree/plates/vessels/vessel-1944-wwii-navy-ship.png',
+              label: 'U.S. Naval Destroyer / Transport',
+              baseWidth: 72,
+              facesRight: false,
+              watercraft: true,
+            }
+          : {
+              src: './docs/tree/plates/vessels/vessel-1710-colonial-brigantine.png',
+              label: 'Naval Sloop / Transport',
+              baseWidth: 64,
+              facesRight: true,
+              watercraft: true,
+            }
+    } else if (
+      playYear >= 1861 &&
+      playYear <= 1865 &&
+      /vicksburg|new orleans|mississippi|memphis|cairo/.test(routeText)
+    ) {
+      spec = {
+        src: './docs/tree/plates/vessels/vessel-1848-missouri-steamboat.png',
+        label: 'Union River Transport Steamboat',
+        baseWidth: 66,
+        facesRight: false,
+        watercraft: true,
+      }
+    }
+  } else if (kind === 'overland') {
+    if (playYear < 1869) {
+      spec = {
+        src: './docs/tree/plates/vessels/vessel-1800-conestoga-wagon.png',
+        label: 'Pioneer Conestoga Wagon',
+        baseWidth: 64,
+        facesRight: true,
+        watercraft: false,
+      }
+    } else if (playYear <= 1954) {
+      spec = {
+        src: './docs/tree/plates/vessels/vessel-1885-steam-locomotive.png',
+        label: 'American 4-4-0 Steam Locomotive',
+        baseWidth: 68,
+        facesRight: false,
+        watercraft: false,
+      }
+    }
+  }
+
+  if (!spec) return null
+  return {
+    src: spec.src,
+    label: spec.label,
+    widthPx: isWide ? spec.baseWidth - 6 : spec.baseWidth + 4,
+    flipX: spec.facesRight !== headingRight,
+    watercraft: spec.watercraft,
+  }
+}
+
 function shortenPlaceLabel(raw: string | undefined, maxLen = 22): string {
   if (!raw) return 'Frontier'
   const cleaned = raw
@@ -246,14 +423,14 @@ function hitsAnyOccupied(cand: OccupiedRect, occupied: OccupiedRect[], pad = 3):
 }
 
 function projectWaypointsToSvgPath(
-  map: L.Map,
+  projectCoord: (lat: number, lng: number) => ScreenPoint,
   coords: WaypointCoord[],
   tailScreenPt?: ScreenPoint
 ): { d: string; first: ScreenPoint | null; last: ScreenPoint | null } {
   const pts: ScreenPoint[] = []
   for (let i = 0; i < coords.length; i++) {
     const wp = coords[i]
-    const p = map.latLngToContainerPoint([wp.lat, wp.lng])
+    const p = projectCoord(wp.lat, wp.lng)
     if (
       pts.length === 0 ||
       Math.hypot(p.x - pts[pts.length - 1].x, p.y - pts[pts.length - 1].y) >= 0.8
@@ -289,6 +466,38 @@ function projectWaypointsToSvgPath(
     first: pts[0],
     last: pts[pts.length - 1],
   }
+}
+
+function buildQuadraticBezierWakeSvg(
+  start: ScreenPoint,
+  ctrl: ScreenPoint,
+  end: ScreenPoint,
+  progress: number,
+  currentCenter: ScreenPoint
+): { fullPreviewD: string; completedWakeD: string } {
+  const evalAt = (u: number): ScreenPoint => {
+    const om = 1 - u
+    return {
+      x: om * om * start.x + 2 * om * u * ctrl.x + u * u * end.x,
+      y: om * om * start.y + 2 * om * u * ctrl.y + u * u * end.y,
+    }
+  }
+  const STEPS = 20
+  let fullD = `M ${start.x.toFixed(1)} ${start.y.toFixed(1)}`
+  for (let s = 1; s <= STEPS; s++) {
+    const p = evalAt(s / STEPS)
+    fullD += ` L ${p.x.toFixed(1)} ${p.y.toFixed(1)}`
+  }
+
+  const clampedT = Math.max(0, Math.min(1, progress))
+  const compSteps = Math.max(2, Math.round(clampedT * STEPS))
+  let wakeD = `M ${start.x.toFixed(1)} ${start.y.toFixed(1)}`
+  for (let s = 1; s < compSteps; s++) {
+    const p = evalAt((s / compSteps) * clampedT)
+    wakeD += ` L ${p.x.toFixed(1)} ${p.y.toFixed(1)}`
+  }
+  wakeD += ` L ${currentCenter.x.toFixed(1)} ${currentCenter.y.toFixed(1)}`
+  return { fullPreviewD: fullD, completedWakeD: wakeD }
 }
 
 /**
@@ -616,6 +825,47 @@ export const PTL_OVERLAY_CSS = `
   z-index: 38;
 }
 
+.ptl-vessel-stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -44%);
+  pointer-events: none;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ptl-vessel-stage.is-watercraft .ptl-vessel-bob {
+  animation: ptlVesselBob 3.4s ease-in-out infinite;
+}
+
+@keyframes ptlVesselBob {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1.1deg);
+  }
+  50% {
+    transform: translateY(-2.5px) rotate(1.2deg);
+  }
+}
+
+.ptl-vessel-sprite {
+  display: block;
+  height: auto;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 1px 0 rgba(255, 250, 238, 0.72))
+    drop-shadow(0 5px 10px rgba(20, 14, 8, 0.38));
+  user-select: none;
+}
+
+.ptl-overlay.is-dark .ptl-vessel-sprite {
+  filter:
+    drop-shadow(0 0 2px rgba(250, 236, 205, 0.45))
+    drop-shadow(0 6px 12px rgba(0, 0, 0, 0.72));
+}
+
 .ptl-convoy-btn {
   appearance: none;
   border: none;
@@ -626,6 +876,7 @@ export const PTL_OVERLAY_CSS = `
   align-items: center;
   cursor: pointer;
   position: relative;
+  z-index: 3;
 }
 
 .ptl-convoy-stack {
@@ -1002,6 +1253,8 @@ export const PTL_OVERLAY_CSS = `
 
 export function PlacesTimelapseOverlay({
   map,
+  eastMap = null,
+  splitSeamX = null,
   projTick,
   surface,
   zoomLevel,
@@ -1052,12 +1305,39 @@ export function PlacesTimelapseOverlay({
     if (!map) return null
     void projTick
 
-    const containerSize = map.getSize()
-    const viewW = containerSize.x || 1200
-    const viewH = containerSize.y || 800
+    const westSize = map.getSize()
+    const isSplit = Boolean(eastMap && splitSeamX !== null && splitSeamX > 0)
+    const eastSize = isSplit && eastMap ? eastMap.getSize() : null
+    const seamX = isSplit ? splitSeamX! : null
+    const viewW = isSplit ? seamX! + (eastSize?.x || 480) : westSize.x || 1200
+    const viewH = westSize.y || 800
     const pad = 160
     const inPaddedView = (x: number, y: number) =>
       x >= -pad && x <= viewW + pad && y >= -pad && y <= viewH + pad
+
+    const projectGeo = (
+      lat: number,
+      lng: number
+    ): { x: number; y: number; pane: 'west' | 'east'; inOwnPane: boolean } => {
+      if (isSplit && eastMap && seamX !== null) {
+        if (lng < -30) {
+          const p = map.latLngToContainerPoint([lat, lng])
+          const inOwn = p.x >= -28 && p.x <= seamX - 4 && p.y >= -40 && p.y <= viewH + 40
+          return { x: p.x, y: p.y, pane: 'west', inOwnPane: inOwn }
+        }
+        const p = eastMap.latLngToContainerPoint([lat, lng])
+        const sx = seamX + p.x
+        const inOwn = sx >= seamX + 4 && sx <= viewW + 28 && p.y >= -40 && p.y <= viewH + 40
+        return { x: sx, y: p.y, pane: 'east', inOwnPane: inOwn }
+      }
+      const p = map.latLngToContainerPoint([lat, lng])
+      return {
+        x: p.x,
+        y: p.y,
+        pane: lng < -30 ? 'west' : 'east',
+        inOwnPane: inPaddedView(p.x, p.y),
+      }
+    }
 
     const zTier = Math.round(zoomLevel)
     const isWide = zTier <= 4
@@ -1099,14 +1379,76 @@ export function PlacesTimelapseOverlay({
         continue
       }
 
-      const pt = map.latLngToContainerPoint([snap.lat, snap.lng])
+      if (
+        isSplit &&
+        seamX !== null &&
+        snap.state === 'traveling' &&
+        snap.activeLeg &&
+        snap.activeLeg.path.length >= 2
+      ) {
+        const p0 = snap.activeLeg.path[0]
+        const pN = snap.activeLeg.path[snap.activeLeg.path.length - 1]
+        const crossesFoldedAtlantic = (p0.lng < -30) !== (pN.lng < -30)
+        if (crossesFoldedAtlantic) {
+          const startProj = projectGeo(p0.lat, p0.lng)
+          const endProj = projectGeo(pN.lat, pN.lng)
+          const startPt: ScreenPoint = {
+            x: Math.max(24, Math.min(viewW - 24, startProj.x)),
+            y: Math.max(76, Math.min(viewH - 64, startProj.y)),
+          }
+          const endPt: ScreenPoint = {
+            x: Math.max(24, Math.min(viewW - 24, endProj.x)),
+            y: Math.max(76, Math.min(viewH - 64, endProj.y)),
+          }
+          const ctrlPt: ScreenPoint = {
+            x: seamX,
+            y: Math.max(
+              72,
+              (startPt.y + endPt.y) * 0.5 -
+                Math.min(46, Math.abs(endPt.x - startPt.x) * 0.085)
+            ),
+          }
+          const prog = Math.max(0, Math.min(1, snap.legProgress ?? 0.5))
+          const om = 1 - prog
+          const bx = om * om * startPt.x + 2 * om * prog * ctrlPt.x + prog * prog * endPt.x
+          const by = om * om * startPt.y + 2 * om * prog * ctrlPt.y + prog * prog * endPt.y
+
+          travelingEntries.push({
+            track,
+            state: snap.state,
+            lat: snap.lat,
+            lng: snap.lng,
+            pane: 'bridge',
+            screenX: bx,
+            screenY: by,
+            screenHeadingRight: endPt.x >= startPt.x,
+            bridgeArc: {
+              start: startPt,
+              ctrl: ctrlPt,
+              end: endPt,
+              progress: prog,
+            },
+            age: snap.age,
+            placeLabel: snap.placeLabel,
+            activityText: snap.activityText,
+            fadeAlpha: snap.fadeAlpha,
+            activeLeg: snap.activeLeg,
+            legProgress: snap.legProgress,
+            completedPath: snap.completedPath,
+          })
+          continue
+        }
+      }
+
+      const proj = projectGeo(snap.lat, snap.lng)
       const entry: EvaluatedEntry = {
         track,
         state: snap.state,
         lat: snap.lat,
         lng: snap.lng,
-        screenX: pt.x,
-        screenY: pt.y,
+        pane: proj.pane,
+        screenX: proj.x,
+        screenY: proj.y,
         age: snap.age,
         placeLabel: snap.placeLabel,
         activityText: snap.activityText,
@@ -1117,8 +1459,10 @@ export function PlacesTimelapseOverlay({
       }
 
       if (snap.state === 'traveling') {
-        travelingEntries.push(entry)
-      } else if (inPaddedView(pt.x, pt.y)) {
+        if (proj.inOwnPane) {
+          travelingEntries.push(entry)
+        }
+      } else if (proj.inOwnPane) {
         settledEntries.push(entry)
       }
     }
@@ -1139,7 +1483,11 @@ export function PlacesTimelapseOverlay({
       const tr = sortedTravelers[i]
       const leg = tr.activeLeg
       const lastWp = leg && leg.path.length > 0 ? leg.path[leg.path.length - 1] : null
-      const destPt = lastWp ? map.latLngToContainerPoint([lastWp.lat, lastWp.lng]) : null
+      const destPt = tr.bridgeArc
+        ? tr.bridgeArc.end
+        : lastWp
+          ? projectGeo(lastWp.lat, lastWp.lng)
+          : null
       const kind = leg?.kind ?? 'overland'
 
       let matchedIdx = -1
@@ -1184,13 +1532,35 @@ export function PlacesTimelapseOverlay({
       const cx = bucket.sumX / bucket.entries.length
       const cy = bucket.sumY / bucket.entries.length
 
-      if (lead.activeLeg && lead.activeLeg.path.length >= 2) {
-        const preview = projectWaypointsToSvgPath(map, lead.activeLeg.path)
+      if (lead.bridgeArc) {
+        const bw = buildQuadraticBezierWakeSvg(
+          lead.bridgeArc.start,
+          lead.bridgeArc.ctrl,
+          lead.bridgeArc.end,
+          lead.bridgeArc.progress,
+          { x: cx, y: cy }
+        )
+        travelWakes.push({
+          id: `wake-${lead.track.person.id}`,
+          color: lead.track.color,
+          kind: bucket.kind,
+          fullPreviewD: bw.fullPreviewD,
+          completedWakeD: bw.completedWakeD,
+          originPt: lead.bridgeArc.start,
+          destPt: lead.bridgeArc.end,
+          memberCount: bucket.entries.length,
+        })
+      } else if (lead.activeLeg && lead.activeLeg.path.length >= 2) {
+        const projSimple = (lat: number, lng: number): ScreenPoint => {
+          const p = projectGeo(lat, lng)
+          return { x: p.x, y: p.y }
+        }
+        const preview = projectWaypointsToSvgPath(projSimple, lead.activeLeg.path)
         const completedSeed =
           lead.completedPath && lead.completedPath.length > 0
             ? lead.completedPath
             : [lead.activeLeg.path[0]]
-        const wake = projectWaypointsToSvgPath(map, completedSeed, { x: cx, y: cy })
+        const wake = projectWaypointsToSvgPath(projSimple, completedSeed, { x: cx, y: cy })
         const anyVisible =
           inPaddedView(cx, cy) ||
           (preview.first !== null && inPaddedView(preview.first.x, preview.first.y)) ||
@@ -1230,6 +1600,7 @@ export function PlacesTimelapseOverlay({
         avatarSize +
         (shownStackFaces - 1) * (avatarSize - 11) +
         (count > 3 ? 22 : 0)
+      const vessel = resolveConvoyVesselSprite(bucket.kind, playYear, lead, isWide)
 
       convoys.push({
         id: `convoy-${lead.track.person.id}`,
@@ -1243,15 +1614,18 @@ export function PlacesTimelapseOverlay({
         y: cy,
         avatarSize,
         stackWidth,
+        vessel,
         pillPlacement: null,
       })
     }
 
     // 3. Build Populated Named Hubs & Dynamically Merge Nearby Hubs so Rings & Labels Never Collide
     const rawHubProjected = hubs.map((h) => {
-      const pt = map.latLngToContainerPoint([h.lat, h.lng])
+      const pt = projectGeo(h.lat, h.lng)
       return {
         hub: h,
+        pane: pt.pane,
+        inOwnPane: pt.inOwnPane,
         x: pt.x,
         y: pt.y,
         entries: [] as EvaluatedEntry[],
@@ -1260,6 +1634,7 @@ export function PlacesTimelapseOverlay({
 
     const adHocTowns: {
       label: string
+      pane: 'west' | 'east'
       x: number
       y: number
       sumX: number
@@ -1270,9 +1645,11 @@ export function PlacesTimelapseOverlay({
     const snapHubRadius = isWide ? 62 : isRegional ? 52 : 44
     for (let i = 0; i < settledEntries.length; i++) {
       const e = settledEntries[i]
+      const ePane: 'west' | 'east' = e.pane === 'east' ? 'east' : 'west'
       let bestIdx = -1
       let bestD = snapHubRadius
       for (let h = 0; h < rawHubProjected.length; h++) {
+        if (rawHubProjected[h].pane !== ePane) continue
         const d = Math.hypot(e.screenX - rawHubProjected[h].x, e.screenY - rawHubProjected[h].y)
         if (d <= bestD) {
           bestD = d
@@ -1285,6 +1662,7 @@ export function PlacesTimelapseOverlay({
         let townIdx = -1
         let bestTownD = isWide ? 56 : 44
         for (let t = 0; t < adHocTowns.length; t++) {
+          if (adHocTowns[t].pane !== ePane) continue
           const d = Math.hypot(e.screenX - adHocTowns[t].x, e.screenY - adHocTowns[t].y)
           if (d <= bestTownD) {
             bestTownD = d
@@ -1301,6 +1679,7 @@ export function PlacesTimelapseOverlay({
         } else {
           adHocTowns.push({
             label: shortenPlaceLabel(e.placeLabel || e.track.birthPlaceLabel, 19),
+            pane: ePane,
             x: e.screenX,
             y: e.screenY,
             sumX: e.screenX,
@@ -1316,10 +1695,11 @@ export function PlacesTimelapseOverlay({
     for (let h = 0; h < rawHubProjected.length; h++) {
       const rh = rawHubProjected[h]
       const isSel = rh.hub.id === selectedHubId
-      if (rh.entries.length === 0 && !isSel) continue
+      if ((rh.entries.length === 0 && !isSel) || !rh.inOwnPane) continue
       populatedRaw.push({
         id: `hub:${rh.hub.id}`,
         primaryHubId: rh.hub.id,
+        pane: rh.pane,
         label: rh.hub.label,
         shortLabel: shortenPlaceLabel(rh.hub.label, 18),
         x: rh.x,
@@ -1335,6 +1715,7 @@ export function PlacesTimelapseOverlay({
       populatedRaw.push({
         id: `town:${t}:${Math.round(at.x)}`,
         primaryHubId: null,
+        pane: at.pane,
         label: at.label,
         shortLabel: shortenPlaceLabel(at.label, 18),
         x: at.x,
@@ -1361,6 +1742,7 @@ export function PlacesTimelapseOverlay({
       let target: MergedSettlementCluster | null = null
       for (let m = 0; m < mergedSettlements.length; m++) {
         const ex = mergedSettlements[m]
+        if (cand.pane !== ex.pane) continue
         if (Math.hypot(cand.x - ex.x, cand.y - ex.y) < mergeDistPx) {
           target = ex
           break
@@ -1407,6 +1789,11 @@ export function PlacesTimelapseOverlay({
     }
     if (!hideFloatingInset && offTheaterEntries.length > 0 && viewW > 780) {
       occupied.push({ x0: viewW - 280, y0: viewH - 245, x1: viewW, y1: viewH - 68 })
+    }
+    if (isSplit && seamX !== null) {
+      // Reserve the Atlantic Fold Seam hairline & top ribbon badge so settlement labels stay inside their continent pane
+      occupied.push({ x0: seamX - 11, y0: 0, x1: seamX + 11, y1: viewH })
+      occupied.push({ x0: seamX - 105, y0: 56, x1: seamX + 105, y1: 92 })
     }
 
     // Register convoy avatar stacks first (highest visual importance!)
@@ -1507,6 +1894,13 @@ export function PlacesTimelapseOverlay({
     for (let i = 0; i < orbitalMedallions.length; i++) {
       const m = orbitalMedallions[i]
       const r = m.size * 0.5
+      if (isSplit && seamX !== null) {
+        if (m.anchorX < seamX) {
+          m.x = Math.min(seamX - r - 8, Math.max(r + 6, m.x))
+        } else {
+          m.x = Math.max(seamX + r + 8, Math.min(viewW - r - 6, m.x))
+        }
+      }
       m.showTether = Math.hypot(m.x - m.anchorX, m.y - m.anchorY) > 18
       occupied.push({
         x0: m.x - r,
@@ -1524,16 +1918,26 @@ export function PlacesTimelapseOverlay({
         Math.max(cv.headline.length, cv.subline.length) * 6.1 + 20
       )
       const estH = 34
-      const halfStack = cv.stackWidth * 0.5
+      const vesselHalfW = cv.vessel ? cv.vessel.widthPx * 0.48 : 0
+      const halfStack = Math.max(cv.stackWidth * 0.5, vesselHalfW)
       const halfAv = cv.avatarSize * 0.5
+      const portraitLift = cv.vessel ? 20 : 0
+      const lowerHullReach = cv.vessel ? 24 : halfAv
+
+      occupied.push({
+        x0: cv.x - halfStack,
+        y0: cv.y - halfAv - portraitLift,
+        x1: cv.x + halfStack,
+        y1: cv.y + lowerHullReach,
+      })
 
       const candidates: { dx: number; dy: number }[] = [
-        { dx: halfStack + 7, dy: -estH * 0.5 }, // Right
-        { dx: -halfStack - 7 - estW, dy: -estH * 0.5 }, // Left
-        { dx: -estW * 0.5, dy: halfAv + 7 }, // Below
-        { dx: -estW * 0.5, dy: -halfAv - 7 - estH }, // Above
-        { dx: halfStack + 5, dy: halfAv + 4 }, // Bottom-Right
-        { dx: -halfStack - 5 - estW, dy: -halfAv - 4 - estH }, // Top-Left
+        { dx: halfStack + 8, dy: -estH * 0.5 - portraitLift * 0.45 }, // Right
+        { dx: -halfStack - 8 - estW, dy: -estH * 0.5 - portraitLift * 0.45 }, // Left
+        { dx: -estW * 0.5, dy: lowerHullReach + 6 }, // Below hull
+        { dx: -estW * 0.5, dy: -halfAv - portraitLift - 7 - estH }, // Above portraits
+        { dx: halfStack + 6, dy: lowerHullReach + 3 }, // Bottom-Right
+        { dx: -halfStack - 6 - estW, dy: -halfAv - portraitLift - 4 - estH }, // Top-Left
       ]
 
       for (let k = 0; k < candidates.length; k++) {
@@ -1622,6 +2026,8 @@ export function PlacesTimelapseOverlay({
     }
   }, [
     map,
+    eastMap,
+    splitSeamX,
     projTick,
     zoomLevel,
     playYear,
@@ -1835,13 +2241,15 @@ export function PlacesTimelapseOverlay({
         )
       })}
 
-      {/* Grouped Expedition Convoys & Solo Voyagers/Soldiers (Collision-Solved Callouts) */}
+      {/* Grouped Expedition Convoys & Solo Voyagers/Soldiers (Illustrated Period Ships/Wagons + Collision-Solved Callouts) */}
       {frameLayout.convoys.map((cv) => {
         const stackFaces = cv.members.slice(0, 3)
         const extraCount = Math.max(0, cv.members.length - stackFaces.length)
         const isActive = effectiveConvoyId === cv.id
         const halfW = cv.stackWidth * 0.5
         const halfH = cv.avatarSize * 0.5
+        const hasVessel = Boolean(cv.vessel) && !failedPortraits[cv.vessel?.src ?? '']
+        const portraitLiftY = hasVessel ? 20 : 0
 
         return (
           <div
@@ -1860,11 +2268,32 @@ export function PlacesTimelapseOverlay({
             }}
             onMouseLeave={scheduleClearHover}
           >
+            {hasVessel && cv.vessel && (
+              <span
+                className={`ptl-vessel-stage ${cv.vessel.watercraft ? 'is-watercraft' : ''}`}
+                aria-hidden="true"
+              >
+                <span className="ptl-vessel-bob">
+                  <img
+                    className="ptl-vessel-sprite"
+                    src={cv.vessel.src}
+                    alt=""
+                    decoding="async"
+                    style={{
+                      width: `${cv.vessel.widthPx}px`,
+                      transform: cv.vessel.flipX ? 'scaleX(-1)' : undefined,
+                    }}
+                    onError={() => handleImgError(cv.vessel!.src)}
+                  />
+                </span>
+              </span>
+            )}
+
             <button
               type="button"
               className="ptl-convoy-btn"
               style={{
-                transform: `translate(${(-halfW).toFixed(1)}px, ${(-halfH).toFixed(1)}px)`,
+                transform: `translate(${(-halfW).toFixed(1)}px, ${(-halfH - portraitLiftY).toFixed(1)}px)`,
               }}
               onClick={(e) => {
                 e.stopPropagation()
@@ -2129,10 +2558,16 @@ export function PlacesTimelapseOverlay({
                 </div>
               </div>
               <div className="ptl-tooltip-activity">
+                {activeConvoy.vessel ? `${activeConvoy.vessel.label} · ` : ''}
                 {activeConvoy.lead.activityText}
               </div>
-              <div className="ptl-tooltip-cta">
+              <div className="ptl-tooltip-cta" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
                 <span>Click to open Life Story →</span>
+                {activeConvoy.vessel && (
+                  <span style={{ fontSize: 9, opacity: 0.52, fontWeight: 500 }}>
+                    AI-illustrated vessel
+                  </span>
+                )}
               </div>
             </div>
           )
@@ -2164,7 +2599,8 @@ export function PlacesTimelapseOverlay({
                   color: '#8E5B3A',
                 }}
               >
-                {getTransportBadge(activeConvoy.kind)} {getTransportLabel(activeConvoy.kind)} ·{' '}
+                {getTransportBadge(activeConvoy.kind)}{' '}
+                {activeConvoy.vessel ? activeConvoy.vessel.label : getTransportLabel(activeConvoy.kind)} ·{' '}
                 {activeConvoy.members.length} Relatives
               </span>
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>

@@ -6281,6 +6281,177 @@
   min-width: 0;
   height: 100%;
   overflow: hidden;
+  background: #DDD5C4;
+}
+
+.utv-places-stage.is-dark .utv-places-map-column {
+  background: #171A1C;
+}
+
+/* Transatlantic Split-Screen Diptych: North America (Left 57%) | Old World (Right 43%) */
+.utv-split-pane {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  overflow: hidden;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+}
+
+.utv-split-pane.is-west.is-full {
+  left: 0;
+  width: 100%;
+  z-index: 1;
+}
+
+.utv-split-pane.is-west.is-split {
+  left: 0;
+  width: 57%;
+  z-index: 1;
+}
+
+.utv-split-pane.is-east {
+  right: 0;
+  width: 43%;
+  z-index: 2;
+}
+
+.utv-split-pane.is-east.is-open {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.utv-split-pane.is-east.is-folded {
+  transform: translateX(103%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Engraved Center Atlantic Fold Seam (sits at z-index 406, ABOVE maps & borders, BELOW ships at 420!) */
+.utv-atlantic-fold-seam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  z-index: 406;
+  pointer-events: none;
+}
+
+.utv-atlantic-fold-gutter {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -18px;
+  width: 36px;
+  background: linear-gradient(
+    90deg,
+    rgba(36, 26, 14, 0) 0%,
+    rgba(36, 26, 14, 0.14) 45%,
+    rgba(255, 250, 238, 0.32) 50%,
+    rgba(36, 26, 14, 0.14) 55%,
+    rgba(36, 26, 14, 0) 100%
+  );
+}
+
+.utv-places-stage.is-dark .utv-atlantic-fold-gutter {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.44) 45%,
+    rgba(232, 194, 140, 0.2) 50%,
+    rgba(0, 0, 0, 0.44) 55%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.utv-atlantic-fold-rule {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -1px;
+  width: 2px;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(130, 88, 48, 0.72) 0px,
+    rgba(130, 88, 48, 0.72) 7px,
+    rgba(250, 245, 232, 0.55) 7px,
+    rgba(250, 245, 232, 0.55) 11px
+  );
+  box-shadow: 0 0 6px rgba(34, 24, 12, 0.22);
+}
+
+.utv-places-stage.is-dark .utv-atlantic-fold-rule {
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(224, 176, 118, 0.65) 0px,
+    rgba(224, 176, 118, 0.65) 7px,
+    rgba(22, 20, 17, 0.75) 7px,
+    rgba(22, 20, 17, 0.75) 11px
+  );
+}
+
+.utv-atlantic-fold-header {
+  position: absolute;
+  top: 58px;
+  left: 0;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(250, 247, 239, 0.94);
+  border: 1px solid rgba(132, 92, 54, 0.38);
+  box-shadow: 0 6px 18px rgba(22, 17, 11, 0.16);
+  backdrop-filter: blur(10px);
+  font-family: 'Libre Franklin', sans-serif;
+  white-space: nowrap;
+}
+
+.utv-places-stage.is-dark .utv-atlantic-fold-header {
+  background: rgba(22, 20, 17, 0.93);
+  border-color: rgba(224, 176, 118, 0.36);
+  color: #F4EFE5;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+}
+
+.utv-afh-side {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6B4423;
+}
+
+.utv-places-stage.is-dark .utv-afh-side {
+  color: #E7BA88;
+}
+
+.utv-afh-cut {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(142, 91, 58, 0.13);
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  font-size: 11px;
+  font-weight: 600;
+  color: #4A3620;
+}
+
+.utv-places-stage.is-dark .utv-afh-cut {
+  background: rgba(226, 171, 128, 0.16);
+  color: #F0DFC8;
+}
+
+@media (max-width: 720px) {
+  .utv-atlantic-fold-header {
+    top: 56px;
+    padding: 3px 9px;
+    gap: 5px;
+  }
+  .utv-afh-cut {
+    display: none;
+  }
 }
 
 .utv-places-map {
@@ -6445,6 +6616,16 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+.utv-psb-split-switch {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  padding: 2.5px;
+  border-radius: 9px;
+  background: rgba(128, 116, 98, 0.09);
+  border: 1px solid rgba(128, 116, 98, 0.2);
 }
 
 .utv-psb-style-switch {
@@ -8785,8 +8966,8 @@
 
 .ppa-renaissance-fineprint {
   position: absolute;
-  left: 16px;
-  bottom: 66px;
+  right: 16px;
+  bottom: 26px;
   font-family: 'Libre Franklin', sans-serif;
   font-size: 8.5px;
   letter-spacing: 0.03em;

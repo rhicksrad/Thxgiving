@@ -20,6 +20,7 @@ export interface PlacesHistoricalCartographyProps {
   playYear: number
   zoomLevel: number
   surface: 'paper' | 'dark'
+  hemisphereFilter?: 'all' | 'west' | 'east'
   populatedHubCoords: { lat: number; lng: number }[]
   onSelectPerson: (personId: string) => void
 }
@@ -63,6 +64,7 @@ export function PlacesHistoricalCartography({
   playYear,
   zoomLevel,
   surface,
+  hemisphereFilter = 'all',
   populatedHubCoords,
   onSelectPerson,
 }: PlacesHistoricalCartographyProps) {
@@ -99,7 +101,14 @@ export function PlacesHistoricalCartography({
       labelPt: { x: number; y: number } | null
     }[] = []
 
+    const matchesHemisphere = (lng: number): boolean => {
+      if (hemisphereFilter === 'west') return lng < -30
+      if (hemisphereFilter === 'east') return lng >= -30
+      return true
+    }
+
     for (const terr of HISTORICAL_TERRITORIES) {
+      if (!matchesHemisphere(terr.labelLng)) continue
       const alpha = computeHistoricalFade(
         playYear,
         terr.startYear,
@@ -158,6 +167,7 @@ export function PlacesHistoricalCartography({
     }[] = []
 
     for (const fl of HISTORICAL_FRONTIER_LINES) {
+      if (!matchesHemisphere(fl.labelLng)) continue
       const alpha = computeHistoricalFade(playYear, fl.startYear, fl.endYear, fl.fadeIn, fl.fadeOut)
       if (alpha <= 0.015 || fl.coords.length < 2) continue
 
@@ -191,6 +201,7 @@ export function PlacesHistoricalCartography({
     }[] = []
 
     for (const conf of HISTORICAL_CONFLICTS) {
+      if (!matchesHemisphere(conf.lng)) continue
       const alpha = computeHistoricalFade(playYear, conf.startYear, conf.endYear, 1.3, 2.0)
       if (alpha <= 0.02) continue
       const pt = map.latLngToContainerPoint([conf.lat, conf.lng])
@@ -248,6 +259,7 @@ export function PlacesHistoricalCartography({
     const FOUNDING_CELEBRATION_YRS = 14
 
     for (const town of HISTORICAL_TOWN_FOUNDINGS) {
+      if (!matchesHemisphere(town.lng)) continue
       if (playYear < town.foundedYear - 0.8) continue
       const fadeInAlpha =
         playYear >= town.foundedYear + 1.2
@@ -320,7 +332,7 @@ export function PlacesHistoricalCartography({
       conflicts,
       towns,
     }
-  }, [map, projTick, isTimeMode, enabled, playYear, zoomLevel, surface, populatedHubCoords])
+  }, [map, projTick, isTimeMode, enabled, playYear, zoomLevel, surface, hemisphereFilter, populatedHubCoords])
 
   if (!layout) return null
 

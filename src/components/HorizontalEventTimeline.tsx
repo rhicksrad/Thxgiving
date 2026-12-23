@@ -949,8 +949,8 @@ const HTL_CSS = `
   --htl-card-bg: rgba(251, 249, 243, 0.94);
   --htl-card-border: rgba(120, 106, 86, 0.28);
   --htl-rail: rgba(112, 88, 58, 0.42);
-  --htl-stem-short: 24px;
-  --htl-stem-tall: 52px;
+  --htl-stem-short: 20px;
+  --htl-stem-tall: 40px;
 
   position: relative;
   width: 100%;
@@ -993,12 +993,12 @@ const HTL_CSS = `
   height: 100%;
   object-fit: cover;
   object-position: center 38%;
-  filter: saturate(0.92) contrast(1.03);
+  filter: saturate(1.06) contrast(1.05);
   will-change: transform;
 }
 
 .htl-stage.is-dark .htl-backdrop-img {
-  filter: saturate(0.84) brightness(0.62) contrast(1.08);
+  filter: saturate(1.02) brightness(0.84) contrast(1.08);
 }
 
 .htl-backdrop-wash {
@@ -1036,12 +1036,12 @@ const HTL_CSS = `
 /* 2. Top Period Context Banner (sits cleanly below top HUD bar) */
 .htl-era-banner {
   position: absolute;
-  top: 60px;
+  top: 56px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 12;
-  width: min(860px, calc(100vw - 32px));
-  padding: 6px 15px 7px;
+  width: min(940px, calc(100vw - 32px));
+  padding: 5px 15px 6px;
   border-radius: 12px;
   background: var(--htl-card-bg);
   border: 1px solid var(--htl-card-border);

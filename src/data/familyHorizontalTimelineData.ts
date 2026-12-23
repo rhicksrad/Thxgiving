@@ -66,9 +66,9 @@ export const TIMELINE_ERA_ZONES: readonly TimelineEraZone[] = [
     backdropDocId: 'doc-summary-art-ch1',
     accentHex: '#8E5B3A',
     paperWashCss:
-      'linear-gradient(180deg, rgba(247, 241, 229, 0.84) 0%, rgba(238, 226, 204, 0.78) 50%, rgba(244, 238, 227, 0.9) 100%)',
+      'linear-gradient(180deg, rgba(247, 241, 229, 0.56) 0%, rgba(238, 226, 204, 0.25) 22%, rgba(238, 226, 204, 0.24) 78%, rgba(244, 238, 227, 0.58) 100%)',
     darkWashCss:
-      'linear-gradient(180deg, rgba(19, 16, 13, 0.86) 0%, rgba(30, 23, 17, 0.78) 50%, rgba(18, 16, 14, 0.92) 100%)',
+      'linear-gradient(180deg, rgba(19, 16, 13, 0.62) 0%, rgba(24, 19, 14, 0.28) 22%, rgba(24, 19, 14, 0.28) 78%, rgba(18, 16, 14, 0.66) 100%)',
   },
   {
     id: 'era-2-colonial-wars',
@@ -83,9 +83,9 @@ export const TIMELINE_ERA_ZONES: readonly TimelineEraZone[] = [
     backdropDocId: 'doc-summary-art-ch2',
     accentHex: '#735838',
     paperWashCss:
-      'linear-gradient(180deg, rgba(246, 242, 233, 0.85) 0%, rgba(232, 225, 208, 0.79) 50%, rgba(245, 240, 231, 0.9) 100%)',
+      'linear-gradient(180deg, rgba(246, 242, 233, 0.56) 0%, rgba(232, 225, 208, 0.25) 22%, rgba(232, 225, 208, 0.24) 78%, rgba(245, 240, 231, 0.58) 100%)',
     darkWashCss:
-      'linear-gradient(180deg, rgba(18, 17, 14, 0.87) 0%, rgba(28, 25, 19, 0.79) 50%, rgba(17, 16, 14, 0.92) 100%)',
+      'linear-gradient(180deg, rgba(18, 17, 14, 0.62) 0%, rgba(24, 21, 16, 0.28) 22%, rgba(24, 21, 16, 0.28) 78%, rgba(17, 16, 14, 0.66) 100%)',
   },
   {
     id: 'era-3-revolution-tambora',
@@ -100,9 +100,9 @@ export const TIMELINE_ERA_ZONES: readonly TimelineEraZone[] = [
     backdropDocId: 'doc-art-cp-1777-pluckemin',
     accentHex: '#8C4633',
     paperWashCss:
-      'linear-gradient(180deg, rgba(246, 241, 234, 0.85) 0%, rgba(233, 224, 214, 0.79) 50%, rgba(245, 240, 233, 0.9) 100%)',
+      'linear-gradient(180deg, rgba(246, 241, 234, 0.56) 0%, rgba(233, 224, 214, 0.25) 22%, rgba(233, 224, 214, 0.24) 78%, rgba(245, 240, 233, 0.58) 100%)',
     darkWashCss:
-      'linear-gradient(180deg, rgba(20, 16, 15, 0.87) 0%, rgba(32, 23, 20, 0.79) 50%, rgba(18, 16, 15, 0.92) 100%)',
+      'linear-gradient(180deg, rgba(20, 16, 15, 0.62) 0%, rgba(28, 20, 18, 0.28) 22%, rgba(28, 20, 18, 0.28) 78%, rgba(18, 16, 15, 0.66) 100%)',
   },
   {
     id: 'era-4-canals-famine-1848',
@@ -117,9 +117,9 @@ export const TIMELINE_ERA_ZONES: readonly TimelineEraZone[] = [
     backdropDocId: 'doc-summary-art-ch3',
     accentHex: '#466B5E',
     paperWashCss:
-      'linear-gradient(180deg, rgba(244, 244, 238, 0.85) 0%, rgba(226, 232, 224, 0.79) 50%, rgba(243, 242, 236, 0.9) 100%)',
+      'linear-gradient(180deg, rgba(244, 244, 238, 0.56) 0%, rgba(226, 232, 224, 0.25) 22%, rgba(226, 232, 224, 0.24) 78%, rgba(243, 242, 236, 0.58) 100%)',
     darkWashCss:
-      'linear-gradient(180deg, rgba(15, 19, 18, 0.87) 0%, rgba(21, 29, 27, 0.79) 50%, rgba(16, 18, 17, 0.92) 100%)',
+      'linear-gradient(180deg, rgba(15, 19, 18, 0.62) 0%, rgba(19, 26, 24, 0.28) 22%, rgba(19, 26, 24, 0.28) 78%, rgba(16, 18, 17, 0.66) 100%)',
   },
   {
     id: 'era-5-civil-war-rails',
@@ -134,9 +134,9 @@ export const TIMELINE_ERA_ZONES: readonly TimelineEraZone[] = [
     backdropDocId: 'doc-summary-art-ch4',
     accentHex: '#2C5680',
     paperWashCss:
-      'linear-gradient(180deg, rgba(243, 245, 248, 0.85) 0%, rgba(225, 232, 240, 0.79) 50%, rgba(243, 243, 239, 0.9) 100%)',
+      'linear-gradient(180deg, rgba(243, 245, 248, 0.56) 0%, rgba(225, 232, 240, 0.25) 22%, rgba(225, 232, 240, 0.24) 78%, rgba(243, 243, 239, 0.58) 100%)',
     darkWashCss:
-      'linear-gradient(180deg, rgba(14, 18, 23, 0.87) 0%, rgba(20, 27, 36, 0.79) 50%, rgba(16, 18, 21, 0.92) 100%)',
+      'linear-gradient(180deg, rgba(14, 18, 23, 0.62) 0%, rgba(18, 24, 32, 0.28) 22%, rgba(18, 24, 32, 0.28) 78%, rgba(16, 18, 21, 0.66) 100%)',
   },
   {
     id: 'era-6-world-wars-radar',
@@ -151,9 +151,9 @@ export const TIMELINE_ERA_ZONES: readonly TimelineEraZone[] = [
     backdropDocId: 'doc-summary-art-ch5',
     accentHex: '#3E6560',
     paperWashCss:
-      'linear-gradient(180deg, rgba(243, 246, 244, 0.85) 0%, rgba(226, 234, 231, 0.79) 50%, rgba(244, 244, 240, 0.9) 100%)',
+      'linear-gradient(180deg, rgba(243, 246, 244, 0.56) 0%, rgba(226, 234, 231, 0.25) 22%, rgba(226, 234, 231, 0.24) 78%, rgba(244, 244, 240, 0.58) 100%)',
     darkWashCss:
-      'linear-gradient(180deg, rgba(15, 19, 19, 0.87) 0%, rgba(21, 30, 30, 0.79) 50%, rgba(16, 18, 18, 0.92) 100%)',
+      'linear-gradient(180deg, rgba(15, 19, 19, 0.62) 0%, rgba(19, 27, 27, 0.28) 22%, rgba(19, 27, 27, 0.28) 78%, rgba(16, 18, 18, 0.66) 100%)',
   },
   {
     id: 'era-7-modern-horizons',
@@ -168,9 +168,9 @@ export const TIMELINE_ERA_ZONES: readonly TimelineEraZone[] = [
     backdropDocId: 'doc-summary-art-ch6',
     accentHex: '#7C5A3B',
     paperWashCss:
-      'linear-gradient(180deg, rgba(248, 245, 239, 0.84) 0%, rgba(238, 231, 219, 0.78) 50%, rgba(248, 246, 241, 0.9) 100%)',
+      'linear-gradient(180deg, rgba(248, 245, 239, 0.56) 0%, rgba(238, 231, 219, 0.25) 22%, rgba(238, 231, 219, 0.24) 78%, rgba(248, 246, 241, 0.58) 100%)',
     darkWashCss:
-      'linear-gradient(180deg, rgba(18, 17, 15, 0.86) 0%, rgba(28, 24, 20, 0.78) 50%, rgba(17, 16, 15, 0.92) 100%)',
+      'linear-gradient(180deg, rgba(18, 17, 15, 0.62) 0%, rgba(25, 21, 18, 0.28) 22%, rgba(25, 21, 18, 0.28) 78%, rgba(17, 16, 15, 0.66) 100%)',
   },
 ] as const
 
