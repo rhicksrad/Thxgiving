@@ -7373,6 +7373,123 @@
   }
 }
 
+/* Farsi (RTL) Literary Typography + Language Switcher + Full-Book Print CSS */
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+.utv-lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid rgba(120, 110, 95, 0.24);
+  background: rgba(120, 110, 95, 0.06);
+  margin-bottom: 18px;
+}
+
+.utv-lang-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: inherit;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-family: 'Libre Franklin', 'Vazirmatn', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  opacity: 0.68;
+}
+
+.utv-lang-btn.is-active {
+  background: #8E5B3A;
+  color: #FAF8F3;
+  opacity: 1;
+}
+
+.utv-book-farsi-sub {
+  font-family: 'Vazirmatn', Tahoma, sans-serif;
+  font-size: 15.5px;
+  line-height: 1.7;
+  opacity: 0.72;
+  margin: -10px auto 20px;
+  max-width: 540px;
+}
+
+.utv-book-column.is-rtl-farsi,
+.utv-book-column.is-rtl-farsi .utv-book-main-title,
+.utv-book-column.is-rtl-farsi .utv-book-chapter-title,
+.utv-book-column.is-rtl-farsi .utv-book-kicker,
+.utv-book-column.is-rtl-farsi .utv-book-prose p,
+.utv-book-column.is-rtl-farsi .utv-book-figcaption,
+.utv-book-column.is-rtl-farsi .utv-colophon-p,
+.utv-book-column.is-rtl-farsi .utv-fn-card-term,
+.utv-book-column.is-rtl-farsi .utv-fn-card-body,
+.utv-book-column.is-rtl-farsi .utv-fn-item-head,
+.utv-book-column.is-rtl-farsi .utv-fn-item-p {
+  font-family: 'Vazirmatn', Tahoma, sans-serif !important;
+}
+
+.utv-book-column.is-rtl-farsi .utv-book-prose p {
+  line-height: 1.98;
+  font-size: 17.5px;
+  text-align: justify;
+}
+
+.utv-book-column.is-rtl-farsi .utv-book-quote {
+  border-left: none;
+  border-right: 2.5px solid rgba(124, 90, 59, 0.45);
+  padding: 4px 20px 4px 0;
+}
+
+.utv-book-column.is-rtl-farsi .utv-book-plate-label {
+  margin-right: 0;
+  margin-left: 8px;
+}
+
+.utv-book-column.is-rtl-farsi .utv-fn-inline-card {
+  border-left: 1px solid rgba(142, 91, 58, 0.28);
+  border-right: 3.5px solid #8E5B3A;
+}
+
+.utv-book-column.is-rtl-farsi .utv-fn-card-ch,
+.utv-book-column.is-rtl-farsi .utv-fn-back {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+@media print {
+  .topbar,
+  .tb-float-tl,
+  .tb-float-tr,
+  .tb-float-br,
+  .tb-bottom-dock,
+  .utv-chapter-ticks,
+  .utv-lang-switch {
+    display: none !important;
+  }
+  html,
+  body,
+  .app,
+  .app-scroll,
+  .page,
+  .nyt-tree-root,
+  .tb-tree-shell,
+  .utv-page-scroll {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    position: static !important;
+    background: #FAF8F4 !important;
+  }
+  .utv-book-figure,
+  .utv-book-quote,
+  .utv-fn-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
 .utv-book-prose p {
   font-family: 'Newsreader', Georgia, serif;
   font-size: 18.5px;

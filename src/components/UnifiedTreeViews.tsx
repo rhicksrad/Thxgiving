@@ -22,6 +22,14 @@ import {
   type StorySegment,
 } from '../data/familyCohesiveStory'
 import {
+  COHESIVE_STORY_CHAPTERS_FA,
+  COHESIVE_STORY_FOOTNOTES_FA,
+  COHESIVE_STORY_FRONTISPIECE_FA,
+  FARSI_COLOPHON,
+  FARSI_MAIN_TITLE,
+  FARSI_SUBTITLE,
+} from '../data/familyCohesiveStoryFarsi'
+import {
   buildPersonStandardJourney,
   type PersonJourneyStop,
 } from '../data/familyTreePlaces'
@@ -2890,13 +2898,19 @@ export function CohesiveSummaryView({
   const [activeChapterId, setActiveChapterId] = useState<string>(
     COHESIVE_STORY_CHAPTERS[0]?.id ?? 'chapter-1'
   )
+  const [lang, setLang] = useState<'en' | 'fa'>('en')
   const [openNoteId, setOpenNoteId] = useState<number | null>(null)
   const [downloadOpen, setDownloadOpen] = useState(false)
   const scrollWrapRef = useRef<HTMLDivElement | null>(null)
 
+  const activeChapters = lang === 'fa' ? COHESIVE_STORY_CHAPTERS_FA : COHESIVE_STORY_CHAPTERS
+  const activeFootnotes = lang === 'fa' ? COHESIVE_STORY_FOOTNOTES_FA : COHESIVE_STORY_FOOTNOTES
+  const activeFrontispiece =
+    lang === 'fa' ? COHESIVE_STORY_FRONTISPIECE_FA : COHESIVE_STORY_FRONTISPIECE
+
   const footnoteById = useMemo(
-    () => new Map(COHESIVE_STORY_FOOTNOTES.map((n) => [n.id, n])),
-    []
+    () => new Map(activeFootnotes.map((n) => [n.id, n])),
+    [activeFootnotes]
   )
 
   const handleScroll = useCallback(() => {
@@ -2969,7 +2983,7 @@ export function CohesiveSummaryView({
     >
       {/* Fixed Left-Margin Chapter Progress Ticks (Matches Screenshot 5!) */}
       <nav className="utv-chapter-ticks" aria-label="Story chapters">
-        {COHESIVE_STORY_CHAPTERS.map((ch, i) => {
+        {activeChapters.map((ch, i) => {
           const isAct = ch.id === activeChapterId
           return (
             <button
@@ -2989,35 +3003,68 @@ export function CohesiveSummaryView({
       </nav>
 
       {/* Single Continuous Book Column */}
-      <article className="utv-book-column">
+      <article
+        className={`utv-book-column ${lang === 'fa' ? 'is-rtl-farsi' : ''}`}
+        dir={lang === 'fa' ? 'rtl' : 'ltr'}
+        lang={lang}
+      >
         <header className="utv-book-title-block">
-          <h1 className="utv-book-main-title">The Hicks Family</h1>
+          <div className="utv-lang-switch" dir="ltr">
+            <button
+              type="button"
+              className={`utv-lang-btn ${lang === 'en' ? 'is-active' : ''}`}
+              onClick={() => {
+                setLang('en')
+                setOpenNoteId(null)
+              }}
+            >
+              English
+            </button>
+            <button
+              type="button"
+              className={`utv-lang-btn ${lang === 'fa' ? 'is-active' : ''}`}
+              onClick={() => {
+                setLang('fa')
+                setOpenNoteId(null)
+              }}
+            >
+              فارسی (Farsi)
+            </button>
+          </div>
+          <h1 className="utv-book-main-title">
+            {lang === 'fa' ? FARSI_MAIN_TITLE : 'The Hicks Family'}
+          </h1>
+          {lang === 'fa' && <p className="utv-book-farsi-sub">{FARSI_SUBTITLE}</p>}
           <div className="utv-book-divider" />
           <figure className="utv-book-figure is-frontispiece">
             <button
               type="button"
               className="utv-book-img-btn"
-              onClick={() => onOpenDoc?.(COHESIVE_STORY_FRONTISPIECE.docId)}
+              onClick={() => onOpenDoc?.(activeFrontispiece.docId)}
               title="Open full-resolution editorial plate in archive viewer"
             >
               <img
-                src={COHESIVE_STORY_FRONTISPIECE.imageUrl}
-                alt={COHESIVE_STORY_FRONTISPIECE.alt}
+                src={activeFrontispiece.imageUrl}
+                alt={activeFrontispiece.alt}
                 className="utv-book-img"
                 loading="eager"
               />
             </button>
             <figcaption className="utv-book-figcaption">
               <span className="utv-book-plate-label">
-                {COHESIVE_STORY_FRONTISPIECE.plateLabel}
+                {activeFrontispiece.plateLabel}
               </span>
-              {COHESIVE_STORY_FRONTISPIECE.caption}
-              <span className="utv-ai-fineprint">AI-generated editorial illustration</span>
+              {activeFrontispiece.caption}
+              <span className="utv-ai-fineprint">
+                {lang === 'fa'
+                  ? 'تصویرسازی تحریریه با هوش مصنوعی بر پایهٔ اسناد تاریخی'
+                  : 'AI-generated editorial illustration'}
+              </span>
             </figcaption>
           </figure>
         </header>
 
-        {COHESIVE_STORY_CHAPTERS.map((ch, idx) => {
+        {activeChapters.map((ch, idx) => {
           const ill: CohesiveIllustration | undefined = ch.illustration
           return (
             <section
@@ -3026,7 +3073,9 @@ export function CohesiveSummaryView({
               className="utv-book-chapter"
             >
               {idx > 0 && <div className="utv-book-chapter-rule" />}
-              <div className="utv-book-kicker">Hicks · {ch.kicker}</div>
+              <div className="utv-book-kicker">
+                {lang === 'fa' ? `خانوادهٔ هیکس · ${ch.kicker}` : `Hicks · ${ch.kicker}`}
+              </div>
               <h2 className="utv-book-chapter-title">{ch.title}</h2>
 
               {ill && (
@@ -3047,7 +3096,11 @@ export function CohesiveSummaryView({
                   <figcaption className="utv-book-figcaption">
                     <span className="utv-book-plate-label">{ill.plateLabel}</span>
                     {ill.caption}
-                    <span className="utv-ai-fineprint">AI-generated editorial illustration</span>
+                    <span className="utv-ai-fineprint">
+                      {lang === 'fa'
+                        ? 'تصویرسازی تحریریه با هوش مصنوعی بر پایهٔ اسناد تاریخی'
+                        : 'AI-generated editorial illustration'}
+                    </span>
                   </figcaption>
                 </figure>
               )}
@@ -3103,12 +3156,16 @@ export function CohesiveSummaryView({
         {/* Numbered Historical Footnotes & Archaic Terms Glossary (1–22) */}
         <section className="utv-fn-endnotes" aria-label="Historical footnotes">
           <div className="utv-book-chapter-rule" />
-          <div className="utv-book-kicker">Historical Terms &amp; Explanations</div>
+          <div className="utv-book-kicker">
+            {lang === 'fa' ? 'واژه‌نامه و یادداشت‌های تاریخی' : 'Historical Terms & Explanations'}
+          </div>
           <h3 className="utv-book-chapter-title" style={{ fontSize: 24, marginBottom: 18 }}>
-            Footnotes to the Chronicle
+            {lang === 'fa'
+              ? 'پاورقی‌ها و توضیحاتِ اصطلاحاتِ کهن (۱ تا ۲۲)'
+              : 'Footnotes to the Chronicle'}
           </h3>
           <ol className="utv-fn-list">
-            {COHESIVE_STORY_FOOTNOTES.map((note) => (
+            {activeFootnotes.map((note) => (
               <li key={note.id} id={`fn-end-${note.id}`} className="utv-fn-item">
                 <div className="utv-fn-item-head">
                   <span className="utv-fn-num">{note.id}.</span>
@@ -3126,7 +3183,7 @@ export function CohesiveSummaryView({
                     }}
                     title="Jump back to this passage in the story"
                   >
-                    ↩ Back to text
+                    {lang === 'fa' ? '↩ بازگشت به متن' : '↩ Back to text'}
                   </button>
                 </div>
                 <p className="utv-fn-item-p">{note.explanation}</p>
@@ -3153,33 +3210,53 @@ export function CohesiveSummaryView({
               />
             </button>
             <figcaption className="utv-book-figcaption">
-              <span className="utv-ai-fineprint">AI-generated editorial illustration</span>
+              <span className="utv-ai-fineprint">
+                {lang === 'fa'
+                  ? 'تصویرسازی تحریریه با هوش مصنوعی'
+                  : 'AI-generated editorial illustration'}
+              </span>
             </figcaption>
           </figure>
-          <div className="utv-book-kicker">Methodology &amp; Master Archive</div>
+          <div className="utv-book-kicker">
+            {lang === 'fa' ? FARSI_COLOPHON.kicker : 'Methodology & Master Archive'}
+          </div>
           <h3 className="utv-book-chapter-title" style={{ fontSize: 24 }}>
-            Evidentiary Rules &amp; Primary Sources
+            {lang === 'fa' ? FARSI_COLOPHON.title : 'Evidentiary Rules & Primary Sources'}
           </h3>
-          <p className="utv-colophon-p">
-            Every link in this family tree follows five strict rules: (1) never invent a person,
-            date, or place — if the primary record is not there, leave the gap; (2) grade every
-            claim as <em>Established</em>, <em>Provisional</em>, <em>Lead</em>,{' '}
-            <em>Conflicted</em>, or <em>Rejected</em>; (3) treat any online tree, index, or
-            memorial biography as a lead until corroborated by an original record; (4) maintain
-            one master GEDCOM 5.5.1 file citing the source for every fact; and (5) preserve record
-            facsimiles and life stories side by side.
-          </p>
-          <p className="utv-colophon-p">
-            Principal repositories cited across {PEOPLE.length} documented relatives and{' '}
-            {ARCHIVAL_DOCS.length.toLocaleString()} preserved plates include FamilySearch parish &amp;
-            probate microfilms, National Archives (NARA) Castle Garden passenger manifests and
-            federal census schedules (1790–1950), GSMD <em>Mayflower Families</em> Silver Books,{' '}
-            <em>NEHGR</em> &amp; <em>TAG</em> scholarly corrections, Internet Archive county
-            histories &amp; university yearbooks, National Park Service Civil War Soldiers &amp;
-            Sailors rolls, USGenWeb / NYGenWeb / INGenWeb / WVGenWeb transcriptions, National
-            Archives of Ireland 1841 Killashandra census returns, and corroborated Find a Grave
-            gravestone photographs.
-          </p>
+          {lang === 'fa' ? (
+            <>
+              <p className="utv-colophon-p">{FARSI_COLOPHON.p1}</p>
+              <p className="utv-colophon-p">
+                {FARSI_COLOPHON.p2Template(
+                  PEOPLE.length,
+                  ARCHIVAL_DOCS.length.toLocaleString('fa-IR')
+                )}
+              </p>
+            </>
+          ) : (
+            <>
+              <p className="utv-colophon-p">
+                Every link in this family tree follows five strict rules: (1) never invent a person,
+                date, or place — if the primary record is not there, leave the gap; (2) grade every
+                claim as <em>Established</em>, <em>Provisional</em>, <em>Lead</em>,{' '}
+                <em>Conflicted</em>, or <em>Rejected</em>; (3) treat any online tree, index, or
+                memorial biography as a lead until corroborated by an original record; (4) maintain
+                one master GEDCOM 5.5.1 file citing the source for every fact; and (5) preserve
+                record facsimiles and life stories side by side.
+              </p>
+              <p className="utv-colophon-p">
+                Principal repositories cited across {PEOPLE.length} documented relatives and{' '}
+                {ARCHIVAL_DOCS.length.toLocaleString()} preserved plates include FamilySearch parish
+                &amp; probate microfilms, National Archives (NARA) Castle Garden passenger manifests
+                and federal census schedules (1790–1950), GSMD <em>Mayflower Families</em> Silver
+                Books, <em>NEHGR</em> &amp; <em>TAG</em> scholarly corrections, Internet Archive
+                county histories &amp; university yearbooks, National Park Service Civil War
+                Soldiers &amp; Sailors rolls, USGenWeb / NYGenWeb / INGenWeb / WVGenWeb
+                transcriptions, National Archives of Ireland 1841 Killashandra census returns, and
+                corroborated Find a Grave gravestone photographs.
+              </p>
+            </>
+          )}
         </footer>
       </article>
 
@@ -3197,6 +3274,15 @@ export function CohesiveSummaryView({
           {downloadOpen && (
             <div className="tb-popover tb-up-popover" style={{ width: 255 }}>
               <div className="tb-popover-kicker">Master Tree &amp; Story</div>
+              <a
+                href="./docs/tree/hicks-family-story-farsi.pdf"
+                download="Hicks-Family-Story-Farsi.pdf"
+                className="tb-pop-item"
+                style={{ textDecoration: 'none' }}
+                onClick={() => setDownloadOpen(false)}
+              >
+                <span>📕 داستان خانواده به فارسی (Farsi PDF)</span>
+              </a>
               <a
                 href="./docs/tree/hicks-family-master.ged"
                 download="hicks-family-master.ged"
