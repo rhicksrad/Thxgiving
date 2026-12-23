@@ -3909,10 +3909,161 @@
 
 .nyt-tree-root.is-canvas-mode {
   padding: 0;
-  height: calc(100dvh - var(--topbar-h, 64px));
-  min-height: 540px;
+  height: var(--app-h, 100dvh);
+  min-height: 520px;
   overflow: hidden;
   position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.tree-canvas-stage {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Unified Single-Row Top Bar When Inside Family Tree (Replaces App Header + Floating HUD) */
+.topbar.tree-topbar {
+  height: auto;
+  min-height: calc(52px + env(safe-area-inset-top, 0px) + var(--topbar-clear, 0px));
+  padding: calc(env(safe-area-inset-top, 0px) + var(--topbar-clear, 0px) + 6px) 14px 6px;
+  gap: 10px;
+  z-index: 1210;
+  background: #131A15;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.topbar.tree-topbar.is-paper {
+  background: #172019;
+}
+
+.tree-tb-row-main {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tree-tb-left,
+.tree-tb-center {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.tree-topbar .tree-tb-pill {
+  height: 36px;
+  padding: 0 13px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #F5F2EA;
+  box-shadow: none;
+}
+
+.tree-topbar .tree-tb-pill:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(240, 160, 75, 0.48);
+}
+
+.tree-topbar .tb-icon-pill.tree-tb-pill {
+  width: 36px;
+  padding: 0;
+}
+
+.tree-topbar .menu-btn {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.07);
+  color: #F5F2EA;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tree-topbar .menu-btn:hover {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(240, 160, 75, 0.48);
+}
+
+.menu-wrap.is-align-left .menu-pop {
+  left: 0;
+  right: auto;
+  z-index: 1400;
+}
+
+.tree-tb-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: var(--nyt-font-sans);
+}
+
+.tree-tb-nav .tb-dock-tab {
+  color: rgba(245, 242, 234, 0.72);
+  padding: 6px 13px;
+  font-size: 12.8px;
+}
+
+.tree-tb-nav .tb-dock-tab:hover {
+  color: #FFFFFF;
+}
+
+.tree-tb-nav .tb-dock-tab.is-active {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.tree-tb-subseg {
+  padding: 3px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: none !important;
+}
+
+.tree-tb-subseg .tb-dock-tab {
+  color: rgba(245, 242, 234, 0.72) !important;
+  padding: 5px 11px;
+  font-size: 12px;
+}
+
+.tree-tb-subseg .tb-dock-tab.is-active {
+  background: rgba(255, 255, 255, 0.16) !important;
+  color: #FFFFFF !important;
+}
+
+@media (max-width: 880px) {
+  .tree-tb-row-main {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tree-tb-nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .tree-tb-nav .tb-dock-tab {
+    flex: 1;
+    text-align: center;
+    padding: 5px 6px;
+    font-size: 12px;
+  }
 }
 
 .tb-tree-shell {
@@ -3953,8 +4104,8 @@
 /* Floating Corner Islands (Always Above Map Stages & Overlays) */
 .tb-float-tl {
   position: absolute;
-  top: 18px;
-  left: 20px;
+  top: 10px;
+  left: 14px;
   z-index: 720;
   display: flex;
   flex-wrap: wrap;
@@ -4800,7 +4951,7 @@
 
 .utv-float-tc {
   position: absolute;
-  top: 18px;
+  top: 8px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 715;
@@ -4808,7 +4959,7 @@
 
 @media (max-width: 820px) {
   .utv-float-tc {
-    top: 64px;
+    top: 8px;
   }
 }
 
@@ -4862,7 +5013,7 @@
   height: 100%;
   overflow-y: auto;
   user-select: text;
-  padding: 78px 28px 98px;
+  padding: 28px 28px 56px;
 }
 
 .utv-page-scroll.is-paper {
@@ -4880,7 +5031,7 @@
 /* ------------------------------------------------------------------------- */
 .utv-person-drawer {
   position: fixed;
-  top: 74px;
+  top: 62px;
   right: 16px;
   bottom: 16px;
   width: min(492px, calc(100vw - 24px));
@@ -6392,7 +6543,7 @@
 
 .utv-atlantic-fold-header {
   position: absolute;
-  top: 58px;
+  top: 12px;
   left: 0;
   transform: translateX(-50%);
   display: inline-flex;
@@ -6529,7 +6680,7 @@
 }
 
 .utv-psb-topbar {
-  padding: 62px 14px 8px;
+  padding: 10px 14px 8px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -8440,7 +8591,7 @@
 
   .nyt-tree-root.is-canvas-mode {
     min-height: 0;
-    height: calc(var(--app-h, 100dvh) - var(--topbar-h, 56px));
+    height: var(--app-h, 100dvh);
   }
 
   /* Compact, non-colliding Top HUD row on phones */
@@ -8482,9 +8633,9 @@
     height: 20px;
   }
 
-  /* Contextual Top-Center Segmented Pill (Gallery|Index, Timeline Lenses) sits cleanly below top row */
+  /* Contextual Top-Center Segmented Pill (Timeline Lenses) sits cleanly right below unified top bar */
   .utv-float-tc {
-    top: 54px;
+    top: 8px;
     max-width: calc(100vw - 20px);
   }
 
@@ -8493,11 +8644,11 @@
     font-size: 11.5px;
   }
 
-  /* Single slim horizontal control strip right above the 5-tab dock */
+  /* Single slim horizontal control strip at bottom of Fan Chart */
   .tb-float-br {
     left: 10px;
     right: 10px;
-    bottom: calc(54px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
     justify-content: center;
     flex-wrap: nowrap;
     gap: 5px;

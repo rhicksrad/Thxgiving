@@ -115,28 +115,40 @@ export function PlacesOpenBookStage({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [bookZoom, stageSize.w, stageSize.h])
 
-  // Compute uniform open-book rect so the 16:9 open book fills the stage generously like an open folio on a lectern
+  // Compute adaptive royal-folio open-book rect so the open book fills the map column edge-to-edge
+  // without dead black letterbox bars above or below while preserving 1:1 sub-pixel georeferencing!
   const bookFrame = useMemo(() => {
-    const padX = stageSize.w > 900 ? 8 : 4
-    const padYTop = stageSize.h > 640 ? 48 : 42 // clears top-left Family Tree | Ryan pill cleanly!
-    const padYBottom = stageSize.h > 640 ? 48 : 44 // clears bottom-left 5-tab dock cleanly!
+    const padX = stageSize.w > 900 ? 10 : 5
+    const padYTop = 10
+    const padYBottom = 20
     const availW = Math.max(240, stageSize.w - padX * 2)
     const availH = Math.max(180, stageSize.h - padYTop - padYBottom)
 
-    const fitScale = Math.min(availW / OPEN_BOOK_WIDTH, availH / OPEN_BOOK_HEIGHT)
-    const effScale = fitScale * bookZoom
-    const bookW = OPEN_BOOK_WIDTH * effScale
-    const bookH = OPEN_BOOK_HEIGHT * effScale
+    // Allow the two-page folio to adapt smoothly between upright royal-folio (1.33:1) and wide folio (1.82:1)
+    const targetAspect = Math.max(1.33, Math.min(1.82, availW / availH))
+    let baseW = availW
+    let baseH = baseW / targetAspect
+    if (baseH > availH) {
+      baseH = availH
+      baseW = baseH * targetAspect
+    }
+
+    const bookW = baseW * bookZoom
+    const bookH = baseH * bookZoom
+    const scaleX = bookW / OPEN_BOOK_WIDTH
+    const scaleY = bookH / OPEN_BOOK_HEIGHT
 
     const centerX = stageSize.w * 0.5 + panOffset.x
     const centerY = padYTop + availH * 0.5 + panOffset.y
     const left = centerX - bookW * 0.5
     const top = centerY - bookH * 0.5
-    const spineScreenX = left + OPEN_BOOK_SPINE_X * effScale
+    const spineScreenX = left + OPEN_BOOK_SPINE_X * scaleX
 
     return {
-      fitScale,
-      effScale,
+      baseW,
+      baseH,
+      scaleX,
+      scaleY,
       bookW,
       bookH,
       left,
@@ -148,14 +160,14 @@ export function PlacesOpenBookStage({
   const clampPan = useCallback(
     (nx: number, ny: number, z: number) => {
       if (z <= 1.01) return { x: 0, y: 0 }
-      const maxDx = Math.max(0, (OPEN_BOOK_WIDTH * bookFrame.fitScale * (z - 1)) * 0.55)
-      const maxDy = Math.max(0, (OPEN_BOOK_HEIGHT * bookFrame.fitScale * (z - 1)) * 0.55)
+      const maxDx = Math.max(0, (bookFrame.baseW * (z - 1)) * 0.55)
+      const maxDy = Math.max(0, (bookFrame.baseH * (z - 1)) * 0.55)
       return {
         x: Math.max(-maxDx, Math.min(maxDx, nx)),
         y: Math.max(-maxDy, Math.min(maxDy, ny)),
       }
     },
-    [bookFrame.fitScale]
+    [bookFrame.baseW, bookFrame.baseH]
   )
 
   // Mouse-wheel zoom on open book
@@ -223,15 +235,15 @@ export function PlacesOpenBookStage({
 
   // Custom book viewport projector passed directly into PlacesTimelapseOverlay
   const bookViewport = useMemo<CustomBookViewport>(() => {
-    const { left, top, effScale, spineScreenX } = bookFrame
+    const { left, top, scaleX, scaleY, spineScreenX } = bookFrame
     return {
       width: stageSize.w,
       height: stageSize.h,
       spineX: spineScreenX,
       projectLatLng: (lat: number, lng: number) => {
         const bp = projectLatLngToOpenBook(lat, lng)
-        const sx = left + bp.x * effScale
-        const sy = top + bp.y * effScale
+        const sx = left + bp.x * scaleX
+        const sy = top + bp.y * scaleY
         const vis =
           bp.inBounds &&
           sx >= -28 &&
@@ -526,7 +538,7 @@ export function PlacesOpenBookStage({
         <PlacesTimelapseOverlay
           map={null}
           bookViewport={bookViewport}
-          projTick={Math.round(bookFrame.effScale * 1000 + panOffset.x + panOffset.y)}
+          projTick={Math.round((bookFrame.scaleX + bookFrame.scaleY) * 1000 + panOffset.x + panOffset.y)}
           surface={surface}
           zoomLevel={effectiveOverlayZoom}
           playYear={playYear}
@@ -837,7 +849,7 @@ const POB_STAGE_CSS = `
 
 .pob-hist-toast {
   position: absolute;
-  top: 62px;
+  top: 14px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 460;
@@ -886,18 +898,18 @@ const POB_STAGE_CSS = `
 
 .pob-fineprint-bar {
   position: absolute;
-  right: 14px;
-  bottom: 10px;
+  right: 12px;
+  bottom: 3px;
   z-index: 22;
-  padding: 2px 8px;
-  border-radius: 6px;
-  background: rgba(18, 13, 9, 0.58);
-  color: rgba(245, 236, 220, 0.72);
+  padding: 1.5px 7px;
+  border-radius: 5px;
+  background: rgba(18, 13, 9, 0.54);
+  color: rgba(245, 236, 220, 0.68);
   font-family: 'Libre Franklin', sans-serif;
   font-size: 8.5px;
   letter-spacing: 0.02em;
   pointer-events: none;
-  max-width: calc(100% - 430px);
+  max-width: calc(100% - 24px);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

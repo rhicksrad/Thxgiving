@@ -1033,10 +1033,10 @@ const HTL_CSS = `
   opacity: 0.42;
 }
 
-/* 2. Top Period Context Banner (sits cleanly below top HUD bar) */
+/* 2. Top Period Context Banner (sits cleanly below compact Timeline lens pill) */
 .htl-era-banner {
   position: absolute;
-  top: 56px;
+  top: 48px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 12;
@@ -1555,12 +1555,14 @@ const HTL_CSS = `
   color: #E6B58A;
 }
 
-/* 4. Bottom Era Jump Navigator (sits right of bottom-left 5-tab dock) */
+/* 4. Bottom Era Jump Navigator (centered cleanly across bottom of timeline) */
 .htl-era-nav {
   position: absolute;
-  left: 416px;
-  right: 18px;
-  bottom: 16px;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  width: min(960px, calc(100vw - 28px));
+  bottom: 12px;
   z-index: 14;
   padding: 5px 8px 6px;
   border-radius: 999px;

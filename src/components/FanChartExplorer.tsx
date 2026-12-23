@@ -71,29 +71,6 @@ interface FanWedge {
   dottedDash: string
 }
 
-const EGO_SWITCHER_IDS = [
-  'ryan-hicks',
-  'sarah-kimbrell',
-  'kelly-gerding',
-  'ryan-gerding',
-  'kevin-hicks',
-  'cindy-hicks',
-  'jack-gerding',
-  'kyle-gerding',
-  'nick-gerding',
-  'avery-hicks',
-  'carson-hicks',
-  'xavier-hicks',
-  'maddie-hicks',
-  'bob-hicks',
-  'charles-hicks',
-  'les-kimbrell',
-  'bill-hicks',
-  'john-c-hicks',
-  'mike-gerding',
-  'linda-gerding',
-]
-
 function ringRadii(gen: number): [number, number] {
   // Generous inner rings for 1st names, tapering smoothly for up to 20 generations (c. 1440s)
   const table: [number, number][] = [
@@ -219,19 +196,19 @@ export function FanChartExplorer({
   loggedInName,
   liveAvatarByPersonId,
   surface,
-  onToggleSurface,
-  onChangeEgoPerson,
+  onToggleSurface: _onToggleSurface,
+  onChangeEgoPerson: _onChangeEgoPerson,
   onOpenPersonCard,
-  onOpenSearch,
+  onOpenSearch: _onOpenSearch,
 }: {
   egoPersonId: string
   loggedInName?: string | null
   liveAvatarByPersonId?: Record<string, string>
   surface: 'paper' | 'dark'
-  onToggleSurface: () => void
-  onChangeEgoPerson: (personId: string) => void
+  onToggleSurface?: () => void
+  onChangeEgoPerson?: (personId: string) => void
   onOpenPersonCard: (personId: string) => void
-  onOpenSearch: () => void
+  onOpenSearch?: () => void
 }) {
   const [chartStyle, setChartStyle] = useState<TreeChartStyle>('fan')
   const [maxGen, setMaxGen] = useState<number>(19)
@@ -257,7 +234,6 @@ export function FanChartExplorer({
   const isTouchInteractionRef = useRef<boolean>(false)
   const lastBgTapRef = useRef<{ time: number; x: number; y: number } | null>(null)
 
-  const [egoMenuOpen, setEgoMenuOpen] = useState(false)
   const [kinMenuOpen, setKinMenuOpen] = useState(false)
   const [surnameMenuOpen, setSurnameMenuOpen] = useState(false)
   const [slaveholderMenuOpen, setSlaveholderMenuOpen] = useState(false)
@@ -816,7 +792,6 @@ export function FanChartExplorer({
       ref={shellRef}
       className={`tb-tree-shell is-${surface}`}
       onClick={() => {
-        setEgoMenuOpen(false)
         setKinMenuOpen(false)
         setSurnameMenuOpen(false)
         setGenMenuOpen(false)
@@ -824,79 +799,16 @@ export function FanChartExplorer({
       }}
     >
       {/* =================================================================== */}
-      {/* TOP-LEFT FLOATING PILLS: "Family Tree ▾" + "Kids & Gerding Kin ▾"   */}
+      {/* TOP-LEFT COMPACT PILL: "Siblings, Kids & Gerding Kin ▾"             */}
+      {/* (Ego switcher, Search ⌘K & Theme Toggle now live in unified topbar) */}
       {/* =================================================================== */}
       <div className="tb-float-tl" onClick={(e) => e.stopPropagation()}>
-        <div style={{ position: 'relative' }}>
-          <button
-            type="button"
-            className="tb-pill tb-brand-pill"
-            onClick={() => {
-              setEgoMenuOpen((o) => !o)
-              setKinMenuOpen(false)
-            }}
-            aria-expanded={egoMenuOpen}
-          >
-            <span className="tb-serif-title">
-              <span className="tb-hide-mobile">Family </span>Tree
-            </span>
-            <span className="tb-pill-divider" />
-            <img
-              src={resolveAvatar(egoPerson)}
-              alt=""
-              className="tb-mini-avatar"
-            />
-            <span className="tb-ego-label">
-              {getPersonFirstName(egoPerson)}
-              <span className="tb-hide-mobile">
-                {' '}
-                {getPersonSurname(egoPerson)}
-                {loggedInName ? ' (You)' : ''}
-              </span>
-            </span>
-            <span className="tb-caret">▾</span>
-          </button>
-
-          {egoMenuOpen && (
-            <div className="tb-popover tb-ego-popover">
-              <div className="tb-popover-kicker">Center Family Tree On</div>
-              <div className="tb-ego-list">
-                {EGO_SWITCHER_IDS.map((pid) => {
-                  const p = PEOPLE_MAP[pid]
-                  if (!p) return null
-                  const active = p.id === egoPerson.id
-                  return (
-                    <button
-                      key={p.id}
-                      type="button"
-                      className={`tb-pop-item ${active ? 'is-active' : ''}`}
-                      onClick={() => {
-                        onChangeEgoPerson(p.id)
-                        setEgoMenuOpen(false)
-                        resetView()
-                      }}
-                    >
-                      <img src={resolveAvatar(p)} alt="" className="tb-mini-avatar" />
-                      <span style={{ flex: 1, textAlign: 'left' }}>{p.name}</span>
-                      <span
-                        className="tb-branch-dot"
-                        style={{ background: getSurnameHex(getPersonSurname(p)) }}
-                      />
-                    </button>
-                  )
-                })}
-              </div>
-            </div>
-          )}
-        </div>
-
         <div style={{ position: 'relative' }}>
           <button
             type="button"
             className="tb-pill"
             onClick={() => {
               setKinMenuOpen((o) => !o)
-              setEgoMenuOpen(false)
             }}
             aria-expanded={kinMenuOpen}
           >
@@ -980,33 +892,6 @@ export function FanChartExplorer({
             </div>
           )}
         </div>
-      </div>
-
-      {/* =================================================================== */}
-      {/* TOP-RIGHT FLOATING PILLS: SEARCH ⌘K + LIGHT/DARK CANVAS TOGGLE      */}
-      {/* =================================================================== */}
-      <div className="tb-float-tr" onClick={(e) => e.stopPropagation()}>
-        <button
-          type="button"
-          className="tb-pill tb-search-pill"
-          onClick={onOpenSearch}
-          title="Search all relatives and archival records (Ctrl+K / ⌘K)"
-          aria-label="Search relatives and records"
-        >
-          <span aria-hidden="true">⌕</span>
-          <span className="tb-hide-mobile">Search</span>
-          <kbd className="tb-kbd tb-hide-mobile">⌘K</kbd>
-        </button>
-
-        <button
-          type="button"
-          className="tb-pill tb-icon-pill"
-          onClick={onToggleSurface}
-          title={surface === 'paper' ? 'Switch to dark canvas' : 'Switch to warm paper canvas'}
-          aria-label="Toggle canvas theme"
-        >
-          {surface === 'paper' ? '☾' : '☀'}
-        </button>
       </div>
 
       {/* =================================================================== */}

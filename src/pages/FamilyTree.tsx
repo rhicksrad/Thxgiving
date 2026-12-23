@@ -11,6 +11,7 @@ import {
   CommandSearchModal,
   FanChartExplorer,
 } from '../components/FanChartExplorer'
+import { SiteMenu } from '../components/Layout'
 
 const SUBVIEW_RELOAD_KEY = 'tg:tree-subview-reload'
 const TREE_SURFACE_STORAGE_KEY = 'tg:tree-surface'
@@ -274,30 +275,46 @@ export default function FamilyTree() {
       onClick={() => setEgoMenuOpen(false)}
     >
       {/* =================================================================== */}
-      {/* VIEW 1: FULL-BLEED RADIAL FAN CHART ("Tree")                        */}
+      {/* UNIFIED SINGLE-ROW TREE TOP BAR (Replaces App Header + Floating HUD) */}
       {/* =================================================================== */}
-      {activeTab === 'tree' ? (
-        <FanChartExplorer
-          egoPersonId={egoPersonId}
-          loggedInName={me?.display_name}
-          liveAvatarByPersonId={liveAvatarByPersonId}
-          surface={surface}
-          onToggleSurface={toggleSurface}
-          onChangeEgoPerson={handleChangeEgo}
-          onOpenPersonCard={openPersonCard}
-          onOpenSearch={() => setSearchOpen(true)}
-        />
-      ) : (
-        /* =================================================================== */
-        /* UNIFIED WARM-PAPER SHELL FOR ARTIFACTS · TIMELINE · PLACES · SUMMARY */
-        /* =================================================================== */
-        <div className={`tb-tree-shell is-${surface}`}>
-          {/* Top-Left Floating "Family Tree ▾" Pill (Identical Position Across All Views) */}
-          <div className="tb-float-tl" onClick={(e) => e.stopPropagation()}>
+      <header
+        className={`topbar tree-topbar is-${surface}`}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="tree-tb-row-main">
+          {/* Left Cluster: Search ⌘K · Theme Toggle · Site Hamburger Menu */}
+          <div className="tree-tb-left">
+            <button
+              type="button"
+              className="tb-pill tb-search-pill tree-tb-pill"
+              onClick={() => setSearchOpen(true)}
+              title="Search all relatives and archival records (Ctrl+K / ⌘K)"
+              aria-label="Search relatives and records"
+            >
+              <span aria-hidden="true">⌕</span>
+              <span className="tb-hide-mobile">Search</span>
+              <kbd className="tb-kbd tb-hide-mobile">⌘K</kbd>
+            </button>
+
+            <button
+              type="button"
+              className="tb-pill tb-icon-pill tree-tb-pill"
+              onClick={toggleSurface}
+              title={surface === 'paper' ? 'Switch to dark canvas' : 'Switch to warm paper canvas'}
+              aria-label="Toggle canvas theme"
+            >
+              {surface === 'paper' ? '☾' : '☀'}
+            </button>
+
+            <SiteMenu align="left" />
+          </div>
+
+          {/* Center-Left Cluster: Family Tree | Ego Switcher (+ Gallery|Index on Artifacts) */}
+          <div className="tree-tb-center">
             <div style={{ position: 'relative' }}>
               <button
                 type="button"
-                className="tb-pill tb-brand-pill"
+                className="tb-pill tb-brand-pill tree-tb-pill"
                 onClick={() => setEgoMenuOpen((o) => !o)}
                 aria-expanded={egoMenuOpen}
               >
@@ -350,12 +367,9 @@ export default function FamilyTree() {
                 </div>
               )}
             </div>
-          </div>
 
-          {/* Top-Center Contextual Segmented Pill (Gallery | Index on Artifacts; Lens on Timeline) */}
-          {activeTab === 'artifacts' && (
-            <div className="utv-float-tc">
-              <div className={`utv-seg-pill is-${surface}`}>
+            {activeTab === 'artifacts' && (
+              <div className={`utv-seg-pill tree-tb-subseg is-${surface}`}>
                 <button
                   type="button"
                   className={`tb-dock-tab ${artifactsMode === 'gallery' ? 'is-active' : ''}`}
@@ -371,144 +385,139 @@ export default function FamilyTree() {
                   Index
                 </button>
               </div>
-            </div>
-          )}
-
-          {activeTab === 'timeline' && (
-            <div className="utv-float-tc">
-              <div className={`utv-seg-pill is-${surface}`}>
-                <button
-                  type="button"
-                  className={`tb-dock-tab ${timelineLens === 'all' ? 'is-active' : ''}`}
-                  onClick={() => setTimelineLens('all')}
-                >
-                  All<span className="tb-hide-mobile"> History</span>
-                </button>
-                <button
-                  type="button"
-                  className={`tb-dock-tab ${timelineLens === 'wars' ? 'is-active' : ''}`}
-                  onClick={() => setTimelineLens('wars')}
-                >
-                  <span className="tb-hide-mobile">Our </span>Soldiers
-                </button>
-                <button
-                  type="button"
-                  className={`tb-dock-tab ${timelineLens === 'crossed' ? 'is-active' : ''}`}
-                  onClick={() => setTimelineLens('crossed')}
-                >
-                  Crossed Paths
-                </button>
-                <button
-                  type="button"
-                  className={`tb-dock-tab ${timelineLens === 'crises' ? 'is-active' : ''}`}
-                  onClick={() => setTimelineLens('crises')}
-                >
-                  <span className="tb-hide-mobile">Famines &amp; </span>Voyages
-                </button>
-              </div>
-            </div>
-          )}
-
-          {/* Top-Right Floating Search ⌘K + Paper/Dark Toggle */}
-          <div className="tb-float-tr" onClick={(e) => e.stopPropagation()}>
-            <button
-              type="button"
-              className="tb-pill tb-search-pill"
-              onClick={() => setSearchOpen(true)}
-              aria-label="Search relatives and records"
-            >
-              <span aria-hidden="true">⌕</span>
-              <span className="tb-hide-mobile">Search</span>
-              <kbd className="tb-kbd tb-hide-mobile">⌘K</kbd>
-            </button>
-
-            <button
-              type="button"
-              className="tb-pill tb-icon-pill"
-              onClick={toggleSurface}
-              title={surface === 'paper' ? 'Switch to dark canvas' : 'Switch to warm paper canvas'}
-              aria-label="Toggle canvas theme"
-            >
-              {surface === 'paper' ? '☾' : '☀'}
-            </button>
+            )}
           </div>
 
-          {/* Active Sub-View Content */}
-          <Suspense
-            fallback={
-              <div
-                style={{
-                  flex: 1,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontFamily: "'Newsreader', Georgia, serif",
-                  fontSize: 17,
-                  opacity: 0.72,
-                }}
+          {/* Right Cluster: 5-Section Navigation (Tree · Artifacts · Timeline · Places · Summary) */}
+          <nav
+            className={`tree-tb-nav is-${surface}`}
+            aria-label="Archive sections"
+          >
+            {DOCK_ITEMS.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className={`tb-dock-tab ${activeTab === item.id ? 'is-active' : ''}`}
+                onClick={() => setActiveTab(item.id)}
               >
-                Opening archive view…
-              </div>
-            }
-          >
-            {activeTab === 'artifacts' && (
-              <WarmArtifactsView
-                surface={surface}
-                mode={artifactsMode}
-                onSelectPerson={openPersonCard}
-                onOpenDoc={setLightboxDocId}
-              />
-            )}
-
-            {activeTab === 'timeline' && (
-              <WarmTimelineView
-                surface={surface}
-                lens={timelineLens}
-                liveAvatarByPersonId={liveAvatarByPersonId}
-                onSelectPerson={openPersonCard}
-                onOpenDoc={setLightboxDocId}
-              />
-            )}
-
-            {activeTab === 'places' && (
-              <WarmPlacesAtlasView
-                surface={surface}
-                liveAvatarByPersonId={liveAvatarByPersonId}
-                onSelectPerson={openPersonCard}
-                onOpenDoc={setLightboxDocId}
-              />
-            )}
-
-            {activeTab === 'summary' && (
-              <CohesiveSummaryView
-                surface={surface}
-                initialLang={initialLangParam}
-                onSelectPerson={openPersonCard}
-                onOpenDoc={setLightboxDocId}
-              />
-            )}
-          </Suspense>
+                {item.label}
+              </button>
+            ))}
+          </nav>
         </div>
-      )}
+      </header>
 
       {/* =================================================================== */}
-      {/* FLOATING BOTTOM-LEFT 5-TAB DOCK: Tree · Artifacts · Timeline · Places · Summary */}
+      {/* FULL-BLEED CANVAS STAGE BELOW UNIFIED TOP BAR                       */}
       {/* =================================================================== */}
-      <nav
-        className={`tb-bottom-dock is-${surface}`}
-        aria-label="Archive sections"
-      >
-        {DOCK_ITEMS.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            className={`tb-dock-tab ${activeTab === item.id ? 'is-active' : ''}`}
-            onClick={() => setActiveTab(item.id)}
-          >
-            {item.label}
-          </button>
-        ))}
-      </nav>
+      <div className="tree-canvas-stage">
+        {activeTab === 'tree' ? (
+          <FanChartExplorer
+            egoPersonId={egoPersonId}
+            loggedInName={me?.display_name}
+            liveAvatarByPersonId={liveAvatarByPersonId}
+            surface={surface}
+            onToggleSurface={toggleSurface}
+            onChangeEgoPerson={handleChangeEgo}
+            onOpenPersonCard={openPersonCard}
+            onOpenSearch={() => setSearchOpen(true)}
+          />
+        ) : (
+          <div className={`tb-tree-shell is-${surface}`}>
+            {/* Compact Lens Filter Pill on Timeline Only */}
+            {activeTab === 'timeline' && (
+              <div className="utv-float-tc">
+                <div className={`utv-seg-pill is-${surface}`}>
+                  <button
+                    type="button"
+                    className={`tb-dock-tab ${timelineLens === 'all' ? 'is-active' : ''}`}
+                    onClick={() => setTimelineLens('all')}
+                  >
+                    All<span className="tb-hide-mobile"> History</span>
+                  </button>
+                  <button
+                    type="button"
+                    className={`tb-dock-tab ${timelineLens === 'wars' ? 'is-active' : ''}`}
+                    onClick={() => setTimelineLens('wars')}
+                  >
+                    <span className="tb-hide-mobile">Our </span>Soldiers
+                  </button>
+                  <button
+                    type="button"
+                    className={`tb-dock-tab ${timelineLens === 'crossed' ? 'is-active' : ''}`}
+                    onClick={() => setTimelineLens('crossed')}
+                  >
+                    Crossed Paths
+                  </button>
+                  <button
+                    type="button"
+                    className={`tb-dock-tab ${timelineLens === 'crises' ? 'is-active' : ''}`}
+                    onClick={() => setTimelineLens('crises')}
+                  >
+                    <span className="tb-hide-mobile">Famines &amp; </span>Voyages
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Active Sub-View Content */}
+            <Suspense
+              fallback={
+                <div
+                  style={{
+                    flex: 1,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontFamily: "'Newsreader', Georgia, serif",
+                    fontSize: 17,
+                    opacity: 0.72,
+                  }}
+                >
+                  Opening archive view…
+                </div>
+              }
+            >
+              {activeTab === 'artifacts' && (
+                <WarmArtifactsView
+                  surface={surface}
+                  mode={artifactsMode}
+                  onSelectPerson={openPersonCard}
+                  onOpenDoc={setLightboxDocId}
+                />
+              )}
+
+              {activeTab === 'timeline' && (
+                <WarmTimelineView
+                  surface={surface}
+                  lens={timelineLens}
+                  liveAvatarByPersonId={liveAvatarByPersonId}
+                  onSelectPerson={openPersonCard}
+                  onOpenDoc={setLightboxDocId}
+                />
+              )}
+
+              {activeTab === 'places' && (
+                <WarmPlacesAtlasView
+                  surface={surface}
+                  liveAvatarByPersonId={liveAvatarByPersonId}
+                  onSelectPerson={openPersonCard}
+                  onOpenDoc={setLightboxDocId}
+                />
+              )}
+
+              {activeTab === 'summary' && (
+                <CohesiveSummaryView
+                  surface={surface}
+                  initialLang={initialLangParam}
+                  onSelectPerson={openPersonCard}
+                  onOpenDoc={setLightboxDocId}
+                />
+              )}
+            </Suspense>
+          </div>
+        )}
+      </div>
 
       {/* Spotlight Command Search (⌘K / Ctrl+K) */}
       <CommandSearchModal
