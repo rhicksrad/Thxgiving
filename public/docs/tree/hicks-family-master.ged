@@ -8640,6 +8640,7 @@
 1 NOTE Generation 13 · 10th-Great-Grandfather · First Physician & Vice-Director of New Netherland (1595–1670)
 2 CONT Full Display Name: Dr. Johannes Mousnier de la Montagne
 2 CONT Confidence Score: 100% · Evidence Grade: Established
+2 CONT Black Mark (Documented Slaveholder): Official Dutch colonial correspondence during the Esopus Wars (E. B. O’Callaghan, Documents Relative to the Colonial History of the State of New-York; James Riker, Revised History of Harlem) explicitly records an enslaved African 
 2 CONT Biography: French Huguenot physician born at Saintes in 1595 who enrolled at the University of Leiden in November 1619 — walking the exact cobblestones beside the Pieterskerk as William Bradford and Pastor John Robinson in the months before the M
 1 FAMS @F256@
 1 SOUR @S416@
@@ -13120,15 +13121,15 @@
 2 DATE 20 SEP 1683
 2 PLAC Middletown Twp., Bucks Co., Pa.
 1 DEAT
-2 DATE 1756
+2 DATE SEP 1756
 2 PLAC Solebury Twp., Bucks Co., Pa.
 1 RESI
-2 PLAC Middletown Twp. -> Solebury Twp. (Buckingham MM), Bucks Co., Pa.
-1 OCCU Bucks County Quaker Leader & Provincial Assemblyman
-1 NOTE Generation 11 · 8th-Great-Grandfather · Pennsylvania Colonial Assemblyman & Solebury Quaker (1683–1756)
+2 PLAC Middletown Twp., Bucks Co., Pa. -> Solebury Twp. (Buckingham MM), Bucks Co., Pa.
+1 OCCU Colonial Bucks County Quaker Freeholder & Buckingham Monthly Meeting Pillar
+1 NOTE Generation 11 · 8th-Great-Grandfather · Solebury & Buckingham Friends Quaker Patriarch (1683–1756)
 2 CONT Full Display Name: Henry Paxson
-2 CONT Confidence Score: 93% · Evidence Grade: Provisional
-2 CONT Biography: Born Sept. 20, 1683 in Bucks County just thirteen months after his parents stepped off the Quaker ship *Amity* — named in memory of two infant brothers named Henry who had died in England and at sea. Married Ann Plumley in 1707 and bec
+2 CONT Confidence Score: 94% · Evidence Grade: Provisional
+2 CONT Biography: Born Sept. 20, 1683 along Neshaminy Creek in Middletown Township, Bucks County, Pennsylvania, just thirteen months after his parents James Paxson Jr. and Jane Gurden stepped off William Penn’s Quaker fleet ship *Amity* — and named in m
 1 FAMC @F343@
 1 FAMS @F341@
 1 SOUR @S627@
@@ -13379,7 +13380,8 @@
 1 NOTE Generation 11 · 8th-Great-Grandfather · Piscataway Parish Planter (c. 1701–aft. 1754)
 2 CONT Full Display Name: Thomas Lanham
 2 CONT Confidence Score: 85% · Evidence Grade: Provisional
-2 CONT Biography: Born around 1701 in newly erected Prince George’s County, Maryland, he cultivated tobacco along Piscataway Creek on the Potomac tidewater and appears with wife Sarah in St. John’s Parish registers at the May 1726 birth of son Stephen L
+2 CONT Black Mark (Documented Slaveholder): Prince George’s County, Maryland Land & Marriage Contract Records (April 20, 1751): following his 1728–1739 cultivation and 1,200-pound-tobacco sale of the 100-acre 'Sandy Thicket' plantation tract, planter Thomas Lanham executed 
+2 CONT Biography: Born around 1701 in newly erected Prince George’s County, Maryland, he cultivated tobacco on the 100-acre 'Sandy Thicket' tract along Piscataway Creek on the Potomac tidewater, appears with first wife Sarah in St. John’s Parish registe
 1 FAMC @F348@
 1 FAMS @F347@
 1 SOUR @S639@
@@ -17346,7 +17348,7 @@
 0 @S626@ SOUR
 1 TITL Lancashire Parish & Marsden Quaker Reconstructions (Vipont / Hartley Family).
 0 @S627@ SOUR
-1 TITL Middletown Monthly Meeting Birth & Marriage Registers, Bucks Co., Pa. (b. Sept. 20, 1683; m. 1706/07); Buckingham Monthly Meeting Minutes & Bucks Co. Wills (1756).
+1 TITL Middletown Monthly Meeting Birth & Marriage Registers, Bucks Co., Pa. (b. Sept. 20, 1683; m. 1707); Buckingham Monthly Meeting Minutes; Bucks Co., Pa. Will of Henry Paxson of Solebury (written March 20, 1752; proved Sept. 18, 1756).
 0 @S628@ SOUR
 1 TITL Middletown & Buckingham Monthly Meeting Quaker Registers, Bucks Co., Pa. (b. Nov. 1688; m. 1706/07; d. Feb. 10, 1728).
 0 @S629@ SOUR
@@ -17370,7 +17372,7 @@
 0 @S638@ SOUR
 1 TITL King George’s (St. John’s Piscataway) Parish Birth Registers, Prince George’s Co., Md. (1750s–1760s children of Stephen & Leah Lanham).
 0 @S639@ SOUR
-1 TITL King George’s (St. John’s Piscataway) Parish Register, Prince George’s Co., Md. (May 28, 1726 birth of son Stephen Lanham to Thomas & Sarah Lanham); Paul M. Lanham, The Lanhams of Maryland.
+1 TITL King George’s (St. John’s Piscataway) Parish Register, Prince George’s Co., Md. (May 28, 1726 birth of son Stephen Lanham); Prince George’s Co. Land Records (1728/1739 'Sandy Thicket' & April 20, 1751 Marriage Contract); Paul M. Lanham, The
 0 @S640@ SOUR
 1 TITL King George’s (St. John’s Piscataway) Parish Register, Prince George’s Co., Md. (1726).
 0 @S641@ SOUR

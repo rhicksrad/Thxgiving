@@ -17,6 +17,8 @@ import {
   getSurnameHex,
 } from '../data/familySurnameColors'
 import {
+  getSlaveholdingCitation,
+  isDocumentedSlaveholder,
   LINEAGE_PATHWAYS,
   PEOPLE,
   PEOPLE_MAP,
@@ -61,6 +63,10 @@ interface FanWedge {
   labelText: string
   surname: string
   isProv: boolean
+  isSlaveholder: boolean
+  blackMarkX: number
+  blackMarkY: number
+  blackMarkR: number
   dottedWidth: number
   dottedDash: string
 }
@@ -254,6 +260,8 @@ export function FanChartExplorer({
   const [egoMenuOpen, setEgoMenuOpen] = useState(false)
   const [kinMenuOpen, setKinMenuOpen] = useState(false)
   const [surnameMenuOpen, setSurnameMenuOpen] = useState(false)
+  const [slaveholderMenuOpen, setSlaveholderMenuOpen] = useState(false)
+  const [focusSlaveholders, setFocusSlaveholders] = useState<boolean>(false)
   const [focusSurname, setFocusSurname] = useState<string | null>(null)
   const [genMenuOpen, setGenMenuOpen] = useState(false)
   const [styleMenuOpen, setStyleMenuOpen] = useState(false)
@@ -327,7 +335,11 @@ export function FanChartExplorer({
       const arcSpanSvg = (effectiveSpanDeg * Math.PI * midR) / 180
       const ringDepth = r1 - r0
       const firstNameOnly = getPersonFirstName(p)
-      const labelText = isProv ? `${firstNameOnly} ?` : firstNameOnly
+      const isSlaveholder = isDocumentedSlaveholder(p)
+      const baseLabel = isProv ? `${firstNameOnly} ?` : firstNameOnly
+      const labelText = isSlaveholder ? `● ${baseLabel}` : baseLabel
+      const [blackMarkX, blackMarkY] = polarToCartesian(r1 - Math.min(5.2, ringDepth * 0.2), midDeg)
+      const blackMarkR = gen <= 8 ? 3.4 : gen <= 13 ? 2.7 : 2.2
       const computedFontSize =
         gen === 1
           ? 13.5
@@ -366,6 +378,10 @@ export function FanChartExplorer({
         labelText,
         surname: getPersonSurname(p),
         isProv,
+        isSlaveholder,
+        blackMarkX,
+        blackMarkY,
+        blackMarkR,
         dottedWidth: gen <= 8 ? 0.95 : gen <= 13 ? 0.72 : 0.52,
         dottedDash: gen <= 8 ? '2.1 1.9' : gen <= 13 ? '1.6 1.5' : '1.15 1.15',
       })
@@ -1018,14 +1034,17 @@ export function FanChartExplorer({
             <g transform={`translate(${pan.x.toFixed(2)}, ${pan.y.toFixed(2)}) scale(${zoom.toFixed(4)})`}>
               {/* Radial Ancestor Wedges (Precomputed Static SVG Geometry for 120fps Pan/Zoom/Hover) */}
               {wedges.map((w) => {
-                const { surname: wSurname, isProv } = w
+                const { surname: wSurname, isProv, isSlaveholder } = w
                 const matchesSurnameFilter = !focusSurname || wSurname === focusSurname
+                const matchesSlaveholderFilter = !focusSlaveholders || isSlaveholder
                 const isHighlighted =
                   hoveredWedge?.key === w.key ||
                   hoveredChainSet.has(w.person.id) ||
-                  (Boolean(focusSurname) && wSurname === focusSurname)
+                  (Boolean(focusSurname) && wSurname === focusSurname) ||
+                  (focusSlaveholders && isSlaveholder)
                 const isDimmed =
                   (Boolean(focusSurname) && !matchesSurnameFilter) ||
+                  (focusSlaveholders && !matchesSlaveholderFilter) ||
                   (Boolean(hoveredWedge) && !isHighlighted)
 
                 const fill = getPersonSurnameColor(
@@ -1070,9 +1089,20 @@ export function FanChartExplorer({
                       d={w.wedgePathD}
                       fill={fill}
                       fillOpacity={isProv ? 0.82 : 1}
-                      stroke={strokeBg}
-                      strokeWidth={w.gen <= 4 ? 1.4 : w.gen <= 8 ? 0.85 : 0.42}
+                      stroke={isSlaveholder ? '#0E0D0C' : strokeBg}
+                      strokeWidth={isSlaveholder ? (w.gen <= 11 ? 1.85 : 1.35) : w.gen <= 4 ? 1.4 : w.gen <= 8 ? 0.85 : 0.42}
                     />
+                    {isSlaveholder && (
+                      <circle
+                        cx={w.blackMarkX}
+                        cy={w.blackMarkY}
+                        r={w.blackMarkR}
+                        fill="#0E0D0C"
+                        stroke="#FAF8F3"
+                        strokeWidth={0.85}
+                        style={{ pointerEvents: 'none' }}
+                      />
+                    )}
                     {w.dottedPathD && (
                       <path
                         d={w.dottedPathD}
@@ -1198,6 +1228,12 @@ export function FanChartExplorer({
                   </span>
                 </div>
               )}
+              {isDocumentedSlaveholder(hoveredWedge.person) && (
+                <div className="tb-hover-blackmark-banner">
+                  <span className="tb-blackmark-dot" />
+                  <span>Black Mark · Documented Slaveholder in Primary Records</span>
+                </div>
+              )}
               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                 <img
                   src={resolveAvatar(hoveredWedge.person)}
@@ -1300,6 +1336,11 @@ export function FanChartExplorer({
                                 ? {p.confidenceScore ?? 82}%
                               </span>
                             )}
+                            {isDocumentedSlaveholder(p) && (
+                              <span className="tb-blackmark-pill" title={getSlaveholdingCitation(p) ?? undefined}>
+                                ● Slaveholder
+                              </span>
+                            )}
                           </div>
                           <div className="tb-tile-years">
                             {p.years} · {getRelationshipToEgo(egoPerson.id, p.id)}
@@ -1382,6 +1423,11 @@ export function FanChartExplorer({
                         {getPersonFirstName(person)}{' '}
                         <span style={{ opacity: 0.65, fontWeight: 500 }}>{surname}</span>
                         {isProv ? ' ?' : ''}
+                        {isDocumentedSlaveholder(person) && (
+                          <span className="tb-blackmark-pill" style={{ marginLeft: 5 }}>
+                            ●
+                          </span>
+                        )}
                       </span>
                     </span>
                     <div className="tb-life-track">
@@ -1470,6 +1516,9 @@ export function FanChartExplorer({
                             ? {p.confidenceScore ?? 82}% Provisional
                           </span>
                         )}
+                        {isDocumentedSlaveholder(p) && (
+                          <span className="tb-blackmark-pill">● Documented Slaveholder</span>
+                        )}
                       </div>
                       <div className="tb-tile-years" style={{ color }}>
                         Gen {p.gen} · {getRelationshipToEgo(egoPerson.id, p.id)}
@@ -1514,9 +1563,80 @@ export function FanChartExplorer({
           <div style={{ position: 'relative' }}>
             <button
               type="button"
+              className={`tb-pill tb-blackmark-hud-pill ${focusSlaveholders ? 'is-active' : ''}`}
+              onClick={() => {
+                setSlaveholderMenuOpen((o) => !o)
+                setSurnameMenuOpen(false)
+                setGenMenuOpen(false)
+                setStyleMenuOpen(false)
+              }}
+              title="Inspect ancestors with verified primary-record slaveholding (marked with ● Black Mark)"
+            >
+              <span className="tb-blackmark-dot" />
+              <span>
+                <span className="tb-hide-mobile">
+                  {wedges.filter((w) => w.isSlaveholder).length} Black Marks
+                </span>
+                <span className="tb-show-mobile-inline">
+                  {wedges.filter((w) => w.isSlaveholder).length}
+                </span>
+              </span>
+              <span className="tb-caret">▾</span>
+            </button>
+            {slaveholderMenuOpen && (
+              <div className="tb-popover tb-up-popover" style={{ width: 292 }}>
+                <div className="tb-popover-kicker">
+                  ● Black Mark · Verified Slaveholders
+                </div>
+                <div className="tb-ego-list">
+                  <button
+                    type="button"
+                    className={`tb-pop-item ${focusSlaveholders ? 'is-active' : ''}`}
+                    onClick={() => {
+                      setFocusSlaveholders((v) => !v)
+                      setSlaveholderMenuOpen(false)
+                    }}
+                  >
+                    <span className="tb-blackmark-dot" />
+                    <span>
+                      {focusSlaveholders
+                        ? 'Clear Black Mark spotlight on fan'
+                        : 'Spotlight Black Marks on fan chart'}
+                    </span>
+                  </button>
+                  {PEOPLE.filter((p) => isDocumentedSlaveholder(p)).map((p) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      className="tb-pop-item"
+                      onClick={() => {
+                        setSlaveholderMenuOpen(false)
+                        onOpenPersonCard(p.id)
+                      }}
+                    >
+                      <span className="tb-blackmark-dot" />
+                      <div style={{ flex: 1, textAlign: 'left', minWidth: 0 }}>
+                        <div style={{ fontWeight: 700, fontSize: 12.5 }}>{p.name}</div>
+                        <div style={{ fontSize: 10.5, opacity: 0.72 }}>
+                          Gen {p.gen} · {p.years} · {p.places.split('->').pop()?.trim()}
+                        </div>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {chartStyle === 'fan' && (
+          <div style={{ position: 'relative' }}>
+            <button
+              type="button"
               className="tb-pill"
               onClick={() => {
                 setSurnameMenuOpen((o) => !o)
+                setSlaveholderMenuOpen(false)
                 setGenMenuOpen(false)
                 setStyleMenuOpen(false)
               }}
@@ -1844,6 +1964,11 @@ export function CommandSearchModal({
                   <div style={{ minWidth: 0, textAlign: 'left' }}>
                     <div style={{ fontWeight: 600, color: '#F3F0E8', fontSize: 13.5 }}>
                       {p.name} <span style={{ opacity: 0.65, fontWeight: 400 }}>({p.years})</span>
+                      {isDocumentedSlaveholder(p) && (
+                        <span className="tb-blackmark-pill is-on-dark" style={{ marginLeft: 6 }}>
+                          ● Slaveholder
+                        </span>
+                      )}
                     </div>
                     <div style={{ fontSize: 11.5, color: '#A59F95' }}>
                       {getRelationshipToEgo(egoPersonId, p.id)} · {p.places}

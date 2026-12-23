@@ -70,6 +70,13 @@ export interface CameraDirectorKeyframe {
   regionTitle: string
 }
 
+export interface GeoEnvelopeBox {
+  south: number
+  west: number
+  north: number
+  east: number
+}
+
 export interface PopulationWaveSample {
   year: number
   alive: number
@@ -2049,6 +2056,134 @@ export function getDirectorCameraForYear(year: number): CameraDirectorKeyframe {
   }
 
   return current
+}
+
+const ENVELOPE_MIN_YEAR = 1550
+const ENVELOPE_MAX_YEAR = 2026
+
+let _cachedSmoothedEnvelopes: GeoEnvelopeBox[] | null = null
+let _cachedEnvelopeTracksLen = -1
+
+function buildSmoothedLivingEnvelopes(tracks: PersonPortraitTrack[]): GeoEnvelopeBox[] {
+  const span = ENVELOPE_MAX_YEAR - ENVELOPE_MIN_YEAR + 1
+  const raw: GeoEnvelopeBox[] = new Array<GeoEnvelopeBox>(span)
+
+  // Default fallback envelope (Old-World parishes) for any pre-birth edge year
+  let carry: GeoEnvelopeBox = {
+    south: 48.5,
+    west: -8.2,
+    north: 54.8,
+    east: 9.0,
+  }
+
+  for (let i = 0; i < span; i++) {
+    const yr = ENVELOPE_MIN_YEAR + i
+    let minLat = Infinity
+    let maxLat = -Infinity
+    let minLng = Infinity
+    let maxLng = -Infinity
+    let count = 0
+
+    for (const tr of tracks) {
+      if (yr < tr.birthYear) continue
+      if (!tr.isLiving && yr >= tr.deathYear) continue
+      const snap = evaluateTrackAtYear(tr, yr)
+      if (!snap || snap.state === 'died') continue
+      // Exclude off-theater WWII Western Pacific points (shown in Pacific PiP inset)
+      if (snap.lng < -105.5 || snap.lng > 20.5 || snap.lat < 21.5 || snap.lat > 59.8) {
+        continue
+      }
+      if (snap.lat < minLat) minLat = snap.lat
+      if (snap.lat > maxLat) maxLat = snap.lat
+      if (snap.lng < minLng) minLng = snap.lng
+      if (snap.lng > maxLng) maxLng = snap.lng
+      count++
+    }
+
+    if (count > 0) {
+      const spanLat = Math.max(2.6, maxLat - minLat)
+      const spanLng = Math.max(5.2, maxLng - minLng)
+      const latPad = Math.max(2.4, spanLat * 0.21)
+      const lngPad = Math.max(4.4, spanLng * 0.18)
+
+      carry = {
+        south: Math.max(23.0, minLat - latPad),
+        north: Math.min(58.4, maxLat + latPad),
+        west: Math.max(-104.5, minLng - lngPad),
+        east: Math.min(17.8, maxLng + lngPad),
+      }
+    }
+    raw[i] = carry
+  }
+
+  // Gaussian temporal filter (sigma = 7.5 years, window +-18 years) so expansions (e.g. 1620
+  // Atlantic voyages) and contractions (e.g. 1876 when 100% of living relatives are in North America)
+  // glide slowly and organically without sudden jumps.
+  const SIGMA = 7.5
+  const RADIUS = 18
+  const weights: number[] = []
+  for (let k = -RADIUS; k <= RADIUS; k++) {
+    weights.push(Math.exp(-(k * k) / (2 * SIGMA * SIGMA)))
+  }
+
+  const smoothed: GeoEnvelopeBox[] = new Array<GeoEnvelopeBox>(span)
+  for (let i = 0; i < span; i++) {
+    let wSum = 0
+    let sSum = 0
+    let wLngSum = 0
+    let nSum = 0
+    let eLngSum = 0
+
+    for (let k = -RADIUS; k <= RADIUS; k++) {
+      const idx = Math.max(0, Math.min(span - 1, i + k))
+      const w = weights[k + RADIUS]
+      const box = raw[idx]
+      wSum += w
+      sSum += box.south * w
+      wLngSum += box.west * w
+      nSum += box.north * w
+      eLngSum += box.east * w
+    }
+
+    smoothed[i] = {
+      south: sSum / wSum,
+      west: wLngSum / wSum,
+      north: nSum / wSum,
+      east: eLngSum / wSum,
+    }
+  }
+
+  return smoothed
+}
+
+/**
+ * Compute the continuous, Gaussian-smoothed geographic bounding box framing all living
+ * Euro-American relatives at sub-year `year` (1550–2026).
+ */
+export function getAutoFramingBoundsForYear(
+  tracks: PersonPortraitTrack[],
+  year: number
+): GeoEnvelopeBox {
+  if (!_cachedSmoothedEnvelopes || _cachedEnvelopeTracksLen !== tracks.length) {
+    _cachedSmoothedEnvelopes = buildSmoothedLivingEnvelopes(tracks)
+    _cachedEnvelopeTracksLen = tracks.length
+  }
+
+  const envelopes = _cachedSmoothedEnvelopes
+  const clamped = Math.max(ENVELOPE_MIN_YEAR, Math.min(ENVELOPE_MAX_YEAR, year))
+  const fIdx = clamped - ENVELOPE_MIN_YEAR
+  const i0 = Math.max(0, Math.min(envelopes.length - 1, Math.floor(fIdx)))
+  const i1 = Math.max(0, Math.min(envelopes.length - 1, i0 + 1))
+  const t = fIdx - i0
+
+  const b0 = envelopes[i0]
+  const b1 = envelopes[i1]
+  return {
+    south: b0.south + (b1.south - b0.south) * t,
+    west: b0.west + (b1.west - b0.west) * t,
+    north: b0.north + (b1.north - b0.north) * t,
+    east: b0.east + (b1.east - b0.east) * t,
+  }
 }
 
 /**

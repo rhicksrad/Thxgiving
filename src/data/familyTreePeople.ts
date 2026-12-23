@@ -20,6 +20,7 @@ export type AncestorBadge =
   | 'MOHAWK PIONEER'
   | 'PURDUE / LAFAYETTE'
   | 'MIZZOU / KC'
+  | 'DOCUMENTED SLAVEHOLDER'
 
 export interface PersonNode {
   id: string
@@ -33,6 +34,7 @@ export interface PersonNode {
   role?: string
   branch: BranchKey
   badges?: AncestorBadge[]
+  slaveholdingRecord?: string
   fatherId?: string
   motherId?: string
   spouseIds?: string[]
@@ -55,6 +57,28 @@ export interface LineagePathway {
   category: 'mayflower' | 'colonial' | 'brickwall'
   summary: string
   chainIds: string[]
+}
+
+export const DOCUMENTED_SLAVEHOLDER_IDS: ReadonlySet<string> = new Set([
+  'dr-johannes-delamontagne',
+  'thomas-lanham-piscataway',
+])
+
+export function isDocumentedSlaveholder(person: PersonNode | null | undefined): boolean {
+  if (!person) return false
+  return (
+    DOCUMENTED_SLAVEHOLDER_IDS.has(person.id) ||
+    Boolean(person.slaveholdingRecord) ||
+    Boolean(person.badges?.includes('DOCUMENTED SLAVEHOLDER'))
+  )
+}
+
+export function getSlaveholdingCitation(person: PersonNode | null | undefined): string | null {
+  if (!person || !isDocumentedSlaveholder(person)) return null
+  return (
+    person.slaveholdingRecord ??
+    'Documented slaveholder in verified colonial primary court, dispatch, or probate records.'
+  )
 }
 
 export const PEOPLE: PersonNode[] = [
@@ -20020,6 +20044,10 @@ export const PEOPLE: PersonNode[] = [
     "places": "Saintes, France -> University of Leiden (1619) -> Guiana -> New Amsterdam & Vredendahl (Harlem, 1637) -> Fort Orange (Albany, 1656–64)",
     "role": "University of Leiden Physician · First Councilor of New Netherland & Vice-Director at Fort Orange",
     "branch": "teeple",
+    "badges": [
+      "DOCUMENTED SLAVEHOLDER"
+    ],
+    "slaveholdingRecord": "Official Dutch colonial correspondence during the Esopus Wars (E. B. O’Callaghan, Documents Relative to the Colonial History of the State of New-York; James Riker, Revised History of Harlem) explicitly records an enslaved African man held by him as courier: “a letter was handed to us by the negro of Mr. La Montagne, whom his honor had expressly dispatched to us,” alongside forced plantation labor clearing his 200-acre Vredendahl tobacco bouwerie in New Harlem (1637).",
     "spouseIds": [
       "rachel-de-forest"
     ],
@@ -20040,6 +20068,11 @@ export const PEOPLE: PersonNode[] = [
         "grade": "Established",
         "claim": "Served as Manhattan’s first university-educated physician, proprietor of the 200-acre Vredendahl plantation in Harlem/Central Park, sole Supreme Councilor under Director Willem Kieft (1638–47), member of Peter Stuyvesant’s Council, and Vice-Director of Fort Orange (Albany, 1656–1664).",
         "citation": "O’Callaghan, Documents Relative to the Colonial History of New York; Riker, Revised History of Harlem, pp. 571–75."
+      },
+      {
+        "grade": "Established",
+        "claim": "Black Mark · Documented Slaveholder: Held at least one enslaved African man documented verbatim in official Dutch Esopus War dispatches ('a letter was handed to us by the negro of Mr. La Montagne, whom his honor had expressly dispatched to us') and relied on enslaved labor on his 1637 Vredendahl tobacco bouwerie in upper Manhattan.",
+        "citation": "O’Callaghan, Documents Relative to the Colonial History of the State of New-York; Riker, Revised History of Harlem."
       }
     ],
     "bio": "French Huguenot physician born at Saintes in 1595 who enrolled at the University of Leiden in November 1619 — walking the exact cobblestones beside the Pieterskerk as William Bradford and Pastor John Robinson in the months before the Mayflower sailed. Married Walloon pioneer Jessé de Forest’s daughter Rachel in Leiden in 1626, landed at New Amsterdam in March 1637 aboard the Rensselaerswyck, farmed Vredendahl (modern Harlem and northern Central Park), and governed New Netherland for twenty-six years as First Councilor at Manhattan and Vice-Director at Fort Orange (Albany).",
@@ -27300,12 +27333,12 @@ export const PEOPLE: PersonNode[] = [
     "id": "henry-paxson-solebury",
     "name": "Henry Paxson",
     "gen": 11,
-    "genTitle": "Generation 11 · 8th-Great-Grandfather · Pennsylvania Colonial Assemblyman & Solebury Quaker",
+    "genTitle": "Generation 11 · 8th-Great-Grandfather · Solebury & Buckingham Friends Quaker Patriarch",
     "years": "1683–1756",
     "birth": "Sept. 20, 1683 · Middletown Twp., Bucks Co., Pa.",
-    "death": "1756 · Solebury Twp., Bucks Co., Pa.",
-    "places": "Middletown Twp. -> Solebury Twp. (Buckingham MM), Bucks Co., Pa.",
-    "role": "Bucks County Quaker Leader & Provincial Assemblyman",
+    "death": "Sept. 1756 · Solebury Twp., Bucks Co., Pa. (Will proved Sept. 18, 1756)",
+    "places": "Middletown Twp., Bucks Co., Pa. -> Solebury Twp. (Buckingham MM), Bucks Co., Pa.",
+    "role": "Colonial Bucks County Quaker Freeholder & Buckingham Monthly Meeting Pillar",
     "branch": "holt",
     "fatherId": "james-paxson-amity-1682",
     "motherId": "jane-gurden-paxson",
@@ -27313,19 +27346,25 @@ export const PEOPLE: PersonNode[] = [
       "ann-plumley-paxson"
     ],
     "spouseNames": [
-      "Ann Plumley (m. March 1706/07, Middletown MM, Bucks Co., Pa.)"
+      "1st: Ann Plumley (m. April 1707, Middletown MM, Bucks Co., Pa.; d. Feb. 10, 1728)",
+      "2nd: Mary (Budd) Shinn (m. Feb. 1739/40)"
     ],
-    "confidenceScore": 93,
+    "confidenceScore": 94,
     "evidenceGrade": "Provisional",
-    "primarySource": "Middletown Monthly Meeting Birth & Marriage Registers, Bucks Co., Pa. (b. Sept. 20, 1683; m. 1706/07); Buckingham Monthly Meeting Minutes & Bucks Co. Wills (1756).",
+    "primarySource": "Middletown Monthly Meeting Birth & Marriage Registers, Bucks Co., Pa. (b. Sept. 20, 1683; m. 1707); Buckingham Monthly Meeting Minutes; Bucks Co., Pa. Will of Henry Paxson of Solebury (written March 20, 1752; proved Sept. 18, 1756).",
     "researchClaims": [
       {
         "grade": "Provisional",
-        "claim": "First American-born child of 1682 Amity passengers James Paxson and Jane Gurden (born Sept. 20, 1683 in Middletown MM, Bucks County); married Ann Plumley in March 1706/07, settled in Solebury Township, and fathered twelve children recorded in Buckingham MM registers including Elizabeth (Paxson) Hartley (b. June 11, 1709).",
-        "citation": "Middletown & Buckingham Monthly Meeting Registers, Bucks Co., Pa."
+        "claim": "First American-born child of 1682 Amity passengers James Paxson Jr. and Jane Gurden (born Sept. 20, 1683 in Middletown MM, Bucks Co., Pa., and distinct from his elder uncle Assemblyman Henry Paxson Sr., 1646–1723); married Ann Plumley in April 1707, acquired large Solebury Township tracts from the Croasdale/Langhorne patents under Buckingham MM, and signed his Solebury will March 20, 1752 (proved Sept. 18, 1756) naming executor son Thomas Paxson and eldest daughter Elizabeth (Paxson) Hartley (with zero enslaved people in his Quaker estate).",
+        "citation": "Middletown & Buckingham Monthly Meeting Registers; Bucks Co. Will of Henry Paxson (1752/1756)."
+      },
+      {
+        "grade": "Established",
+        "claim": "Indirect 6-Generation Bridge Toward Indiana: Henry Paxson never left colonial Bucks County, Pa.; his bloodline reached Indiana six generations later via daughter Elizabeth Paxson Hartley (1709–1786) -> grandson Joseph Hartley Sr. (to Monongalia Co., W.Va.) -> Squire Edward Hartley -> Charlotte Hartley Holt -> Union Capt. Samuel Holt (moved to Selma, Delaware Co., Ind. after the Civil War) -> Elmer Holt -> Paul Jones Holt -> Martha Jane (Holt) Kimbrell of Lafayette.",
+        "citation": "Buckingham MM Registers; Butcher, Upper Monongahela Valley (1912); Delaware & Tippecanoe Co., Ind. Censuses."
       }
     ],
-    "bio": "Born Sept. 20, 1683 in Bucks County just thirteen months after his parents stepped off the Quaker ship *Amity* — named in memory of two infant brothers named Henry who had died in England and at sea. Married Ann Plumley in 1707 and became a pillar of Buckingham Monthly Meeting and colonial Solebury Township.",
+    "bio": "Born Sept. 20, 1683 along Neshaminy Creek in Middletown Township, Bucks County, Pennsylvania, just thirteen months after his parents James Paxson Jr. and Jane Gurden stepped off William Penn’s Quaker fleet ship *Amity* — and named in memory of two infant brothers named Henry who had died in Buckinghamshire (1673) and during the 1682 ocean crossing. Often confused in older county sketches with his elder uncle Provincial Assemblyman Henry Paxson Sr. (1646–1723, who married our 10th-great-grandmother Margery Page Plumley in 1684), this younger Henry Paxson married Margery’s granddaughter Ann Plumley in April 1707, cleared substantial Quaker farmland in Solebury Township under Buckingham Monthly Meeting, wed second widow Mary (Budd) Shinn in 1739/40, and left a detailed March 20, 1752 will (proved Sept. 18, 1756, bequeathing land and legacies with zero enslaved persons) naming eldest daughter Elizabeth (Paxson) Hartley — whose Hartley-Holt descendants carried his Quaker lineage across western Virginia into Delaware County and Lafayette, Indiana, six generations later.",
     "isProvisionalExtension": true
   },
   {
@@ -27631,6 +27670,11 @@ export const PEOPLE: PersonNode[] = [
         "grade": "Provisional",
         "claim": "Born May 28, 1726 in King George’s (Piscataway) Parish, Prince George’s County, Maryland (son of Thomas & Sarah Lanham), served in Capt. Samuel Magruder’s colonial militia company, subscribed the 1778 Maryland Patriot Oath of Fidelity in Montgomery County (Burgess’s List #335), and is documented in Piscataway records and his 1806 will as father of Mary Ann (Lanham) Upton.",
         "citation": "King George’s Parish Register (Maryland State Archives); 1778 Montgomery Co. Oath of Fidelity; 1806 Will."
+      },
+      {
+        "grade": "Lead",
+        "claim": "Archival Audit Note: Although his father Thomas Lanham held enslaved people in 1751 Piscataway records, original microfilm of Stephen Lanham Sr.’s 1783 Montgomery Co. Tax Assessment (MSA S1161-8-2, p. 6) and June 25, 1806 Will (Liber E, f. 336–337) at the Maryland State Archives is still required to confirm whether enslaved persons were listed on his 'Mizpah' estate.",
+        "citation": "Maryland State Archives MSA S1161-8-2, p. 6 & Montgomery Co. Wills Liber E, f. 336–337."
       }
     ],
     "bio": "Tidewater Maryland planter born at Piscataway in May 1726 who served in Capt. Samuel Magruder’s colonial militia, swore the 1778 Patriot Oath of Fidelity during the American Revolution, and farmed his estate 'Mizpah' on the Prince George’s–Montgomery County border until age eighty in 1806.",
@@ -27676,25 +27720,35 @@ export const PEOPLE: PersonNode[] = [
     "places": "St. John’s / Piscataway Parish, Prince George’s Co., Md.",
     "role": "Colonial Prince George’s County Tobacco Planter",
     "branch": "holt",
+    "badges": [
+      "DOCUMENTED SLAVEHOLDER"
+    ],
+    "slaveholdingRecord": "Prince George’s County, Maryland Land & Marriage Contract Records (April 20, 1751): following his 1728–1739 cultivation and 1,200-pound-tobacco sale of the 100-acre 'Sandy Thicket' plantation tract, planter Thomas Lanham executed a recorded April 20, 1751 marriage contract with widow Martha (Clarvoe) Pearson explicitly conveying 'all of his estate, household goods, stock, and slaves.'",
     "fatherId": "john-lanham-immigrant",
     "motherId": "dorothy-shaw-lanham",
     "spouseIds": [
       "sarah-lanham-piscataway"
     ],
     "spouseNames": [
-      "Sarah —"
+      "1st: Sarah — (mother of Stephen Lanham Sr., b. 1726)",
+      "2nd: Martha (Clarvoe) Pearson (marriage contract April 20, 1751, Prince George’s Co., Md.)"
     ],
     "confidenceScore": 85,
     "evidenceGrade": "Provisional",
-    "primarySource": "King George’s (St. John’s Piscataway) Parish Register, Prince George’s Co., Md. (May 28, 1726 birth of son Stephen Lanham to Thomas & Sarah Lanham); Paul M. Lanham, The Lanhams of Maryland.",
+    "primarySource": "King George’s (St. John’s Piscataway) Parish Register, Prince George’s Co., Md. (May 28, 1726 birth of son Stephen Lanham); Prince George’s Co. Land Records (1728/1739 'Sandy Thicket' & April 20, 1751 Marriage Contract); Paul M. Lanham, The Lanhams of Maryland.",
     "researchClaims": [
       {
         "grade": "Provisional",
-        "claim": "Younger son of immigrant planter John Lanham of Piscataway; recorded verbatim with wife Sarah in St. John’s / King George’s Parish registers as father of Stephen Lanham Sr. (born May 28, 1726).",
-        "citation": "King George’s Parish Register, Prince George’s Co., Md.; The Lanhams of Maryland."
+        "claim": "Younger son of immigrant planter John Lanham of 'Oxmantown', Piscataway; patented 100 acres of 'Sandy Thicket' (Nov. 5, 1728; sold March 26, 1739 for 1,200 lbs. tobacco) and recorded verbatim with first wife Sarah in St. John’s / King George’s Parish registers as father of Stephen Lanham Sr. (born May 28, 1726).",
+        "citation": "King George’s Parish Register & Prince George’s Co. Land Records; The Lanhams of Maryland."
+      },
+      {
+        "grade": "Established",
+        "claim": "Black Mark · Documented Slaveholder: In a recorded April 20, 1751 Prince George’s County, Maryland marriage contract with widow Martha (Clarvoe) Pearson, planter Thomas Lanham explicitly conveyed 'all of his estate, household goods, stock, and slaves.'",
+        "citation": "Prince George’s County, Maryland Court & Land Records (April 20, 1751 Marriage Contract)."
       }
     ],
-    "bio": "Born around 1701 in newly erected Prince George’s County, Maryland, he cultivated tobacco along Piscataway Creek on the Potomac tidewater and appears with wife Sarah in St. John’s Parish registers at the May 1726 birth of son Stephen Lanham.",
+    "bio": "Born around 1701 in newly erected Prince George’s County, Maryland, he cultivated tobacco on the 100-acre 'Sandy Thicket' tract along Piscataway Creek on the Potomac tidewater, appears with first wife Sarah in St. John’s Parish registers at the May 1726 birth of son Stephen Lanham, and is documented as a colonial slaveholder in his April 20, 1751 Prince George’s County marriage contract with widow Martha (Clarvoe) Pearson.",
     "isProvisionalExtension": true
   },
   {

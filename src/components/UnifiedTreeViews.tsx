@@ -43,6 +43,8 @@ import {
 import {
   PEOPLE,
   PEOPLE_MAP,
+  getSlaveholdingCitation,
+  isDocumentedSlaveholder,
   type PersonNode,
 } from '../data/familyTreePeople'
 import {
@@ -62,7 +64,7 @@ import {
   buildAllPortraitTracks,
   computeAdaptiveTempoFactor,
   evaluateTrackAtYear,
-  getDirectorCameraForYear,
+  getAutoFramingBoundsForYear,
   getLiveChronicleFeed,
   getTimelapseWaveHistogram,
 } from '../data/familyTimelapseRoutes'
@@ -73,7 +75,6 @@ import {
 } from './PlacesTimelapseOverlay'
 import {
   PlacesTimelapsePlayer,
-  type AtlasTheaterFocus,
 } from './PlacesTimelapsePlayer'
 import {
   PlacesPeriodAtmosphere,
@@ -398,13 +399,21 @@ export function PersonSlideOverDrawer({
           <div
             className="utv-drawer-avatar-ring"
             style={{
-              borderColor: surnameColor,
+              borderColor: isDocumentedSlaveholder(person) ? '#0E0D0C' : surnameColor,
               borderStyle: isProvisionalNode(person) ? 'dotted' : 'solid',
-              borderWidth: isProvisionalNode(person) ? 3 : undefined,
+              borderWidth: isProvisionalNode(person) || isDocumentedSlaveholder(person) ? 3 : undefined,
               position: 'relative',
             }}
           >
             <img src={avatarUrl} alt={person.name} />
+            {isDocumentedSlaveholder(person) && (
+              <span
+                className="utv-avatar-blackmark"
+                title="Black Mark · Primary-Record Documented Slaveholder"
+              >
+                ●
+              </span>
+            )}
             {isProvisionalNode(person) && (
               <span className="utv-avatar-qbadge" title="75–94% Provisional Confidence">
                 ?
@@ -421,6 +430,14 @@ export function PersonSlideOverDrawer({
                 <span className="tb-branch-dot" style={{ background: surnameColor }} />
                 {surname}
               </span>
+              {isDocumentedSlaveholder(person) && (
+                <span
+                  className="tb-blackmark-pill"
+                  title="Primary historical records document enslavement of human beings by this ancestor"
+                >
+                  ● Black Mark · Slaveholder
+                </span>
+              )}
               <span
                 className="utv-surname-pill"
                 style={{ background: gradeStyle.bg, color: gradeStyle.fg }}
@@ -488,6 +505,17 @@ export function PersonSlideOverDrawer({
       <div ref={scrollRef} className="utv-drawer-body">
         {tab === 'story' && (
           <div className="utv-story-flow">
+            {isDocumentedSlaveholder(person) && (
+              <div className="utv-blackmark-callout">
+                <div className="utv-blackmark-callout-head">
+                  <span className="utv-blackmark-circle">●</span>
+                  <strong>Black Mark · Documented Slaveholder (Primary Record Verified)</strong>
+                </div>
+                <p className="utv-blackmark-callout-body">
+                  {getSlaveholdingCitation(person)}
+                </p>
+              </div>
+            )}
             {isProvisionalNode(person) && (
               <div className="utv-provisional-callout">
                 <div className="utv-provisional-callout-head">
@@ -1860,13 +1888,13 @@ const PLACE_HUBS: PlaceHub[] = [
   {
     id: 'hub-pennsylvania',
     label: 'Bucks Co. & Pennsylvania',
-    regionSub: 'Buckingham Quaker MM, Philadelphia & Cumberland Valley, Pa.',
+    regionSub: 'Buckingham Quaker MM, Middletown Twp., Solebury & Philadelphia, Pa.',
     lat: 40.3368,
     lng: -75.0596,
     imageUrl: './docs/tree/shenandoah-ridge-virginia.jpg',
     summary:
-      'Pennsylvania Quaker and German pioneer corridor: Buckingham Monthly Meeting in Solebury, Bucks County (Joseph Hartley Sr. & Elizabeth Wasson) and the Cumberland & Washington County wagon roads west.',
-    keywords: ['solebury', 'buckingham mm', 'bucks co', 'philadelphia', 'cumberland co., pa', 'washington co., pa', 'pennsylvania', ', pa.'],
+      'Pennsylvania Quaker and German pioneer corridor: 1682 Ship Amity settlers James Paxson Jr. & Jane Gurden in Middletown Twp., Solebury farmer Henry Paxson (1683–1756) & Ann Plumley at Buckingham Monthly Meeting, Joseph Hartley Sr. & Elizabeth Paxson/Wasson, and the Cumberland & Washington County wagon roads west.',
+    keywords: ['solebury', 'middletown twp', 'neshaminy', 'lahaska', 'buckingham mm', 'bucks co', 'philadelphia', 'cumberland co., pa', 'washington co., pa', 'pennsylvania', ', pa.'],
   },
   {
     id: 'hub-new-jersey',
@@ -2118,8 +2146,9 @@ export function WarmPlacesAtlasView({
   const topoLayerRef = useRef<L.TileLayer | null>(null)
   const modernBaseLayerRef = useRef<L.TileLayer | null>(null)
   const modernRefLayerRef = useRef<L.TileLayer | null>(null)
-  const lastDirectorFlyTsRef = useRef<number>(0)
-  const lastDirectorRegionRef = useRef<string>('')
+  const playYearRef = useRef<number>(1555)
+  const isPlayingRef = useRef<boolean>(false)
+  const isProgrammaticCameraRef = useRef<boolean>(false)
 
   const [eraFilter, setEraFilter] = useState<'all' | 'pre1700' | '1700_1850' | 'post1850'>('all')
   const [eraMenuOpen, setEraMenuOpen] = useState(false)
@@ -2218,18 +2247,35 @@ export function WarmPlacesAtlasView({
   )
 
   useEffect(() => {
+    playYearRef.current = playYear
+  }, [playYear])
+
+  useEffect(() => {
+    isPlayingRef.current = isPlaying
+  }, [isPlaying])
+
+  useEffect(() => {
     if (!mapElRef.current || mapRef.current) return
     const map = L.map(mapElRef.current, {
       center: [44.5, -43.0],
       zoom: 4,
-      minZoom: 4,
+      minZoom: 2.2,
       maxZoom: 13,
+      zoomSnap: 0,
+      zoomDelta: 0.5,
+      wheelPxPerZoomLevel: 110,
       maxBounds: EURO_AMERICAN_BOUNDS,
       maxBoundsViscosity: 1.0,
       worldCopyJump: false,
       zoomControl: false,
       attributionControl: false,
     })
+
+    const updateDynamicMinZoom = () => {
+      const corridorMinZ = Math.max(2.2, map.getBoundsZoom(EURO_AMERICAN_BOUNDS, false))
+      map.setMinZoom(corridorMinZ)
+    }
+    updateDynamicMinZoom()
 
     const baseUrl =
       surface === 'dark'
@@ -2263,22 +2309,39 @@ export function WarmPlacesAtlasView({
     modernRefLayerRef.current = modernRef
 
     markersRef.current = L.layerGroup().addTo(map)
-    map.fitBounds(TRANSATLANTIC_FIT_BOUNDS, { padding: [26, 26], maxZoom: 5, animate: false })
+    map.fitBounds(TRANSATLANTIC_FIT_BOUNDS, { padding: [26, 26], maxZoom: 5.2, animate: false })
     const syncOverlay = () => {
       setZoomLevel(map.getZoom())
       setZoomPct(Math.round((map.getZoom() / 8) * 100))
       setMapProjTick((t) => t + 1)
     }
-    const onUserDragStart = () => {
+    const onResize = () => {
+      updateDynamicMinZoom()
+      syncOverlay()
+    }
+    const onUserManualCamera = () => {
+      if (!isProgrammaticCameraRef.current) {
+        setFollowCamera(false)
+      }
+    }
+    const el = mapElRef.current
+    const onWheelOrPinch = (ev: WheelEvent | TouchEvent) => {
+      if ('touches' in ev && ev.touches.length < 2) return
       setFollowCamera(false)
     }
-    map.on('zoomend move zoom viewreset resize', syncOverlay)
-    map.on('dragstart', onUserDragStart)
+    el.addEventListener('wheel', onWheelOrPinch, { passive: true })
+    el.addEventListener('touchstart', onWheelOrPinch, { passive: true })
+    map.on('zoomend move zoom viewreset', syncOverlay)
+    map.on('resize', onResize)
+    map.on('dragstart', onUserManualCamera)
     mapRef.current = map
 
     return () => {
-      map.off('zoomend move zoom viewreset resize', syncOverlay)
-      map.off('dragstart', onUserDragStart)
+      el.removeEventListener('wheel', onWheelOrPinch)
+      el.removeEventListener('touchstart', onWheelOrPinch)
+      map.off('zoomend move zoom viewreset', syncOverlay)
+      map.off('resize', onResize)
+      map.off('dragstart', onUserManualCamera)
       map.remove()
       mapRef.current = null
       markersRef.current = null
@@ -2322,23 +2385,65 @@ export function WarmPlacesAtlasView({
     }
   }, [isTimeMode, playYear, surface])
 
-  // Optional Auto-Director Camera (`🎥 Follow`) smoothly framing active historical ocean & frontier theaters
+  // Continuous, slow, gentle living-envelope camera auto-zoom (`zoomSnap: 0` + exponential damping)
+  // Expands automatically across the Atlantic as voyages depart and contracts onto North America by 1876.
   useEffect(() => {
     if (!isTimeMode || !followCamera) return
     const map = mapRef.current
     if (!map) return
-    const now = performance.now()
-    const kf = getDirectorCameraForYear(playYear)
-    const regionChanged = kf.regionTitle !== lastDirectorRegionRef.current
-    if (!regionChanged && now - lastDirectorFlyTsRef.current < 2600) return
 
-    lastDirectorRegionRef.current = kf.regionTitle
-    lastDirectorFlyTsRef.current = now
-    map.flyTo(kf.center, kf.zoom, {
-      duration: 2.1,
-      easeLinearity: 0.25,
-    })
-  }, [isTimeMode, followCamera, playYear])
+    let rafId = 0
+    let lastTs = performance.now()
+
+    const stepCamera = (now: number) => {
+      const m = mapRef.current
+      if (!m) return
+      const dt = Math.min(0.09, Math.max(0.001, (now - lastTs) / 1000))
+      lastTs = now
+
+      const env = getAutoFramingBoundsForYear(portraitTracks, playYearRef.current)
+      const targetBounds = L.latLngBounds([env.south, env.west], [env.north, env.east])
+
+      const minZ = m.getMinZoom()
+      const maxAutoZ = 6.25
+      const rawZ = m.getBoundsZoom(targetBounds, false, L.point(56, 78))
+      const targetZ = Math.max(minZ, Math.min(maxAutoZ, rawZ))
+
+      // Nudge center latitude slightly north so top cinema dock never crowds northern medallions
+      const spanLat = Math.max(2, env.north - env.south)
+      const targetLat = (env.south + env.north) * 0.5 + spanLat * 0.055
+      const targetLng = (env.west + env.east) * 0.5
+
+      const curCenter = m.getCenter()
+      const curZ = m.getZoom()
+
+      const dLat = targetLat - curCenter.lat
+      const dLng = targetLng - curCenter.lng
+      const dZ = targetZ - curZ
+
+      const settled =
+        Math.abs(dLat) < 0.003 && Math.abs(dLng) < 0.003 && Math.abs(dZ) < 0.0025
+
+      if (!settled) {
+        // Gentle exponential damping (~0.95s time constant) for buttery continuous expansion & contraction
+        const alpha = 1 - Math.exp(-dt * 1.08)
+        const nextLat = curCenter.lat + dLat * alpha
+        const nextLng = curCenter.lng + dLng * alpha
+        const nextZ = curZ + dZ * alpha
+
+        isProgrammaticCameraRef.current = true
+        m.setView([nextLat, nextLng], nextZ, { animate: false })
+        isProgrammaticCameraRef.current = false
+      }
+
+      if (isPlayingRef.current || !settled) {
+        rafId = requestAnimationFrame(stepCamera)
+      }
+    }
+
+    rafId = requestAnimationFrame(stepCamera)
+    return () => cancelAnimationFrame(rafId)
+  }, [isTimeMode, followCamera, portraitTracks, playYear])
 
   useEffect(() => {
     const map = mapRef.current
@@ -2462,62 +2567,49 @@ export function WarmPlacesAtlasView({
 
   const startTimeLapse = useCallback(() => {
     const targetYr = playYear >= 2025 ? 1555 : playYear
+    playYearRef.current = targetYr
     setIsTimeMode(true)
     setPlayYear(targetYr)
     setFollowCamera(true)
     setIsPlaying(true)
-    if (mapRef.current) {
-      const kf = getDirectorCameraForYear(targetYr)
-      lastDirectorRegionRef.current = kf.regionTitle
-      lastDirectorFlyTsRef.current = performance.now()
-      mapRef.current.flyTo(kf.center, kf.zoom, { duration: 1.05 })
-    }
   }, [playYear])
 
   const exitTimeLapse = useCallback(() => {
     setIsPlaying(false)
     setIsTimeMode(false)
     setFollowCamera(false)
+    mapRef.current?.fitBounds(TRANSATLANTIC_FIT_BOUNDS, {
+      padding: [28, 28],
+      maxZoom: 5.2,
+      animate: true,
+    })
   }, [])
 
   const handleTogglePlay = useCallback(() => {
     setPlayYear((prev) => {
-      if (!isPlaying && prev >= 2025.5) return 1555
+      if (!isPlaying && prev >= 2025.5) {
+        playYearRef.current = 1555
+        return 1555
+      }
       return prev
     })
     setIsPlaying((p) => !p)
   }, [isPlaying])
 
   const handleRestart = useCallback(() => {
+    playYearRef.current = 1555
     setPlayYear(1555)
     setFollowCamera(true)
     setIsPlaying(true)
-    if (mapRef.current) {
-      const kf = getDirectorCameraForYear(1555)
-      lastDirectorRegionRef.current = kf.regionTitle
-      lastDirectorFlyTsRef.current = performance.now()
-      mapRef.current.flyTo(kf.center, kf.zoom, { duration: 0.95 })
-    }
   }, [])
 
   const handleStepYears = useCallback((delta: number) => {
     setIsPlaying(false)
-    setPlayYear((prev) => Math.max(1555, Math.min(2026, prev + delta)))
-  }, [])
-
-  const handleFocusTheater = useCallback((theater: AtlasTheaterFocus) => {
-    const map = mapRef.current
-    if (!map) return
-    setFollowCamera(false)
-    if (theater === 'atlantic') {
-      map.fitBounds(TRANSATLANTIC_FIT_BOUNDS, { padding: [32, 32], maxZoom: 5, animate: true })
-    } else if (theater === 'europe') {
-      map.flyTo([52.45, -1.0], 6, { duration: 0.85 })
-    } else if (theater === 'colonial') {
-      map.flyTo([41.95, -72.9], 7, { duration: 0.85 })
-    } else if (theater === 'heartland') {
-      map.flyTo([39.55, -88.2], 6, { duration: 0.85 })
-    }
+    setPlayYear((prev) => {
+      const next = Math.max(1555, Math.min(2026, prev + delta))
+      playYearRef.current = next
+      return next
+    })
   }, [])
 
   const fitAll = () => {
@@ -2525,7 +2617,7 @@ export function WarmPlacesAtlasView({
     setFollowCamera(false)
     mapRef.current?.fitBounds(TRANSATLANTIC_FIT_BOUNDS, {
       padding: [28, 28],
-      maxZoom: 5,
+      maxZoom: 5.2,
       animate: true,
     })
   }
@@ -2620,7 +2712,6 @@ export function WarmPlacesAtlasView({
         onToggleAutoSlow={() => setAutoSlowCrossings((v) => !v)}
         onToggleFollowCamera={() => setFollowCamera((v) => !v)}
         onChangeClarityLens={setClarityLens}
-        onFocusTheater={handleFocusTheater}
         onSelectPerson={onSelectPerson}
       />
 
@@ -2660,7 +2751,10 @@ export function WarmPlacesAtlasView({
         <div className="tb-pill tb-zoom-pill">
           <button
             type="button"
-            onClick={() => mapRef.current?.zoomOut()}
+            onClick={() => {
+              setFollowCamera(false)
+              mapRef.current?.zoomOut(0.6)
+            }}
             aria-label="Zoom out"
           >
             −
@@ -2668,7 +2762,10 @@ export function WarmPlacesAtlasView({
           <span>{zoomPct}%</span>
           <button
             type="button"
-            onClick={() => mapRef.current?.zoomIn()}
+            onClick={() => {
+              setFollowCamera(false)
+              mapRef.current?.zoomIn(0.6)
+            }}
             aria-label="Zoom in"
           >
             +

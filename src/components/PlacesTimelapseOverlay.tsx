@@ -13,6 +13,7 @@ import {
   type PersonPortraitTrack,
   type WaypointCoord,
 } from '../data/familyTimelapseRoutes'
+import { isDocumentedSlaveholder } from '../data/familyTreePeople'
 
 export type TimelapseClarityLens = 'smart' | 'movers' | 'photos'
 
@@ -518,6 +519,41 @@ export const PTL_OVERLAY_CSS = `
 .ptl-state-micro.is-died {
   background: #5E564B;
   color: #FAF8F3;
+}
+
+.ptl-blackmark-corner {
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #0E0D0C;
+  color: #FAF6EE;
+  border: 1.5px solid #FAF6EE;
+  font-size: 8px;
+  font-weight: 900;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+  z-index: 9;
+  pointer-events: none;
+}
+
+.ptl-blackmark-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1.5px 6.5px;
+  border-radius: 999px;
+  background: #121110;
+  color: #F6F1E7;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
 }
 
 .ptl-birth-ripple {
@@ -1728,11 +1764,13 @@ export function PlacesTimelapseOverlay({
                 className="ptl-avatar-ring"
                 style={{
                   border: `2.5px solid ${
-                    m.state === 'died'
-                      ? '#EFE6D4'
-                      : m.state === 'born'
-                        ? '#E5A93C'
-                        : track.color
+                    isDocumentedSlaveholder(track.person)
+                      ? '#0E0D0C'
+                      : m.state === 'died'
+                        ? '#EFE6D4'
+                        : m.state === 'born'
+                          ? '#E5A93C'
+                          : track.color
                   }`,
                 }}
               >
@@ -1749,6 +1787,11 @@ export function PlacesTimelapseOverlay({
                   />
                 )}
               </span>
+              {isDocumentedSlaveholder(track.person) && (
+                <span className="ptl-blackmark-corner" title="Black Mark · Documented Slaveholder">
+                  ●
+                </span>
+              )}
               {m.state === 'born' && <span className="ptl-state-micro is-born">✦</span>}
               {m.state === 'died' && <span className="ptl-state-micro is-died">✝</span>}
             </span>
@@ -1972,6 +2015,9 @@ export function PlacesTimelapseOverlay({
                   <span className="ptl-surname-pill" style={{ background: tr.color }}>
                     {tr.surname}
                   </span>
+                  {isDocumentedSlaveholder(tr.person) && (
+                    <span className="ptl-blackmark-badge">● Slaveholder</span>
+                  )}
                   <span className="ptl-age-readout">{ageSummary}</span>
                 </div>
               </div>
@@ -2037,6 +2083,9 @@ export function PlacesTimelapseOverlay({
                     <span className="ptl-surname-pill" style={{ background: leadTr.color }}>
                       {leadTr.surname}
                     </span>
+                    {isDocumentedSlaveholder(leadTr.person) && (
+                      <span className="ptl-blackmark-badge">● Slaveholder</span>
+                    )}
                     <span className="ptl-age-readout">
                       Age {activeConvoy.lead.age} in {frameLayout.yearInt}
                     </span>

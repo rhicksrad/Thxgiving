@@ -36,7 +36,7 @@ export interface PlacesTimelapsePlayerProps {
   onToggleAutoSlow: () => void
   onToggleFollowCamera: () => void
   onChangeClarityLens: (lens: TimelapseClarityLens) => void
-  onFocusTheater: (theater: AtlasTheaterFocus) => void
+  onFocusTheater?: (theater: AtlasTheaterFocus) => void
   onSelectPerson: (personId: string) => void
 }
 
@@ -80,33 +80,6 @@ const CLARITY_LENS_OPTIONS: readonly {
     id: 'photos',
     label: '📸 Real Photos',
     hint: 'Prioritize relatives with verified historical & modern photographs',
-  },
-]
-
-const THEATER_FOCUS_OPTIONS: readonly {
-  id: AtlasTheaterFocus
-  label: string
-  hint: string
-}[] = [
-  {
-    id: 'atlantic',
-    label: '🌊 Atlantic',
-    hint: 'Frame the full Euro-American family corridor (Missouri ↔ Westphalia)',
-  },
-  {
-    id: 'europe',
-    label: '⛪ Old World',
-    hint: 'Zoom to Ireland (Cavan & Donegal), England, Leiden & Westphalia',
-  },
-  {
-    id: 'colonial',
-    label: '⛵ New England & NY',
-    hint: 'Zoom to Plymouth, Boston, Rehoboth, Connecticut, New Jersey & Mohawk Valley',
-  },
-  {
-    id: 'heartland',
-    label: '🌾 Heartland',
-    hint: 'Zoom to Indiana (Lafayette & Purdue), Ohio, Kentucky, West Virginia & Missouri',
   },
 ]
 
@@ -161,7 +134,6 @@ export function PlacesTimelapsePlayer({
   onToggleAutoSlow,
   onToggleFollowCamera,
   onChangeClarityLens,
-  onFocusTheater,
   onSelectPerson,
 }: PlacesTimelapsePlayerProps) {
   const trackRef = useRef<HTMLDivElement | null>(null)
@@ -397,20 +369,6 @@ export function PlacesTimelapsePlayer({
               <span className="ptp-launch-label">Play Living Portrait Time-Lapse</span>
               <span className="ptp-launch-years">1555 → 2026</span>
             </button>
-
-            <div className="ptp-theater-bar" role="group" aria-label="Focus family map theater">
-              {THEATER_FOCUS_OPTIONS.map((th) => (
-                <button
-                  key={th.id}
-                  type="button"
-                  className="ptp-theater-chip is-floating"
-                  onClick={() => onFocusTheater(th.id)}
-                  title={th.hint}
-                >
-                  {th.label}
-                </button>
-              ))}
-            </div>
           </div>
         ) : (
           <div className="ptp-hud-card" role="region" aria-label="Living Portrait Time-Lapse Controls">
@@ -505,10 +463,10 @@ export function PlacesTimelapsePlayer({
                   className={`ptp-toggle-pill ${followCamera ? 'is-copper' : ''}`}
                   onClick={onToggleFollowCamera}
                   aria-pressed={followCamera}
-                  title="Automatically glide camera across oceans and frontiers with moving branches"
+                  title="Automatically and gently expand & contract map zoom around all living ancestors"
                 >
                   <span aria-hidden="true">🎥</span>
-                  <span>Follow</span>
+                  <span>Auto-Zoom</span>
                 </button>
 
                 <button
@@ -738,7 +696,7 @@ export function PlacesTimelapsePlayer({
               </div>
             </div>
 
-            {/* ROW 4: Declutter Clarity Lens Switcher + Bounded Theater Quick-Focus */}
+            {/* ROW 4: Declutter Clarity Lens Switcher + Gentle Auto-Zoom Status */}
             <div className="ptp-row-4">
               <div className="ptp-lens-seg" role="group" aria-label="Map clarity lens">
                 <span className="ptp-row4-kicker">View:</span>
@@ -756,20 +714,23 @@ export function PlacesTimelapsePlayer({
                 ))}
               </div>
 
-              <div className="ptp-theater-pills" role="group" aria-label="Focus map region">
-                <span className="ptp-row4-kicker">Theater:</span>
-                {THEATER_FOCUS_OPTIONS.map((th) => (
-                  <button
-                    key={th.id}
-                    type="button"
-                    className="ptp-theater-chip"
-                    onClick={() => onFocusTheater(th.id)}
-                    title={th.hint}
-                  >
-                    {th.label}
-                  </button>
-                ))}
-              </div>
+              {followCamera ? (
+                <span
+                  className="ptp-row4-kicker"
+                  style={{ opacity: 0.78, fontStyle: 'italic', whiteSpace: 'nowrap' }}
+                >
+                  🎥 Auto-framing living geography
+                </span>
+              ) : (
+                <button
+                  type="button"
+                  className="ptp-theater-chip"
+                  onClick={onToggleFollowCamera}
+                  title="Resume gentle automatic zoom framing all living ancestors"
+                >
+                  🎥 Resume Auto-Zoom
+                </button>
+              )}
             </div>
           </div>
         )}
