@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
 /* ========================================================================= */
 /* NEW YORK TIMES INTERACTIVE DARK-CANVAS EDITION — HICKS FAMILY ARCHIVE     */
 /* Matches granville.hicksfamily.app ("Two Hours Under the Granville Bridge")*/
@@ -7374,7 +7376,6 @@
 }
 
 /* Farsi (RTL) Literary Typography + Language Switcher + Full-Book Print CSS */
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
 
 .utv-lang-switch {
   display: inline-flex;
