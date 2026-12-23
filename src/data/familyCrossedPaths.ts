@@ -310,4 +310,28 @@ export const CROSSED_PATHS_ENCOUNTERS: CrossedPathEncounter[] = [
     primaryProof:
       'Purdue University Commencement & Alumni Register (B.S.M.E. Class of 1953, Leslie M. Kimbrell); Purdue University Faculty Appointment Roll (1953, Dr. Charles R. Hicks).',
   },
+  {
+    id: 'cp-1770-ulster-erne-corridor',
+    years: 'c. 1760–1849',
+    location: 'Killashandra, Co. Cavan & Southern Co. Donegal (River Erne Basin, Ulster, Ireland)',
+    interactionType: 'Both Parents’ Trees Emerging From Neighboring Ulster Counties 35 Miles Apart',
+    yearsBeforeUnionBadge: '200 years before Bob Hicks married Sarah Jane Kimbrell (1970)',
+    headline: 'Dad’s County Cavan Hicks & Cassidy Ancestors and Mom’s County Donegal Pioneer Henry P. Leeper Originated Along the Same Northwest Ulster River Basin',
+    imageUrl: './docs/tree/ai-drumbullion-cavan-1841.jpg',
+    docId: 'doc-ai-drumbullion-1841',
+    branchesInvolved: [
+      {
+        branchLabel: 'Dad’s Paternal County Cavan Ulster Line (Drumbullion & Drumconlester)',
+        ancestorIds: ['john-hicks-sr-drumbullion', 'richard-hicks', 'robert-hicks-sr', 'mary-cassidy'],
+      },
+      {
+        branchLabel: 'Mom’s Maternal County Donegal Ulster Line (Donegal -> New Jersey -> Monongah, W.Va.)',
+        ancestorIds: ['henry-p-leeper', 'william-harrison-leeper', 'dorothea-leeper'],
+      },
+    ],
+    narrative:
+      'Long before Bob Hicks and Sarah Jane Kimbrell met in Lafayette, both sides of the family shared roots in neighboring counties of northwestern Ulster, Ireland. While John Hix Snr. (b. c. 1760) and cartmaker Richard Hix worked the Erne headwater drumlins of Killashandra Parish in County Cavan, Mom’s 4th-great-grandfather Henry P. Leeper (c. 1770–1822) was born right down the River Erne corridor in neighboring County Donegal — sailing across the Atlantic in the post-Revolutionary wave, marrying Mary "Polly" Meyers in New Jersey, and blazing 1795 tomahawk boundary rights at Monongah on the West Fork of the Monongahela fifty-four years before the Cavan Hicks brothers boarded Liverpool packets for New York.',
+    primaryProof:
+      '1841 Census of Ireland, Killashandra Parish, Co. Cavan (NAI); Geo. A. Dunnington, History and Progress of the County of Marion, W.Va. (1880); WVU Harry T. Leeper & Thomas M. Leeper Family Papers.',
+  },
 ]

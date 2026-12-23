@@ -11,6 +11,7 @@ import 'leaflet/dist/leaflet.css'
 import {
   ARCHIVAL_DOCS,
   getPersonVisual,
+  isAiGeneratedVisual,
   type ArchivalDoc,
 } from '../data/familyTreeDocs'
 import {
@@ -467,6 +468,10 @@ export function PersonSlideOverDrawer({
               </button>
               <figcaption className="utv-lead-hero-cap">
                 {personVisual.caption}
+                {!liveAvatarByPersonId?.[person.id] &&
+                  isAiGeneratedVisual(heroImageUrl, personVisual.docId) && (
+                    <span className="utv-ai-fineprint">AI-generated historical illustration</span>
+                  )}
               </figcaption>
             </figure>
 
@@ -516,6 +521,9 @@ export function PersonSlideOverDrawer({
                           {st.stepNumber}. {st.stageLabel} · {st.yearLabel}
                         </span>
                         <span className="utv-stop-place">{st.placeTitle}</span>
+                        {isAiGeneratedVisual(st.imageUrl, st.docId) && (
+                          <span className="utv-ai-fineprint">AI-generated</span>
+                        )}
                       </div>
                     </button>
                   ))}
@@ -545,6 +553,9 @@ export function PersonSlideOverDrawer({
                         onClick={() => onOpenDoc(ep.doc!.id)}
                       >
                         <img src={ep.doc.imageUrl} alt={ep.doc.title} loading="lazy" />
+                        {isAiGeneratedVisual(ep.doc.imageUrl, ep.doc.id, ep.doc.repository) && (
+                          <span className="utv-ai-micro-tag">AI gen</span>
+                        )}
                       </button>
                     )}
                   </div>
@@ -753,6 +764,9 @@ export function PersonSlideOverDrawer({
                     </div>
                     <div className="utv-doc-title">{doc.title}</div>
                     <div className="utv-doc-repo">{doc.repository}</div>
+                    {isAiGeneratedVisual(doc.imageUrl, doc.id, doc.repository) && (
+                      <span className="utv-ai-fineprint">AI-generated illustration</span>
+                    )}
                   </div>
                 </button>
               ))}
@@ -928,6 +942,9 @@ export function WarmArtifactsView({
                   <div className="utv-sheet-caption">
                     <span className="utv-sheet-year">{doc.year}</span>
                     <span className="utv-sheet-title">{doc.title}</span>
+                    {isAiGeneratedVisual(doc.imageUrl, doc.id, doc.repository) && (
+                      <span className="utv-ai-fineprint">AI-generated illustration</span>
+                    )}
                   </div>
                 </button>
               )
@@ -982,6 +999,9 @@ export function WarmArtifactsView({
                     >
                       {doc.title}
                     </button>
+                    {isAiGeneratedVisual(doc.imageUrl, doc.id, doc.repository) && (
+                      <span className="utv-ai-fineprint">AI-generated illustration</span>
+                    )}
                   </td>
                   <td className="utv-index-repo">{doc.repository}</td>
                   <td>
@@ -1151,6 +1171,11 @@ export function MuseumArtifactLightbox({
               <div className="utv-mlb-subcite">
                 {doc.year} · {doc.citation} · {doc.repository}
               </div>
+              {isAiGeneratedVisual(doc.imageUrl, doc.id, doc.repository) && (
+                <div className="utv-ai-fineprint is-lightbox">
+                  AI-generated historical illustration · Grounded in verified archival records
+                </div>
+              )}
             </div>
 
             <div className="utv-mlb-zoom-pill">
@@ -1291,6 +1316,9 @@ export function WarmTimelineView({
                 className="utv-tl-banner-img"
               />
             </button>
+            <figcaption className="utv-ai-fineprint" style={{ textAlign: 'center', marginTop: 6 }}>
+              AI-generated editorial illustration
+            </figcaption>
           </figure>
         </header>
 
@@ -1316,6 +1344,9 @@ export function WarmTimelineView({
                       onClick={() => onOpenDoc(war.heroDocId)}
                     >
                       <img src={war.heroImageUrl} alt={war.warTitle} loading="lazy" />
+                      {isAiGeneratedVisual(war.heroImageUrl, war.heroDocId) && (
+                        <span className="utv-ai-micro-tag">AI-generated</span>
+                      )}
                     </button>
                   </div>
 
@@ -1424,6 +1455,9 @@ export function WarmTimelineView({
                       onClick={() => onOpenDoc(cp.docId)}
                     >
                       <img src={cp.imageUrl} alt={cp.headline} loading="lazy" />
+                      {isAiGeneratedVisual(cp.imageUrl, cp.docId) && (
+                        <span className="utv-ai-micro-tag">AI-generated</span>
+                      )}
                     </button>
                   </div>
 
@@ -1487,6 +1521,9 @@ export function WarmTimelineView({
                         onClick={() => onOpenDoc(ev.imageDocId)}
                       >
                         <img src={ev.imageUrl} alt={ev.headline} loading="lazy" />
+                        {isAiGeneratedVisual(ev.imageUrl, ev.imageDocId) && (
+                          <span className="utv-ai-micro-tag">AI gen</span>
+                        )}
                       </button>
                     </div>
                     <p className="utv-world-p">{ev.worldContext}</p>
@@ -1575,13 +1612,13 @@ const PLACE_HUBS: PlaceHub[] = [
   },
   {
     id: 'hub-cavan',
-    label: 'County Cavan',
-    regionSub: 'Drumbullion & Killeshandra, Ulster, Ireland',
-    lat: 54.0169,
-    lng: -7.5298,
+    label: 'Ulster: Cavan & Donegal',
+    regionSub: 'Co. Cavan (Hicks & Cassidy) · Co. Donegal (Leeper), Ireland',
+    lat: 54.22,
+    lng: -7.68,
     imageUrl: './docs/tree/ai-drumbullion-cavan-1841.jpg',
     summary:
-      'Ancestral Ulster drumlin and lake country of cartmaker John Hicks Sr. (c. 1760–1840), Richard & Ann Hicks, and newlyweds Robert Hicks & Mary Anne Cassidy before their Great Famine crossing.',
+      'Dual Ulster Irish homeland across both parents’ trees: on Dad’s side, the Killashandra & Drumbullion drumlins of County Cavan (cartmakers John Hicks Sr. & Richard Hicks, and Famine emigrants Robert Hicks & Mary Anne Cassidy); on Mom’s side, neighboring County Donegal up the River Erne basin, birthplace of 1795 Monongah tomahawk-right pioneer Henry P. Leeper (c. 1770–1822).',
     keywords: ['cavan', 'drumbullion', 'killeshandra', 'killashandra', 'drumconlester', 'corradarren', 'kilkannan', 'donegal', 'ulster', 'ireland'],
   },
   {
@@ -1908,6 +1945,9 @@ export function WarmPlacesAtlasView({
         <aside className={`utv-place-drawer is-${surface}`}>
           <div className="utv-place-photo">
             <img src={selectedHub.imageUrl} alt={selectedHub.label} />
+            {isAiGeneratedVisual(selectedHub.imageUrl) && (
+              <span className="utv-ai-micro-tag">AI-generated illustration</span>
+            )}
             <button
               type="button"
               className="utv-place-close"
@@ -1977,6 +2017,9 @@ export function WarmPlacesAtlasView({
                         <div className="utv-place-doc-meta">
                           <span className="utv-place-doc-yr">{d.year}</span>
                           <span className="utv-place-doc-ttl">{d.title}</span>
+                          {isAiGeneratedVisual(d.imageUrl, d.id, d.repository) && (
+                            <span className="utv-ai-fineprint">AI-generated</span>
+                          )}
                         </div>
                       </button>
                     ))}
@@ -2100,6 +2143,7 @@ export function CohesiveSummaryView({
                 {COHESIVE_STORY_FRONTISPIECE.plateLabel}
               </span>
               {COHESIVE_STORY_FRONTISPIECE.caption}
+              <span className="utv-ai-fineprint">AI-generated editorial illustration</span>
             </figcaption>
           </figure>
         </header>
@@ -2134,6 +2178,7 @@ export function CohesiveSummaryView({
                   <figcaption className="utv-book-figcaption">
                     <span className="utv-book-plate-label">{ill.plateLabel}</span>
                     {ill.caption}
+                    <span className="utv-ai-fineprint">AI-generated editorial illustration</span>
                   </figcaption>
                 </figure>
               )}
@@ -2171,6 +2216,9 @@ export function CohesiveSummaryView({
                 loading="lazy"
               />
             </button>
+            <figcaption className="utv-book-figcaption">
+              <span className="utv-ai-fineprint">AI-generated editorial illustration</span>
+            </figcaption>
           </figure>
           <div className="utv-book-kicker">Methodology &amp; Master Archive</div>
           <h3 className="utv-book-chapter-title" style={{ fontSize: 24 }}>

@@ -1247,10 +1247,10 @@ export function FanChartExplorer({
             </div>
 
             <div className="tb-path-header">
-              <div className="tb-path-header-art">
+              <div className="tb-path-header-art" style={{ position: 'relative' }}>
                 <img
                   src={
-                    activePath.id.includes('hicks') || activePath.id.includes('cavan')
+                    activePath.id.includes('hicks') || activePath.id.includes('cavan') || activePath.id.includes('leeper')
                       ? './docs/tree/summary-art/ch3-drumbullion-salisbury.jpg'
                       : activePath.id.includes('mayflower') || activePath.id.includes('bradford')
                         ? './docs/tree/summary-art/ch1-mayflower-1620.jpg'
@@ -1261,6 +1261,7 @@ export function FanChartExplorer({
                   alt={activePath.title}
                   loading="lazy"
                 />
+                <span className="utv-ai-micro-tag">AI-generated</span>
               </div>
               <div className="tb-path-header-copy">
                 <h3>{activePath.title}</h3>

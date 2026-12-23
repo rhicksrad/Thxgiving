@@ -2156,6 +2156,31 @@ export const PERSON_VISUALS: Record<string, PersonVisual> = {
   },
 }
 
+/** Returns true when an image/document is an AI-generated historical or editorial illustration (never true for archival photos, scans, or SVG transcriptions). */
+export function isAiGeneratedVisual(
+  imageUrl?: string | null,
+  docId?: string | null,
+  repository?: string | null
+): boolean {
+  const u = (imageUrl ?? '').toLowerCase()
+  const id = (docId ?? '').toLowerCase()
+  const rep = (repository ?? '').toLowerCase()
+  if (u.endsWith('.svg')) return false
+  return (
+    u.includes('/portraits/') ||
+    u.includes('/summary-art/') ||
+    u.includes('/ai-') ||
+    id.startsWith('doc-ai-') ||
+    id.startsWith('doc-bespoke-portrait-') ||
+    id.startsWith('doc-summary-art-') ||
+    id.startsWith('doc-art-timeline-') ||
+    id.startsWith('doc-art-summary-') ||
+    id.startsWith('doc-art-cp-') ||
+    rep.includes('commissioned') ||
+    rep.includes('historical reconstruction')
+  )
+}
+
 /** Resolve a rich historical photograph, portrait, landmark, or scan for every ancestor in the 17-generation tree. */
 export function getPersonVisual(personId: string, branch: BranchKey, gen: number): PersonVisual {
   const bespoke = BESPOKE_PORTRAITS[personId]

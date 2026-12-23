@@ -17373,6 +17373,11 @@ export const PEOPLE: PersonNode[] = [
         "grade": "Established",
         "claim": "Married New Jersey-born Mary 'Polly' Meyers, fathered William Harrison Leeper (b. March 22, 1795), and died at Monongah on July 15, 1822.",
         "citation": "Monongalia Co., Va. Land & Estate Records (1822); WVU Harry T. Leeper Family Papers."
+      },
+      {
+        "grade": "Lead",
+        "claim": "Descendant reconstructions and Donegal Leeper pedigrees place his father as John Leeper (b. c. 1740, County Donegal, Ulster, Ireland) within the broader Ulster Scots Leeper clan whose earlier kinsman James Leeper swore a 1739 Importation Oath from Ireland in Orange/Augusta County, Virginia — held as a Lead pending an extant pre-1770 Donegal parish baptismal entry.",
+        "citation": "WVU Harry T. Leeper & Thomas M. Leeper Diaries; Orange/Augusta Co., Va. Order Book Importation Oaths (1739); Donegal Ulster Reconstructions."
       }
     ]
   },
@@ -22121,6 +22126,8 @@ export const LINEAGE_PATHWAYS: LineagePathway[] = [
     "category": "colonial",
     "summary": "Traces Grandma Gertrude Jane (Holt) Kimbrell (1924–2018) from Selma, Delaware County, Indiana, back to Union Capt. Samuel Holt (Co. I, 17th W.Va. Inf.), Rev. War pensioner Thomas McGee Sr., Ulster Donegal pioneer Henry P. Leeper, frontier ranger Capt. Nathaniel Cochran, and Patriot martyr Capt. Garrett Miller Sr. (d. Oct. 6, 1777 in a British POW prison in New York).",
     "chainIds": [
+      "henry-p-leeper",
+      "mary-polly-meyers",
       "william-miller-basking-ridge",
       "capt-garrett-miller",
       "pvt-peter-miller",
@@ -22132,6 +22139,24 @@ export const LINEAGE_PATHWAYS: LineagePathway[] = [
       "capt-samuel-holt",
       "elmer-holt",
       "paul-holt",
+      "jane-holt",
+      "sarah-kimbrell",
+      "ryan-hicks"
+    ]
+  },
+  {
+    "id": "path-leeper-donegal",
+    "shortLabel": "County Donegal · Leeper",
+    "subLabel": "Mom’s Ulster Irish Line · Donegal (c. 1770) -> Monongah -> Selma & Lafayette",
+    "title": "Maternal Ulster Irish Lineage — Henry P. Leeper of County Donegal, Ireland to Lafayette",
+    "category": "colonial",
+    "summary": "Parallel to Dad’s County Cavan Hicks & Cassidy line, Mom’s side carries its own 18th-century Ulster Irish descent: Henry P. Leeper (c. 1770–1822) sailed from County Donegal, Ulster, married Mary 'Polly' Meyers in New Jersey, blazed 1795 tomahawk boundary rights on the West Fork at Monongah, West Virginia, and descends through Jeff & Dorothea (Leeper) Holt of Selma, Indiana, to Sarah (Kimbrell) Hicks.",
+    "chainIds": [
+      "henry-p-leeper",
+      "william-harrison-leeper",
+      "lambert-myers-leeper",
+      "jeff-leeper",
+      "dorothea-leeper",
       "jane-holt",
       "sarah-kimbrell",
       "ryan-hicks"
