@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" width="900" height="620">
+  <defs>
+    <linearGradient id="vellum1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6F0E2"/>
+      <stop offset="100%" stop-color="#E7DEC7"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="620" fill="url(#vellum1)"/>
+  <rect x="20" y="20" width="860" height="580" fill="none" stroke="#5A4A38" stroke-width="2"/>
+  <rect x="27" y="27" width="846" height="566" fill="none" stroke="#8C775E" stroke-width="1"/>
+  <text x="450" y="64" text-anchor="middle" font-family="Georgia, serif" font-size="19" font-weight="bold" fill="#231C14" letter-spacing="2">DISTRICT OF NEW-YORK — PORT OF NEW-YORK · PASSENGER MANIFEST</text>
+  <text x="450" y="88" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="14" fill="#4E4032">U.S. National Archives (NARA) M237 / Collection CGIC · Manifest Identification No. 3409</text>
+  <line x1="55" y1="104" x2="845" y2="104" stroke="#5A4A38" stroke-width="1.5"/>
+
+  <rect x="55" y="118" width="790" height="62" fill="#EDE4CF" stroke="#9B8970"/>
+  <text x="75" y="142" font-family="Georgia, serif" font-size="14" fill="#231C14"><tspan font-weight="bold">VESSEL:</tspan> Ship KATE HUNTER (Sailing Packet)</text>
+  <text x="490" y="142" font-family="Georgia, serif" font-size="14" fill="#231C14"><tspan font-weight="bold">PORT OF EMBARKATION:</tspan> LIVERPOOL</text>
+  <text x="75" y="166" font-family="Georgia, serif" font-size="14" fill="#231C14"><tspan font-weight="bold">DATE OF ARRIVAL:</tspan> January 10, 1849 (01/10/1849)</text>
+  <text x="490" y="166" font-family="Georgia, serif" font-size="14" fill="#8C3B24"><tspan font-weight="bold">PORT OF ARRIVAL:</tspan> NEW YORK (Steerage)</text>
+
+  <rect x="55" y="198" width="790" height="34" fill="#3B3025"/>
+  <text x="74" y="220" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#F6F0E2" letter-spacing="1">PASSENGER NAME</text>
+  <text x="305" y="220" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#F6F0E2" letter-spacing="1">AGE</text>
+  <text x="375" y="220" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#F6F0E2" letter-spacing="1">SEX</text>
+  <text x="450" y="220" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#F6F0E2" letter-spacing="1">OCCUPATION</text>
+  <text x="615" y="220" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#F6F0E2" letter-spacing="1">COMPARTMENT / DEST.</text>
+
+  <g font-family="Georgia, serif" font-size="15" fill="#1E1812">
+    <rect x="55" y="232" width="790" height="44" fill="#FBF7EE" stroke="#BFB199"/>
+    <text x="74" y="260" font-weight="bold">HICKS, JAMES</text>
+    <text x="308" y="260">32</text>
+    <text x="378" y="260">Male</text>
+    <text x="450" y="260">626 · Farmer</text>
+    <text x="615" y="260">13 · Steerage → U.S.A.</text>
+
+    <rect x="55" y="276" width="790" height="44" fill="#F3ECDC" stroke="#BFB199"/>
+    <text x="74" y="304" font-weight="bold">HICKS, ISABELLA</text>
+    <text x="308" y="304">40</text>
+    <text x="378" y="304">Female</text>
+    <text x="450" y="304">626 · Farmer [Wife]</text>
+    <text x="615" y="304">13 · Steerage → U.S.A.</text>
+
+    <rect x="55" y="320" width="790" height="44" fill="#FBF7EE" stroke="#BFB199"/>
+    <text x="74" y="348" font-weight="bold">HICKS, JANE</text>
+    <text x="308" y="348">12</text>
+    <text x="378" y="348">Female</text>
+    <text x="450" y="348">626 · Farmer [Daughter]</text>
+    <text x="615" y="348">13 · Steerage → U.S.A.</text>
+
+    <rect x="55" y="364" width="790" height="44" fill="#F3ECDC" stroke="#BFB199"/>
+    <text x="74" y="392" font-weight="bold">HICKS, WM.</text>
+    <text x="308" y="392">6</text>
+    <text x="378" y="392">Male</text>
+    <text x="450" y="392">316 · Child, Youngster</text>
+    <text x="615" y="392">13 · Steerage → U.S.A.</text>
+  </g>
+
+  <rect x="55" y="428" width="790" height="122" fill="#EFE6D2" stroke="#8C3B24" stroke-width="1.5"/>
+  <text x="74" y="452" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#8C3B24" letter-spacing="1">GENEALOGICAL CROSS-PROOF · CORRADARREN HOUSE 38 (1841) TO NEW YORK (1849–1860)</text>
+  <text x="74" y="476" font-family="Georgia, serif" font-size="13.5" fill="#231C14">• Matches eldest brother Pvt. James B. Hicks (son of Richard &amp; Ann Hicks of Drumbullion, Killashandra, Co. Cavan),</text>
+  <text x="74" y="497" font-family="Georgia, serif" font-size="13.5" fill="#231C14">  enumerated on June 6, 1841 in Corradarren House 38 with older wife Isabella (34) and daughter Jane (3 yrs, 6 mos).</text>
+  <text x="74" y="518" font-family="Georgia, serif" font-size="13.5" fill="#231C14">• Landed in New York Jan. 10, 1849 — two months before younger brother Robert Hicks Sr. married Mary Anne Cassidy</text>
+  <text x="74" y="538" font-family="Georgia, serif" font-size="13.5" fill="#231C14">  in Killashandra (March 15, 1849) — establishing the family beachhead in Manhattan (1850) and Stratford/Salisbury!</text>
+
+  <text x="55" y="576" font-family="Arial, sans-serif" font-size="10.5" fill="#5A4A38">SOURCE: U.S. National Archives Access to Archival Databases (AAD), Collection CGIC, File dt=3300 &amp; Header dt=3279, Manifest ID #3409.</text>
+</svg>

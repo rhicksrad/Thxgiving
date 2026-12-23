@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
+  <rect width="800" height="520" fill="#F2ECE0"/>
+  <rect x="16" y="16" width="768" height="488" fill="none" stroke="#7C684C" stroke-width="2"/>
+  <rect x="22" y="22" width="756" height="476" fill="none" stroke="#7C684C" stroke-width="0.8" stroke-dasharray="4,2"/>
+  <rect x="22" y="22" width="756" height="46" fill="#2B3A4A"/>
+  <text x="44" y="50" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="bold" letter-spacing="1.6" fill="#F4EFE4">CENSUS OF IRELAND, 6 JUNE 1841 · CORRADARREN TOWNLAND, HOUSE 38</text>
+  <rect x="610" y="31" width="150" height="28" rx="3" fill="none" stroke="#E8B04B" stroke-width="1.2"/>
+  <text x="685" y="49" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="bold" letter-spacing="1.1" fill="#E8B04B">1841 MATCH</text>
+  <text x="44" y="96" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="bold" fill="#1D1B18">Eldest Brother James Hix (25), Wife Isabella</text>
+<text x="44" y="122" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="bold" fill="#1D1B18">(34, m. 1836) &amp; Daughter Jane (3½) Before</text>
+
+  <text x="44" y="152" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#5A5247">Killashandra Civil Parish, Barony of Tullyhunco, County Cavan · NAI 1841 Ce...</text>
+    <rect x="44" y="154" width="712" height="31" fill="rgba(0,0,0,0.035)" stroke="#BFB39C" stroke-width="0.7"/>
+  <text x="56" y="174" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="bold" letter-spacing="0.7" fill="#8B3A26">HEAD OF FAMILY</text>
+  <text x="230" y="174" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#1D1B18">James Hix [later Pvt. James B. Hicks, 16th N.Y. Heavy Artille...</text>
+  <rect x="44" y="188" width="712" height="31" fill="rgba(255,255,255,0.32)" stroke="#BFB39C" stroke-width="0.7"/>
+  <text x="56" y="208" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="bold" letter-spacing="0.7" fill="#8B3A26">WIFE</text>
+  <text x="230" y="208" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#1D1B18">Isabella Hix, age 34, Married 1836, born County Cavan</text>
+  <rect x="44" y="222" width="712" height="31" fill="rgba(0,0,0,0.035)" stroke="#BFB39C" stroke-width="0.7"/>
+  <text x="56" y="242" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="bold" letter-spacing="0.7" fill="#8B3A26">CHILD</text>
+  <text x="230" y="242" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#1D1B18">Jane Hix, age 3 years 6 months (b. late 1837, Co. Cavan)</text>
+  <rect x="44" y="256" width="712" height="31" fill="rgba(255,255,255,0.32)" stroke="#BFB39C" stroke-width="0.7"/>
+  <text x="56" y="276" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="bold" letter-spacing="0.7" fill="#8B3A26">TRANSATLANTIC MATCH</text>
+  <text x="230" y="276" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#1D1B18">Matches verbatim the 1850 Manhattan &amp; 1860 Stratford NY Censu...</text>
+  <rect x="44" y="290" width="712" height="31" fill="rgba(0,0,0,0.035)" stroke="#BFB39C" stroke-width="0.7"/>
+  <text x="56" y="310" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="bold" letter-spacing="0.7" fill="#8B3A26">LATER SERVICE</text>
+  <text x="230" y="310" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#1D1B18">Enlisted in Herkimer Co.’s 16th N.Y. Heavy Artillery (1863–65...</text>
+
+  <rect x="44" y="362" width="712" height="96" fill="rgba(139,58,38,0.05)" stroke="#8B3A26" stroke-width="0.9"/>
+  <text x="56" y="384" font-family="Georgia, 'Times New Roman', serif" font-size="13" font-style="italic" fill="#1D1B18">Proves beyond doubt that the Salisbury/Stratford Herkimer County Hicks</text>
+<text x="56" y="402" font-family="Georgia, 'Times New Roman', serif" font-size="13" font-style="italic" fill="#1D1B18">brothers originated in Killashandra Parish: Corradarren House 38 records</text>
+<text x="56" y="420" font-family="Georgia, 'Times New Roman', serif" font-size="13" font-style="italic" fill="#1D1B18">James Hix, wife Isabella, and daughter Jane nine years before their 1850</text>
+<text x="56" y="438" font-family="Georgia, 'Times New Roman', serif" font-size="13" font-style="italic" fill="#1D1B18">Manhattan U.S. Census enumeration.</text>
+
+  <line x1="44" y1="468" x2="756" y2="468" stroke="#7C684C" stroke-width="0.9"/>
+  <text x="44" y="486" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#4E473E">CITATION: National Archives of Ireland, 1841 Census of Killashandra, Corradarren House 38</text>
+</svg>

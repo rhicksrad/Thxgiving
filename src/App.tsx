@@ -34,6 +34,7 @@ const Mine = page(() => import('./pages/Mine'))
 const Messages = page(() => import('./pages/Messages'))
 const Gifts = page(() => import('./pages/Gifts'))
 const Pickem = page(() => import('./pages/Pickem'))
+const FamilyTree = page(() => import('./pages/FamilyTree'))
 
 export default function App() {
   if (!isConfigured) return <SetupNeeded />
@@ -48,6 +49,18 @@ export default function App() {
 
 function Gate() {
   const { signedIn, loading, member, me } = useAuth()
+  if (import.meta.env.DEV && !signedIn) {
+    return (
+      <Layout>
+        <Suspense fallback={<div className="loading">Loading…</div>}>
+          <Routes>
+            <Route path="/tree" element={<FamilyTree />} />
+            <Route path="*" element={<Navigate to="/tree" replace />} />
+          </Routes>
+        </Suspense>
+      </Layout>
+    )
+  }
   if (loading || (signedIn && member === null)) return <Splash />
   if (!signedIn) return <Suspense fallback={<Splash />}><Login /></Suspense>
   if (!member) return <NotOnList phone={me?.phone ?? ''} />
@@ -66,6 +79,7 @@ function Gate() {
           <Route path="/mine" element={<Mine />} />
           <Route path="/gifts" element={<Gifts />} />
           <Route path="/pickem" element={<Pickem />} />
+          <Route path="/tree" element={<FamilyTree />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>

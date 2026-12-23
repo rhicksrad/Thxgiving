@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { NavLink, useLocation } from 'react-router'
-import { CalendarDays, Gift, House, Images, LockKeyhole, Menu, MessagesSquare, Trophy, Users, X } from 'lucide-react'
+import { BookOpen, CalendarDays, Gift, House, Images, LockKeyhole, Menu, MessagesSquare, Trophy, Users, X } from 'lucide-react'
 import { useAuth } from '../auth'
 import Logo from './Logo'
 import { Avatar, badgeFor, DEFAULT_BADGE } from './Avatar'
@@ -20,6 +20,7 @@ const NAV = [
   { to: '/gallery', label: 'Photos', Icon: Images },
   { to: '/gifts', label: 'Gift lists', Icon: Gift },
   { to: '/pickem', label: "Pick'em", Icon: Trophy },
+  { to: '/tree', label: 'Family tree', Icon: BookOpen },
   { to: '/family', label: 'Family', Icon: Users },
   { to: '/mine', label: 'My page', Icon: LockKeyhole },
 ]

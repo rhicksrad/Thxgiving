@@ -1,0 +1,397 @@
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import '../styles/familyTree.css'
+import { useAuth } from '../auth'
+import { useSignedUrls } from '../lib/signedUrls'
+import { getPersonVisual } from '../data/familyTreeDocs'
+import { getPersonSurname, getSurnameHex } from '../data/familySurnameColors'
+import { PEOPLE_MAP } from '../data/familyTreePeople'
+import { resolveLoggedInPersonId } from '../data/familyTreeStories'
+import {
+  CommandSearchModal,
+  FanChartExplorer,
+} from '../components/FanChartExplorer'
+import {
+  CohesiveSummaryView,
+  MuseumArtifactLightbox,
+  PersonSlideOverDrawer,
+  WarmArtifactsView,
+  WarmPlacesAtlasView,
+  WarmTimelineView,
+} from '../components/UnifiedTreeViews'
+
+type ActiveTab = 'tree' | 'artifacts' | 'timeline' | 'places' | 'summary'
+
+const DOCK_ITEMS: { id: ActiveTab; label: string }[] = [
+  { id: 'tree', label: 'Tree' },
+  { id: 'artifacts', label: 'Artifacts' },
+  { id: 'timeline', label: 'Timeline' },
+  { id: 'places', label: 'Places' },
+  { id: 'summary', label: 'Summary' },
+]
+
+const EGO_SWITCHER_IDS = [
+  'ryan-hicks',
+  'sarah-kimbrell',
+  'kelly-gerding',
+  'ryan-gerding',
+  'kevin-hicks',
+  'cindy-hicks',
+  'jack-gerding',
+  'kyle-gerding',
+  'nick-gerding',
+  'avery-hicks',
+  'carson-hicks',
+  'xavier-hicks',
+  'maddie-hicks',
+  'bob-hicks',
+  'charles-hicks',
+  'les-kimbrell',
+  'bill-hicks',
+  'john-c-hicks',
+  'mike-gerding',
+  'linda-gerding',
+]
+
+export default function FamilyTree() {
+  const { me, profiles } = useAuth()
+
+  const autoEgoId = useMemo(
+    () => resolveLoggedInPersonId(me?.display_name),
+    [me?.display_name]
+  )
+
+  const [activeTab, setActiveTab] = useState<ActiveTab>('tree')
+  const [surface, setSurface] = useState<'paper' | 'dark'>('paper')
+  const [artifactsMode, setArtifactsMode] = useState<'gallery' | 'index'>('gallery')
+  const [timelineLens, setTimelineLens] = useState<'all' | 'wars' | 'crises'>('all')
+  const [egoMenuOpen, setEgoMenuOpen] = useState<boolean>(false)
+  const [searchOpen, setSearchOpen] = useState<boolean>(false)
+  const [egoPersonId, setEgoPersonId] = useState<string>(autoEgoId)
+  const [hasManualEgo, setHasManualEgo] = useState<boolean>(false)
+  const [selectedPersonId, setSelectedPersonId] = useState<string | null>(null)
+  const [lightboxDocId, setLightboxDocId] = useState<string | null>(null)
+
+  // Global Cmd+K / Ctrl+K shortcut for instant search across relatives, towns, wars & manifests
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        setSearchOpen((o) => !o)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
+  // Auto-center on signed-in hicksfamily.app member unless manually switched
+  useEffect(() => {
+    if (!hasManualEgo && me?.display_name) {
+      const matched = resolveLoggedInPersonId(me.display_name)
+      setEgoPersonId(matched)
+    }
+  }, [me?.display_name, hasManualEgo])
+
+  // Bind live uploaded hicksfamily.app profile avatars onto matching living family members
+  const profileList = useMemo(() => Object.values(profiles ?? {}), [profiles])
+  const avatarPaths = useMemo(
+    () => profileList.map((p) => p.avatar_path).filter((x): x is string => Boolean(x)),
+    [profileList]
+  )
+  const lookupSignedUrl = useSignedUrls(avatarPaths)
+
+  const liveAvatarByPersonId = useMemo(() => {
+    const out: Record<string, string> = {}
+    for (const prof of profileList) {
+      if (!prof.avatar_path || !prof.display_name) continue
+      const url = lookupSignedUrl(prof.avatar_path)
+      if (!url) continue
+      const pid = resolveLoggedInPersonId(prof.display_name)
+      const node = PEOPLE_MAP[pid]
+      const norm = prof.display_name.trim().toLowerCase()
+      if (
+        node &&
+        (node.name.toLowerCase() === norm ||
+          node.loginAliases?.some(
+            (al) =>
+              norm === al.toLowerCase() ||
+              (al.includes(' ') && norm.includes(al.toLowerCase()))
+          ))
+      ) {
+        out[pid] = url
+      }
+    }
+    return out
+  }, [profileList, lookupSignedUrl])
+
+  const egoPerson = PEOPLE_MAP[egoPersonId] ?? PEOPLE_MAP['ryan-hicks']
+
+  const resolveAvatar = useCallback(
+    (pid: string) => {
+      const p = PEOPLE_MAP[pid]
+      if (!p) return './docs/tree/purdue-university-arch.jpg'
+      return (
+        liveAvatarByPersonId[pid] ??
+        getPersonVisual(p.id, p.branch, p.gen).imageUrl
+      )
+    },
+    [liveAvatarByPersonId]
+  )
+
+  const handleChangeEgo = useCallback((nextEgoId: string) => {
+    setHasManualEgo(true)
+    setEgoPersonId(nextEgoId)
+  }, [])
+
+  const openPersonCard = useCallback((personId: string) => {
+    if (!PEOPLE_MAP[personId]) return
+    setSelectedPersonId(personId)
+  }, [])
+
+  return (
+    <article
+      className={`nyt-tree-root is-canvas-mode ${selectedPersonId ? 'has-person-drawer' : ''}`}
+      onClick={() => setEgoMenuOpen(false)}
+    >
+      {/* =================================================================== */}
+      {/* VIEW 1: FULL-BLEED RADIAL FAN CHART ("Tree")                        */}
+      {/* =================================================================== */}
+      {activeTab === 'tree' ? (
+        <FanChartExplorer
+          egoPersonId={egoPersonId}
+          loggedInName={me?.display_name}
+          liveAvatarByPersonId={liveAvatarByPersonId}
+          surface={surface}
+          onToggleSurface={() => setSurface((s) => (s === 'paper' ? 'dark' : 'paper'))}
+          onChangeEgoPerson={handleChangeEgo}
+          onOpenPersonCard={openPersonCard}
+          onOpenSearch={() => setSearchOpen(true)}
+        />
+      ) : (
+        /* =================================================================== */
+        /* UNIFIED WARM-PAPER SHELL FOR ARTIFACTS · TIMELINE · PLACES · SUMMARY */
+        /* =================================================================== */
+        <div className={`tb-tree-shell is-${surface}`}>
+          {/* Top-Left Floating "Family Tree ▾" Pill (Identical Position Across All Views) */}
+          <div className="tb-float-tl" onClick={(e) => e.stopPropagation()}>
+            <div style={{ position: 'relative' }}>
+              <button
+                type="button"
+                className="tb-pill tb-brand-pill"
+                onClick={() => setEgoMenuOpen((o) => !o)}
+                aria-expanded={egoMenuOpen}
+              >
+                <span className="tb-serif-title">Family Tree</span>
+                <span className="tb-pill-divider" />
+                <img
+                  src={resolveAvatar(egoPerson.id)}
+                  alt=""
+                  className="tb-mini-avatar"
+                />
+                <span className="tb-ego-label">{egoPerson.name.split(' ')[0]}</span>
+                <span className="tb-caret">▾</span>
+              </button>
+
+              {egoMenuOpen && (
+                <div className="tb-popover tb-ego-popover">
+                  <div className="tb-popover-kicker">Center Family Tree On</div>
+                  <div className="tb-ego-list">
+                    {EGO_SWITCHER_IDS.map((pid) => {
+                      const p = PEOPLE_MAP[pid]
+                      if (!p) return null
+                      const active = p.id === egoPerson.id
+                      return (
+                        <button
+                          key={p.id}
+                          type="button"
+                          className={`tb-pop-item ${active ? 'is-active' : ''}`}
+                          onClick={() => {
+                            handleChangeEgo(p.id)
+                            setEgoMenuOpen(false)
+                            setActiveTab('tree')
+                          }}
+                        >
+                          <img
+                            src={resolveAvatar(p.id)}
+                            alt=""
+                            className="tb-mini-avatar"
+                          />
+                          <span style={{ flex: 1, textAlign: 'left' }}>{p.name}</span>
+                          <span
+                            className="tb-branch-dot"
+                            style={{ background: getSurnameHex(getPersonSurname(p)) }}
+                          />
+                        </button>
+                      )
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Top-Center Contextual Segmented Pill (Gallery | Index on Artifacts; Lens on Timeline) */}
+          {activeTab === 'artifacts' && (
+            <div className="utv-float-tc">
+              <div className={`utv-seg-pill is-${surface}`}>
+                <button
+                  type="button"
+                  className={`tb-dock-tab ${artifactsMode === 'gallery' ? 'is-active' : ''}`}
+                  onClick={() => setArtifactsMode('gallery')}
+                >
+                  Gallery
+                </button>
+                <button
+                  type="button"
+                  className={`tb-dock-tab ${artifactsMode === 'index' ? 'is-active' : ''}`}
+                  onClick={() => setArtifactsMode('index')}
+                >
+                  Index
+                </button>
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'timeline' && (
+            <div className="utv-float-tc">
+              <div className={`utv-seg-pill is-${surface}`}>
+                <button
+                  type="button"
+                  className={`tb-dock-tab ${timelineLens === 'all' ? 'is-active' : ''}`}
+                  onClick={() => setTimelineLens('all')}
+                >
+                  All History
+                </button>
+                <button
+                  type="button"
+                  className={`tb-dock-tab ${timelineLens === 'wars' ? 'is-active' : ''}`}
+                  onClick={() => setTimelineLens('wars')}
+                >
+                  Our Soldiers by War
+                </button>
+                <button
+                  type="button"
+                  className={`tb-dock-tab ${timelineLens === 'crises' ? 'is-active' : ''}`}
+                  onClick={() => setTimelineLens('crises')}
+                >
+                  Famines &amp; Voyages
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Top-Right Floating Search ⌘K + Paper/Dark Toggle */}
+          <div className="tb-float-tr" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className="tb-pill tb-search-pill"
+              onClick={() => setSearchOpen(true)}
+            >
+              <span aria-hidden="true">⌕</span>
+              <span>Search</span>
+              <kbd className="tb-kbd">⌘K</kbd>
+            </button>
+
+            <button
+              type="button"
+              className="tb-pill tb-icon-pill"
+              onClick={() => setSurface((s) => (s === 'paper' ? 'dark' : 'paper'))}
+              title={surface === 'paper' ? 'Switch to dark canvas' : 'Switch to warm paper canvas'}
+              aria-label="Toggle canvas theme"
+            >
+              {surface === 'paper' ? '☾' : '☀'}
+            </button>
+          </div>
+
+          {/* Active Sub-View Content */}
+          {activeTab === 'artifacts' && (
+            <WarmArtifactsView
+              surface={surface}
+              mode={artifactsMode}
+              onSelectPerson={openPersonCard}
+              onOpenDoc={setLightboxDocId}
+            />
+          )}
+
+          {activeTab === 'timeline' && (
+            <WarmTimelineView
+              surface={surface}
+              lens={timelineLens}
+              onSelectPerson={openPersonCard}
+              onOpenDoc={setLightboxDocId}
+            />
+          )}
+
+          {activeTab === 'places' && (
+            <WarmPlacesAtlasView
+              surface={surface}
+              onSelectPerson={openPersonCard}
+              onOpenDoc={setLightboxDocId}
+            />
+          )}
+
+          {activeTab === 'summary' && (
+            <CohesiveSummaryView
+              surface={surface}
+              onSelectPerson={openPersonCard}
+            />
+          )}
+        </div>
+      )}
+
+      {/* =================================================================== */}
+      {/* FLOATING BOTTOM-LEFT 5-TAB DOCK: Tree · Artifacts · Timeline · Places · Summary */}
+      {/* =================================================================== */}
+      <nav
+        className={`tb-bottom-dock is-${surface}`}
+        aria-label="Archive sections"
+      >
+        {DOCK_ITEMS.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            className={`tb-dock-tab ${activeTab === item.id ? 'is-active' : ''}`}
+            onClick={() => setActiveTab(item.id)}
+          >
+            {item.label}
+          </button>
+        ))}
+      </nav>
+
+      {/* Spotlight Command Search (⌘K / Ctrl+K) */}
+      <CommandSearchModal
+        open={searchOpen}
+        egoPersonId={egoPersonId}
+        onClose={() => setSearchOpen(false)}
+        onSelectPerson={openPersonCard}
+        onCenterEgo={(pid) => {
+          handleChangeEgo(pid)
+          setActiveTab('tree')
+        }}
+        onOpenDoc={setLightboxDocId}
+      />
+
+      {/* Right-Side Slide-Over Person Drawer Card (Matches Screenshot 1 — Non-Blocking!) */}
+      <PersonSlideOverDrawer
+        personId={selectedPersonId}
+        egoPersonId={egoPersonId}
+        surface={surface}
+        liveAvatarByPersonId={liveAvatarByPersonId}
+        onClose={() => setSelectedPersonId(null)}
+        onSelectPerson={openPersonCard}
+        onCenterTreeOn={(pid) => {
+          handleChangeEgo(pid)
+          setActiveTab('tree')
+        }}
+        onOpenDoc={setLightboxDocId}
+      />
+
+      {/* Fullscreen Dark Museum Artifact Lightbox (Matches Screenshot 3) */}
+      <MuseumArtifactLightbox
+        docId={lightboxDocId}
+        onClose={() => setLightboxDocId(null)}
+        onChangeDoc={setLightboxDocId}
+        onSelectPerson={openPersonCard}
+      />
+    </article>
+  )
+}
