@@ -3,32 +3,46 @@ import type { PersonNode } from './familyTreePeople'
 /** Extract a person's canonical birth / maiden surname for consistent color-coding across the entire site. */
 export function getPersonSurname(person: PersonNode): string {
   // 1. Check for parenthesized maiden surname, e.g. "Sarah Jane (Kimbrell) Hicks" -> "Kimbrell"
-  const parenMatches = Array.from(person.name.matchAll(/\(([^)]+)\)/g)).map((m) => m[1].trim())
-  for (const candidate of parenMatches) {
-    if (
-      !candidate.startsWith('"') &&
-      !candidate.includes('"') &&
-      candidate !== '—' &&
-      candidate !== '-' &&
-      !/^\d+$/.test(candidate)
-    ) {
-      return normalizeSurname(candidate.split(/\s+/).slice(-1)[0])
+  // Ignore parenthesized alternate given names when followed by "de la ..." (e.g. "Abram (Abraham) de la Montagne")
+  if (!/\)\s+de\s+la\s+/i.test(person.name)) {
+    const parenMatches = Array.from(person.name.matchAll(/\(([^)]+)\)/g)).map((m) => m[1].trim())
+    for (const candidate of parenMatches) {
+      if (
+        !candidate.startsWith('"') &&
+        !candidate.includes('"') &&
+        candidate !== '—' &&
+        candidate !== '-' &&
+        !/^\d+$/.test(candidate)
+      ) {
+        if (/van\s+pelt/i.test(candidate)) return 'VanPelt'
+        if (/van\s+huyse/i.test(candidate)) return 'VanHuyse'
+        if (/de\s+forest/i.test(candidate)) return 'DeForest'
+        if (/du\s+cloux/i.test(candidate)) return 'DuCloux'
+        return normalizeSurname(candidate.split(/\s+/).slice(-1)[0])
+      }
     }
   }
 
-  // 2. Otherwise strip quotes, "of ...", titles, and Jr./Sr./II/III suffixes, and take the surname
+  // 2. Otherwise strip quotes, post-comma titles (", M.A.", ", Town Clerk..."), "of ...", prefixes, and Jr./Sr./I/II/III/IV suffixes
   const cleaned = person.name
+    .replace(/,\s*(M\.A\.|Gentleman.*|Town Clerk.*)$/i, '')
     .replace(/\([^)]*\)/g, ' ')
     .replace(/"[^"]*"/g, ' ')
     .replace(/\s+of\s+.*$/i, '')
     .replace(
-      /^(Dr\.|Prof\.|Gov\.|Maj\.\s*&\s*Deputy\s*Gov\.|Maj\.|Lt\.|Capt\.|Pvt\.|Cpl\.|Drummer|Seaman|Rev\.|Way-Warden|Deacon|Elder|Sir)\s+/i,
+      /^(Dr\.|Prof\.|Gov\.|Maj\.\s*&\s*Deputy\s*Gov\.|Maj\.|Lt\.|Capt\.|Pvt\.|Cpl\.|Drummer|Seaman|Rev\.|Way-Warden|Deacon|Elder|Sir|Squire|Sgt\.|Ens\.)\s+/i,
       ''
     )
-    .replace(/\b(Jr\.?|Sr\.?|Snr\.?|Jnr\.?|II|III|IV)\b/gi, ' ')
+    .replace(/\b(Jr\.?|Sr\.?|Snr\.?|Jnr\.?|IV|III|II|I)\b/g, ' ')
     .replace(/[,—–-]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
+
+  if (/de\s+la\s+montagne$/i.test(cleaned)) return 'Montanye'
+  if (/de\s+forest$/i.test(cleaned)) return 'DeForest'
+  if (/du\s+cloux$/i.test(cleaned)) return 'DuCloux'
+  if (/van\s+huyse$/i.test(cleaned)) return 'VanHuyse'
+  if (/van\s+pelt$/i.test(cleaned)) return 'VanPelt'
 
   const parts = cleaned.split(' ').filter(Boolean)
   if (parts.length <= 1) return 'Hicks'
@@ -54,11 +68,19 @@ function normalizeSurname(raw: string): string {
   if (low === 'eggleden' || low === 'eggleton') return 'Eggleston'
   if (low === 'holcombe') return 'Holcomb'
   if (low === 'wakeley') return 'Wakelee'
-  if (low === 'muxham') return 'Maxham'
+  if (low === 'muxham' || low === 'maxim') return 'Maxham'
+  if (low === 'montagne') return 'Montanye'
+  if (low === 'biesemeier') return 'Biesemeier'
+  if (low === 'dieckmann') return 'Dieckmann'
+  if (low === 'dusenberry') return 'Duzenberry'
   if (low === 'dippel') return 'Dippel'
   if (low === 'mcgee') return 'McGee'
   if (low === 'mcfarland') return 'McFarland'
   if (low === 'lemahieu') return 'Mahieu'
+  if (low === 'deforest') return 'DeForest'
+  if (low === 'ducloux') return 'DuCloux'
+  if (low === 'vanhuyse') return 'VanHuyse'
+  if (low === 'vanpelt') return 'VanPelt'
   return clean.charAt(0).toUpperCase() + clean.slice(1)
 }
 
@@ -249,6 +271,46 @@ const CURATED_SURNAME_RGB: Record<string, [number, number, number]> = {
   Meyers: [170, 116, 168],     // Monongah Wisteria
   Miller: [154, 114, 182],     // Raritan Patriot Plum
   Strassweg: [162, 118, 184],  // Basking Ridge Violet
+
+  // --- EXPANDED GERDING, WOODY, LIPPE-DETMOLD, WESTPHALIAN & COLONIAL MATERNAL SURNAMES ---
+  Woody: [58, 148, 134],       // Raytown Ozark Pine
+  Tiedt: [82, 158, 152],       // St. Joseph River Jade
+  Harris: [96, 162, 142],      // Buchanan Meadow Sage
+  Biesemeier: [68, 148, 166],  // Hummerbruch Lippe Teal
+  Dieckmann: [88, 162, 138],   // Marthasville Bluff Viridian
+  Wahlbrink: [104, 168, 146],  // Charrette Creek Mint
+  Wessel: [78, 150, 160],      // Extertal Slate Aqua
+  Winter: [92, 144, 174],      // Pinckney Winter Sky
+  Krone: [84, 156, 162],       // Osage Westphalia Turquoise
+  Kuck: [128, 132, 182],       // Ladbergen Periwinkle
+  Stelze: [72, 166, 148],      // Hille Windmill Emerald
+  Timmermeister: [144, 122, 178], // Kleekamp Teutoburg Violet
+  Vieth: [112, 152, 168],      // Warrenton Blue-Grey
+  Niemann: [86, 160, 146],     // MKT Corridor Sage
+  Hartley: [192, 116, 142],    // Masontown Laurel Rose
+  Wasson: [184, 122, 148],     // Monongalia Heather
+  Hughes: [178, 116, 152],     // Harrison Creek Mauve
+  Lanham: [188, 124, 154],     // Allegheny Briar
+  Piper: [82, 152, 184],       // Highland Ohio Cerulean
+  Shoop: [88, 156, 188],       // Scioto Prairie Blue
+  Bailliou: [196, 162, 82],    // Leiden Huguenot Gold
+  Best: [132, 168, 102],       // Westerwald Linden
+  Bishop: [184, 158, 88],      // Attleborough Flax
+  Cooper: [204, 166, 84],      // Henlow Saffron
+  Dewey: [186, 150, 86],       // Wymondham Ochre
+  Estabrook: [192, 142, 88],   // Swansea Bronze
+  Fosten: [198, 146, 92],      // Cranbrook Tawny
+  Jacobs: [126, 164, 108],     // Harlem Dutch Olive
+  Rush: [118, 146, 192],       // Bedfordshire Cornflower
+  Savory: [188, 140, 86],      // Highworth Copper
+  Simon: [136, 170, 100],      // Altenkirchen Moss
+  Tilson: [194, 160, 80],      // Plymouth Bay Amber
+  Vermilye: [122, 162, 110],   // New Harlem Laurel
+  Whitcomb: [188, 162, 86],    // Scituate Meadow Gold
+  DeForest: [116, 166, 118],   // Avesnes Walloon Pine
+  DuCloux: [128, 162, 114],    // Sedan Huguenot Sage
+  VanHuyse: [134, 166, 106],   // Bloomingdale Dutch Fern
+  VanPelt: [124, 158, 112],    // New Utrecht Willow
 }
 
 function hslToRgb(h: number, s: number, l: number): [number, number, number] {

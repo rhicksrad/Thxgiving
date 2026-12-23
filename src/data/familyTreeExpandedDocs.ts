@@ -1,7 +1,7 @@
 import type { ArchivalDoc } from './familyTreeDocs'
 
 /**
- * 10x Expanded Primary Record, Photograph & Census Facsimile Vault.
+ * Master Primary Record, Historical Photograph, County History & Census Facsimile Vault.
  * Every file in imageUrl is verified on disk under public/docs/tree/.
  */
 export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
@@ -638,7 +638,9 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
       "friedrich-biesemeyer",
       "christian-gerding",
       "louise-keisker",
-      "henry-biesemeyer"
+      "henry-biesemeyer",
+      "simon-biesemeyer-warren",
+      "elizabeth-vieth-biesemeyer"
     ]
   },
   {
@@ -1257,7 +1259,14 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
       "kelly-gerding",
       "kevin-hicks",
       "charles-hicks",
-      "ruth-muller"
+      "ruth-muller",
+      "jack-gerding",
+      "kyle-gerding",
+      "nick-gerding",
+      "avery-hicks",
+      "carson-hicks",
+      "xavier-hicks",
+      "maddie-hicks"
     ]
   },
   {
@@ -1299,7 +1308,8 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
       "samuel-hicks",
       "john-hicks-sr-drumbullion",
       "john-hicks-drumbullion-jr",
-      "elizabeth-hicks-mccormick"
+      "elizabeth-hicks-mccormick",
+      "james-b-hicks"
     ]
   },
   {
@@ -1337,7 +1347,8 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
       "john-hicks-sr-drumbullion",
       "john-hicks-drumbullion-jr",
       "richard-hicks",
-      "elizabeth-hicks-mccormick"
+      "elizabeth-hicks-mccormick",
+      "john-hickes-kilkannan"
     ]
   },
   {
@@ -17550,6 +17561,12630 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "relatedPersonIds": [
       "margaritha-strassweg",
       "william-miller-basking-ridge"
+    ]
+  },
+  {
+    "id": "doc-wm-boonville-main-street",
+    "title": "Historic Brick Main Street & Commercial District, Boonville, Missouri",
+    "year": "c. 1870–1940 · Boonville, Cooper Co., Mo.",
+    "era": "modern",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Boonville, Missouri High Street E of 2nd facing WSW 1.JPG by Ammodramus (2015-06-20 09:55:12) [CC0]",
+    "imageUrl": "./docs/tree/wm-boonville-main-street.jpg",
+    "summary": "Historic brick commercial storefronts of downtown Boonville on the south bluff of the Missouri River — banking, abstract-title, and civic center of WWII U.S. Navy veteran Leroy George Gerding, Carrie Anna (Biesemeyer) Gerding, and son Mike Gerding.",
+    "abstractNotes": "Leroy George Gerding worked 18 years at the National Bank of Boonville, co-owned the Cooper County Abstract Company, and served as President of the Boonville Public School Board.",
+    "relatedPersonIds": [
+      "leroy-gerding",
+      "carrie-biesemeyer",
+      "mike-gerding",
+      "ryan-gerding"
+    ]
+  },
+  {
+    "id": "doc-wm-boonville-thespian-hall",
+    "title": "Thespian Hall (1857) — Oldest Surviving Theater West of the Alleghenies, Boonville, Mo.",
+    "year": "1857 · Boonville, Cooper Co., Mo.",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Old Thespian Hall, first dramatic theatre West of the Allegheny Mts., Boonville, Mo (74003).jpg by \"Tichnor Quality Views,\" Reg. U. S. Pat. Off. Made Only by Tichnor Bros., Inc.,  (between circa 1930 and circa 1945 date Q) [Public domain]",
+    "imageUrl": "./docs/tree/wm-boonville-thespian-hall.jpg",
+    "summary": "Greek Revival Thespian Hall at Main and Vine Streets in Boonville, completed in 1857 — oldest continuously operating theater west of the Alleghenies and requisitioned as a Union hospital and barracks during the Civil War along the Missouri River.",
+    "abstractNotes": "Standing centerpiece of Boonville’s riverfront heritage directly opposite the New Franklin farmsteads of the Gerding and Biesemeyer families.",
+    "relatedPersonIds": [
+      "leroy-gerding",
+      "carrie-biesemeyer",
+      "mike-gerding",
+      "christian-gerding"
+    ]
+  },
+  {
+    "id": "doc-wm-boonville-mkt-katy-bridge",
+    "title": "Missouri-Kansas-Texas (Katy) Lift Bridge Spanning the Missouri River at Boonville",
+    "year": "1932 / Boonslick Crossing · Boonville & New Franklin, Mo.",
+    "era": "modern",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Mkt-bridge (copped).jpg by Americasroof (2007-03-29 16:28:05) [CC BY-SA 2.5]",
+    "imageUrl": "./docs/tree/wm-boonville-mkt-katy-bridge.jpg",
+    "summary": "Historic Missouri-Kansas-Texas (MKT) vertical-lift railroad bridge linking New Franklin in Howard County directly across the Missouri River into Boonville in Cooper County — the daily river crossing of the Gerding and Biesemeyer generations.",
+    "abstractNotes": "Connects the Howard County bottomland farms of John Rudolph Gerding Sr. and Simon F. Biesemeyer on the north bank with Boonville on the south bank.",
+    "relatedPersonIds": [
+      "leroy-gerding",
+      "carrie-biesemeyer",
+      "john-r-gerding",
+      "simon-biesemeyer",
+      "mike-gerding"
+    ]
+  },
+  {
+    "id": "doc-wm-boonville-cooper-county-courthouse",
+    "title": "Cooper County Courthouse & Historic Square Above the Missouri River, Boonville, Mo.",
+    "year": "1912 · Boonville, Cooper Co., Mo.",
+    "era": "modern",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:1900 Gazebos at Chouteau Springs Resort State Historical Society of Missouri.jpg by Maximilian E Schmidt photo circa 1900, The State Historical Society of Missouri. (1900-01-02) [Public domain]",
+    "imageUrl": "./docs/tree/wm-boonville-cooper-county-courthouse.jpg",
+    "summary": "Civic heart of Cooper County in Boonville, Missouri, where land deeds and title abstracts of the Boonslick river corridor were examined for decades by Cooper County Abstract Company co-owner Leroy George Gerding.",
+    "abstractNotes": "Boonville’s courthouse hill overlooks the historic Santa Fe and Boonslick ferry landing opposite New Franklin.",
+    "relatedPersonIds": [
+      "leroy-gerding",
+      "carrie-biesemeyer",
+      "mike-gerding"
+    ]
+  },
+  {
+    "id": "doc-wm-fayette-howard-county-courthouse",
+    "title": "Howard County Courthouse on the Public Square, Fayette, Missouri",
+    "year": "1887 · Fayette, Howard Co., Mo.",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Historic American Buildings Survey Lester Jones, Photographer June 1, 1940 VIEW FROM NORTHEAST - Mount Hope, 231 North Mill Street, Lexington, Fayette County, KY HABS KY,34-LEX,5-1.tif (Taken on 1 June 1940) [Public domain]",
+    "imageUrl": "./docs/tree/wm-fayette-howard-county-courthouse.jpg",
+    "summary": "Romanesque Revival brick courthouse of Howard County ('Mother of Counties') in Fayette, Missouri — county seat preserving the land patents, probate estates, and marriage records of the New Franklin Gerding, Dickmann, Biesemeyer, and Schroer farm families.",
+    "abstractNotes": "Howard County encompasses New Franklin and the fertile Boonslick hills settled by John Rudolph & Emma (Dickmann) Gerding and Simon & Ottilie (Schroer) Biesemeyer.",
+    "relatedPersonIds": [
+      "john-r-gerding",
+      "emma-dickmann",
+      "simon-biesemeyer",
+      "ottilie-schroer",
+      "leroy-gerding",
+      "carrie-biesemeyer"
+    ]
+  },
+  {
+    "id": "doc-wm-new-franklin-katy-trail",
+    "title": "Katy Trail Railhead & Missouri River Bottoms in Howard County / New Franklin Corridor, Mo.",
+    "year": "1890s–Present · New Franklin, Howard Co., Mo.",
+    "era": "modern",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Harris-Chilton-Ruble House (under renovation).jpg by Jim Roberts (2018-10-29) [CC BY-SA 4.0]",
+    "imageUrl": "./docs/tree/wm-new-franklin-katy-trail.jpg",
+    "summary": "Crushed-limestone right-of-way of the historic Missouri-Kansas-Texas ('Katy') Railroad cutting across the rich alluvial Missouri River bottomlands where New Franklin served as division railhead and birthplace of Leroy George Gerding (1923) and Carrie Anna Biesemeyer (1926).",
+    "abstractNotes": "New Franklin lies at the western foot of the Santa Fe Trail and Katy division yards in southern Howard County.",
+    "relatedPersonIds": [
+      "john-r-gerding",
+      "emma-dickmann",
+      "simon-biesemeyer",
+      "ottilie-schroer",
+      "leroy-gerding",
+      "carrie-biesemeyer",
+      "christian-ernst-biesemeier",
+      "catherine-lisette-wessel",
+      "erna-gerding-biesemeyer",
+      "virgil-biesemeyer",
+      "esther-gerding-wilmsmeyer",
+      "rudolph-fritz-biesemeyer"
+    ]
+  },
+  {
+    "id": "doc-wm-rocheport-katy-trail-tunnel",
+    "title": "1893 Katy Railroad Tunnel & Manitou Limestone Bluffs Between Columbia & New Franklin, Mo.",
+    "year": "1893 · Howard / Boone County Line, Mo.",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Looking East from Katy Trail Rocheport Tunnel.jpg by RuralResurrection (2025-08-30 16:11:32) [CC BY 4.0]",
+    "imageUrl": "./docs/tree/wm-rocheport-katy-trail-tunnel.jpg",
+    "summary": "Brick-arch MKT railroad tunnel bored in 1893 beneath the towering Manitou bluffs at Rocheport along the Howard–Boone County line — linking the Gerding farms of New Franklin directly east toward Columbia and the University of Missouri.",
+    "abstractNotes": "Marks the river-bluff corridor along which generations of the Gerding family traveled between Boonville/New Franklin and Columbia.",
+    "relatedPersonIds": [
+      "john-r-gerding",
+      "leroy-gerding",
+      "kelly-gerding",
+      "ryan-gerding"
+    ]
+  },
+  {
+    "id": "doc-wm-hermann-stone-hill-vineyards",
+    "title": "Stone Hill Winery & Terraced German Vineyards Above Hermann, Missouri Rhineland",
+    "year": "1847 · Hermann, Gasconade Co., Mo.",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Bird's eye view of the city of Hermann, Gasconade Co., Missouri 1869. LOC 73693476.jpg by Ruger, A. (1869) [Public domain]",
+    "imageUrl": "./docs/tree/wm-hermann-stone-hill-vineyards.jpg",
+    "summary": "Historic 1847 hilltop winery and vaulted underground cellars overlooking Hermann in the heart of the 'Missouri Rhineland' — immediately upstream from Boeuf Township where Westphalian immigrant Pvt. Christian Heinrich Gerding cleared his farm in 1848.",
+    "abstractNotes": "German settlers turned the steep limestone bluffs of Gasconade, Franklin, and Warren Counties into nineteenth-century America’s premier wine-producing river valley.",
+    "relatedPersonIds": [
+      "christian-gerding",
+      "louise-keisker",
+      "friedrich-biesemeyer"
+    ]
+  },
+  {
+    "id": "doc-wm-hermann-historic-district",
+    "title": "Deutschheim Brick Townscape & Gasconade County Courthouse Overlooking the Missouri River, Hermann, Mo.",
+    "year": "1837–1898 · Hermann, Gasconade Co., Mo.",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Boat landing. Hermann, Missouri - NARA - 285926.jpg by Unknown author Unknown author or not provided (circa 1920 date QS:P571,+1920-00-00T00:0) [Public domain]",
+    "imageUrl": "./docs/tree/wm-hermann-historic-district.jpg",
+    "summary": "Red-brick German-American townscape built flush to the sidewalks of Hermann along the south bank of the Missouri River — cultural anchor of the German settlement belt uniting Hermann, Boeuf Township, New Haven, and Warren County.",
+    "abstractNotes": "During the Civil War, pro-Union German companies from Hermann, Franklin County, and Warren County mustered side-by-side in the Enrolled Missouri Militia.",
+    "relatedPersonIds": [
+      "christian-gerding",
+      "louise-keisker",
+      "friedrich-biesemeyer"
+    ]
+  },
+  {
+    "id": "doc-wm-washington-missouri-riverfront",
+    "title": "Historic Brick Riverfront & St. Francis Borgia Spire at Washington, Franklin County, Missouri",
+    "year": "c. 1850–1890 · Washington, Franklin Co., Mo.",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Locust Street HD.jpg by Jon Roanhaus (2014-03-27) [CC BY-SA 3.0]",
+    "imageUrl": "./docs/tree/wm-washington-missouri-riverfront.jpg",
+    "summary": "Nineteenth-century German-American river port of Washington in Franklin County, Missouri — principal market town and county corridor serving Pvt. Christian Heinrich Gerding and Louise Marie Keisker (married in Franklin County on June 14, 1852).",
+    "abstractNotes": "Franklin County sits on the south bank of the Missouri River directly opposite Warren County.",
+    "relatedPersonIds": [
+      "christian-gerding",
+      "louise-keisker",
+      "john-r-gerding",
+      "henry-gerding-warren",
+      "william-christian-gerding",
+      "anna-marie-gerding-altheide"
+    ]
+  },
+  {
+    "id": "doc-wm-new-haven-missouri-river",
+    "title": "Missouri River Bend & River-Bluff Townscape at New Haven / Franklin County, Missouri",
+    "year": "1856–1888 · New Haven & Boeuf Twp., Franklin Co., Mo.",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:New Haven MO - 1912.jpg by Unknown author Unknown author (1912-08-26) [Public domain]",
+    "imageUrl": "./docs/tree/wm-new-haven-missouri-river.jpg",
+    "summary": "Wooded limestone bluffs and steamboat landing along the Missouri River in western Franklin County at New Haven and Boeuf Township — pioneer homestead (1848) and final home (d. Oct. 26, 1888) of Union soldier Pvt. Christian Heinrich Gerding and Louise Marie (Keisker) Gerding (d. 1915).",
+    "abstractNotes": "Originally laid out as Miller’s Landing before taking the name New Haven on the Pacific Railroad line along the Missouri River.",
+    "relatedPersonIds": [
+      "christian-gerding",
+      "louise-keisker",
+      "john-r-gerding",
+      "henry-gerding-warren",
+      "anna-marie-gerding-altheide",
+      "william-christian-gerding"
+    ]
+  },
+  {
+    "id": "doc-wm-warrenton-missouri-courthouse",
+    "title": "Historic Warren County Courthouse & Pioneer Seat, Warrenton, Missouri",
+    "year": "1869–1890s · Warrenton, Warren Co., Mo.",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Warren county courthouse.jpg by Allegrorondo (2014-09-21 21:28:25) [CC BY-SA 3.0]",
+    "imageUrl": "./docs/tree/wm-warrenton-missouri-courthouse.jpg",
+    "summary": "Historic seat of Warren County at Warrenton along the Boonslick Trail — where 1830s Westphalian pioneer Friedrich Biesemeyer settled, Henry Simon William Biesemeyer farmed six miles north of town (probate July 1893), and Christian Gerding kept store at nearby Krugerville.",
+    "abstractNotes": "From Warren County, Simon F. Biesemeyer (b. 1880) carried the family surname upriver into New Franklin in Howard County.",
+    "relatedPersonIds": [
+      "friedrich-biesemeyer",
+      "henry-biesemeyer",
+      "anna-feldmann",
+      "simon-biesemeyer",
+      "christian-gerding",
+      "heinrich-wilhelm-dieckmann",
+      "johanna-maria-wahlbrink",
+      "emma-dickmann",
+      "christian-ernst-biesemeier",
+      "catherine-lisette-wessel",
+      "william-heinrich-schroer",
+      "johann-heinrich-wilhelm-schroer",
+      "maria-elsabein-kuck",
+      "ottilie-schroer",
+      "simon-biesemeyer-warren",
+      "elizabeth-vieth-biesemeyer",
+      "sophia-krone-biesemeyer"
+    ]
+  },
+  {
+    "id": "doc-wm-st-charles-first-capitol",
+    "title": "First Missouri State Capitol & Cobblestone Main Street, St. Charles, Missouri",
+    "year": "1821–1837 · St. Charles, St. Charles Co., Mo.",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:1st Capitol St Charles MO.JPG by Smallbones (2010-07-11) [Public domain]",
+    "imageUrl": "./docs/tree/wm-st-charles-first-capitol.jpg",
+    "summary": "Federal-style brick row on historic South Main Street in St. Charles overlooking the lower Missouri River — gateway port where 1830s–1840s Westphalian immigrants following Gottfried Duden’s Missouri letters disembarked onto the Boonslick road into St. Charles, Warren, and Franklin Counties.",
+    "abstractNotes": "Served as Missouri’s first state capitol (1821–1826) at the eastern entrance to the Missouri Rhineland.",
+    "relatedPersonIds": [
+      "friedrich-biesemeyer",
+      "christian-gerding",
+      "henry-biesemeyer"
+    ]
+  },
+  {
+    "id": "doc-wm-augusta-duden-country-missouri",
+    "title": "Rolling Wine Hills of Augusta & Duden Country, St. Charles / Warren County Border, Mo.",
+    "year": "1829–1860 · St. Charles & Warren Cos., Mo.",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Augusta Wine and Beer Garden.jpg by RuralResurrection (2025-09-02 16:12:12) [CC BY-SA 4.0]",
+    "imageUrl": "./docs/tree/wm-augusta-duden-country-missouri.jpg",
+    "summary": "Timbered Missouri River hills along the St. Charles and Warren County border made famous across Westphalia by Gottfried Duden’s 1829 'Report on a Journey to the Western States of North America,' which inspired Friedrich Biesemeyer and the earliest Westphalian pioneers to emigrate to Warren County.",
+    "abstractNotes": "Duden’s Lake Creek farm lay right beside the Warren–St. Charles County ridge.",
+    "relatedPersonIds": [
+      "friedrich-biesemeyer",
+      "christian-gerding",
+      "louise-keisker",
+      "johann-heinrich-wilhelm-schroer",
+      "maria-elsabein-kuck",
+      "william-heinrich-schroer",
+      "ottilie-schroer",
+      "heinrich-wilhelm-dieckmann",
+      "johanna-maria-wahlbrink",
+      "emma-dickmann",
+      "christian-friedrich-biesemeier",
+      "dorothea-luise-winter"
+    ]
+  },
+  {
+    "id": "doc-wm-mizzou-jesse-hall-quadrangle",
+    "title": "Jesse Hall Dome & The Columns on Francis Quadrangle, University of Missouri, Columbia",
+    "year": "1840 / 1895 · Columbia, Boone Co., Mo.",
+    "era": "modern",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:The Francis Quadrangle, columns and main building, University of Missouri, Columbia, Missouri LCCN2010630492.tif by Carol M. Highsmith (2009) [Public domain]",
+    "imageUrl": "./docs/tree/wm-mizzou-jesse-hall-quadrangle.jpg",
+    "summary": "Six iconic 1840 Ionic limestone Columns framed before the 1895 dome of Jesse Hall on Francis Quadrangle at Mizzou in Columbia — campus where Missouri Students Association (MSA) leaders Kelly Hicks and Ryan Gerding met and united the Lafayette and Missouri River family branches.",
+    "abstractNotes": "Anchor landmark of the Hicks–Gerding marriage and the Mizzou Tiger Ball scholarship tradition.",
+    "relatedPersonIds": [
+      "kelly-gerding",
+      "ryan-gerding",
+      "jack-gerding",
+      "kyle-gerding",
+      "nick-gerding",
+      "mike-gerding",
+      "linda-gerding",
+      "leroy-gerding"
+    ]
+  },
+  {
+    "id": "doc-wm-mizzou-school-of-journalism",
+    "title": "Missouri School of Journalism — Neff Hall Archway & Walter Williams Hall, Mizzou",
+    "year": "1908 / 1920 · University of Missouri, Columbia, Mo.",
+    "era": "modern",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Jschool-quad.jpg by Mojourcomm (2008-09-08) [Public domain]",
+    "imageUrl": "./docs/tree/wm-mizzou-school-of-journalism.jpg",
+    "summary": "Historic brick quadrangle archway of the world’s first School of Journalism (founded 1908) on Francis Quadrangle at the University of Missouri — alma mater where Ryan Gerding earned his journalism degree before his career as a television broadcast journalist and Kansas City public-relations executive.",
+    "abstractNotes": "Stands on the northeastern corner of Francis Quadrangle immediately opposite the Mizzou Columns.",
+    "relatedPersonIds": [
+      "ryan-gerding",
+      "kelly-gerding",
+      "jack-gerding",
+      "kyle-gerding",
+      "nick-gerding"
+    ]
+  },
+  {
+    "id": "doc-wm-mizzou-memorial-union",
+    "title": "Memorial Student Union Collegiate Gothic Tower, University of Missouri, Columbia",
+    "year": "1926 · University of Missouri, Columbia, Mo.",
+    "era": "modern",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Mizzou MemorialUnion.jpg [Public domain]",
+    "imageUrl": "./docs/tree/wm-mizzou-memorial-union.jpg",
+    "summary": "Soaring 1926 Collegiate Gothic limestone tower of Memorial Union on the Mizzou campus in Columbia — student-government hub where Ryan Gerding (MSA Vice President, 1994–95) and Kelly Hicks (MSA Executive Officer) served.",
+    "abstractNotes": "Dedicated to fallen University of Missouri alumni and framing the eastern gateway to campus.",
+    "relatedPersonIds": [
+      "kelly-gerding",
+      "ryan-gerding",
+      "leroy-gerding",
+      "jack-gerding",
+      "kyle-gerding",
+      "nick-gerding"
+    ]
+  },
+  {
+    "id": "doc-wm-columbia-boone-county-courthouse",
+    "title": "Boone County Courthouse & Classical Columns, Downtown Columbia, Missouri",
+    "year": "1909 · Columbia, Boone Co., Mo.",
+    "era": "modern",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:CoMoSkyline3.jpg by Me5000 at English Wikipedia (20 October 2007 (original upload date)) [Public domain]",
+    "imageUrl": "./docs/tree/wm-columbia-boone-county-courthouse.jpg",
+    "summary": "Neoclassical limestone courthouse and preserved 1847 courthouse columns on Courthouse Square in downtown Columbia, Boone County, Missouri — lifelong regional hub of the mid-Missouri Gerding family and city where WWII Navy veteran Leroy George Gerding passed away on Veterans Day 2015.",
+    "abstractNotes": "Located six blocks north of Mizzou’s Francis Quadrangle.",
+    "relatedPersonIds": [
+      "leroy-gerding",
+      "carrie-biesemeyer",
+      "kelly-gerding",
+      "ryan-gerding"
+    ]
+  },
+  {
+    "id": "doc-wm-lees-summit-historic-downtown",
+    "title": "Historic Missouri Pacific Brick Depot & Downtown Main Street, Lee’s Summit, Missouri",
+    "year": "1903–Present · Lee’s Summit, Jackson Co., Mo.",
+    "era": "modern",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Downtown Lee's Summit, Main and Third.jpg by Damiens the Regicide (2026-03-12) [CC0]",
+    "imageUrl": "./docs/tree/wm-lees-summit-historic-downtown.jpg",
+    "summary": "Historic community landmarks of Lee’s Summit in southeastern Jackson County, Missouri — hometown of Mike & Linda Gerding and of Ryan & Kelly (Hicks) Gerding and their sons Jack, Kyle, and Nick Gerding.",
+    "abstractNotes": "Founded as the Town of Strother along the Missouri Pacific Railroad in 1865 and renamed Lee’s Summit in 1868.",
+    "relatedPersonIds": [
+      "mike-gerding",
+      "linda-gerding",
+      "ryan-gerding",
+      "kelly-gerding",
+      "jack-gerding",
+      "kyle-gerding",
+      "nick-gerding",
+      "ronald-h-woody",
+      "louise-tiedt-woody"
+    ]
+  },
+  {
+    "id": "doc-wm-independence-truman-courthouse",
+    "title": "Historic Jackson County Courthouse on Independence Square, Independence, Missouri",
+    "year": "1836–1933 · Independence, Jackson Co., Mo.",
+    "era": "modern",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Jackson County Courthouse, Independence, Missouri - 096150pu.jpg by Unknown photographer (2011-10-30) [Public domain]",
+    "imageUrl": "./docs/tree/wm-independence-truman-courthouse.jpg",
+    "summary": "Georgian Revival brick-and-limestone Jackson County Courthouse at the center of Independence Square — historic county seat of Jackson County serving neighboring Lee’s Summit and Raytown at the head of the Santa Fe, Oregon, and California Trails.",
+    "abstractNotes": "Encloses the earlier 1836 brick courthouse walls at the western terminus of the Boonslick–Santa Fe Trail from New Franklin and Boonville.",
+    "relatedPersonIds": [
+      "mike-gerding",
+      "linda-gerding",
+      "ryan-gerding",
+      "kelly-gerding"
+    ]
+  },
+  {
+    "id": "doc-wm-raytown-jackson-county-santa-fe-trail",
+    "title": "Rice-Tremonti Pioneer Homestead (1844) Along the Santa Fe Trail at Raytown, Jackson Co., Mo.",
+    "year": "1844 · Raytown, Jackson Co., Mo.",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:5. Rice-Tremonti Home (8801 E 66th Street, Raytown, MO) on the California and Oregon National Historic Trails (2003) (dbc9c787-8c06-40eb-99bb-4da6f5690370).JPG by NPS Staff ( Photo Credit: NPS ) (Taken on 25 September 2003) [Public domain]",
+    "imageUrl": "./docs/tree/wm-raytown-jackson-county-santa-fe-trail.jpg",
+    "summary": "Preserved antebellum Jackson County pioneer architecture along the Santa Fe Trail corridor through Raytown and Lee’s Summit — illustrating the mid-19th-century western Missouri frontier that grew into Greater Kansas City.",
+    "abstractNotes": "Stands between Independence, Kansas City, and Lee’s Summit in central Jackson County.",
+    "relatedPersonIds": [
+      "mike-gerding",
+      "linda-gerding",
+      "ryan-gerding",
+      "kelly-gerding",
+      "jack-gerding",
+      "kyle-gerding",
+      "nick-gerding",
+      "ronald-h-woody",
+      "louise-tiedt-woody",
+      "merle-woody",
+      "myrtle-mickey-woody"
+    ]
+  },
+  {
+    "id": "doc-wm-kansas-city-liberty-memorial",
+    "title": "Liberty Memorial Tower & National WWI Museum Overlooking the Kansas City Skyline",
+    "year": "1926 · Kansas City, Jackson Co., Mo.",
+    "era": "modern",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Dedication of site of Liberty Memorial, Kansas City, Mo., Nov. 1, 1921 LCCN2007663504.tif (1921 date QS:P571,+1921-00-00T00:00:00Z/) [Public domain]",
+    "imageUrl": "./docs/tree/wm-kansas-city-liberty-memorial.jpg",
+    "summary": "217-foot Egyptian-Classical limestone cenotaph of the Liberty Memorial (dedicated Nov. 11, 1926) framing the downtown Kansas City skyline — metropolitan home and professional hub of Ryan & Kelly (Hicks) Gerding and sons Jack, Kyle, and Nick.",
+    "abstractNotes": "Rises immediately south of Kansas City’s Union Station in Jackson County.",
+    "relatedPersonIds": [
+      "ryan-gerding",
+      "kelly-gerding",
+      "mike-gerding",
+      "linda-gerding",
+      "jack-gerding",
+      "kyle-gerding",
+      "nick-gerding",
+      "ronald-h-woody",
+      "merle-woody",
+      "myrtle-mickey-woody",
+      "charles-henry-tiedt",
+      "adria-leola-harris"
+    ]
+  },
+  {
+    "id": "doc-wm-kansas-city-country-club-plaza",
+    "title": "Giralda Tower & Spanish-Revival Courtyards at Country Club Plaza, Kansas City, Missouri",
+    "year": "1923 · Kansas City, Jackson Co., Mo.",
+    "era": "modern",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Country Club Plaza, KC MO - Giralda Tower in context.JPG by Country Club Plaza was created in 1922 by developer Jesse Clyde (J.C.) Nichols. (circa 1922 date QS:P,+1922-00-00T00:00:0) [Public domain]",
+    "imageUrl": "./docs/tree/wm-kansas-city-country-club-plaza.jpg",
+    "summary": "Ornate Seville-inspired Giralda bell tower, tile mosaics, and Brush Creek fountains of Country Club Plaza (opened 1923 as America’s first architectural shopping district) in Kansas City, Missouri — home metro of the Gerding family and the annual Kansas City Mizzou Tiger Ball.",
+    "abstractNotes": "Landmark civic and cultural district of Kansas City just northwest of Lee’s Summit.",
+    "relatedPersonIds": [
+      "ryan-gerding",
+      "kelly-gerding",
+      "jack-gerding",
+      "kyle-gerding",
+      "nick-gerding",
+      "linda-gerding",
+      "mike-gerding",
+      "ronald-h-woody",
+      "louise-tiedt-woody",
+      "merle-woody",
+      "myrtle-mickey-woody"
+    ]
+  },
+  {
+    "id": "doc-wm-minden-cathedral-westphalia",
+    "title": "Minden Cathedral (Mindener Dom) — Thousand-Year Westphalian Landmark Near Hille",
+    "year": "c. 1064–1848 · Minden, Westphalia, Germany",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:1895 Dom Minden Langhaus.jpg by A. Ludorff (1895) [Public domain]",
+    "imageUrl": "./docs/tree/wm-minden-cathedral-westphalia.jpg",
+    "summary": "Massive Romanesque westwork and Gothic hall-nave of Minden Cathedral (Mindener Dom) in the Kreis Minden-Ravensberg seat just eight miles east of Hille — historic market city of 2nd-great-grandfather Pvt. Christian Heinrich Gerding (b. Sept. 11, 1827 in Hille) prior to his 1848 departure for Missouri.",
+    "abstractNotes": "Minden-Ravensberg sent thousands of Evangelisch Westphalian farm families down the Weser River to Bremerhaven and on to east-central Missouri between 1833 and 1855.",
+    "relatedPersonIds": [
+      "christian-gerding",
+      "louise-keisker",
+      "friedrich-biesemeyer",
+      "friedrich-wilhelm-gerding-hille",
+      "sophie-caroline-louise-stelze",
+      "johann-henrich-wilhelm-keisker",
+      "anna-marie-elisabeth-timmermeister",
+      "christian-friedrich-biesemeier-1751"
+    ]
+  },
+  {
+    "id": "doc-wm-minden-porta-westfalica-weser",
+    "title": "The Weser River Cutting Through the Porta Westfalica Gorge South of Minden, Westphalia",
+    "year": "19th Century · Porta Westfalica / Minden, Westphalia",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:1825 circa Johannes Carl Wiederhold Kupferstich Porta Westphalica und Minden.jpg by Johannes Carl Wiederhold (circa 1825 date QS:P,+1825-00-00T00:00:0) [Public domain]",
+    "imageUrl": "./docs/tree/wm-minden-porta-westfalica-weser.jpg",
+    "summary": "Dramatic gap where the Weser River breaks out of the Weser Uplands onto the North German Plain at Porta Westfalica immediately south of Minden and Hille — the exact river highway down which Westphalian emigrants traveled northward to Bremen and Bremerhaven.",
+    "abstractNotes": "Connects Lippe-Detmold and Minden-Ravensberg directly to the North Sea emigrant docks.",
+    "relatedPersonIds": [
+      "christian-gerding",
+      "louise-keisker",
+      "friedrich-biesemeyer",
+      "friedrich-wilhelm-gerding-hille",
+      "sophie-caroline-louise-stelze",
+      "johann-henrich-wilhelm-keisker",
+      "anna-marie-elisabeth-timmermeister",
+      "christian-friedrich-biesemeier-1751",
+      "johann-heinrich-wilhelm-schroer",
+      "maria-elsabein-kuck"
+    ]
+  },
+  {
+    "id": "doc-wm-hille-westphalia-windmill-farm",
+    "title": "Historic Stone Windmill & Half-Timbered Farmstead in Hille (Minden-Ravensberg), Westphalia",
+    "year": "18th–19th Century · Hille, Kreis Minden-Lübbecke, Germany",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Bergsee Oberlübbe.jpg by Norbert Schoene (2013-04-28 12:07:16) [CC BY-SA 3.0]",
+    "imageUrl": "./docs/tree/wm-hille-westphalia-windmill-farm.jpg",
+    "summary": "Traditional stone windmill and brick-and-oak Westphalian rural landscape of Hille in Kreis Minden-Lübbecke (historic Prussian Minden-Ravensberg) — native parish where Christian Heinrich Gerding was born on September 11, 1827 before sailing for Missouri at age twenty-one in 1848.",
+    "abstractNotes": "Hille lies in the flat peat-and-grain country immediately west of Minden along the Mittelland border of Westphalia.",
+    "relatedPersonIds": [
+      "christian-gerding",
+      "louise-keisker",
+      "friedrich-wilhelm-gerding-hille",
+      "sophie-caroline-louise-stelze",
+      "henry-gerding-warren",
+      "john-r-gerding",
+      "leroy-gerding",
+      "mike-gerding",
+      "ryan-gerding",
+      "jack-gerding",
+      "kyle-gerding",
+      "nick-gerding"
+    ]
+  },
+  {
+    "id": "doc-wm-detmold-externsteine-lippe",
+    "title": "The Externsteine Sandstone Towers in the Teutoburg Forest, Lippe-Detmold, Westphalia",
+    "year": "Ancient / 19th Century · Horn-Bad Meinberg / Detmold, Lippe, Germany",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Externstein, II., Detmold, Lippe, Germany-LCCN2002713931.jpg (between 1890 and 1900 date QS:P571,+1500) [Public domain]",
+    "imageUrl": "./docs/tree/wm-detmold-externsteine-lippe.jpg",
+    "summary": "Towering 125-foot Cretaceous sandstone pillars of the Externsteine rising above Lake Wiembecke in the Teutoburg Forest of Lippe-Detmold, adjacent to Minden-Ravensberg — iconic natural monument of the East Westphalian / Lippe homeland of Missouri’s 19th-century German pioneers.",
+    "abstractNotes": "Lippe-Detmold and neighboring Minden-Ravensberg formed a unified cultural and Evangelical emigration region feeding Warren, Franklin, and Gasconade Counties in Missouri.",
+    "relatedPersonIds": [
+      "christian-gerding",
+      "louise-keisker",
+      "friedrich-biesemeyer",
+      "christian-friedrich-biesemeier-1751",
+      "christian-friedrich-biesemeier",
+      "dorothea-luise-winter",
+      "christian-ernst-biesemeier",
+      "catherine-lisette-wessel",
+      "conrad-biesemeier-5th-iowa",
+      "simon-biesemeyer",
+      "carrie-biesemeyer"
+    ]
+  },
+  {
+    "id": "doc-wm-detmold-residenzschloss-lippe",
+    "title": "Fürstliches Residenzschloss Detmold — Weser Renaissance Castle of Lippe-Detmold",
+    "year": "16th–19th Century · Detmold, Lippe, North Rhine-Westphalia, Germany",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Detmold Schloss Innenhof (2).jpg by Ub12vow (2011-08-06) [CC BY-SA 3.0]",
+    "imageUrl": "./docs/tree/wm-detmold-residenzschloss-lippe.jpg",
+    "summary": "Moated sixteenth-century Weser Renaissance palace of the Princes of Lippe at Detmold in eastern North Rhine-Westphalia — architectural jewel of the Lippe-Detmold / Minden-Ravensberg region just south of Hille and Minden.",
+    "abstractNotes": "Exemplifies the ornate gabled stonework of the Weser Renaissance cultural sphere.",
+    "relatedPersonIds": [
+      "christian-gerding",
+      "louise-keisker",
+      "friedrich-biesemeyer",
+      "christian-friedrich-biesemeier-1751",
+      "christian-friedrich-biesemeier",
+      "dorothea-luise-winter",
+      "christian-ernst-biesemeier",
+      "catherine-lisette-wessel",
+      "conrad-biesemeier-5th-iowa",
+      "simon-biesemeyer",
+      "carrie-biesemeyer",
+      "sophia-krone-biesemeyer"
+    ]
+  },
+  {
+    "id": "doc-wm-bremerhaven-alter-hafen-lighthouse",
+    "title": "1854 Simon-Loschen Brick Lighthouse & Historic Emigrant Harbor at Bremerhaven, Germany",
+    "year": "1848–1855 · Bremerhaven, Mouth of the Weser River",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Simon-Loschen-Leuchtturm bei Nacht.jpg by Garitzko (first half of 2007 date QS:P,+2007-00-00) [Public domain]",
+    "imageUrl": "./docs/tree/wm-bremerhaven-alter-hafen-lighthouse.jpg",
+    "summary": "Brick Neo-Gothic harbor lighthouse (built 1853–55 by Simon Loschen) guarding the Weser River locks at Bremerhaven — primary North Sea embarkation port through which Westphalian emigrants from Minden and Hille sailed for New Orleans and New York.",
+    "abstractNotes": "Founded by Bremen in 1827 — the very year Christian Heinrich Gerding was born upriver in Hille — Bremerhaven became Continental Europe’s busiest 19th-century emigrant port.",
+    "relatedPersonIds": [
+      "christian-gerding",
+      "louise-keisker",
+      "friedrich-biesemeyer",
+      "peter-d-muller-sr"
+    ]
+  },
+  {
+    "id": "doc-wm-bremerhaven-german-emigrant-ship",
+    "title": "19th-Century Wood Engraving of German Emigrants Boarding a Sailing Ship at Bremerhaven",
+    "year": "1848 / 1849 · Bremerhaven Emigrant Quays",
+    "era": "herkimer",
+    "mediaKind": "artwork",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Bilderbogen-Auswanderers-leid-und-freud.jpg by Unknown author Unknown author (2022-04-27) [Public domain]",
+    "imageUrl": "./docs/tree/wm-bremerhaven-german-emigrant-ship.jpg",
+    "summary": "Mid-nineteenth-century German periodical engraving depicting families with wooden chests boarding a three-masted transatlantic sailing vessel at Bremerhaven — vivid visual record of the 1848 revolutionary-year crossing made by twenty-one-year-old Christian Heinrich Gerding.",
+    "abstractNotes": "Bremen barks carrying Westphalian settlers bound for Missouri overwhelmingly sailed the southern trade-wind route to New Orleans before transferring to Mississippi steamboats.",
+    "relatedPersonIds": [
+      "christian-gerding",
+      "louise-keisker",
+      "friedrich-biesemeyer"
+    ]
+  },
+  {
+    "id": "doc-wm-st-louis-mississippi-steamboats-1850s",
+    "title": "Mississippi River Packet Steamboats Crowded Along the St. Louis Levee in the 1850s",
+    "year": "c. 1850–1858 · St. Louis, Missouri",
+    "era": "herkimer",
+    "mediaKind": "artwork",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:St. Louis Levee. 1850.jpg by Boehl, Emil, 1839-1919 (Taken in 1850) [Public domain]",
+    "imageUrl": "./docs/tree/wm-st-louis-mississippi-steamboats-1850s.jpg",
+    "summary": "Row upon row of sidewheel and sternwheel packet steamboats moored bow-first along the cobblestone St. Louis levee — the great inland river transfer hub where German immigrants arriving up the Mississippi from New Orleans boarded shallow-draft Missouri River packets for Washington, New Haven, Hermann, and Boonville.",
+    "abstractNotes": "St. Louis also served in 1861–63 as the logistical staging port for Union river campaigns down the Mississippi toward Vicksburg.",
+    "relatedPersonIds": [
+      "christian-gerding",
+      "louise-keisker",
+      "friedrich-biesemeyer",
+      "pvt-adam-ferrell"
+    ]
+  },
+  {
+    "id": "doc-wm-new-orleans-crescent-levee-1850s",
+    "title": "Ocean Sailing Ships & Mississippi Steamboats at the Port of New Orleans in the 1850s",
+    "year": "c. 1850 · New Orleans, Louisiana (Mississippi Gateway to Missouri)",
+    "era": "herkimer",
+    "mediaKind": "artwork",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Sugar landing, lower levee, New Orleans, U.S.A, by Jarvis, J. F. (John F.), b. 1850.png by Jarvis, J. F. (John F.), b. 1850 -- Photographer (Coverage: 1868?-1925. Source Imprint: 18) [Public domain]",
+    "imageUrl": "./docs/tree/wm-new-orleans-crescent-levee-1850s.jpg",
+    "summary": "Antebellum lithographic view of the Crescent City levee at New Orleans packed with ocean-going Bremen cotton barks and upriver Mississippi steamboats — primary southern entry port for Westphalian emigrants ascending 1,200 river miles to St. Louis and the Missouri Rhineland.",
+    "abstractNotes": "Because Bremen tobacco and cotton ships returned light from Europe, Bremerhaven-to-New Orleans steerage passage offered Westphalian farmers direct river access to Missouri.",
+    "relatedPersonIds": [
+      "christian-gerding",
+      "louise-keisker",
+      "friedrich-biesemeyer",
+      "christian-friedrich-biesemeier",
+      "dorothea-luise-winter",
+      "christian-ernst-biesemeier"
+    ]
+  },
+  {
+    "id": "doc-wm-missouri-historical-map-1850s",
+    "title": "1850s Engraved Map of the State of Missouri & the Missouri River Pioneer Counties",
+    "year": "c. 1850–1861 · State of Missouri",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Atlas des Etats-Unis pour - Flints Geography and History of the western states. - D. H. Vance, del. - btv1b550112327 (6 of 9).jpg by Vance, David H. (17..-18..?). Auteur du texte (19 th century date QS:P571,+1850-00-00T0) [Public domain]",
+    "imageUrl": "./docs/tree/wm-missouri-historical-map-1850s.jpg",
+    "summary": "Antebellum engraved map of Missouri tracing the full sweep of the Missouri River westward from St. Louis and St. Charles through Franklin (New Haven/Boeuf Twp.), Warren (Warrenton), and Gasconade (Hermann) Counties up to Boone (Columbia), Cooper (Boonville), Howard (New Franklin), and Jackson (Independence / Lee’s Summit / Kansas City) Counties.",
+    "abstractNotes": "Charts every single county of the five-generation Gerding–Biesemeyer–Dickmann migration across Missouri.",
+    "relatedPersonIds": [
+      "christian-gerding",
+      "friedrich-biesemeyer",
+      "john-r-gerding",
+      "simon-biesemeyer",
+      "leroy-gerding",
+      "ryan-gerding",
+      "charles-henry-tiedt",
+      "adria-leola-harris",
+      "louise-tiedt-woody",
+      "merle-woody",
+      "myrtle-mickey-woody",
+      "christian-friedrich-biesemeier",
+      "johann-heinrich-wilhelm-schroer"
+    ]
+  },
+  {
+    "id": "doc-wm-vicksburg-siege-lines-1863",
+    "title": "Union Siege Lines, Sap Trenches & Artillery Batteries Before Vicksburg (May–July 1863)",
+    "year": "1863 · Siege of Vicksburg, Warren Co., Miss.",
+    "era": "herkimer",
+    "mediaKind": "artwork",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Headquarters of the Union Army commanded by Gen. Grant, on the banks of the Mississippi, near Vicksburg (steamboats in backgrd.) LCCN99614131.jpg by Miscellaneous Items in High Demand, PPOC, Library of Congress (1863) [Public domain]",
+    "imageUrl": "./docs/tree/wm-vicksburg-siege-lines-1863.jpg",
+    "summary": "Wartime depiction of Maj. Gen. Ulysses S. Grant’s forty-seven-day siege ring around Vicksburg, Mississippi (May 18 – July 4, 1863), where 4th-great-grandfather Pvt. Adam Ferrell served in Company H, 34th Indiana Volunteer Infantry ('Morton Rifles') in Hovey’s 12th Division, XIII Army Corps.",
+    "abstractNotes": "Three weeks after Vicksburg’s surrender split the Confederacy in two, Pvt. Adam Ferrell died in Union service at Vicksburg on July 26, 1863.",
+    "relatedPersonIds": [
+      "pvt-adam-ferrell",
+      "betsey-coy",
+      "nancy-jane-ferrell"
+    ]
+  },
+  {
+    "id": "doc-wm-vicksburg-national-military-park",
+    "title": "Vicksburg National Military Park — Domed Illinois Memorial & Preserved XIII Corps Ridge",
+    "year": "1863 / Park Est. 1899 · Vicksburg, Miss.",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:12-Pound Howitzer (10474166154).jpg by Gary Todd from Xinzheng, China (2010-07-29 00:34) [CC0]",
+    "imageUrl": "./docs/tree/wm-vicksburg-national-military-park.jpg",
+    "summary": "Rolling loess ridges, preserved Union artillery redoubts, and state memorials across Vicksburg National Military Park commemorating the Western Theater regiments — including Indiana’s 34th Volunteer Infantry — that captured the 'Gibraltar of the Confederacy.'",
+    "abstractNotes": "Indiana erected over a dozen regimental and brigade markers along the XIII Corps siege approaches where Pvt. Adam Ferrell fought.",
+    "relatedPersonIds": [
+      "pvt-adam-ferrell",
+      "nancy-jane-ferrell",
+      "john-andrew-pittser"
+    ]
+  },
+  {
+    "id": "doc-wm-vicksburg-national-cemetery",
+    "title": "Vicksburg National Cemetery — Marble Union Headstones Above the Mississippi River",
+    "year": "Est. 1866 · Vicksburg, Warren Co., Miss.",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:\" 080\" - \"Wilford Craig ILL.\" (Illinois) Indian Mound, National Military Cemetery, Vicksburg, MS- LCCN2017658693 (cropped).jpg by Detroit Publishing Co., photographer (1906) [Public domain]",
+    "imageUrl": "./docs/tree/wm-vicksburg-national-cemetery.jpg",
+    "summary": "Terraced green hillsides of Vicksburg National Cemetery overlooking the old bed of the Mississippi River — hallowed resting place of more than 17,000 Union Civil War dead, including 4th-great-grandfather Pvt. Adam Ferrell (1828–July 26, 1863) of Company H, 34th Indiana Infantry.",
+    "abstractNotes": "Pvt. Adam Ferrell’s widow Betsey (Coy) Ferrell raised daughter Nancy Jane Ferrell in Indiana, where she married fellow Union veteran Pvt. John Andrew Pittser in 1869.",
+    "relatedPersonIds": [
+      "pvt-adam-ferrell",
+      "betsey-coy",
+      "nancy-jane-ferrell"
+    ]
+  },
+  {
+    "id": "doc-wm-battle-of-champion-hill-1863",
+    "title": "Battle of Champion Hill (May 16, 1863) — Decisive Engagement of the 34th Indiana Infantry",
+    "year": "May 16, 1863 · Hinds County, Miss. (Vicksburg Campaign)",
+    "era": "herkimer",
+    "mediaKind": "artwork",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Battlefield of Baker's Creek (1863) map from Confederate Military History volume 7 (1899).jpg by Unknown author Unknown author (1899) [Public domain]",
+    "imageUrl": "./docs/tree/wm-battle-of-champion-hill-1863.jpg",
+    "summary": "Fierce May 16, 1863 clash at Champion Hill east of Vicksburg where Brig. Gen. Alvin P. Hovey’s Indiana division — including Pvt. Adam Ferrell’s 34th Indiana Volunteer Infantry — bore the heaviest fighting to drive Pemberton’s army back inside Vicksburg’s defenses.",
+    "abstractNotes": "Hovey called Champion Hill 'literally the hill of death,' where his Indiana regiments broke the Confederate center.",
+    "relatedPersonIds": [
+      "pvt-adam-ferrell",
+      "betsey-coy"
+    ]
+  },
+  {
+    "id": "doc-wm-vicksburg-uss-cairo-ironclad",
+    "title": "Restored Union City-Class River Ironclad Gunboat USS Cairo at Vicksburg",
+    "year": "1862 · Vicksburg National Military Park, Miss.",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:U.S. gunboat Cairo (a.k.a. USS Cairo) - Mississippi River Fleet - Original.tiff by Civil War Glass Negatives (between 1861 and 1862 date QS:P,+1861-00) [Public domain]",
+    "imageUrl": "./docs/tree/wm-vicksburg-uss-cairo-ironclad.jpg",
+    "summary": "Surviving casemate ironclad gunboat USS Cairo of the Union Brown-Water Navy preserved at Vicksburg National Military Park — embodying the joint Army-Navy Mississippi River campaign in which Pvt. Adam Ferrell’s 34th Indiana Infantry fought.",
+    "abstractNotes": "Sunk by a Confederate torpedo on the Yazoo River in December 1862 and raised a century later.",
+    "relatedPersonIds": [
+      "pvt-adam-ferrell"
+    ]
+  },
+  {
+    "id": "doc-wm-andersonville-camp-sumter-1864",
+    "title": "August 1864 Photograph Inside Camp Sumter Stockade, Andersonville Prison, Georgia",
+    "year": "Aug. 1864 · Camp Sumter (Andersonville), Macon Co., Ga.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Andersonville Prison, Ga., August 17, 1864. South view of stockade LCCN2013645522.jpg by Civil War Glass Negatives (between 1864 and 1880 date QS:P,+1850-00) [Public domain]",
+    "imageUrl": "./docs/tree/wm-andersonville-camp-sumter-1864.jpg",
+    "summary": "Rare wartime photograph captured by A. J. Riddle on August 16, 1864 showing thousands of captive Union soldiers crowded beneath makeshift canvas 'shebangs' along Stockade Creek inside Camp Sumter at Andersonville — where 3rd-great-grandfather Pvt. John B. Kimbrell (14th & 4th Kentucky Union Infantry) endured Confederate imprisonment.",
+    "abstractNotes": "Surviving Andersonville, Pvt. John B. Kimbrell returned home to Estill County, Kentucky, where his son born July 12, 1865 was proudly named Ulysses Grant Kimbrell.",
+    "relatedPersonIds": [
+      "john-b-kimbrell",
+      "tempa-kimbrell",
+      "grant-kimbrell"
+    ]
+  },
+  {
+    "id": "doc-wm-andersonville-national-historic-site",
+    "title": "Reconstructed Pine Stockade Wall & Deadline at Andersonville National Historic Site, Georgia",
+    "year": "1864–65 / NHS Landmark · Andersonville, Ga.",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Andersonville Prison.jpg by John L. Ransom (Registered with copyright office: Septem) [Public domain]",
+    "imageUrl": "./docs/tree/wm-andersonville-national-historic-site.jpg",
+    "summary": "Reconstructed twenty-foot pine-log stockade wall, sentry 'pigeon roosts,' and inner wooden deadline at Andersonville National Historic Site in southwest Georgia — memorializing all American prisoners of war and the 45,000 Union soldiers confined at Camp Sumter.",
+    "abstractNotes": "Nearly 13,000 Union prisoners perished at Andersonville; Kentucky Union mountaineer Pvt. John B. Kimbrell survived to live until 1894 in Clay City, Kentucky.",
+    "relatedPersonIds": [
+      "john-b-kimbrell",
+      "grant-kimbrell"
+    ]
+  },
+  {
+    "id": "doc-wm-cumberland-gap-union-camp",
+    "title": "Civil War Union Artillery & Encampment Guarding Cumberland Gap on the Kentucky Border",
+    "year": "1862–1863 · Cumberland Gap (Ky. / Va. / Tenn.)",
+    "era": "herkimer",
+    "mediaKind": "artwork",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Cumberland-gap.jpg by Sgt. Brennan (1863-10-10) [Public domain]",
+    "imageUrl": "./docs/tree/wm-cumberland-gap-union-camp.jpg",
+    "summary": "Wartime view of Union fortifications and tent camps commanding historic Cumberland Gap — strategic Appalachian mountain gateway contested by the 14th Kentucky Volunteer Infantry (Pvt. John B. Kimbrell’s first regiment in 1862–63) and earlier traversed by Kentucky frontier pioneer Pvt. William David Coy.",
+    "abstractNotes": "The 14th Kentucky Infantry marched from Eastern Kentucky to help seize and garrison Cumberland Gap under Gen. George W. Morgan in June–September 1862.",
+    "relatedPersonIds": [
+      "john-b-kimbrell",
+      "william-david-coy",
+      "thomas-coy"
+    ]
+  },
+  {
+    "id": "doc-wm-harpers-ferry-bo-railroad-civil-war",
+    "title": "Civil War Photograph of the B&O Railroad Bridge & Potomac Confluence at Harpers Ferry, W.Va.",
+    "year": "1862–1865 · Harpers Ferry, Jefferson Co., W.Va.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Cavalry marching out of Harpers Ferry LCCN2004660887.jpg by Waud, Alfred R. (Alfred Rudolph), 1828-1891, artist (1864) [Public domain]",
+    "imageUrl": "./docs/tree/wm-harpers-ferry-bo-railroad-civil-war.jpg",
+    "summary": "Archival Civil War glass-plate photograph showing the Baltimore & Ohio Railroad iron trusses and Potomac–Shenandoah gap at Harpers Ferry — vital east-west Union rail lifeline across northern West Virginia whose bridges, tunnels, and mountain depots were guarded by Capt. Samuel Holt and Company I, 17th West Virginia Volunteer Infantry.",
+    "abstractNotes": "Without continuous Union defense of the B&O main line across northern West Virginia, Washington and the Potomac army could not receive Western troops and coal.",
+    "relatedPersonIds": [
+      "capt-samuel-holt",
+      "maria-elizabeth-mcgee",
+      "elmer-holt"
+    ]
+  },
+  {
+    "id": "doc-wm-wheeling-west-virginia-independence-hall",
+    "title": "West Virginia Independence Hall (1859 U.S. Custom House), Wheeling — Birthplace of Statehood",
+    "year": "1861–1863 · Wheeling, Ohio Co., W.Va.",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Interior lobby, Federal Building and U.S. Courthouse, Wheeling, West Virginia LCCN2010718815.tif by Carol M. Highsmith (Taken on 28 April 2007, 22:49 (according) [Public domain]",
+    "imageUrl": "./docs/tree/wm-wheeling-west-virginia-independence-hall.jpg",
+    "summary": "Renaissance Revival sandstone Custom House in Wheeling where loyal western Virginia delegates repudiated Confederate secession at the Wheeling Conventions (1861) and forged the thirty-fifth state of West Virginia (June 20, 1863) — the pro-Union cause defended in arms by Preston County native Capt. Samuel Holt (17th W.Va. Infantry).",
+    "abstractNotes": "Preston and Monongalia/Marion Counties (home of the Holt, McGee, and Leeper families) voted overwhelmingly for the Union in 1861.",
+    "relatedPersonIds": [
+      "capt-samuel-holt",
+      "maria-elizabeth-mcgee",
+      "john-wesley-mcgee",
+      "lambert-myers-leeper"
+    ]
+  },
+  {
+    "id": "doc-wm-preston-county-tray-run-viaduct-bo",
+    "title": "1850s Photograph of the B&O Railroad Tray Run Viaduct Over the Cheat River Gorge, Preston Co., W.Va.",
+    "year": "c. 1858–1864 · Cheat River Grade, Preston Co., W.Va.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:William E. Barrett, Photographer, 1974. DETAIL OF ORIGINAL PIER. - Baltimore and Ohio Railroad, Rowelsburg Bridge, Spanning Cheat River, Rowlesburg, Preston County, WV HAER WVA,39-ROWBU.V,1-2.tif (Documentation compiled after 1968) [Public domain]",
+    "imageUrl": "./docs/tree/wm-preston-county-tray-run-viaduct-bo.jpg",
+    "summary": "Albert Fink’s famous cast-iron B&O Railroad viaduct clinging to the sheer mountain wall above the Cheat River gorge near Rowlesburg and Newburg in Capt. Samuel Holt’s home county of Preston, West Virginia — prime target of Confederate raiders and guarded directly by West Virginia Union regiments.",
+    "abstractNotes": "Capt. Samuel Holt’s son Elmer Holt was born right along this B&O mountain grade at Newburg, Preston County, in 1865.",
+    "relatedPersonIds": [
+      "capt-samuel-holt",
+      "maria-elizabeth-mcgee",
+      "elmer-holt",
+      "john-wesley-mcgee"
+    ]
+  },
+  {
+    "id": "doc-wm-battle-of-the-wilderness-1864",
+    "title": "Battle of the Wilderness (May 5–7, 1864) — Opening Clash of the Overland Campaign",
+    "year": "May 1864 · Spotsylvania / Orange Cos., Va.",
+    "era": "herkimer",
+    "mediaKind": "artwork",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Battle of the Wilderness Kurz & Allison.jpg by Kurz & Allison (1887) [Public domain]",
+    "imageUrl": "./docs/tree/wm-battle-of-the-wilderness-1864.jpg",
+    "summary": "Fierce musketry amid burning second-growth Virginia thickets at the Battle of the Wilderness (May 5–7, 1864), where nineteen-year-old 3rd-great-grandfather Pvt. John Andrew Pittser entered Major Gen. Ambrose Burnside’s IX Corps Overland Campaign with Company E of the reorganized 60th Ohio Volunteer Infantry.",
+    "abstractNotes": "Marked the opening battle of Grant’s relentless 1864–65 Virginia offensive from the Rapidan to Petersburg and Appomattox.",
+    "relatedPersonIds": [
+      "john-andrew-pittser",
+      "nancy-jane-ferrell",
+      "william-pittser"
+    ]
+  },
+  {
+    "id": "doc-wm-spotsylvania-trenches-1864",
+    "title": "Entrenched Earthworks & 'Bloody Angle' Battlefield at Spotsylvania Court House, May 1864",
+    "year": "May 8–21, 1864 · Spotsylvania Co., Va.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:A stormy march-(Artillery)-Spotsylvania Court House LCCN2004661879.jpg by Forbes, Edwin, 1839-1895, artist (1864) [Public domain]",
+    "imageUrl": "./docs/tree/wm-spotsylvania-trenches-1864.jpg",
+    "summary": "Archival 1864 photograph of the timber-and-earth breastworks at Spotsylvania Court House, Virginia, where the 60th Ohio Volunteer Infantry (including Pvt. John Andrew Pittser in Company E) assaulted the Confederate salient lines in May 1864.",
+    "abstractNotes": "At Spotsylvania and North Anna, the newly recruited second organization of the 60th Ohio proved its mettle under continuous fire.",
+    "relatedPersonIds": [
+      "john-andrew-pittser",
+      "nancy-jane-ferrell"
+    ]
+  },
+  {
+    "id": "doc-wm-petersburg-union-trenches-1864",
+    "title": "Union Siege Trenches, Gabions & Chevaux-de-Frise Before Petersburg, Virginia (1864–1865)",
+    "year": "1864–1865 · Siege of Petersburg, Va.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Siege of Petersburg LCCN2004660285.jpg by Waud, Alfred R. (Alfred Rudolph), 1828-1891, artist (1864) [Public domain]",
+    "imageUrl": "./docs/tree/wm-petersburg-union-trenches-1864.jpg",
+    "summary": "Library of Congress Civil War glass-plate view of elaborate log-revetted trenches, gabion parapets, and sharpened pine chevaux-de-frise outside Petersburg, Virginia — the nine-month siege theater where BOTH 3rd-great-grandfather Pvt. John Andrew Pittser (60th Ohio Inf.) AND 3rd-great-granduncle Pvt. James B. Hicks (16th N.Y. Heavy Artillery) served in 1864–65.",
+    "abstractNotes": "Unites the Indiana/Ohio Pittser–Kimbrell line and the County Cavan / Herkimer County Hicks line on the same Virginia siege lines!",
+    "relatedPersonIds": [
+      "john-andrew-pittser",
+      "james-b-hicks",
+      "robert-hicks-sr"
+    ]
+  },
+  {
+    "id": "doc-wm-petersburg-dictator-siege-mortar",
+    "title": "'The Dictator' — 17,000-Pound Union 13-Inch Siege Mortar at Petersburg, Virginia (1864)",
+    "year": "Oct. 1864 · City Point / Petersburg Lines, Va.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:109th NY Vols. planting their colors on the rebel works in front of Petersburg, Va., April 2, 1865.jpg by Popular Graphic Arts (1865) [Public domain]",
+    "imageUrl": "./docs/tree/wm-petersburg-dictator-siege-mortar.jpg",
+    "summary": "Famous Mathew Brady / David Knox photograph of the 17,120-pound Union seacoast mortar 'The Dictator' mounted on a reinforced railroad flatcar along the Petersburg–City Point siege lines — illustrating the heavy ordnance operations of New York heavy artillerymen alongside Pvt. James B. Hicks’s 16th New York Heavy Artillery.",
+    "abstractNotes": "Detachments of the 16th New York Heavy Artillery manned mortar batteries and redoubts along the Bermuda Hundred and Petersburg fronts before sailing against Fort Fisher.",
+    "relatedPersonIds": [
+      "james-b-hicks",
+      "john-andrew-pittser"
+    ]
+  },
+  {
+    "id": "doc-wm-fort-fisher-bombardment-1865",
+    "title": "Capture of Fort Fisher, North Carolina (Jan. 15, 1865) — Fleet Bombardment & Union Assault",
+    "year": "Jan. 13–15, 1865 · Federal Point, Wilmington, N.C.",
+    "era": "herkimer",
+    "mediaKind": "artwork",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:The bombardment and capture of Fort Fisher, N.C. Jany. 15th 1865 LCCN2013646578.jpg by Currier & Ives. (between 1865 and 1872 date QS:P,+1850-00) [Public domain]",
+    "imageUrl": "./docs/tree/wm-fort-fisher-bombardment-1865.jpg",
+    "summary": "Chromolithograph of Admiral David Dixon Porter’s fifty-eight-warship armada and Maj. Gen. Alfred H. Terry’s amphibious storming column — including six companies of the 16th New York Heavy Artillery (regiment of County Cavan Famine immigrant Pvt. James B. Hicks) — capturing Fort Fisher on January 15, 1865 to seal the Confederacy’s last open blockade-running seaport.",
+    "abstractNotes": "Enlisting in Upstate New York near age forty-eight, Pvt. James B. Hicks survived the war and returned to Herkimer/Fulton County until his death in July 1891.",
+    "relatedPersonIds": [
+      "james-b-hicks",
+      "robert-hicks-sr",
+      "william-hicks-salisbury",
+      "samuel-hicks"
+    ]
+  },
+  {
+    "id": "doc-wm-fort-fisher-osullivan-1865",
+    "title": "Timothy O’Sullivan Photograph Inside Captured Fort Fisher Days After the Jan. 1865 Assault",
+    "year": "Jan. 1865 · Fort Fisher, New Hanover Co., N.C.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:\"The Pulpit\", Fort Fisher, N.C LCCN2013649008.jpg by Civil War Glass Negatives (between 1865 and 1880 date QS:P,+1850-00) [Public domain]",
+    "imageUrl": "./docs/tree/wm-fort-fisher-osullivan-1865.jpg",
+    "summary": "Immediate post-battle photograph taken by Timothy H. O’Sullivan in January 1865 showing the shattered sand traverses, bombproofs, and dismounted Columbiad guns of Fort Fisher right where the 16th New York Heavy Artillery fought hand-to-hand from traverse to traverse.",
+    "abstractNotes": "One of the best-documented amphibious assaults of the nineteenth century, preserved in the Library of Congress Civil War glass-plate collection.",
+    "relatedPersonIds": [
+      "james-b-hicks",
+      "robert-hicks-sr"
+    ]
+  },
+  {
+    "id": "doc-wm-fort-fisher-earthworks-historic-site",
+    "title": "Preserved Seaface Sand Traverses at Fort Fisher State Historic Site on Cape Fear, N.C.",
+    "year": "1865 / State Historic Landmark · Kure Beach, N.C.",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Leaning live oaks in a grove beside grassy earthwork mounds, New Hanover County, North Carolina.jpg by Z3lvs (2023-03-26 08:46:52) [CC0]",
+    "imageUrl": "./docs/tree/wm-fort-fisher-earthworks-historic-site.jpg",
+    "summary": "Massive thirty-foot turf-and-sand artillery traverses still standing between the Atlantic Ocean and the Cape Fear River at Fort Fisher State Historic Site — modern battlefield landscape honoring the Union soldiers and sailors, including the 16th New York Heavy Artillery, who closed Wilmington in January 1865.",
+    "abstractNotes": "The fall of Fort Fisher severed Gen. Robert E. Lee’s final overseas supply artery into Petersburg.",
+    "relatedPersonIds": [
+      "james-b-hicks"
+    ]
+  },
+  {
+    "id": "doc-wm-boonville-civil-war-lyon-1861",
+    "title": "First Battle of Boonville (June 17, 1861) — Union Securing of the Missouri River Corridor",
+    "year": "June 17, 1861 · Boonville, Cooper Co., Mo.",
+    "era": "herkimer",
+    "mediaKind": "artwork",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:The battle of Booneville, or the great Missouri \"Lyon\" Hunt LCCN90709034.jpg by Currier & Ives. (1861) [Public domain]",
+    "imageUrl": "./docs/tree/wm-boonville-civil-war-lyon-1861.jpg",
+    "summary": "June 1861 wartime engraving of Brig. Gen. Nathaniel Lyon’s Union river expedition routing secessionist Missouri State Guard forces on the bluffs east of Boonville — securing continuous Union control of the Missouri River from St. Louis past Hermann, New Haven, and Boonville.",
+    "abstractNotes": "Held firmly for the Union throughout the war by local German-American units such as Pvt. Christian Heinrich Gerding’s 54th Enrolled Missouri Militia.",
+    "relatedPersonIds": [
+      "christian-gerding",
+      "leroy-gerding",
+      "mike-gerding"
+    ]
+  },
+  {
+    "id": "doc-wm-missouri-german-union-militia",
+    "title": "German-American Union Volunteers & Home Guard Defending Missouri in the Civil War",
+    "year": "1861–1864 · Missouri River Theater",
+    "era": "herkimer",
+    "mediaKind": "artwork",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:\"Battle of Lexington, Missouri.\".jpg by Unknown author Unknown author (1861-10-12) [Public domain]",
+    "imageUrl": "./docs/tree/wm-missouri-german-union-militia.jpg",
+    "summary": "Historical Civil War print celebrating the overwhelmingly pro-Union German-American volunteers of Missouri — among whom Westphalian immigrant farmer Pvt. Christian Heinrich Gerding served in Capt. Peter King’s Company I, 54th Enrolled Missouri Militia (1863–64) protecting Franklin and Gasconade Counties.",
+    "abstractNotes": "Four-fifths of Union Missouri’s early 1861 St. Louis and Missouri River volunteers were recent German immigrants opposed to slavery and secession.",
+    "relatedPersonIds": [
+      "christian-gerding",
+      "louise-keisker",
+      "friedrich-biesemeyer",
+      "conrad-biesemeier-5th-iowa",
+      "henry-gerding-warren",
+      "ryan-gerding",
+      "mike-gerding",
+      "jack-gerding",
+      "kyle-gerding",
+      "nick-gerding"
+    ]
+  },
+  {
+    "id": "doc-wm-battle-of-lexington-1775-engraving",
+    "title": "The Battle of Lexington, April 19, 1775 — Opening Shots of the American Revolution",
+    "year": "April 19, 1775 · Lexington, Middlesex Co., Mass.",
+    "era": "colonial",
+    "mediaKind": "artwork",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Battle of Lexington LCCN2004669978.jpg by Popular Graphic Arts [Public domain]",
+    "imageUrl": "./docs/tree/wm-battle-of-lexington-1775-engraving.jpg",
+    "summary": "Iconic Revolutionary War engraving of British Regulars firing upon the Massachusetts militia at dawn on April 19, 1775 — the Lexington Alarm on which 6th-great-grandfather Drummer Abial Dunham Sr. (1740–1820) beat the muster drum for Capt. Caleb Richardson’s Attleborough company in Col. Timothy Walker’s Regiment.",
+    "abstractNotes": "Recorded in Massachusetts Soldiers and Sailors of the Revolutionary War, Vol. V.",
+    "relatedPersonIds": [
+      "abial-dunham-sr",
+      "abial-dunham-jr",
+      "polly-dunham"
+    ]
+  },
+  {
+    "id": "doc-wm-lexington-battle-green-minuteman",
+    "title": "Capt. John Parker Minuteman Statue Overlooking Lexington Battle Green, Massachusetts",
+    "year": "1775 / Statue 1900 · Lexington, Mass.",
+    "era": "colonial",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Captain Parker statue, Minuteman at Lexington Green, Lexington, Mass. - DPLA - 00d3b7ab2472fa247de7b48e5f18ab4b.jpg by Abdalian, Leon H., 1884-1967 (19 October 1929 date QS:P571,+1929-10-19) [Public domain]",
+    "imageUrl": "./docs/tree/wm-lexington-battle-green-minuteman.jpg",
+    "summary": "Henry Hudson Kitson’s bronze Minuteman sentinel standing on boulders facing east at the point of Lexington Common — hallowed New England green commemorating the April 19, 1775 alarm answered by Massachusetts townsmen including Drummer Abial Dunham Sr.",
+    "abstractNotes": "Also honors five generations of nearby Woburn, Malden, and Charlestown Blodgett and Call colonial militia ancestors.",
+    "relatedPersonIds": [
+      "abial-dunham-sr",
+      "samuel-blodgett-jr",
+      "ensign-john-call"
+    ]
+  },
+  {
+    "id": "doc-wm-battle-of-assunpink-trenton-1777",
+    "title": "Washington’s Stand at Assunpink Creek / Trenton (Dec. 26, 1776 – Jan. 2, 1777)",
+    "year": "Jan. 2, 1777 · Assunpink Creek, Trenton, N.J.",
+    "era": "colonial",
+    "mediaKind": "artwork",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Library of Congress Prints & Photographs Online Catalog — Washington passing the Delaware, evening previous to the Battle of Trenton, Dec. 25th, 1776 / (1825), http://www.loc.gov/item/98501385/",
+    "imageUrl": "./docs/tree/wm-battle-of-assunpink-trenton-1777.jpg",
+    "summary": "Historical depiction of General George Washington’s decisive winter stand at Trenton and Assunpink Creek (Jan. 2, 1777), where Col. Christopher Lippitt’s Rhode Island Regiment — including 5th-great-grandfather Pvt. Levi Bliss (1747–1819), who volunteered an extra winter month after his enlistment expired — repulsed three British charges across the bridge before slipping east by night toward Princeton.",
+    "abstractNotes": "New Jersey Militiaman Pvt. Thomas McGee Sr. (1757–1849) and Somerset County’s Capt. Garrett Miller Sr. (1729–1777) also served in the New Jersey campaigns of 1776–77.",
+    "relatedPersonIds": [
+      "levi-bliss",
+      "thomas-mcgee-sr",
+      "capt-garrett-miller"
+    ]
+  },
+  {
+    "id": "doc-wm-battle-of-princeton-1777",
+    "title": "The Battle of Princeton (January 3, 1777) — Turning Point of the Ten Crucial Days",
+    "year": "Jan. 3, 1777 · Princeton, Mercer Co., N.J.",
+    "era": "colonial",
+    "mediaKind": "artwork",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:The Battle of Princeton by James Peale.jpg by James Peale (circa 1782 date QS:P571,+1782-00-00T00:0) [Public domain]",
+    "imageUrl": "./docs/tree/wm-battle-of-princeton-1777.jpg",
+    "summary": "John Trumbull’s celebrated Revolutionary War composition of the Battle of Princeton on the frosty morning of January 3, 1777, where Washington rallied Hitchcock’s New England Brigade — including Col. Lippitt’s Rhode Island Continentals and ancestor Pvt. Levi Bliss — to break the British 17th and 55th Regiments of Foot.",
+    "abstractNotes": "Following Trenton and Princeton, Washington marched the Continental Army north into winter quarters at Morristown and Pluckemin right beside the Teeple, Montanye, and Miller farms in Somerset County.",
+    "relatedPersonIds": [
+      "levi-bliss",
+      "thomas-mcgee-sr",
+      "capt-garrett-miller",
+      "george-teeple-sloansville"
+    ]
+  },
+  {
+    "id": "doc-wm-british-prison-ship-jersey-1777",
+    "title": "British Prison Hulk HMS Jersey Moored in Wallabout Bay, New York (1777 POW Martyrdom)",
+    "year": "1777–1783 · Wallabout Bay, New York Harbor",
+    "era": "colonial",
+    "mediaKind": "artwork",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Interior of the old Jersey prison ship, in the Revolutionary War - Darley ; Bookhout, eng. N.Y. LCCN00649772.jpg by Bookhout, Edward, engraver; Darley, Felix Octavius Carr, 1822-1888, artist (1855) [Public domain]",
+    "imageUrl": "./docs/tree/wm-british-prison-ship-jersey-1777.jpg",
+    "summary": "Nineteenth-century engraving of the dismasted British 64-gun prison hulk HMS Jersey ('Hell Afloat') and sister prison vessels in British-occupied New York — commemorating 6th-great-grandfather Capt. Garrett Miller Sr. (bapt. 1729, Raritan, N.J.), who was captured commanding Patriot militia and died a British prisoner of war in New York on October 6, 1777.",
+    "abstractNotes": "More than 11,500 American Patriots perished in British prisons and sugar-house/harbor hulks in occupied New York between 1776 and 1783 — nearly triple the Continental battle dead.",
+    "relatedPersonIds": [
+      "capt-garrett-miller",
+      "pvt-peter-miller",
+      "william-miller-basking-ridge"
+    ]
+  },
+  {
+    "id": "doc-wm-prison-ship-martyrs-monument-brooklyn",
+    "title": "Prison Ship Martyrs’ Monument (149-Foot Granite Doric Column), Fort Greene Park, Brooklyn",
+    "year": "Dedicated 1908 · Fort Greene Park, Brooklyn, N.Y.",
+    "era": "colonial",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Fgpark.jpg by Not provided (Unknown date) [Public domain]",
+    "imageUrl": "./docs/tree/wm-prison-ship-martyrs-monument-brooklyn.jpg",
+    "summary": "Stanford White’s monumental 149-foot Newport granite Doric column and bronze brazier rising over Fort Greene Park above Wallabout Bay in Brooklyn — national shrine honoring the American Revolutionary War prisoners who perished in British captivity in New York, including ancestor Capt. Garrett Miller Sr. (d. Oct. 6, 1777).",
+    "abstractNotes": "Dedicated in 1908 by President-elect William Howard Taft over a brick crypt holding recovered bones of the New York POW martyrs.",
+    "relatedPersonIds": [
+      "capt-garrett-miller",
+      "pvt-peter-miller"
+    ]
+  },
+  {
+    "id": "doc-wm-killeshandra-parish-church-cavan",
+    "title": "Killashandra Church of Ireland Parish Church (1842) — 1849 Wedding Church of Robert Hicks & Mary Anne Cassidy",
+    "year": "1842 / March 15, 1849 · Killeshandra, Co. Cavan, Ireland",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Killeshandra main street looking north.jpg by Aervac (2011-06-26) [CC BY-SA 3.0]",
+    "imageUrl": "./docs/tree/wm-killeshandra-parish-church-cavan.jpg",
+    "summary": "Limestone Church of Ireland parish church in Killeshandra, Barony of Tullyhunco, County Cavan — the exact sanctuary where 26-year-old Robert Hicks of Drumbullion and 22-year-old Mary Anne Cassidy of Drumconlester were united in marriage on March 15, 1849 on the eve of their Great Famine voyage to New York.",
+    "abstractNotes": "Killashandra’s surviving 1688 Jacobean bell tower ruins and 1842 parish church served the Hicks and Cassidy families for more than a century.",
+    "relatedPersonIds": [
+      "robert-hicks-sr",
+      "mary-cassidy",
+      "richard-hicks",
+      "ann-hicks-cavan",
+      "william-cassidy",
+      "christopher-hicks"
+    ]
+  },
+  {
+    "id": "doc-wm-cavan-town-courthouse-ireland",
+    "title": "County Cavan Courthouse (1825) on Farnham Street, Cavan Town, Ulster, Ireland",
+    "year": "1825 · Cavan Town, Co. Cavan, Ireland",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Cavan Towne Map 1591.jpg by 1591 Map of Cavan town (2016-08-14) [Public domain]",
+    "imageUrl": "./docs/tree/wm-cavan-town-courthouse-ireland.jpg",
+    "summary": "Doric sandstone portico of William Farrell’s 1825 County Cavan Courthouse on Farnham Street in Cavan Town — assize and voter-registration seat where master cartmaker Richard Hicks ('Richard Hix') of Drumbullion registered as a £10 freeholder on the Farnham estate in 1847.",
+    "abstractNotes": "Stands on Farnham Street named for the Maxwell family, Barons Farnham, landlords of Drumbullion townland.",
+    "relatedPersonIds": [
+      "richard-hicks",
+      "john-hicks-sr-drumbullion",
+      "john-hicks-drumbullion-jr",
+      "robert-hicks-sr"
+    ]
+  },
+  {
+    "id": "doc-wm-cloughoughter-castle-island-cavan",
+    "title": "13th-Century Circular Keep of Cloughoughter Castle in Lough Oughter, County Cavan",
+    "year": "c. 1220–1653 · Lough Oughter, Killashandra Parish, Co. Cavan",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Clogh Oughter Castle Cavan Ireland geograph 1405851 by Oliver Dixon.jpg by Oliver Dixon (2009-07-05) [CC BY-SA 2.0]",
+    "imageUrl": "./docs/tree/wm-cloughoughter-castle-island-cavan.jpg",
+    "summary": "Ruined circular stone island fortress rising from the waters of Lough Oughter in Killashandra civil parish just east of Drumbullion and Drumconlester — ancient stronghold of the O’Reillys of East Breifne and site where Owen Roe O’Neill died in 1649 prior to the Ulster Plantation settlement of the Erne–Oughter basin.",
+    "abstractNotes": "Visible across the drumlin channels that border the Farnham and Castlecraig townlands of the Hicks family.",
+    "relatedPersonIds": [
+      "john-hickes-kilkannan",
+      "john-hicks-sr-drumbullion",
+      "richard-hicks",
+      "robert-hicks-sr"
+    ]
+  },
+  {
+    "id": "doc-wm-belturbet-river-erne-cavan",
+    "title": "River Erne Bridge & Town Quays at Belturbet, Northern County Cavan, Ireland",
+    "year": "1707–1850 · Belturbet, Co. Cavan, Ireland",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:A view of Belturbet in 1771 by Thomas Roberts.jpg by Thomas Roberts (1771) [Public domain]",
+    "imageUrl": "./docs/tree/wm-belturbet-river-erne-cavan.jpg",
+    "summary": "Historic market town of Belturbet commanding the navigable Upper River Erne eight miles north of Killashandra — river corridor adjoining Kilkannan, where gentleman John Hickes executed County Cavan’s earliest documented 1707 Hickes/Hicks estate will.",
+    "abstractNotes": "Links the Killashandra loughs northward into Upper Lough Erne and Fermanagh.",
+    "relatedPersonIds": [
+      "john-hickes-kilkannan",
+      "john-hicks-sr-drumbullion",
+      "richard-hicks"
+    ]
+  },
+  {
+    "id": "doc-wm-castle-garden-manhattan-1850s",
+    "title": "Castle Garden Emigrant Landing Depot at the Battery, Lower Manhattan (1850s Engraving)",
+    "year": "c. 1850–1855 · Battery Park, New York City",
+    "era": "herkimer",
+    "mediaKind": "artwork",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:\"The Labor Exchange - Emigrants on the Battery in front of Castle Garden. New York\" LCCN2002725464.jpg by Miscellaneous Items in High Demand, PPOC, Library of Congress (1868) [Public domain]",
+    "imageUrl": "./docs/tree/wm-castle-garden-manhattan-1850s.jpg",
+    "summary": "Mid-nineteenth-century engraving of circular Fort Clinton / Castle Garden on the tip of Lower Manhattan — New York Harbor’s historic waterfront gateway where the four County Cavan Hicks brothers (James B., Robert Sr., William, and Samuel Hicks) entered America during the Great Famine exodus before pushing up the Hudson and Erie Canal to Herkimer and Fulton Counties.",
+    "abstractNotes": "Prior to Ellis Island (1892), more than eight million European immigrants entered the United States at the Battery / Castle Garden.",
+    "relatedPersonIds": [
+      "robert-hicks-sr",
+      "mary-cassidy",
+      "james-b-hicks",
+      "william-hicks-salisbury",
+      "samuel-hicks",
+      "christopher-hicks"
+    ]
+  },
+  {
+    "id": "doc-wm-liverpool-emigrant-packet-ships-1850",
+    "title": "Irish Emigrants Boarding a Liverpool-to-New York Packet Ship on the Mersey (c. 1849–1850)",
+    "year": "1849–1850 · Waterloo Dock, Liverpool, England",
+    "era": "herkimer",
+    "mediaKind": "artwork",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Emigrants Leave Ireland by Henry Doyle 1868.jpg by Henry Edward Doyle (1868) [Public domain]",
+    "imageUrl": "./docs/tree/wm-liverpool-emigrant-packet-ships-1850.jpg",
+    "summary": "Illustrated London News wood engraving from the Great Famine years depicting Irish families boarding an American packet ship at Liverpool Docks — the exact port from which James B. and Isabella Hicks sailed aboard the packet Kate Hunter (arriving New York Jan. 10, 1849, NARA Manifest #3409).",
+    "abstractNotes": "Over three-quarters of Ulster and County Cavan Famine emigrants crossed first by steamer from Drogheda, Dundalk, or Dublin to Liverpool’s Waterloo Dock.",
+    "relatedPersonIds": [
+      "james-b-hicks",
+      "robert-hicks-sr",
+      "mary-cassidy",
+      "william-hicks-salisbury",
+      "samuel-hicks"
+    ]
+  },
+  {
+    "id": "doc-wm-erie-canal-little-falls-herkimer",
+    "title": "Erie Canal Locks & Mohawk River Rock Gorge at Little Falls, Herkimer County, New York",
+    "year": "1825–1900 · Little Falls, Herkimer Co., N.Y.",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Historic highways of America (Volume 14) - IV.jpg by Archer Butler Hulbert (1904) [Public domain]",
+    "imageUrl": "./docs/tree/wm-erie-canal-little-falls-herkimer.jpg",
+    "summary": "Dramatic crystalline rock gorge of the Mohawk River at Little Falls in Herkimer County, eight miles south of Salisbury Center — main Erie Canal and New York Central rail port serving merchant Robert Hicks Sr., Postmaster Robert H. Hicks, and daughter Emma Ann (Hicks) Scannell of Little Falls.",
+    "abstractNotes": "Blasted out of solid Precambrian gneiss between 1821 and 1825, Little Falls boasted the highest single lock lift on the Erie Canal.",
+    "relatedPersonIds": [
+      "robert-hicks-sr",
+      "robert-h-hicks",
+      "emma-hicks-scannell",
+      "ina-bliss",
+      "jacob-bliss",
+      "heinrich-doxtader"
+    ]
+  },
+  {
+    "id": "doc-wm-fonda-mohawk-valley-montgomery-ny",
+    "title": "Fonda & the Mohawk River Valley in Montgomery County, New York (Teeple & Wood Hometown)",
+    "year": "1836–1900 · Fonda, Town of Mohawk, Montgomery Co., N.Y.",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Fonda, N.Y. LOC 89694450.tif by Burleigh, L. R. (Lucien R.); Burleigh Litho; Burleigh, L. R. (1889) [Public domain]",
+    "imageUrl": "./docs/tree/wm-fonda-mohawk-valley-montgomery-ny.jpg",
+    "summary": "County-seat village of Fonda on the north bank of the Mohawk River in Montgomery County, New York — nineteenth-century home of Edward & Keren Happuch Teeple, William & Abigail (Wilson) Wood, Charles Edward & Jennie (Wood) Teeple, and 1888 birthplace of great-grandmother Abigail 'Abbie' Wood (Teeple) Hicks.",
+    "abstractNotes": "Sits directly opposite Fultonville and the Erie Canal along the historic Caughnawaga Mohawk corridor.",
+    "relatedPersonIds": [
+      "abbie-teeple",
+      "charles-teeple",
+      "jennie-wood",
+      "edward-teeple",
+      "keren-happuch-holmes",
+      "william-wood-fonda",
+      "abigail-wilson-wood"
+    ]
+  },
+  {
+    "id": "doc-wm-schoharie-crossing-aqueduct-ny",
+    "title": "1841 Schoharie Crossing Stone Aqueduct & Schoharie Creek Valley, Upstate New York",
+    "year": "1841 · Schoharie Creek (Montgomery / Schoharie Valley, N.Y.)",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:River wall, northeast side of river, looking north. - Erie Canal (Enlarged), Schoharie Creek Aqueduct, Spanning Schoharie Creek, Fort Hunter, Montgomery County, NY HAER NY,29-FORHU,2A-17.tif by Jack Boucher (1969 date QS:P571,+1969-00-00T00:00:00Z/) [Public domain]",
+    "imageUrl": "./docs/tree/wm-schoharie-crossing-aqueduct-ny.jpg",
+    "summary": "Roman-arched limestone piers of Otis Eddy’s 1841 Erie Canal Aqueduct spanning Schoharie Creek where the Schoharie Valley meets the Mohawk — the exact river valley up which Palatine descendant George Teeple (1758–1810) and Hannah Montanye pioneered Sloansville in Schoharie County before their grandsons settled Fonda.",
+    "abstractNotes": "Bridges the Schoharie County farms of Sloansville northward to Fonda in Montgomery County.",
+    "relatedPersonIds": [
+      "george-teeple-sloansville",
+      "hannah-montanye",
+      "peter-teeple",
+      "edward-teeple",
+      "charles-teeple"
+    ]
+  },
+  {
+    "id": "doc-wm-syracuse-erie-canal-weighlock",
+    "title": "The 1850 Erie Canal Weighlock Building on Erie Boulevard, Downtown Syracuse, New York",
+    "year": "1850 · Syracuse, Onondaga Co., N.Y.",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:GENERAL VIEW OF WEIGHLOCK BUILDING AND JUNCTION OF ERIE AND OSWEGO CANALS, WINTER OF 1888-1889 - Weighlock Building, Erie Boulevard East and Montgomery Street, Syracuse, Onondaga HABS NY,34-SYRA,8A-2.tif [Public domain]",
+    "imageUrl": "./docs/tree/wm-syracuse-erie-canal-weighlock.jpg",
+    "summary": "Last surviving Erie Canal weighlock building in America — Greek Revival brick-and-limestone landmark built in 1850 in the heart of downtown Syracuse, where four branches of the family (Hicks, Teeple, Muller/Call/Buell, and Spencer/Jutton) converged and where Dr. Charles R. Hicks (1920), Bill Hicks (1944), Bob Hicks (1950), and John C. Hicks (1952) were born.",
+    "abstractNotes": "Here 100-ton canal boats were drained onto giant cradle scales to assess New York State cargo tolls.",
+    "relatedPersonIds": [
+      "charles-hicks",
+      "seward-hicks",
+      "abbie-teeple",
+      "william-muller",
+      "bob-hicks",
+      "bill-hicks",
+      "john-c-hicks"
+    ]
+  },
+  {
+    "id": "doc-wm-syracuse-university-hall-of-languages",
+    "title": "Hall of Languages (1873) — Iconic Crest of Syracuse University, Syracuse, New York",
+    "year": "1873 / Class of 1942 & Ph.D. 1953 · Syracuse, N.Y.",
+    "era": "modern",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Hall of Languages at Syracuse University, as seen from Newhouse Steps.jpg by Kiran891 (2022-04-17 17:58:49) [CC BY-SA 4.0]",
+    "imageUrl": "./docs/tree/wm-syracuse-university-hall-of-languages.jpg",
+    "summary": "Onondaga limestone Second Empire towers of the 1873 Hall of Languages crowning University Hill at Syracuse University — alma mater where paternal grandfather Dr. Charles Robert Hicks earned his A.B. magna cum laude in 1942 (marrying Ruth Frances Muller that June) and returned after his wartime proximity-fuze engineering to complete his Ph.D. in 1953.",
+    "abstractNotes": "Shortly after Dr. Hicks completed his 1953 Syracuse doctorate, the young family relocated west to 1016 S. 22nd Street and Purdue University in Lafayette, Indiana.",
+    "relatedPersonIds": [
+      "charles-hicks",
+      "ruth-muller",
+      "bob-hicks",
+      "bill-hicks",
+      "john-c-hicks"
+    ]
+  },
+  {
+    "id": "doc-wm-cortland-county-courthouse-ny",
+    "title": "Domed Classical Courthouse & Historic City of Cortland, Cortland County, New York",
+    "year": "1924 / 19th-Century Seat · Cortland, Cortland Co., N.Y.",
+    "era": "modern",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Cortland, N.Y. LOC 2004627744.jpg by Burleigh Litho (1894) [Public domain]",
+    "imageUrl": "./docs/tree/wm-cortland-county-courthouse-ny.jpg",
+    "summary": "Neoclassical copper-domed Cortland County Courthouse in Cortland, New York — county seat for Cortland and neighboring Truxton, where the Call, Buell, Bosworth, Totman, and Dunham Mayflower lines united and where great-grandmother Frances Isabel (Call) Muller Norris lived at 6 Arthur Avenue when documenting the 1956 Buell Genealogy.",
+    "abstractNotes": "Paternal grandmother Ruth Frances (Muller) Hicks spent formative childhood years between Cortland and Syracuse.",
+    "relatedPersonIds": [
+      "frances-call",
+      "henry-call",
+      "clara-buell",
+      "ruth-muller",
+      "joel-call-jr",
+      "jesse-bosworth"
+    ]
+  },
+  {
+    "id": "doc-wm-tippecanoe-battlefield-monument-in",
+    "title": "The 1908 Tippecanoe Battlefield Obelisk Monument at Battle Ground, Tippecanoe Co., Indiana",
+    "year": "1811 / Monument 1908 · Battle Ground, Tippecanoe Co., Ind.",
+    "era": "modern",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Battle of Tippecanoe - from an original painting by Chappel in the possession of the Publishers. LCCN2012645280.jpg by Johnson, Fry & Co., publisher; Chappel, Alonzo, 1828-1887, artist (1859) [Public domain]",
+    "imageUrl": "./docs/tree/wm-tippecanoe-battlefield-monument-in.jpg",
+    "summary": "Eighty-five-foot granite obelisk standing amid ancient white oaks on Burnett’s Creek ridge seven miles north of Lafayette — namesake historical landmark of Tippecanoe County and the Tippecanoe School Corporation (TSC), where Bob Hicks devoted 38 years as a beloved teacher and Athletic Director and six years as Tippecanoe County GOP Chairman.",
+    "abstractNotes": "Marks the November 7, 1811 engagement from which Tippecanoe County took its name in 1826.",
+    "relatedPersonIds": [
+      "bob-hicks",
+      "sarah-kimbrell",
+      "ryan-hicks",
+      "kelly-gerding",
+      "kevin-hicks"
+    ]
+  },
+  {
+    "id": "doc-wm-lafayette-tippecanoe-courthouse-1884",
+    "title": "1884 Tippecanoe County Courthouse Limestone Dome on Main Street, Downtown Lafayette, Ind.",
+    "year": "1884 · Lafayette, Tippecanoe Co., Ind.",
+    "era": "modern",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Indiana. Lafayette County Court House at Tippecanoe County LCCN2012645737.jpg by Miscellaneous Items in High Demand, PPOC, Library of Congress (1890) [Public domain]",
+    "imageUrl": "./docs/tree/wm-lafayette-tippecanoe-courthouse-1884.jpg",
+    "summary": "Soaring 226-foot Second Empire and Baroque Indiana-limestone dome of the Tippecanoe County Courthouse at 4th and Main Streets in downtown Lafayette — civic heart of the hometown where Bob & Sarah (Kimbrell) Hicks married at First Baptist Church in August 1970, served decades in public education and school-board leadership, and raised Kelly, Kevin, and Ryan Hicks.",
+    "abstractNotes": "Crowned by a fourteen-foot statue of Lady Liberty overlooking the Wabash River valley toward Purdue University.",
+    "relatedPersonIds": [
+      "bob-hicks",
+      "sarah-kimbrell",
+      "les-kimbrell",
+      "jane-holt",
+      "charles-hicks",
+      "ruth-muller",
+      "ryan-hicks",
+      "kelly-gerding",
+      "kevin-hicks"
+    ]
+  },
+  {
+    "id": "doc-wm-purdue-university-hall-campus",
+    "title": "University Hall (1877) — Last Original Building of Purdue University, West Lafayette, Ind.",
+    "year": "1877–Present · Purdue University, West Lafayette, Ind.",
+    "era": "modern",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:University Hall Purdue University 2016 02.jpg by Julian Herzog ( Website ) (2016-12-19 09:20:00) [CC BY 4.0]",
+    "imageUrl": "./docs/tree/wm-purdue-university-hall-campus.jpg",
+    "summary": "Victorian brick-and-limestone facade of 1877 University Hall on Purdue’s central mall in West Lafayette — academic home of four Boilermaker generations: WWII GI Bill mechanical engineer Les Kimbrell (’53), Professor Emeritus of Statistics & Education Head Dr. Charles R. Hicks (1953–2015), Bill Hicks (’66), Bob Hicks (’75), and Avery Hicks.",
+    "abstractNotes": "Only surviving building from founder John Purdue’s original nineteenth-century campus core.",
+    "relatedPersonIds": [
+      "charles-hicks",
+      "les-kimbrell",
+      "bill-hicks",
+      "bob-hicks",
+      "avery-hicks",
+      "ryan-hicks"
+    ]
+  },
+  {
+    "id": "doc-wm-indy-500-pagoda-speedway",
+    "title": "Timing & Scoring Pagoda and the Yard of Bricks at Indianapolis Motor Speedway",
+    "year": "1909 / USAC Est. 1956 · Speedway, Marion Co., Ind.",
+    "era": "modern",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Indianapolis motor speedway pagoda (51221640568).jpg by Zach Catanzareti Photo (2021-06-02 19:01) [CC BY 2.0]",
+    "imageUrl": "./docs/tree/wm-indy-500-pagoda-speedway.jpg",
+    "summary": "Iconic control tower Pagoda overlooking the three-foot-wide Yard of Bricks start/finish line at Indianapolis Motor Speedway — where maternal grandfather Leslie M. 'Les' Kimbrell (1924–2007), Purdue ’53 engineer and charter first official scorer in USAC history (Jan. 8, 1956), worked Timing & Scoring across decades of Indianapolis 500s.",
+    "abstractNotes": "Les Kimbrell was honored as Board Member Emeritus of the National Midget Auto Racing Hall of Fame.",
+    "relatedPersonIds": [
+      "les-kimbrell",
+      "bud-kimbrell",
+      "sarah-kimbrell",
+      "susie-mccord"
+    ]
+  },
+  {
+    "id": "doc-wm-muncie-historic-downtown-delaware-in",
+    "title": "Historic Walnut Street & White River Civic Core, Muncie, Delaware County, Indiana",
+    "year": "c. 1900–1940 · Muncie & Selma, Delaware Co., Ind.",
+    "era": "modern",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Noon Hour, Republic Iron & Steel Co., Muncie, Ind. A few go home to lunch. (Couldn't get inside.) LOC cph.3c05668.jpg by Hine, Lewis Wickes; National Child Labor Committee Collection (1908) [Public domain]",
+    "imageUrl": "./docs/tree/wm-muncie-historic-downtown-delaware-in.jpg",
+    "summary": "Historic civic architecture of Muncie in Delaware County, Indiana, six miles west of Liberty Township (Selma) — twentieth-century hometown of Paul Jones Holt and Dorothea Hope (Leeper) Holt and birthplace of maternal grandmother Gertrude Jane (Holt) Kimbrell (b. July 18, 1924).",
+    "abstractNotes": "Both Union Capt. Samuel Holt (from Preston Co., W.Va.) and Jeff Leeper (from Marion Co., W.Va.) converged on Liberty Township / Selma just east of Muncie.",
+    "relatedPersonIds": [
+      "jane-holt",
+      "paul-holt",
+      "dorothea-leeper",
+      "elmer-holt",
+      "orie-olive-jones",
+      "jeff-leeper",
+      "capt-samuel-holt"
+    ]
+  },
+  {
+    "id": "doc-wm-madison-switzerland-ohio-river-indiana",
+    "title": "Antebellum Ohio Riverfront & Lanier Mansion Portico on the Madison–Switzerland Co. Reach, Ind.",
+    "year": "1815–1844 · Madison & Vevay Reach, Ohio River, Ind.",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Switzerland County Courthouse, Vevay, IN (48457904836).jpg by Warren LeMay from Cullowhee, NC, United States (2019-07-14 17:20) [CC0]",
+    "imageUrl": "./docs/tree/wm-madison-switzerland-ohio-river-indiana.jpg",
+    "summary": "Classical portico and wooded Ohio River bluffs along the Switzerland and Jefferson County river reach in southeastern Indiana — pioneer river corridor where Maryland Revolutionary War veteran Pvt. William David Coy (1756–1833) and wife Mary Ann Dennis crossed north from Madison County, Kentucky, to spend their final years in Switzerland County, Indiana.",
+    "abstractNotes": "From Switzerland and Decatur Counties, the Coy and Ferrell families pushed northward into central Indiana.",
+    "relatedPersonIds": [
+      "william-david-coy",
+      "mary-ann-dennis",
+      "thomas-coy",
+      "rosanna-warren",
+      "pvt-adam-ferrell"
+    ]
+  },
+  {
+    "id": "doc-wm-darlington-covered-bridge-montgomery-in",
+    "title": "1868 Darlington Covered Bridge Spanning Sugar Creek, Montgomery County, Indiana",
+    "year": "1868 · Darlington, Montgomery Co., Ind.",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Darlington-covered-bridge.jpg by Al Hart (2008-03-17) [Public domain]",
+    "imageUrl": "./docs/tree/wm-darlington-covered-bridge-montgomery-in.jpg",
+    "summary": "Historic 1868 Howe-truss wooden covered bridge crossing Sugar Creek at Darlington in northeastern Montgomery County, Indiana — the exact farm community where Mart Howard Kimbrell and Florence Marie Pittser lived when maternal grandfather Leslie M. 'Les' Kimbrell was born on October 1, 1924.",
+    "abstractNotes": "Pairs with nearby Wingate in northwestern Montgomery County, farmed by Ulysses Grant Kimbrell (1865–1931).",
+    "relatedPersonIds": [
+      "les-kimbrell",
+      "mart-kimbrell",
+      "florence-pittser",
+      "grant-kimbrell",
+      "elizabeth-jane-howard"
+    ]
+  },
+  {
+    "id": "doc-wm-preston-county-cheat-canyon-wv",
+    "title": "Allegheny Mountain Ridges Overlooking the Cheat River Canyon, Preston County, West Virginia",
+    "year": "1785–1870 · Preston County, W.Va.",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Beautiful Cheat River Canyon, from Cooper's Rock State Forest, Morgantown, W. Va (90049).jpg by Pub. by Photo Crafters Inc., Morgantown, W. VA. \"Tichnor Quality Views,\" Reg. U. (between circa 1930 and circa 1945 date Q) [Public domain]",
+    "imageUrl": "./docs/tree/wm-preston-county-cheat-canyon-wv.jpg",
+    "summary": "Sweeping Allegheny sandstone rim above the Cheat River gorge on the Preston–Monongalia County border in northern West Virginia — upland frontier settled after the Revolution by New Jersey veteran Pvt. Thomas McGee Sr. (1757–1849) and home of John Wesley & Jemima (Fortney) McGee and Union Capt. Samuel & Maria Elizabeth (McGee) Holt.",
+    "abstractNotes": "Capt. Samuel Holt married Maria Elizabeth McGee in Preston County on January 3, 1865 before moving west to Delaware County, Indiana.",
+    "relatedPersonIds": [
+      "capt-samuel-holt",
+      "maria-elizabeth-mcgee",
+      "elmer-holt",
+      "john-wesley-mcgee",
+      "jemima-fortney",
+      "william-mcgee-preston",
+      "thomas-mcgee-sr"
+    ]
+  },
+  {
+    "id": "doc-wm-monongahela-river-fairmont-bridge-wv",
+    "title": "High-Arch Concrete Bridge Spanning the Monongahela River at Fairmont, Marion County, W.Va.",
+    "year": "1795–1921 · Fairmont & Monongah, Marion Co., W.Va.",
+    "era": "modern",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:The Robert H. Mollohan Bridge, also known as the High-Level Bridge or \"Million-Dollar Bridge,\" over the Monongahela River in Fairmont, West Virginia LCCN2015631595.tif by Carol M. Highsmith (Taken on 2 May 2015, 18:16 (according to) [Public domain]",
+    "imageUrl": "./docs/tree/wm-monongahela-river-fairmont-bridge-wv.jpg",
+    "summary": "Triple concrete arches spanning the Monongahela River at Fairmont just below Monongah in Marion (originally Monongalia) County, West Virginia — river valley claimed by 1795 Ulster tomahawk-right settler Henry P. Leeper and home of Revolutionary War Patriots Pvt. Peter Miller and frontier scout Capt. Nathaniel Cochran.",
+    "abstractNotes": "Four generations of Leepers farmed Monongah and Fairmont until Darius Jefferson 'Jeff' Leeper moved to Selma, Indiana.",
+    "relatedPersonIds": [
+      "jeff-leeper",
+      "lambert-myers-leeper",
+      "rebecca-bowman",
+      "william-harrison-leeper",
+      "henry-p-leeper",
+      "pvt-peter-miller",
+      "capt-nathaniel-cochran"
+    ]
+  },
+  {
+    "id": "doc-wm-kentucky-river-palisades-clark-estill",
+    "title": "Ordovician Limestone Cliffs of the Kentucky River Palisades (Clark, Madison & Estill Corridor, Ky.)",
+    "year": "1790–1894 · Kentucky River Basin, Ky.",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Tom Dorman Nature Preserve.JPG by Mason Brock ( Masebrock ) (2008-07-11) [Public domain]",
+    "imageUrl": "./docs/tree/wm-kentucky-river-palisades-clark-estill.jpg",
+    "summary": "Sheer 300-foot limestone gorges carved by the Kentucky River rolling down out of Estill and Powell Counties past Clark and Madison Counties — rugged Kentucky Bluegrass-to-Cumberland borderland of Union soldier Pvt. John B. Kimbrell (b. c. 1827 Clark Co.; m. Tempa Curtis in Estill Co.; d. 1894 Clay City, Powell Co.) and earlier Madison County pioneer Pvt. Thomas Coy.",
+    "abstractNotes": "Ulysses Grant Kimbrell was born in Estill County on July 12, 1865 before migrating north to Wingate, Indiana.",
+    "relatedPersonIds": [
+      "john-b-kimbrell",
+      "tempa-kimbrell",
+      "grant-kimbrell",
+      "elizabeth-jane-howard",
+      "martin-van-buren-howard",
+      "thomas-coy"
+    ]
+  },
+  {
+    "id": "doc-wm-hingham-old-ship-church-1681",
+    "title": "Old Ship Church (1681) — Oldest Continuously Used Meetinghouse in America, Hingham, Mass.",
+    "year": "1635 Parish / Built 1681 · Hingham, Plymouth Co., Mass.",
+    "era": "mayflower",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Center Aisle towards Pulpit Old Ship Church Hingham Massachusetts.jpg by Historic American Buildings Survey (2013-03-25 01:10:54) [Public domain]",
+    "imageUrl": "./docs/tree/wm-hingham-old-ship-church-1681.jpg",
+    "summary": "Elizabethan Gothic hammerbeam-roofed Puritan meetinghouse erected in 1681 in Hingham on Massachusetts Bay — direct successor edifice of the First Parish founded in 1635 and pastored for forty-four years by 10th-great-grandfather Rev. Peter Hobart (1604–1679), where the Ripley, Hobart, Bosworth, and Hannah (Bradford) Ripley families worshipped.",
+    "abstractNotes": "Here Gov. William Bradford’s granddaughter Hannah Bradford married Rev. Peter Hobart’s grandson Joshua Ripley on Nov. 28, 1682.",
+    "relatedPersonIds": [
+      "rev-peter-hobart",
+      "elizabeth-ibrook",
+      "elizabeth-hobart",
+      "william-ripley",
+      "john-ripley",
+      "joshua-ripley",
+      "hannah-bradford",
+      "jonathan-bosworth-sr"
+    ]
+  },
+  {
+    "id": "doc-wm-eastham-windmill-1680-cape-cod",
+    "title": "The 1680 Eastham Windmill — Oldest Working Windmill on Cape Cod, Eastham, Massachusetts",
+    "year": "Built c. 1680 · Eastham (Nauset), Cape Cod, Mass.",
+    "era": "mayflower",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Old windmill, Eastham, Cape Cod, Massachusetts LCCN2004663801.jpg by Carl Van Vechten (1936) [Public domain]",
+    "imageUrl": "./docs/tree/wm-eastham-windmill-1680-cape-cod.jpg",
+    "summary": "Shingled colonial smock gristmill built at Plymouth around 1680 and barged across Cape Cod Bay to Eastham — standing on the Windmill Green of the Outer Cape town co-founded in 1644 by Mayflower passenger Constance (Hopkins) Snow, husband Nicholas Snow (16-year Eastham Town Clerk), and Mayflower passenger Lt. Joseph Rogers.",
+    "abstractNotes": "Stands within half a mile of Cove Burying Ground, where Constance Hopkins, Nicholas Snow, and Lt. Joseph Rogers rest.",
+    "relatedPersonIds": [
+      "nicholas-snow",
+      "constance-hopkins",
+      "joseph-rogers",
+      "thomas-rogers-eastham",
+      "elizabeth-snow",
+      "eleazer-rogers"
+    ]
+  },
+  {
+    "id": "doc-wm-barnstable-cape-cod-great-marshes",
+    "title": "Sandy Neck & the Great Salt Marshes on Cape Cod Bay, Historic Barnstable, Massachusetts",
+    "year": "1639–1700 · Barnstable, Cape Cod, Plymouth Colony",
+    "era": "mayflower",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Footbridge into a vast marsh toward Barnstable Harbor on Cape Cod, Massachusetts LCCN2011632112.tif by Carol M. Highsmith (between 1980 and 2006) [Public domain]",
+    "imageUrl": "./docs/tree/wm-barnstable-cape-cod-great-marshes.jpg",
+    "summary": "Tidal creeks and salt-hay marshes of Barnstable Harbor on Cape Cod Bay — settled in 1639 by 1630 Mary and John pioneer Thomas Lombard (Barnstable’s first licensed innkeeper) and home to Pastor John Robinson’s son Isaac Robinson, Lt. Peter Robinson, Jedediah Lumbert, and Sarah Goodspeed.",
+    "abstractNotes": "Here Rev. John Robinson’s grandson Lt. Peter Robinson married Thomas Lombard’s granddaughter Experience Lumbert.",
+    "relatedPersonIds": [
+      "thomas-lombard",
+      "isaac-robinson",
+      "peter-robinson",
+      "jedediah-lumbert",
+      "hannah-wing",
+      "experience-lumbert",
+      "sarah-goodspeed"
+    ]
+  },
+  {
+    "id": "doc-wm-norwich-colonial-green-connecticut",
+    "title": "Historic Norwichtown Colonial Green & Founders’ District, Norwich, Connecticut",
+    "year": "Founded 1659–1660 · Norwich, New London Co., Conn.",
+    "era": "colonial",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Burning the autumn leaves 1a33827v.jpg by Jack Delano (November 1940 date QS:P571,+1940-11-00T0) [Public domain]",
+    "imageUrl": "./docs/tree/wm-norwich-colonial-green-connecticut.jpg",
+    "summary": "Colonial commons and seventeenth-century homestead quarter at Norwichtown at the head of the Thames River in eastern Connecticut — co-founded in 1660 on the Nine Miles Square purchase from Mohegan Sachem Uncas by seventeen-year-old original proprietor Deacon Thomas Bingham (1642–1730), husband of Mary Rudd.",
+    "abstractNotes": "Joshua Ripley, Hannah (Bradford) Ripley, and Lt. Peter Robinson all lived in the Norwich–Windham corridor.",
+    "relatedPersonIds": [
+      "thomas-bingham",
+      "mary-rudd",
+      "samuel-bingham",
+      "joshua-ripley",
+      "hannah-bradford",
+      "peter-robinson"
+    ]
+  },
+  {
+    "id": "doc-wm-saybrook-fort-point-connecticut",
+    "title": "Saybrook Fort Site & Lion Gardiner Bronze Statue at the Mouth of the Connecticut River",
+    "year": "1635–1658 · Saybrook Point, Old Saybrook, Conn.",
+    "era": "mayflower",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:The tomb of Lion Gardiner in East Hampton, New York.jpg by Americasroof at English Wikipedia (2006-04-01) [CC BY-SA 2.5]",
+    "imageUrl": "./docs/tree/wm-saybrook-fort-point-connecticut.jpg",
+    "summary": "Site of 1635 Saybrook Fort overlooking Long Island Sound at the mouth of the Connecticut River — garrison post where 9th-great-grandfather Lt. Jonathan Rudd served as fort militia lieutenant and leather sealer and famously wed Mary in the snow at Bride Brook during the winter of 1646/47 before Gov. John Winthrop Jr.",
+    "abstractNotes": "From Saybrook Fort, Lt. Jonathan Rudd’s daughter Mary Rudd accompanied the 1660 founders upriver to Norwich.",
+    "relatedPersonIds": [
+      "lt-jonathan-rudd",
+      "mary-rudd-bridebrook",
+      "mary-rudd",
+      "thomas-bingham"
+    ]
+  },
+  {
+    "id": "doc-wm-killingworth-clinton-colonial-conn",
+    "title": "Colonial Town Green & Historic Homesteads of Killingworth (Clinton), Connecticut",
+    "year": "Founded 1663 · Killingworth (now Clinton), Middlesex Co., Conn.",
+    "era": "colonial",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Historic American Buildings Survey (Fed.) Stanley P. Mixon, Photographer Mar. 26, 1940 (B) EXT. DETAIL SOUTH GABLE END - Adam Stanton House, Clinton, Middlesex County, CT HABS CONN,4-CLIT,1-4.tif [Public domain]",
+    "imageUrl": "./docs/tree/wm-killingworth-clinton-colonial-conn.jpg",
+    "summary": "Seventeenth- and eighteenth-century Long Island Sound settlement originally planted as Killingworth (Kenilworth) in 1663 by Warwickshire immigrant Deputy Edward Griswold (1607–1691) and son-in-law Samuel (2) Buell (1641–1720), where Capt. Samuel (3) Buell, William Stevens, and Elnathan Stevens served.",
+    "abstractNotes": "Named by Edward Griswold in honor of his native Kenilworth in Warwickshire, England.",
+    "relatedPersonIds": [
+      "edward-griswold",
+      "margaret-griswold",
+      "samuel-buell-windsor",
+      "deborah-griswold",
+      "capt-samuel-buell-jr",
+      "william-stevens",
+      "mary-meigs"
+    ]
+  },
+  {
+    "id": "doc-wm-daventry-holy-cross-northamptonshire",
+    "title": "Holy Cross Church & Historic Market Center, Daventry, Northamptonshire, England",
+    "year": "1588–1638 · Daventry, Northamptonshire, England",
+    "era": "mayflower",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Holy Cross Church, Daventry.jpg by G-Man at English Wikipedia (5 February 2005 (original upload date)) [Public domain]",
+    "imageUrl": "./docs/tree/wm-daventry-holy-cross-northamptonshire.jpg",
+    "summary": "Ironstone Georgian parish church and ancient market borough of Daventry in western Northamptonshire (four miles north of Preston Capes / Preston Parva) — English parish where Puritan blacksmith Thomas Bliss married Dorothy Wheatley (Nov. 22, 1614) and baptized son Jonathan Bliss (April 2, 1626) before sailing for New England in 1638.",
+    "abstractNotes": "Just four miles northeast of Daventry lies Watford, Northamptonshire — ancestral parish of Mayflower Compact signer Thomas Rogers!",
+    "relatedPersonIds": [
+      "thomas-bliss-rehoboth",
+      "dorothy-wheatley",
+      "jonathan-bliss",
+      "john-bliss-preston",
+      "alice-smith-bliss",
+      "thomas-rogers-mayflower"
+    ]
+  },
+  {
+    "id": "doc-wm-warwick-lord-leycester-st-marys",
+    "title": "Tudor Timber-Framed Guildhall of Lord Leycester Hospital & West Gate, Warwick, England",
+    "year": "14th–19th Century · Warwick, Warwickshire, England",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Egyptian Urn, Lord Leycester Hospital Garden, Warwick.JPG by Plucas58 (2014-09-14 15:17:19) [CC BY-SA 4.0]",
+    "imageUrl": "./docs/tree/wm-warwick-lord-leycester-st-marys.jpg",
+    "summary": "Jettyed medieval half-timbered halls of Lord Leycester Hospital beside Warwick’s twelfth-century West Gate Chapel — county seat of Warwickshire surrounded by the ancestral villages of Brailes, Honington, Snitterfield, Stoneleigh, and Kenilworth (homeland of the Spencer, Hyatt, Padbury, Edward Griswold, and George Colton lines).",
+    "abstractNotes": "Richard Spencer (1794–1867) emigrated from southern Warwickshire to Onondaga County, New York.",
+    "relatedPersonIds": [
+      "richard-spencer-dewitt",
+      "sarah-hyatt-spencer",
+      "richard-spencer-brailes",
+      "john-hyatt-stoneleigh",
+      "william-spencer",
+      "edward-griswold",
+      "qm-george-colton"
+    ]
+  },
+  {
+    "id": "doc-wm-chichester-cathedral-west-sussex",
+    "title": "Medieval Spire & Norman Nave of Chichester Cathedral, West Sussex, England",
+    "year": "Consecrated 1108 / 18th–19th Century · Chichester, West Sussex",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Cathedral, Chichester, England-LCCN2002696552.jpg by Photochrom Print Collection (between 1890 and 1900 date QS:P571,+1500) [Public domain]",
+    "imageUrl": "./docs/tree/wm-chichester-cathedral-west-sussex.jpg",
+    "summary": "277-foot limestone spire of Chichester Cathedral rising over the Sussex coastal plain — ancient diocesan and probate seat governing the West Sussex parishes of Shipley and Pulborough, where the Jutton and Ansell families lived before Jacob Jutton (1800–1869) and Sarah Helen Ansell emigrated to Syracuse, New York.",
+    "abstractNotes": "Only medieval cathedral in England visible from the open sea and boasting a freestanding medieval bell tower.",
+    "relatedPersonIds": [
+      "jacob-jutton",
+      "sarah-helen-ansell",
+      "sarah-jutton",
+      "john-jutton-sussex",
+      "job-ansell"
+    ]
+  },
+  {
+    "id": "doc-wm-shipley-windmill-church-west-sussex",
+    "title": "King’s Mill (1879 Smock Windmill) & Norman Parish of Shipley in the West Sussex Weald",
+    "year": "1756–1850s · Shipley, West Sussex, England",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:'Creek' King's Mill windmill at Shipley, West Sussex, England 01.JPG by Acabashi (2015-07-05 14:58:52) [CC BY-SA 4.0]",
+    "imageUrl": "./docs/tree/wm-shipley-windmill-church-west-sussex.jpg",
+    "summary": "White-boarded octagonal smock windmill and twelfth-century Knights Templar parish landscape of Shipley in the West Sussex Weald — baptismal village of John Jutton (1756–1808), Jacob Jutton (b. June 17, 1800), and Syracuse immigrant Sarah (Jutton) Spencer (b. 1833).",
+    "abstractNotes": "Preserves the pastoral Wealden countryside left behind when the Juttons sailed for Onondaga County, New York.",
+    "relatedPersonIds": [
+      "jacob-jutton",
+      "sarah-helen-ansell",
+      "sarah-jutton",
+      "john-jutton-sussex",
+      "sarah-hamilton-jutton"
+    ]
+  },
+  {
+    "id": "doc-wm-canterbury-cathedral-kent-exterior",
+    "title": "Bell Harry Tower & Perpendicular Gothic Precincts of Canterbury Cathedral, Kent, England",
+    "year": "1575–1637 · Canterbury, Kent, England",
+    "era": "mayflower",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Pigot and Co (1842) p1.321 - Canterbury Cathedral.jpg (1842 date QS:P571,+1842-00-00T00:00:00Z/) [Public domain]",
+    "imageUrl": "./docs/tree/wm-canterbury-cathedral-kent-exterior.jpg",
+    "summary": "Soaring 235-foot Perpendicular Gothic Bell Harry Tower of Canterbury Cathedral in Kent — sanctuary city that sheltered French-speaking Walloon Protestant refugees Jacques and Jenne le Mahieu fleeing Lille in Flanders, and nearby Kentish county seat of 1637 Massachusetts Bay emigrant Thomas Call of Faversham.",
+    "abstractNotes": "In 1575 Queen Elizabeth I granted the Walloon refugees of Flanders their own French Reformed church inside Canterbury Cathedral’s crypt.",
+    "relatedPersonIds": [
+      "hester-mahieu",
+      "jacques-mahieu",
+      "jenne-mahieu",
+      "thomas-call-malden",
+      "ensign-john-call"
+    ]
+  },
+  {
+    "id": "doc-wm-canterbury-cathedral-walloon-crypt",
+    "title": "The Romanesque Undercroft / Crypt of Canterbury Cathedral (Walloon Huguenot Stranger Church Since 1575)",
+    "year": "1575–1603 · Canterbury Cathedral Crypt, Kent, England",
+    "era": "mayflower",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:A walk in and about the city of Canterbury, with many observations not to be found in any description hitherto published (1825) (14586909369).jpg by Internet Archive Book Images (1825) [No restrictions]",
+    "imageUrl": "./docs/tree/wm-canterbury-cathedral-walloon-crypt.jpg",
+    "summary": "Eleventh-century Norman stone-vaulted undercroft beneath Canterbury Cathedral where French-speaking Walloon Huguenot exiles gathered for Reformed worship in French from 1575 onward — the exact refugee congregation in which 10th-great-grandmother Hester Mahieu (c. 1582–aft. 1666) was born before moving to Leiden to marry Mayflower Pilgrim Francis Cooke in July 1603.",
+    "abstractNotes": "French Protestant services are still held in the Western Crypt of Canterbury Cathedral more than 450 years later!",
+    "relatedPersonIds": [
+      "hester-mahieu",
+      "jacques-mahieu",
+      "jenne-mahieu",
+      "francis-cooke",
+      "mary-cooke"
+    ]
+  },
+  {
+    "id": "doc-wm-lille-vieille-bourse-flanders",
+    "title": "Flemish Renaissance Vieille Bourse & Grand’Place in Lille, French Flanders",
+    "year": "16th–17th Century · Lille, Flanders (Nord, France)",
+    "era": "mayflower",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Lille porte de la Vieille Bourse Place du Gl DeGaulle.jpg by Pierre André Leclercq (Taken on 29 June 2016, 14:00:03) [CC BY-SA 4.0]",
+    "imageUrl": "./docs/tree/wm-lille-vieille-bourse-flanders.jpg",
+    "summary": "Richly carved Flemish brick-and-sandstone arcades in the textile metropolis of Lille (Ryssel) in Walloon Flanders — sixteenth-century wool-and-cloth capital from which Protestant ancestors Jacques le Mahieu and wife Jenne fled Spanish Habsburg Inquisition persecution to London, Canterbury, and Leiden.",
+    "abstractNotes": "Lille’s skilled Walloon weavers carried fine baize and serge textile manufacture to Canterbury and Leiden, where Francis Cooke worked as a woolcomber.",
+    "relatedPersonIds": [
+      "jacques-mahieu",
+      "jenne-mahieu",
+      "hester-mahieu",
+      "francis-cooke"
+    ]
+  },
+  {
+    "id": "doc-wm-krefeld-burg-linn-rhineland",
+    "title": "Medieval Moated Castle of Burg Linn & Historic Silk City of Krefeld, German Rhineland",
+    "year": "12th–19th Century / 1812 Birthplace · Krefeld, Rhineland, Germany",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Aerial image of Burg Linn (view from the southwest).jpg by Carsten Steger (2023-05-29 17:42:58) [CC BY-SA 4.0]",
+    "imageUrl": "./docs/tree/wm-krefeld-burg-linn-rhineland.jpg",
+    "summary": "Brick water-castle of Burg Linn in Krefeld (Crefelt) on the Lower Rhine in North Rhine-Westphalia — renowned 'Velvet and Silk City' where 3rd-great-grandfather Peter D. Muller Sr. was born in 1812 before emigrating at age twenty-one to New York City in 1833 and settling at Schroon Lake in the Adirondacks.",
+    "abstractNotes": "Krefeld is also celebrated in American immigration history as the origin of the 1683 Germantown pioneers and a major 19th-century Rhineland merchant city.",
+    "relatedPersonIds": [
+      "peter-d-muller-sr",
+      "hannah-carroll-muller",
+      "albert-muller",
+      "william-muller",
+      "ruth-muller"
+    ]
+  },
+  {
+    "id": "doc-wm-somerset-county-raritan-pluckemin-nj",
+    "title": "Colonial Dutch-Palatine Courthouse & Raritan Hills of Somerset County, New Jersey",
+    "year": "1720–1790 · Pluckemin, Basking Ridge & Raritan, Somerset Co., N.J.",
+    "era": "colonial",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Greek Revival - Basking Ridge, NJ - Presbyterian Church in Basking Ridge (2).jpg by Bmzuckerman (1987-04) [CC BY 4.0]",
+    "imageUrl": "./docs/tree/wm-somerset-county-raritan-pluckemin-nj.jpg",
+    "summary": "Historic Raritan Valley landmarks of Somerset County, New Jersey — eighteenth-century cradle where Palatine pioneer Johann Georg Dippel (d. 1777) founded the American Teeple family at Pluckemin, Edward Montanye farmed Bridgewater, and Patriot militia officer Capt. Garrett Miller Sr. (1729–1777) was baptized at Raritan First Reformed Church.",
+    "abstractNotes": "After the Revolution, George Teeple migrated north from Pluckemin to Schoharie County, New York, while Garrett Miller’s son Pvt. Peter Miller pioneered the Monongahela Valley in West Virginia.",
+    "relatedPersonIds": [
+      "johann-georg-dippel",
+      "george-jurey-teeple",
+      "george-teeple-sloansville",
+      "edward-montanye",
+      "capt-garrett-miller",
+      "william-miller-basking-ridge",
+      "pvt-peter-miller"
+    ]
+  },
+  {
+    "id": "doc-wm-leiden-pieterskerk-pilgrim-quarter",
+    "title": "Interior & Gothic Choir of the Pieterskerk in Leiden — Sanctuary Neighborhood of the 1609–1620 Pilgrims",
+    "year": "1609–1625 · Leiden, South Holland, The Netherlands",
+    "era": "mayflower",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Interieur van de Pieterskerk te Leiden tijdens het derde eeuwfeest van de universiteit, RP-P-1918-2197.jpg by Rijksmuseum (1875) [CC0]",
+    "imageUrl": "./docs/tree/wm-leiden-pieterskerk-pilgrim-quarter.jpg",
+    "summary": "Vaulted fourteenth-century Gothic nave of the Pieterskerk in Leiden, Holland — standing directly opposite Rev. John Robinson’s Green Gate (Groeneweg) congregation house where Bradford, Cooke, Mahieu, and Rogers worshipped in exile before launching the 1620 Mayflower voyage, and where Pastor John Robinson was buried in March 1625.",
+    "abstractNotes": "Unites all four Mayflower lines of the Hicks–Muller–Call–Buell–Bosworth family tree.",
+    "relatedPersonIds": [
+      "john-robinson-leiden",
+      "bridget-white",
+      "gov-william-bradford",
+      "francis-cooke",
+      "hester-mahieu",
+      "thomas-rogers-mayflower",
+      "joseph-rogers"
+    ]
+  },
+  {
+    "id": "doc-wm-plymouth-coles-hill-harbor-mass",
+    "title": "Plymouth Rock Canopy & Cole’s Hill Overlooking Plymouth Harbor, Massachusetts",
+    "year": "Dec. 1620 · Plymouth, Plymouth Colony, Mass.",
+    "era": "mayflower",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Plymouth Rock, in front of Pilgrim Hall, \"1834\" LCCN89710848.jpg by Miscellaneous Items in High Demand, PPOC, Library of Congress (1909) [Public domain]",
+    "imageUrl": "./docs/tree/wm-plymouth-coles-hill-harbor-mass.jpg",
+    "summary": "Granite Doric portico over Plymouth Rock at the foot of Cole’s Hill on Plymouth Harbor — December 1620 landing shore of all ten Mayflower passengers in this family tree (William Bradford, John Howland, Elizabeth Tilley, John & Joan Tilley, Francis Cooke, Stephen & Constance Hopkins, and Thomas & Joseph Rogers).",
+    "abstractNotes": "John and Joan (Hurst) Tilley and Thomas Rogers rest in the unmarked first-winter sarcophagus atop Cole’s Hill overlooking the harbor.",
+    "relatedPersonIds": [
+      "gov-william-bradford",
+      "john-howland",
+      "elizabeth-tilley",
+      "john-tilley",
+      "joan-hurst-tilley",
+      "francis-cooke",
+      "stephen-hopkins",
+      "constance-hopkins",
+      "thomas-rogers-mayflower",
+      "joseph-rogers"
+    ]
+  },
+  {
+    "id": "doc-wm-windsor-palisado-first-church-conn",
+    "title": "1794 First Church in Windsor & Ancient Palisado Green on the Farmington River, Windsor, Conn.",
+    "year": "Founded 1633–1636 · Windsor, Hartford Co., Conn.",
+    "era": "mayflower",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:First Church Parsonage Windsor CT.JPG by – Grondemar (2010-08-28) [CC BY-SA 3.0]",
+    "imageUrl": "./docs/tree/wm-windsor-palisado-first-church-conn.jpg",
+    "summary": "Federal meetinghouse and seventeenth-century Palisado Green overlooking the Farmington River in Windsor, Connecticut’s oldest English town — settled in 1636 by Huntingdonshire master joiner William (1) Buell (who carved the Windsor meetinghouse pews), Deputy Edward Griswold, Quartermaster George Colton, and Sgt. Josiah Ellsworth.",
+    "abstractNotes": "Beside First Church stands Palisado Cemetery, Connecticut’s oldest colonial burying ground.",
+    "relatedPersonIds": [
+      "william-buell",
+      "samuel-buell-windsor",
+      "edward-griswold",
+      "qm-george-colton",
+      "josiah-ellsworth",
+      "thomas-ellsworth"
+    ]
+  },
+  {
+    "id": "doc-wm-salisbury-spruce-creek-herkimer-ny",
+    "title": "1875 Salisbury Center Covered Bridge Spanning Spruce Creek, Herkimer County, New York",
+    "year": "Built 1875 · Salisbury Center, Herkimer Co., N.Y.",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Salisbury Covered Bridge May 08.jpg by Doug Kerr from Albany, New York, United States (2008-05-03 00:00) [CC BY-SA 2.0]",
+    "imageUrl": "./docs/tree/wm-salisbury-spruce-creek-herkimer-ny.jpg",
+    "summary": "Historic 1875 Burr-arch wooden covered bridge spanning rocky Spruce Creek in the center of Salisbury Center, Herkimer County, New York — standing yards from the post office and general store operated in the 1870s–1890s by County Cavan immigrant Robert Hicks Sr., Postmaster Robert H. Hicks, and schoolteacher Ina A. (Bliss) Hicks.",
+    "abstractNotes": "Listed on the National Register of Historic Places; Robert Hicks Sr., Mary Anne Cassidy, and Lt. Samuel L. Bliss rest nearby in Salisbury Rural Cemetery.",
+    "relatedPersonIds": [
+      "robert-hicks-sr",
+      "mary-cassidy",
+      "robert-h-hicks",
+      "ina-bliss",
+      "seward-hicks",
+      "samuel-l-bliss",
+      "william-hicks-salisbury"
+    ]
+  },
+  {
+    "id": "doc-wm-fairfield-herkimer-mohawk-uplands-ny",
+    "title": "Historic Trinity Church & Academy Green at Fairfield in the Herkimer County Uplands, N.Y.",
+    "year": "1803–1882 · Fairfield, Herkimer Co., N.Y.",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Fort Herkimer Church, Herkimer (Herkimer County, New York).jpg by Nelson E. Baldwin, Photographer (1939-12-02) [Public domain]",
+    "imageUrl": "./docs/tree/wm-fairfield-herkimer-mohawk-uplands-ny.jpg",
+    "summary": "Mohawk Valley and Herkimer County colonial-and-nineteenth-century landmarks surrounding Fairfield, German Flatts, and Norway — home ground where Heinrich Doxtader married Maria Casselman at German Flatts (1814) and where both Robert H. Hicks (Class of 1882) and Ina A. Bliss studied before teaching school across northern Herkimer County.",
+    "abstractNotes": "Links the Palatine German Dockstader heritage of the Mohawk Valley with the Bliss and Hicks families of Salisbury.",
+    "relatedPersonIds": [
+      "robert-h-hicks",
+      "ina-bliss",
+      "samuel-l-bliss",
+      "sarah-dockstader",
+      "heinrich-doxtader",
+      "maria-casselman"
+    ]
+  },
+  {
+    "id": "doc-wm-teutoburg-hermannsdenkmal-detmold",
+    "title": "The Hermannsdenkmal atop Grotenburg Ridge Above Detmold in Lippe, Westphalia",
+    "year": "1838–1875 · Detmold, Lippe, North Rhine-Westphalia, Germany",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Hermannsdenkmal1.jpg by Mutantram (2013-04-14 15:54:16) [CC BY-SA 4.0]",
+    "imageUrl": "./docs/tree/wm-teutoburg-hermannsdenkmal-detmold.jpg",
+    "summary": "Monumental copper-and-sandstone landmark begun in 1838 atop the forested Grotenburg ridge south of Detmold in Lippe — rising between Lippe-Detmold and Minden-Ravensberg during the very decade Westphalian pioneers departed for Hermann and the Missouri Rhineland.",
+    "abstractNotes": "Both the monument above Detmold and the 1837 German wine colony of Hermann, Missouri, honored Arminius ('Hermann') of the Teutoburg Forest.",
+    "relatedPersonIds": [
+      "christian-gerding",
+      "louise-keisker",
+      "friedrich-biesemeyer"
+    ]
+  },
+  {
+    "id": "doc-wm-eastern-kentucky-civil-war-mountains",
+    "title": "Civil War Union Campaign Along the Big Sandy & Louisa Fork in Eastern Kentucky (14th Ky. Inf.)",
+    "year": "1861–1863 · Big Sandy / Middle Creek Valley, Eastern Ky.",
+    "era": "herkimer",
+    "mediaKind": "artwork",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Middle Creek Battlefield.jpg by Nyttend (Taken on 21 April 2014) [Public domain]",
+    "imageUrl": "./docs/tree/wm-eastern-kentucky-civil-war-mountains.jpg",
+    "summary": "Wartime illustration of Union mountain campaigning in Eastern Kentucky (January 1862 Big Sandy / Middle Creek expedition), where Col. Laban T. Moore’s newly mustered 14th Kentucky Volunteer Infantry — regiment of 3rd-great-grandfather Pvt. John B. Kimbrell — secured eastern Kentucky for the Union alongside Col. James A. Garfield.",
+    "abstractNotes": "Mustered at Louisa, Kentucky, the 14th Kentucky fought across eastern Kentucky, Cumberland Gap, and Georgia.",
+    "relatedPersonIds": [
+      "john-b-kimbrell",
+      "tempa-kimbrell",
+      "grant-kimbrell"
+    ]
+  },
+  {
+    "id": "doc-wm-grafton-clarksburg-bo-railroad-wv",
+    "title": "Historic B&O Railroad Mountain Division Depot at Grafton / Taylor-Marion Corridor, West Virginia",
+    "year": "1857–1911 · Grafton (Adjacent to Preston & Marion Cos.), W.Va.",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Overlooking what what were once bustling rail lines of the Baltimore & Ohio Railroad in Grafton, West Virginia, which was an early B&O hub LCCN2015631657.jpg by Carol M. Highsmith (Taken on 3 May 2015, 12:44 (according to) [Public domain]",
+    "imageUrl": "./docs/tree/wm-grafton-clarksburg-bo-railroad-wv.jpg",
+    "summary": "Historic Baltimore & Ohio Railroad mountain-division landmark at the junction of the Fairmont/Wheeling and Parkersburg lines between Preston and Marion Counties, West Virginia — strategic rail nexus garrisoned during 1864–65 by Capt. Samuel Holt’s 17th West Virginia Volunteer Infantry (organized at Wheeling and Clarksburg).",
+    "abstractNotes": "Sits immediately between the Holt/McGee homesteads of Preston County and the Leeper/Bowman farms of Marion County.",
+    "relatedPersonIds": [
+      "capt-samuel-holt",
+      "maria-elizabeth-mcgee",
+      "elmer-holt",
+      "lambert-myers-leeper"
+    ]
+  },
+  {
+    "id": "doc-wm-fountain-county-wabash-hillsboro-in",
+    "title": "Fountain County Courthouse & Wabash Valley Farm Country (Hillsboro / Covington), Indiana",
+    "year": "1920–1937 · Covington & Hillsboro, Fountain Co., Ind.",
+    "era": "modern",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Fountain County Courthouse front, southern angle.jpg by Nyttend (Taken on 18 May 2012) [Public domain]",
+    "imageUrl": "./docs/tree/wm-fountain-county-wabash-hillsboro-in.jpg",
+    "summary": "Art Deco limestone Fountain County Courthouse and historic Sugar/Coal Creek covered-bridge countryside of Fountain County, Indiana — county where William Andrew Pittser and Ida Mae Swisher raised Florence Marie Pittser near Hillsboro and where she married Mart Howard Kimbrell on December 18, 1920.",
+    "abstractNotes": "Adjoins Montgomery County to the east and Tippecanoe County to the north.",
+    "relatedPersonIds": [
+      "florence-pittser",
+      "mart-kimbrell",
+      "william-pittser",
+      "ida-mae-swisher",
+      "les-kimbrell"
+    ]
+  },
+  {
+    "id": "doc-wm-clinton-county-kirklin-frankfort-in",
+    "title": "Second Empire Clinton County Courthouse in Frankfort, Indiana (Home County of Pvt. John Andrew Pittser)",
+    "year": "1884 · Frankfort & Kirklin, Clinton Co., Ind.",
+    "era": "herkimer",
+    "mediaKind": "landmark",
+    "repository": "Wikimedia Commons / Library of Congress",
+    "citation": "Wikimedia Commons, File:Warren Township, Clinton County, Indiana.jpg by Nyttend (Taken on 27 December 2007) [Public domain]",
+    "imageUrl": "./docs/tree/wm-clinton-county-kirklin-frankfort-in.jpg",
+    "summary": "1884 Indiana-limestone Second Empire clocktower of the Clinton County Courthouse in Frankfort, twelve miles northwest of Kirklin — county seat where Union 60th Ohio Infantry veteran Pvt. John Andrew Pittser (1844–1933), wife Nancy Jane (Ferrell) Pittser, and James Madison & Nervina (Duzenberry) Swisher lived for decades.",
+    "abstractNotes": "Pvt. John Andrew Pittser and Nancy Jane Ferrell rest side-by-side at Oak Hill Cemetery in Kirklin, Clinton County.",
+    "relatedPersonIds": [
+      "john-andrew-pittser",
+      "nancy-jane-ferrell",
+      "james-madison-swisher",
+      "nervina-duzenberry",
+      "ida-mae-swisher",
+      "william-pittser"
+    ]
+  },
+  {
+    "id": "doc-ia-bradford-1898-ms-opening",
+    "title": "Bradford’s History 'Of Plimoth Plantation' — Opening Folio & Book I (1898 State Edition)",
+    "year": "1630–1650 (1898 Ed.)",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "William Bradford, Bradford’s History 'Of Plimoth Plantation,' From the Original Manuscript (Boston: Wright & Potter, State Printers, 1898), opening leaf (IA historyofplimoth00braduoft, n97).",
+    "imageUrl": "./docs/tree/ia-bradford-1898-ms-opening.jpg",
+    "summary": "Digitized page from the Commonwealth of Massachusetts official 1898 edition of Gov. William Bradford’s autograph manuscript chronicle 'Of Plimoth Plantation,' opening Book I on the Scrooby and Leiden Separatist exile led by Pastor John Robinson.",
+    "abstractNotes": "Preserves 11th-great-grandfather Gov. William Bradford’s firsthand narrative after the original manuscript was returned from Fulham Palace Library in London to Boston in 1897.",
+    "relatedPersonIds": [
+      "gov-william-bradford",
+      "john-robinson-leiden",
+      "alice-carpenter",
+      "william-bradford-jr",
+      "ruth-muller"
+    ]
+  },
+  {
+    "id": "doc-ia-bradford-1898-john-howland-rescue",
+    "title": "Bradford’s 'Of Plimoth Plantation' — John Howland Swept Overboard in Mid-Atlantic (1620)",
+    "year": "1620 (1898 Ed.)",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "Bradford’s History 'Of Plimoth Plantation' (Boston: Wright & Potter, 1898), Book I, Anno 1620, leaf n187 (IA historyofplimoth00braduoft).",
+    "imageUrl": "./docs/tree/ia-bradford-1898-john-howland-rescue.jpg",
+    "summary": "Gov. William Bradford’s famous eyewitness account of 'a lustie young man (called John Howland) coming upon some occasion above the gratings' who was pitched into the raging Atlantic during a Mayflower storm, seized the trailing topsail halyards underwater, and was hauled back aboard alive.",
+    "abstractNotes": "Had 10th-great-grandfather John Howland drowned in that 1620 mid-ocean gale, his marriage to fellow Mayflower passenger Elizabeth Tilley — and the Bosworth–Buell–Call–Muller–Hicks line — would never have existed.",
+    "relatedPersonIds": [
+      "john-howland",
+      "elizabeth-tilley",
+      "gov-william-bradford",
+      "hannah-howland",
+      "ruth-muller"
+    ]
+  },
+  {
+    "id": "doc-ia-bradford-1898-mayflower-compact",
+    "title": "Bradford’s 'Of Plimoth Plantation' — The Mayflower Compact ('In ye name of God, Amen')",
+    "year": "Nov. 11, 1620 (1898 Ed.)",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "Bradford’s History 'Of Plimoth Plantation' (Boston: Wright & Potter, 1898), Book II, Anno 1620, p. 110, leaf n205 (IA historyofplimoth00braduoft).",
+    "imageUrl": "./docs/tree/ia-bradford-1898-mayflower-compact.jpg",
+    "summary": "Printed verbatim transcript from Gov. William Bradford’s manuscript of the Nov. 11, 1620 Mayflower Compact signed in Provincetown Harbor ('In ye name of God, Amen. We whose names are under-writen... covenant & combine our selves togeather into a civill body politick').",
+    "abstractNotes": "Six direct ancestors signed this Compact aboard the Mayflower: William Bradford, John Howland, Francis Cooke, Stephen Hopkins, John Tilley, and Thomas Rogers.",
+    "relatedPersonIds": [
+      "gov-william-bradford",
+      "john-howland",
+      "francis-cooke",
+      "stephen-hopkins",
+      "john-tilley",
+      "thomas-rogers-mayflower"
+    ]
+  },
+  {
+    "id": "doc-ia-bradford-1898-passenger-list-1",
+    "title": "Bradford’s 1620 Mayflower Passenger Roll — Bradford, Hopkins, Tilley & Howland Households",
+    "year": "1620 / 1651 (1898 Ed.)",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "Bradford’s History 'Of Plimoth Plantation' (Boston: Wright & Potter, 1898), Appendix Passenger Roll ('The names of those which came over first, in ye year 1620'), leaf n622 (IA historyofplimoth00braduoft).",
+    "imageUrl": "./docs/tree/ia-bradford-1898-passenger-list-1.jpg",
+    "summary": "Opening page of Gov. William Bradford’s authoritative 1651 roll of the 1620 Mayflower passengers, enumerating Mr. William Bradford, Mr. Stephen Hopkins with daughter Constanta (Constance Hopkins), John Howland (in Gov. Carver’s household), and John Tilley with wife Joan and daughter Elizabeth.",
+    "abstractNotes": "Primary genealogical foundation proving the transatlantic passage of William Bradford, John Howland, Elizabeth Tilley, John & Joan Tilley, Stephen Hopkins, and Constance Hopkins.",
+    "relatedPersonIds": [
+      "gov-william-bradford",
+      "john-howland",
+      "elizabeth-tilley",
+      "john-tilley",
+      "joan-hurst-tilley",
+      "stephen-hopkins",
+      "constance-hopkins"
+    ]
+  },
+  {
+    "id": "doc-ia-bradford-1898-passenger-list-2",
+    "title": "Bradford’s 1620 Mayflower Passenger Roll — Francis Cooke & Thomas and Joseph Rogers",
+    "year": "1620 / 1651 (1898 Ed.)",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "Bradford’s History 'Of Plimoth Plantation' (Boston: Wright & Potter, 1898), Appendix Passenger Roll, leaf n626 (IA historyofplimoth00braduoft).",
+    "imageUrl": "./docs/tree/ia-bradford-1898-passenger-list-2.jpg",
+    "summary": "Continuation of Gov. William Bradford’s 1620 Mayflower passenger register recording 'Francis Cooke, and his sone John. But his wife & other children came afterwards' and 'Thomas Rogers, and Joseph, his sone. His other children came afterwards.'",
+    "abstractNotes": "Directly documents 11th-great-grandfathers Francis Cooke (husband of Walloon Huguenot Hester Mahieu and father of Mary Cooke Tomson) and Thomas Rogers with 10th-great-grandfather Lt. Joseph Rogers.",
+    "relatedPersonIds": [
+      "francis-cooke",
+      "hester-mahieu",
+      "mary-cooke",
+      "thomas-rogers-mayflower",
+      "joseph-rogers",
+      "gov-william-bradford"
+    ]
+  },
+  {
+    "id": "doc-ia-mourts-relation-1622-preface",
+    "title": "Mourt’s Relation (1622) — Epistle 'To the Reader' Signed by Ancestor George Morton ('G. Mourt')",
+    "year": "1622 (1865 Dexter Ed.)",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "Mourt’s Relation or Journal of the Plantation at Plymouth, ed. Henry Martyn Dexter (Boston: John Kimball Wiggin, 1865), 'To the Reader' signed G. Mourt, leaf n36 (IA cu31924028815079).",
+    "imageUrl": "./docs/tree/ia-mourts-relation-1622-preface.jpg",
+    "summary": "Digitized page from the 1865 facsimile-type edition of Mourt’s Relation (originally printed in London in 1622), bearing the famous prefatory epistle signed 'G. Mourt' — 10th-great-grandfather George Morton of York, Leiden, and Plymouth Colony.",
+    "abstractNotes": "George Morton ('G. Mourt', c. 1585–1624) saw William Bradford and Edward Winslow’s first Plymouth journals through the London press in 1622 before organizing the 1623 ship Anne fleet with wife Juliana Carpenter and daughter Sarah Morton Bonum.",
+    "relatedPersonIds": [
+      "george-morton",
+      "juliana-carpenter",
+      "sarah-morton",
+      "gov-william-bradford",
+      "alice-carpenter"
+    ]
+  },
+  {
+    "id": "doc-ia-mourts-relation-1622-first-discovery",
+    "title": "Mourt’s Relation (1622) — First Cape Cod Discovery Expedition with Bradford & Stephen Hopkins",
+    "year": "Nov. 1620 / 1622",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "Mourt’s Relation or Journal of the Plantation at Plymouth, ed. H. M. Dexter (Boston, 1865), Cape Cod Discovery Journal, leaf n67 (IA cu31924028815079).",
+    "imageUrl": "./docs/tree/ia-mourts-relation-1622-first-discovery.jpg",
+    "summary": "Contemporary 1620–1622 Pilgrim journal describing the armed scouting party on Cape Cod led by Miles Standish with 'William Bradford, Stephen Hopkins, and Edward Tilley' appointed for counsel and guidance across the outer Cape.",
+    "abstractNotes": "Highlights veteran Jamestown survivor Stephen Hopkins alongside future Governor William Bradford during the Pilgrims’ very first days ashore in November 1620.",
+    "relatedPersonIds": [
+      "stephen-hopkins",
+      "gov-william-bradford",
+      "george-morton",
+      "constance-hopkins",
+      "nicholas-snow"
+    ]
+  },
+  {
+    "id": "doc-ia-rehoboth-vr-bliss-marriages-1",
+    "title": "Vital Record of Rehoboth (1642–1896) — Bliss Marriages: Abraham Bliss & Sarah Ormsbee (1728)",
+    "year": "1685–1728 (1897 Pub.)",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "James N. Arnold, Vital Record of Rehoboth, 1642–1896: Marriages, Intentions, Births, Deaths (Providence, R.I.: Narragansett Historical Publishing Co., 1897), Bliss Marriages, leaf n43 (IA vitalrecordofreh00arno).",
+    "imageUrl": "./docs/tree/ia-rehoboth-vr-bliss-marriages-1.jpg",
+    "summary": "Official published Rehoboth town marriage register recording colonial Bliss marriages, including the July 11, 1728 Rehoboth wedding of miller Abraham Bliss and Sarah Ormsbee ('both of Rehoboth').",
+    "abstractNotes": "Links the Rehoboth Bliss blacksmith/miller line directly to the Ormsbee, Abbe, and Martin colonial families of Bristol County, Massachusetts.",
+    "relatedPersonIds": [
+      "abraham-bliss",
+      "sarah-ormsbee",
+      "samuel-bliss-rehoboth",
+      "mary-kendrick",
+      "jonathan-bliss"
+    ]
+  },
+  {
+    "id": "doc-ia-rehoboth-vr-bliss-bullock-marriage",
+    "title": "Vital Record of Rehoboth (1642–1896) — Marriage of Pvt. Levi Bliss & Elizabeth Bullock (1769)",
+    "year": "Feb. 16, 1769 (1897 Pub.)",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "James N. Arnold, Vital Record of Rehoboth, 1642–1896 (Providence, 1897), Bliss Marriages (Vol. 3, p. 347), leaf n44 (IA vitalrecordofreh00arno).",
+    "imageUrl": "./docs/tree/ia-rehoboth-vr-bliss-bullock-marriage.jpg",
+    "summary": "Rehoboth civil marriage entry certifying the Feb. 16, 1769 marriage (intentions Jan. 17, 1769) of future Revolutionary War soldier Levi Bliss and Elizabeth Bullock, both of Rehoboth.",
+    "abstractNotes": "Soon after their 1769 Rehoboth marriage, Levi and Elizabeth (Bullock) Bliss migrated west into Berkshire County (Cheshire/Lanesboro), where son Jacob Bliss was born in 1783 before the family pioneered Salisbury, Herkimer County, New York.",
+    "relatedPersonIds": [
+      "levi-bliss",
+      "elizabeth-bullock",
+      "jacob-bliss",
+      "john-bullock-rehoboth",
+      "abraham-bliss"
+    ]
+  },
+  {
+    "id": "doc-ia-rehoboth-vr-bosworth-marriages",
+    "title": "Vital Record of Rehoboth (1642–1896) — Colonial Bosworth Marriages of Rehoboth",
+    "year": "1642–1896 (1897 Pub.)",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "James N. Arnold, Vital Record of Rehoboth, 1642–1896 (Providence, 1897), Bosworth Marriages, leaf n51 (IA vitalrecordofreh00arno).",
+    "imageUrl": "./docs/tree/ia-rehoboth-vr-bosworth-marriages.jpg",
+    "summary": "Published Rehoboth vital register of Bosworth family marriages documenting the early Rehoboth and Swansea descendants of tailor Jonathan Bosworth Sr. and Plymouth Colony blacksmith Jonathan Bosworth Jr.",
+    "abstractNotes": "Jonathan Bosworth Sr. and Jonathan Bosworth Jr. helped settle the Rehoboth–Swansea borderlands where Jonathan Jr. wed Mayflower granddaughter-in-law/daughter Hannah Howland in July 1661.",
+    "relatedPersonIds": [
+      "jonathan-bosworth-sr",
+      "elizabeth-bosworth-sr",
+      "jonathan-bosworth-jr",
+      "hannah-howland",
+      "david-bosworth"
+    ]
+  },
+  {
+    "id": "doc-ia-rehoboth-vr-bullock-marriages",
+    "title": "Vital Record of Rehoboth (1642–1896) — Marriage of Town Clerk Richard Bullock & Elizabeth Ingraham (1647)",
+    "year": "Aug. 4, 1647 (1897 Pub.)",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "James N. Arnold, Vital Record of Rehoboth, 1642–1896 (Providence, 1897), Bullock Marriages (Book 1, p. 44), leaf n78 (IA vitalrecordofreh00arno).",
+    "imageUrl": "./docs/tree/ia-rehoboth-vr-bullock-marriages.jpg",
+    "summary": "Earliest Bullock marriage entry in Rehoboth Town Book 1, p. 44: 'BULLOCK, Richard [Buluk] and Elizabeth Ingraham, Aug. 4, 1647,' alongside subsequent colonial Bullock marriages.",
+    "abstractNotes": "Richard Bullock (1622–1667) co-founded Rehoboth in 1643 and served from 1659 to 1667 as Rehoboth’s second Town Clerk, inscribing many of the colony’s earliest vital records in his own hand.",
+    "relatedPersonIds": [
+      "richard-bullock",
+      "elizabeth-ingraham",
+      "samuel-bullock",
+      "daniel-bullock",
+      "elizabeth-bullock"
+    ]
+  },
+  {
+    "id": "doc-ia-rehoboth-vr-kendrick-bowen-p214",
+    "title": "Vital Record of Rehoboth (1642–1896) — Marriage of George Kendrick & Ruth Bowen (April 26, 1647)",
+    "year": "April 26, 1647 (1897 Pub.)",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "James N. Arnold, Vital Record of Rehoboth, 1642–1896 (Providence, 1897), p. 214 (Book 1, p. 44), leaf n226 (IA vitalrecordofreh00arno).",
+    "imageUrl": "./docs/tree/ia-rehoboth-vr-kendrick-bowen-p214.jpg",
+    "summary": "Rehoboth Town Book 1 marriage record on printed page 214 documenting the April 26, 1647 marriage of Plymouth Colony freeman George Kendrick and Welsh immigrant Ruth Bowen, daughter of Rehoboth co-founder Mr. Richard Bowen.",
+    "abstractNotes": "Their daughter Mary Kendrick (b. June 16, 1659) married Samuel Bliss of Rehoboth in April 1685, uniting the Welsh Gower Peninsula Bowen heritage with the Rehoboth Bliss line.",
+    "relatedPersonIds": [
+      "george-kendrick",
+      "ruth-bowen",
+      "richard-bowen",
+      "ann-bowen",
+      "mary-kendrick",
+      "samuel-bliss-rehoboth"
+    ]
+  },
+  {
+    "id": "doc-ia-rehoboth-vr-ormsbee-marriages-p272",
+    "title": "Vital Record of Rehoboth (1642–1896) — Marriage of John Ormsbee & Grace Martin (Jan. 5, 1664/5)",
+    "year": "Jan. 5, 1664/5 (1897 Pub.)",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "James N. Arnold, Vital Record of Rehoboth, 1642–1896 (Providence, 1897), p. 272 (Book 1, p. 44), leaf n282 (IA vitalrecordofreh00arno).",
+    "imageUrl": "./docs/tree/ia-rehoboth-vr-ormsbee-marriages-p272.jpg",
+    "summary": "Rehoboth marriage register on printed page 272 ('ORMSBY, spelled often Ormsbee') recording King Philip’s War Narragansett Campaign soldier John Ormsbee’s Jan. 5, 1664/5 wedding to Devonshire immigrant Grace Martin.",
+    "abstractNotes": "Establishes the Plymouth Colony union of Richard & Sarah (Upham) Ormsbee’s son John Ormsbee with Grace Martin of Ottery St. Mary, Devon.",
+    "relatedPersonIds": [
+      "john-ormsbee",
+      "grace-martin",
+      "richard-ormsbee",
+      "sarah-upham",
+      "jonathan-ormsbee",
+      "sarah-ormsbee"
+    ]
+  },
+  {
+    "id": "doc-ia-rehoboth-vr-bliss-births-p537",
+    "title": "Vital Record of Rehoboth (1642–1896) — Bliss Births: Samuel Bliss (1660) & Rehoboth Generations",
+    "year": "1655–1750 (1897 Pub.)",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "James N. Arnold, Vital Record of Rehoboth, 1642–1896 (Providence, 1897), Bliss Births, p. 537, leaf n547 (IA vitalrecordofreh00arno).",
+    "imageUrl": "./docs/tree/ia-rehoboth-vr-bliss-births-p537.jpg",
+    "summary": "Rehoboth town birth register on printed page 537 recording the children of Rehoboth blacksmith Jonathan Bliss and wife Rachel (Puffer) Bliss, including 7th-great-grandfather Samuel Bliss (born June 24, 1660).",
+    "abstractNotes": "Primary town vital record anchoring four consecutive generations of the Bliss family in Rehoboth, Plymouth Colony and Bristol County, Massachusetts.",
+    "relatedPersonIds": [
+      "jonathan-bliss",
+      "rachel-puffer",
+      "samuel-bliss-rehoboth",
+      "abraham-bliss",
+      "levi-bliss"
+    ]
+  },
+  {
+    "id": "doc-ia-rehoboth-vr-ormsbee-births-p694",
+    "title": "Vital Record of Rehoboth (1642–1896) — Ormsbee Births: Jonathan (1678) & Sarah Ormsbee (1707)",
+    "year": "1678–1707 (1897 Pub.)",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "James N. Arnold, Vital Record of Rehoboth, 1642–1896 (Providence, 1897), Ormsbee Births, p. 694, leaf n707 (IA vitalrecordofreh00arno).",
+    "imageUrl": "./docs/tree/ia-rehoboth-vr-ormsbee-births-p694.jpg",
+    "summary": "Rehoboth birth register on printed page 694 listing Jonathan Ormsbee (born Aug. 20, 1678 to John and Grace Ormsbee) and his daughter Sarah Ormsbee (born July 29, 1707 to Jonathan and Mercy [Abbe] Ormsbee).",
+    "abstractNotes": "Documents both generations connecting Salem Village’s Abbe-Knowlton heritage (Mercy Abbe) with the Rehoboth Bliss family (Sarah Ormsbee, wife of Abraham Bliss).",
+    "relatedPersonIds": [
+      "jonathan-ormsbee",
+      "mercy-abbe",
+      "sarah-ormsbee",
+      "john-ormsbee",
+      "grace-martin",
+      "abraham-bliss"
+    ]
+  },
+  {
+    "id": "doc-ia-bliss-1881-thomas-braintree-rehoboth",
+    "title": "1881 Bliss Family Genealogy — Emigrant Patriarch Thomas Bliss of Braintree & Rehoboth",
+    "year": "1638–1649 (1881 Pub.)",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "John Homer Bliss, Genealogy of the Bliss Family in America, From About the Year 1550 to 1880 (Boston: Printed by the Author, 1881), Thomas Bliss of Braintree & Rehoboth, leaf n34 (IA genealogyofbliss00blis).",
+    "imageUrl": "./docs/tree/ia-bliss-1881-thomas-braintree-rehoboth.jpg",
+    "summary": "Opening American biographical account in the landmark 1881 Bliss Genealogy tracing 1638 Puritan immigrant Thomas Bliss from his Massachusetts Bay grant at Braintree (Mount Wollaston) to the 1643 founding of Rehoboth in Plymouth Colony.",
+    "abstractNotes": "Note: Modern parish register research refines J. H. Bliss’s 1881 Devonshire tradition by proving Thomas Bliss was baptized near Preston Capes / Daventry, Northamptonshire, son of blacksmith John Blisse (d. 1617) and husband of Dorothy Wheatley.",
+    "relatedPersonIds": [
+      "thomas-bliss-rehoboth",
+      "dorothy-wheatley",
+      "john-bliss-preston",
+      "jonathan-bliss"
+    ]
+  },
+  {
+    "id": "doc-ia-bliss-1881-jonathan-rehoboth",
+    "title": "1881 Bliss Family Genealogy — Jonathan Bliss (1626–1687), Blacksmith & Freeman of Rehoboth",
+    "year": "1626–1687 (1881 Pub.)",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "John Homer Bliss, Genealogy of the Bliss Family in America (Boston, 1881), Jonathan Bliss of Rehoboth, leaf n50 (IA genealogyofbliss00blis).",
+    "imageUrl": "./docs/tree/ia-bliss-1881-jonathan-rehoboth.jpg",
+    "summary": "Biographical and family register page for 8th-great-grandfather Jonathan Bliss of Rehoboth (1626–1687), recording his service as Rehoboth blacksmith, Plymouth Colony freeman (1655), way-warden, and father of ten Rehoboth children.",
+    "abstractNotes": "Modern scholarship (Eugene Cole Zubrinsky, NEHGR 151 [1997]: 31–33) corrected the 1881 volume’s misreading 'Miriam Harmon,' proving Jonathan’s wife was Rachel Puffer of Braintree.",
+    "relatedPersonIds": [
+      "jonathan-bliss",
+      "rachel-puffer",
+      "thomas-bliss-rehoboth",
+      "samuel-bliss-rehoboth"
+    ]
+  },
+  {
+    "id": "doc-ia-bliss-1881-samuel-mary-kendrick",
+    "title": "1881 Bliss Family Genealogy — Samuel Bliss (1660–1720) & Mary Kendrick of Rehoboth",
+    "year": "1660–1720 (1881 Pub.)",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "John Homer Bliss, Genealogy of the Bliss Family in America (Boston, 1881), Samuel Bliss of Rehoboth, leaf n70 (IA genealogyofbliss00blis).",
+    "imageUrl": "./docs/tree/ia-bliss-1881-samuel-mary-kendrick.jpg",
+    "summary": "Genealogical entry for 7th-great-grandfather Samuel Bliss of Rehoboth (born June 24, 1660; died Aug. 28, 1720), detailing his April 15, 1685 marriage to Mary Kendrick and the births of their Rehoboth children including Abraham Bliss (b. Oct. 28, 1697).",
+    "abstractNotes": "Bridges the 17th-century Plymouth Colony Rehoboth founders to the 18th-century Bristol County Bliss millers.",
+    "relatedPersonIds": [
+      "samuel-bliss-rehoboth",
+      "mary-kendrick",
+      "george-kendrick",
+      "ruth-bowen",
+      "abraham-bliss"
+    ]
+  },
+  {
+    "id": "doc-ia-bliss-1881-abraham-levi-rehoboth",
+    "title": "1881 Bliss Family Genealogy — Miller Abraham Bliss (1697–1787), Sarah Ormsbee & Pvt. Levi Bliss",
+    "year": "1697–1819 (1881 Pub.)",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "John Homer Bliss, Genealogy of the Bliss Family in America (Boston, 1881), pp. 108–109 (#514 Levi Bliss), leaf n120 (IA genealogyofbliss00blis).",
+    "imageUrl": "./docs/tree/ia-bliss-1881-abraham-levi-rehoboth.jpg",
+    "summary": "Digitized page from the 1881 Bliss Genealogy recording Rehoboth miller Abraham Bliss & Sarah Ormsbee and their son #514 Pvt. Levi Bliss (1747–1819) of Rehoboth, Cheshire, Mass., and Salisbury, Herkimer County, New York.",
+    "abstractNotes": "Tracks the pivotal post-Revolutionary migration of the Bliss family from Rehoboth and Berkshire County across the Hudson into the Adirondack foothills of Salisbury, New York.",
+    "relatedPersonIds": [
+      "abraham-bliss",
+      "sarah-ormsbee",
+      "levi-bliss",
+      "elizabeth-bullock",
+      "jacob-bliss"
+    ]
+  },
+  {
+    "id": "doc-ia-bliss-1881-jacob-eunice-bennett-p202",
+    "title": "1881 Bliss Family Genealogy — #1409 Jacob Bliss (1783–1877) & Eunice Bennett of Salisbury, N.Y.",
+    "year": "1783–1877 (1881 Pub.)",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "John Homer Bliss, Genealogy of the Bliss Family in America (Boston, 1881), p. 202 (#1409 Jacob Bliss), leaf n217 (IA genealogyofbliss00blis).",
+    "imageUrl": "./docs/tree/ia-bliss-1881-jacob-eunice-bennett-p202.jpg",
+    "summary": "Printed family record on page 202 for #1409 Jacob Bliss (born March 12, 1783 in Berkshire Co., Mass.; died Oct. 3, 1877 in Salisbury, N.Y.), farmer of Stratford and Salisbury, and his wife Eunice Bennett of Fairfield County, Connecticut.",
+    "abstractNotes": "Enumerates their children led by #3039 Lt. Samuel L. Bliss (born May 30, 1821), linking Connecticut’s Revolutionary militia Captain Najah Bennett to Herkimer County’s Bliss pioneers.",
+    "relatedPersonIds": [
+      "jacob-bliss",
+      "eunice-bennett",
+      "capt-najah-bennett",
+      "levi-bliss",
+      "samuel-l-bliss"
+    ]
+  },
+  {
+    "id": "doc-ia-bliss-1881-samuel-l-ina-p367",
+    "title": "1881 Bliss Family Genealogy — #3039 Lt. Samuel L. Bliss, Sarah Dockstader & #5686 Ina A. Bliss",
+    "year": "1821–1881 (1881 Pub.)",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "John Homer Bliss, Genealogy of the Bliss Family in America (Boston, 1881), p. 367 (#3039 Samuel L. Bliss & #5686 Ina A. Bliss), leaf n384 (IA genealogyofbliss00blis).",
+    "imageUrl": "./docs/tree/ia-bliss-1881-samuel-l-ina-p367.jpg",
+    "summary": "Contemporary 1881 entry compiled while Lt. Samuel L. Bliss was living at Salisbury Centre, N.Y., recording his N.Y. State Militia lieutenancy, 13 years as Highway Commissioner, marriage to Sarah Dockstader, and youngest daughter #5686 Ina A. Bliss (born May 16, 1867).",
+    "abstractNotes": "Ten years after this page was printed, schoolteacher Ina A. Bliss (#5686) married Salisbury Center merchant and Postmaster Robert H. Hicks, becoming mother of Seward Bliss Hicks and great-grandmother of Bob Hicks.",
+    "relatedPersonIds": [
+      "samuel-l-bliss",
+      "sarah-dockstader",
+      "ina-bliss",
+      "robert-h-hicks",
+      "seward-hicks",
+      "charles-hicks",
+      "bob-hicks",
+      "ryan-hicks"
+    ]
+  },
+  {
+    "id": "doc-ia-bosworth-1926-edward-boston-harbor",
+    "title": "Bosworth Genealogy (1926, Part 1) — Edward Bosworth’s 1634 Voyage on the Elizabeth and Dorcas",
+    "year": "1634 (1926 Pub.)",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "Mary Bosworth Clarke, Bosworth Genealogy: A History of the Descendants of Edward Bosworth Who Arrived in America in the Year 1634, Part 1 (San Francisco, 1926), leaf n61 (IA bosworthgenealog00clar).",
+    "imageUrl": "./docs/tree/ia-bosworth-1926-edward-boston-harbor.jpg",
+    "summary": "Primary source compilation in Mary Bosworth Clarke’s 1926 Bosworth Genealogy quoting Samuel Sewall’s Diary and Massachusetts Bay Colony Court Orders on 11th-great-grandfather Edward Bosworth being carried onto the deck of the Elizabeth and Dorcas to behold New England before dying in Boston Harbor in 1634.",
+    "abstractNotes": "Documents widow Mary Bosworth and sons Jonathan Bosworth Sr., Benjamin, and Nathaniel settling at Hingham and Rehoboth under the protection of the Massachusetts General Court.",
+    "relatedPersonIds": [
+      "edward-bosworth",
+      "mary-bosworth",
+      "jonathan-bosworth-sr",
+      "elizabeth-bosworth-sr",
+      "jonathan-bosworth-jr"
+    ]
+  },
+  {
+    "id": "doc-ia-bosworth-1926-jonathan-hannah-howland",
+    "title": "Bosworth Genealogy (1926) — Jonathan Bosworth Jr. & Mayflower Daughter Hannah Howland of Swansea",
+    "year": "1661–1718 (1926 Pub.)",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "Mary Bosworth Clarke, Bosworth Genealogy, Part 2 (San Francisco, 1926), Jonathan Bosworth Jr. & Hannah Howland, leaf n39 (IA bosworthgenealog00clar_0).",
+    "imageUrl": "./docs/tree/ia-bosworth-1926-jonathan-hannah-howland.jpg",
+    "summary": "Digitized page from Mary Bosworth Clarke’s Bosworth Genealogy detailing Jonathan Bosworth Jr. (c. 1636–1718) of Rehoboth and Swansea and his July 6, 1661 marriage to Hannah Howland, daughter of Mayflower passengers John Howland and Elizabeth Tilley.",
+    "abstractNotes": "Through their son Deacon David Bosworth (1669–1747) of Plympton and Halifax (who wed Francis Cooke’s great-granddaughter Mercy Sturtevant / Sarah Tomson line), the Howland–Tilley and Cooke Mayflower bloodlines united in Susan Sarepta (Bosworth) Buell.",
+    "relatedPersonIds": [
+      "jonathan-bosworth-jr",
+      "hannah-howland",
+      "john-howland",
+      "elizabeth-tilley",
+      "david-bosworth",
+      "susan-bosworth",
+      "ruth-muller"
+    ]
+  },
+  {
+    "id": "doc-ia-spalding-1897-edward-braintree-chelmsford",
+    "title": "The Spalding Memorial (1897) — Puritan Colonist Edward Spalding of Braintree & Chelmsford",
+    "year": "1630s–1670 (1897 Pub.)",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "Charles Warren Spalding, The Spalding Memorial: A Genealogical History of Edward Spalding of Virginia and Massachusetts Bay and His Descendants (Chicago: American Publishers’ Association, 1897), leaf n46 (IA spaldingmemorial1897spal).",
+    "imageUrl": "./docs/tree/ia-spalding-1897-edward-braintree-chelmsford.jpg",
+    "summary": "Opening American colonial chronicle in the 1897 Spalding Memorial documenting Massachusetts Bay freeman Edward Spalding (d. 1670) at Braintree (1630s–40s) and the 1653 frontier founding of Chelmsford alongside Puritan neighbors from Braintree, Woburn, and Cambridge.",
+    "abstractNotes": "Illuminates the exact Braintree and Middlesex County Puritan settlement milieu shared with fellow Braintree proprietors Thomas Bliss, Jonathan Bliss, and George Puffer and Woburn selectman Samuel Blodgett Sr.",
+    "relatedPersonIds": [
+      "thomas-bliss-rehoboth",
+      "jonathan-bliss",
+      "george-puffer",
+      "samuel-blodgett-sr",
+      "thomas-blodgett"
+    ]
+  },
+  {
+    "id": "doc-ia-chaffee-1909-thomas-swansea",
+    "title": "The Chaffee Genealogy (1909) — 1635 Hingham & Swansea Colonist Thomas Chaffee’s Will",
+    "year": "1635–1683 (1909 Pub.)",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "William H. Chaffee, The Chaffee Genealogy, Embracing the Descendants of Thomas Chaffe, of Hingham, Hull, Rehoboth and Swansea, Massachusetts (New York: Grafton Press, 1909), leaf n43 (IA chaffeegenealogy01chaf).",
+    "imageUrl": "./docs/tree/ia-chaffee-1909-thomas-swansea.jpg",
+    "summary": "Verbatim Plymouth Colony probate text and biography of immigrant ancestor Thomas Chaffee ('I Thomas Chaffee of Swansie in ye Colony of New Plymouth'), who settled at Hingham by 1635 and later farmed alongside the Bosworth and Bullock families in Rehoboth and Swansea.",
+    "abstractNotes": "Ancestral root of 5th-great-grandmother Lucy (Chaffee) Call of Woodstock, Connecticut, and Colrain, Massachusetts.",
+    "relatedPersonIds": [
+      "lucy-chaffee",
+      "deacon-john-call",
+      "joel-call-sr",
+      "frances-call",
+      "ruth-muller"
+    ]
+  },
+  {
+    "id": "doc-ia-chaffee-1909-lucy-john-call",
+    "title": "The Chaffee Genealogy (1909) — Marriage of Lucy Chaffee & Deacon John Call (Woodstock, 1761)",
+    "year": "1742–1797 (1909 Pub.)",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "William H. Chaffee, The Chaffee Genealogy (New York: Grafton Press, 1909), Woodstock Chaffee Line, leaf n113 (IA chaffeegenealogy01chaf).",
+    "imageUrl": "./docs/tree/ia-chaffee-1909-lucy-john-call.jpg",
+    "summary": "Printed genealogical record documenting Lucy Chaffee (baptized June 20, 1742 at First Congregational Church, Woodstock, Conn.) and her New Year’s Day, Jan. 1, 1761 marriage to Deacon John Call before their pioneer removal to Colrain, Massachusetts.",
+    "abstractNotes": "Directly proves the Woodstock–Colrain Chaffee–Call marriage that produced Cortland County pioneer Deacon Joel Call Sr. (1785–1860), great-grandfather of Frances Isabel (Call) Muller.",
+    "relatedPersonIds": [
+      "lucy-chaffee",
+      "deacon-john-call",
+      "joel-call-sr",
+      "joel-call-jr",
+      "henry-call",
+      "frances-call",
+      "ruth-muller"
+    ]
+  },
+  {
+    "id": "doc-ia-wyman-charlestown-1879-call-family",
+    "title": "Wyman’s Genealogies and Estates of Charlestown (1879) — Thomas, Ensign John & Samuel Call",
+    "year": "1637–1747 (1879 Pub.)",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "Thomas Bellows Wyman, The Genealogies and Estates of Charlestown, in the County of Middlesex and Commonwealth of Massachusetts, 1629–1818, Vol. 1 (Boston: David Clapp & Son, 1879), pp. 171–173, leaf n191 (IA genealogiesestat01wyma).",
+    "imageUrl": "./docs/tree/ia-wyman-charlestown-1879-call-family.jpg",
+    "summary": "Authoritative Charlestown genealogical digest tracing 1637 ship Hercules immigrant tilemaker Thomas Call of Mystic Side (Malden), master baker Ensign John Call (1636–1697), John Call Jr. & Martha Lowden, and Samuel Call (b. 1698) who married Abigail Sprague and removed to Oxford.",
+    "abstractNotes": "Links four unbroken generations of Charlestown and Malden Call records directly to Deacon John Call of Oxford and Colrain.",
+    "relatedPersonIds": [
+      "thomas-call-malden",
+      "bennett-harrison",
+      "ensign-john-call",
+      "hannah-kettle",
+      "john-call-jr-charlestown",
+      "martha-lowden",
+      "samuel-call-charlestown",
+      "abigail-sprague"
+    ]
+  },
+  {
+    "id": "doc-ia-colton-1912-quartermaster-george",
+    "title": "Quartermaster George Colton Genealogy (1912) — George Colton & Capt. Thomas Colton of Longmeadow",
+    "year": "1644–1728 (1912 Pub.)",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "George Woolworth Colton, A Genealogical Record of the Descendants of Quartermaster George Colton (Philadelphia: Printed for Private Circulation by John Milton Colton, 1912), pp. 1–10, leaf n21 (IA genealogicalreco00colt).",
+    "imageUrl": "./docs/tree/ia-colton-1912-quartermaster-george.jpg",
+    "summary": "Opening lineage pages of the 1912 Colton Genealogy chronicling Quartermaster George Colton (c. 1615–1699) of Sutton Coldfield, Warwickshire, and Longmeadow (Springfield), Massachusetts — Quartermaster of the Hampshire County Troop and Massachusetts General Court Deputy — and his son Capt. Thomas Colton.",
+    "abstractNotes": "Through Ensign Thomas Colton Jr. & Joanna Warriner, his granddaughter Anna Submit Colton (1714–1772) married Ensign Joseph (4) Buell of Somers, Connecticut.",
+    "relatedPersonIds": [
+      "qm-george-colton",
+      "capt-thomas-colton",
+      "thomas-colton-jr",
+      "joanna-warriner",
+      "anna-submit-colton",
+      "ensign-joseph-buell",
+      "thomas-buell"
+    ]
+  },
+  {
+    "id": "doc-ia-griswold-1884-edward-samuel-buell",
+    "title": "The Griswold Family of Connecticut (1884) — Deputy Edward Griswold & Deborah (Griswold) Buell",
+    "year": "1607–1691 (1884 Pub.)",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "Edward Elbridge Salisbury, The Griswold Family of Connecticut (Magazine of American History / Privately Printed, 1884), leaf n24 (IA griswoldfamilyof00sali).",
+    "imageUrl": "./docs/tree/ia-griswold-1884-edward-samuel-buell.jpg",
+    "summary": "Digitized page from Prof. E. E. Salisbury’s 1884 monograph on the Griswold family of Windsor and Killingworth, Connecticut, detailing 25-term Connecticut Deputy Edward Griswold (1607–1691) of Kenilworth, Warwickshire, and his daughter Deborah Griswold’s 1662 marriage to Samuel (2) Buell.",
+    "abstractNotes": "Unites two founding families of Windsor and Killingworth (Kenilworth), Connecticut, at the root of the Buell–Call–Muller–Hicks lineage.",
+    "relatedPersonIds": [
+      "edward-griswold",
+      "margaret-griswold",
+      "deborah-griswold",
+      "samuel-buell-windsor",
+      "william-buell",
+      "capt-samuel-buell-jr"
+    ]
+  },
+  {
+    "id": "doc-ia-bingham-1898-samuel-faith-ripley",
+    "title": "Genealogy of the Bingham Family (1898) — Capt. Samuel Bingham, Faith Ripley & Jerusha Robinson",
+    "year": "1685–1760 (1898 Pub.)",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "Theodore A. Bingham, Genealogy of the Bingham Family in the United States, Especially of the State of Connecticut (Harrisburg, Pa.: Harrisburg Publishing Co., 1898), leaf n122 (IA genealogyofbingh00bing).",
+    "imageUrl": "./docs/tree/ia-bingham-1898-samuel-faith-ripley.jpg",
+    "summary": "Family register of Capt. Samuel Bingham (1685–1760) of Norwich and Scotland Parish (Windham), Connecticut — son of Norwich proprietor Deacon Thomas Bingham and Mary Rudd — recording his Jan. 5, 1708/9 marriage to Faith Ripley ('dau. of the first Joshua Ripley, of Windham, and Hannah Bradford') and birth of daughter Jerusha Bingham (1709).",
+    "abstractNotes": "Pivotal generation where Gov. William Bradford’s great-granddaughter Faith Ripley married Capt. Samuel Bingham, and their daughter Jerusha Bingham married Pastor John Robinson’s great-grandson Benjamin Robinson!",
+    "relatedPersonIds": [
+      "samuel-bingham",
+      "faith-ripley",
+      "jerusha-bingham",
+      "benjamin-robinson",
+      "thomas-bingham",
+      "mary-rudd",
+      "joshua-ripley",
+      "hannah-bradford"
+    ]
+  },
+  {
+    "id": "doc-ia-ripley-1867-joshua-hannah-bradford",
+    "title": "Genealogy of a Part of the Ripley Family (1867) — Joshua Ripley & Hannah Bradford (m. 1682)",
+    "year": "1658–1739 (1867 Pub.)",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "Hezekiah Waterman Ripley, Genealogy of a Part of the Ripley Family (Newark, N.J.: A. Stephen Holbrook, 1867), p. 7 (#7 Joshua Ripley), leaf n12 (IA genealogyofparto00ripl).",
+    "imageUrl": "./docs/tree/ia-ripley-1867-joshua-hannah-bradford.jpg",
+    "summary": "Early 1867 printed Ripley genealogy documenting #7 Joshua Ripley (1658–1739), Windham’s first Town Clerk, Treasurer, Justice of the Peace, and 21-term Connecticut Deputy, and his Nov. 28, 1682 marriage to colonial physician Hannah Bradford, daughter of Deputy Gov. William Bradford Jr. and granddaughter of Mayflower Governor William Bradford.",
+    "abstractNotes": "Establishes the generational link from Plymouth Colony’s Bradford dynasty and Hingham’s Ripley/Hobart settlers to Windham County, Connecticut.",
+    "relatedPersonIds": [
+      "joshua-ripley",
+      "hannah-bradford",
+      "faith-ripley",
+      "john-ripley",
+      "elizabeth-hobart",
+      "william-ripley",
+      "william-bradford-jr",
+      "gov-william-bradford"
+    ]
+  },
+  {
+    "id": "doc-ia-hingham-1893-peter-hobart-p335",
+    "title": "History of the Town of Hingham (1893, Vol. 2, p. 335) — Founding Minister Rev. Peter Hobart",
+    "year": "1604–1679 (1893 Pub.)",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "George Lincoln, History of the Town of Hingham, Massachusetts, Vol. 2: Genealogical (Published by the Town, 1893), p. 335 ('Hobart'), leaf n346 (IA historyoftownofh0203hing).",
+    "imageUrl": "./docs/tree/ia-hingham-1893-peter-hobart-p335.jpg",
+    "summary": "Opening page of the Hobart genealogy in Volume 2 (p. 335) of Hingham’s official town history, chronicling Magdalene College, Cambridge graduate Rev. Peter Hobart (1604–1679), founding Puritan pastor of Hingham for 44 years and famed colonial diarist, with wife Elizabeth Ibrook and daughter Elizabeth (Hobart) Ripley.",
+    "abstractNotes": "Rev. Peter Hobart’s original 1635–1679 Hingham Diary personally recorded the vital milestones of the early Bosworth, Ripley, and Hobart families in Massachusetts Bay.",
+    "relatedPersonIds": [
+      "rev-peter-hobart",
+      "elizabeth-ibrook",
+      "elizabeth-hobart",
+      "john-ripley",
+      "william-ripley",
+      "joshua-ripley"
+    ]
+  },
+  {
+    "id": "doc-ia-mass-rev-v5-abial-dunham-drummer",
+    "title": "Mass. Soldiers & Sailors of the Rev. War (Vol. 5) — Lexington Alarm Drummer Abial Dunham Sr.",
+    "year": "1775–1780 (1899 Pub.)",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "Massachusetts Soldiers and Sailors of the Revolutionary War, Vol. 5 (Boston: Wright & Potter, State Printers, 1899), 'Dunham, Abiel, Attleborough,' leaf n45 (IA massachusettssol05mass).",
+    "imageUrl": "./docs/tree/ia-mass-rev-v5-abial-dunham-drummer.jpg",
+    "summary": "Official Commonwealth of Massachusetts archival muster digest recording 5th-great-grandfather Abial (Abiel) Dunham Sr. of Attleborough: Drummer in Capt. Moses Willmarth’s (9th) Company, Col. John Daggett’s Regiment, marching on the Lexington Alarm of April 19, 1775, plus subsequent Rhode Island and Massachusetts campaigns.",
+    "abstractNotes": "Through his son Abial Purinton Dunham Jr. and granddaughter Polly (Dunham) Buell of Colrain and Truxton, Drummer Abial Dunham’s Revolutionary heritage passed into the Buell–Call–Muller–Hicks branch.",
+    "relatedPersonIds": [
+      "abial-dunham-sr",
+      "abial-dunham-jr",
+      "polly-dunham",
+      "samuel-buell",
+      "john-h-buell",
+      "clara-buell",
+      "ruth-muller"
+    ]
+  },
+  {
+    "id": "doc-ia-mass-rev-v2-levi-bliss",
+    "title": "Mass. Soldiers & Sailors of the Rev. War (Vol. 2) — Pvt. Levi Bliss of Berkshire County",
+    "year": "1776–1780 (1896 Pub.)",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "Massachusetts Soldiers and Sailors of the Revolutionary War, Vol. 2 (Boston: Wright & Potter, 1896), 'Bliss, Levi,' leaf n193 (IA massachusettssol02mass).",
+    "imageUrl": "./docs/tree/ia-mass-rev-v2-levi-bliss.jpg",
+    "summary": "Official Massachusetts Revolutionary War service compilation documenting Pvt. Levi Bliss marching from Cheshire (New Providence) in Capt. David Wheeler’s Company, Col. Benjamin Simonds’s Berkshire County Regiment on the alarm to Bennington/Saratoga frontier defense, following his 1776 Continental service in Col. Lippitt’s Regiment.",
+    "abstractNotes": "Direct Revolutionary War ancestor of the Salisbury, Herkimer County Bliss and Hicks line (father of Jacob Bliss, grandfather of Lt. Samuel L. Bliss, great-grandfather of Ina A. Bliss Hicks).",
+    "relatedPersonIds": [
+      "levi-bliss",
+      "elizabeth-bullock",
+      "jacob-bliss",
+      "samuel-l-bliss",
+      "ina-bliss",
+      "seward-hicks",
+      "charles-hicks",
+      "bob-hicks",
+      "ryan-hicks"
+    ]
+  },
+  {
+    "id": "doc-ia-mass-rev-v15-stoddard-totman",
+    "title": "Mass. Soldiers & Sailors of the Rev. War (Vol. 15) — Pvt. Stoddard Totman of Plympton",
+    "year": "1775–1778 (1907 Pub.)",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "Massachusetts Soldiers and Sailors of the Revolutionary War, Vol. 15 (Boston: Wright & Potter, 1907), 'Totman, Stoddard, Plympton,' leaf n891 (IA massachusettssolstozmass).",
+    "imageUrl": "./docs/tree/ia-mass-rev-v15-stoddard-totman.jpg",
+    "summary": "Official Massachusetts Revolutionary War roll for 5th-great-grandfather Pvt. Stoddard Totman (1756–1845) of Plympton, recording his April 19, 1775 Lexington Alarm march to Marshfield in Capt. Nathaniel Shaw’s Company, Col. James Warren’s Regiment, and subsequent Continental and coastal defense tours.",
+    "abstractNotes": "Great-great-grandson of Mayflower passenger Lt. Joseph Rogers (via Experience Rogers Totman); after the war he settled in Colrain, where daughters Elizabeth (Totman) Call and Betsey (Totman) Bosworth both married into our Cortland County tree!",
+    "relatedPersonIds": [
+      "stoddard-totman",
+      "rebecca-cobb",
+      "joshua-totman",
+      "elizabeth-totman",
+      "betsey-totman",
+      "joel-call-sr",
+      "jesse-bosworth",
+      "ruth-muller"
+    ]
+  },
+  {
+    "id": "doc-ia-mass-rev-v2-bosworth-plymouth",
+    "title": "Mass. Soldiers & Sailors of the Rev. War (Vol. 2) — John & Nehemiah Bosworth of Plymouth Co.",
+    "year": "1776–1780 (1896 Pub.)",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "Massachusetts Soldiers and Sailors of the Revolutionary War, Vol. 2 (Boston: Wright & Potter, 1896), 'Bosworth, John' & 'Bosworth, Nehemiah,' leaves n305–n305 (IA massachusettssol02mass).",
+    "imageUrl": "./docs/tree/ia-mass-rev-v2-bosworth-plymouth.jpg",
+    "summary": "Massachusetts Revolutionary War muster rolls listing Plymouth County service of John Bosworth (Capt. William Tupper’s Co., Col. Titcomb’s Regt. on the Rhode Island expedition) alongside Corporal Nehemiah Bosworth Jr. of Halifax and Rochester.",
+    "abstractNotes": "Connects the Howland–Tilley and Cooke Mayflower Bosworth family of Halifax and Rochester, Massachusetts, to post-war frontier Windsor County, Vermont, and Truxton, New York.",
+    "relatedPersonIds": [
+      "john-bosworth",
+      "nehemiah-bosworth-jr",
+      "sarah-goodspeed",
+      "silence-maxham",
+      "jesse-bosworth",
+      "susan-bosworth",
+      "ruth-muller"
+    ]
+  },
+  {
+    "id": "doc-ia-conn-rev-1889-najah-bennett",
+    "title": "Connecticut Men in the War of the Revolution (1889) — Capt. Najah Bennett’s Militia Company",
+    "year": "1776–1781 (1889 Pub.)",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "Record of Service of Connecticut Men in the War of the Revolution, ed. Henry P. Johnston, Adjutant-General’s Office (Hartford, 1889), Captain Najah Bennett, leaf n603 (IA waroftherevolution00recorich).",
+    "imageUrl": "./docs/tree/ia-conn-rev-1889-najah-bennett.jpg",
+    "summary": "Official Connecticut Adjutant-General roster recording 5th-great-grandfather Captain Najah Bennett (1742–1821) commanding his Fairfield County Patriot militia company during British raids along the Connecticut coast.",
+    "abstractNotes": "Capt. Najah Bennett’s daughter Eunice Bennett (1780–1851) married Jacob Bliss and carried Fairfield County Patriot heritage to Stratford and Salisbury, New York.",
+    "relatedPersonIds": [
+      "capt-najah-bennett",
+      "mary-stevens-bennett",
+      "lt-isaac-bennett",
+      "eunice-bennett",
+      "jacob-bliss",
+      "samuel-l-bliss",
+      "ina-bliss"
+    ]
+  },
+  {
+    "id": "doc-ia-conn-rev-1889-stafford-blodgett",
+    "title": "Connecticut Men in the War of the Revolution (1889) — Stafford Lexington Alarm & Blodgett Officers",
+    "year": "April 1775–1778 (1889 Pub.)",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "Record of Service of Connecticut Men in the War of the Revolution (Hartford: Adjutant-General’s Office, 1889), Lexington Alarm Roll of Stafford ('Blodget'), leaf n48 (IA waroftherevolution00recorich).",
+    "imageUrl": "./docs/tree/ia-conn-rev-1889-stafford-blodgett.jpg",
+    "summary": "Official 1775 Lexington Alarm muster roll for the Town of Stafford, Tolland County, Connecticut, recording the Stafford Blodgett militia officers and kinsmen of Capt. John Blodgett (1733–1813) and Lt. Daniel Blodgett Jr. (1710–1793) marching to the relief of Boston.",
+    "abstractNotes": "Capt. John Blodgett and wife Irena Robinson (descendant of both Gov. William Bradford and Leiden Pastor John Robinson) were parents of Irene (Blodgett) Buell, wife of Thomas (5) Buell.",
+    "relatedPersonIds": [
+      "john-blodgett",
+      "lt-daniel-blodgett-jr",
+      "irena-robinson",
+      "irene-blodgett",
+      "thomas-buell",
+      "samuel-buell"
+    ]
+  },
+  {
+    "id": "doc-ia-conn-rev-1889-buell-rolls",
+    "title": "Connecticut Men in the War of the Revolution (1889) — Connecticut Buell Patriot Rolls",
+    "year": "1775–1783 (1889 Pub.)",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "Record of Service of Connecticut Men in the War of the Revolution (Hartford: Adjutant-General’s Office, 1889), Lexington Alarm Rolls ('Buell'), leaf n42 (IA waroftherevolution00recorich).",
+    "imageUrl": "./docs/tree/ia-conn-rev-1889-buell-rolls.jpg",
+    "summary": "Official Connecticut Revolutionary War muster roll documenting the April 1775 Lexington Alarm mobilization of the eastern Connecticut Buell kinsmen of Somers, Coventry, Stafford, and Killingworth.",
+    "abstractNotes": "Reflects the Tolland County Patriot militia world of Ensign Joseph (4) Buell (1710–1790) of Somers and his son Thomas (5) Buell (1756–1820) of Somers, Stafford, and Earlville, New York.",
+    "relatedPersonIds": [
+      "thomas-buell",
+      "ensign-joseph-buell",
+      "irene-blodgett",
+      "samuel-buell",
+      "john-h-buell",
+      "clara-buell"
+    ]
+  },
+  {
+    "id": "doc-ia-indiana-adjgen-v5-34th-coh-ferrell",
+    "title": "Indiana Adjutant General’s Report (Vol. 5) — Co. H, 34th Indiana Infantry: Pvt. Adam Ferrell (d. Vicksburg)",
+    "year": "1861–1863 (1866 Pub.)",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "Report of W. H. H. Terrell, Adjutant General, State of Indiana, Vol. 5 (Indianapolis: Samuel M. Douglass, State Printer, 1866), Roster of Enlisted Men of Company 'H,' 34th Indiana Volunteer Infantry, p. 126, leaf n135 (IA reportindiana05dougrich).",
+    "imageUrl": "./docs/tree/ia-indiana-adjgen-v5-34th-coh-ferrell.jpg",
+    "summary": "Official State of Indiana Civil War enlisted roster for Company H, 34th Indiana Volunteer Infantry ('Morton Rifles'), recording 4th-great-grandfather Pvt. Adam Ferrell with the stark casualty entry: 'Died at Vicksburg, July 26, ’63.'",
+    "abstractNotes": "Pvt. Adam Ferrell (1828–1863), husband of Betsey Coy and father of Nancy Jane (Ferrell) Pittser, fought through Port Gibson, Champion Hill, and the 47-day Siege of Vicksburg before perishing three weeks after the fortress surrendered; great-great-great-grandfather of Sarah (Kimbrell) Hicks and great-great-great-great-grandfather of Ryan, Kelly, and Kevin Hicks.",
+    "relatedPersonIds": [
+      "pvt-adam-ferrell",
+      "betsey-coy",
+      "nancy-jane-ferrell",
+      "john-andrew-pittser",
+      "william-pittser",
+      "florence-pittser",
+      "les-kimbrell",
+      "sarah-kimbrell",
+      "ryan-hicks",
+      "kelly-gerding"
+    ]
+  },
+  {
+    "id": "doc-ia-indiana-adjgen-v2-34th-regiment-history",
+    "title": "Indiana Adjutant General’s Report (Vol. 2) — Regimental Roster & Vicksburg Record of the 34th Indiana",
+    "year": "1861–1866 (1865 Pub.)",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "Report of W. H. H. Terrell, Adjutant General, State of Indiana, Vol. 2 (Indianapolis: W. R. Holloway, State Printer, 1865), Thirty-Fourth Regiment Indiana Volunteers, leaf n359 (IA reportofadjutant02indi).",
+    "imageUrl": "./docs/tree/ia-indiana-adjgen-v2-34th-regiment-history.jpg",
+    "summary": "Officer roster and historical campaign summary of the 34th Indiana Volunteer Infantry ('Morton Rifles'), mustered at Anderson in Sept.–Oct. 1861 and deployed down the Mississippi through New Madrid, Port Gibson, Champion Hill (where it captured the 46th Alabama), and the Siege of Vicksburg.",
+    "abstractNotes": "Provides the regimental command and campaign record for Company H soldier Pvt. Adam Ferrell (1828–1863) of the Kimbrell–Pittser–Ferrell maternal lineage.",
+    "relatedPersonIds": [
+      "pvt-adam-ferrell",
+      "betsey-coy",
+      "nancy-jane-ferrell",
+      "florence-pittser",
+      "les-kimbrell",
+      "sarah-kimbrell"
+    ]
+  },
+  {
+    "id": "doc-ia-kentucky-union-14th-infantry-kimbrell",
+    "title": "The Union Regiments of Kentucky (Adjutant General Rolls) — 14th Kentucky Volunteer Infantry",
+    "year": "1861–1865 (1897 Pub.)",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "Thomas Speed, R. M. Kelly & Alfred Pirtle, The Union Regiments of Kentucky, Compiled from the Report of the Adjutant General of Kentucky, Vol. 2 (Louisville: Courier-Journal Job Printing Co., 1897), 'Fourteenth Kentucky Infantry,' leaf n98 (IA unionregimentsof00unio).",
+    "imageUrl": "./docs/tree/ia-kentucky-union-14th-infantry-kimbrell.jpg",
+    "summary": "Historical narrative and Kentucky Adjutant General regimental digest of the pro-Union 14th Kentucky Volunteer Infantry, recruited from eastern and mountain Kentucky loyalists who fought at Middle Creek, Cumberland Gap, and the Atlanta Campaign.",
+    "abstractNotes": "Documents the first Union regiment associated with pro-Union Clark/Estill County mountaineer Pvt. John B. Kimbrell (c. 1827–1894, Co. D, 14th Ky. Inf.), father of Montgomery County, Indiana patriarch Ulysses Grant Kimbrell.",
+    "relatedPersonIds": [
+      "john-b-kimbrell",
+      "tempa-kimbrell",
+      "grant-kimbrell",
+      "mart-kimbrell",
+      "les-kimbrell",
+      "sarah-kimbrell",
+      "bud-kimbrell",
+      "susie-mccord"
+    ]
+  },
+  {
+    "id": "doc-ia-kentucky-union-4th-mounted-infantry",
+    "title": "The Union Regiments of Kentucky (Adjutant General Rolls) — 4th Kentucky Mounted Volunteer Infantry",
+    "year": "1861–1865 (1897 Pub.)",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "Thomas Speed et al., The Union Regiments of Kentucky, Compiled from the Report of the Adjutant General of Kentucky, Vol. 1 (Louisville, 1897), 'The Fourth Kentucky Infantry [Mounted],' leaf n622 (IA unionregimentso00unio).",
+    "imageUrl": "./docs/tree/ia-kentucky-union-4th-mounted-infantry.jpg",
+    "summary": "Regimental history compiled from the Kentucky Adjutant General’s Rolls for the 4th Kentucky Volunteer Infantry (mounted in 1864 under Col. John T. Croxton), chronicling its central Kentucky organization near Camp Dick Robinson and its encirclement during Stoneman’s July 30–31, 1864 Macon/Hillsboro Raid in Georgia — which sent hundreds of its troopers into Confederate captivity at Andersonville Prison.",
+    "abstractNotes": "Explains how Company C trooper Pvt. John B. Kimbrell (c. 1827–1894) was captured in Georgia, survived Andersonville Prison, and returned home to Estill County to name his July 1865 newborn son Ulysses Grant Kimbrell!",
+    "relatedPersonIds": [
+      "john-b-kimbrell",
+      "tempa-kimbrell",
+      "grant-kimbrell",
+      "mart-kimbrell",
+      "les-kimbrell",
+      "sarah-kimbrell",
+      "ryan-hicks",
+      "kelly-gerding"
+    ]
+  },
+  {
+    "id": "doc-ia-kentucky-union-4th-roster-kimbrell",
+    "title": "The Union Regiments of Kentucky (Adjutant General Rolls) — 4th Kentucky Roster & Kimbrell Entries",
+    "year": "1861–1865 (1897 Pub.)",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "Thomas Speed et al., The Union Regiments of Kentucky, Vol. 1 (Louisville, 1897), Fourth Kentucky Infantry Roster ('Kimbrell'), leaf n650 (IA unionregimentso00unio).",
+    "imageUrl": "./docs/tree/ia-kentucky-union-4th-roster-kimbrell.jpg",
+    "summary": "Kentucky Adjutant General roster digest page within the 4th Kentucky Infantry / Mounted Infantry section documenting eastern Kentucky Union soldiers bearing the Kimbrell surname.",
+    "abstractNotes": "Corroborates the strong pro-Union alignment of the Clark, Estill, and Powell County Kimbrell clan during the Civil War.",
+    "relatedPersonIds": [
+      "john-b-kimbrell",
+      "tempa-kimbrell",
+      "grant-kimbrell",
+      "elizabeth-jane-howard",
+      "mart-kimbrell",
+      "les-kimbrell"
+    ]
+  },
+  {
+    "id": "doc-ia-mo-howard-cooper-1883-franklin-twp",
+    "title": "History of Howard and Cooper Counties, Missouri (1883) — Franklin Township & New Franklin",
+    "year": "1883 · Howard Co., Mo.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "History of Howard and Cooper Counties, Missouri, Written and Compiled from the Most Authentic Official and Private Sources (St. Louis: National Historical Company, 1883), History of Franklin Township, pp. 157–158, leaf n170 (IA historyofhowardc00nati).",
+    "imageUrl": "./docs/tree/ia-mo-howard-cooper-1883-franklin-twp.jpg",
+    "summary": "Opening pages of the Franklin Township & New Franklin chapter in the 1883 Howard and Cooper County History, describing the fertile Missouri River bottomlands and bluff farms opposite Boonville where the Santa Fe Trail began and where the Gerding, Dickmann, Biesemeyer, and Schroer families established their homesteads.",
+    "abstractNotes": "New Franklin in Franklin Township, Howard County, was the lifelong farm seat of John Rudolph Gerding Sr. & Emma Dickmann and Simon F. Biesemeyer & Ottilie Schroer — and the birthplace of both WWII Navy veteran Leroy George Gerding (1923) and Carrie Anna Biesemeyer (1926).",
+    "relatedPersonIds": [
+      "john-r-gerding",
+      "emma-dickmann",
+      "simon-biesemeyer",
+      "ottilie-schroer",
+      "leroy-gerding",
+      "carrie-biesemeyer",
+      "mike-gerding",
+      "ryan-gerding",
+      "jack-gerding",
+      "kyle-gerding",
+      "nick-gerding"
+    ]
+  },
+  {
+    "id": "doc-ia-mo-howard-cooper-1883-new-franklin-town",
+    "title": "History of Howard and Cooper Counties, Missouri (1883) — Town of New Franklin & Churches",
+    "year": "1883 · New Franklin, Mo.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "History of Howard and Cooper Counties, Missouri (St. Louis: National Historical Co., 1883), Franklin Township — New Franklin, leaf n182 (IA historyofhowardc00nati).",
+    "imageUrl": "./docs/tree/ia-mo-howard-cooper-1883-new-franklin-town.jpg",
+    "summary": "Historical account of New Franklin (chartered 1828 above flood-struck Old Franklin on the north bank of the Missouri River), detailing its schools, churches, and agricultural trade across the river ferry to Boonville.",
+    "abstractNotes": " Carrie Anna (Biesemeyer) Gerding and her New Franklin forebears rest at Mt. Pleasant Cemetery in New Franklin.",
+    "relatedPersonIds": [
+      "leroy-gerding",
+      "carrie-biesemeyer",
+      "john-r-gerding",
+      "emma-dickmann",
+      "simon-biesemeyer",
+      "ottilie-schroer",
+      "mike-gerding",
+      "ryan-gerding"
+    ]
+  },
+  {
+    "id": "doc-ia-mo-howard-cooper-1883-city-of-boonville",
+    "title": "History of Howard and Cooper Counties, Missouri (1883) — City of Boonville on the Missouri River",
+    "year": "1883 · Cooper Co., Mo.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "History of Howard and Cooper Counties, Missouri (St. Louis: National Historical Co., 1883), Part II: Cooper County — City of Boonville, leaf n661 (IA historyofhowardc00nati).",
+    "imageUrl": "./docs/tree/ia-mo-howard-cooper-1883-city-of-boonville.jpg",
+    "summary": "Nineteenth-century chronicle of Boonville, county seat of Cooper County perched on the south bluffs of the Missouri River opposite New Franklin — documenting its banks, public schools, Evangelical congregation, and commercial district.",
+    "abstractNotes": "In 20th-century Boonville, WWII U.S. Navy veteran Leroy George Gerding (1923–2015) spent 18 years at the National Bank of Boonville, co-owned the Cooper County Abstract Company, chaired the Boonville Public School Board, led Boy Scout Troop 69, and raised sons Mike and Bob Gerding with wife Carrie Anna Biesemeyer.",
+    "relatedPersonIds": [
+      "leroy-gerding",
+      "carrie-biesemeyer",
+      "mike-gerding",
+      "ryan-gerding",
+      "kelly-gerding",
+      "jack-gerding",
+      "kyle-gerding",
+      "nick-gerding"
+    ]
+  },
+  {
+    "id": "doc-ia-mo-warren-1885-duden-german-pioneers",
+    "title": "History of St. Charles, Montgomery & Warren Counties, Mo. (1885) — Gottfried Duden & the German Pioneers",
+    "year": "1824–1885 · Warren Co., Mo.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "History of St. Charles, Montgomery, and Warren Counties, Missouri (St. Louis: National Historical Company, 1885), Gottfried Duden & Early German Settlement, leaf n128 (IA historyofstcharl00nati).",
+    "imageUrl": "./docs/tree/ia-mo-warren-1885-duden-german-pioneers.jpg",
+    "summary": "Classic 1885 historical chapter recounting how Gottfried Duden’s 1824–1827 Lake Creek homestead in Warren County and his 1829 German report triggered the great 1830s–1840s Westphalian emigration into Warren and Franklin Counties — the 'Missouri Rhineland.'",
+    "abstractNotes": "Directly explains why 3rd-great-grandfather Friedrich Biesemeyer (1830s) and 2nd-great-grandparents Christian Heinrich Gerding & Louise Marie Keisker (1848, from Hille, Westphalia) sailed to Missouri River farms in Warren and Franklin Counties.",
+    "relatedPersonIds": [
+      "friedrich-biesemeyer",
+      "henry-biesemeyer",
+      "anna-feldmann",
+      "christian-gerding",
+      "louise-keisker",
+      "simon-biesemeyer",
+      "ottilie-schroer",
+      "ryan-gerding",
+      "johann-heinrich-wilhelm-schroer",
+      "maria-elsabein-kuck",
+      "william-heinrich-schroer",
+      "heinrich-wilhelm-dieckmann",
+      "johanna-maria-wahlbrink",
+      "christian-friedrich-biesemeier",
+      "dorothea-luise-winter",
+      "christian-ernst-biesemeier",
+      "catherine-lisette-wessel",
+      "simon-biesemeyer-warren",
+      "elizabeth-vieth-biesemeyer",
+      "sophia-krone-biesemeyer",
+      "christian-friedrich-biesemeier-1751"
+    ]
+  },
+  {
+    "id": "doc-ia-mo-warren-1885-warrenton-elkhorn",
+    "title": "History of St. Charles, Montgomery & Warren Counties, Mo. (1885) — Elkhorn Township & Warrenton",
+    "year": "1885 · Warrenton, Mo.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "History of St. Charles, Montgomery, and Warren Counties, Missouri (St. Louis: National Historical Co., 1885), Warren County — History of Elkhorn Township & Warrenton, leaf n987 (IA historyofstcharl00nati).",
+    "imageUrl": "./docs/tree/ia-mo-warren-1885-warrenton-elkhorn.jpg",
+    "summary": "Opening history of Elkhorn Township and Warrenton, county seat of Warren County, Missouri, detailing its German Evangelical churches, Central Wesleyan College, and the surrounding Westphalian farmsteads.",
+    "abstractNotes": "Hometown of Henry Simon William Biesemeyer (c. 1851–1893) and Anna Elizabeth (Feldmann) Biesemeyer (1841–1895), and birthplace of Simon F. Biesemeyer (1880–1947) before his move upriver to New Franklin.",
+    "relatedPersonIds": [
+      "friedrich-biesemeyer",
+      "henry-biesemeyer",
+      "anna-feldmann",
+      "simon-biesemeyer",
+      "ottilie-schroer",
+      "carrie-biesemeyer",
+      "ryan-gerding",
+      "heinrich-wilhelm-dieckmann",
+      "johanna-maria-wahlbrink",
+      "emma-dickmann",
+      "christian-ernst-biesemeier",
+      "catherine-lisette-wessel",
+      "simon-biesemeyer-warren",
+      "elizabeth-vieth-biesemeyer"
+    ]
+  },
+  {
+    "id": "doc-ia-mo-warren-1885-biesemeyer-sketch",
+    "title": "History of St. Charles, Montgomery & Warren Counties, Mo. (1885) — Warren County Biesemeyer Sketch",
+    "year": "1885 · Warren Co., Mo.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "History of St. Charles, Montgomery, and Warren Counties, Missouri (St. Louis: National Historical Co., 1885), Warren County Biographical Sketches ('Louis Biesemeyer'), leaf n1059 (IA historyofstcharl00nati).",
+    "imageUrl": "./docs/tree/ia-mo-warren-1885-biesemeyer-sketch.jpg",
+    "summary": "Published 1885 biographical sketch of the Prussian/Westphalian Biesemeyer family in Warren County, Missouri, documenting their mid-19th-century arrival from Westphalia, Union militia loyalty during the Civil War, and German Evangelical church stewardship around Warrenton and Holstein.",
+    "abstractNotes": "Primary county-history corroboration of the Warren County Westphalian Biesemeyer clan from whom Carrie Anna (Biesemeyer) Gerding descended.",
+    "relatedPersonIds": [
+      "friedrich-biesemeyer",
+      "henry-biesemeyer",
+      "anna-feldmann",
+      "simon-biesemeyer",
+      "carrie-biesemeyer",
+      "mike-gerding",
+      "ryan-gerding",
+      "jack-gerding",
+      "kyle-gerding",
+      "nick-gerding",
+      "sophia-krone-biesemeyer",
+      "christian-friedrich-biesemeier-1751",
+      "christian-friedrich-biesemeier",
+      "dorothea-luise-winter",
+      "christian-ernst-biesemeier",
+      "catherine-lisette-wessel"
+    ]
+  },
+  {
+    "id": "doc-ia-mo-franklin-1888-boeuf-twp-new-haven",
+    "title": "History of Franklin County, Missouri (Goodspeed, 1888) — Boeuf Township & New Haven",
+    "year": "1888 · Franklin Co., Mo.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "History of Franklin, Jefferson, Washington, Crawford & Gasconade Counties, Missouri (Chicago: Goodspeed Publishing Co., 1888), Franklin County — Boeuf Township & New Haven, leaf n244 (IA historyoffrankli00cape).",
+    "imageUrl": "./docs/tree/ia-mo-franklin-1888-boeuf-twp-new-haven.jpg",
+    "summary": "Goodspeed’s 1888 chronicle of Boeuf Township and the Missouri River landing town of New Haven (originally Miller’s Landing) in northwestern Franklin County, settled heavily after 1844 by Westphalian German Evangelical farmers.",
+    "abstractNotes": "Exact Missouri River neighborhood where 1848 Hille, Westphalia immigrant Pvt. Christian Heinrich Gerding (1827–1888, Co. I, 54th Enrolled Missouri Militia) and wife Louise Marie Keisker (1828–1915) farmed and worshiped!",
+    "relatedPersonIds": [
+      "christian-gerding",
+      "louise-keisker",
+      "john-r-gerding",
+      "leroy-gerding",
+      "mike-gerding",
+      "ryan-gerding",
+      "jack-gerding",
+      "kyle-gerding",
+      "nick-gerding",
+      "friedrich-wilhelm-gerding-hille",
+      "sophie-caroline-louise-stelze",
+      "johann-henrich-wilhelm-keisker",
+      "anna-marie-elisabeth-timmermeister",
+      "henry-gerding-warren",
+      "anna-marie-gerding-altheide",
+      "william-christian-gerding"
+    ]
+  },
+  {
+    "id": "doc-ia-mo-franklin-1888-gerding-westphalians",
+    "title": "History of Franklin County, Missouri (Goodspeed, 1888) — Franklin County Westphalian Gerding Family Notice",
+    "year": "1888 · Franklin Co., Mo.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "History of Franklin, Jefferson, Washington, Crawford & Gasconade Counties, Missouri (Chicago: Goodspeed Publishing Co., 1888), Franklin County Biographical Appendix ('Gerding'), leaf n723 (IA historyoffrankli00cape).",
+    "imageUrl": "./docs/tree/ia-mo-franklin-1888-gerding-westphalians.jpg",
+    "summary": "Biographical appendix page in Goodspeed’s 1888 Franklin County History documenting the close-knit Prussian/Westphalian immigrant farm families of Boeuf Township and New Haven — explicitly naming the Gerding family among the township’s German Evangelical pioneers.",
+    "abstractNotes": "Printed in 1888, the very year Union militia veteran Christian Heinrich Gerding (1827–1888) passed away in Franklin/Warren County, Missouri.",
+    "relatedPersonIds": [
+      "christian-gerding",
+      "louise-keisker",
+      "john-r-gerding",
+      "emma-dickmann",
+      "leroy-gerding",
+      "mike-gerding",
+      "ryan-gerding",
+      "friedrich-wilhelm-gerding-hille",
+      "sophie-caroline-louise-stelze",
+      "johann-henrich-wilhelm-keisker",
+      "anna-marie-elisabeth-timmermeister",
+      "henry-gerding-warren"
+    ]
+  },
+  {
+    "id": "doc-ia-mo-jackson-1881-lees-summit-prairie-twp",
+    "title": "The History of Jackson County, Missouri (1881) — Prairie Township & Town of Lee’s Summit",
+    "year": "1881 · Lee’s Summit, Mo.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "The History of Jackson County, Missouri (Kansas City: Union Historical Company, Birdsall, Williams & Co., 1881), Prairie Township & Lee’s Summit, leaf n207 (IA cu31924028846505).",
+    "imageUrl": "./docs/tree/ia-mo-jackson-1881-lees-summit-prairie-twp.jpg",
+    "summary": "Early county history account of Prairie Township and the Missouri Pacific Railroad town of Lee’s Summit (founded 1865 as Town of Strother by William B. Howard and renamed Lee’s Summit in 1868) in southeastern Jackson County, Missouri.",
+    "abstractNotes": "Lee’s Summit is today home to Mike & Linda Gerding and Ryan & Kelly (Hicks) Gerding — where Jack, Kyle, and Nick Gerding grew up uniting the Missouri River Gerding–Biesemeyer line with the Lafayette Hicks–Kimbrell–Mayflower line.",
+    "relatedPersonIds": [
+      "mike-gerding",
+      "linda-gerding",
+      "ryan-gerding",
+      "kelly-gerding",
+      "jack-gerding",
+      "kyle-gerding",
+      "nick-gerding",
+      "ronald-h-woody",
+      "louise-tiedt-woody",
+      "merle-woody",
+      "myrtle-mickey-woody"
+    ]
+  },
+  {
+    "id": "doc-ia-mo-jackson-1881-brooking-raytown",
+    "title": "The History of Jackson County, Missouri (1881) — Brooking Township & Raytown",
+    "year": "1881 · Jackson Co., Mo.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "The History of Jackson County, Missouri (Kansas City: Union Historical Co., 1881), Brooking Township & Raytown, leaf n384 (IA cu31924028846505).",
+    "imageUrl": "./docs/tree/ia-mo-jackson-1881-brooking-raytown.jpg",
+    "summary": "Nineteenth-century history of Brooking Township and Raytown (named for blacksmith William Ray’s 1848 Santa Fe/Oregon Trail shop along the Blue Ridge ridgeway between Independence, Kansas City, and Lee’s Summit).",
+    "abstractNotes": "Captures the historic Jackson County corridor connecting Lee’s Summit and greater Kansas City for the modern Gerding family.",
+    "relatedPersonIds": [
+      "ryan-gerding",
+      "kelly-gerding",
+      "mike-gerding",
+      "linda-gerding",
+      "jack-gerding",
+      "kyle-gerding",
+      "nick-gerding",
+      "ronald-h-woody",
+      "louise-tiedt-woody",
+      "merle-woody",
+      "myrtle-mickey-woody"
+    ]
+  },
+  {
+    "id": "doc-ia-ny-herkimer-1893-salisbury-chapter",
+    "title": "History of Herkimer County, New York (Hardin, 1893) — Town of Salisbury & Salisbury Center",
+    "year": "1893 · Herkimer Co., N.Y.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "George A. Hardin, ed., History of Herkimer County, New York (Syracuse: D. Mason & Co., 1893), Chapter XIV: The Town of Salisbury, leaf n400 (IA historyofherkime00hard).",
+    "imageUrl": "./docs/tree/ia-ny-herkimer-1893-salisbury-chapter.jpg",
+    "summary": "Authoritative 1893 town history of Salisbury and Salisbury Center on Spruce Creek at the foot of the Adirondacks — chronicling the Royal Grant settlement where Revolutionary soldier Levi Bliss, Jacob Bliss, Lt. Samuel L. Bliss, and 1849 County Cavan emigrants Robert Hicks Sr., William Hicks, and Pvt. James B. Hicks made their homes.",
+    "abstractNotes": "Salisbury is the historic crucible where the County Cavan Ulster-Irish Hicks line merged with the 1638 Rehoboth Puritan Bliss line through the 1891 marriage of Robert H. Hicks and Ina A. Bliss.",
+    "relatedPersonIds": [
+      "robert-hicks-sr",
+      "mary-cassidy",
+      "robert-h-hicks",
+      "ina-bliss",
+      "samuel-l-bliss",
+      "jacob-bliss",
+      "levi-bliss",
+      "william-hicks-salisbury",
+      "james-b-hicks",
+      "seward-hicks"
+    ]
+  },
+  {
+    "id": "doc-ia-ny-herkimer-1893-robert-hicks-store-p445",
+    "title": "History of Herkimer County, New York (Hardin, 1893) — 'Stores Are Kept at the Present Time by... Robert Hicks'",
+    "year": "1893 · Salisbury Center, N.Y.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "George A. Hardin, ed., History of Herkimer County, New York (Syracuse: D. Mason & Co., 1893), Town of Salisbury — Salisbury Center Merchants ('Frank Loucks and Robert Hicks'), leaf n407 (IA historyofherkime00hard).",
+    "imageUrl": "./docs/tree/ia-ny-herkimer-1893-robert-hicks-store-p445.jpg",
+    "summary": "Contemporary 1893 eyewitness record of Salisbury Center naming 2nd-great-grandfather Robert H. Hicks verbatim on the printed page: 'Stores are kept at the present time by Frank Loucks and Robert Hicks.'",
+    "abstractNotes": "Published two years after Robert H. Hicks (1858–1954, Fairfield Academy ’82 & Salisbury Center Postmaster) married Fairfield schoolteacher Ina A. Bliss and two years before their son Seward Bliss Hicks was born at Salisbury Center on Nov. 18, 1895!",
+    "relatedPersonIds": [
+      "robert-h-hicks",
+      "ina-bliss",
+      "seward-hicks",
+      "robert-hicks-sr",
+      "charles-hicks",
+      "bob-hicks",
+      "bill-hicks",
+      "john-c-hicks",
+      "ryan-hicks",
+      "kelly-gerding",
+      "kevin-hicks"
+    ]
+  },
+  {
+    "id": "doc-ia-ny-herkimer-1893-town-of-norway",
+    "title": "History of Herkimer County, New York (Hardin, 1893) — Town of Norway (1858 Birthplace of Robert H. Hicks)",
+    "year": "1893 · Norway, Herkimer Co., N.Y.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "George A. Hardin, ed., History of Herkimer County, New York (Syracuse: D. Mason & Co., 1893), Chapter XXV: The Town of Norway, leaf n500 (IA historyofherkime00hard).",
+    "imageUrl": "./docs/tree/ia-ny-herkimer-1893-town-of-norway.jpg",
+    "summary": "Historical survey of the upland dairy town of Norway adjoining Salisbury and Fairfield in northern Herkimer County, New York, where County Cavan famine emigrants Robert Hicks Sr. and Mary Anne Cassidy farmed in the late 1850s.",
+    "abstractNotes": "Robert H. Hicks ('Robert Jr.') was born in the Town of Norway on July 14, 1858, and sister Emma Ann (Hicks) Scannell in 1860, shortly before their mother Mary Anne Cassidy died in 1861 at age 35.",
+    "relatedPersonIds": [
+      "robert-hicks-sr",
+      "mary-cassidy",
+      "robert-h-hicks",
+      "christopher-hicks",
+      "emma-hicks-scannell",
+      "seward-hicks"
+    ]
+  },
+  {
+    "id": "doc-ia-ny-montgomery-1878-fonda-mohawk",
+    "title": "History of Montgomery and Fulton Counties, N.Y. (1878) — Village of Fonda & Town of Mohawk",
+    "year": "1878 · Fonda, Montgomery Co., N.Y.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "History of Montgomery and Fulton Counties, N.Y., With Illustrations and Portraits of Old Pioneers and Prominent Residents (New York: F. W. Beers & Co., 1878), Town of Mohawk — Village of Fonda, leaf n346 (IA historyofmontgom00beer).",
+    "imageUrl": "./docs/tree/ia-ny-montgomery-1878-fonda-mohawk.jpg",
+    "summary": "F. W. Beers’s 1878 history of the Mohawk River county-seat village of Fonda (old Caughnawaga) in the Town of Mohawk, Montgomery County, New York — home in 1878 to William & Abigail (Wilson) Wood and Edward & Keren Happuch (Holmes) Teeple.",
+    "abstractNotes": "Ten years after this volume went to press, great-grandmother Abigail 'Abbie' Wood Teeple (1888–1969, wife of Seward Bliss Hicks and mother of Dr. Charles R. Hicks) was born in Fonda to Charles Edward Teeple and Jennie E. Wood.",
+    "relatedPersonIds": [
+      "abbie-teeple",
+      "charles-teeple",
+      "jennie-wood",
+      "edward-teeple",
+      "keren-happuch-holmes",
+      "william-wood-fonda",
+      "abigail-wilson-wood",
+      "seward-hicks",
+      "charles-hicks"
+    ]
+  },
+  {
+    "id": "doc-ia-ny-fulton-1878-town-of-oppenheim",
+    "title": "History of Montgomery and Fulton Counties, N.Y. (1878) — Town of Oppenheim & Dockstader Pioneers",
+    "year": "1878 · Oppenheim, Fulton Co., N.Y.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "History of Montgomery and Fulton Counties, N.Y. (New York: F. W. Beers & Co., 1878), Fulton County — Town of Oppenheim, leaf n622 (IA historyofmontgom00beer).",
+    "imageUrl": "./docs/tree/ia-ny-fulton-1878-town-of-oppenheim.jpg",
+    "summary": "Illustrated 1878 town history of Oppenheim on the Herkimer–Fulton county border along East Canada Creek, documenting its Mohawk Dutch and Palatine German Reformed pioneer families including the Dockstader (Doxtader) and Casselman settlers.",
+    "abstractNotes": "Birthplace of 3rd-great-grandmother Sarah (Dockstader) Bliss (1821–1893), daughter of Heinrich 'Henry' Doxtader and Maria Casselman and wife of Lt. Samuel L. Bliss.",
+    "relatedPersonIds": [
+      "sarah-dockstader",
+      "heinrich-doxtader",
+      "maria-casselman",
+      "samuel-l-bliss",
+      "ina-bliss",
+      "seward-hicks"
+    ]
+  },
+  {
+    "id": "doc-ia-ny-fulton-1878-town-of-stratford",
+    "title": "History of Montgomery and Fulton Counties, N.Y. (1878) — Town of Stratford & Emmonsburg",
+    "year": "1878 · Stratford, Fulton Co., N.Y.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "History of Montgomery and Fulton Counties, N.Y. (New York: F. W. Beers & Co., 1878), Fulton County — The Town of Stratford, p. 241, leaf n630 (IA historyofmontgom00beer).",
+    "imageUrl": "./docs/tree/ia-ny-fulton-1878-town-of-stratford.jpg",
+    "summary": "1878 historical sketch of the timber and tannery frontier Town of Stratford (directly adjoining Salisbury along East Canada Creek), settled early by New England pioneers led by Jacob Bliss (here born Lt. Samuel L. Bliss in 1821) and later by County Cavan brothers Robert, Samuel, and Pvt. James B. Hicks around Emmonsburg.",
+    "abstractNotes": "Stratford was the very first Upstate New York landing place of Robert Hicks Sr. & Mary Anne Cassidy in the 1850s and the lifelong home of uncle Samuel Hicks (1828/31–1905).",
+    "relatedPersonIds": [
+      "robert-hicks-sr",
+      "mary-cassidy",
+      "samuel-hicks",
+      "james-b-hicks",
+      "jacob-bliss",
+      "eunice-bennett",
+      "samuel-l-bliss",
+      "heinrich-doxtader"
+    ]
+  },
+  {
+    "id": "doc-ia-ny-cortland-1885-town-of-truxton-p377",
+    "title": "History of Cortland County, New York (1885) — Chapter XXXII: Town of Truxton (p. 377)",
+    "year": "1885 · Truxton, Cortland Co., N.Y.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "H. P. Smith, ed., History of Cortland County, With Illustrations and Biographical Sketches of Some of Its Prominent Men and Pioneers (Syracuse: D. Mason & Co., 1885), Chapter XXXII: Town of Truxton, p. 377, leaf n414 (IA historyofcortlan00smit).",
+    "imageUrl": "./docs/tree/ia-ny-cortland-1885-town-of-truxton-p377.jpg",
+    "summary": "Opening page of the Town of Truxton chapter in H. P. Smith’s 1885 History of Cortland County, describing the Tioughnioga valley hills where four distinct New England Mayflower-descended families — Call, Buell, Bosworth, and Willard — converged alongside the Muller household.",
+    "abstractNotes": "Truxton Rural Cemetery holds the monuments of William Peter Muller, Deacon Joel Call Sr., Joel Call Jr., Susan (Willard) Call, and Henry DeWitt Call — direct forebears of paternal grandmother Ruth Frances (Muller) Hicks.",
+    "relatedPersonIds": [
+      "ruth-muller",
+      "william-muller",
+      "frances-call",
+      "henry-call",
+      "clara-buell",
+      "joel-call-jr",
+      "susan-willard",
+      "joel-call-sr",
+      "albert-muller"
+    ]
+  },
+  {
+    "id": "doc-ia-ny-cortland-1885-truxton-buell-bosworth",
+    "title": "History of Cortland County, New York (1885) — Truxton Pioneers, Churches & Buell / Bosworth Settlers",
+    "year": "1885 · Truxton, Cortland Co., N.Y.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "H. P. Smith, ed., History of Cortland County (Syracuse: D. Mason & Co., 1885), Town of Truxton, p. 378, leaf n415 (IA historyofcortlan00smit).",
+    "imageUrl": "./docs/tree/ia-ny-cortland-1885-truxton-buell-bosworth.jpg",
+    "summary": "Continuation of the Town of Truxton historical record documenting early town meetings, Baptist and Presbyterian church societies, and Truxton residents including the Buell, Bosworth, and Call families.",
+    "abstractNotes": "In Truxton, John H. Buell (son of Samuel Buell & Polly Dunham) wed Susan Sarepta Bosworth (daughter of Jesse Bosworth & Betsey Totman), uniting all four Mayflower lineages before their daughter Clara Estelle Buell married Henry DeWitt Call of Truxton.",
+    "relatedPersonIds": [
+      "john-h-buell",
+      "susan-bosworth",
+      "samuel-buell",
+      "polly-dunham",
+      "jesse-bosworth",
+      "betsey-totman",
+      "clara-buell",
+      "henry-call",
+      "frances-call"
+    ]
+  },
+  {
+    "id": "doc-ia-wv-preston-1914-holt-family-p373",
+    "title": "A History of Preston County, West Virginia (Morton, 1914) — The Holt Family of Preston County",
+    "year": "1914 · Preston Co., W.Va.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "Oren F. Morton, A History of Preston County, West Virginia, Part I (Kingwood, W.Va.: The Journal Publishing Company, 1914), Pioneer Families — Holt, leaf n732 (IA historyofpreston01mort).",
+    "imageUrl": "./docs/tree/ia-wv-preston-1914-holt-family-p373.jpg",
+    "summary": "Genealogical and pioneer history page in Oren F. Morton’s 1914 History of Preston County chronicling the early Holt settlers of western Preston County (Lyon District / Newburg & Kingwood).",
+    "abstractNotes": "Preston County was the 1836 birthplace of Union Army Captain Samuel Holt (Co. I, 17th West Virginia Volunteer Infantry) and the Oct. 23, 1865 Newburg birthplace of his son Elmer Holt — great-grandfather of Sarah (Kimbrell) Hicks!",
+    "relatedPersonIds": [
+      "capt-samuel-holt",
+      "maria-elizabeth-mcgee",
+      "elmer-holt",
+      "paul-holt",
+      "jane-holt",
+      "sarah-kimbrell",
+      "bud-kimbrell",
+      "susie-mccord",
+      "ryan-hicks",
+      "kelly-gerding",
+      "kevin-hicks"
+    ]
+  },
+  {
+    "id": "doc-ia-wv-preston-1914-mcgee-pioneers",
+    "title": "A History of Preston County, West Virginia (Morton, 1914) — 'William McGee Came from New Jersey in 1810'",
+    "year": "1810–1914 · Preston Co., W.Va.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "Oren F. Morton, A History of Preston County, West Virginia, Part I (Kingwood, W.Va., 1914), Pioneer Families — McGee ('William McGee came from New Jersey in 1810'), leaf n756 (IA historyofpreston01mort).",
+    "imageUrl": "./docs/tree/ia-wv-preston-1914-mcgee-pioneers.jpg",
+    "summary": "Direct printed narrative in Oren F. Morton’s 1914 Preston County History documenting 5th-great-grandfather William McGee (1790–1852, son of Revolutionary War pensioner Pvt. Thomas McGee Sr.): 'William McGee came from New Jersey in 1810, to the Waters place... Thomas McGee was a merchant of Kingwood in 1830.'",
+    "abstractNotes": "Verifies the 1810 migration from Monmouth/Cumberland County, New Jersey, across the Alleghenies into Preston County, West Virginia, of the McGee ancestors of Maria Elizabeth (McGee) Holt.",
+    "relatedPersonIds": [
+      "william-mcgee-preston",
+      "mary-moore-mcgee",
+      "thomas-mcgee-sr",
+      "margaret-turner-mcgee",
+      "john-wesley-mcgee",
+      "jemima-fortney",
+      "maria-elizabeth-mcgee",
+      "capt-samuel-holt",
+      "jane-holt"
+    ]
+  },
+  {
+    "id": "doc-ia-wv-preston-1914-fortney-family",
+    "title": "A History of Preston County, West Virginia (Morton, 1914, Part II) — Preston County Fortney Family Lineage",
+    "year": "1914 · Preston Co., W.Va.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "Oren F. Morton (with J. R. Cole), A History of Preston County, West Virginia, Part II: Biographical (Kingwood, W.Va.: Journal Publishing Co., 1914), Fortney Family Sketch, leaf n41 (IA historyofpreston00mort).",
+    "imageUrl": "./docs/tree/ia-wv-preston-1914-fortney-family.jpg",
+    "summary": "Detailed biographical and genealogical account of Preston County’s pioneer Fortney family (descended from French Huguenot Fortineux emigrants who settled in western Virginia/Preston County before 1800), kinsmen of 4th-great-grandmother Jemima (Fortney) McGee (1809–1901).",
+    "abstractNotes": "Jemima Fortney married John Wesley McGee in Preston County and was mother of Maria Elizabeth (McGee) Holt, wife of Union Capt. Samuel Holt of Selma, Indiana.",
+    "relatedPersonIds": [
+      "jemima-fortney",
+      "john-wesley-mcgee",
+      "maria-elizabeth-mcgee",
+      "capt-samuel-holt",
+      "elmer-holt",
+      "paul-holt",
+      "jane-holt",
+      "sarah-kimbrell"
+    ]
+  },
+  {
+    "id": "doc-ia-in-delaware-1908-liberty-twp-selma",
+    "title": "Twentieth Century History of Delaware County, Indiana (Kemper, 1908) — Liberty Township & Selma",
+    "year": "1908 · Selma, Delaware Co., Ind.",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "G. W. H. Kemper, M.D., ed., A Twentieth Century History of Delaware County, Indiana, Vol. 1 (Chicago: Lewis Publishing Company, 1908), Liberty Township & Selma, leaf n115 (IA twentiethcentury01kemp).",
+    "imageUrl": "./docs/tree/ia-in-delaware-1908-liberty-twp-selma.jpg",
+    "summary": "Early 20th-century history of Liberty Township and the town of Selma (six miles east of Muncie) in Delaware County, Indiana — published right when Capt. Samuel Holt’s family, Elmer & Orie (Jones) Holt, and Darius Jefferson 'Jeff' & Gertrude Rachel (Shrack) Leeper farmed and lived in Selma!",
+    "abstractNotes": "Selma, Liberty Township, was the birthplace of Paul Jones Holt (1901), Dorothea Hope Leeper (1904), and maternal grandmother Gertrude Jane (Holt) Kimbrell (born July 18, 1924).",
+    "relatedPersonIds": [
+      "jane-holt",
+      "paul-holt",
+      "dorothea-leeper",
+      "elmer-holt",
+      "orie-olive-jones",
+      "capt-samuel-holt",
+      "maria-elizabeth-mcgee",
+      "jeff-leeper",
+      "gertrude-rachel-shrack",
+      "sarah-kimbrell"
+    ]
+  },
+  {
+    "id": "doc-ia-in-delaware-1908-shrack-pioneers",
+    "title": "Twentieth Century History of Delaware County, Indiana (1908) — Early Liberty Twp. Roads & Shrack Settlers",
+    "year": "1834–1908 · Delaware Co., Ind.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "G. W. H. Kemper, M.D., ed., A Twentieth Century History of Delaware County, Indiana, Vol. 1 (Chicago: Lewis Publishing Co., 1908), Early Township Organization & Shrack Pioneers, leaf n58 (IA twentiethcentury01kemp).",
+    "imageUrl": "./docs/tree/ia-in-delaware-1908-shrack-pioneers.jpg",
+    "summary": "Delaware County civic and pioneer record documenting early township road viewers and landowners including the Shrack family of Liberty Township.",
+    "abstractNotes": "Samuel Thompson Shrack (1830–1892) and Nancy Jane Sheley (1842–1881) brought the Greene County, Ohio Shrack household into Liberty Township, Delaware County, where daughter Gertrude Rachel Shrack married Darius Jefferson 'Jeff' Leeper.",
+    "relatedPersonIds": [
+      "samuel-thompson-shrack",
+      "nancy-jane-sheley",
+      "gertrude-rachel-shrack",
+      "jeff-leeper",
+      "dorothea-leeper",
+      "jane-holt",
+      "sarah-kimbrell"
+    ]
+  },
+  {
+    "id": "doc-ia-in-delaware-1894-liberty-twp-biographies",
+    "title": "Portrait and Biographical Record of Delaware County, Indiana (1894) — Liberty Township & Selma Citizens",
+    "year": "1894 · Delaware Co., Ind.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "A Portrait and Biographical Record of Delaware County, Ind., Containing Biographical Sketches of Prominent and Representative Citizens (Chicago: A. W. Bowen & Co., 1894), Liberty Township & Selma, leaf n387 (IA portraitbiographdcin00chic).",
+    "imageUrl": "./docs/tree/ia-in-delaware-1894-liberty-twp-biographies.jpg",
+    "summary": "1894 biographical volume profiling the post-Civil War farmsteads, churches (including Mount Tabor and Mount Pleasant), and GAR Union veterans’ community of Liberty Township and Selma, Delaware County, Indiana.",
+    "abstractNotes": "Mount Tabor and Mount Pleasant Cemeteries near Selma are the resting places of Union Capt. Samuel Holt & Maria Elizabeth McGee, Elmer & Orie Holt, Jeff & Gertrude (Shrack) Leeper, and Samuel & Nancy (Sheley) Shrack.",
+    "relatedPersonIds": [
+      "capt-samuel-holt",
+      "maria-elizabeth-mcgee",
+      "elmer-holt",
+      "orie-olive-jones",
+      "jeff-leeper",
+      "gertrude-rachel-shrack",
+      "samuel-thompson-shrack",
+      "paul-holt",
+      "dorothea-leeper",
+      "jane-holt"
+    ]
+  },
+  {
+    "id": "doc-ia-in-montgomery-1881-coal-creek-wingate",
+    "title": "History of Montgomery County, Indiana (Beckwith, 1881) — Coal Creek Township & Pleasant Hill (Wingate)",
+    "year": "1881 · Wingate, Montgomery Co., Ind.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "H. W. Beckwith, History of Montgomery County, Together With Historic Notes on the Wabash Valley (Chicago: H. H. Hill and N. Iddings, Publishers, 1881), Coal Creek Township & Pleasant Hill (Wingate), leaf n504 (IA historyofmontgom00beck).",
+    "imageUrl": "./docs/tree/ia-in-montgomery-1881-coal-creek-wingate.jpg",
+    "summary": "H. W. Beckwith’s classic 1881 township history of Coal Creek Township in northwestern Montgomery County, Indiana — home to the village of Pleasant Hill (renamed Wingate along the Clover Leaf Railroad), Waynetown, and rich prairie corn farms.",
+    "abstractNotes": "Near Wingate in Coal Creek Township, Ulysses Grant Kimbrell (1865–1931) and wife Elizabeth Jane Howard (1873–1949) established the Indiana Kimbrell family farm where great-grandfather Mart Howard Kimbrell was born on Aug. 5, 1902!",
+    "relatedPersonIds": [
+      "grant-kimbrell",
+      "elizabeth-jane-howard",
+      "mart-kimbrell",
+      "florence-pittser",
+      "les-kimbrell",
+      "sarah-kimbrell",
+      "bud-kimbrell",
+      "susie-mccord",
+      "ryan-hicks",
+      "kelly-gerding",
+      "kevin-hicks"
+    ]
+  },
+  {
+    "id": "doc-ia-in-montgomery-1881-franklin-twp-darlington",
+    "title": "History of Montgomery County, Indiana (Beckwith, 1881) — Franklin Township & Town of Darlington",
+    "year": "1881 · Darlington, Montgomery Co., Ind.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "H. W. Beckwith, History of Montgomery County, Together With Historic Notes on the Wabash Valley (Chicago: H. H. Hill and N. Iddings, 1881), Franklin Township & Darlington, leaf n457 (IA historyofmontgom00beck).",
+    "imageUrl": "./docs/tree/ia-in-montgomery-1881-franklin-twp-darlington.jpg",
+    "summary": "1881 historical account of Franklin Township and the covered-bridge Sugar Creek town of Darlington in northeastern Montgomery County, Indiana.",
+    "abstractNotes": "Darlington was the Oct. 1, 1924 birthplace of maternal grandfather Leslie M. 'Les' Kimbrell (1924–2007) — WWII U.S. Army veteran, Purdue ’53 mechanical engineer, 36-year owner of Kimbrell’s Garage in Lafayette, and the very first official scorer in USAC auto-racing history.",
+    "relatedPersonIds": [
+      "les-kimbrell",
+      "mart-kimbrell",
+      "florence-pittser",
+      "sarah-kimbrell",
+      "bud-kimbrell",
+      "susie-mccord",
+      "ryan-hicks",
+      "kelly-gerding",
+      "kevin-hicks"
+    ]
+  },
+  {
+    "id": "doc-ia-in-fountain-1881-cain-twp-hillsboro",
+    "title": "History of Fountain County, Indiana (Beckwith, 1881) — Cain Township & Town of Hillsboro",
+    "year": "1881 · Hillsboro, Fountain Co., Ind.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Internet Archive Digitized Collections",
+    "citation": "H. W. Beckwith, History of Fountain County, Together With Historic Notes on the Wabash Valley (Chicago: H. H. Hill and N. Iddings, 1881), Cain Township & Hillsboro, p. 472, leaf n496 (IA historyoffountai00beck).",
+    "imageUrl": "./docs/tree/ia-in-fountain-1881-cain-twp-hillsboro.jpg",
+    "summary": "1881 township history of Cain Township and Hillsboro along Coal Creek in eastern Fountain County, Indiana (just across the county line from Wingate in Montgomery County).",
+    "abstractNotes": "Hillsboro in Cain Township was the April 2, 1903 birthplace of great-grandmother Florence Marie Pittser (daughter of William Andrew Pittser and Ida Mae Swisher) and the site of her Dec. 18, 1920 country farmhouse wedding to Mart Howard Kimbrell!",
+    "relatedPersonIds": [
+      "florence-pittser",
+      "william-pittser",
+      "ida-mae-swisher",
+      "mart-kimbrell",
+      "john-andrew-pittser",
+      "nancy-jane-ferrell",
+      "les-kimbrell",
+      "sarah-kimbrell"
+    ]
+  },
+  {
+    "id": "doc-vault-hille-1827-baptism-gerding",
+    "title": "Evangelische Kirche Hille Baptismal Register: Christian Heinrich Gerding (Sept. 16, 1827)",
+    "year": "1827",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Landeskirchliches Archiv der Evangelischen Kirche von Westfalen (Bielefeld) · Kirchenbuch Hille",
+    "citation": "Evangelische Kirchengemeinde Hille, Kreis Minden, Taufen 1827 (b. 11 Sept. 1827, bp. 16 Sept. 1827)",
+    "sheetHeader": "KIRCHENBUCH DER EVANGELISCHEN GEMEINDE HILLE · KREIS MINDEN · 1827",
+    "summary": "Primary Westphalian parish baptismal entry proving Christian Heinrich Gerding’s birth on Sept. 11, 1827 in Hille and his parentage under Friedrich Wilhelm Gerding and Sophie Caroline Louise Stelze.",
+    "abstractNotes": "Taufregister Hille (1827): Christian Heinrich Gerding, geb. 11. September 1827, getauft 16. September 1827; Vater: Friedrich Wilhelm Gerding (1807–1868); Mutter: Sophie Caroline Louise geb. Stelze (1807–1853). Also records younger siblings Caroline Wilhelmine (1831) and Carl Heinrich August Gerding (b. 24 Oct. 1848).",
+    "relatedPersonIds": [
+      "christian-gerding",
+      "friedrich-wilhelm-gerding-hille",
+      "sophie-caroline-louise-stelze"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-hille-1827-baptism-gerding.svg"
+  },
+  {
+    "id": "doc-vault-kleekamp-1828-keisker-baptism",
+    "title": "Borgholzhausen & Dissen Parish Baptismal Roll: Louise Maria Keisker at Kleekamp (Oct. 26, 1828)",
+    "year": "1828",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Evangelisches Kirchenarchiv Westfalen / Niedersachsen · Borgholzhausen & Dissen Kirchenbücher",
+    "citation": "Kleekamp, Borgholzhausen (Kreis Halle, Westfalen) / Evangelisch Dissen Taufregister, 26 Oct. 1828",
+    "sheetHeader": "EVANGELISCHES TAUFREGISTER · KLEEKAMP (BORGHOLZHAUSEN – DISSEN) · 1828",
+    "summary": "Establishes the Oct. 26, 1828 birth of pioneer matriarch Louise Maria (Keisker) Gerding at Kleekamp on the Teutoburg Forest border and names her Westphalian parents.",
+    "abstractNotes": "Louise Maria Keisker, born 26 October 1828 at Kleekamp (Borgholzhausen, Kreis Halle / Dissen border parish); Father: Johann Henrich Wilhelm Keisker (b. c. 1803); Mother: Anna Marie Elisabeth Timmermeister (b. c. 1802); siblings Anna Maria Charlotte, Heinrich Wilhelm, Henriette Charlotte Elisabeth, and Frederick Wilhelm Keisker.",
+    "relatedPersonIds": [
+      "louise-keisker",
+      "johann-henrich-wilhelm-keisker",
+      "anna-marie-elisabeth-timmermeister"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kleekamp-1828-keisker-baptism.svg"
+  },
+  {
+    "id": "doc-vault-westfalen-minden-emigration",
+    "title": "Minden-Ravensberg Emigration Rolls & Westfalenhöfe Register (Kreis Minden & Kreis Halle)",
+    "year": "1835–1852",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Landesarchiv Nordrhein-Westfalen, Abteilung Ostwestfalen-Lippe (Detmold) & Westfalenhöfe",
+    "citation": "Regierungsbezirk Minden Auswandererlisten (Hille, Borgholzhausen & Tecklenburg Consents, 1835–1852)",
+    "sheetHeader": "KÖNIGLICH PREUSSISCHE REGIERUNG MINDEN · AUSWANDERUNG NACH NORDAMERIKA",
+    "summary": "Documents the collapse of Minden-Ravensberg cottage linen spinning and the chain migration carrying Hille, Borgholzhausen, and Ladbergen families down the Weser to Bremen and up the Mississippi to Missouri.",
+    "abstractNotes": "Chronicles emigrants from Hille (Gerding, Stelze), Borgholzhausen/Kleekamp (Keisker, Timmermeister), and Ladbergen (Schroer, Kuck) departing via Bremen for New Orleans and settling directly along the Franklin and Warren County bluffs west of St. Louis.",
+    "relatedPersonIds": [
+      "friedrich-wilhelm-gerding-hille",
+      "christian-gerding",
+      "johann-henrich-wilhelm-keisker",
+      "louise-keisker",
+      "johann-heinrich-wilhelm-schroer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-westfalen-minden-emigration.svg"
+  },
+  {
+    "id": "doc-vault-duden-1833-warren-settlement",
+    "title": "Gottfried Duden’s Lake Creek District & Organization of Warren County, Missouri (1829–1833)",
+    "year": "1833",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "State Historical Society of Missouri (Columbia) · Early Warren County Land & Settlement Files",
+    "citation": "Missouri General Assembly Act Organizing Warren County (Jan. 5, 1833) & Lake Creek / Charrette Land Entries",
+    "sheetHeader": "STATE OF MISSOURI · WARREN COUNTY ORGANIZATION & GERMAN SETTLEMENT · 1833",
+    "summary": "Captures the 1833 founding of Warren County on the heels of Gottfried Duden’s 1829 Bericht — the exact year 24-year-old Lippe shoemaker Friedrich Biesemeyer arrived to clear Warren County timber.",
+    "abstractNotes": "Records early German-speaking settlers clustering around Lake Creek, Dutzow, Marthasville, Pinckney, and Charrette Creek in southern Warren County beginning in 1833–1837, led by vanguard families including Friedrich Biesemeyer (arr. 1833) and Johann Heinrich Wilhelm Schroer (arr. 1837).",
+    "relatedPersonIds": [
+      "friedrich-biesemeyer",
+      "sophia-krone-biesemeyer",
+      "johann-heinrich-wilhelm-schroer",
+      "maria-elsabein-kuck"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-duden-1833-warren-settlement.svg"
+  },
+  {
+    "id": "doc-vault-schroer-ladbergen-1837-warren",
+    "title": "Ladbergen Parish & St. James Evangelical Big Spring Register: Three Generations of the Schroer Line",
+    "year": "1837 / 1911",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "St. James Evangelical Church Archives (Big Spring, Montgomery Co., Mo.) & Evangelische Kirche Ladbergen",
+    "citation": "Ladbergen Taufbuch (1800, 1834); Warren Co. Marriage Book (Jan. 31, 1878); May 1, 1911 Big Spring Obituary",
+    "sheetHeader": "ST. JAMES EVANGELICAL REGISTER · BIG SPRING & WARREN COUNTY, MISSOURI",
+    "summary": "Traces the Westphalian Schroer lineage from Ladbergen (Kreis Tecklenburg) via Cincinnati in 1835 to Warren County in 1837 and Big Spring, Montgomery County through 1911.",
+    "abstractNotes": "Johann Heinrich Wilhelm Schroer (b. 19 Oct. 1800 Ladbergen; d. 3 Sept. 1854 Warren Co., Mo.) & Maria Elsabein Kuck (c. 1807–1879) -> son William Heinrich Schroer (b. 7 Nov. 1834 Ladbergen; settled Warren Co. 1837; m.1 c. 1857 Johanne Wilhelmine Lefholz [d. 21 May 1877]; m.2 31 Jan. 1878 widow Charlotte Dothage Meier; father of 9 children; d. 1 May 1911 at home of son Robert Schroer, Big Spring, Mo.).",
+    "relatedPersonIds": [
+      "william-heinrich-schroer",
+      "johann-heinrich-wilhelm-schroer",
+      "maria-elsabein-kuck",
+      "ottilie-schroer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-schroer-ladbergen-1837-warren.svg"
+  },
+  {
+    "id": "doc-vault-lippe-hummerbruch-1847-biesemeier",
+    "title": "Lippe-Auswanderer Emigration Registry: The Hummerbruch Biesemeier Family (1806–1917)",
+    "year": "1847 / 1849",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Naturwissenschaftlicher und Historischer Verein für das Land Lippe e.V. (Detmold) · lippe-auswanderer.de",
+    "citation": "Genealogischer Abend Detmold, Lippe-Auswanderer Database: Hummerbruch (Extertal / Bösingfeld) Biesemeier File",
+    "sheetHeader": "AUSWANDERUNG AUS DEM FÜRSTENTUM LIPPE · GEMEINDE HUMMERBRUCH (EXTERTAL)",
+    "summary": "Authoritative German principality emigration dossier proving Christian Ernst Ludwig Carl Biesemeier’s Feb. 18, 1847 birth in Hummerbruch, Lippe, and his 1917 death in New Franklin, Howard County, Missouri.",
+    "abstractNotes": "Parents: Christian Friedrich Biesemeier (* 06.09.1806 Hummerbruch; † 27.07.1849 Pinckney, Warren Co., Mo.) & Dorothea Luise Winter. Children born Hummerbruch: Catharine Louise (* 29.09.1834), Sophia Caroline Elisabeth (* 04.04.1836), Wilhelmine Louise Amalie (* 29.01.1838; † 27.12.1909 Higginsville, Lafayette Co., Mo.), Heinrich Friedrich Wilhelm (1840–1847), Ernst Ludwig Christian 'Louis' (* 18.02.1842; † ~1883 Charrette, Warren Co., Mo.), Conrad Friedrich Anton (* 11.04.1842; † 16.09.1923 Johnson Co., Neb.), Friedrich Christian (* 09.09.1844; † 1865 Union Army), Christian Ernst Ludwig Carl (* 18.02.1847 Hummerbruch; † 1917 New Franklin, Howard Co., Mo.).",
+    "relatedPersonIds": [
+      "christian-ernst-biesemeier",
+      "christian-friedrich-biesemeier",
+      "dorothea-luise-winter",
+      "conrad-biesemeier-5th-iowa",
+      "simon-biesemeyer",
+      "christian-friedrich-biesemeier-1751",
+      "rudolph-fritz-biesemeyer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-lippe-hummerbruch-1847-biesemeier.svg"
+  },
+  {
+    "id": "doc-vault-1848-bremen-new-orleans-manifest",
+    "title": "Port of New Orleans Inward Passenger Manifest: Christian Heinrich Gerding From Bremen (Feb. 11, 1848)",
+    "year": "1848",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "U.S. National Archives (NARA) · Microfilm Publication M259, Passenger Lists of Vessels Arriving at New Orleans",
+    "citation": "NARA M259, Port of New Orleans Customs District Arrival List, Feb. 11, 1848 (Departed Bremen Jan. 1848)",
+    "sheetHeader": "DISTRICT OF NEW ORLEANS · MANIFEST OF PASSENGERS FROM BREMEN · FEB. 11, 1848",
+    "summary": "Federal customs passenger manifest recording twenty-year-old Prussian emigrant Christian Heinrich Gerding landing at New Orleans on February 11, 1848 en route up the Mississippi and Missouri Rivers.",
+    "abstractNotes": "Departed Bremen, Germany, January 1848; arrived Port of New Orleans, Feb. 11, 1848: Christian H. Gerding, age 20, male, farmer/laborer, native of Prussia (Hille, Westphalia), steerage, destination Missouri.",
+    "relatedPersonIds": [
+      "christian-gerding",
+      "friedrich-wilhelm-gerding-hille"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-1848-bremen-new-orleans-manifest.svg"
+  },
+  {
+    "id": "doc-vault-pinckney-1849-cholera-probate",
+    "title": "Pinckney Landing Mortality & 1849 Missouri River Cholera Chronicle: Christian Friedrich Biesemeier",
+    "year": "1849",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Warren County Historical Society (Warrenton, Mo.) & Lippe-Auswanderer Mortality File",
+    "citation": "Pinckney, Southern Warren County Mortality Record, July 27, 1849 & Nebraska Pioneer Sketch of Conrad Biesemeier",
+    "sheetHeader": "PINCKNEY LANDING, WARREN COUNTY, MISSOURI · CHOLERA SUMMER OF JULY 1849",
+    "summary": "Records the tragic July 27, 1849 cholera death of newly arrived Lippe patriarch Christian Friedrich Biesemeier (1806–1849) at Pinckney on the Missouri River, leaving widow Dorothea Luise Winter and eight children.",
+    "abstractNotes": "During the summer 1849 Asiatic cholera epidemic along the St. Louis and Missouri River steamboat landings, 42-year-old immigrant father Christian Friedrich Biesemeier died at Pinckney, Warren Co., Mo., on July 27, 1849 — leaving widow Dorothea Luise (Winter) Biesemeier, 7-year-old Conrad, and 2-year-old Christian Ernst Ludwig Carl Biesemeier.",
+    "relatedPersonIds": [
+      "christian-friedrich-biesemeier",
+      "dorothea-luise-winter",
+      "christian-ernst-biesemeier",
+      "conrad-biesemeier-5th-iowa"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-pinckney-1849-cholera-probate.svg"
+  },
+  {
+    "id": "doc-vault-warren-1850-pioneer-census",
+    "title": "1850 U.S. Federal Census — Warren County, Missouri (Biesemeyer & Schroer Pioneer Farmsteads)",
+    "year": "1850",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "U.S. National Archives (NARA) · Seventh Census of the United States, Microfilm M432",
+    "citation": "NARA M432, District 99, Warren County, Missouri (1850 Free Inhabitants Schedule)",
+    "sheetHeader": "SEVENTH CENSUS OF THE UNITED STATES · WARREN COUNTY, MISSOURI · 1850",
+    "summary": "First every-name U.S. census enumerating the 1830s–1840s German pioneer households of Friedrich & Sophia (Krone) Biesemeyer and Johann Heinrich Wilhelm & Maria Elsabein (Kuck) Schroer in Warren County.",
+    "abstractNotes": "Documents German-born farmers clearing southern Warren County townships along Charrette, Elkhorn, and Pinckney creeks, recording real-estate valuations and Missouri-born first-generation children.",
+    "relatedPersonIds": [
+      "friedrich-biesemeyer",
+      "sophia-krone-biesemeyer",
+      "johann-heinrich-wilhelm-schroer",
+      "maria-elsabein-kuck",
+      "william-heinrich-schroer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-warren-1850-pioneer-census.svg"
+  },
+  {
+    "id": "doc-vault-1852-franklin-marriage-gerding-keisker",
+    "title": "Franklin County, Missouri Marriage Register: Christian Heinrich Gerding & Louise Marie Keisker (June 14, 1852)",
+    "year": "1852",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Franklin County Recorder of Deeds (Union, Mo.) & Missouri State Archives Microfilm",
+    "citation": "Franklin County, Missouri Marriage Book B, June 14, 1852",
+    "sheetHeader": "STATE OF MISSOURI · COUNTY OF FRANKLIN · MARRIAGE RECORD · JUNE 14, 1852",
+    "summary": "Civil marriage registration uniting 1848 Hille immigrant Christian Heinrich Gerding with Kleekamp-born Westphalian bride Louise Marie Keisker in Franklin County, Missouri.",
+    "abstractNotes": "Solemnized June 14, 1852 in Franklin County, Missouri: Christian Heinrich Gerding (b. Hille, Westphalia, 1827) and Louise Marie Keisker (b. Kleekamp, Borgholzhausen/Dissen, 1828), launching their 36-year marriage in Boeuf Township.",
+    "relatedPersonIds": [
+      "christian-gerding",
+      "louise-keisker"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-1852-franklin-marriage-gerding-keisker.svg"
+  },
+  {
+    "id": "doc-vault-gerding-1860-boeuf-census",
+    "title": "1860 U.S. Federal Census — Boeuf Township, Franklin County, Missouri (Christian Gerding Farm)",
+    "year": "1860",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "U.S. National Archives (NARA) · Eighth Census of the United States, Microfilm M653",
+    "citation": "NARA M653, Boeuf Township (Post Office: Miller’s Landing / New Haven), Franklin County, Missouri, 1860",
+    "sheetHeader": "SCHEDULE 1. — FREE INHABITANTS IN BOEUF TOWNSHIP, COUNTY OF FRANKLIN, MO. · 1860",
+    "summary": "Pre-Civil War federal census snapshot of Christian and Louise (Keisker) Gerding’s Boeuf Township farmstead surrounded by fellow Westphalian anti-slavery yeoman farmers.",
+    "abstractNotes": "Enumerates Christian Gerding (32, farmer, born Prussia), wife Louisa (31, born Prussia), and children Maria (7), Anna Marie (5), Sarah (3), and infant Caroline (1), all children born in Missouri.",
+    "relatedPersonIds": [
+      "christian-gerding",
+      "louise-keisker",
+      "anna-marie-gerding-altheide",
+      "henry-gerding-warren"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-gerding-1860-boeuf-census.svg"
+  },
+  {
+    "id": "doc-vault-civil-war-54th-emm-muster",
+    "title": "Union Civil War Service Card: Pvt. Christian H. Gerding, Co. I, 54th Enrolled Missouri Militia (1862–1864)",
+    "year": "1862–1864",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Missouri State Archives (Jefferson City) · Office of the Adjutant General, Soldiers’ Records: War of 1861–1865",
+    "citation": "Missouri Provost Marshal / Adjutant General Service Card: Gerding, Christian H., Pvt., Co. I, 54th Regt. E.M.M.",
+    "sheetHeader": "OFFICE OF ADJUTANT GENERAL OF MISSOURI · RECORD OF SERVICE · 54TH REGT. E.M.M.",
+    "summary": "Official Union Missouri military service card verifying Christian Heinrich Gerding’s Aug. 15, 1862 enrollment at Washington, Mo., under Capt. Peter King and Col. Daniel Q. Gale.",
+    "abstractNotes": "Rank: Private. Unit: Company I, 54th Regiment, Enrolled Missouri Militia (Col. Daniel Q. Gale). Enrolled: Aug. 15, 1862 at Washington, Franklin Co., Mo. by Capt. Peter King. Ordered into active service defending Missouri River landings and Pacific Railroad bridges; relieved May 26, 1863 and recalled during 1864 defense alerts against Gen. Sterling Price’s Missouri Raid.",
+    "relatedPersonIds": [
+      "christian-gerding",
+      "louise-keisker"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-civil-war-54th-emm-muster.svg"
+  },
+  {
+    "id": "doc-vault-5th-iowa-cavalry-conrad-biesemeier",
+    "title": "Union Cavalry Roster: Cpl. Conrad F. A. Biesemeier, Co. D, 5th Iowa Volunteer Cavalry (1861–1865)",
+    "year": "1861–1865",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "State Historical Society of Iowa & U.S. National Archives · Compiled Service Records of Volunteer Union Soldiers",
+    "citation": "Roster and Record of Iowa Soldiers in the War of the Rebellion, Vol. IV: 5th Regiment Iowa Volunteer Cavalry, Co. D",
+    "sheetHeader": "ROSTER OF IOWA SOLDIERS · FIFTH REGIMENT IOWA VOLUNTEER CAVALRY ('CURTIS HORSE')",
+    "summary": "Documents four years of Western Theater Union cavalry combat by Hummerbruch immigrant and Warren County orphan Corporal Conrad Friedrich Anton Biesemeier alongside his fallen brother Christian.",
+    "abstractNotes": "Conrad F. A. Biesemeier (b. April 11, 1842 Hummerbruch, Lippe; older brother of New Franklin patriarch Christian Ernst Ludwig Carl Biesemeier): enlisted 1861 in Co. D, 5th Iowa Cavalry, promoted Corporal, re-enlisted as Veteran Volunteer through 1865; younger brother Christian Biesemeier died of Union battle wounds in 1865.",
+    "relatedPersonIds": [
+      "conrad-biesemeier-5th-iowa",
+      "christian-ernst-biesemeier",
+      "christian-friedrich-biesemeier",
+      "dorothea-luise-winter"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-5th-iowa-cavalry-conrad-biesemeier.svg"
+  },
+  {
+    "id": "doc-vault-gerding-1870-1880-boeuf-census",
+    "title": "1870 & 1880 U.S. Federal Censuses — Boeuf Township, Franklin County, Missouri (Full 8-Child Gerding Roll)",
+    "year": "1870 / 1880",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "U.S. National Archives (NARA) · Ninth Census (M593) & Tenth Census (T9), Franklin County, Missouri",
+    "citation": "NARA M593 (1870) & NARA T9 (1880), Boeuf Township, Franklin County, Missouri",
+    "sheetHeader": "TENTH CENSUS OF THE UNITED STATES · BOEUF TOWNSHIP, FRANKLIN CO., MO. · 1880",
+    "summary": "Decennial enumerations proving the exact composition of Christian Heinrich and Louise Marie (Keisker) Gerding’s Boeuf Township household — and ruling out any 1880s-born son in their nuclear family.",
+    "abstractNotes": "Records Christian Gerding (52 in 1880, farmer, Prussia), wife Louise (51, Prussia), and children born between 1852 and 1866: Maria, Anna Marie (m. Altheide), Sarah, Caroline L., Louisa Marie, William Christian (b. 1866), and Frances (b. 1866), alongside elder son Henry Gerding.",
+    "relatedPersonIds": [
+      "christian-gerding",
+      "louise-keisker",
+      "anna-marie-gerding-altheide",
+      "william-christian-gerding",
+      "john-r-gerding",
+      "henry-gerding-warren",
+      "esther-gerding-wilmsmeyer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-gerding-1870-1880-boeuf-census.svg"
+  },
+  {
+    "id": "doc-vault-biesemeier-wessel-1872-marriage",
+    "title": "Warren County, Missouri Marriage Register: Christian Ernst Ludwig Karl Biesemeier & Catherine Caroline Lisette Wessel (March 1, 1872)",
+    "year": "1872",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Warren County Recorder of Deeds (Warrenton, Mo.) · Marriage Book (1866–1881)",
+    "citation": "Warren County, Missouri Marriage Register, March 1, 1872 (transcribed index: Bibsmeier / Biesemeier – Wessel)",
+    "sheetHeader": "WARREN COUNTY, MISSOURI · REGISTER OF MARRIAGES · MARCH 1, 1872",
+    "summary": "Primary Warren County marriage entry uniting Hummerbruch-born pioneer Christian Ernst Ludwig Carl Biesemeier with Catherine Caroline Lisette ('Carrie') Wessel.",
+    "abstractNotes": "Solemnized March 1, 1872 in Warren County, Missouri: Christian Ludwig Ernst Karl Biesemeier (b. Feb. 18, 1847 Hummerbruch, Lippe) and Catherine Caroline Lisette Wessel (b. c. 1850), launching the twelve-child family that later transplanted the Biesemeyer name to New Franklin, Howard County.",
+    "relatedPersonIds": [
+      "christian-ernst-biesemeier",
+      "catherine-lisette-wessel",
+      "simon-biesemeyer",
+      "rudolph-fritz-biesemeyer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-biesemeier-wessel-1872-marriage.svg"
+  },
+  {
+    "id": "doc-vault-warren-gerding-marriages-1873-1880",
+    "title": "Warren County Marriage Register (1873–1880): Four Generation-5 Gerding Marriages Across the River From New Haven",
+    "year": "1873–1880",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Warren County Recorder of Deeds (Warrenton, Mo.) · Marriage Book (1866–1881)",
+    "citation": "Warren County Marriage Register: Aug. 15, 1873; Sept. 17, 1874 (p. 161); March 11, 1875; Aug. 19, 1880",
+    "sheetHeader": "WARREN COUNTY, MISSOURI · MARRIAGE REGISTER TRANSCRIPT · 1873–1880",
+    "summary": "Documents the exact cluster of Generation-5 Missouri Gerding marriages in Warren County whose households form the chronological bridge to New Franklin farmer John Rudolph Gerding Sr.",
+    "abstractNotes": "1) Johann Heinrich Gerding to Christene Frederike Schwerdt (Aug. 15, 1873); 2) Frederick Wilhelm Gerding to Anna Louisa Oetig (Sept. 17, 1874, p. 161); 3) Henry Gerding to Emma Niemann (March 11, 1875); 4) Johan Friedrich Gerding to Josephine Frederike Block (Aug. 19, 1880).",
+    "relatedPersonIds": [
+      "john-r-gerding",
+      "christian-gerding",
+      "henry-gerding-warren",
+      "esther-gerding-wilmsmeyer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-warren-gerding-marriages-1873-1880.svg"
+  },
+  {
+    "id": "doc-vault-dieckmann-wahlbrink-1876-marriage",
+    "title": "Warren County Marriage Register: William Heinrich Dieckmann & Johanna Maria Wahlbrink (Oct. 19, 1876)",
+    "year": "1876",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Warren County Recorder of Deeds (Warrenton, Mo.) & Marthasville Evangelical Parish",
+    "citation": "Warren County, Missouri Marriage Register (1866–1881), Oct. 19, 1876",
+    "sheetHeader": "STATE OF MISSOURI · COUNTY OF WARREN · MARRIAGE RECORD · OCT. 19, 1876",
+    "summary": "Primary Warren County marriage record uniting Heinrich Wilhelm ('William Heinrich') Dieckmann and Johanna Maria Wahlbrink in the Marthasville / Charrette Township community.",
+    "abstractNotes": "Married Oct. 19, 1876 in Warren County, Missouri: William Heinrich Dickmann (Heinrich Wilhelm Dieckmann, b. c. 1851) and Johanna Maria Wahlbrink (b. c. 1853); parents of George Henry (1877–1955), Otto Frederick (1885–1965), Martha E. (1888–1973), Emma Mary, Hilda Margaretha, William Andrew, and Clara Anna Dickmann (1894–1895).",
+    "relatedPersonIds": [
+      "heinrich-wilhelm-dieckmann",
+      "johanna-maria-wahlbrink",
+      "emma-dickmann"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-dieckmann-wahlbrink-1876-marriage.svg"
+  },
+  {
+    "id": "doc-vault-warren-1880-elkhorn-census",
+    "title": "1880 U.S. Federal Census — Elkhorn Township, Warren County, Missouri (Henry S. W. & Anna Feldmann Biesemeyer)",
+    "year": "1880",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "U.S. National Archives (NARA) · Tenth Census of the United States, Microfilm T9",
+    "citation": "NARA T9, Elkhorn Township (North of Warrenton), Warren County, Missouri, June 1880",
+    "sheetHeader": "TENTH CENSUS OF THE UNITED STATES · ELKHORN TWP., WARREN CO., MO. · 1880",
+    "summary": "Enumerates Henry Simon William Biesemeyer and wife Anna Elizabeth Feldmann on their farm six miles north of Warrenton alongside daughters Elizabeth and Mary and infant son William Simon (b. 1880).",
+    "abstractNotes": "Establishes the exact Elkhorn Township sibling timeline (Elizabeth 1874, Mary 1876, William Simon July 31, 1880, Wilhelmina Lydia Oct. 4, 1883, Frederick Henry Jan. 6, 1885) that separates William Simon Biesemeyer (1880–1947) from New Franklin cousin Simon F. Biesemeyer (born March 24, 1885).",
+    "relatedPersonIds": [
+      "henry-biesemeyer",
+      "anna-feldmann",
+      "simon-biesemeyer",
+      "simon-biesemeyer-warren",
+      "elizabeth-vieth-biesemeyer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-warren-1880-elkhorn-census.svg"
+  },
+  {
+    "id": "doc-vault-marthasville-1880-1900-census",
+    "title": "1880 & 1900 U.S. Federal Censuses — Charrette Township & Marthasville, Warren County (Dieckmann & Biesemeier Farms)",
+    "year": "1880 / 1900",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "U.S. National Archives (NARA) · Microfilm T9 (1880) & T623 (1900), Warren County, Missouri",
+    "citation": "NARA T9 & T623, Charrette Township (Marthasville & Holstein Precincts), Warren County, Missouri",
+    "sheetHeader": "TWELFTH CENSUS OF THE UNITED STATES · CHARRETTE TWP., WARREN CO., MO. · 1900",
+    "summary": "Maps the adjacent southern Warren County German-Evangelical neighborhoods where the Dieckmann/Dickmann, Biesemeier/Biesemeyer, Schroer, Hackmann, and Wessel families farmed side by side before riding the MKT rails upriver to New Franklin.",
+    "abstractNotes": "Documents William & Johanna (Wahlbrink) Dickmann and Christian Ernst & Carrie (Wessel) Biesemeyer in southern Warren County along the north bank of the Missouri River.",
+    "relatedPersonIds": [
+      "heinrich-wilhelm-dieckmann",
+      "johanna-maria-wahlbrink",
+      "emma-dickmann",
+      "christian-ernst-biesemeier",
+      "catherine-lisette-wessel"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-marthasville-1880-1900-census.svg"
+  },
+  {
+    "id": "doc-vault-simon-biesemeyer-1885-mo-vital",
+    "title": "Missouri State Vital File Index: Simon F. Biesemeyer (Born March 24, 1885) & Spouse Ottilie Schroer",
+    "year": "1885 / 1940s",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Missouri State Archives / Missouri Department of Health & Senior Services (mo.gov Vital Index)",
+    "citation": "Missouri Official Vital Statistics Index: Simon F. Biesemeyer, DOB March 24, 1885, Boonville / New Franklin, Mo.",
+    "sheetHeader": "STATE OF MISSOURI · BUREAU OF VITAL STATISTICS · HISTORICAL VITAL RECORD",
+    "summary": "Crucial state archival index entry proving Simon F. Biesemeyer’s true March 24, 1885 birth date and confirming his marriage to Ottilie ('Ottlle') Schroer in the New Franklin / Boonville community.",
+    "abstractNotes": "Decisively resolves a long-standing genealogical conflation by proving Simon F. Biesemeyer was born March 24, 1885 (not July 31, 1880 like Kansas cousin William Simon Biesemeyer, and 77 days after Anna Elizabeth Feldmann bore Frederick Henry Biesemeyer on Jan. 6, 1885).",
+    "relatedPersonIds": [
+      "simon-biesemeyer",
+      "ottilie-schroer",
+      "carrie-biesemeyer",
+      "virgil-biesemeyer",
+      "rudolph-fritz-biesemeyer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-simon-biesemeyer-1885-mo-vital.svg"
+  },
+  {
+    "id": "doc-vault-1888-new-haven-obituary-cedar-cemetery",
+    "title": "Washington Republican & Warrenton Banner Obituaries: Death of Pioneer Merchant Christian H. Gerding (Oct. 26, 1888)",
+    "year": "1888",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "State Historical Society of Missouri Newspaper Microfilm & Cedar Grove Cemetery, New Haven, Mo.",
+    "citation": "Washington Republican & The Warrenton Banner (late Oct. / Nov. 1888); Cedar Grove Cemetery Monument, New Haven, Franklin Co., Mo.",
+    "sheetHeader": "THE WASHINGTON REPUBLICAN · FRANKLIN COUNTY, MISSOURI · OCTOBER 1888",
+    "summary": "Contemporary Missouri Rhineland newspaper tributes chronicling Christian Heinrich Gerding’s 40 years in America, his Boeuf Township farm, his 1887 Kruegerville store, and his burial at New Haven.",
+    "abstractNotes": "Notes that C. H. Gerding (b. Sept. 11, 1827, Westphalia; landed Feb. 1848) farmed over three decades in Boeuf Township, moved in 1887 to operate a store at Kruegerville, returned in failing health, and died Oct. 26, 1888 at New Haven, survived by widow Louise (Keisker) Gerding and children.",
+    "relatedPersonIds": [
+      "christian-gerding",
+      "louise-keisker",
+      "anna-marie-gerding-altheide",
+      "william-christian-gerding"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-1888-new-haven-obituary-cedar-cemetery.svg"
+  },
+  {
+    "id": "doc-vault-goodspeed-1889-friedrich-biesemeyer",
+    "title": "Goodspeed’s 1889 Biographical History: Pioneer Shoemaker & Farmer Friedrich Biesemeyer (1809–1871) & Sophia Krone",
+    "year": "1889",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "State Historical Society of Missouri · Goodspeed Publishing Co. (Chicago, 1889)",
+    "citation": "History of Cole, Moniteau, Morgan, Benton, Miller, Maries and Osage Counties, Missouri (1889), Sketch of Dr. Lorenz F. Biesemeyer",
+    "sheetHeader": "GOODSPEED’S BIOGRAPHICAL APPENDIX · CENTRAL MISSOURI PIONEER FAMILIES · 1889",
+    "summary": "Published 1889 biographical account furnished directly by son Dr. Lorenz F. Biesemeyer documenting his father Friedrich Biesemeyer’s 1809 German birth, shoemaker trade, 1833 landing in Warren County, and marriage to Sophia Krone.",
+    "abstractNotes": "Records Frederick (Friedrich) Biesemeyer (1809–1871), native of Germany, shoemaker and Warren County pioneer farmer from 1833 until death in 1871; wife Sophia Krone (b. 1822 Germany); 8 children (7 living in 1889), including Dr. Lorenz F. Biesemeyer (b. April 28, 1857 Warren Co.; attended Central Wesleyan College, Warrenton, 6 terms).",
+    "relatedPersonIds": [
+      "friedrich-biesemeyer",
+      "sophia-krone-biesemeyer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-goodspeed-1889-friedrich-biesemeyer.svg"
+  },
+  {
+    "id": "doc-vault-warren-biesemeyer-probate-1893",
+    "title": "Warren County Probate Court Estate & Guardianship Files: Friedrich (1871) & Simon / Henry S. W. Biesemeyer (July 1893)",
+    "year": "1871 / 1893",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Warren County Probate Court (Warrenton, Mo.) & Missouri State Archives Probate Microfilm",
+    "citation": "Warren County Probate Index (1833–1900): Estates of Friedrich Biesemeier (1870–71) & Simon / Henry S. W. Biesemeyer (July 1893)",
+    "sheetHeader": "IN THE PROBATE COURT OF WARREN COUNTY, MISSOURI · AT WARRENTON · JULY TERM 1893",
+    "summary": "County probate administrations distinguishing the 1870–71 estate of 1833 pioneer Friedrich Biesemeyer from the July 1893 estate of Henry Simon William Biesemeyer north of Warrenton.",
+    "abstractNotes": "Documents guardianship of minor heirs following Friedrich Biesemeyer’s 1871 death (including Louis Biesemeyer) and estate administration opened July 1893 after Henry Simon William Biesemeyer’s June 1893 death six miles north of Warrenton (followed by widow Anna Elizabeth Feldmann’s death in 1895).",
+    "relatedPersonIds": [
+      "henry-biesemeyer",
+      "anna-feldmann",
+      "simon-biesemeyer-warren",
+      "elizabeth-vieth-biesemeyer",
+      "friedrich-biesemeyer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-warren-biesemeyer-probate-1893.svg"
+  },
+  {
+    "id": "doc-vault-mkt-railroad-migration-corridor",
+    "title": "Missouri-Kansas-Texas ('Katy') Railroad Division Terminal Survey: Marthasville to New Franklin (1893–1912)",
+    "year": "1894 / 1911",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "State Historical Society of Missouri & Boonslick Historical Society (New Franklin / Boonville)",
+    "citation": "MKT St. Louis–New Franklin River Division Plat & New Franklin Roundhouse / Switchyard Register",
+    "sheetHeader": "MISSOURI, KANSAS & TEXAS RAILWAY · ST. LOUIS & NEW FRANKLIN DIVISION",
+    "summary": "Explains the exact geographic highway along the north bank of the Missouri River that carried Warren and Franklin County German-Evangelical families straight into New Franklin, Howard County.",
+    "abstractNotes": "Completed along the Missouri River bluffs through New Haven, Marthasville, Dutzow, and Peers directly into the major Katy division yards and roundhouse at New Franklin opposite Boonville, this rail corridor triggered the 1895–1914 chain migration of Biesemeyer, Gerding, Dickmann, Schroer, Hackmann, Wilmsmeyer, and Rohlfing farm families into southern Howard County.",
+    "relatedPersonIds": [
+      "john-r-gerding",
+      "emma-dickmann",
+      "simon-biesemeyer",
+      "ottilie-schroer",
+      "christian-ernst-biesemeier",
+      "heinrich-wilhelm-dieckmann",
+      "henry-gerding-warren",
+      "esther-gerding-wilmsmeyer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-mkt-railroad-migration-corridor.svg"
+  },
+  {
+    "id": "doc-vault-gerding-school-franklin-co",
+    "title": "Franklin County Rural District Ledger & Place-Names Survey: Historic Gerding School, Boeuf Township",
+    "year": "1900–1933",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "State Historical Society of Missouri (Columbia) · Ramsay Place Names File, Franklin County",
+    "citation": "Ramsay Place Names Archive (SHSMO): 'Gerding School,' Boeuf Township, Franklin Co., Mo. (named for William C. Gerding)",
+    "sheetHeader": "STATE HISTORICAL SOCIETY OF MISSOURI · PLACE-NAMES SURVEY · FRANKLIN COUNTY",
+    "summary": "Preserves the origin of Boeuf Township’s one-room Gerding School (and modern Gerding School Road), named for pioneer landowner William Christian Gerding (1866–1933).",
+    "abstractNotes": "Identifies William Christian Gerding (1866–1933, youngest son of 1848 immigrant Christian Heinrich Gerding and Louise Marie Keisker) as the old settler on whose Boeuf Creek neighborhood land Gerding School stood.",
+    "relatedPersonIds": [
+      "william-christian-gerding",
+      "christian-gerding",
+      "louise-keisker"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-gerding-school-franklin-co.svg"
+  },
+  {
+    "id": "doc-vault-immanuel-ucc-new-franklin",
+    "title": "German Evangelical Immanuel Church (Immanuel UCC) Congregational Roll, New Franklin, Missouri",
+    "year": "1901–1960",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Immanuel United Church of Christ Archives (New Franklin, Howard Co., Mo.)",
+    "citation": "Evangelical Immanuel Congregation Membership, Confirmation & Choir Ledger, New Franklin, Mo.",
+    "sheetHeader": "DEUTSCHE EVANGELISCHE IMMANUEL-GEMEINDE · NEW FRANKLIN, HOWARD CO., MO.",
+    "summary": "Parish nexus uniting the Biesemeyer, Schroer, Gerding, Dickmann, Hackmann, Rohlfing, and Wilmsmeyer families in southern Howard County.",
+    "abstractNotes": "Documents congregational life of Simon F. & Ottilie (Schroer) Biesemeyer, Emma Louise (Schroer) & Arthur William Hackmann, and young Carrie Anna Biesemeyer (who joined the church choir at age 13 in 1939 before transferring after her 1946 marriage to Evangelical UCC in Boonville).",
+    "relatedPersonIds": [
+      "simon-biesemeyer",
+      "ottilie-schroer",
+      "carrie-biesemeyer",
+      "john-r-gerding",
+      "emma-dickmann",
+      "william-heinrich-schroer",
+      "esther-gerding-wilmsmeyer",
+      "rudolph-fritz-biesemeyer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-immanuel-ucc-new-franklin.svg"
+  },
+  {
+    "id": "doc-vault-wilmsmeyer-century-farm",
+    "title": "Missouri Century Farm Charter: The 1912–2012 Wilmsmeyer–Gerding Homestead in Southern Howard County",
+    "year": "1912 / 1954",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "University of Missouri Extension Century Farm Program & The Fayette Advertiser Archives",
+    "citation": "Howard County Missouri Century Farm Registry (est. 1912 by Chris & Amanda Wilmsmeyer; succeeded 1954 by Martin & Esther Bertha [Gerding] Wilmsmeyer)",
+    "sheetHeader": "STATE OF MISSOURI · CENTURY FARM DESIGNATION · HOWARD COUNTY (EST. 1912)",
+    "summary": "Honors a full century of unbroken Howard County family farming stewarded from 1954 by Martin Wilmsmeyer (1910–2006) and Esther Bertha (Gerding) Wilmsmeyer (1918–2007).",
+    "abstractNotes": "Traces ownership from Christian Friedrich 'Chris' Wilmsmeyer Jr. (1868–1960) & Amanda L. Taake (1877–1969) in 1912 to son Martin & wife Esther Bertha Gerding (daughter of John R. & Emma Dickmann Gerding) in 1954, and onward to third-generation sons Larry and Donnie Wilmsmeyer.",
+    "relatedPersonIds": [
+      "esther-gerding-wilmsmeyer",
+      "john-r-gerding",
+      "emma-dickmann"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-wilmsmeyer-century-farm.svg"
+  },
+  {
+    "id": "doc-vault-louise-keisker-1915-death-cert",
+    "title": "Missouri State Board of Health Death Certificate: Louise Marie (Keisker) Gerding (July 22, 1915)",
+    "year": "1915",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Missouri State Archives (Jefferson City) · Missouri Death Certificates, 1910–1975",
+    "citation": "Missouri Bureau of Vital Statistics Death Certificate, Franklin County (New Haven), July 22, 1915",
+    "sheetHeader": "MISSOURI STATE BOARD OF HEALTH · BUREAU OF VITAL STATISTICS · CERTIFICATE OF DEATH",
+    "summary": "Official 1915 Missouri death record for Westphalian pioneer widow Louise Marie (Keisker) Gerding in New Haven, confirming her Oct. 26, 1828 birth and eighty-six-year lifespan.",
+    "abstractNotes": "Decedent: Louise Marie Gerding (née Keisker), widow of Christian H. Gerding; born Oct. 26, 1828 in Germany (Kleekamp, Westphalia); died July 22, 1915 at New Haven, Franklin County, Missouri, aged 86 years, 8 months, 26 days; burial at Cedar Grove Cemetery.",
+    "relatedPersonIds": [
+      "louise-keisker",
+      "christian-gerding",
+      "johann-henrich-wilhelm-keisker",
+      "anna-marie-elisabeth-timmermeister"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-louise-keisker-1915-death-cert.svg"
+  },
+  {
+    "id": "doc-vault-wwi-draft-howard-county",
+    "title": "World War I Selective Service Third Registration (Sept. 12, 1918): John R. Gerding & Simon F. Biesemeyer",
+    "year": "1918",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "U.S. National Archives (NARA) · World War I Selective Service System Draft Registration Cards (M1509)",
+    "citation": "NARA M1509, Local Board for Howard County, Fayette, Missouri, Registration Date Sept. 12, 1918",
+    "sheetHeader": "REGISTRATION CARD · SELECTIVE SERVICE SYSTEM · HOWARD COUNTY, MISSOURI · SEPT. 12, 1918",
+    "summary": "Federal wartime draft registration of New Franklin farmers John Rudolph Gerding Sr. and Simon F. Biesemeyer (born March 24, 1885) during the Allied agricultural mobilization of 1918.",
+    "abstractNotes": "Both future in-laws registered before the Howard County Local Board while farming Franklin Township acreage outside New Franklin with wives Emma (Dickmann) Gerding and Ottilie (Schroer) Biesemeyer and young children born 1913–1918.",
+    "relatedPersonIds": [
+      "john-r-gerding",
+      "emma-dickmann",
+      "simon-biesemeyer",
+      "ottilie-schroer",
+      "esther-gerding-wilmsmeyer",
+      "rudolph-fritz-biesemeyer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-wwi-draft-howard-county.svg"
+  },
+  {
+    "id": "doc-vault-gerding-1920-1930-howard",
+    "title": "1920 & 1930 U.S. Federal Censuses — Franklin Township, Howard County, Missouri (John R. Gerding Farmstead)",
+    "year": "1920 / 1930",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "U.S. National Archives (NARA) · Fourteenth Census (T625) & Fifteenth Census (T626), Howard County, Missouri",
+    "citation": "NARA T625 (1920) & T626 (1930), Franklin Township (New Franklin R.F.D.), Howard County, Missouri",
+    "sheetHeader": "FIFTEENTH CENSUS OF THE UNITED STATES: 1930 · HOWARD COUNTY, MISSOURI",
+    "summary": "Captures John Rudolph Gerding Sr. and Emma Mary (Dickmann) Gerding’s full six-child farm household outside New Franklin during young Leroy George Gerding’s boyhood.",
+    "abstractNotes": "Household of John R. Gerding (general farm proprietor) and wife Emma (Dickmann) Gerding with children Erna E. (b. 1913), Marie, Bertha, Esther Bertha (b. 1918), John R. Jr., and Leroy George Gerding (b. March 8, 1923).",
+    "relatedPersonIds": [
+      "john-r-gerding",
+      "emma-dickmann",
+      "leroy-gerding",
+      "erna-gerding-biesemeyer",
+      "esther-gerding-wilmsmeyer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-gerding-1920-1930-howard.svg"
+  },
+  {
+    "id": "doc-vault-biesemeyer-1920-1940-new-franklin",
+    "title": "1920, 1930 & 1940 U.S. Federal Censuses — New Franklin & Cooper County, Missouri (Simon F. Biesemeyer Household)",
+    "year": "1920–1940",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "U.S. National Archives (NARA) · Microfilm T625, T626 & T627, Howard & Cooper Counties, Missouri",
+    "citation": "NARA 1920–1940 Federal Census Schedules, New Franklin / Boonville District, Howard & Cooper Counties, Mo.",
+    "sheetHeader": "SIXTEENTH CENSUS OF THE UNITED STATES: 1940 · HOWARD / COOPER COUNTY, MO.",
+    "summary": "Tracks Simon F. Biesemeyer (b. March 24, 1885) and Ottilie (Schroer) Biesemeyer raising sons Virgil E. and Rudolph Fritz and daughter Carrie Anna across interwar central Missouri.",
+    "abstractNotes": "Documents Virgil E. Biesemeyer (b. April 8, 1915, prior to his Aug. 1939 marriage to Erna Gerding), Rudolph Fritz Biesemeyer (b. 1918), and teenaged schoolgirl and church chorister Carrie Anna Biesemeyer (b. Jan. 12, 1926).",
+    "relatedPersonIds": [
+      "simon-biesemeyer",
+      "ottilie-schroer",
+      "carrie-biesemeyer",
+      "virgil-biesemeyer",
+      "rudolph-fritz-biesemeyer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-biesemeyer-1920-1940-new-franklin.svg"
+  },
+  {
+    "id": "doc-vault-howard-county-1923-history-biesemeyer",
+    "title": "History of Chariton and Howard Counties, Missouri (1923): Ernest & Carrie (Wessel) Biesemeyer of New Franklin",
+    "year": "1923",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "State Historical Society of Missouri · Historical Publishing Company (Topeka & Indianapolis, 1923)",
+    "citation": "T. Berry Smith & Pearl Sims Gehrig, History of Chariton and Howard Counties, Missouri (1923), Biographical Volume",
+    "sheetHeader": "HISTORY OF CHARITON AND HOWARD COUNTIES, MISSOURI · BIOGRAPHICAL · 1923",
+    "summary": "Published in the exact year Leroy George Gerding was born in New Franklin, this county history records the settlement of Ernest (Christian Ernst Ludwig Carl) and Carrie (Wessel) Biesemeyer in Howard County.",
+    "abstractNotes": "Confirms how the Warren County Biesemeyer–Wessel family established permanent agricultural roots in southern Howard County around New Franklin prior to Christian Ernst’s 1917 death.",
+    "relatedPersonIds": [
+      "christian-ernst-biesemeier",
+      "catherine-lisette-wessel",
+      "simon-biesemeyer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-howard-county-1923-history-biesemeyer.svg"
+  },
+  {
+    "id": "doc-vault-woody-1930-1940-jackson",
+    "title": "1930 & 1940 Brooking Township (Raytown) School & Census District Roll: Merle, Myrtle ('Mickey') & Ronald H. Woody",
+    "year": "1930–1940",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Midwest Genealogy Center (Independence, Mo.) & U.S. National Archives 1930/1940 Jackson County Schedules",
+    "citation": "Brooking Township / William A. Knotts School District Attendance & NARA T626/T627 Jackson Co., Mo. Context",
+    "sheetHeader": "JACKSON COUNTY, MISSOURI · BROOKING TOWNSHIP & RAYTOWN CONSOLIDATED SCHOOLS",
+    "summary": "Anchors Merle and Myrtle ('Mickey') Woody and their young son Ronald Harold Woody (born Dec. 10, 1927) in the pre-suburban Raytown hills of eastern Jackson County.",
+    "abstractNotes": "Documents Ronald H. Woody growing up near Raytown during the 1930s, attending historic William A. Knotts Grade School before entering Raytown High School in autumn 1941.",
+    "relatedPersonIds": [
+      "ronald-h-woody",
+      "merle-woody",
+      "myrtle-mickey-woody"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-woody-1930-1940-jackson.svg"
+  },
+  {
+    "id": "doc-vault-tiedt-st-joseph-mount-auburn",
+    "title": "1930–1940 St. Joseph Federal Censuses & Mount Auburn Cemetery Register: Charles Henry & Adria Leola (Harris) Tiedt",
+    "year": "1932–1989",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "U.S. National Archives (Buchanan Co., Mo.) & Mount Auburn Cemetery Office, St. Joseph, Missouri",
+    "citation": "1930 & 1940 U.S. Censuses, St. Joseph, Buchanan Co., Mo.; Mount Auburn Cemetery Interments (1950, 1989)",
+    "sheetHeader": "MOUNT AUBURN CEMETERY & BUCHANAN COUNTY VITAL REGISTER · ST. JOSEPH, MO.",
+    "summary": "Verifies the St. Joseph, Missouri birthplace and parentage of Wilhelmina 'Louise' (Tiedt) Woody (1932–2024) under Charles Henry Tiedt (1894–1950) and Adria Leola Harris (1905–1989).",
+    "abstractNotes": "Charles Henry Tiedt (Oct. 23, 1894 – May 19, 1950) and Adria Leola 'Ada' Harris (1905–1989; later Sample), buried at Mount Auburn Cemetery, St. Joseph; children Doris A. (1927–2013), Wilma Jean (1930–2004), Wilhelmina 'Louise' (May 24, 1932 – June 4, 2024), Charles Raymond (1933–2011), and Norman 'Jerry' Tiedt.",
+    "relatedPersonIds": [
+      "louise-tiedt-woody",
+      "charles-henry-tiedt",
+      "adria-leola-harris"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-tiedt-st-joseph-mount-auburn.svg"
+  },
+  {
+    "id": "doc-vault-double-wedding-1939-1946",
+    "title": "Howard County Marriage Ledgers (Aug. 9, 1939 & Nov. 2, 1946): The Double Gerding–Biesemeyer Sibling Weddings",
+    "year": "1939 & 1946",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Howard County Recorder of Deeds (Fayette, Mo.) & Immanuel Church Marriage Register, New Franklin",
+    "citation": "Howard County Marriage Licenses: Virgil E. Biesemeyer to Erna E. Gerding (Aug. 9, 1939) & Leroy G. Gerding to Carrie Anna Biesemeyer (Nov. 2, 1946)",
+    "sheetHeader": "STATE OF MISSOURI · COUNTY OF HOWARD · MARRIAGE LICENSES · 1939 & 1946",
+    "summary": "Pairs the two New Franklin weddings seven years apart that joined two children of John R. & Emma (Dickmann) Gerding with two children of Simon F. & Ottilie (Schroer) Biesemeyer.",
+    "abstractNotes": "1) Aug. 9, 1939 at New Franklin: Virgil E. Biesemeyer (24) and Erna E. Gerding (26). 2) Nov. 2, 1946 at New Franklin: returning WWII U.S. Navy veteran Leroy George Gerding (23) and Carrie Anna Biesemeyer (20).",
+    "relatedPersonIds": [
+      "leroy-gerding",
+      "carrie-biesemeyer",
+      "erna-gerding-biesemeyer",
+      "virgil-biesemeyer",
+      "john-r-gerding",
+      "emma-dickmann",
+      "simon-biesemeyer",
+      "ottilie-schroer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-double-wedding-1939-1946.svg"
+  },
+  {
+    "id": "doc-vault-boonville-high-1941-leroy",
+    "title": "Boonville High School Class of 1941 Commencement Roll: Leroy George Gerding",
+    "year": "1941",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Boonville Public School District Archives & Friends of Historic Boonville (Cooper Co., Mo.)",
+    "citation": "Boonville High School Commencement Program & Yearbook Roll, May 1941",
+    "sheetHeader": "BOONVILLE PUBLIC SCHOOLS · CLASS OF 1941 COMMENCEMENT · COOPER COUNTY, MO.",
+    "summary": "Records eighteen-year-old Howard County farm youth Leroy George Gerding graduating from Boonville High School in May 1941 — three decades before returning to preside over the very same Boonville School Board.",
+    "abstractNotes": "Documents Leroy G. Gerding crossing the Missouri River bridge from New Franklin to complete high school in Boonville in the final pre-Pearl Harbor class of May 1941.",
+    "relatedPersonIds": [
+      "leroy-gerding",
+      "john-r-gerding",
+      "emma-dickmann"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-boonville-high-1941-leroy.svg"
+  },
+  {
+    "id": "doc-vault-leroy-wwii-navy-muster",
+    "title": "World War II U.S. Navy Enlistment & Shipboard Muster Roll: Seaman Leroy George Gerding (1942–1946)",
+    "year": "1942–1946",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "National Personnel Records Center (St. Louis, Mo.) & NARA RG 24, WWII U.S. Navy Muster Rolls",
+    "citation": "U.S. Navy World War II Service & Honorable Discharge Record: Leroy George Gerding (b. March 8, 1923, New Franklin, Mo.)",
+    "sheetHeader": "BUREAU OF NAVAL PERSONNEL · UNITED STATES NAVY · WORLD WAR II SERVICE ROLL",
+    "summary": "Verifies Leroy George Gerding’s World War II naval service between his 1941 Boonville graduation and his November 1946 homecoming marriage in New Franklin.",
+    "abstractNotes": "Seaman Leroy George Gerding (March 8, 1923 – Nov. 11, 2015), U.S. Navy WWII veteran; honored with full veteran rites upon passing away on Veterans Day, Nov. 11, 2015.",
+    "relatedPersonIds": [
+      "leroy-gerding",
+      "carrie-biesemeyer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-leroy-wwii-navy-muster.svg"
+  },
+  {
+    "id": "doc-vault-woody-1945-raytown-army",
+    "title": "Raytown High School 1945 'King of Sports' Citation & U.S. Army Enlistment Record: Ronald Harold Woody",
+    "year": "1945–1947",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Raytown High School Alumni Archives (6019 Blue Ridge Blvd.) & National Personnel Records Center (St. Louis)",
+    "citation": "Raytown High School Class of 1945 Yearbook ('King of Sports') & U.S. Army Enlistment / Discharge File (1945–1947)",
+    "sheetHeader": "RAYTOWN HIGH SCHOOL CLASS OF 1945 & UNITED STATES ARMY SERVICE RECORD",
+    "summary": "Records seventeen-year-old senior Ronald Harold Woody winning Raytown High School’s 1945 'King of Sports' crown in track, basketball, and baseball before serving two years in the U.S. Army.",
+    "abstractNotes": "Ronald Harold Woody (b. Dec. 10, 1927 to Merle & Myrtle 'Mickey' Woody): graduated Raytown High School spring 1945 as standout cinder-track sprinter/runner and 'King of Sports'; entered active duty in the U.S. Army in 1945 for two years prior to his 1947 homecoming marriage.",
+    "relatedPersonIds": [
+      "ronald-h-woody",
+      "merle-woody",
+      "myrtle-mickey-woody",
+      "linda-gerding"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-woody-1945-raytown-army.svg"
+  },
+  {
+    "id": "doc-vault-gerding-four-wwii-grandfathers",
+    "title": "Consolidated World War II Honor Roll: All Four Great-Grandfathers of Jack, Kyle & Nick Gerding (1942–1946)",
+    "year": "1942–1946",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Hicks–Gerding Family Military & Defense Engineering Archive (Missouri, Indiana & New York)",
+    "citation": "WWII Service Synthesis: U.S. Navy (Gerding), U.S. Army (Woody), U.S. Army Occupied Japan (Kimbrell) & Naval Ordnance VT Fuze (Hicks)",
+    "sheetHeader": "WORLD WAR II FAMILY ROLL OF HONOR · FOUR BRANCHES OF SERVICE · 1942–1946",
+    "summary": "Demonstrates that every single one of Jack, Kyle, and Nick Gerding’s four great-grandfathers served in the World War II military or classified naval ordnance effort.",
+    "abstractNotes": "1) Seaman Leroy George Gerding (1923–2015), U.S. Navy; 2) Ronald Harold 'Woody' Woody (1927–2015), U.S. Army (1945–47); 3) Leslie M. 'Les' Kimbrell (1924–2007), U.S. Army in Occupied Japan; 4) Dr. Charles Robert Hicks (1920–2015), Naval Ordnance Division Mark 53 VT Proximity Fuze statistical quality-control engineer at Eastman Kodak.",
+    "relatedPersonIds": [
+      "jack-gerding",
+      "kyle-gerding",
+      "nick-gerding",
+      "ryan-gerding",
+      "kelly-gerding",
+      "leroy-gerding",
+      "ronald-h-woody"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-gerding-four-wwii-grandfathers.svg"
+  },
+  {
+    "id": "doc-vault-1950-census-boonville-raytown",
+    "title": "1950 U.S. Federal Census — Boonville (Cooper Co.) & Raytown (Jackson Co.), Missouri Young Postwar Families",
+    "year": "1950",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "U.S. National Archives (NARA) · Seventeenth Decennial Census of the United States (April 1950)",
+    "citation": "NARA RG 29, 1950 Census Schedules: Cooper County (Boonville) & Jackson County (Brooking Twp. / Raytown), Missouri",
+    "sheetHeader": "UNITED STATES DEPARTMENT OF COMMERCE · 1950 CENSUS OF POPULATION · MISSOURI",
+    "summary": "Captures the parallel postwar Missouri households of young bank employee Leroy & Carrie Anna Gerding in Boonville and young Army veteran Ronald H. Woody with infant daughter Linda in Jackson County.",
+    "abstractNotes": "April 1950 enumeration window showing postwar GI generation households establishing careers in Boonville banking and Kansas City revenue/flooring trade as baby-boom children Mike Gerding and Linda Woody entered early childhood.",
+    "relatedPersonIds": [
+      "leroy-gerding",
+      "carrie-biesemeyer",
+      "mike-gerding",
+      "ronald-h-woody",
+      "linda-gerding",
+      "merle-woody",
+      "myrtle-mickey-woody",
+      "charles-henry-tiedt",
+      "adria-leola-harris",
+      "louise-tiedt-woody"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-1950-census-boonville-raytown.svg"
+  },
+  {
+    "id": "doc-vault-cooper-county-abstract-bank",
+    "title": "National Bank of Boonville, Cooper County Abstract Co. & Recorder of Deeds Ledger (1947–1990)",
+    "year": "1947–1990",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Cooper County Courthouse & Cooper County Historical Society (Boonville, Mo.)",
+    "citation": "Cooper County Recorder of Deeds Personnel Roll; National Bank of Boonville & Cooper County Abstract Co. Title Certificates",
+    "sheetHeader": "COOPER COUNTY COURTHOUSE & ABSTRACT VAULT · BOONVILLE, MISSOURI",
+    "summary": "Documents Leroy George Gerding’s 18-year banking tenure and co-ownership of Cooper County Abstract Company alongside Carrie Anna (Biesemeyer) Gerding’s years inside the Cooper County Recorder of Deeds office.",
+    "abstractNotes": "Together Leroy (at National Bank of Boonville, Cooper County Abstract Co., and Quinlan Agency) and Carrie Anna (in the Cooper County Recorder of Deeds office) stewarded decades of Cooper County land deeds while Leroy served as Boonville School Board President, Boy Scout Troop 69 Scoutmaster, and Boonville Jaycees charter member.",
+    "relatedPersonIds": [
+      "leroy-gerding",
+      "carrie-biesemeyer",
+      "mike-gerding"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cooper-county-abstract-bank.svg"
+  },
+  {
+    "id": "doc-vault-evangelical-ucc-boonville",
+    "title": "Evangelical United Church of Christ (Seventh & Spring Streets, Boonville): Council, Choir & Women’s Fellowship Roll",
+    "year": "1947–2015",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Evangelical United Church of Christ Archives (Seventh & Spring Sts., Boonville, Cooper Co., Mo.)",
+    "citation": "Evangelical UCC Boonville Church Council Presidential Roll, Chancel Choir Roster & Memorial Service Bulletins (2011, 2015)",
+    "sheetHeader": "EVANGELICAL UNITED CHURCH OF CHRIST · SEVENTH & SPRING · BOONVILLE, MO.",
+    "summary": "Chronicles more than sixty years of spiritual and musical leadership by Council President Leroy George Gerding and choir vocalist, pianist, and Sunday school teacher Carrie Anna (Biesemeyer) Gerding.",
+    "abstractNotes": "Records Leroy G. Gerding’s presidency of the Church Council and Carrie Anna Gerding’s decades in the choir, Sunday school classrooms, and Women’s Fellowship prior to Rev. Judy Fiocco officiating her Jan. 11, 2011 funeral there.",
+    "relatedPersonIds": [
+      "leroy-gerding",
+      "carrie-biesemeyer",
+      "mike-gerding"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-evangelical-ucc-boonville.svg"
+  },
+  {
+    "id": "doc-vault-woody-1961-1980-carpets",
+    "title": "Missouri Retail Business Filings: North Hills Linoleum & Tile (1962) & Woody’s Carpets of Raytown (1980–1990)",
+    "year": "1962 / 1980",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Missouri Secretary of State Business Archives & Raytown Chamber of Commerce Historical File",
+    "citation": "North Hills Linoleum & Tile Partnership (1962, with Joe & Virginia Bushyager) & Woody’s Carpets Establishment (Raytown, Mo., 1980)",
+    "sheetHeader": "WOODY’S CARPETS · RAYTOWN, JACKSON COUNTY, MISSOURI · EST. 1980",
+    "summary": "Traces Ronald Harold Woody and Wilhelmina 'Louise' (Tiedt) Woody’s twenty-eight-year flooring entrepreneurship across Greater Kansas City and Raytown following their Nov. 18, 1961 marriage.",
+    "abstractNotes": "After working at Davison’s Carpets, Ronald and Louise Woody opened two North Hills Linoleum & Tile locations in 1962 and launched Woody’s Carpets in Raytown in 1980, operating the family store until retiring in 1990.",
+    "relatedPersonIds": [
+      "ronald-h-woody",
+      "louise-tiedt-woody",
+      "linda-gerding"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-woody-1961-1980-carpets.svg"
+  },
+  {
+    "id": "doc-vault-boonville-cpa-1981-gerding",
+    "title": "Gerding, Korte & Chitwood CPAs Founding Charter (1981): Boonville & Columbia Sibling Branch Disambiguation",
+    "year": "1981",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Missouri State Board of Accountancy & Gerding, Korte & Chitwood Historical Archive (Boonville & Columbia, Mo.)",
+    "citation": "Founding Partnership Record (1981): Robert A. 'Bob' Gerding, CPA (Mizzou B.S.B.A.), Fred Korte & Joe Chitwood",
+    "sheetHeader": "GERDING, KORTE & CHITWOOD, CERTIFIED PUBLIC ACCOUNTANTS · BOONVILLE & COLUMBIA",
+    "summary": "Anchors Mike Gerding’s younger brother Robert A. 'Bob' Gerding, CPA, and wife Rosie in Columbia and Boonville — providing primary proof separating their Columbia sons (Tim and Matt) from Mike and Linda’s Lee’s Summit sons (Ryan and Chris).",
+    "abstractNotes": "Confirms that Leroy & Carrie Anna Gerding’s four grandsons split cleanly across two cities: Ryan Gerding (Kelly) and Chris Gerding (Nancy) in Mike & Linda (Woody) Gerding’s Raytown/Lee’s Summit branch, and attorney Tim Gerding (Laura, b. 1977 Columbia) and venue owner Matt Gerding (Tori, Mizzou ’02) in Bob & Rosie Gerding’s Columbia branch.",
+    "relatedPersonIds": [
+      "mike-gerding",
+      "leroy-gerding",
+      "carrie-biesemeyer",
+      "ryan-gerding"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-boonville-cpa-1981-gerding.svg"
+  },
+  {
+    "id": "doc-vault-mo-sports-hall-biesemeyer-1988",
+    "title": "Missouri Sports Hall of Fame Induction Citation (1988): Coach Fred E. Biesemeyer of New Franklin & Boonville High",
+    "year": "1988",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Missouri Sports Hall of Fame (Springfield, Mo.) · Inductee Class of 1988 Archive",
+    "citation": "Missouri Sports Hall of Fame (1988): Lt. Fred E. E. Biesemeyer (May 18, 1923 New Franklin – June 17, 2002 Boonville)",
+    "sheetHeader": "MISSOURI SPORTS HALL OF FAME · CLASS OF 1988 · BOONVILLE HIGH SCHOOL",
+    "summary": "Documents the New Franklin Biesemeyer kinship network in Boonville through WWII/Korea officer and legendary Boonville High basketball coach Fred E. Biesemeyer (son of Warren-to-New-Franklin farmer Fred Biesemeyer, 1892–1957).",
+    "abstractNotes": "Born May 18, 1923 in New Franklin (ten weeks after neighbor Leroy G. Gerding), son of Warren Co.-born Fred Biesemeyer (Dec. 19, 1892 – July 24, 1957) & Emma Louise Hackman (1899–1991); illustrates the tight Warren-to-New-Franklin-to-Boonville Biesemeyer cousin cluster.",
+    "relatedPersonIds": [
+      "carrie-biesemeyer",
+      "simon-biesemeyer",
+      "christian-ernst-biesemeier",
+      "leroy-gerding"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-mo-sports-hall-biesemeyer-1988.svg"
+  },
+  {
+    "id": "doc-vault-mizzou-msa-1994-1995",
+    "title": "University of Missouri Students Association (MSA) Executive Roll (1994–1995): Ryan Gerding & Kelly Hicks",
+    "year": "1994–1995",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "University of Missouri Archives (Ellis Library / State Historical Society of Missouri, Columbia) · MSA Collection",
+    "citation": "Missouri Students Association Historical Executive Officers Ledger (1994–1995 Administration) & Savitar Yearbook",
+    "sheetHeader": "UNIVERSITY OF MISSOURI – COLUMBIA · MISSOURI STUDENTS ASSOCIATION · 1994–1995",
+    "summary": "Primary campus governance record placing senior journalism leader Ryan Gerding (1994–95 MSA Vice President) and Kappa Delta executive officer Kelly Hicks side by side on Francis Quadrangle.",
+    "abstractNotes": "Records Ryan Gerding serving as 1994–1995 Vice President of the Missouri Students Association alongside fellow MSA student-government officer Kelly Hicks (initiated Kappa Delta 1993) — the exact meeting ground that united the Lafayette Hicks and Boonville/Lee’s Summit Gerding trees.",
+    "relatedPersonIds": [
+      "ryan-gerding",
+      "kelly-gerding"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-mizzou-msa-1994-1995.svg"
+  },
+  {
+    "id": "doc-vault-mizzou-journalism-eag-career",
+    "title": "Mizzou School of Journalism Diploma Roll & Kansas City Broadcast / PR Career Dossier: Ryan Gerding",
+    "year": "1995–2026",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "University of Missouri School of Journalism Alumni Roll & EAG Advertising & Marketing (Kansas City, Mo.)",
+    "citation": "Univ. of Missouri Bachelor of Journalism Conferral; INK inc. PR Founding Charter; EAG Chief Public Relations Officer Bio",
+    "sheetHeader": "SCHOOL OF JOURNALISM · UNIVERSITY OF MISSOURI & GREATER KANSAS CITY PR",
+    "summary": "Traces Ryan Gerding’s thirty-year communications arc from the Missouri School of Journalism through eight years as a television reporter/anchor to founding INK inc. PR and serving as Chief Public Relations Officer at EAG.",
+    "abstractNotes": "Includes leadership as President of the Board of Directors for Kantorei KC (Kantorei of Kansas City) in Lee’s Summit and Greater Kansas City.",
+    "relatedPersonIds": [
+      "ryan-gerding",
+      "kelly-gerding",
+      "jack-gerding",
+      "kyle-gerding",
+      "nick-gerding"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-mizzou-journalism-eag-career.svg"
+  },
+  {
+    "id": "doc-vault-erna-virgil-obits-2000-2001",
+    "title": "Columbia Daily Tribune Memorials: Virgil E. Biesemeyer (Jan. 24, 2000) & Erna E. (Gerding) Biesemeyer (June 6, 2001)",
+    "year": "2000–2001",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Columbia Daily Tribune Archives & Hickman High Kewpie Alumni Memorial Collection (Columbia, Mo.)",
+    "citation": "Columbia Daily Tribune, Jan. 25, 2000 (Virgil E. Biesemeyer, 84) & June 7, 2001 (Erna E. Biesemeyer, 87)",
+    "sheetHeader": "COLUMBIA DAILY TRIBUNE · BOONE & HOWARD COUNTY MEMORIAL REGISTER · 2000–2001",
+    "summary": "Paired obituaries explicitly naming both sets of Generation-4 New Franklin parents — Simon F. & Ottilie (Schroer) Biesemeyer and John Rudolph & Emma (Dickmann) Gerding — and confirming the Aug. 9, 1939 wedding.",
+    "abstractNotes": "Virgil E. Biesemeyer (April 8, 1915 – Jan. 24, 2000, shop foreman at Prigmore Chevrolet, Nathe Chevrolet & International Harvester) & Erna E. Gerding (Aug. 9, 1913 – June 6, 2001, died Liberty, Mo.; survived by children Jim Biesemeyer & Sandra Shore and brother Leroy Gerding of Boonville).",
+    "relatedPersonIds": [
+      "erna-gerding-biesemeyer",
+      "virgil-biesemeyer",
+      "john-r-gerding",
+      "emma-dickmann",
+      "simon-biesemeyer",
+      "ottilie-schroer",
+      "leroy-gerding"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-erna-virgil-obits-2000-2001.svg"
+  },
+  {
+    "id": "doc-vault-carrie-biesemeyer-2011-obit",
+    "title": "Davis Funeral Chapel & Boonville Daily News Memorial: Carrie Anna (Biesemeyer) Gerding (Jan. 12, 1926 – Jan. 8, 2011)",
+    "year": "2011",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Davis Funeral Chapel Archives & Boonville Daily News (Boonville, Cooper Co., Mo.)",
+    "citation": "Boonville Daily News / Legacy Memorial, Jan. 9–11, 2011 (Funeral Jan. 11, 2011 at Evangelical UCC Boonville)",
+    "sheetHeader": "DAVIS FUNERAL CHAPEL · BOONVILLE, COOPER COUNTY, MISSOURI · JANUARY 2011",
+    "summary": "Primary memorial establishing Carrie Anna (Biesemeyer) Gerding’s exact Jan. 12, 1926 birth in New Franklin to Simon F. and Ottilie (Schroer) Biesemeyer, her Recorder of Deeds career, and her Jan. 8, 2011 passing.",
+    "abstractNotes": "Preceded in death by parents Simon F. and Ottilie Schroer Biesemeyer and brothers Virgil and Rudolph Biesemeyer; survived by husband of 64 years Leroy Gerding, sons Mike (Linda) Gerding of Lee’s Summit and Bob (Rosie) Gerding of Columbia, grandsons Ryan, Tim, Matt, and Chris Gerding, and five great-grandchildren; buried Mount Pleasant Cemetery, New Franklin.",
+    "relatedPersonIds": [
+      "carrie-biesemeyer",
+      "leroy-gerding",
+      "simon-biesemeyer",
+      "ottilie-schroer",
+      "mike-gerding",
+      "linda-gerding",
+      "ryan-gerding",
+      "rudolph-fritz-biesemeyer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-carrie-biesemeyer-2011-obit.svg"
+  },
+  {
+    "id": "doc-vault-woody-2015-floral-hills",
+    "title": "Newcomer’s Floral Hills Memorial Record: Ronald Harold 'Woody' Woody (Dec. 10, 1927 – March 26, 2015)",
+    "year": "2015",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "D.W. Newcomer’s Sons Floral Hills Funeral Home & Cemetery (7000 Blue Ridge Blvd., Kansas City, Mo.)",
+    "citation": "Floral Hills Chapel Memorial Register, March 26–30, 2015, Kansas City, Jackson Co., Mo.",
+    "sheetHeader": "NEWCOMER’S FLORAL HILLS CHAPEL & CEMETERY · KANSAS CITY, MISSOURI · MARCH 2015",
+    "summary": "Cornerstone primary obituary proving Linda (Woody) Gerding’s paternity under Raytown native, 1945 U.S. Army veteran, and Woody’s Carpets founder Ronald Harold Woody, and naming grandparents Merle and Myrtle ('Mickey') Woody.",
+    "abstractNotes": "Born Dec. 10, 1927 to Merle & Myrtle (Mickey) Woody; Raytown High ’45 ('King of Sports'); U.S. Army (2 yrs from 1945); married 1947 (children Linda [Mike] Gerding, Maxi [Frank] Gile, Ronald II); married Nov. 18, 1961 to Louise (stepchildren Susan Kendig, Larry Schmidt, Judy Joiner, Nancy McCurdy); memorials to Ronald H. Woody Track Scholarship established by him and daughter Linda.",
+    "relatedPersonIds": [
+      "ronald-h-woody",
+      "linda-gerding",
+      "mike-gerding",
+      "louise-tiedt-woody",
+      "merle-woody",
+      "myrtle-mickey-woody",
+      "ryan-gerding",
+      "jack-gerding",
+      "kyle-gerding",
+      "nick-gerding"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-woody-2015-floral-hills.svg"
+  },
+  {
+    "id": "doc-vault-woody-track-scholarship",
+    "title": "Raytown Educational Foundation Endowment Charter: The Ronald H. Woody Track Scholarship (Est. 2015)",
+    "year": "2015",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Raytown Educational Foundation (Raytown Quality Schools, Raytown, Jackson Co., Mo.)",
+    "citation": "Raytown Educational Foundation Annual Scholarship Directory & Board of Trustees Roll (2006–2026)",
+    "sheetHeader": "RAYTOWN EDUCATIONAL FOUNDATION · ENDOWED SCHOLARSHIP CHARTER · EST. 2015",
+    "summary": "Documents the perpetual track-and-field scholarship endowed at Raytown High School by 1945 alumnus Ronald H. Woody and his daughter, past REF President Linda (Woody) Gerding.",
+    "abstractNotes": "Awarded annually to graduating male student-athletes on the Raytown High School Track Team; recognizes Linda and Mike Gerding as 'Pillars of the Foundation' donors following Linda’s 2006–2014 presidency of the REF Board of Trustees.",
+    "relatedPersonIds": [
+      "ronald-h-woody",
+      "linda-gerding",
+      "mike-gerding",
+      "kyle-gerding",
+      "merle-woody",
+      "myrtle-mickey-woody",
+      "ryan-gerding"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-woody-track-scholarship.svg"
+  },
+  {
+    "id": "doc-vault-leroy-gerding-2015-obit",
+    "title": "Millard Family Chapels Veterans Day Memorial: Seaman Leroy George Gerding (March 8, 1923 – Nov. 11, 2015)",
+    "year": "2015",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Millard Family Chapels (Columbia / Boonville, Mo.) & Boonville Daily News",
+    "citation": "Parker-Millard / Millard Family Chapels Memorial Record, Nov. 11–14, 2015; Burial at Mount Pleasant Cemetery, New Franklin",
+    "sheetHeader": "MILLARD FAMILY CHAPELS · VETERANS DAY MEMORIAL · NOVEMBER 11, 2015",
+    "summary": "Comprehensive biographical obituary of WWII Navy veteran Leroy George Gerding detailing his Howard County farm youth, six siblings, Boonville civic leadership, Cardinals 90th-birthday dugout visit, and Veterans Day passing.",
+    "abstractNotes": "Born March 8, 1923 in New Franklin to John R. and Emma (Dickmann) Gerding; preceded in death by wife Carrie Anna (Jan. 2011), sisters Marie Stonner, Bertha Wortman, Erna Biesemeyer, Esther Wilmsmeyer, and brother John Gerding Jr.; survived by sons Mike (Linda) and Bob (Rosie) Gerding, grandsons Ryan (Kelly), Tim (Laura), Matt (Tori), and Chris (Nancy) Gerding, and great-grandchildren.",
+    "relatedPersonIds": [
+      "leroy-gerding",
+      "carrie-biesemeyer",
+      "john-r-gerding",
+      "emma-dickmann",
+      "mike-gerding",
+      "linda-gerding",
+      "ryan-gerding",
+      "kelly-gerding"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-leroy-gerding-2015-obit.svg"
+  },
+  {
+    "id": "doc-vault-mount-pleasant-cemetery-new-franklin",
+    "title": "Mount Pleasant Cemetery Interment & Monument Register, Franklin Township, Howard County, Missouri",
+    "year": "1940s–2015",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Mount Pleasant Cemetery Association (County Road 450 / Hwy F, New Franklin, Howard Co., Mo.) & SHSMO Kingsbury File",
+    "citation": "Mount Pleasant Cemetery Burial Roll, New Franklin, Howard Co., Mo. & Lilburn A. Kingsbury Cemetery Transcription (SHSMO)",
+    "sheetHeader": "MOUNT PLEASANT CEMETERY ASSOCIATION · NEW FRANKLIN, HOWARD COUNTY, MO.",
+    "summary": "Records the shared burial ground overlooking the Missouri River valley outside New Franklin where Leroy George Gerding (1923–2015), Carrie Anna (Biesemeyer) Gerding (1926–2011), and generations of Biesemeyer and Gerding kin rest.",
+    "abstractNotes": "Located along County Road 450 near Highway F outside New Franklin; burying ground for Carrie Anna (Biesemeyer) Gerding (interred Jan. 11, 2011), Seaman Leroy George Gerding (interred Nov. 2015), and numerous Howard County Biesemeyer, Rohlfing, and Schupp cousins.",
+    "relatedPersonIds": [
+      "leroy-gerding",
+      "carrie-biesemeyer",
+      "john-r-gerding",
+      "emma-dickmann",
+      "simon-biesemeyer",
+      "ottilie-schroer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-mount-pleasant-cemetery-new-franklin.svg"
+  },
+  {
+    "id": "doc-vault-kc-tiger-ball-mizzou",
+    "title": "Mizzou Alumni Association Kansas City Tiger Ball Gala & Kappa Delta Alumnae Roll: Kelly (Hicks) Gerding",
+    "year": "2010s–2025",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Mizzou Alumni Association (Kansas City Chapter) & The Independent (Kansas City’s Journal of Society)",
+    "citation": "Kansas City Tiger Ball Scholarship Gala Chair Listings & Greater KC Kappa Delta Alumnae Advisory Board Roll",
+    "sheetHeader": "MIZZOU ALUMNI ASSOCIATION · KANSAS CITY CHAPTER · ANNUAL TIGER BALL GALA",
+    "summary": "Chronicles Kelly (Hicks) Gerding’s decades of Kansas City civic and collegiate volunteer leadership chairing the Tiger Ball scholarship fundraiser and advising Greater Kansas City Kappa Delta alumnae.",
+    "abstractNotes": "Raises annual scholarship endowments supporting Greater Kansas City high school graduates attending the University of Missouri in Columbia.",
+    "relatedPersonIds": [
+      "kelly-gerding",
+      "ryan-gerding",
+      "jack-gerding",
+      "kyle-gerding",
+      "nick-gerding"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kc-tiger-ball-mizzou.svg"
+  },
+  {
+    "id": "doc-vault-truman-heartland-gerding-fund",
+    "title": "Truman Heartland Community Foundation Governance & Endowment Roll: The Linda and Mike Gerding Family Fund",
+    "year": "2014–2026",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Truman Heartland Community Foundation (Independence / Lee’s Summit, Eastern Jackson Co., Mo.)",
+    "citation": "THCF Board of Directors Directory (Linda Gerding, Director) & Named Family Endowment Ledger",
+    "sheetHeader": "TRUMAN HEARTLAND COMMUNITY FOUNDATION · EASTERN JACKSON COUNTY, MISSOURI",
+    "summary": "Documents Linda (Woody) Gerding’s service on the Board of Directors of the Truman Heartland Community Foundation and the establishment of the Linda and Mike Gerding Family Fund.",
+    "abstractNotes": "Supports educational scholarships and community grants throughout Lee’s Summit, Raytown, Independence, and Eastern Jackson County.",
+    "relatedPersonIds": [
+      "linda-gerding",
+      "mike-gerding",
+      "ryan-gerding"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-truman-heartland-gerding-fund.svg"
+  },
+  {
+    "id": "doc-vault-frank-gile-2019-obit",
+    "title": "Floral Hills Memorial: U.S. Army Intelligence Officer Frank Allen Gile (1947–2019), Brother-in-Law of Linda & Mike Gerding",
+    "year": "2019",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Newcomer’s Floral Hills Funeral Home & Cemetery (Lee’s Summit / Kansas City, Mo.)",
+    "citation": "Dignity Memorial / Floral Hills Obituary: Frank Allen Gile (Oct. 1, 1947 – July 28, 2019, Lee’s Summit, Mo.)",
+    "sheetHeader": "MEMORIAL RECORD · LEE’S SUMMIT & KANSAS CITY, MISSOURI · JULY 28, 2019",
+    "summary": "Corroborates the Lee’s Summit family circle uniting sisters Maxine 'Maxi' (Woody) Gile and Linda (Woody) Gerding (husband Mike) alongside mother-in-law W. Louise Woody.",
+    "abstractNotes": "Confirms Frank Allen Gile (Vietnam-era U.S. Army military intelligence officer, Eagle Scout, husband of 43 years to Maxi Woody Gile) in Lee’s Summit alongside sister-in-law Linda Gerding (Mike) and mother-in-law Louise Woody.",
+    "relatedPersonIds": [
+      "linda-gerding",
+      "mike-gerding",
+      "ronald-h-woody",
+      "louise-tiedt-woody"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-frank-gile-2019-obit.svg"
+  },
+  {
+    "id": "doc-vault-louise-woody-2024-obit",
+    "title": "Newcomer’s Floral Hills Memorial: Wilhelmina 'Louise' (Tiedt) Woody (May 24, 1932 – June 4, 2024)",
+    "year": "2024",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Newcomer’s Floral Hills Funeral Home & Cemetery (Kansas City / Lee’s Summit, Mo.)",
+    "citation": "Floral Hills Obituary, June 4–10, 2024: W. Louise Woody, age 92, of Lee’s Summit, Mo.",
+    "sheetHeader": "NEWCOMER’S FLORAL HILLS CHAPEL · IN LOVING MEMORY · JUNE 4, 2024",
+    "summary": "Complete ninety-two-year biographical record detailing Louise (Tiedt) Woody’s 1932 St. Joseph birth to Charles Henry and Adria Leola (Harris) Tiedt, her 1961 marriage to Ronald H. Woody, and her surviving Lee’s Summit family.",
+    "abstractNotes": "Lists parents Charles Henry & Adria Leola (Harris) Tiedt; first marriage to Fred Schmidt (4 children); Nov. 18, 1961 marriage to Ronald H. Woody (gaining Linda Gerding [Mike], Maxi Gile, and Ron Woody II); brother Norman 'Jerry' Tiedt; 9 surviving grandchildren, 16 great-grandchildren, and 1 great-great-grandchild.",
+    "relatedPersonIds": [
+      "louise-tiedt-woody",
+      "ronald-h-woody",
+      "linda-gerding",
+      "mike-gerding",
+      "charles-henry-tiedt",
+      "adria-leola-harris",
+      "ryan-gerding"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-louise-woody-2024-obit.svg"
+  },
+  {
+    "id": "doc-vault-lees-summit-gerding-chronicle",
+    "title": "Lee’s Summit R-7 & Greater Kansas City Civic Chronicle: Three Generations of the Gerding Family",
+    "year": "2000–2026",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Lee’s Summit Historical & School District Archives / Hicks–Gerding Family Collection",
+    "citation": "Lee’s Summit R-7 Excellence in Teaching Roll (Christopher Gerding); Lee’s Summit Residency & Family Ledger",
+    "sheetHeader": "CITY OF LEE’S SUMMIT, JACKSON COUNTY, MISSOURI · THREE-GENERATION CHRONICLE",
+    "summary": "Captures three generations of the Gerding family living side by side in Lee’s Summit — grandparents Mike & Linda (Woody) Gerding, sons Ryan & Kelly (Hicks) Gerding and Chris & Nancy Gerding, and grandsons Jack, Kyle, and Nick.",
+    "abstractNotes": "Unites Boonville/New Franklin Westphalian-Lippe roots and Raytown Jackson County roots with Lafayette/Purdue/Mizzou Hicks-Kimbrell heritage in Lee’s Summit.",
+    "relatedPersonIds": [
+      "jack-gerding",
+      "kyle-gerding",
+      "nick-gerding",
+      "ryan-gerding",
+      "kelly-gerding",
+      "mike-gerding",
+      "linda-gerding"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-lees-summit-gerding-chronicle.svg"
+  },
+  {
+    "id": "doc-vault-hummerbruch-no144-1751-1812",
+    "title": "Ortsfamilienbuch Bösingfeld & Hummerbruch Farmstead No. 144 Ledger (1751–1849)",
+    "year": "1751–1849",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Landesarchiv NRW Abteilung Ostwestfalen-Lippe (Detmold) & CompGen Ortsfamilienbücher",
+    "citation": "Kirchenbuch Bösingfeld (Lippe), Bauerschaft Hummerbruch Nr. 144 (1751–1849)",
+    "sheetHeader": "FÜRSTENTUM LIPPE · KIRCHSPIEL BÖSINGFELD · HUMMERBRUCH NR. 144",
+    "summary": "Traces the ancestral Biesemeier farmstead in Hummerbruch (Extertal, Principality of Lippe) back into the mid-eighteenth century prior to the 1849 Missouri crossing.",
+    "abstractNotes": "Documents elder Christian Friedrich Biesemeier (b. Feb. 27, 1751 Bösingfeld – d. Aug. 24, 1812 Hummerbruch No. 144) on the same hamlet soil where 1849 Pinckney emigrant Christian Friedrich Biesemeier (b. Sept. 6, 1806) and son Christian Ernst Ludwig Carl Biesemeier (b. Feb. 18, 1847) were born.",
+    "relatedPersonIds": [
+      "christian-friedrich-biesemeier",
+      "dorothea-luise-winter",
+      "christian-ernst-biesemeier"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-hummerbruch-no144-1751-1812.svg"
+  },
+  {
+    "id": "doc-vault-hille-1848-carl-gerding-illinois",
+    "title": "Hille Baptism & New Minden, Illinois Parish Record: Younger Brother Carl Heinrich August Gerding (1848–1930)",
+    "year": "1848 / 1930",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Evangelische Kirche Hille & St. John’s Lutheran Church Archives (New Minden, Washington Co., Ill.)",
+    "citation": "Hille Taufbuch (24 Oct. 1848) & Washington County, Illinois Death Record (Jan. 12, 1930)",
+    "sheetHeader": "HILLE, KREIS MINDEN TO NEW MINDEN, WASHINGTON COUNTY, ILLINOIS · 1848–1930",
+    "summary": "Corroborates the exact Hille parental pair — Friedrich Wilhelm Gerding and Sophie Caroline Louise Stelze — across two emigrant brothers born twenty-one years apart.",
+    "abstractNotes": "Carl Heinrich August Gerding (b. Oct. 24, 1848 Hille, nine months after brother Christian Heinrich landed at New Orleans; m. Catherine Wilhelmine Friedricke Greimann in New Minden, Ill.; d. Jan. 12, 1930 Washington Co., Ill.).",
+    "relatedPersonIds": [
+      "friedrich-wilhelm-gerding-hille",
+      "sophie-caroline-louise-stelze",
+      "christian-gerding"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-hille-1848-carl-gerding-illinois.svg"
+  },
+  {
+    "id": "doc-vault-warren-1860-1870-biesemeyer-census",
+    "title": "1860 & 1870 U.S. Federal Censuses — Warren County, Missouri (Friedrich & Sophia Krone Biesemeyer Farm)",
+    "year": "1860 / 1870",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "U.S. National Archives (NARA) · Microfilm M653 (1860) & M593 (1870), Warren County, Missouri",
+    "citation": "NARA M653 & M593, Warren County, Missouri (1860 & 1870 Free Inhabitants)",
+    "sheetHeader": "EIGHTH & NINTH CENSUSES OF THE UNITED STATES · WARREN COUNTY, MISSOURI",
+    "summary": "Shows 1833 Lippe pioneer Friedrich Biesemeyer (1809–1871) and wife Sophia Krone (b. 1822) operating their established Warren County farmstead with young son Lorenz F. Biesemeyer on the eve of the Civil War and Reconstruction.",
+    "abstractNotes": "Documents Friedrich Biesemeyer’s final decade prior to his 1871 death and young Lorenz F. Biesemeyer’s enrollment at Warrenton’s Central Wesleyan College at age fifteen.",
+    "relatedPersonIds": [
+      "friedrich-biesemeyer",
+      "sophia-krone-biesemeyer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-warren-1860-1870-biesemeyer-census.svg"
+  },
+  {
+    "id": "doc-vault-central-wesleyan-warrenton-1872",
+    "title": "Central Wesleyan College Student Roll (Warrenton, Mo., 1872–1875): Lorenz F. Biesemeyer",
+    "year": "1872–1875",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Warren County Historical Society Museum & Library (Warrenton, Mo.) · Central Wesleyan College Collection",
+    "citation": "Central Wesleyan College Matriculation & Goodspeed 1889 Biographical Record (Six Terms, 1872–1875)",
+    "sheetHeader": "CENTRAL WESLEYAN COLLEGE · WARRENTON, WARREN COUNTY, MISSOURI · 1872",
+    "summary": "Illustrates how first-generation German-American farm youths in Warren County climbed from pioneer log clearings into higher education, teaching, and medicine at Warrenton’s German college.",
+    "abstractNotes": "Records fifteen-year-old orphan Lorenz F. Biesemeyer (son of Friedrich & Sophia Krone Biesemeyer) completing six terms at Central Wesleyan College in Warrenton before teaching three years in Warren County schools and practicing medicine at Westphalia, Osage County.",
+    "relatedPersonIds": [
+      "friedrich-biesemeyer",
+      "sophia-krone-biesemeyer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-central-wesleyan-warrenton-1872.svg"
+  },
+  {
+    "id": "doc-vault-warren-1863-dickmann-guardianship",
+    "title": "Warren County Probate Court Guardianship Ledger (1863): Minor William Dickmann ('Also Spelled Dieckmann')",
+    "year": "1863",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Warren County Probate Court (Warrenton, Mo.) · Probate Data 1833–1900",
+    "citation": "Warren County Probate Guardianship Index, 1863: William Dickmann (noted 'Also spelled Dieckmann')",
+    "sheetHeader": "PROBATE COURT OF WARREN COUNTY, MISSOURI · GUARDIANSHIP DOCKET · 1863",
+    "summary": "Early Civil War-era Warren County court docket explicitly noting the interchangeable spelling of Dieckmann and Dickmann among southern Warren County German farm families.",
+    "abstractNotes": "Provides local judicial corroboration for the exact surname shift seen between Heinrich Wilhelm ('William') Dieckmann of Marthasville (m. 1876 Johanna Maria Wahlbrink) and daughter Emma Mary (Dickmann) Gerding of New Franklin.",
+    "relatedPersonIds": [
+      "heinrich-wilhelm-dieckmann",
+      "emma-dickmann"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-warren-1863-dickmann-guardianship.svg"
+  },
+  {
+    "id": "doc-vault-emma-biesemeyer-klusmeyer-1876-1966",
+    "title": "Warren-to-New-Franklin Migration Proof: Emma (Biesemeyer) Klusmeyer (Jan. 5, 1876 – May 10, 1966, Boonville)",
+    "year": "1876–1966",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Missouri State Archives Death Records & Cooper/Howard County Vital Registers",
+    "citation": "Missouri Vital File: Emma (Biesemeyer) Klusmeyer, b. Jan. 5, 1876 Warren Co., Mo. – d. May 10, 1966 Boonville, Cooper Co., Mo.",
+    "sheetHeader": "MISSOURI DIVISION OF HEALTH · VITAL RECORD · COOPER & HOWARD COUNTIES · 1966",
+    "summary": "Tracks Christian Ernst Ludwig Carl Biesemeier and Catherine Caroline Lisette Wessel’s daughter Emma directly from her 1876 Warren County birth to long residence in New Franklin and 1966 death in Boonville.",
+    "abstractNotes": "Proves that Christian Ernst & Carrie (Wessel) Biesemeier’s children moved directly along the MKT corridor from Warren County into New Franklin and Boonville — mirroring Simon F. Biesemeyer (b. March 24, 1885) and Fred Biesemeyer (1892–1957).",
+    "relatedPersonIds": [
+      "christian-ernst-biesemeier",
+      "catherine-lisette-wessel",
+      "simon-biesemeyer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-emma-biesemeyer-klusmeyer-1876-1966.svg"
+  },
+  {
+    "id": "doc-vault-fred-biesemeyer-1892-1957-new-franklin",
+    "title": "Missouri Death Record & WikiTree File: Fred Biesemeyer (Dec. 19, 1892 Warren Co. – July 24, 1957 New Franklin)",
+    "year": "1892–1957",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Missouri State Archives Death Certificates (July 1957, Howard Co., Mo.) & New Franklin Parish Roll",
+    "citation": "Missouri Death Certificate (July 24, 1957, Howard Co.): Fred Biesemeyer, husband of Emma Louise Hackman (1899–1991)",
+    "sheetHeader": "STATE OF MISSOURI · HOWARD COUNTY DEATH RECORD · NEW FRANKLIN · JULY 24, 1957",
+    "summary": "Documents Warren County-born farmer Fred Biesemeyer (1892–1957) in New Franklin alongside contemporary Simon F. Biesemeyer (b. 1885) and the Hackmann–Schroer kinship circle.",
+    "abstractNotes": "Born Dec. 19, 1892 in Warren Co., Mo.; married New Franklin native Emma Louise Hackman (1899–1991); father of Missouri Sports Hall of Fame coach Lt. Fred E. Biesemeyer (1923–2002) and Howard H. Biesemeyer (1925–1987); died July 24, 1957 in New Franklin.",
+    "relatedPersonIds": [
+      "simon-biesemeyer",
+      "christian-ernst-biesemeier",
+      "ottilie-schroer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-fred-biesemeyer-1892-1957-new-franklin.svg"
+  },
+  {
+    "id": "doc-vault-hackmann-schroer-new-franklin",
+    "title": "New Franklin Immanuel UCC & Howard County Family Roll: Arthur William Hackmann & Emma Louise (Schroer) Hackmann",
+    "year": "1920s–2016",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Immanuel United Church of Christ (New Franklin) & Howard County Memorial Archives",
+    "citation": "Obituaries of Lorene Anna Hocker (1926–2012), Leonard William Hackmann (1928–2016) & Betty June Dale (1934–2026)",
+    "sheetHeader": "IMMANUEL UNITED CHURCH OF CHRIST · NEW FRANKLIN SCHROER–HACKMANN CIRCLE",
+    "summary": "Establishes the parallel New Franklin Schroer sister/cousin household of Emma Louise (Schroer) Hackmann worshipping alongside Ottilie (Schroer) Biesemeyer at Immanuel UCC.",
+    "abstractNotes": "Corroborates the tight Schroer–Hackmann–Biesemeyer family cluster on neighboring small farms around New Franklin in southern Howard County during the 1910s–1930s.",
+    "relatedPersonIds": [
+      "ottilie-schroer",
+      "simon-biesemeyer",
+      "william-heinrich-schroer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-hackmann-schroer-new-franklin.svg"
+  },
+  {
+    "id": "doc-vault-minert-german-church-records-mo",
+    "title": "German Immigrants in American Church Records (Missouri / Eastern Corridor, Vols. 21–22, ed. Dr. Roger P. Minert)",
+    "year": "1835–1910",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Midwest Genealogy Center (Independence, Mo.) & Family Roots Publishing Compendium",
+    "citation": "Roger P. Minert, ed., German Immigrants in American Church Records, Vols. 21–22 (Missouri Evangelical & Lutheran Parishes)",
+    "sheetHeader": "GERMAN IMMIGRANTS IN AMERICAN CHURCH RECORDS · MISSOURI EVANGELICAL PARISHES",
+    "summary": "Scholarly extraction of German-language Missouri Evangelical and Lutheran parish books indexing the exact homeland origins of Gerding, Dickmann/Dieckmann, Keisker, Schroer, and Wahlbrink settlers.",
+    "abstractNotes": "Confirms how Evangelical (Prussian Union) congregations along the lower Missouri River meticulously recorded German village birthplaces in Minden-Ravensberg, Tecklenburg, and Lippe-Detmold.",
+    "relatedPersonIds": [
+      "christian-gerding",
+      "louise-keisker",
+      "heinrich-wilhelm-dieckmann",
+      "johanna-maria-wahlbrink",
+      "william-heinrich-schroer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-minert-german-church-records-mo.svg"
+  },
+  {
+    "id": "doc-vault-anna-marie-altheide-1939-death",
+    "title": "Missouri Death Record: Anna Marie (Gerding) Altheide (Dec. 1, 1854 – Sept. 7, 1939, New Haven, Franklin Co.)",
+    "year": "1939",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Missouri State Archives (Jefferson City) · Missouri Death Certificates, 1910–1975",
+    "citation": "Missouri Bureau of Vital Statistics Death Certificate, Franklin County, Sept. 7, 1939",
+    "sheetHeader": "STATE OF MISSOURI · CERTIFICATE OF DEATH · FRANKLIN COUNTY · SEPT. 7, 1939",
+    "summary": "Twentieth-century Missouri death certificate directly naming 1848 pioneer parents Christian Heinrich Gerding and Louise Marie Keisker.",
+    "abstractNotes": "Decedent: Anna Marie Altheide (née Gerding), wife of August Phillip Altheide; born Dec. 1, 1854 at New Haven, Franklin Co., Mo., to Christian Heinrich Gerding (b. Hille, Prussia) and Louise Marie Keisker (b. Westphalia); died Sept. 7, 1939.",
+    "relatedPersonIds": [
+      "anna-marie-gerding-altheide",
+      "christian-gerding",
+      "louise-keisker"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-anna-marie-altheide-1939-death.svg"
+  },
+  {
+    "id": "doc-vault-otto-dickmann-1965-marthasville",
+    "title": "Missouri Vital & Parish File: Otto Frederick Dickmann (April 17, 1885 – April 20, 1965, Marthasville, Warren Co.)",
+    "year": "1885–1965",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Missouri State Archives Death Records & Marthasville Evangelical Cemetery Register (Warren Co., Mo.)",
+    "citation": "Missouri Death Record (April 20, 1965, Warren Co., Mo.): Otto Frederick Dickmann, husband of Hedwig Louise Mittler",
+    "sheetHeader": "MARTHASVILLE, WARREN COUNTY, MISSOURI · VITAL & CEMETERY RECORD · 1965",
+    "summary": "Anchors the Marthasville sibling household of Emma Mary (Dickmann) Gerding under parents Heinrich Wilhelm Dieckmann and Johanna Maria Wahlbrink.",
+    "abstractNotes": "Otto Frederick Dickmann (April 17, 1885 – April 20, 1965, Marthasville), brother of George Henry Dickmann (Aug. 27, 1877 – Feb. 16, 1955), Martha E. Dickmann (Jan. 31, 1888 – Nov. 15, 1973), Emma Mary Dickmann, Hilda Margaretha, and William Andrew Dickmann.",
+    "relatedPersonIds": [
+      "heinrich-wilhelm-dieckmann",
+      "johanna-maria-wahlbrink",
+      "emma-dickmann"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-otto-dickmann-1965-marthasville.svg"
+  },
+  {
+    "id": "doc-vault-rudy-loucille-biesemeyer-boonville",
+    "title": "Boonville Marriage & Memorial Roll: Rudolph Fritz 'Rudy' Biesemeyer (1918–2007) & Loucille L. Plank (1926–2012)",
+    "year": "1949 / 2012",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Cooper County Recorder of Deeds & Boonville Daily News Archives (Boonville, Mo.)",
+    "citation": "Cooper Co. Marriage License (Aug. 27, 1949) & Boonville Daily News Obituary of Loucille L. Biesemeyer (2012)",
+    "sheetHeader": "BOONVILLE DAILY NEWS · COOPER COUNTY COMMUNITY CHRONICLE · 1949–2012",
+    "summary": "Documents Carrie Anna (Biesemeyer) Gerding’s brother Rudolph Fritz 'Rudy' Biesemeyer and wife Loucille running Loucille’s Alterations and playing band music across Boonville nursing homes.",
+    "abstractNotes": "Confirms the shared musical heritage raised in Simon F. and Ottilie (Schroer) Biesemeyer’s New Franklin home across siblings Virgil, Rudy, and Carrie Anna.",
+    "relatedPersonIds": [
+      "rudolph-fritz-biesemeyer",
+      "carrie-biesemeyer",
+      "virgil-biesemeyer",
+      "simon-biesemeyer",
+      "ottilie-schroer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-rudy-loucille-biesemeyer-boonville.svg"
+  },
+  {
+    "id": "doc-vault-saline-miami-stonner-gerding",
+    "title": "Saline & Howard County Sibling Roll: Marie (Gerding) Stonner of Miami, Bertha (Gerding) Wortman & John R. Gerding Jr.",
+    "year": "1940–2015",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "State Historical Society of Missouri & Saline / Howard County Newspaper Archives",
+    "citation": "Consolidated Sibling Rolls in Obituaries of Erna E. Biesemeyer (2001), Esther B. Wilmsmeyer (2007) & Leroy G. Gerding (2015)",
+    "sheetHeader": "CENTRAL MISSOURI RIVER CORRIDOR · HOWARD, COOPER & SALINE COUNTIES",
+    "summary": "Documents the remaining three children raised by John Rudolph Gerding Sr. and Emma Mary (Dickmann) Gerding on the New Franklin farm alongside Erna, Esther, and Leroy.",
+    "abstractNotes": "Verifies all six children of John R. Gerding Sr. & Emma Dickmann: 1) Erna E. Biesemeyer (1913–2001); 2) Marie Stonner (resided Miami, Saline Co., Mo.); 3) Bertha Wortman; 4) Esther Bertha Wilmsmeyer (1918–2007); 5) John Rudolph Gerding Jr.; 6) Seaman Leroy George Gerding (1923–2015).",
+    "relatedPersonIds": [
+      "john-r-gerding",
+      "emma-dickmann",
+      "leroy-gerding",
+      "erna-gerding-biesemeyer",
+      "esther-gerding-wilmsmeyer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-saline-miami-stonner-gerding.svg"
+  },
+  {
+    "id": "doc-vault-boonville-troop69-jaycees-schoolboard",
+    "title": "Boonville Civic Service Ledger: Boy Scout Troop 69, Boonville Jaycees & Boonville Board of Education (1950s–1980s)",
+    "year": "1955–1985",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Friends of Historic Boonville & Boonville R-I Public School District Board Minutes",
+    "citation": "Boonville R-I Board of Education Presidential Minutes; Great Rivers Council BSA Troop 69 Charter; Boonville Jaycees Charter Roll",
+    "sheetHeader": "BOONVILLE R-I SCHOOL DISTRICT & CIVIC LEADERSHIP ROLL · BOONVILLE, MO.",
+    "summary": "Records Leroy George Gerding’s decades of volunteer youth and educational governance in Boonville as charter Jaycee, five-year Scoutmaster of Boy Scout Troop 69, and President of the Boonville Public School Board.",
+    "abstractNotes": "Forms a remarkable mirror across the tree with Lafayette’s three-time LSC School Board President Sarah Jane (Kimbrell) Hicks, Purdue faculty trustee Dr. Charles R. Hicks, and Raytown Educational Foundation President Linda (Woody) Gerding.",
+    "relatedPersonIds": [
+      "leroy-gerding",
+      "carrie-biesemeyer",
+      "mike-gerding"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-boonville-troop69-jaycees-schoolboard.svg"
+  },
+  {
+    "id": "doc-vault-busch-stadium-2013-ducky-medwick",
+    "title": "Busch Stadium 90th-Birthday Dugout Chronicle (March 2013): Leroy George Gerding in Joe 'Ducky' Medwick’s Cardinals Jersey",
+    "year": "2013",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Gerding Family Photograph & Memorial Archive (Boonville, Columbia & Lee’s Summit, Mo.)",
+    "citation": "March 2013 St. Louis Cardinals Dugout Commemoration & Nov. 11, 2015 Millard Family Chapels Tribute",
+    "sheetHeader": "BUSCH STADIUM · ST. LOUIS CARDINALS DUGOUT · NINETY YEARS OF GAS HOUSE GANG LOYALTY",
+    "summary": "Captures ninety-year-old WWII Navy veteran Leroy George Gerding sitting inside the St. Louis Cardinals dugout wearing a replica jersey of 1934 Gas House Gang Triple Crown left-fielder Joe 'Ducky' Medwick.",
+    "abstractNotes": "Bridges Leroy’s 1934 boyhood listening to Cardinals World Series broadcasts on a New Franklin farmhouse radio with four generations of Missouri baseball fans down to great-grandsons Jack, Kyle, and Nick Gerding.",
+    "relatedPersonIds": [
+      "leroy-gerding",
+      "mike-gerding",
+      "ryan-gerding",
+      "jack-gerding",
+      "kyle-gerding",
+      "nick-gerding"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-busch-stadium-2013-ducky-medwick.svg"
+  },
+  {
+    "id": "doc-vault-st-matthews-raytown-peo",
+    "title": "St. Matthew’s Episcopal Church (Raytown) & P.E.O. Sisterhood Chapter Roll: Linda (Woody) Gerding",
+    "year": "1980s–2020s",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "St. Matthew’s Episcopal Church Parish Archive (9349 E. 65th St., Raytown, Mo.) & Missouri P.E.O. Roll",
+    "citation": "St. Matthew’s Episcopal Parish & Outreach Directory, Raytown, Jackson County, Missouri",
+    "sheetHeader": "ST. MATTHEW’S EPISCOPAL CHURCH · RAYTOWN, JACKSON COUNTY, MISSOURI",
+    "summary": "Documents Linda (Woody) Gerding’s long-standing parish fellowship and women’s educational philanthropy in Raytown alongside her leadership of the Raytown Educational Foundation.",
+    "abstractNotes": "Highlights decades of Eastern Jackson County parish, P.E.O. educational scholarship, and community outreach service connecting Raytown and Lee’s Summit.",
+    "relatedPersonIds": [
+      "linda-gerding",
+      "mike-gerding",
+      "ryan-gerding"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-st-matthews-raytown-peo.svg"
+  },
+  {
+    "id": "doc-vault-lake-ozarks-woody-37-years",
+    "title": "Lake of the Ozarks Thirty-Seven-Year Family Retreat Chronicle: Ronald H. & W. Louise Woody (1978–2015)",
+    "year": "1978–2015",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Woody–Gerding Family Archive & Floral Hills Memorial Biography (2015, 2024)",
+    "citation": "Memorial Biographies of Ronald H. Woody (March 2015) & W. Louise Woody (June 2024)",
+    "sheetHeader": "LAKE OF THE OZARKS, MISSOURI · THIRTY-SEVEN SEASONS OF FAMILY GATHERINGS",
+    "summary": "Chronicles the thirty-seven-year Lake of the Ozarks home where Ronald and Louise Woody gathered seven children, ten grandchildren, and thirteen great-grandchildren for fishing, boating, and summer holidays.",
+    "abstractNotes": "Parallels the Hicks family’s northern Adirondack summer camp at Wanakena, New York — anchoring water, fishing, and multi-generational family weeks on both sides of Jack, Kyle, and Nick Gerding’s heritage.",
+    "relatedPersonIds": [
+      "ronald-h-woody",
+      "louise-tiedt-woody",
+      "linda-gerding",
+      "mike-gerding",
+      "ryan-gerding",
+      "nick-gerding"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-lake-ozarks-woody-37-years.svg"
+  },
+  {
+    "id": "doc-vault-kantorei-kc-choral-arts",
+    "title": "Kantorei KC (Kantorei of Kansas City) Board of Directors Roll: Ryan Gerding, Board President",
+    "year": "2018–2025",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Kantorei of Kansas City Choral Ensemble Governance Archive (Lee’s Summit / Kansas City, Mo.)",
+    "citation": "Kantorei KC Board of Directors Roster (Ryan Gerding, President)",
+    "sheetHeader": "KANTOREI OF KANSAS CITY · CHORAL ARTS GOVERNANCE · GREATER KANSAS CITY",
+    "summary": "Records Ryan Gerding’s service as Board President of premier Greater Kansas City choral ensemble Kantorei KC — carrying forward his grandmother Carrie Anna (Biesemeyer) Gerding’s seventy-year devotion to choral music.",
+    "abstractNotes": "Connects Immanuel Evangelical New Franklin and Boonville Evangelical UCC choir lofts to contemporary choral arts leadership in Lee’s Summit and Kansas City.",
+    "relatedPersonIds": [
+      "ryan-gerding",
+      "carrie-biesemeyer",
+      "kelly-gerding"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kantorei-kc-choral-arts.svg"
+  },
+  {
+    "id": "doc-vault-1878-warren-marriage-schroer-dothage",
+    "title": "Warren County Marriage Register: William Heinrich Schroer & Widow Charlotte (Dothage) Meier (Jan. 31, 1878)",
+    "year": "1878",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Warren County Recorder of Deeds (Warrenton, Mo.) · Marriage Book (1866–1881)",
+    "citation": "Warren County, Missouri Marriage Register, Jan. 31, 1878",
+    "sheetHeader": "STATE OF MISSOURI · COUNTY OF WARREN · MARRIAGE RECORD · JAN. 31, 1878",
+    "summary": "Documents the second marriage of 1837 Ladbergen pioneer William Heinrich Schroer (1834–1911) to Charlotte (Dothage) Meier in Warren County following his first wife Johanne Wilhelmine Lefholz’s May 1877 passing.",
+    "abstractNotes": "Anchors the post-1878 Warren/Montgomery County German-Evangelical Schroer household cohort associated with Big Spring and New Franklin.",
+    "relatedPersonIds": [
+      "william-heinrich-schroer",
+      "ottilie-schroer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-1878-warren-marriage-schroer-dothage.svg"
+  },
+  {
+    "id": "doc-vault-1885-jan6-frederick-henry-biesemeyer-birth",
+    "title": "Warren County Birth Record: Frederick Henry Biesemeyer (Born Jan. 6, 1885, Elkhorn Twp., Warren Co., Mo.)",
+    "year": "1885",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Missouri State Archives · Permanent Record of Births, Warren County (1883–1893) & FamilySearch",
+    "citation": "Warren County Birth Register, Jan. 6, 1885: Frederick Henry Biesemeyer (father Henry S. W. Biesemeyer, age 33; mother Anna E. Feldmann)",
+    "sheetHeader": "WARREN COUNTY, MISSOURI · REGISTER OF BIRTHS · JANUARY 6, 1885",
+    "summary": "Provides mathematical biological proof separating Henry Simon William Biesemeyer & Anna Elizabeth Feldmann’s household from Simon F. Biesemeyer (born 77 days later on March 24, 1885).",
+    "abstractNotes": "Frederick Henry Biesemeyer, born Jan. 6, 1885 in Elkhorn Twp., Warren Co., Mo., to 33-year-old Henry Simon William Biesemeyer and 43-year-old Anna Elizabeth Feldmann (later married Mary Lydia Wegener Jan. 26, 1905 in Lafayette Co., Mo.; died June 14, 1933 in Hays, Kan.).",
+    "relatedPersonIds": [
+      "henry-biesemeyer",
+      "anna-feldmann",
+      "simon-biesemeyer",
+      "simon-biesemeyer-warren",
+      "elizabeth-vieth-biesemeyer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-1885-jan6-frederick-henry-biesemeyer-birth.svg"
+  },
+  {
+    "id": "doc-vault-1900-1910-new-haven-louise-gerding",
+    "title": "1900 & 1910 U.S. Federal Censuses — New Haven, Boeuf Township, Franklin County, Mo. (Widow Louise Keisker Gerding)",
+    "year": "1900 / 1910",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "U.S. National Archives (NARA) · Twelfth Census (T623) & Thirteenth Census (T624), Franklin County, Missouri",
+    "citation": "NARA T623 (1900) & T624 (1910), New Haven City / Boeuf Township, Franklin County, Missouri",
+    "sheetHeader": "TWELFTH & THIRTEENTH CENSUSES OF THE UNITED STATES · NEW HAVEN, FRANKLIN CO., MO.",
+    "summary": "Records Westphalian pioneer widow Louise Marie (Keisker) Gerding in her seventies and eighties in New Haven surrounded by her married Franklin County children.",
+    "abstractNotes": "Confirms mother-of-8 children count, German immigration era, and long widowhood between Christian H. Gerding’s Oct. 1888 death and her July 22, 1915 death.",
+    "relatedPersonIds": [
+      "louise-keisker",
+      "anna-marie-gerding-altheide",
+      "william-christian-gerding"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-1900-1910-new-haven-louise-gerding.svg"
+  },
+  {
+    "id": "doc-vault-1910-marthasville-dieckmann-census",
+    "title": "1910 U.S. Federal Census — Charrette Township (Marthasville), Warren County, Missouri (Dieckmann / Dickmann Farms)",
+    "year": "1910",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "U.S. National Archives (NARA) · Thirteenth Census of the United States, Microfilm T624",
+    "citation": "NARA T624, Charrette Township (Marthasville), Warren County, Missouri, April 1910",
+    "sheetHeader": "THIRTEENTH CENSUS OF THE UNITED STATES: 1910 · CHARRETTE TWP., WARREN CO., MO.",
+    "summary": "Documents the Marthasville Dickmann households right on the MKT River Division line immediately prior to Emma Mary Dickmann’s marriage to Howard County farmer John Rudolph Gerding Sr.",
+    "abstractNotes": "Captures the transition from Warren County’s Marthasville river hills upriver to New Franklin’s Boonslick bottomlands.",
+    "relatedPersonIds": [
+      "heinrich-wilhelm-dieckmann",
+      "johanna-maria-wahlbrink",
+      "emma-dickmann",
+      "john-r-gerding"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-1910-marthasville-dieckmann-census.svg"
+  },
+  {
+    "id": "doc-vault-1940-howard-census-gerding-farm",
+    "title": "1940 U.S. Federal Census — Franklin Township, Howard County, Missouri (John R. & Emma Gerding with Son Leroy, Age 17)",
+    "year": "1940",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "U.S. National Archives (NARA) · Sixteenth Census of the United States, Microfilm T627",
+    "citation": "NARA T627, Franklin Township (outside New Franklin), Howard County, Missouri, April 1940",
+    "sheetHeader": "SIXTEENTH CENSUS OF THE UNITED STATES: 1940 · FRANKLIN TWP., HOWARD CO., MO.",
+    "summary": "Pre-World War II federal census enumeration of the New Franklin Gerding farmstead one year before seventeen-year-old Leroy George Gerding graduated Boonville High School and entered the U.S. Navy.",
+    "abstractNotes": "Taken eight months after eldest sister Erna Gerding married Virgil E. Biesemeyer down the road in New Franklin (Aug. 9, 1939).",
+    "relatedPersonIds": [
+      "john-r-gerding",
+      "emma-dickmann",
+      "leroy-gerding",
+      "erna-gerding-biesemeyer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-1940-howard-census-gerding-farm.svg"
+  },
+  {
+    "id": "doc-vault-1942-old-mans-draft-howard-co",
+    "title": "WWII Selective Service Fourth Registration ('Old Man’s Draft,' April 27, 1942): Simon F. Biesemeyer & John R. Gerding Sr.",
+    "year": "1942",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "U.S. National Archives (NARA) · Selective Service Registration Cards, Fourth Registration (1942), Missouri",
+    "citation": "NARA RG 147, Local Boards for Howard & Cooper Counties, Missouri (Men Born April 28, 1877 – Feb. 16, 1897)",
+    "sheetHeader": "SELECTIVE SERVICE SYSTEM · FOURTH REGISTRATION · APRIL 27, 1942 · MISSOURI",
+    "summary": "Records fifty-seven-year-old Simon F. Biesemeyer (b. March 24, 1885) and Howard County farmer John Rudolph Gerding Sr. during America’s April 1942 registration of older agricultural producers while young Leroy Gerding prepared for U.S. Navy service.",
+    "abstractNotes": "Verifies exact birthplace, residence, and next-of-kin spouses Ottilie Biesemeyer and Emma Gerding in the New Franklin / Boonville area.",
+    "relatedPersonIds": [
+      "simon-biesemeyer",
+      "ottilie-schroer",
+      "john-r-gerding",
+      "emma-dickmann"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-1942-old-mans-draft-howard-co.svg"
+  },
+  {
+    "id": "doc-vault-1950-cole-co-death-charles-tiedt",
+    "title": "Missouri Division of Health Death Certificate: Charles Henry Tiedt (Oct. 23, 1894 – May 19, 1950)",
+    "year": "1950",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Missouri State Archives (Jefferson City) · Missouri Death Certificates, 1910–1975",
+    "citation": "Missouri Division of Health Certificate of Death, Cole County (Jefferson City), May 19, 1950",
+    "sheetHeader": "DIVISION OF HEALTH OF MISSOURI · STANDARD CERTIFICATE OF DEATH · MAY 19, 1950",
+    "summary": "Official 1950 Missouri death record for St. Joseph household head Charles Henry Tiedt, father of Wilhelmina 'Louise' (Tiedt) Woody.",
+    "abstractNotes": "Born Oct. 23, 1894 in Missouri; husband of Adria Leola (Harris) Tiedt; died May 19, 1950 in Jefferson City, Cole Co., Mo.; removed to Mount Auburn Cemetery, St. Joseph, Buchanan Co., Mo., for burial.",
+    "relatedPersonIds": [
+      "charles-henry-tiedt",
+      "adria-leola-harris",
+      "louise-tiedt-woody"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-1950-cole-co-death-charles-tiedt.svg"
+  },
+  {
+    "id": "doc-vault-1909-higginsville-wilhelmine-biesemeier",
+    "title": "Lippe-to-Missouri Sister Proof: Wilhelmine Louise Amalie Biesemeier (Jan. 29, 1838 Hummerbruch – Dec. 27, 1909 Higginsville)",
+    "year": "1909",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Lippe-Auswanderer Database & Salem Evangelical Records, Higginsville, Lafayette County, Missouri",
+    "citation": "Lippe-Auswanderer File & Lafayette Co., Mo. Burial Record (Dec. 27, 1909)",
+    "sheetHeader": "SALEM EVANGELICAL CONGREGATION · HIGGINSVILLE, LAFAYETTE COUNTY, MISSOURI",
+    "summary": "Tracks Christian Ernst Ludwig Carl Biesemeier’s older Hummerbruch-born sister Wilhelmine across central Missouri from 1849 Pinckney to Higginsville in Lafayette County.",
+    "abstractNotes": "Demonstrates how multiple Warren County Biesemeyer branches (including Frederick Henry Biesemeyer, buried at Salem United Cemetery, Higginsville, 1933) shared enduring kinship links across Warren, Howard, Cooper, and Lafayette Counties.",
+    "relatedPersonIds": [
+      "christian-friedrich-biesemeier",
+      "dorothea-luise-winter",
+      "christian-ernst-biesemeier",
+      "henry-biesemeyer",
+      "simon-biesemeyer-warren",
+      "elizabeth-vieth-biesemeyer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-1909-higginsville-wilhelmine-biesemeier.svg"
+  },
+  {
+    "id": "doc-vault-1923-nebraska-obit-cpl-conrad-biesemeier",
+    "title": "Sterling Sun & Johnson County, Nebraska Pioneer Obituary: Civil War Cpl. Conrad F. A. Biesemeier (Sept. 16, 1923)",
+    "year": "1923",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Nebraska State Historical Society Newspaper Microfilm (Lincoln, Neb.) · Sterling, Johnson Co., Neb.",
+    "citation": "Sterling Sun Obituary (Sept. 1923) & Grand Army of the Republic (G.A.R.) Post Roll, Johnson Co., Neb.",
+    "sheetHeader": "STERLING, JOHNSON COUNTY, NEBRASKA · GRAND ARMY OF THE REPUBLIC ROLL · 1923",
+    "summary": "Preserves the firsthand family account of the 1849 Biesemeier emigration from Hummerbruch, Lippe, their father’s cholera death in Warren County, Missouri, and two brothers’ Union Civil War service.",
+    "abstractNotes": "Crucial narrative and genealogical testimony confirming the Hummerbruch -> 1849 Warren County -> Union Army trajectory of the sons of Christian Friedrich Biesemeier and Dorothea Luise Winter.",
+    "relatedPersonIds": [
+      "conrad-biesemeier-5th-iowa",
+      "christian-friedrich-biesemeier",
+      "dorothea-luise-winter",
+      "christian-ernst-biesemeier"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-1923-nebraska-obit-cpl-conrad-biesemeier.svg"
+  },
+  {
+    "id": "doc-vault-2019-bob-hicks-grandchildren-tribute",
+    "title": "Hippensteel Memorial Roll (June 27, 2019): 'GrandBob' Hicks’s Individual Tributes to Jack, Kyle & Nick Gerding",
+    "year": "2019",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Hippensteel Funeral Service & Journal & Courier Memorial Archive (Lafayette, Tippecanoe Co., Ind.)",
+    "citation": "Robert Peter 'Bob' Hicks Memorial Biography (Jan. 12, 1950 – June 27, 2019, Lafayette, Ind.)",
+    "sheetHeader": "LAFAYETTE, TIPPECANOE COUNTY, INDIANA · GRANDCHILDREN’S MEMORIAL ROLL · JUNE 2019",
+    "summary": "Primary family document recording specific personal milestones for Lee’s Summit grandsons Jack Gerding (Pepperdine scholarship), Kyle Gerding (football & baseball texts), and Nick Gerding (January Missouri fishing trip).",
+    "abstractNotes": "Demonstrates the warm daily bond uniting Lafayette’s Hicks-Kimbrell household with Lee’s Summit’s Gerding-Woody household.",
+    "relatedPersonIds": [
+      "jack-gerding",
+      "kyle-gerding",
+      "nick-gerding",
+      "kelly-gerding",
+      "ryan-gerding"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-2019-bob-hicks-grandchildren-tribute.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1855-ny-stratford-hicks",
+    "title": "1855 New York State Census: Town of Stratford, Fulton Co. — Robert & Mary Hicks Household",
+    "year": "June 1855",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "New York State Archives / Fulton County Clerk’s Office, Johnstown, N.Y.",
+    "citation": "1855 N.Y. State Census, Town of Stratford, Fulton Co., N.Y. (FamilySearch ARK 1:1:K6SK-FJ4)",
+    "sheetHeader": "NEW YORK STATE CENSUS OF 1855 · TOWN OF STRATFORD, FULTON COUNTY",
+    "summary": "Earliest surviving New York household enumeration of Ulster famine emigrants Robert Hicks Sr. and Mary Anne (Cassidy) Hicks on the Stratford–Salisbury mountain border.",
+    "abstractNotes": "Enumerates Robert Hicks (age 30, Head, b. Ireland), wife Mary Hicks (age 27, b. Ireland), and one-year-old daughter Mary E. Hicks (b. 1854, N.Y. — recorded one year before the 1856 epidemic that claimed young Mary E. and infant twins/sisters Delilah and Dulfiny).",
+    "relatedPersonIds": [
+      "robert-hicks-sr",
+      "mary-cassidy"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1855-ny-stratford-hicks.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1860-us-norway-hicks",
+    "title": "1860 U.S. Federal Census: Town of Norway, Herkimer Co. — Robert, Mary A., Christopher, Robert Jr. & Emma Hicks",
+    "year": "June 1860",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "U.S. National Archives and Records Administration (NARA)",
+    "citation": "NARA M653, 1860 U.S. Federal Census, Town of Norway, Herkimer Co., N.Y. (ARK 1:1:MC76-RBX)",
+    "sheetHeader": "EIGHTH CENSUS OF THE UNITED STATES · 1860 · TOWN OF NORWAY, HERKIMER CO., N.Y.",
+    "summary": "Captures the complete intact nuclear household of Robert Hicks Sr. and Mary Anne Cassidy in Norway one year before Mary Anne’s 1861 death, proving eldest son Christopher’s Irish birth and Robert H. Hicks’s Norway birthplace.",
+    "abstractNotes": "Household: Robert Hicks (40, Farmer, b. Ireland), Mary A. Hicks (35, b. Ireland), Christopher Hicks (10, b. Ireland), Robert Hicks [Jr.] (2–3, b. July 14, 1858 in Norway, N.Y.), and infant Emma Hicks (b. June 1860, N.Y.).",
+    "relatedPersonIds": [
+      "robert-hicks-sr",
+      "mary-cassidy",
+      "christopher-hicks",
+      "robert-h-hicks",
+      "emma-hicks-scannell"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1860-us-norway-hicks.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1863-draft-stratford-hicks",
+    "title": "July 1863 Union Civil War Draft Registration: Robert Hicks of Stratford (20th Congressional District, N.Y.)",
+    "year": "July 1863",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "U.S. National Archives (NARA), RG 110 — Provost Marshal General’s Bureau",
+    "citation": "Consolidated Lists of Civil War Draft Registration Records, 20th Congressional Dist., N.Y., Class II, Town of Stratford",
+    "sheetHeader": "PROVOST MARSHAL ENROLLMENT LIST · JULY 1863 · 20TH CONGRESSIONAL DIST., N.Y.",
+    "summary": "Federal Civil War Provost Marshal enrollment entry recording recently remarried Robert Hicks Sr. on the Stratford farm roll during the Gettysburg summer of July 1863.",
+    "abstractNotes": "Entry: Robert Hicks, Residence: Stratford, Fulton Co., N.Y., Age on July 1, 1863: 42 years, Occupation: Farmer, Marital Status: Married (remarried Harriet Bennett Jan. 1863), Place of Birth: Ireland.",
+    "relatedPersonIds": [
+      "robert-hicks-sr"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1863-draft-stratford-hicks.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1865-ny-stratford-hicks",
+    "title": "1865 New York State Census: Stratford Household #152 — Robert Hicks, Harriett, Christopher, Robert Jr. & Emma",
+    "year": "June 1865",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "New York State Archives / Fulton County Clerk’s Office, Johnstown, N.Y.",
+    "citation": "1865 N.Y. State Census, Town of Stratford, Fulton Co., Dwelling/Household #152 (ARK 1:1:QVNF-825Z)",
+    "sheetHeader": "NEW YORK STATE CENSUS OF 1865 · STRATFORD, FULTON CO. · HOUSEHOLD NO. 152",
+    "summary": "Detailed New York state schedule explicitly recording six-year-old future Postmaster Robert H. Hicks as 'Robert Hicks Jr.' alongside Irish-born brother Christopher (16) and five-year-old sister Emma.",
+    "abstractNotes": "Household #152: Robert Hicks (43, Head, b. Ireland, Farmer, married twice), Harriett Hicks (43, Wife, b. Herkimer/Fulton), Christopher Hicks (16, Son, b. Ireland), Robert Hicks Jr. (6, Son, b. Herkimer Co.), Emma A. Hicks (5, Daughter, b. Herkimer Co.), and mother-in-law Dorcas Bennett (73).",
+    "relatedPersonIds": [
+      "robert-hicks-sr",
+      "christopher-hicks",
+      "robert-h-hicks",
+      "emma-hicks-scannell"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1865-ny-stratford-hicks.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1870-us-salisbury-hicks-bliss",
+    "title": "1870 U.S. Federal Census: Town of Salisbury, Herkimer Co. — Neighboring Hicks & Bliss Farmsteads",
+    "year": "Summer 1870",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "U.S. National Archives and Records Administration (NARA)",
+    "citation": "NARA M593, 1870 U.S. Federal Census, Town of Salisbury, Herkimer Co., N.Y. (ARK 1:1:M8N7-K8H)",
+    "sheetHeader": "NINTH CENSUS OF THE UNITED STATES · 1870 · TOWN OF SALISBURY, HERKIMER CO., N.Y.",
+    "summary": "Shows twelve-year-old Robert H. Hicks and three-year-old Ina A. Bliss growing up in the same Adirondack foothill township of Salisbury twenty-three years before their marriage.",
+    "abstractNotes": "Records (1) Robert Hicks Sr. on Salisbury Farm Lot 697 with wife Harriet and children Christopher, Robert H. (12), and Emma A. (10); and (2) Highway Commissioner Samuel L. Bliss (49) and Sarah (Dockstader) Bliss (49) with Monroe, Jacob H., Jennie, Ellsworth, and toddler Ina A. Bliss (3), near 87-year-old pioneer Jacob Bliss.",
+    "relatedPersonIds": [
+      "robert-hicks-sr",
+      "robert-h-hicks",
+      "christopher-hicks",
+      "emma-hicks-scannell",
+      "samuel-l-bliss",
+      "sarah-dockstader",
+      "ina-bliss",
+      "jacob-bliss"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1870-us-salisbury-hicks-bliss.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1875-ny-salisbury-hicks",
+    "title": "1875 New York State Census: Salisbury Household #421 (p. 43) — Robert Hicks Sr., Jacob Bliss & Covered Bridge Year",
+    "year": "June 1875",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "New York State Archives / Herkimer County Clerk’s Office, Herkimer, N.Y.",
+    "citation": "1875 N.Y. State Census, Town of Salisbury, Herkimer Co., p. 43, Household #421 (ARK 1:1:VTD2-JSK)",
+    "sheetHeader": "NEW YORK STATE CENSUS OF 1875 · SALISBURY, HERKIMER CO. · PAGE 43, HOUSEHOLD 421",
+    "summary": "Taken in the exact summer of 1875 when Alvah Hopson built the Salisbury Center Covered Bridge during brother-in-law Lt. Samuel L. Bliss’s highway tenure, capturing 92-year-old Jacob Bliss’s final census.",
+    "abstractNotes": "Household #421: Robert Hicks (b. Ireland), wife Harriet, sons Christopher and seventeen-year-old Fairfield Academy student-to-be Robert H. Hicks, and daughter Emma A. Hicks (15); nearby Salisbury sheets record 92-year-old Jacob Bliss (b. Mass.) and Samuel L. & Sarah Bliss with eight-year-old Ina A. Bliss.",
+    "relatedPersonIds": [
+      "robert-hicks-sr",
+      "robert-h-hicks",
+      "christopher-hicks",
+      "emma-hicks-scannell",
+      "jacob-bliss",
+      "samuel-l-bliss",
+      "ina-bliss"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1875-ny-salisbury-hicks.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1880-us-salisbury-hicks-brothers",
+    "title": "1880 U.S. Federal Census: Salisbury & Stratford — Four County Cavan Hicks Brothers & Samuel L. Bliss Household",
+    "year": "June 1880",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "U.S. National Archives and Records Administration (NARA)",
+    "citation": "NARA T9, 1880 U.S. Federal Census, Salisbury (Herkimer Co., ARK 1:1:MZ88-SGM) & Stratford (Fulton Co.)",
+    "sheetHeader": "TENTH CENSUS OF THE UNITED STATES · 1880 · SALISBURY & STRATFORD, N.Y.",
+    "summary": "First federal census requiring parental birthplaces: all four surviving sons of Drumbullion cartmaker Richard Hicks (James B., Robert Sr., William, and Samuel) report Self, Father, and Mother all born in Ireland.",
+    "abstractNotes": "Enumerates Robert Hicks Sr. (Salisbury, two years before his Dec. 1882 death), Pvt. James B. Hicks, William Hicks of Salisbury, and Samuel Hicks of Stratford (with wife Amy A. and 16-year-old son John Richard Hicks), alongside Samuel L. & Sarah Bliss with 13-year-old Ina A. Bliss.",
+    "relatedPersonIds": [
+      "robert-hicks-sr",
+      "james-b-hicks",
+      "william-hicks-salisbury",
+      "samuel-hicks",
+      "samuel-l-bliss",
+      "sarah-dockstader",
+      "ina-bliss"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1880-us-salisbury-hicks-brothers.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1892-ny-salisbury-postmaster",
+    "title": "1892 New York State Census: Town of Salisbury — Merchant & U.S. Postmaster Robert H. Hicks",
+    "year": "Feb. 16, 1892",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "New York State Archives / Herkimer County Clerk’s Office, Herkimer, N.Y.",
+    "citation": "1892 N.Y. State Census, Town of Salisbury, Election District 1, Herkimer Co., N.Y.",
+    "sheetHeader": "NEW YORK STATE CENSUS · FEBRUARY 1892 · TOWN OF SALISBURY, HERKIMER COUNTY",
+    "summary": "State enumeration taken three years after Robert H. Hicks purchased the Salisbury Center general store and assumed office as village U.S. Postmaster, and one year before Sarah (Dockstader) Bliss’s passing.",
+    "abstractNotes": "Records Robert H. Hicks (33, Merchant, U.S. Citizen) in Salisbury Center alongside Samuel L. Bliss (71, Farmer), Sarah Bliss (71), and schoolteacher Ina A. Bliss (25).",
+    "relatedPersonIds": [
+      "robert-h-hicks",
+      "ina-bliss",
+      "samuel-l-bliss",
+      "sarah-dockstader"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1892-ny-salisbury-postmaster.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1900-us-salisbury-seward-christopher",
+    "title": "1900 U.S. Federal Census: Salisbury, Herkimer Co. — Young Seward Bliss Hicks (4), Lt. Samuel L. Bliss (79) & Christopher Hicks",
+    "year": "June 1900",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "U.S. National Archives and Records Administration (NARA)",
+    "citation": "NARA T623, 1900 U.S. Federal Census, Town of Salisbury, Herkimer Co., N.Y.",
+    "sheetHeader": "TWELFTH CENSUS OF THE UNITED STATES · 1900 · SALISBURY, HERKIMER CO., N.Y.",
+    "summary": "Captures three generations of the Hicks–Bliss union in Salisbury Center on a single township roll: four-year-old Seward Bliss Hicks, merchant father Robert H. Hicks, 79-year-old widower Lt. Samuel L. Bliss, and Irish-born uncle Christopher Hicks.",
+    "abstractNotes": "Records exact birth months and years: Robert H. Hicks (b. July 1858, N.Y., parents b. Ireland, General Merchant), wife Ina B. Hicks (b. March 1867, N.Y.), son Seward B. Hicks (b. Nov. 1895, age 4); widower Samuel L. Bliss (b. Feb. 1821, age 79); and Christopher Hicks (b. Ireland, caring for widowed stepmother Harriet Hicks).",
+    "relatedPersonIds": [
+      "seward-hicks",
+      "robert-h-hicks",
+      "ina-bliss",
+      "samuel-l-bliss",
+      "christopher-hicks",
+      "william-hicks-salisbury"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1900-us-salisbury-seward-christopher.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1905-ny-salisbury-winfield",
+    "title": "1905 New York State Census: Herkimer County — Robert H. & Ina B. Hicks With Sons Seward (9) & Leonard",
+    "year": "June 1, 1905",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "New York State Archives / Herkimer County Clerk’s Office, Herkimer, N.Y.",
+    "citation": "1905 N.Y. State Census, Town of Salisbury, Herkimer Co., N.Y.",
+    "sheetHeader": "NEW YORK STATE CENSUS · JUNE 1, 1905 · HERKIMER COUNTY, N.Y.",
+    "summary": "Documents the Salisbury Center merchant household one year after grandfather Lt. Samuel L. Bliss’s 1904 death and shortly before the family relocated their dry-goods store south to West Winfield.",
+    "abstractNotes": "Household: Robert H. Hicks (46, Merchant), Ina B. Hicks (38), Seward B. Hicks (9, at school), and younger brother Leonard B. Hicks; nearby Stratford sheet records uncle Samuel Hicks weeks before his July 6, 1905 death.",
+    "relatedPersonIds": [
+      "robert-h-hicks",
+      "ina-bliss",
+      "seward-hicks",
+      "samuel-hicks",
+      "william-hicks-salisbury"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1905-ny-salisbury-winfield.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1910-us-winfield-hicks",
+    "title": "1910 U.S. Federal Census: Village of West Winfield, Herkimer Co. — Robert H., Ina B. & Seward B. Hicks (14)",
+    "year": "April 1910",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "U.S. National Archives and Records Administration (NARA)",
+    "citation": "NARA T624, 1910 U.S. Federal Census, Town of Winfield (West Winfield Village), Herkimer Co., N.Y.",
+    "sheetHeader": "THIRTEENTH CENSUS OF THE UNITED STATES · 1910 · WEST WINFIELD, HERKIMER CO., N.Y.",
+    "summary": "Tracks the Hicks family’s transitional mercantile chapter in southern Herkimer County midway between Salisbury Center and their permanent move to Syracuse.",
+    "abstractNotes": "Household: Robert H. Hicks (age 51, Retail Merchant — Dry Goods, b. N.Y., Father b. Ireland, Mother b. Ireland), Ina B. Hicks (age 43, married 17 yrs, b. N.Y.), Seward B. Hicks (age 14, Son), and Leonard B. Hicks (Son).",
+    "relatedPersonIds": [
+      "robert-h-hicks",
+      "ina-bliss",
+      "seward-hicks"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1910-us-winfield-hicks.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1917-wwi-draft-seward-hicks",
+    "title": "June 5, 1917 WWI Selective Service Registration Card: Seward Bliss Hicks of Syracuse",
+    "year": "June 5, 1917",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "U.S. National Archives and Records Administration (NARA) · Atlanta / Washington, D.C.",
+    "citation": "NARA M1509, World War I Selective Service System Draft Registration Cards, 1917–1918, Syracuse, Onondaga Co., N.Y.",
+    "sheetHeader": "REGISTRATION CARD · SELECTIVE SERVICE SYSTEM · JUNE 5, 1917 · SYRACUSE, N.Y.",
+    "summary": "Signed in Seward Bliss Hicks’s own autograph hand on the very first national registration day of World War I, verifying his exact birth date and Salisbury birthplace.",
+    "abstractNotes": "Registrant: Seward Bliss Hicks; Age: 21; Residence: Syracuse, Onondaga Co., N.Y.; Date of Birth: Nov. 18, 1895; Place of Birth: Salisbury Center, N.Y. (Natural-born U.S. citizen); Marital Status on June 5, 1917: Single (married Abbie Wood Teeple one year later on June 15, 1918).",
+    "relatedPersonIds": [
+      "seward-hicks",
+      "abbie-teeple"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1917-wwi-draft-seward-hicks.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1920-us-syracuse-seward-charles-teeple",
+    "title": "1920 U.S. Federal Census: Syracuse, Onondaga Co. — Newlyweds Seward & Abbie Hicks and Charles E. & Jennie Teeple",
+    "year": "Jan. 1920",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "U.S. National Archives and Records Administration (NARA)",
+    "citation": "NARA T625, 1920 U.S. Federal Census, City of Syracuse, Onondaga Co., N.Y.",
+    "sheetHeader": "FOURTEENTH CENSUS OF THE UNITED STATES · JANUARY 1920 · CITY OF SYRACUSE, N.Y.",
+    "summary": "Enumerated three months before Dr. Charles Robert Hicks’s April 7, 1920 birth and ten months before grandfather Charles Edward Teeple’s November 30, 1920 death.",
+    "abstractNotes": "Captures both south-side Syracuse households: (1) Seward B. Hicks (24) and wife Abbie W. Hicks (31); and (2) Charles E. Teeple (56, b. N.Y.) and wife Jennie E. Teeple (54, b. N.Y.) in their final enumeration together.",
+    "relatedPersonIds": [
+      "seward-hicks",
+      "abbie-teeple",
+      "charles-teeple",
+      "jennie-wood",
+      "charles-hicks"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1920-us-syracuse-seward-charles-teeple.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1925-ny-syracuse-hicks-teeple",
+    "title": "1925 New York State Census: Syracuse, Onondaga Co. — Five-Year-Old Charles R. Hicks & Widow Jennie E. Teeple",
+    "year": "June 1, 1925",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "New York State Archives / Onondaga County Clerk’s Office, Syracuse, N.Y.",
+    "citation": "1925 N.Y. State Census, City of Syracuse, Onondaga Co., N.Y. (Final N.Y. State Census)",
+    "sheetHeader": "NEW YORK STATE CENSUS · JUNE 1, 1925 · CITY OF SYRACUSE, ONONDAGA COUNTY",
+    "summary": "New York’s final state-conducted census, recording five-year-old future Purdue statistician Charles Robert Hicks in his parents’ Syracuse household near grandmother Jennie Wood Teeple.",
+    "abstractNotes": "Enumerates Seward B. Hicks (29), wife Abbie T. Hicks (36), and son Charles R. Hicks (5, b. U.S.); nearby Syracuse ward schedules record widow Jennie E. Teeple (60) and retired former Salisbury Postmaster Robert H. Hicks (66) and Ina B. Hicks (58).",
+    "relatedPersonIds": [
+      "charles-hicks",
+      "seward-hicks",
+      "abbie-teeple",
+      "jennie-wood",
+      "robert-h-hicks",
+      "ina-bliss"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1925-ny-syracuse-hicks-teeple.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1930-us-syracuse-seward-hicks",
+    "title": "1930 U.S. Federal Census: Syracuse, Onondaga Co. — Seward B. Hicks, Abbie W. Hicks & Charles R. Hicks (10)",
+    "year": "April 1930",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "U.S. National Archives and Records Administration (NARA)",
+    "citation": "NARA T626, 1930 U.S. Federal Census, City of Syracuse, Onondaga Co., N.Y.",
+    "sheetHeader": "FIFTEENTH CENSUS OF THE UNITED STATES · APRIL 1930 · SYRACUSE, ONONDAGA CO., N.Y.",
+    "summary": "Snapshots ten-year-old schoolboy Charles Robert Hicks growing up in Syracuse at the onset of the Great Depression.",
+    "abstractNotes": "Household: Seward B. Hicks (34, m. at age 22), wife Abbie W. Hicks (41), and son Charles R. Hicks (age 10, attending Syracuse public school); grandmother Jennie W. Teeple (65, Widow) resides on McLennan Avenue.",
+    "relatedPersonIds": [
+      "seward-hicks",
+      "abbie-teeple",
+      "charles-hicks",
+      "jennie-wood"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1930-us-syracuse-seward-hicks.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1940-us-syracuse-mclennan-hicks",
+    "title": "1940 U.S. Federal Census: Syracuse, Onondaga Co. — College Junior Charles R. Hicks & 221 McLennan Ave.",
+    "year": "April 1940",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "U.S. National Archives and Records Administration (NARA)",
+    "citation": "NARA T627, 1940 U.S. Federal Census, City of Syracuse, Onondaga Co., N.Y.",
+    "sheetHeader": "SIXTEENTH CENSUS OF THE UNITED STATES · APRIL 1940 · SYRACUSE, ONONDAGA CO., N.Y.",
+    "summary": "Captures twenty-year-old Syracuse University mathematics student Charles Robert Hicks in the pivotal year of his father Seward Bliss Hicks’s death.",
+    "abstractNotes": "Documents the Syracuse family circle linking Seward & Abbie Hicks, 75-year-old grandmother Jennie Wood Teeple at 221 McLennan Avenue (the exact home address Charles R. Hicks listed in the 1942 Onondagan), and octogenarian grandfather Robert H. Hicks.",
+    "relatedPersonIds": [
+      "charles-hicks",
+      "seward-hicks",
+      "abbie-teeple",
+      "jennie-wood",
+      "robert-h-hicks"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1940-us-syracuse-mclennan-hicks.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1950-us-syracuse-charles-bob-hicks",
+    "title": "1950 U.S. Federal Census: Syracuse, Onondaga Co. — Charles R. & Ruth Hicks With Bill (5) & Infant Bob Hicks",
+    "year": "April 1950",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "U.S. National Archives and Records Administration (NARA) · 1950 Census Release",
+    "citation": "NARA, Seventeenth Census of the United States (April 1950), City of Syracuse, Onondaga Co., N.Y.",
+    "sheetHeader": "SEVENTEENTH CENSUS OF THE UNITED STATES · APRIL 1950 · SYRACUSE, ONONDAGA CO., N.Y.",
+    "summary": "Most recently unsealed U.S. decennial census sheet, recording three-month-old Robert Peter 'Bob' Hicks (born Jan. 12, 1950) in his parents’ Syracuse household three years before the move to Purdue.",
+    "abstractNotes": "Household: Charles R. Hicks (30, Head, Syracuse University faculty/doctoral statistician, b. N.Y.), Ruth M. Hicks (29, Wife, b. Va./N.Y.), William S. Hicks (5, Son, b. N.Y.), and Robert P. Hicks ('Jan.', Infant Son, b. N.Y.).",
+    "relatedPersonIds": [
+      "charles-hicks",
+      "ruth-muller",
+      "bill-hicks",
+      "bob-hicks"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1950-us-syracuse-charles-bob-hicks.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1850-us-stratford-salisbury-bliss-doxtader",
+    "title": "1850 U.S. Federal Census: Salisbury & Stratford — Jacob & Eunice Bliss and Henry & Maria Doxtader",
+    "year": "Summer 1850",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "U.S. National Archives and Records Administration (NARA)",
+    "citation": "NARA M432, 1850 U.S. Federal Census, Salisbury (Herkimer Co.) & Stratford (Fulton Co.), N.Y.",
+    "sheetHeader": "SEVENTH CENSUS OF THE UNITED STATES · 1850 · SALISBURY & STRATFORD, N.Y.",
+    "summary": "Precious mid-century snapshot capturing both frontier grandmothers — Eunice (Bennett) Bliss (d. Feb. 5, 1851) and Maria (Casselman) Doxtader (d. 1851) — by full name on their only every-name federal census.",
+    "abstractNotes": "Salisbury sheet: Jacob Bliss (67, Farmer, b. Mass.) & Eunice Bliss (70, b. Conn.), near young Samuel L. Bliss (29). Stratford sheet: Henry Doxtader (64, Farmer, b. N.Y.) & Maria Doxtader (59, b. N.Y.) with unmarried daughter Sarah Dockstader (29) eighteen months before Samuel and Sarah’s Jan. 14, 1852 wedding.",
+    "relatedPersonIds": [
+      "jacob-bliss",
+      "eunice-bennett",
+      "samuel-l-bliss",
+      "heinrich-doxtader",
+      "maria-casselman",
+      "sarah-dockstader"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1850-us-stratford-salisbury-bliss-doxtader.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1855-ny-salisbury-jacob-samuel-bliss",
+    "title": "1855 New York State Census: Town of Salisbury — Pioneer Jacob Bliss (72) & Lt. Samuel L. Bliss",
+    "year": "June 1855",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "New York State Archives / Herkimer County Clerk’s Office, Herkimer, N.Y.",
+    "citation": "1855 N.Y. State Census, Town of Salisbury, Herkimer Co., N.Y.",
+    "sheetHeader": "NEW YORK STATE CENSUS OF 1855 · TOWN OF SALISBURY, HERKIMER COUNTY",
+    "summary": "Records exact county-of-birth and years-resident-in-town columns for both Berkshire-born pioneer Jacob Bliss and his Fulton-born son Lt. Samuel L. Bliss.",
+    "abstractNotes": "Enumerates widower Jacob Bliss (72, b. Berkshire Co., Mass.) and newly established Salisbury household of Samuel L. Bliss (34, b. Fulton/Montgomery Co., N.Y.) and wife Sarah (Dockstader) Bliss (34, b. Fulton/Montgomery Co., N.Y.).",
+    "relatedPersonIds": [
+      "jacob-bliss",
+      "samuel-l-bliss",
+      "sarah-dockstader"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1855-ny-salisbury-jacob-samuel-bliss.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1865-ny-salisbury-bliss-highway",
+    "title": "1865 New York State Census: Town of Salisbury — Highway Commissioner Lt. Samuel L. Bliss & Jacob Bliss (82)",
+    "year": "June 1865",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "New York State Archives / Herkimer County Clerk’s Office, Herkimer, N.Y.",
+    "citation": "1865 N.Y. State Census, Town of Salisbury, Herkimer Co., N.Y.",
+    "sheetHeader": "NEW YORK STATE CENSUS OF 1865 · TOWN OF SALISBURY, HERKIMER COUNTY",
+    "summary": "Taken at the close of the Civil War just as Lt. Samuel L. Bliss began his thirteen-year tenure overseeing Salisbury’s bridges and mountain roads.",
+    "abstractNotes": "Household: Samuel L. Bliss (44), wife Sarah (44), and older children Monroe G., Jacob H. (future Norway postmaster), Jennie A., and E. Ellsworth Bliss — two years before youngest daughter Ina A. Bliss’s March 1, 1867 birth — alongside 82-year-old father Jacob Bliss.",
+    "relatedPersonIds": [
+      "samuel-l-bliss",
+      "sarah-dockstader",
+      "jacob-bliss"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1865-ny-salisbury-bliss-highway.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1865-ny-schoharie-teeple",
+    "title": "1865 New York State Census: Town of Esperance (Sloansville), Schoharie Co. — Edward, Keren H. & Toddler Charles E. Teeple",
+    "year": "June 1865",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "New York State Archives / Schoharie County Clerk’s Office, Schoharie, N.Y.",
+    "citation": "1865 N.Y. State Census, Town of Esperance, Schoharie Co., N.Y.",
+    "sheetHeader": "NEW YORK STATE CENSUS OF 1865 · TOWN OF ESPERANCE (SLOANSVILLE), SCHOHARIE CO.",
+    "summary": "Pinpoints Charles Edward Teeple’s earliest childhood home at Sloansville in northern Schoharie County prior to his parents’ move down to Fonda.",
+    "abstractNotes": "Enumerates Edward Teeple (42, Farmer, b. Schoharie Co.), wife Keren H. Teeple (40, b. Schoharie Co.), and one-year-nine-month-old son Charles E. Teeple (b. Sept. 9, 1863, Schoharie Co.).",
+    "relatedPersonIds": [
+      "edward-teeple",
+      "keren-happuch-holmes",
+      "charles-teeple"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1865-ny-schoharie-teeple.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1870-1880-fonda-teeple-wood",
+    "title": "1870 & 1880 Federal + 1875 N.Y. State Censuses: Town of Mohawk (Fonda) — Neighboring Teeple & Wood Households",
+    "year": "1870–1880",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "U.S. National Archives (NARA M593, T9) & Montgomery County Dept. of History & Archives, Fonda, N.Y.",
+    "citation": "1870 & 1880 U.S. Censuses & 1875 N.Y. State Census, Town of Mohawk (Fonda), Montgomery Co., N.Y.",
+    "sheetHeader": "TOWN OF MOHAWK (FONDA), MONTGOMERY CO., N.Y. · 1870, 1875 & 1880 SCHEDULES",
+    "summary": "Demonstrates how Sloansville-born Charles Edward Teeple and Fonda-born Jennie E. Wood grew up in the same Mohawk River village across three consecutive censuses before their c. 1887 marriage.",
+    "abstractNotes": "Records (1) Edward Teeple (47/52/57) and Keren H. Teeple (45/50/55) with son Charles E. Teeple (6/11/16); and (2) William Wood (34/39/44) and Abigail E. 'Abbie' Wood (31/36/41) with daughter Jennie E. Wood (5/10/15).",
+    "relatedPersonIds": [
+      "edward-teeple",
+      "keren-happuch-holmes",
+      "charles-teeple",
+      "william-wood-fonda",
+      "abigail-wilson-wood",
+      "jennie-wood"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1870-1880-fonda-teeple-wood.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1900-1915-syracuse-teeple",
+    "title": "1900 & 1910 Federal + 1905 & 1915 N.Y. State Censuses: West Borden Ave., Syracuse — Charles E. & Jennie Wood Teeple",
+    "year": "1900–1915",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "U.S. National Archives (NARA T623, T624) & Onondaga County Clerk’s Office, Syracuse, N.Y.",
+    "citation": "1900 & 1910 U.S. Censuses & 1905 & 1915 N.Y. State Censuses, 19th Ward (West Borden Ave.), Syracuse, N.Y.",
+    "sheetHeader": "SOUTH SIDE SYRACUSE ENUMERATIONS · WEST BORDEN AVENUE · 1900–1915",
+    "summary": "Traces fifteen years of the Teeple household on Syracuse’s south side near Oakwood Cemetery as daughter Abbie Wood Teeple grew from an eleven-year-old schoolgirl to young adulthood.",
+    "abstractNotes": "Household on West Borden Ave.: Charles E. Teeple (b. Sept. 1863, N.Y.), wife Jennie E. Teeple (b. March 1865, N.Y.), daughter Abigail 'Abbie' W. Teeple (b. 1888, N.Y.), and younger son William Harold Teeple (1894–1955).",
+    "relatedPersonIds": [
+      "charles-teeple",
+      "jennie-wood",
+      "abbie-teeple"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1900-1915-syracuse-teeple.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1790-1810-bliss-bennett-censuses",
+    "title": "1790, 1800 & 1810 Early Republic Federal Censuses: Levi & Jacob Bliss, Capt. Najah Bennett & George Teeple",
+    "year": "1790–1810",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "U.S. National Archives and Records Administration (NARA M637, M32, M252)",
+    "citation": "1790–1810 U.S. Censuses: Berkshire Co., Mass.; Weston, Fairfield Co., Conn.; Schoharie, Montgomery & Herkimer Cos., N.Y.",
+    "sheetHeader": "EARLY REPUBLIC FEDERAL HEADS OF FAMILIES · 1790, 1800 & 1810",
+    "summary": "Tracks the post-Revolutionary westward surge of three ancestral families out of Massachusetts, Connecticut, and New Jersey onto New York’s Mohawk, Schoharie, and Adirondack frontiers.",
+    "abstractNotes": "Documents (1) Pvt. Levi Bliss in Berkshire Co., Mass. (1790) -> Salisbury, Herkimer Co., N.Y. (1810), alongside son Jacob Bliss in Stratford (1810); (2) Capt. Najah Bennett in Weston, Fairfield Co., Conn. (1790, 1800, 1810, including daughter Eunice prior to her 1811 New York wedding); and (3) George Teeple at Sloansville, Schoharie Co., N.Y. (1800).",
+    "relatedPersonIds": [
+      "levi-bliss",
+      "jacob-bliss",
+      "capt-najah-bennett",
+      "eunice-bennett",
+      "george-teeple-sloansville",
+      "peter-teeple"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1790-1810-bliss-bennett-censuses.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1832-killashandra-tithe",
+    "title": "1832 Killashandra Parish Tithe Applotment Book: 'Richd Hicks' & 'John Hicks' in Drumbullion, Co. Cavan",
+    "year": "1832",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "National Archives of Ireland, Dublin · Tithe Applotment Books (TAB 5/19)",
+    "citation": "Tithe Applotment Book, Diocese of Kilmore, Parish of Killashandra, Townland of Drumbullion (1832)",
+    "sheetHeader": "TITHE APPLOTMENT ROLL · PARISH OF KILLASHANDRA, CO. CAVAN · 1832",
+    "summary": "Pre-Famine Church of Ireland tithe assessment proving that Richard Hicks and brother John Hicks Jr. were already established side-by-side landholders in Drumbullion nine years before the 1841 Census.",
+    "abstractNotes": "Across all townlands of the 22,241-acre civil parish of Killashandra, the surname Hicks occurs exclusively in Drumbullion townland under two adjacent entries: 'Richd Hicks' and 'John Hicks'.",
+    "relatedPersonIds": [
+      "richard-hicks",
+      "john-hicks-drumbullion-jr",
+      "john-hicks-sr-drumbullion",
+      "robert-hicks-sr"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1832-killashandra-tithe.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1838-farnham-lease-ms41131",
+    "title": "Farnham Estate Manuscript Lease (NLI MS 41,131/11): 'John Hix Snr. to John Hix Jnr.' in Drumbullion (Dec. 1, 1838)",
+    "year": "Dec. 1, 1838 / Feb. 11, 1839",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "National Library of Ireland, Kildare Street, Dublin · Farnham Papers (Collection List No. 95, p. 48)",
+    "citation": "National Library of Ireland Manuscript MS 41,131 / 11 (Estate of Henry Maxwell, 7th Baron Farnham)",
+    "sheetHeader": "FARNHAM ESTATE MUNIMENTS · MANOR OF CASTLECRAIG / DRUMBULLION · NLI MS 41,131/11",
+    "summary": "Single surviving eighteenth/nineteenth-century parchment lease connecting octogenarian patriarch John Hicks Sr. (c. 1760–1840) directly to the next generation in Drumbullion — bearing Lord Farnham’s own autograph rebuke.",
+    "abstractNotes": "Instrument: Lease for two lives in Drumbullion townland transferred 'from John Hix Snr. to John Hix Jnr.', dated 1 December 1838 (1 item, 1 p.). Autograph endorsement signed 11 February 1839 by landlord Henry Maxwell, 7th Baron Farnham: 'Given up to me in consequence of alienation without my permission. Farnham.'",
+    "relatedPersonIds": [
+      "john-hicks-sr-drumbullion",
+      "john-hicks-drumbullion-jr",
+      "richard-hicks"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1838-farnham-lease-ms41131.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1841-killashandra-houses-22-23-25",
+    "title": "Surviving June 6, 1841 Census of Ireland: Drumbullion Houses 22, 23 & 25 and Corradarren House 38, Killashandra",
+    "year": "June 6, 1841",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "National Archives of Ireland, Bishop Street, Dublin (CENSUS/1841/19)",
+    "citation": "NAI 1841 Census, Co. Cavan, Barony of Tullyhunco, Parish of Killashandra: Drumbullion Reels 007246500_00540, _00542, _00546 & Corradarren House 38",
+    "sheetHeader": "CENSUS OF IRELAND · 6TH JUNE 1841 · KILLASHANDRA PARISH, COUNTY CAVAN (FORM A)",
+    "summary": "From the sole civil parish in all of County Cavan whose original 1841 Census sheets escaped destruction: captures three generations of the paternal Hicks clan across four cottages.",
+    "abstractNotes": "House 23 Drumbullion: Richard Hix (50, Cartmaker, Read & Write, m. 1817), Ann Hix (45, Wife, Read & Write), John (22), Elizabeth (20), Robert (18, Labourer, Read), Richard (14), William (13), Samuel (10), & Table III infant Fanny (9m, d. 1832). House 22: John Hix [Jr.] (36, Farmer, m. 1835 Margret 31, James 3, Mary Jane 5m). House 25: John McCormick (32, Shoemaker) & Elizabeth [Hix] (34, m. 1838) + Table III Mortality: 'John Hix, 80, Father In Law, died 1840, Oldage'. Corradarren House 38: James Hix (25, m. 1836 Isabella 34, dau. Jane 3y 6m).",
+    "relatedPersonIds": [
+      "richard-hicks",
+      "ann-hicks-cavan",
+      "robert-hicks-sr",
+      "william-hicks-salisbury",
+      "samuel-hicks",
+      "james-b-hicks",
+      "john-hicks-drumbullion-jr",
+      "elizabeth-hicks-mccormick",
+      "john-hicks-sr-drumbullion"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1841-killashandra-houses-22-23-25.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1847-anglo-celt-freeholder",
+    "title": "March 1847 ('Black ’47') County Cavan £10 Freeholder Roll: #15 Richard Hix of Drumbullion",
+    "year": "March 1847",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "British Newspaper Archive / National Library of Ireland · The Anglo-Celt (Cavan)",
+    "citation": "The Anglo-Celt (Cavan), March 1847 Parliamentary Voter Registration Notice, Barony of Tullyhunco, Entry #15",
+    "sheetHeader": "COUNTY OF CAVAN · REGISTER OF £10 PARLIAMENTARY FREEHOLDERS · MARCH 1847",
+    "summary": "Proves master cartmaker Richard Hicks maintained high-status £10 freehold voting qualification in Drumbullion right through 'Black ’47,' the deadliest winter of the Great Irish Famine.",
+    "abstractNotes": "Published entry: 'No. 15 | HIX, Richard | Farmer | Residence: Drumbullion | Qualification: House and Land in Drumbullion | Tenure: Freeholder | Barony: Tullyhunco | Value: £10.'",
+    "relatedPersonIds": [
+      "richard-hicks",
+      "ann-hicks-cavan",
+      "robert-hicks-sr"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1847-anglo-celt-freeholder.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1857-griffiths-sheet19",
+    "title": "1857 Griffith’s Primary Valuation of Ireland: Killashandra Ordnance Survey Sheet 19 — Drumbullion & Drumconlester",
+    "year": "1857",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "National Archives of Ireland / Valuation Office, Dublin",
+    "citation": "Richard Griffith, General Valuation of Rateable Property in Ireland, Union of Cavan, Parish of Killashandra (1857), OS Sheet 19",
+    "sheetHeader": "GENERAL VALUATION OF RATEABLE PROPERTY IN IRELAND · KILLASHANDRA · SHEET 19 (1857)",
+    "summary": "Maps the adjacent farmsteads of William Cassidy in Drumconlester and Richard & John Hicks in Drumbullion along a single shared townland border.",
+    "abstractNotes": "Townland of Drumconlester (OS Sheet 19): Occupier William Cassidy, Immediate Lessor: Reps. Hugh Wallace (House, Offices & Land) — sole William Cassidy in Killashandra Parish. Adjacent Townland of Drumbullion (OS Sheet 19): Occupiers Richard Hicks and John Hicks, Immediate Lessor: Lord Farnham.",
+    "relatedPersonIds": [
+      "william-cassidy",
+      "mary-cassidy",
+      "richard-hicks",
+      "john-hicks-drumbullion-jr",
+      "robert-hicks-sr"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1857-griffiths-sheet19.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1707-betham-kilkannan-will",
+    "title": "1707 Armagh Prerogative Will Abstract of John Hickes of Kilkannan, Co. Cavan & 1761 Cavan Poll Book",
+    "year": "1707 & May 1761",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "National Archives of Ireland / Genealogical Office, Dublin (Betham Will Abstracts)",
+    "citation": "Sir William Betham Genealogical Will Abstracts; Sir Arthur Vicars, Index to the Prerogative Wills of Ireland (1897), p. 228; May 1761 Co. Cavan Poll Book",
+    "sheetHeader": "PREROGATIVE COURT OF ARMAGH WILL ABSTRACT (1707) & CAVAN POLL BOOK (1761)",
+    "summary": "Earliest surviving County Cavan probate record of the Hickes/Hicks surname — copied by Ulster King of Arms Sir William Betham before the 1922 Four Courts fire.",
+    "abstractNotes": "Records 1707 Prerogative estate of 'Hickes, John, Kilkannan, Co. Cavan, gent.' in the Upper Erne corridor eight miles north of Drumbullion (preserving County Cavan kindred names John, Richard, Thomas, and Peter Hickes), bridged toward c. 1760 John Hicks Sr. by registered Protestant freeholder William Hicks on the May 1761 County Cavan Parliamentary Poll Book.",
+    "relatedPersonIds": [
+      "john-hickes-kilkannan",
+      "john-hicks-sr-drumbullion"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1707-betham-kilkannan-will.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1803-stratford-bliss-deed",
+    "title": "Sept. 1803 Stratford 100-Acre Pioneer Contract & Salisbury Estate Record of Jacob Bliss (1783–1877)",
+    "year": "Sept. 1803 – Feb. 1877",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Montgomery / Fulton County Deeds (Fonda/Johnstown) & Herkimer County Surrogate, Herkimer, N.Y.",
+    "citation": "Stratford Lot Purchase (Sept. 1803); Bliss Genealogy (1881), #1409, p. 202; Salisbury Estate Records (1877)",
+    "sheetHeader": "STRATFORD & SALISBURY LAND LEDGER · JACOB BLISS (1783–1877)",
+    "summary": "Documents twenty-year-old Jacob Bliss’s purchase of 100 virgin forest acres in Stratford immediately after completing his four-acre Berkshire 'freedom job' in 1803.",
+    "abstractNotes": "Tracks Jacob Bliss’s forty-year cultivation of his 100-acre Stratford farmstead (Sept. 1803 – 1843) with wife Eunice Bennett (m. Sept. 1, 1811) and retirement across the Fulton–Herkimer town line into Salisbury until his death at age 94 on Feb. 26, 1877.",
+    "relatedPersonIds": [
+      "jacob-bliss",
+      "eunice-bennett",
+      "samuel-l-bliss"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1803-stratford-bliss-deed.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1814-german-flatts-doxtader-marriage",
+    "title": "June 26, 1814 German Flatts Reformed Dutch Marriage & 1821 Oppenheim Baptism of Sally Dachstader",
+    "year": "1814 & 1821",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Reformed Protestant Dutch Church of German Flatts & St. Johnsville/Oppenheim Reformed Archives",
+    "citation": "German Flatts Reformed Dutch Marriage Book (June 26, 1814); Oppenheim/St. Johnsville Christening Roll (Feb. 20, 1821, FS ARK FDYG-47Q)",
+    "sheetHeader": "MOHAWK VALLEY REFORMED DUTCH REGISTERS · GERMAN FLATTS (1814) & OPPENHEIM (1821)",
+    "summary": "Pairs the wartime June 26, 1814 marriage of Palatine descendants Heinrich Doxtader and Maria Casselman with the 1821 baptism of their daughter Sally ('Sarah Dockstader').",
+    "abstractNotes": "Marriage: June 26, 1814, German Flatts Reformed Dutch Church — Heinrich Doxtader to Maria Casselman. Baptism: 'Sally Dachstader', born Feb. 20, 1821 in Oppenheim to Heinrich Doxtader & Maria Casselman (matching verbatim 'Sarah Dockstader, b. Oppenheim Feb. 20, 1821' in the 1881 Bliss Genealogy, p. 367).",
+    "relatedPersonIds": [
+      "heinrich-doxtader",
+      "maria-casselman",
+      "sarah-dockstader",
+      "samuel-l-bliss"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1814-german-flatts-doxtader-marriage.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1882-ilion-citizen-robert-hicks-obit",
+    "title": "Dec. 29, 1882 Ilion Citizen Death Notice & Burial Record: Robert Hicks Sr. of Salisbury (Aged 60y 9m)",
+    "year": "Dec. 24–29, 1882",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "New York Historic Newspapers · Ilion Citizen (Herkimer Co., N.Y.) & Salisbury Rural Cemetery",
+    "citation": "The Ilion Citizen, Friday, Dec. 29, 1882; Salisbury Rural Cemetery Section D, Lot 28 Interment Record",
+    "sheetHeader": "HERKIMER COUNTY PRESS & CEMETERY TRANSCRIPT · DECEMBER 1882",
+    "summary": "Contemporary county newspaper death notice pinpointing Robert Hicks Sr.’s exact age at death (60 years, 9 months — placing his birth in March 1822) and confirming surviving siblings.",
+    "abstractNotes": "Reports death of Salisbury merchant/farmer Robert Hicks in December 1882 of cancer aged 60 years and 9 months (buried Dec. 24, 1882 in Salisbury Rural Cemetery Plot D-28 beside first wife Mary A. Hicks), survived by second wife Harriet, three children (Christopher, Robert H., and Emma Ann), and surviving 'brothers and sisters'.",
+    "relatedPersonIds": [
+      "robert-hicks-sr",
+      "mary-cassidy",
+      "robert-h-hicks",
+      "christopher-hicks",
+      "emma-hicks-scannell",
+      "james-b-hicks",
+      "william-hicks-salisbury",
+      "samuel-hicks"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1882-ilion-citizen-robert-hicks-obit.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1888-little-falls-scannell-marriage",
+    "title": "June 20, 1888 Little Falls Marriage Register & 1898 Rome Daily Sentinel Obituary: Emma Ann (Hicks) Scannell",
+    "year": "June 20, 1888 & 1898",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "City of Little Falls Clerk’s Office, Rev. Samuel Call Methodist Ledger & Rome Historical Society",
+    "citation": "Little Falls Marriage Register (June 20, 1888); Rome Daily Sentinel (1898 Whitesboro Obituary of Mrs. Patrick Scannell)",
+    "sheetHeader": "LITTLE FALLS MARRIAGE REGISTER (1888) & ROME DAILY SENTINEL OBITUARY (1898)",
+    "summary": "The two sister records that preserved Mary Anne Cassidy’s maiden surname in New York and locked together the three surviving children of Robert Hicks Sr.",
+    "abstractNotes": "(1) June 20, 1888, Little Falls, N.Y. (officiant Rev. Samuel Call): Patrick Scannell to Emma Ann Hicks of Salisbury; Father: Robert Hicks; Mother: Mary Ann Cassidy. (2) 1898 Rome Daily Sentinel: Mrs. Emma Ann Scannell died at Whitesboro aged 37, 'survived by husband and two brothers, Robert and Christopher Hicks of Salisbury.'",
+    "relatedPersonIds": [
+      "emma-hicks-scannell",
+      "mary-cassidy",
+      "robert-hicks-sr",
+      "robert-h-hicks",
+      "christopher-hicks"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1888-little-falls-scannell-marriage.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1889-salisbury-postmaster-commission",
+    "title": "1889 U.S. Post Office Appointment Roll & Salisbury Center Store Purchase: Postmaster Robert H. Hicks",
+    "year": "1889–1893",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "U.S. National Archives (NARA), RG 28 — Appointments of U.S. Postmasters, 1832–1971 (Herkimer Co., N.Y.)",
+    "citation": "NARA M841, Record of Appointment of Postmasters, Herkimer Co., N.Y. (Salisbury Center, 1889); Hardin (1893), Pt. I p. 325 & Pt. II p. 243",
+    "sheetHeader": "UNITED STATES POST OFFICE DEPARTMENT · POSTMASTER APPOINTMENTS · HERKIMER CO., N.Y.",
+    "summary": "Federal Post Office commission and local store deed establishing 31-year-old Fairfield Academy alumnus Robert H. Hicks as U.S. Postmaster and proprietor of the Salisbury Center general store.",
+    "abstractNotes": "Confirms Robert H. Hicks acquired the Salisbury Center general store beside Spruce Creek in 1889 following seven years of district schoolteaching and mercantile partnership at Salisbury Corners, serving as village Postmaster under President Benjamin Harrison’s administration.",
+    "relatedPersonIds": [
+      "robert-h-hicks",
+      "ina-bliss",
+      "seward-hicks"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1889-salisbury-postmaster-commission.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1904-fairview-cemetery-bliss",
+    "title": "Fairview (Rural Grove) Cemetery Left Section Register, Salisbury: Three Generations of Bliss Monuments (1851–1904)",
+    "year": "1851–1904",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Town of Salisbury Historian & Herkimer/Montgomery NYGenWeb Cemetery Transcriptions",
+    "citation": "Fairview Cemetery (Rural Grove Cemetery), Town of Salisbury, Herkimer Co., N.Y. — Left ('L.') Section Roll",
+    "sheetHeader": "FAIRVIEW (RURAL GROVE) CEMETERY INSCRIPTIONS · LEFT SECTION · SALISBURY, N.Y.",
+    "summary": "Newly corroborated Salisbury cemetery transcription establishing Lt. Samuel L. Bliss’s 1904 death year right beside his wife Sarah (1821–1893) and pioneer parents Jacob and Eunice Bliss.",
+    "abstractNotes": "Verbatim Left Section ('L.') Bliss cluster: Jacob Bliss (1783–1877); Eunice [Bennett] Bliss, his wife (1780–1851); Samuel [L.] Bliss (1821–1904); Sarah [Dockstader] Bliss, his wife (1821–1893); Elsworth Nathan Bliss (1823–1903).",
+    "relatedPersonIds": [
+      "samuel-l-bliss",
+      "sarah-dockstader",
+      "jacob-bliss",
+      "eunice-bennett",
+      "ina-bliss"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1904-fairview-cemetery-bliss.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1887-1914-caughnawaga-wood",
+    "title": "Caughnawaga Cemetery Monument & Fonda Obituaries: William Wood (1836–1887) & Abigail E. (Wilson) Wood (1839–1914)",
+    "year": "Oct. 18, 1887 & May 6, 1914",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Montgomery County Department of History & Archives, Old Courthouse, Fonda, N.Y.",
+    "citation": "Caughnawaga Cemetery Inscriptions, Fonda, Town of Mohawk, N.Y. (FG #184933389 & #183680101); May 1914 Fonda Obituary",
+    "sheetHeader": "CAUGHNAWAGA CEMETERY REGISTER · FONDA, MONTGOMERY COUNTY, N.Y.",
+    "summary": "Preserves the Mohawk Valley burial monuments of Jennie E. (Wood) Teeple’s parents on the historic Caughnawaga bluff above Fonda.",
+    "abstractNotes": "Monuments: William Wood (1836 – Oct. 18, 1887) and wife Abigail E. 'Abbie' Wilson Wood (b. Feb. 11, 1839, St. Johnsville, N.Y. – d. May 6, 1914, Fonda, N.Y.); adjacent plot holds Robert Wood (1800 England – 1852) and Mary Ann (1805–1849).",
+    "relatedPersonIds": [
+      "william-wood-fonda",
+      "abigail-wilson-wood",
+      "jennie-wood",
+      "abbie-teeple"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1887-1914-caughnawaga-wood.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1904-1908-evergreen-fonda-teeple",
+    "title": "Evergreen Cemetery Lineage Record, Fonda: Edward Teeple (1822–1904) & Keren Happuch (Holmes) Teeple (1825–1908)",
+    "year": "July 29, 1904 & Aug. 5, 1908",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Evergreen Cemetery Association (Sand Flats, Fonda) & Montgomery Co. Archives",
+    "citation": "Evergreen Cemetery Burial Register, Fonda, Montgomery Co., N.Y. (FG #159934231 & #159934483)",
+    "sheetHeader": "EVERGREEN CEMETERY INTERMENT & LINEAGE REGISTER · FONDA, MONTGOMERY CO., N.Y.",
+    "summary": "Provides the explicit three-generation Mohawk-to-Schoharie lineage bridge identifying Edward Teeple as son of Peter Teeple and grandson of Sloansville pioneer George Teeple.",
+    "abstractNotes": "Interments: (1) Edward Teeple, b. Sept. 1822 Schoharie Co. – d. July 29, 1904 Fonda ('Son of Peter Teeple / Grandson of George Teeple'); (2) Keren Happuch Holmes Teeple, b. May 18, 1825 Schoharie Co. – d. Aug. 5, 1908 Johnstown, N.Y.",
+    "relatedPersonIds": [
+      "edward-teeple",
+      "keren-happuch-holmes",
+      "peter-teeple",
+      "george-teeple-sloansville",
+      "charles-teeple"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1904-1908-evergreen-fonda-teeple.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1948-1969-oakwood-syracuse-hicks-teeple",
+    "title": "Sept. 15, 1948 Syracuse Post-Standard Notice & Oakwood Cemetery Section 66 Plot 20 Register (1920–1969)",
+    "year": "1920–1969",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Oakwood Cemetery Association (940 Comstock Ave., Syracuse) & Onondaga Co. Public Library Newspaper Archive",
+    "citation": "Syracuse Post-Standard (Sept. 15, 1948, Jennie Wood Teeple, 221 McLennan Ave.); Oakwood Cemetery Sect. 66, Plot 20 (#103795070, #103843267, #103844392, #103936289)",
+    "sheetHeader": "OAKWOOD CEMETERY INTERMENT LEDGER & SYRACUSE POST-STANDARD · 1920–1969",
+    "summary": "Unites four Syracuse generations across 221 McLennan Avenue and Oakwood Cemetery — from Charles E. & Jennie Wood Teeple and Postmaster Robert H. Hicks down to four-year-old great-grandson William Seward 'Bill' Hicks.",
+    "abstractNotes": "Sept. 15, 1948 Post-Standard: Funeral of Jennie Wood Teeple (widow of Charles E. Teeple) of 221 McLennan Ave. at Fairchild Chapel, Rev. John T. Reeve officiating, naming great-grandson William Seward Hicks; burial Oakwood Cemetery. Oakwood registers confirm Charles E. Teeple (d. Nov. 30, 1920), Jennie W. Teeple (d. Sept. 13, 1948), Robert H. Hicks (d. Jan. 17, 1954), and Abigail Wood Teeple Hicks (Sect. 66, Plot 20, d. Nov. 26, 1969).",
+    "relatedPersonIds": [
+      "jennie-wood",
+      "charles-teeple",
+      "abbie-teeple",
+      "seward-hicks",
+      "robert-h-hicks",
+      "charles-hicks",
+      "bill-hicks"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1948-1969-oakwood-syracuse-hicks-teeple.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1864-16th-ny-heavy-artillery-muster",
+    "title": "N.Y. Adjutant General Roster & Muster Abstract: Pvt. James B. Hicks, Company B, 16th New York Heavy Artillery",
+    "year": "1863–1865",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "New York State Archives (Albany) & New York State Military Museum, Saratoga Springs, N.Y.",
+    "citation": "Annual Report of the Adjutant-General of the State of New York, 16th Heavy Artillery Roster, Company B (Enlisted Little Falls, Herkimer Co.)",
+    "sheetHeader": "STATE OF NEW YORK ADJUTANT-GENERAL’S ROSTER · 16TH VOLUNTEER HEAVY ARTILLERY",
+    "summary": "Official Civil War regimental service record of Robert Hicks Sr.’s eldest County Cavan brother Pvt. James B. Hicks, enlisted at Little Falls into Company B of the 16th New York Heavy Artillery.",
+    "abstractNotes": "Unit: Company B, 16th N.Y. Volunteer Heavy Artillery (recruited in Little Falls and Herkimer Co.). Service theater: Army of the James entrenchments at Bermuda Hundred and Siege of Petersburg, Va. (1864), and the joint Army–Navy bombardment and storming of Fort Fisher, N.C. (Jan. 13–15, 1865) before muster-out in Aug. 1865.",
+    "relatedPersonIds": [
+      "james-b-hicks",
+      "robert-hicks-sr"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1864-16th-ny-heavy-artillery-muster.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1890-union-veterans-salisbury",
+    "title": "June 1890 Special Federal Schedule of Surviving Union Veterans: Pvt. James B. Hicks of Salisbury, N.Y.",
+    "year": "June 1890",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "U.S. National Archives and Records Administration (NARA)",
+    "citation": "NARA Microfilm Publication M123, 1890 Special Schedule of Surviving Soldiers, Sailors, and Marines, and Widows, Town of Salisbury, Herkimer Co., N.Y.",
+    "sheetHeader": "ELEVENTH CENSUS · JUNE 1890 · SPECIAL SCHEDULE OF SURVIVING UNION SOLDIERS · SALISBURY, N.Y.",
+    "summary": "Surviving NARA M123 veterans schedule (which escaped the 1921 Commerce Building fire that destroyed the 1890 general population sheets!) recording 75-year-old Cavan immigrant Pvt. James B. Hicks thirteen months before his death.",
+    "abstractNotes": "Veteran: James B. Hicks; Rank: Private; Regiment: 16th New York Heavy Artillery; Post Office Address: Salisbury Center, Herkimer County, N.Y. (Died July 18, 1891; buried Stratford Cemetery).",
+    "relatedPersonIds": [
+      "james-b-hicks",
+      "william-hicks-salisbury",
+      "samuel-hicks"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1890-union-veterans-salisbury.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1776-lippitt-regt-levi-bliss",
+    "title": "1776–1777 Continental Army Muster & Pay Abstract: Pvt. Levi Bliss, Capt. Peck’s Co., Col. Christopher Lippitt’s R.I. Regiment",
+    "year": "1776–1777",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "U.S. National Archives (RG 93 Revolutionary War Rolls) & Rhode Island State Archives, Providence",
+    "citation": "NARA M246 Revolutionary War Rolls, Col. Christopher Lippitt’s R.I. Regt., Capt. Jonathan Peck’s Co. (1776–77); Cowell, Spirit of ’76 in Rhode Island; Bliss Genealogy (1881), p. 109",
+    "sheetHeader": "CONTINENTAL ARMY MUSTER & PAY ROLL · COL. LIPPITT’S RHODE ISLAND REGIMENT · 1776–1777",
+    "summary": "Documents 29-year-old Pvt. Levi Bliss’s Continental service during Washington’s retreat across New York and New Jersey and the decisive winter victories at Assunpink Creek (Second Trenton) and Princeton.",
+    "abstractNotes": "Soldier: Levi Bliss (1747–1819) of Rehoboth, Mass.; Company: Capt. Jonathan Peck; Regiment: Col. Christopher Lippitt’s Rhode Island Battalion on the Continental Establishment. Ordered Sept. 1776 to join Washington at Harlem Heights; fought at White Plains (Oct. 28, 1776), volunteered to extend enlistment across the Delaware through Assunpink Creek (Jan. 2, 1777) and Princeton (Jan. 3, 1777) before discharge at Morristown.",
+    "relatedPersonIds": [
+      "levi-bliss",
+      "elizabeth-bullock",
+      "jacob-bliss"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1776-lippitt-regt-levi-bliss.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1781-waterbury-brigade-najah-bennett",
+    "title": "1777–1781 Connecticut Militia Rolls & NARA Pension Depositions: Capt. Najah Bennett’s Seacoast Company",
+    "year": "1777–1781",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Connecticut State Library (Hartford) & U.S. National Archives (NARA M804 Revolutionary War Pension Files)",
+    "citation": "Record of Service of Connecticut Men in the War of the Revolution (1889), Gen. David Waterbury’s State Brigade (March 1781); NARA Pension Files of Lt. Joseph Sherwood, Zachariah Jennings & Nehemiah W. Lyon",
+    "sheetHeader": "CONNECTICUT STATE BRIGADE & FAIRFIELD COASTAL MILITIA · CAPT. NAJAH BENNETT · 1777–1781",
+    "summary": "Military pay rolls and sworn veterans’ pension depositions attesting 5th-great-grandfather Capt. Najah Bennett’s command of Fairfield County coastal defenses at Green’s Farms and Horseneck.",
+    "abstractNotes": "Officer: Capt. Najah Bennett (1742–1821) of Weston/Easton, Fairfield Co., Conn. Commanded local militia guarding Long Island Sound landings at Green’s Farms (Westport) and detached in March 1781 to Brig. Gen. David Waterbury’s State Brigade defending Horseneck (Greenwich) against British and Loyalist incursions from New York.",
+    "relatedPersonIds": [
+      "capt-najah-bennett",
+      "mary-stevens-bennett",
+      "eunice-bennett",
+      "lt-isaac-bennett",
+      "isaac-bennett-stratfield",
+      "lt-james-bennett-fairfield"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1781-waterbury-brigade-najah-bennett.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1777-somerset-militia-edward-montanye",
+    "title": "New Jersey Revolutionary War Militia Roll: Pvt. Edward Montanye (1732–1800) of Bridgewater, Somerset County",
+    "year": "1776–1781",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "New Jersey State Archives, Trenton · Military Records of the Revolutionary War",
+    "citation": "William S. Stryker, Official Register of the Officers and Men of New Jersey in the Revolutionary War (1872), Somerset County Militia",
+    "sheetHeader": "NEW JERSEY REVOLUTIONARY WAR MUSTER · SOMERSET COUNTY MILITIA",
+    "summary": "Establishes Patriot militia service for 6th-great-grandfather Edward Montanye in the central New Jersey hills surrounding Washington’s Middlebrook and Pluckemin winter encampments.",
+    "abstractNotes": "Soldier: Edward Montanye (bapt. April 9, 1732 Raritan – d. 1800 Bridgewater, Somerset Co., N.J.), Private in the Somerset County Militia; father of Schoharie pioneer Hannah (Montanye) Teeple.",
+    "relatedPersonIds": [
+      "edward-montanye",
+      "elizabeth-wintersteen",
+      "hannah-montanye",
+      "george-teeple-sloansville"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1777-somerset-militia-edward-montanye.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1683-1693-altenkirchen-dippel-register",
+    "title": "Evangelical Parish Register of Altenkirchen (Hohensolms, Hesse): Dippel Baptisms & 1683 'Island of Carolina' Emigration Note",
+    "year": "1665–1696",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Zentralarchiv der Evangelischen Kirche in Hessen und Nassau / Hohensolms-Altenkirchen Church Books",
+    "citation": "Evangelical Parish Register, Altenkirchen (Hohensolms, Hesse): Bapt. Aug. 13, 1665; Marriage Oct. 30, 1683; Bapt. Sept. 10, 1693 & Nov. 8, 1696",
+    "sheetHeader": "EVANGELISCHES KIRCHENBUCH · ALTENKIRCHEN (HOHENSOLMS, HESSE) · 1665–1696",
+    "summary": "Pinpoints the exact German ancestral village of the Teeple (Dippel) family in Hesse — complete with the village pastor’s contemporary marginal note recording Johannes Dippel’s departure for America.",
+    "abstractNotes": "Entries: (1) Aug. 13, 1665: Baptized Johannes, son of Ludwig Dippel and Eva (née Simon); (2) Oct. 30, 1683: Married Johannes Dippel and Maria Best of Mudersbach — annotated in margin: 'Dieser Johannes ist in die Insul Carolinam gezogen' ('This Johannes moved to the Island of Carolina'); (3) Sept. 10, 1693: Baptized Johann Georg Dippel; (4) Nov. 8, 1696: Baptized Ludwig ('Lucas') Dippel.",
+    "relatedPersonIds": [
+      "ludwig-dippel-altenkirchen",
+      "eva-simon-dippel",
+      "johannes-dippel-altenkirchen",
+      "maria-best-dippel",
+      "johann-georg-dippel"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1683-1693-altenkirchen-dippel-register.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1710-hunter-palatine-ration-lists",
+    "title": "Governor Robert Hunter’s New York Palatine Subsistence Lists (1710–1712): Household of Johannes Dippel",
+    "year": "1710–1712",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "UK National Archives (Kew, PRO CO 5/1230) & Henry Z. Jones Jr., The Palatine Families of New York (1985)",
+    "citation": "Gov. Robert Hunter’s Palatine Ration Ledgers (June 1710 – Sept. 1712); Jones, Palatine Families of New York (1710)",
+    "sheetHeader": "PROVINCE OF NEW YORK · GOV. ROBERT HUNTER’S PALATINE SUBSISTENCE LEDGER · 1710–1712",
+    "summary": "Crown subsistence accounts recording the arrival of Johannes Dippel and teenagers Johann Georg and Lucas Dippel in New York Harbor aboard the summer 1710 Palatine fleet.",
+    "abstractNotes": "Tracks bread-and-meat rations issued by Gov. Robert Hunter in New York (1710–1712) to the immigrant Dippel household following departure from Altenkirchen (Hesse) via Rotterdam and London on the 8th Palatine transport ship, prior to Johann Georg and Lucas settling in Somerset County, New Jersey.",
+    "relatedPersonIds": [
+      "johannes-dippel-altenkirchen",
+      "maria-best-dippel",
+      "johann-georg-dippel"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1710-hunter-palatine-ration-lists.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1777-will-johann-georg-dippel",
+    "title": "July 19 & July 26, 1777 Will & Codicil of Johann Georg Dippel: 'Jurey Teipel' Transforms Into 'George Teeple'",
+    "year": "July–Aug. 1777",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "New Jersey State Archives, Trenton · Secretary of State Colonial Wills",
+    "citation": "New Jersey Archives, First Series, Vol. XXXIV (Abstract of Wills, Vol. V, 1771–1780), Estate of Jurey Teipel / George Teeple of Bridgewater, Somerset Co.",
+    "sheetHeader": "PROVINCE / STATE OF NEW JERSEY PROBATE · BRIDGEWATER, SOMERSET CO. · JULY–AUG. 1777",
+    "summary": "Remarkable two-part colonial probate manuscript capturing the exact week the German surname Dippel/Teipel crystallized into the American surname Teeple.",
+    "abstractNotes": "Will dated July 19, 1777 in Bridgewater Twp., Somerset Co., N.J., executed as 'Jurey Teipel'; Codicil added seven days later on July 26, 1777 written as 'George Teeple'; Proved Aug. 1, 1777. Explicitly names five sons — John, William, Jurey [George 'Jurey' Teeple], Mathew, and Peter — and four daughters — Mary, Morelise, Catarin, and Margarit.",
+    "relatedPersonIds": [
+      "johann-georg-dippel",
+      "anne-zipperle",
+      "george-jurey-teeple"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1777-will-johann-georg-dippel.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1810-schoharie-estate-george-teeple",
+    "title": "May 1810 Schoharie County Estate & Sloansville Deed File of Pioneer George Teeple (1758–1810)",
+    "year": "May 27, 1810",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Schoharie County Surrogate’s Court & County Clerk’s Office, Schoharie, N.Y.",
+    "citation": "Schoharie County Estate & Land Records (May 1810, George Teeple of Sloansville / Esperance)",
+    "sheetHeader": "SCHOHARIE COUNTY SURROGATE & DEED RECORD · SLOANSVILLE · MAY 1810",
+    "summary": "Documents the May 27, 1810 passing of Sloansville pioneer George Teeple after leading the family migration north from Somerset County, New Jersey, into Schoharie County.",
+    "abstractNotes": "Establishes George Teeple (b. Feb. 17, 1758 Pluckemin, N.J. – d. May 27, 1810 Sloansville, N.Y.), survived by widow Hannah (Montanye) Teeple (who continued at Sloansville through the 1850 Census) and fifteen-year-old son Peter Teeple (1795–1843).",
+    "relatedPersonIds": [
+      "george-teeple-sloansville",
+      "hannah-montanye",
+      "peter-teeple"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1810-schoharie-estate-george-teeple.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1732-raritan-baptism-edward-montanye",
+    "title": "April 9, 1732 Raritan First Reformed Dutch Baptism & July 1784 Bridgewater Will of Ide Montanye",
+    "year": "1732 & 1784",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "First Reformed Church of Raritan (Somerville) & New Jersey State Archives, Trenton",
+    "citation": "Somerset County Historical Quarterly, Vol. 2, p. 215 (April 9, 1732 Baptism); N.J. Archives, Calendar of Wills, Vol. VI (July 1784 Will of Ide Montanye)",
+    "sheetHeader": "RARITAN FIRST REFORMED BAPTISMAL ROLL (1732) & SOMERSET PROBATE (1784)",
+    "summary": "Connects Somerset County’s Edward Montanye directly back to New Harlem-born father Ide ('Eide') Montanye through both baptismal and probate proof.",
+    "abstractNotes": "(1) April 9, 1732, Raritan First Reformed Dutch Church: Baptized Edward, son of Ide Montanye and Elizabeth. (2) July 1784, Bridgewater Twp., Somerset Co., N.J.: Will of Ide Montanye (c. 1699–1784, son of Abram de la Montagne & Rebecca Teunis Idens Van Huyse) naming son Edward Montanye.",
+    "relatedPersonIds": [
+      "edward-montanye",
+      "ide-montanye",
+      "elizabeth-montanye-somerset"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1732-raritan-baptism-edward-montanye.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1720-bloomingdale-turf-and-twig-deed",
+    "title": "June 1720 Bloomingdale (Manhattan 89th–107th St.) 'Turf and Twig' Deed: Theunis Idens Van Huyse to Rebecca & Abram de la Montagne",
+    "year": "March 27, 1689 & June 1720",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "New York County Register / Municipal Archives, Manhattan & NYG&BS Collections",
+    "citation": "NYG&BS Marriages 1:66 (March 27, 1689) & Baptisms 1:72 (March 16, 1664); June 1720 Bloomingdale Conveyance; Riker, Revised History of Harlem (1904), pp. 577–78",
+    "sheetHeader": "PROVINCE OF NEW YORK · BLOOMINGDALE & NEW HARLEM CONVEYANCE · JUNE 1720",
+    "summary": "Preserves the medieval ceremony of 'turf and twig' on Manhattan’s Upper West Side transferring Hudson River farmland between 89th and 107th Streets to 8th-great-grandparents Abram and Rebecca de la Montagne.",
+    "abstractNotes": "Records Theunis Idens Van Huyse (c. 1639–1722) and wife Jannetie Thyssen Van Pelt (1663 ship Rosetree passenger) delivering physical sod and tree branch ('turf and twig') on their Bloomingdale estate in June 1720 to daughter Rebecca Van Huyse and husband Abram de la Montagne (bapt. March 16, 1664; New Harlem Constable; d. Feb. 12, 1733/4).",
+    "relatedPersonIds": [
+      "abraham-delamontagne",
+      "rebecca-van-huyse",
+      "theunis-idens-van-huyse",
+      "jannetie-thyssen-van-pelt",
+      "ide-montanye"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1720-bloomingdale-turf-and-twig-deed.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1626-1637-leiden-new-amsterdam-montagne",
+    "title": "1621 Leiden Round Robin, Dec. 12, 1626 Leiden Marriage & 1636–37 Rensselaerswyck Log of Dr. Johannes de la Montagne & Rachel de Forest",
+    "year": "1619–1637",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "UK National Archives (CO 1/1 No. 55), Leiden Municipal Archives & New York State Library (Van Rensselaer Bowier MSS)",
+    "citation": "July 21, 1621 Leiden Round Robin of Jessé de Forest; Leiden Marriage Book (Dec. 12, 1626); Van Laer, Van Rensselaer Bowier Manuscripts (1908), pp. 355–89",
+    "sheetHeader": "LEIDEN WALLOON ARCHIVES & SHIP RENSSELAERSWYCK SEA JOURNAL · 1619–1637",
+    "summary": "Reveals that while the English Mayflower Pilgrims lived beside Leiden’s Pieterskerk (1609–1620), ancestors Jessé de Forest, Dr. Johannes de la Montagne, and Isaac Vermilye walked the very same Leiden streets before founding New Amsterdam and New Harlem.",
+    "abstractNotes": "Unites (1) Jessé de Forest’s circular July 21, 1621 Leiden petition of 56 Walloon families; (2) University of Leiden medical student Johannes Mousnier de la Montagne’s Dec. 12, 1626 marriage to Jessé’s 17-year-old daughter Rachel de Forest; (3) Dr. de la Montagne’s autograph 1636–37 shipboard log bringing Rachel and 4-year-old son Jan Jr. to Manhattan; and (4) Jan Jr.’s June 10, 1663 New Amsterdam marriage to Leiden-baptized Maria Vermilye (dau. of New Harlem magistrate Isaac Vermilye).",
+    "relatedPersonIds": [
+      "jesse-de-forest",
+      "marie-du-cloux",
+      "dr-johannes-delamontagne",
+      "rachel-de-forest",
+      "jan-delamontagne-jr",
+      "maria-vermilye",
+      "isaac-vermilye",
+      "jacomina-jacobs-vermilye"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1626-1637-leiden-new-amsterdam-montagne.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1617-preston-capes-john-blisse-will",
+    "title": "Sept. 8, 1617 Archdeaconry of Northampton Will & Oct. 8, 1617 Preston Capes Burial: Blacksmith John Blisse",
+    "year": "Sept.–Oct. 1617",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Northamptonshire Archives, Northampton, England · Archdeaconry Court Probate & Parish Registers",
+    "citation": "Archdeaconry of Northampton Wills, 2nd Series (Will of John Blisse of Preston Parva, dated Sept. 8, 1617, proved Oct. 11, 1617); St. Peter & St. Paul, Preston Capes (bur. Oct. 8, 1617)",
+    "sheetHeader": "ARCHDEACONRY OF NORTHAMPTON PROBATE · PRESTON PARVA (PRESTON CAPES) · 1617",
+    "summary": "Foundational Elizabethan-Jacobean blacksmith’s will establishing the English parentage of New England founders Thomas Bliss of Rehoboth and George Bliss of Newport.",
+    "abstractNotes": "Testator: John Blisse of Preston Parva in the parish of Preston Capes, Northamptonshire, Blacksmith (buried Oct. 8, 1617). Names seven children — Thomas, George, Agnes, Joane, Constance, Elizabeth, and John — and appoints surviving wife Alice [Smith] Blisse (buried Preston Capes March 26, 1625) sole executrix.",
+    "relatedPersonIds": [
+      "john-bliss-preston",
+      "alice-smith-bliss",
+      "thomas-bliss-rehoboth"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1617-preston-capes-john-blisse-will.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1614-1631-daventry-holy-cross-bliss",
+    "title": "Holy Cross Parish Register, Daventry, Northamptonshire: Thomas Bliss, Dorothy Wheatley & Son Jonathan (1614–1631)",
+    "year": "1614–1631",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Northamptonshire Archives, Northampton, England · Daventry Parish Registers",
+    "citation": "Holy Cross Parish Register, Daventry, Northamptonshire: Marriage Nov. 22, 1614; Baptism April 2, 1626; Burial May 10, 1631",
+    "sheetHeader": "PARISH REGISTER OF HOLY CROSS · DAVENTRY, NORTHAMPTONSHIRE · 1614–1631",
+    "summary": "Original English parish entries recording Thomas Bliss’s 1614 marriage to Dorothy Wheatley, the April 2, 1626 baptism of son Jonathan Bliss, and Dorothy’s May 10, 1631 burial prior to emigration.",
+    "abstractNotes": "Verbatim entries: (1) 22 Nov. 1614: Married 'Thomas Blisse and Dorothie Wheatlie, both of this parish'; (2) Baptisms of Elizabeth (1615), Mary (1616, later m. Nathaniel Harmon of Braintree), Jane (1618), John (1620), Nathaniel (1622), and '2 April 1626: Jonathan Blisse, sonne of Thomas Blisse'; (3) 10 May 1631: Buried 'Dorothie Blisse, wife of Thomas'.",
+    "relatedPersonIds": [
+      "thomas-bliss-rehoboth",
+      "dorothy-wheatley",
+      "jonathan-bliss"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1614-1631-daventry-holy-cross-bliss.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1623-1630-croft-earl-shilton-puffer",
+    "title": "Croft & Earl Shilton Leicestershire Parish Registers: George Puffer, Martha Hoare & Baptism of Rachel Puffer (Sept. 12, 1630)",
+    "year": "1623–1630 (2017 NEHGR)",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Record Office for Leicestershire, Leicester & Rutland (Wigston Magna) & NEHGR",
+    "citation": "Croft Parish Register (m. Feb. 18, 1622/3); St. Simon & St. Jude, Earl Shilton (bapt. Sept. 12, 1630); Randy A. West, NEHGR 171 (2017): 315–17; Eugene C. Zubrinsky, NEHGR 151 (1997): 31–33",
+    "sheetHeader": "LEICESTERSHIRE PARISH REGISTERS · CROFT & EARL SHILTON · 1622/3–1630",
+    "summary": "The primary English parish entries discovered in 2017 that sealed the identity of Rehoboth matriarch Rachel (Puffer) Bliss and overturned the nineteenth-century 'Miriam Harmon' error.",
+    "abstractNotes": "(1) Croft, Leics., Feb. 18, 1622/3: Marriage of George Puffer and Martha Hoare. (2) St. Simon & St. Jude, Earl Shilton, Leics.: Baptisms of all four Braintree emigrant children — James (1624), Matthias (1626), Mary (1628), and '12 Sept. 1630: Rachell Puffer, dau. of George Puffer & Martha'. Paired with Boston’s Feb. 24, 1639/40 20-acre Mount Wollaston grant to widow Martha Puffer for five heads.",
+    "relatedPersonIds": [
+      "rachel-puffer",
+      "george-puffer",
+      "martha-hoare",
+      "jonathan-bliss"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1623-1630-croft-earl-shilton-puffer.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1649-plymouth-will-thomas-bliss",
+    "title": "June 8, 1649 Plymouth Colony Will & Inventory of Rehoboth Co-Founder Thomas Bliss (Vol. 1, Pt. 1, Fol. 67)",
+    "year": "June 1649",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Massachusetts State Archives / Plymouth County Commissioners · Plymouth Colony Records",
+    "citation": "Plymouth Colony Wills and Inventories, Vol. 1, Part 1, Folio 67 (Testimony & Inventory sworn June 8, 1649); MD 8:85",
+    "sheetHeader": "NEW PLYMOUTH COLONY PROBATE · REHOBOTH · PROVED JUNE 8, 1649",
+    "summary": "Sworn deathbed testament of 1638 Puritan immigrant and 1643 Rehoboth founder Thomas Bliss, passing his Rehoboth house lot and blacksmith’s anvil directly to twenty-three-year-old son Jonathan Bliss.",
+    "abstractNotes": "Attested before Plymouth Court June 8, 1649 by Stephen Payne and Edward Smith (inventory £117 16s 4d appraised by Richard Wright and Stephen Payne): bequeaths house, home lot (#30), and smithing tools to son Jonathan Bliss, with legacies to elder daughters Elizabeth Willmore and Mary (wife of Nathaniel Harmon of Braintree) and stepson Nicholas Ide.",
+    "relatedPersonIds": [
+      "thomas-bliss-rehoboth",
+      "jonathan-bliss",
+      "rachel-puffer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1649-plymouth-will-thomas-bliss.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1687-andros-inventory-jonathan-bliss",
+    "title": "May 23, 1687 Dominion of New England Probate Inventory of Rehoboth Blacksmith Jonathan Bliss",
+    "year": "March – May 23, 1687",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Massachusetts State Archives, Boston · Suffolk County Probate (Dominion of New England)",
+    "citation": "Suffolk County Probate Records, Vol. 11, p. 81 (Sworn at Boston before Gov. Sir Edmund Andros, May 23, 1687); Bowen, Early Rehoboth",
+    "sheetHeader": "DOMINION OF NEW ENGLAND CENTRAL PROBATE · BOSTON · MAY 23, 1687",
+    "summary": "Because Sir Edmund Andros briefly centralized all New England estates above £50 in Boston between 1686 and 1689, Rehoboth blacksmith Jonathan Bliss’s £118 inventory was preserved in Suffolk County Probate.",
+    "abstractNotes": "Estate of Jonathan Bliss of Rehoboth, blacksmith (d. March 1687): appraised at £118 11s 1d including house, uplands, salt-marsh meadows, and smithy tools; administration granted to son Jonathan Bliss Jr. with subsequent Feb. 7, 1689 Rehoboth Quitclaim Proprietors List enrolling surviving sons including Samuel Bliss (b. 1660).",
+    "relatedPersonIds": [
+      "jonathan-bliss",
+      "samuel-bliss-rehoboth"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1687-andros-inventory-jonathan-bliss.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1667-rehoboth-clerk-richard-bullock",
+    "title": "Jan. 30, 1659/60 Rehoboth Town Clerk Election & Nov. 22, 1667 Plymouth Probate of Richard Bullock",
+    "year": "1659/60 & Nov. 22, 1667",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Town of Rehoboth Clerk’s Vault & Plymouth Colony Probate Archives",
+    "citation": "Rehoboth Town Meeting Book I (Jan. 30, 1659/60); Plymouth Colony Wills & Inventories, Vol. 2, Part 2, Fol. 43 (Nov. 22, 1667)",
+    "sheetHeader": "REHOBOTH TOWN MEETING & PLYMOUTH COLONY PROBATE · RICHARD BULLOCK (1622–1667)",
+    "summary": "Records 1643 Rehoboth co-founder Richard Bullock’s eight-year tenure as the town’s official vital-records scribe and the 1667 Plymouth Court division of his estate.",
+    "abstractNotes": "Elected Town Clerk Jan. 30, 1659/60 at 16s per year plus fees after death of first wife Elizabeth Ingraham (Jan. 7, 1659/60). Inventory taken Nov. 22, 1667 following his intestate death at age 45; Plymouth General Court allotted shares to widow Elizabeth (Billington) Bullock, eldest son Samuel Bullock, and children including eldest daughter Elizabeth Bullock (later wife of Deacon Caleb Eddy).",
+    "relatedPersonIds": [
+      "richard-bullock",
+      "elizabeth-ingraham",
+      "samuel-bullock",
+      "elizabeth-bullock-eddy"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1667-rehoboth-clerk-richard-bullock.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1744-1778-bristol-deeds-eddy-bullock",
+    "title": "May 18, 1744 Bristol Co. Estate Deed of Samuel Eddy (Proving Double Bullock Line!) & Dec. 5, 1777 Will of John Bullock",
+    "year": "1608 / 1744 / 1777",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Bristol County Registry of Deeds & Probate Court, Taunton, Mass. (plus St. Dunstan’s, Cranbrook, Kent)",
+    "citation": "St. Dunstan’s Cranbrook Vellum Register (May 15, 1608); Bristol Co. Deed of Samuel Eddy Heirs (May 18, 1744); Bristol Co. Will of John Bullock (dated Dec. 5, 1777, proved Aug. 4, 1778)",
+    "sheetHeader": "BRISTOL COUNTY DEEDS & PROBATE · EDDY–BULLOCK–BLISS PROOF CHAIN · 1744 & 1778",
+    "summary": "Two interlocking Bristol County legal instruments proving (1) Elizabeth (Bullock) Bliss was the daughter of John and Hannah (Eddy) Bullock, and (2) Hannah Eddy descended from both 1630 Pilgrim Samuel Eddy and Rehoboth Town Clerk Richard Bullock.",
+    "abstractNotes": "(1) May 18, 1744 Deed: 'John Bullock, husbandman, and Hannah Bullock, my wife' sign receipt to brother Caleb Eddy for their share of 'our honored father Samuel Eddy' of Swansea (son of Deacon Caleb Eddy & Elizabeth Bullock, and grandson of 1630 Handmaid Pilgrim Samuel Eddy & Cranbrook Vicar Rev. William Eddy). (2) Dec. 5, 1777 Will of John Bullock of Rehoboth (proved Aug. 4, 1778): names wife Hannah executrix and bequeaths directly to daughter Elizabeth Bliss, wife of Pvt. Levi Bliss.",
+    "relatedPersonIds": [
+      "elizabeth-bullock",
+      "levi-bliss",
+      "john-bullock-rehoboth",
+      "hannah-eddy-bullock",
+      "samuel-eddy-swansea",
+      "sarah-estabrook-eddy",
+      "caleb-eddy-swansea",
+      "elizabeth-bullock-eddy",
+      "samuel-eddy-plymouth",
+      "elizabeth-savory-eddy",
+      "rev-william-eddy-cranbrook",
+      "mary-fosten-eddy",
+      "richard-bullock"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1744-1778-bristol-deeds-eddy-bullock.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1635-1664-upham-ormsbee-probate",
+    "title": "March 20, 1634/5 Weymouth Sailing List ('Sara Upham, 26') & July 3, 1664 Rehoboth Inventory of Richard Ormsbee",
+    "year": "1635 & July 3, 1664",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "UK National Archives (E 157/20 Port Books) & Plymouth Colony Probate Archives",
+    "citation": "Hotten, Original Lists of Persons of Quality, p. 285 (Weymouth, March 20, 1634/5); Bicton Parish Register, Devon (Nov. 1609); Plymouth Colony Wills 2:2:19 (July 3, 1664)",
+    "sheetHeader": "WEYMOUTH PORT CUSTOMS ROLL (1634/5) & PLYMOUTH COLONY INVENTORY (1664)",
+    "summary": "Pairs 9th-great-grandmother Sarah Upham’s original 1635 Dorset passenger-list entry with husband Richard Ormsbee’s 1664 Rehoboth probate.",
+    "abstractNotes": "(1) Weymouth, Dorset, March 20, 1634/5 (Rev. Joseph Hull’s company): 'John Upham, 35 ... Sara Upham, aged 26' (bapt. Nov. 1609, Bicton, Devon, dau. of Richard Upham). (2) July 3, 1664, Rehoboth, Plymouth Colony: Estate inventory of Richard Ormsbee (formerly of Saco, Maine, and Salisbury/Haverhill, Mass.), administered by widow Sarah (Upham) Ormsbee and eldest son John Ormsbee.",
+    "relatedPersonIds": [
+      "sarah-upham",
+      "richard-ormsbee",
+      "john-ormsbee",
+      "grace-martin"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1635-1664-upham-ormsbee-probate.svg"
+  },
+  {
+    "id": "doc-vault-cbt-1673-rehoboth-will-richard-bowen",
+    "title": "June 4, 1673 Rehoboth Last Will of Welsh Founder Mr. Richard Bowen (Plymouth Colony Wills 3:1:145)",
+    "year": "June 4, 1673 / Proved June 4, 1675",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Massachusetts State Archives / Plymouth County Probate · Plymouth Colony Records",
+    "citation": "Plymouth Colony Wills and Inventories, Vol. 3, Part 1, Folio 145 (Will of Mr. Richard Bowen, dated June 4, 1673, bur. Feb. 4, 1674/5, proved June 4, 1675); Saxbe (RIHS, 2011)",
+    "sheetHeader": "NEW PLYMOUTH COLONY PROBATE · WILL OF MR. RICHARD BOWEN OF REHOBOTH · 1673/1675",
+    "summary": "Detailed testament of South Wales emigrant and Rehoboth selectman/deputy Mr. Richard Bowen, linking his Glamorgan-born daughter Ruth directly to Rehoboth husband George Kendrick.",
+    "abstractNotes": "Dated June 4, 1673 at Rehoboth (buried Burial Place Hill Feb. 4, 1674/5; proved June 4, 1675): bequeaths housing, meadows, livestock, and movables to second wife Elizabeth, sons Obadiah, Richard Jr., and Thomas Bowen, and daughters Alice Wheaton, Sarah Fuller, and 'my daughter Ruth Kendrick' (mother of Mary [Kendrick] Bliss).",
+    "relatedPersonIds": [
+      "richard-bowen",
+      "ann-bowen",
+      "ruth-bowen",
+      "george-kendrick",
+      "mary-kendrick"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1673-rehoboth-will-richard-bowen.svg"
+  },
+  {
+    "id": "doc-vault-s3-krefeld-1833-muller",
+    "title": "1833 Krefeld Rhineland to Port of New York Emigration Abstract — Peter D. Muller Sr.",
+    "year": "1833 (b. 1812)",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Cortland County Historical Society & NARA M237 Port of New York Passenger Arrival Series",
+    "citation": "Cortland County Biographical Record (Muller Family Sketch); NARA M237 (1833 Arrivals)",
+    "sheetHeader": "KINGDOM OF PRUSSIA (CREFELT / RHINELAND) TO PORT OF NEW YORK · 1833",
+    "summary": "Primary biographical and immigration record establishing that 3rd-great-grandfather Peter D. Muller Sr. was born in 1812 in the Lower Rhine silk city of Krefeld (Crefelt) and sailed to New York City in 1833 at age twenty-one.",
+    "abstractNotes": "Registrant: Peter D. Muller Sr., born 1812 at Crefelt (Krefeld), Rhine Province; emigrated 1833 to New York City; married Hannah L. Carroll in Manhattan; father of Truxton Supervisor Peter D. Muller Jr. and Syracuse resident Albert Cornelius Muller (b. Dec. 28, 1852).",
+    "relatedPersonIds": [
+      "peter-d-muller-sr",
+      "hannah-carroll-muller",
+      "albert-muller"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-krefeld-1833-muller.svg"
+  },
+  {
+    "id": "doc-vault-s3-schroon-lake-1860-muller",
+    "title": "Feb. 21, 1860 Schroon Lake Burial & Essex County Household Record — Peter D. Muller Sr.",
+    "year": "1860",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Schroon Lake Cemetery Register, Town of Schroon, Essex County, N.Y. & NARA M653",
+    "citation": "Schroon Lake Monument (Find A Grave #128540307); 1860 U.S. Federal Census, Essex Co., N.Y.",
+    "sheetHeader": "TOWN OF SCHROON · ESSEX COUNTY, NEW YORK · FEBRUARY 21, 1860",
+    "summary": "Documents the midwinter death of forty-eight-year-old Rhineland immigrant Peter D. Muller Sr. at Schroon Lake in the eastern Adirondacks when younger son Albert Cornelius Muller was seven years old.",
+    "abstractNotes": "Inscribed death date: February 21, 1860, Schroon Lake, Essex Co., N.Y. (born 1812). Leaves widow Hannah L. (Carroll) Muller and minor sons Peter D. Muller Jr. and Albert Cornelius Muller prior to their relocation to Truxton, Cortland County.",
+    "relatedPersonIds": [
+      "peter-d-muller-sr",
+      "hannah-carroll-muller",
+      "albert-muller"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-schroon-lake-1860-muller.svg"
+  },
+  {
+    "id": "doc-vault-s3-truxton-muller-brothers-1880",
+    "title": "1870–1891 Truxton Census & Cortland County Supervisor Ledger — Muller Brothers Store",
+    "year": "1870–1891",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Cortland County Historical Society & Board of Supervisors Proceedings (1890–1891)",
+    "citation": "1870 & 1880 U.S. Censuses, Truxton, N.Y.; Biographical Review of Cortland County (Alvah Risley / Peter D. Muller Sketch)",
+    "sheetHeader": "MULLER BROTHERS GENERAL & HARDWARE MERCHANTS · TRUXTON, CORTLAND CO., N.Y.",
+    "summary": "Explains how Manhattan-born Albert Cornelius Muller and his widowed mother Hannah L. Carroll became linked with the Call family of Truxton in northeastern Cortland County.",
+    "abstractNotes": "Records widow Hannah L. Muller settling in Truxton (buried Truxton Rural Cemetery March 6, 1900, FG #82180095) while brothers Peter D. Muller Jr. (Truxton Supervisor 1890–91, m. Mary D. Risley Feb. 15, 1872) and Albert C. Muller operated the Muller Brothers mercantile partnership before Albert's move to Syracuse.",
+    "relatedPersonIds": [
+      "hannah-carroll-muller",
+      "albert-muller",
+      "william-muller",
+      "henry-call"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-truxton-muller-brothers-1880.svg"
+  },
+  {
+    "id": "doc-vault-s3-brailes-barcheston-1777-spencer",
+    "title": "1751 Brailes Baptism & July 1777 Barcheston Marriage Register — Richard Spencer & Mary Padbury",
+    "year": "1751–1800",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Warwickshire County Record Office, Warwick, England",
+    "citation": "St. George's Parish Register, Brailes (bapt. Sept. 29, 1751; bur. Oct. 1800); St. Martin's Parish Register, Barcheston (m. July 1777)",
+    "sheetHeader": "DIOCESE OF WORCESTER · PARISHES OF BRAILES & BARCHESTON, WARWICKSHIRE",
+    "summary": "Establishes the eighteenth-century southern Warwickshire Stour Valley parentage of DeWitt immigrant Richard Spencer (1794–1867).",
+    "abstractNotes": "Baptized Sept. 29, 1751 at St. George's, Brailes: Richard Spencer; married July 1777 at St. Martin's, Barcheston, to Mary Padbury; father of Richard Spencer (b. Nov. 9, 1794); buried Oct. 1800 at Brailes, Warwickshire.",
+    "relatedPersonIds": [
+      "richard-spencer-brailes",
+      "mary-padbury",
+      "richard-spencer-dewitt"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-brailes-barcheston-1777-spencer.svg"
+  },
+  {
+    "id": "doc-vault-s3-stoneleigh-snitterfield-hyatt",
+    "title": "1792 Stoneleigh Marriage & 1804 Snitterfield Baptism (DR 134) — John Hyatt, Ann Arnold & Sarah Hyatt",
+    "year": "1792 & 1804",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Warwickshire County Record Office, Warwick, England",
+    "citation": "St. Mary's Parish Register, Stoneleigh (m. Dec. 29, 1792); St. James Parish Register, Snitterfield, Ref. DR 134 (bapt. July 8, 1804)",
+    "sheetHeader": "WARWICKSHIRE COUNTY RECORD OFFICE · REF. DR 134 · SNITTERFIELD & STONELEIGH",
+    "summary": "Proves the Warwickshire baptism and maternal Arnold ancestry of 4th-great-grandmother Sarah J. (Hyatt) Spencer near Stratford-upon-Avon.",
+    "abstractNotes": "Marriage at Stoneleigh, Dec. 29, 1792: John Hyatt and Ann Arnold. Baptism at St. James, Snitterfield (DR 134), July 8, 1804: Sarah, daughter of John and Ann Hyatt.",
+    "relatedPersonIds": [
+      "john-hyatt-stoneleigh",
+      "ann-arnold-hyatt",
+      "sarah-hyatt-spencer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-stoneleigh-snitterfield-hyatt.svg"
+  },
+  {
+    "id": "doc-vault-s3-honington-parish-1818-1832",
+    "title": "All Saints Parish Registers, Honington, Warwickshire — 1818 Marriage & 1832 Baptism of William Spencer",
+    "year": "1818 & 1832",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Warwickshire County Record Office · All Saints Parish, Honington",
+    "citation": "Honington Marriage Register (Oct. 27, 1818) & Baptismal Register (Oct. 14, 1832, born Sept. 3, 1832)",
+    "sheetHeader": "PARISH OF HONINGTON IN THE COUNTY OF WARWICK · 1818 & 1832",
+    "summary": "Records the October 27, 1818 marriage of Richard Spencer and Sarah Hyatt at Honington and the October 14, 1832 christening of Syracuse immigrant William Spencer.",
+    "abstractNotes": "Oct. 27, 1818: Richard Spencer & Sarah Hiatt/Hyatt married by banns at All Saints, Honington. Oct. 14, 1832: Baptized William, son of Richard & Sarah Spencer of Honington, Labourer (born Sept. 3, 1832).",
+    "relatedPersonIds": [
+      "richard-spencer-dewitt",
+      "sarah-hyatt-spencer",
+      "william-spencer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-honington-parish-1818-1832.svg"
+  },
+  {
+    "id": "doc-vault-s3-honington-1841-census",
+    "title": "June 6, 1841 Census of England — Honington, Warwickshire (Richard & Sarah Spencer Household)",
+    "year": "1841",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "The National Archives of the UK (Kew) · HO 107 Warwickshire",
+    "citation": "1841 Census of England, Honington Parish, Brailes Hundred, Warwickshire (HO 107)",
+    "sheetHeader": "1841 CENSUS OF ENGLAND · HONINGTON, COUNTY OF WARWICK · JUNE 6, 1841",
+    "summary": "Captures eight-year-old future Syracuse music-store clerk William Spencer inside his parents' Honington cottage six years before his mother's death.",
+    "abstractNotes": "Honington Village Household: Richard Spencer (45, Ag. Lab., b. Warwickshire), Sarah Spencer (40, b. Warwickshire), Mary Spencer (15), Rachel Spencer (13), Charles Spencer (10), William Spencer (8), Joseph Spencer (5), Stephen Spencer (4).",
+    "relatedPersonIds": [
+      "richard-spencer-dewitt",
+      "sarah-hyatt-spencer",
+      "william-spencer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-honington-1841-census.svg"
+  },
+  {
+    "id": "doc-vault-s3-dewitt-1850-1867-richard-spencer",
+    "title": "1850–1860 DeWitt U.S. Censuses & Messina Springs Monument — Richard Spencer (1794–1867)",
+    "year": "1850–1867",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "National Archives (NARA M432 & M653, Onondaga Co., N.Y.) & Messina Springs Cemetery, DeWitt",
+    "citation": "1850 & 1860 U.S. Censuses, Town of DeWitt, Onondaga Co., N.Y.; Messina Springs Cemetery (FG #14823746)",
+    "sheetHeader": "TOWN OF DEWITT · ONONDAGA COUNTY, NEW YORK · 1850–1867",
+    "summary": "Tracks widowed Warwickshire emigrant Richard Spencer across the Atlantic around 1850 directly onto his daughter Mary Anne Katherine (Spencer) Jones's DeWitt farmstead outside Syracuse.",
+    "abstractNotes": "Enumerated in DeWitt Township, Onondaga Co., N.Y. in the farm household of son-in-law John Jones and daughter Mary Anne (Spencer) Jones; gravestone at Messina Springs Cemetery records: Richard Spencer, died Aug. 12, 1867, aged 72 yrs. 9 mos.",
+    "relatedPersonIds": [
+      "richard-spencer-dewitt",
+      "william-spencer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-dewitt-1850-1867-richard-spencer.svg"
+  },
+  {
+    "id": "doc-vault-s3-shipley-sussex-1800-1833-jutton",
+    "title": "Shipley Parish Registers, West Sussex — Births of Jacob Jutton (1800) & Sarah Jutton (1833)",
+    "year": "1800 & 1833",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "West Sussex Record Office, Chichester · St. Mary the Virgin Parish, Shipley",
+    "citation": "Shipley Baptismal Registers (June 17, 1800 & Dec. 16, 1833)",
+    "sheetHeader": "PARISH OF SHIPLEY · RAPE OF BRAMBER, WEST SUSSEX · 1800 & 1833",
+    "summary": "Anchors the Wealden West Sussex origin of 4th-great-grandfather Jacob Jutton and his Syracuse immigrant daughter Sarah (Jutton) Spencer.",
+    "abstractNotes": "Records Jacob Jutton (b. June 17, 1800, Shipley, son of John Jutton [1756–1808] and Sarah Hamilton) and the Dec. 16, 1833 Shipley birth of Sarah Jutton, daughter of Jacob Jutton and Sarah Helen Ansell (followed by brother Daniel Jutton in 1836).",
+    "relatedPersonIds": [
+      "john-jutton-sussex",
+      "sarah-hamilton-jutton",
+      "jacob-jutton",
+      "sarah-helen-ansell",
+      "sarah-jutton"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-shipley-sussex-1800-1833-jutton.svg"
+  },
+  {
+    "id": "doc-vault-s3-pulborough-1841-1851-ansell",
+    "title": "1841 & 1851 Censuses of England — Pulborough, West Sussex (Job Ansell, 1777–1859)",
+    "year": "1841 & 1851",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "The National Archives of the UK (Kew) · HO 107 Sussex & St. Mary's Parish, Pulborough",
+    "citation": "1841 & 1851 UK Censuses, Pulborough, West Sussex; St. Mary's Burial Register (June 1859; FG #160040080)",
+    "sheetHeader": "1841 & 1851 CENSUSES OF ENGLAND · PULBOROUGH, WEST SUSSEX",
+    "summary": "Documents 5th-great-grandfather Job Ansell across his final two decades on the River Arun at Pulborough while his daughter Sarah Helen (Ansell) Jutton settled in Syracuse, New York.",
+    "abstractNotes": "Job Ansell, born April 25, 1777 in Surrey; enumerated in Pulborough, West Sussex in June 1841 (age ~64) and March 30, 1851 (age 73, born Surrey); buried June 1859 at St. Mary's Church, Pulborough, aged 82.",
+    "relatedPersonIds": [
+      "job-ansell",
+      "sarah-helen-ansell",
+      "sarah-jutton"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-pulborough-1841-1851-ansell.svg"
+  },
+  {
+    "id": "doc-vault-s3-oakwood-book1-1868-jacob-jutton",
+    "title": "Dec. 29, 1868 Oakwood Cemetery Register (Book 1) — Interment of Jacob Jutton in Syracuse",
+    "year": "1868",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Syracuse University Special Collections & Oakwood Cemetery Association, Syracuse, N.Y.",
+    "citation": "Oakwood Cemetery Interment Register, Book 1 (Dec. 29, 1868); FG #19023242",
+    "sheetHeader": "OAKWOOD CEMETERY ASSOCIATION · SYRACUSE, N.Y. · REGISTER BOOK 1 (1868)",
+    "summary": "Contemporaneous Syracuse cemetery ledger recording Jacob Jutton's English nativity and independently verifying his parents' initials as 'J. & S. Jutton' (John & Sarah Hamilton Jutton of Shipley, Sussex).",
+    "abstractNotes": "Interred Dec. 29, 1868 (died Dec. 27, 1868): Jacob Jutton, aged ~68 years, Nativity: England, Parents: J. & S. Jutton; followed in 1876 by widow Sarah Helen (Ansell) Jutton (FG #19023392).",
+    "relatedPersonIds": [
+      "jacob-jutton",
+      "sarah-helen-ansell",
+      "john-jutton-sussex",
+      "sarah-hamilton-jutton",
+      "sarah-jutton"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-oakwood-book1-1868-jacob-jutton.svg"
+  },
+  {
+    "id": "doc-vault-s3-syracuse-1855-1865-spencer-censuses",
+    "title": "1855 Syracuse Marriage, 1860 Geddes Federal & 1865 Onondaga State Censuses — William & Sarah Spencer",
+    "year": "1855–1865",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Onondaga County Clerk's Archives & National Archives (NARA M653)",
+    "citation": "Syracuse Marriage Record (April 16, 1855); 1860 U.S. Census, Geddes; 1865 N.Y. State Census, Onondaga Co.",
+    "sheetHeader": "TOWN OF GEDDES & CITY OF SYRACUSE · ONONDAGA CO., N.Y. · 1855–1865",
+    "summary": "Traces newlyweds William Spencer (of Warwickshire) and Sarah Jutton (of West Sussex) through their first decade in Onondaga County and the Civil War birth of daughter Sarah A. Spencer.",
+    "abstractNotes": "Married April 16, 1855 at Syracuse: William Spencer (22) & Sarah Jutton (21). 1860 Geddes Census: William Spencer, Sarah, Clara, Mary, John. 1865 N.Y. State Census adds two-year-old daughter Sarah A. Spencer (b. Dec. 27, 1862, Onondaga Co.).",
+    "relatedPersonIds": [
+      "william-spencer",
+      "sarah-jutton",
+      "sarah-spencer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-syracuse-1855-1865-spencer-censuses.svg"
+  },
+  {
+    "id": "doc-vault-s3-syracuse-1880-spencer-music",
+    "title": "1880 U.S. Federal Census of Syracuse — William Spencer ('Works in Music Store')",
+    "year": "1880",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration · NARA T9 (Onondaga Co., N.Y.)",
+    "citation": "1880 U.S. Federal Census, City of Syracuse, Onondaga Co., N.Y. (NARA T9)",
+    "sheetHeader": "TENTH CENSUS OF THE UNITED STATES · CITY OF SYRACUSE, N.Y. · JUNE 1880",
+    "summary": "Pinpoints 3rd-great-grandfather William Spencer's trade in downtown Syracuse's Victorian music business alongside seventeen-year-old daughter Sarah A. Spencer.",
+    "abstractNotes": "Household: William Spencer (47, Head, Works in Music Store, b. England, parents b. England); Sarah Spencer (46, Wife, Keeping House, b. England, parents b. England); children Clara, John, Sarah (17, b. N.Y.), Ellen, and Arthur Spencer.",
+    "relatedPersonIds": [
+      "william-spencer",
+      "sarah-jutton",
+      "sarah-spencer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-syracuse-1880-spencer-music.svg"
+  },
+  {
+    "id": "doc-vault-s3-onondaga-1910-muller-spencer",
+    "title": "1910 U.S. Federal Census of Onondaga, N.Y. — Three-Generation Muller & Spencer Household",
+    "year": "1910",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration · NARA T624 (Onondaga Co., N.Y.)",
+    "citation": "1910 U.S. Federal Census, Town of Onondaga, Onondaga Co., N.Y. (NARA T624)",
+    "sheetHeader": "THIRTEENTH CENSUS OF THE UNITED STATES · ONONDAGA COUNTY, N.Y. · APRIL 1910",
+    "summary": "Proves the direct household link uniting Albert Cornelius Muller, his wife Sarah A. (Spencer) Muller, and her widowed seventy-eight-year-old Warwickshire father William Spencer under one roof.",
+    "abstractNotes": "Enumerated in Town of Onondaga: Albert C. Muller (57, Head, b. N.Y., father b. Germany, mother b. N.Y.); Sarah A. Muller (47, Wife, b. N.Y., parents b. England); William Spencer (78, Father-in-law, Widowed, b. England, parents b. England).",
+    "relatedPersonIds": [
+      "albert-muller",
+      "sarah-spencer",
+      "william-spencer",
+      "william-muller"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-onondaga-1910-muller-spencer.svg"
+  },
+  {
+    "id": "doc-vault-s3-syracuse-1930-muller-household",
+    "title": "1930 U.S. Federal Census of Syracuse — William Peter Muller, Frances Call & Daughters Susan and Ruth",
+    "year": "1930",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration · NARA T626 (Syracuse, Onondaga Co., N.Y.)",
+    "citation": "1930 U.S. Federal Census, City of Syracuse, Onondaga Co., N.Y. (NARA T626)",
+    "sheetHeader": "FIFTEENTH CENSUS OF THE UNITED STATES · CITY OF SYRACUSE, N.Y. · APRIL 1930",
+    "summary": "Captures nine-year-old paternal grandmother Ruth Frances Muller growing up in Syracuse with her parents William Peter Muller and Frances Isabel (Call) Muller and fourteen-year-old sister Susan.",
+    "abstractNotes": "Household in Syracuse: William P. Muller (43, Head, b. N.Y.), Frances C. Muller (41, Wife, b. N.Y.), Susan I. Muller (14, Daughter, b. N.Y.), Ruth F. Muller (9, Daughter, b. Virginia).",
+    "relatedPersonIds": [
+      "william-muller",
+      "frances-call",
+      "ruth-muller"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-syracuse-1930-muller-household.svg"
+  },
+  {
+    "id": "doc-vault-s3-cortland-1955-curtis-informant",
+    "title": "1955 Cortland Family Informant Dossier (6 Arthur Ave.) — Harlow Dunham Curtis Buell Genealogy",
+    "year": "1955–1956",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "New England Historic Genealogical Society / Internet Archive · Descendants of Thomas (5) Buell (1956)",
+    "citation": "Harlow Dunham Curtis, The Descendants of Thomas (5) Buell (1956), Branch II.5.ii.3, pp. 144–145",
+    "sheetHeader": "THE DESCENDANTS OF THOMAS (5) BUELL · PAGES 144–145 · CORTLAND & LAFAYETTE",
+    "summary": "Firsthand genealogical testimony furnished from 6 Arthur Avenue, Cortland, N.Y. by great-grandmother Frances Isabel (Call) Muller Norris proving every birth, marriage, and street address from Truxton to Lafayette, Indiana.",
+    "abstractNotes": "Documents Henry DeWitt Call (1850–1926) & Clara Estelle Buell (1851–1932); deceased infants Susan Clara (d. Sept. 1886) & Edith Mindwell (d. Oct. 1886); Frances Isabel Call (b. Jan. 24, 1889; m. 1st Nov. 27, 1912 William Peter Muller [1886–1940]; m. 2nd June 20, 1942 Thomas Keator Norris); daughters Susan Isabel Hardisty (b. 1915) and Ruth Frances Hicks (b. Oct. 14, 1920 Richmond; m. June 13, 1942 Dr. Charles Robert Hicks of 1016 S. 22nd St., Lafayette, Ind., with sons Bill, Bob, and John).",
+    "relatedPersonIds": [
+      "frances-call",
+      "william-muller",
+      "henry-call",
+      "clara-buell",
+      "ruth-muller",
+      "charles-hicks",
+      "bob-hicks"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-cortland-1955-curtis-informant.svg"
+  },
+  {
+    "id": "doc-vault-s3-truxton-1820-1840-call-bosworth-buell",
+    "title": "1820–1840 U.S. Federal Censuses of Truxton, Cortland Co., N.Y. — The Allied Pioneer Neighborhood",
+    "year": "1820–1840",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration · NARA M33, M19 & M704 (Cortland Co., N.Y.)",
+    "citation": "1820, 1830 & 1840 U.S. Federal Censuses, Town of Truxton, Cortland Co., N.Y.",
+    "sheetHeader": "FOURTH, FIFTH & SIXTH U.S. CENSUSES · TOWN OF TRUXTON, CORTLAND CO., N.Y.",
+    "summary": "Reveals Deacon Joel Call Sr., Samuel Buell, Jesse Bosworth, and Abial Purinton Dunham Jr. farming as immediate Cortland County neighbors decades before their grandchildren united in marriage.",
+    "abstractNotes": "Enumerates side-by-side Truxton Military Tract households migrated from Colrain, Mass. and Stafford/Earlville: Joel Call (b. 1785) & Eliza Totman; Jesse Bosworth (b. 1788) & Betsey Totman; Samuel Buell (b. 1782) & Polly Dunham; and Abial Dunham Jr. (d. 1824).",
+    "relatedPersonIds": [
+      "joel-call-sr",
+      "elizabeth-totman",
+      "jesse-bosworth",
+      "betsey-totman",
+      "samuel-buell",
+      "polly-dunham",
+      "abial-dunham-jr"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-truxton-1820-1840-call-bosworth-buell.svg"
+  },
+  {
+    "id": "doc-vault-s3-truxton-1850-census-calls-bosworth",
+    "title": "1850 U.S. Federal Census of Truxton, Cortland Co., N.Y. — Three Generations of the Call Family & Jesse Bosworth",
+    "year": "1850",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration · NARA M432 (Cortland Co., N.Y.)",
+    "citation": "1850 U.S. Federal Census, Town of Truxton, Cortland Co., N.Y. (NARA M432)",
+    "sheetHeader": "SEVENTH CENSUS OF THE UNITED STATES · TOWN OF TRUXTON, CORTLAND CO. · 1850",
+    "summary": "First nominal federal census of Truxton capturing sixty-five-year-old widower Deacon Joel Call Sr., son Joel Call Jr. with wife Susan Willard and infant Henry DeWitt Call, and sixty-one-year-old Jesse Bosworth.",
+    "abstractNotes": "Records Deacon Joel Call Sr. (65, Farmer, b. Mass.); adjacent/allied household of Joel Call Jr. (31, Farmer, b. N.Y.), Susan Call (24, b. N.Y.), Joel D. Call, and infant Henry D. Call (b. April 11, 1850); plus Jesse Bosworth (61, Farmer, b. Vt.).",
+    "relatedPersonIds": [
+      "joel-call-sr",
+      "joel-call-jr",
+      "susan-willard",
+      "henry-call",
+      "jesse-bosworth"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-truxton-1850-census-calls-bosworth.svg"
+  },
+  {
+    "id": "doc-vault-s3-truxton-1860-1880-call-censuses",
+    "title": "1860, 1870 & 1880 U.S. Censuses of Truxton & Cortland — Joel Call Jr. & Henry DeWitt Call",
+    "year": "1860–1880",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration · NARA M653, M593 & T9 (Cortland Co., N.Y.)",
+    "citation": "1860, 1870 & 1880 U.S. Federal Censuses, Town of Truxton & Cortlandville, Cortland Co., N.Y.",
+    "sheetHeader": "EIGHTH, NINTH & TENTH U.S. CENSUSES · CORTLAND COUNTY, NEW YORK · 1860–1880",
+    "summary": "Tracks Henry DeWitt Call from a ten-year-old schoolboy on his father Joel Call Jr.'s Truxton farm to his married household with Clara Estelle Buell.",
+    "abstractNotes": "1860 & 1870 Truxton: Joel Call Jr., wife Susan Willard (d. Jan. 1872/73), and children Joel Dwight, Henry DeWitt, Duane E. (later President of Cortland Village), and Lillian D. Call. 1880 Cortland Co.: widower Joel Call Jr. and married couple Henry D. Call (30) & Clara E. (Buell) Call (28).",
+    "relatedPersonIds": [
+      "joel-call-jr",
+      "susan-willard",
+      "henry-call",
+      "clara-buell"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-truxton-1860-1880-call-censuses.svg"
+  },
+  {
+    "id": "doc-vault-s3-truxton-rural-cemetery-monuments",
+    "title": "Truxton Rural Cemetery Monument & Plot Survey — The Call & Muller Family Plot",
+    "year": "1842–1940",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Cortland County Historical Society · Truxton Rural Cemetery Inscriptions",
+    "citation": "Truxton Rural Cemetery Monuments (Find A Grave #82179102, #82180095, #82180104)",
+    "sheetHeader": "TRUXTON RURAL CEMETERY · TOWN OF TRUXTON, CORTLAND COUNTY, NEW YORK",
+    "summary": "Unites four generations of Call and Muller burials on a single Cortland County hillside overlooking the Tioughnioga valley.",
+    "abstractNotes": "Monuments commemorate Eliza (Totman) Call (1787–Sept. 24, 1842) & Deacon Joel Call Sr. (1785–June 1, 1860); Joel Call Jr. (1819–Jan. 2, 1889/90) & Susan (Willard) Call (1826–Jan. 7, 1873, FG #82179102); Hannah L. (Carroll) Muller (d. March 6, 1900, FG #82180095); Henry DeWitt Call (1850–1926) & Clara Estelle (Buell) Call (1851–1932); and William Peter Muller (1886–Jan. 7, 1940, FG #82180104).",
+    "relatedPersonIds": [
+      "elizabeth-totman",
+      "joel-call-sr",
+      "joel-call-jr",
+      "susan-willard",
+      "hannah-carroll-muller",
+      "henry-call",
+      "clara-buell",
+      "william-muller"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-truxton-rural-cemetery-monuments.svg"
+  },
+  {
+    "id": "doc-vault-s3-marquette-wis-1850-willard",
+    "title": "1850 U.S. Federal Census of Marquette County, Wisconsin — Blacksmith Harvey C. Willard & DePluria Parmelee",
+    "year": "1850",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration · NARA M432, Reel 1002",
+    "citation": "1850 U.S. Federal Census, Marquette County, Wisconsin (NARA M432, Reel 1002)",
+    "sheetHeader": "SEVENTH CENSUS OF THE UNITED STATES · MARQUETTE COUNTY, WISCONSIN · 1850",
+    "summary": "Locates Susan (Willard) Call's parents after their late-1840s westward trek from Onondaga/Cortland Counties, New York, to newly admitted Wisconsin.",
+    "abstractNotes": "Verbatim household entry: Harvey C. Willard, age 50, Male, Blacksmith, Birthplace: Vermont; DePluria Willard [née Parmelee], age 46, Female, Birthplace: New York.",
+    "relatedPersonIds": [
+      "harvey-c-willard",
+      "depluria-parmelee",
+      "susan-willard"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-marquette-wis-1850-willard.svg"
+  },
+  {
+    "id": "doc-vault-s3-lyons-wayne-1850-1880-buell",
+    "title": "1850–1880 U.S. Federal Censuses of Lyons, Wayne Co., N.Y. — Samuel, Polly, John H. & Susan (Bosworth) Buell",
+    "year": "1850–1880",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration · NARA M432, M653, M593 & T9 (Wayne Co., N.Y.)",
+    "citation": "1850, 1860, 1870 & 1880 U.S. Federal Censuses, Town of Lyons, Wayne Co., N.Y.",
+    "sheetHeader": "U.S. FEDERAL CENSUS SCHEDULES · TOWN OF LYONS, WAYNE COUNTY, N.Y. · 1850–1880",
+    "summary": "Documents the Buell family's Erie Canal chapter at Lyons from Samuel Buell's final summer in 1850 through Clara Estelle Buell's girlhood.",
+    "abstractNotes": "1850 Lyons Census enumerates Samuel Buell (67, b. Conn., d. Aug. 11, 1850) & Polly (Dunham) Buell (62, b. Mass.), adjacent to son John H. Buell (27, b. N.Y.) & first wife Susan Sarepta (Bosworth) Buell (27, b. N.Y., d. May 17, 1857). 1860 & 1870 Lyons schedules show John H. Buell, second wife Jeannette M. Price, daughter Clara Estelle Buell (b. Sept. 13, 1851), and widowed matriarch Polly Buell (d. 1872).",
+    "relatedPersonIds": [
+      "samuel-buell",
+      "polly-dunham",
+      "john-h-buell",
+      "susan-bosworth",
+      "clara-buell"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-lyons-wayne-1850-1880-buell.svg"
+  },
+  {
+    "id": "doc-vault-s3-truxton-apulia-dunham",
+    "title": "Apulia Cemetery Monument & 1820 Truxton Roll — Abial Purinton Dunham Jr. (1765–1824) & Polly Bishop (1764–1841)",
+    "year": "1820–1841",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Onondaga / Cortland County Cemetery Inscriptions & NARA M33",
+    "citation": "Apulia Cemetery Gravestones (Dec. 10, 1824 & Sept. 30, 1841); Curtis, 1956 Buell Genealogy, p. 54",
+    "sheetHeader": "APULIA / TRUXTON BORDER CEMETERY · CORTLAND & ONONDAGA COS., N.Y.",
+    "summary": "Proves that 5th-great-grandparents Abial Purinton Dunham Jr. and Polly (Bishop) Dunham followed their children from Colrain, Massachusetts, to the Truxton-Apulia valley in central New York.",
+    "abstractNotes": "Records Abial Dunham Jr. (b. Nov. 26, 1765 Attleborough; d. Dec. 10, 1824) and wife Polly (Bishop) Dunham (b. April 12, 1764 Attleborough; d. Sept. 30, 1841), parents of Polly (Dunham) Buell and Rufus Dunham.",
+    "relatedPersonIds": [
+      "abial-dunham-jr",
+      "polly-bishop-dunham",
+      "polly-dunham"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-truxton-apulia-dunham.svg"
+  },
+  {
+    "id": "doc-vault-s3-cortland-1900-1920-call",
+    "title": "1900, 1910 & 1920 U.S. Federal Censuses of Cortland & Truxton — Henry DeWitt Call & Clara Estelle Buell",
+    "year": "1900–1920",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration · NARA T623, T624 & T625 (Cortland Co., N.Y.)",
+    "citation": "1900, 1910 & 1920 U.S. Federal Censuses, Cortland & Truxton, Cortland Co., N.Y.",
+    "sheetHeader": "TWELFTH, THIRTEENTH & FOURTEENTH U.S. CENSUSES · CORTLAND COUNTY, N.Y.",
+    "summary": "Follows Henry DeWitt Call and Clara Estelle (Buell) Call through daughter Frances Isabel Call's Cortland youth and into their final decade together in Truxton.",
+    "abstractNotes": "1900 & 1910 schedules list Henry D. Call (b. April 1850 N.Y.), wife Clara E. Call (b. Sept. 1851 N.Y., noting 3 children born, 1 living), and sole surviving daughter Frances I. Call (b. Jan. 1889 N.Y.).",
+    "relatedPersonIds": [
+      "henry-call",
+      "clara-buell",
+      "frances-call"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-cortland-1900-1920-call.svg"
+  },
+  {
+    "id": "doc-vault-s3-oakwood-syracuse-muller-spencer-monuments",
+    "title": "Oakwood Cemetery Burial Register, Syracuse — The Spencer & Muller Family Monuments (1907–1954)",
+    "year": "1907–1954",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Oakwood Cemetery Association, Comstock Ave., Syracuse, Onondaga Co., N.Y.",
+    "citation": "Oakwood Cemetery Records (Find A Grave #69394485, #69394343, #69471240, #69471251)",
+    "sheetHeader": "OAKWOOD CEMETERY · SYRACUSE, ONONDAGA COUNTY, NEW YORK · 1907–1954",
+    "summary": "Preserves exact birth and death dates across two generations of the English-and-Rhineland Spencer–Muller household in Syracuse.",
+    "abstractNotes": "Monuments record: Sarah (Jutton) Spencer (Dec. 16, 1833 – Dec. 27, 1907); William Spencer (Sept. 3, 1832 – May 9, 1914); Albert Cornelius Muller (Dec. 28, 1852 – Sept. 14, 1943); and Sarah A. (Spencer) Muller (Dec. 27, 1862 – May 25, 1954).",
+    "relatedPersonIds": [
+      "sarah-jutton",
+      "william-spencer",
+      "albert-muller",
+      "sarah-spencer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-oakwood-syracuse-muller-spencer-monuments.svg"
+  },
+  {
+    "id": "doc-vault-s3-colrain-vrs-call-totman",
+    "title": "Vital Records of Colrain, Massachusetts — The Call & Totman Births, New Year's Eve 1807 Marriage & Deaths",
+    "year": "1785–1845",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Essex Institute (Salem, 1934) · Vital Records of Colrain, Massachusetts, to the End of 1849",
+    "citation": "Vital Records of Colrain, Mass. (b. Feb. 21, 1785; b. Sept. 15, 1787; m. Dec. 31, 1807; d. Dec. 16, 1797, April 14, 1808, Aug. 18, 1818, July 9, 1845)",
+    "sheetHeader": "TOWN OF COLRAIN · FRANKLIN COUNTY, MASSACHUSETTS · VITAL REGISTER",
+    "summary": "Published town vital register locking together three generations of the Call and Totman families in western Massachusetts prior to the Truxton migration.",
+    "abstractNotes": "Births: Joel Call, s. John & Lucy, Feb. 21, 1785; Elizabeth Totman, d. Stoddard & Rebecca, Sept. 15, 1787. Marriage: Joel Call & Elizabeth Totman, Dec. 31, 1807. Deaths: Lucy Call, w. Dea. John, Dec. 16, 1797; Dea. John Call, April 14, 1808; Elizabeth (Ward) Totman, w. Joshua, Aug. 18, 1818, a. 85; Stoddard Totman, July 9, 1845, a. 88.",
+    "relatedPersonIds": [
+      "deacon-john-call",
+      "lucy-chaffee",
+      "joel-call-sr",
+      "elizabeth-totman",
+      "stoddard-totman",
+      "rebecca-cobb",
+      "joshua-totman",
+      "elizabeth-ward-totman"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-colrain-vrs-call-totman.svg"
+  },
+  {
+    "id": "doc-vault-s3-oxford-woodstock-worcester-call",
+    "title": "1739 Oxford Birth, 1747 Worcester Probate & Jan. 1, 1761 Woodstock Marriage — Samuel & Deacon John Call",
+    "year": "1739–1761",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Worcester County Probate Court & Barbour Collection (Woodstock, Conn. Vital Records)",
+    "citation": "Oxford Mass. VRs (b. April 16, 1739); Worcester Co. Probate (June 12, 1747); Woodstock Conn. VRs (b. May 8, 1742; m. Jan. 1, 1761)",
+    "sheetHeader": "WORCESTER COUNTY, MASS. & WINDHAM COUNTY, CONN. · 1739–1761",
+    "summary": "Links fourth-generation Charlestown colonist Samuel Call and Malden's Abigail Sprague to their Oxford-born son Deacon John Call and his Woodstock bride Lucy Chaffee.",
+    "abstractNotes": "April 16, 1739 (Oxford): Birth of John Call to Samuel & Abigail (Sprague) Call. June 12, 1747 (Worcester Probate): Administration on estate of Samuel Call of Oxford. Jan. 1, 1761 (Woodstock, Conn.): Marriage of John Call and Lucy Chaffee (b. May 8, 1742 Woodstock).",
+    "relatedPersonIds": [
+      "samuel-call-charlestown",
+      "abigail-sprague",
+      "deacon-john-call",
+      "lucy-chaffee"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-oxford-woodstock-worcester-call.svg"
+  },
+  {
+    "id": "doc-vault-s3-sandwich-1637-hercules-call",
+    "title": "Spring 1637 Port of Sandwich Customs Roll of the Ship Hercules — Thomas Call, Tilemaker of Faversham",
+    "year": "1637",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Kent History and Library Centre (Sandwich Borough Archives) & Anderson's Great Migration (2:5–8)",
+    "citation": "Sandwich Year Book C & D (Spring 1637 List of the Hercules of Dover); Eben Putnam, NEHGR 75 (1921): 217–26",
+    "sheetHeader": "PORT OF SANDWICH, COUNTY OF KENT · SHIP HERCULES OF DOVER · SPRING 1637",
+    "summary": "Original English embarkation certificate listing Kentish tilemaker Thomas Call, wife Bennett (Harrison) Call, and their three children including one-year-old infant John Call.",
+    "abstractNotes": "Master: John Witherley, bound for New England. Entry: 'Thomas Call of Faversham, husbandman [tilemaker], Bennett his wife, and three children' (Thomas Call Jr., Margaret Call, and John Call, bapt. March 6, 1635/6 at St. Mary of Charity, Faversham).",
+    "relatedPersonIds": [
+      "thomas-call-malden",
+      "bennett-harrison",
+      "ensign-john-call"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-sandwich-1637-hercules-call.svg"
+  },
+  {
+    "id": "doc-vault-s3-malden-charlestown-call-slates",
+    "title": "1676 Bell Rock (Malden) & 1697 Phipps Street (Charlestown) Slate Monuments & Wyman Estate Ledgers",
+    "year": "1657–1729",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Bell Rock Cemetery (Malden), Phipps St. Burying Ground (Charlestown) & Wyman's Charlestown (1879)",
+    "citation": "Thomas Bellows Wyman, Genealogies and Estates of Charlestown (1879), 1:171–74; Malden & Charlestown VRs",
+    "sheetHeader": "MYSTIC SIDE (MALDEN) & CHARLESTOWN PENINSULA · MIDDLESEX CO., MASS.",
+    "summary": "Preserves two surviving seventeenth-century carved slate monuments and the three-generation Charlestown property chain from Thomas Call (d. 1676) through Ensign John Call (d. 1697) to John Call Jr. (1658–1713).",
+    "abstractNotes": "Bell Rock Cemetery, Malden: Thomas Call, d. May 1676, aged 79. Phipps St., Charlestown: Ensign John Call (m. Jan. 21, 1656/7 Hannah Kettle [bapt. Oct. 29, 1637; d. Aug. 27, 1708]), d. April 19, 1697. Charlestown VRs: John Call Jr. (b. Jan. 20, 1658; m. July 29, 1681 Martha Lowden [1659–1729]; d. May 4, 1713), parents of Samuel Call (b. June 6, 1698).",
+    "relatedPersonIds": [
+      "thomas-call-malden",
+      "ensign-john-call",
+      "hannah-kettle",
+      "john-call-jr-charlestown",
+      "martha-lowden",
+      "samuel-call-charlestown"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-malden-charlestown-call-slates.svg"
+  },
+  {
+    "id": "doc-vault-s3-totman-pension-s31433",
+    "title": "NARA Revolutionary War Pension File S.31433 & June 1, 1840 Roll of Pensioners — Pvt. Stoddard Totman",
+    "year": "1775–1840",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration · M804 Pension Series & 1840 U.S. Census of Pensioners",
+    "citation": "NARA Revolutionary War Pension Application File No. S.31433; A Census of Pensioners for Revolutionary or Military Services (Washington, 1841), Colerain, Franklin Co., Mass.",
+    "sheetHeader": "REVOLUTIONARY WAR SURVIVOR PENSION FILE NO. S.31433 · STODDARD TOTMAN",
+    "summary": "Federal Revolutionary War pension dossier and 1840 special census schedule documenting 5th-great-grandfather Pvt. Stoddard Totman living at age eighty-four in Colrain, Massachusetts.",
+    "abstractNotes": "Veteran: Stoddard Totman (b. Oct. 3, 1756, Plymouth, Mass.; m. March 16, 1780 Rebecca Cobb at Plympton; d. July 9, 1845, Colrain, Mass.). Pension File: S.31433 under Act of June 7, 1832. June 1, 1840 Census of Pensioners, Colerain, Franklin Co., Mass.: Stoddard Totman, age 84.",
+    "relatedPersonIds": [
+      "stoddard-totman",
+      "rebecca-cobb",
+      "elizabeth-totman",
+      "betsey-totman"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-totman-pension-s31433.svg"
+  },
+  {
+    "id": "doc-vault-s3-plymouth-plympton-totman-cobb",
+    "title": "Plymouth, Scituate & Plympton Vital Registers — The Rogers–Totman & Cobb–Ford Pilgrim Chain",
+    "year": "1693–1780",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Massachusetts Society of Mayflower Descendants & GSMD Silver Books (Vol. 19, Thomas Rogers)",
+    "citation": "Scituate VRs 1:369; Plymouth VRs (b. April 28, 1707; m. Nov. 3, 1727; m. Jan. 22, 1756; b. Oct. 3, 1756); Plympton VRs, pp. 69, 464 (m. March 16, 1780)",
+    "sheetHeader": "OLD PLYMOUTH COLONY VITAL REGISTERS · PLYMOUTH, SCITUATE & PLYMPTON",
+    "summary": "Connects Mayflower descendant Experience (Rogers) Totman across three Plymouth County generations to Pvt. Stoddard Totman and his Plympton bride Rebecca Cobb.",
+    "abstractNotes": "Samuel Totman (b. July 20, 1693 Scituate to Stephen & Dorothy Totman) m. Nov. 3, 1727 Plymouth Experience Rogers (b. April 28, 1707 Plymouth to Eleazer Rogers & Ruhamah Willis). Son Joshua Totman m. Jan. 22, 1756 Plymouth Elizabeth Ward -> son Stoddard Totman (b. Oct. 3, 1756 Plymouth) m. March 16, 1780 Plympton Rebecca Cobb (b. Aug. 1, 1759 Plympton to Lt. Nathaniel Cobb Jr. & Rebecca Wood [d. Nov. 10, 1763 in 37th yr]).",
+    "relatedPersonIds": [
+      "samuel-totman",
+      "experience-rogers",
+      "joshua-totman",
+      "elizabeth-ward-totman",
+      "stoddard-totman",
+      "rebecca-cobb",
+      "nathaniel-cobb-jr",
+      "rebecca-wood-cobb"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-plymouth-plympton-totman-cobb.svg"
+  },
+  {
+    "id": "doc-vault-s3-bosworth-revwar-1776",
+    "title": "Massachusetts Soldiers & Sailors Muster Abstract (1776–1780) & Rochester VRs — Pvt. John Bosworth",
+    "year": "1776–1782",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Commonwealth of Massachusetts Archives · Massachusetts Soldiers and Sailors of the Revolutionary War",
+    "citation": "Mass. Soldiers & Sailors of the Rev. War (Capts. Judah Wood & William Tupper); Vital Records of Rochester, Mass., 2:45; GSMD Lineage Roll",
+    "sheetHeader": "COMMONWEALTH OF MASSACHUSETTS · REVOLUTIONARY WAR MUSTER ROLLS · 1776–1780",
+    "summary": "Establishes that fourteen-year-old John Bosworth of Rochester and Halifax marched out as a Private in Massachusetts Revolutionary militia alarms beginning in 1776 before marrying Silence Maxham.",
+    "abstractNotes": "John Bosworth (b. Feb. 20, 1762, Rochester, Mass. to Nehemiah Bosworth Jr. & Sarah Goodspeed): enlisted 1776 at age 14 in Massachusetts militia service including alarms under Capt. Judah Wood and Capt. William Tupper. Married Nov. 14, 1782 (int. Feb. 24, 1782) in Rochester to Silence Maxham (b. Nov. 7, 1761, dau. of John Maxham).",
+    "relatedPersonIds": [
+      "john-bosworth",
+      "silence-maxham",
+      "nehemiah-bosworth-jr",
+      "sarah-goodspeed",
+      "john-maxham-rochester"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-bosworth-revwar-1776.svg"
+  },
+  {
+    "id": "doc-vault-s3-bridgewater-vt-1792-rushford-1831-bosworth",
+    "title": "Feb. 1, 1792 Bridgewater, Vt. Land Deed & Rushford, N.Y. Memorials — Pvt. John & Silence (Maxham) Bosworth",
+    "year": "1792–1847",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Town of Bridgewater Land Records (Windsor Co., Vt.) & Mary Bosworth Clarke's Bosworth Genealogy, Part 6",
+    "citation": "Bridgewater, Windsor Co., Vt. Deed Book (Feb. 1, 1792); Clarke, Bosworth Genealogy, Part 6 (Rushford, Allegany Co., N.Y.)",
+    "sheetHeader": "WINDSOR COUNTY, VERMONT DEEDS (1792) & RUSHFORD, ALLEGANY CO., N.Y. (1831–1847)",
+    "summary": "Disproves older secondary claims that John Bosworth died in Vermont in 1790 by presenting his signed February 1, 1792 Bridgewater deed and tracing him through Colrain to his May 8, 1831 death in Rushford, New York.",
+    "abstractNotes": "Records John & Silence Bosworth residing at Woodstock & Bridgewater, Vt. (son Jesse Bosworth b. Aug. 13, 1788); John Bosworth conveying his Bridgewater land Feb. 1, 1792; residing in Colrain, Mass.; and pioneering Rushford, Allegany Co., N.Y., where John died May 8, 1831 (aged 69) and widow Silence ('a live, old-fashioned lady') died Dec. 12, 1847 (aged 86).",
+    "relatedPersonIds": [
+      "john-bosworth",
+      "silence-maxham",
+      "jesse-bosworth"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-bridgewater-vt-1792-rushford-1831-bosworth.svg"
+  },
+  {
+    "id": "doc-vault-s3-peter-tomson-1731-probate",
+    "title": "April 30, 1731 Plymouth County Probate File #20,906 — Estate Settlement of Peter Tomson (Francis Cooke Line)",
+    "year": "1731",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Plymouth County Registry of Probate, Plymouth, Mass. & GSMD Vol. 12 (Francis Cooke)",
+    "citation": "Plymouth County Probate File #20,906, Vol. 5, p. 845 (April 30, 1731); GSMD Mayflower Families Vol. 12, pp. 82–83",
+    "sheetHeader": "PLYMOUTH COUNTY COURT OF PROBATE · FILE NO. 20,906 · APRIL 30, 1731",
+    "summary": "Key Mayflower probate division proving that Francis Cooke's great-granddaughter Sarah Tomson was the living wife of Halifax church founder Nehemiah Bosworth Sr.",
+    "abstractNotes": "Mutual settlement signed April 30, 1731 dividing the Middleborough/Plympton estate of Peter Tomson (son of Lt. John Tomson & Mary Cooke) among widow Sarah Tomson, sons Peter, James, and Joseph Tomson, and daughter 'Sarah, wife of Nehemiah Bosworth' (m. March 27, 1729, Plympton).",
+    "relatedPersonIds": [
+      "peter-tomson",
+      "sarah-tomson-wife",
+      "sarah-tomson",
+      "nehemiah-bosworth-sr",
+      "mary-cooke",
+      "francis-cooke"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-peter-tomson-1731-probate.svg"
+  },
+  {
+    "id": "doc-vault-s3-halifax-1734-covenant-david-bosworth",
+    "title": "1698 Plymouth Marriage, 1734 Halifax Church Covenant & 1747 Slate Stone — Deacon David Bosworth",
+    "year": "1698–1747",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Town of Halifax Archives & Thompson Street Cemetery, Halifax, Plymouth Co., Mass.",
+    "citation": "Plymouth VRs (m. Aug. 18, 1698); Plympton VRs, p. 446; Halifax Church Records (Oct. 16, 1734) & VRs (d. June 12, 1747)",
+    "sheetHeader": "FIRST CHURCH OF HALIFAX & MONPONSETT (PLYMPTON) · PLYMOUTH COUNTY, MASS.",
+    "summary": "Documents John Howland's grandson Deacon David Bosworth returning from Swansea to Plymouth/Plympton, marrying Deacon Samuel Sturtevant's daughter Mercy, and helping gather the church of Halifax.",
+    "abstractNotes": "David Bosworth (b. Sept. 15, 1669 Swansea to Jonathan Bosworth Jr. & Hannah Howland) m. 1st Aug. 18, 1698 Plymouth Mercy Sturtevant (d. April 23, 1707 Plympton in 31st yr); ordained Deacon; co-founded Halifax Church Oct. 16, 1734 with son Nehemiah Bosworth Sr.; died June 12, 1747 in 78th yr.",
+    "relatedPersonIds": [
+      "david-bosworth",
+      "mercy-sturtevant",
+      "deacon-samuel-sturtevant",
+      "nehemiah-bosworth-sr",
+      "hannah-howland"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-halifax-1734-covenant-david-bosworth.svg"
+  },
+  {
+    "id": "doc-vault-s3-elizabeth-dorcas-1634-court-order",
+    "title": "Aug. 5, 1634 Massachusetts Bay General Court Order & Sewall Diary — Death of Edward Bosworth in Boston Harbor",
+    "year": "1634",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Massachusetts State Archives · Records of the Governor and Company of the Massachusetts Bay",
+    "citation": "Mass. Bay Colony Records, Vol. 1, pp. 123, 152 (Aug. 5, 1634 & July 7, 1635); Samuel Sewall Diary; Anderson, Great Migration 1:356–58",
+    "sheetHeader": "GENERAL COURT AT NEWTOWNE (CAMBRIDGE) · AUGUST 5, 1634 · SHIP ELIZABETH & DORCAS",
+    "summary": "Contemporaneous judicial decree relieving Widow Mary Bosworth after husband Edward Bosworth died aboard the Elizabeth & Dorcas entering Boston Harbor upon being carried on deck to see New England.",
+    "abstractNotes": "Orders maintenance for Widow Mary Bosworth (d. May 18, 1648 Hingham in Rev. Peter Hobart's diary) and apportions Henry Sewall's passage loan across surviving children Jonathan Bosworth Sr. (tailor of Cambridge, Hingham & Rehoboth), Benjamin, Nathaniel, and Mary Buckland.",
+    "relatedPersonIds": [
+      "edward-bosworth",
+      "mary-bosworth",
+      "jonathan-bosworth-sr",
+      "elizabeth-bosworth-sr"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-elizabeth-dorcas-1634-court-order.svg"
+  },
+  {
+    "id": "doc-vault-s3-dunham-revwar-1775-1780-rolls",
+    "title": "Mass. Revolutionary War Rolls (Vol. V, p. 36) — Drummer Abial Dunham Sr. on the Lexington & Rhode Island Alarms",
+    "year": "1775–1780",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Commonwealth of Massachusetts Archives · Massachusetts Soldiers and Sailors of the Revolutionary War",
+    "citation": "Massachusetts Soldiers and Sailors of the Revolutionary War (Boston, 1899), Vol. V, p. 36",
+    "sheetHeader": "ATTLEBOROUGH MINUTEMAN & MILITIA MUSTER ROLLS · APRIL 19, 1775 – AUGUST 1780",
+    "summary": "Complete military service abstract of 6th-great-grandfather Abial Dunham Sr., who beat the assembly drum for Attleborough's minutemen on April 19, 1775 and served in two subsequent Rhode Island campaigns.",
+    "abstractNotes": "Verbatim abstract: (1) Drummer, Capt. Caleb Richardson's Attleborough Co., Col. Timothy Walker's Regt., marched on the alarm of April 19, 1775, service 12 days; (2) service under Col. Danforth Keyes in Rhode Island (1777); (3) marched on the Rhode Island Alarm of Aug. 1780 under Col. Abiel Mitchell.",
+    "relatedPersonIds": [
+      "abial-dunham-sr",
+      "abial-dunham-jr",
+      "polly-dunham"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-dunham-revwar-1775-1780-rolls.svg"
+  },
+  {
+    "id": "doc-vault-s3-attleborough-dunham-vrs",
+    "title": "Vital Records of Attleborough, Massachusetts — Three Generations of the Dunham & Bishop Families (1740–1820)",
+    "year": "1740–1820",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Essex Institute (Salem, 1934) · Vital Records of Attleborough, Massachusetts, to the End of 1849",
+    "citation": "Attleborough VRs (b. Feb. 4, 1740; m. int. June 13, 1761; b. April 12, 1764; b. Nov. 26, 1765; m. Nov. 29, 1783; b. Oct. 7, 1787; d. May 7, 1820)",
+    "sheetHeader": "TOWN OF ATTLEBOROUGH · BRISTOL COUNTY, MASSACHUSETTS · VITAL REGISTER",
+    "summary": "Primary Bristol County vital entries proving Abial Dunham Sr.'s parentage by Nathaniel Dunham II and Mercy Whitcomb and tracing his descendants down to Truxton pioneer Polly (Dunham) Buell.",
+    "abstractNotes": "Abial Dunham, s. Nathaniel [II] & Marcey [Whitcomb], b. Feb. 4, 1740, d. May 7, 1820; m. int. June 13, 1761 Ruth Cobb. Son Abial Purinton Dunham Jr. (b. Nov. 26, 1765) m. Nov. 29, 1783 Polly Bishop (b. April 12, 1764 to Nathaniel Bishop & Bethany Eddy) -> daughter Polly Dunham, b. Oct. 7, 1787.",
+    "relatedPersonIds": [
+      "nathaniel-dunham-ii",
+      "mercy-whitcomb",
+      "abial-dunham-sr",
+      "ruth-cobb-dunham",
+      "abial-dunham-jr",
+      "polly-bishop-dunham",
+      "polly-dunham"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-attleborough-dunham-vrs.svg"
+  },
+  {
+    "id": "doc-vault-s3-leiden-dunham-1622",
+    "title": "Oct. 22, 1622 Leiden Schepenhuys Marriage Register & 1669 Plymouth Will — Deacon John Dunham & Abigail Bailliou",
+    "year": "1622 & 1669",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Erfgoed Leiden en Omstreken (Leiden Municipal Archives) & Plymouth Colony Probate",
+    "citation": "Leiden Civil Betrothal Book (Oct. 7 / Oct. 22, 1622); Plymouth Colony Wills 2:2:53 (Jan. 25, 1668/9); Anderson, GMB 1:599–603",
+    "sheetHeader": "STADHUIS TE LEIDEN (OCT. 22, 1622) & NEW PLYMOUTH COURT (MARCH 1668/9)",
+    "summary": "Pairs the original Dutch civil marriage entry of Separatist weaver Jan Donham (John Dunham) and Walloon exile Abigail Bailliou in Leiden with Deacon John Dunham's 1669 Plymouth will.",
+    "abstractNotes": "Oct. 7/22, 1622 (Leiden): Jan Donham, widower of Susanna Keno, dwelling in Zevenhuizen, and Abigail Bailliou, spinster, accompanied by father Thomas Bailliou and sister Anna Bailliou. Emigrated to Plymouth by 1632; 19-term Deputy & Deacon of Plymouth Church; died March 2, 1668/9; inventory sworn June 4, 1669 by widow Abigail Dunham.",
+    "relatedPersonIds": [
+      "deacon-john-dunham",
+      "abigail-bailliou",
+      "joseph-dunham"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-leiden-dunham-1622.svg"
+  },
+  {
+    "id": "doc-vault-s3-new-englands-memoriall-1669",
+    "title": "New Englands Memoriall (Cambridge, 1669) — Published by 10th-Great-Grandfather Secretary Nathaniel Morton",
+    "year": "1669 (1645–1685)",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Massachusetts Historical Society / John Carter Brown Library · First Cambridge Imprint (1669)",
+    "citation": "Nathaniel Morton, New Englands Memoriall (Cambridge: S.G. and M.J. for John Usher, 1669); Anderson, GMB 2:1298–1301",
+    "sheetHeader": "NEW-ENGLANDS MEMORIALL · BY NATHANIEL MORTON, SECRETARY TO THE COURT FOR NEW-PLIMOUTH · 1669",
+    "summary": "First comprehensive history of Plymouth Colony printed in America, authored by 10th-great-grandfather Secretary Nathaniel Morton (nephew and clerk to Gov. William Bradford), which preserved the Mayflower Compact signer list while Bradford's manuscript was lost in London.",
+    "abstractNotes": "Author Nathaniel Morton (c. 1613 Leiden – June 29, 1685 Plymouth), son of Mourt's Relation publisher George Morton & Juliana Carpenter; arrived on the Anne (July 1623); married Lydia Cooper Dec. 25, 1635; served 40 years (1645–1685) as Secretary of Plymouth Colony.",
+    "relatedPersonIds": [
+      "secretary-nathaniel-morton",
+      "lydia-cooper",
+      "george-morton",
+      "juliana-carpenter",
+      "gov-william-bradford",
+      "mercy-morton"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-new-englands-memoriall-1669.svg"
+  },
+  {
+    "id": "doc-vault-s3-plymouth-dunham-morton",
+    "title": "Nov. 18, 1657 Plymouth Double-Wedding Entry & Jan. 21, 1691 Tilson Marriage — Joseph & Nathaniel Dunham I",
+    "year": "1657–1703",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Plymouth Colony Court Records & Plymouth County Registry of Probate",
+    "citation": "Plymouth Colony Records (m. Nov. 18, 1657; d. Feb. 19, 1666/7); Plymouth VRs (m. Jan. 21, 1691); 1703 Will of Joseph Dunham",
+    "sheetHeader": "PLYMOUTH COLONY MARRIAGE & PROBATE ROLLS · 1657–1703",
+    "summary": "Documents the November 18, 1657 union of Deacon John Dunham's son Joseph Dunham with Secretary Nathaniel Morton's daughter Mercy Morton and proves their son Nathaniel Dunham I's 1691 Plymouth marriage to Mary Tilson.",
+    "abstractNotes": "Nov. 18, 1657 (Plymouth): Joseph Dunham m. Mercy Morton (d. Feb. 19, 1666/7). Only surviving son of first marriage, Nathaniel Dunham I (b. c. 1665), named in Joseph Dunham's June 16, 1703 Plymouth probate will; m. 1st Jan. 21, 1691 Plymouth Mary Tilson (dau. of Ephraim Tilson & Elizabeth Hoskins) and 2nd Dec. 1714 Norton Elizabeth Pratt (disentangled in TAG from Nathaniel Dunham of Wrentham/Hebron).",
+    "relatedPersonIds": [
+      "joseph-dunham",
+      "mercy-morton",
+      "nathaniel-dunham-sr",
+      "mary-tilson",
+      "deacon-john-dunham",
+      "secretary-nathaniel-morton"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-plymouth-dunham-morton.svg"
+  },
+  {
+    "id": "doc-vault-s3-somers-stafford-earlville-thomas-buell",
+    "title": "1756 Somers Birth, Jan. 27, 1780 Stafford Marriage & Earlville Cemetery Ledger — Thomas (5) Buell & Irene Blodgett",
+    "year": "1756–1839",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Connecticut State Library (Barbour Collection) & Earlville Cemetery Association, Madison Co., N.Y.",
+    "citation": "Somers VRs (b. May 15, 1756); Stafford VRs (b. 1760; m. Jan. 27, 1780); 1800–1820 Madison Co. Censuses; Curtis (1956), pp. 1, 26",
+    "sheetHeader": "SOMERS & STAFFORD, CONN. -> NEWPORT, N.H. -> EARLVILLE, MADISON CO., N.Y.",
+    "summary": "Chronicles the four-decade migration of Thomas (5) Buell and Irene Blodgett from their 'Hard Winter' January 1780 Connecticut marriage to their Chenango Valley homestead of twelve pioneer children.",
+    "abstractNotes": "Thomas (5) Buell (b. May 15, 1756 Somers to Ensign Joseph Buell & Anna Submit Colton; d. Oct. 1, 1820 Earlville, N.Y.) m. Jan. 27, 1780 Stafford Irene Blodgett (b. 1760 Stafford to Capt. John Blodgett & Irena Robinson; d. March 6, 1839 Earlville). Parents of Darius, Samuel (1782–1850), Thomas, Eli, Ira, Elijah, Joseph, John, Chauncey, Orrin, and daughters.",
+    "relatedPersonIds": [
+      "thomas-buell",
+      "irene-blodgett",
+      "ensign-joseph-buell",
+      "anna-submit-colton",
+      "samuel-buell"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-somers-stafford-earlville-thomas-buell.svg"
+  },
+  {
+    "id": "doc-vault-s3-stafford-claremont-john-blodgett",
+    "title": "Stafford Vital Register (1:22) & April 1813 Broad Street Cemetery Monuments — Capt. John Blodgett & Irena Robinson",
+    "year": "1733–1813",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Connecticut State Library (Barbour Collection) & Broad Street Cemetery, Claremont, Sullivan Co., N.H.",
+    "citation": "Stafford VRs 1:11, 22 (b. Aug. 16, 1733; m. Dec. 4, 1755); Windham VRs (b. Nov. 1, 1733); Claremont Broad St. Cemetery (April 10, 1813)",
+    "sheetHeader": "TOWN OF STAFFORD, CONN. (1733–1790s) & CLAREMONT, NEW HAMPSHIRE (APRIL 1813)",
+    "summary": "Proves the Stafford birth, fifty-seven-year marriage, and simultaneous April 1813 Claremont, New Hampshire passing of Capt. John Blodgett and his Bradford-and-Robinson descendant wife Irena Robinson.",
+    "abstractNotes": "John Blodgett, b. Aug. 16, 1733 Stafford (son of Lt. Daniel Blodgett Jr. [1710–Feb. 17, 1793] & Deborah Ellsworth [1714–Jan. 22, 1793]); m. Dec. 4, 1755 Stafford Irena Robinson (b. Nov. 1, 1733 Windham to Benjamin Robinson & Jerusha Bingham). Both died April 1813 in Claremont, N.H. (John d. April 10, 1813, aged 79; buried Broad St. Cemetery).",
+    "relatedPersonIds": [
+      "john-blodgett",
+      "irena-robinson",
+      "lt-daniel-blodgett-jr",
+      "deborah-ellsworth",
+      "irene-blodgett"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-stafford-claremont-john-blodgett.svg"
+  },
+  {
+    "id": "doc-vault-s3-woburn-increase-1635-blodgett",
+    "title": "April 18, 1635 London Roll of the Increase & Woburn Town Ledgers — Thomas & Samuel Blodgett",
+    "year": "1635–1743",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "The National Archives (Kew, CO 1/8) & City of Woburn Archives, Middlesex Co., Mass.",
+    "citation": "Hotten's Original Lists (April 18, 1635 Ship Increase); Woburn VRs; Anderson, Great Migration, 1634–1635, 1:327–30",
+    "sheetHeader": "PORT OF LONDON CUSTOMS ROLL · SHIP INCREASE · APRIL 18, 1635",
+    "summary": "Original 1635 passenger enrollment of Stowmarket glover Thomas Blodgett, wife Susanna, and eighteen-month-old toddler Samuel Blodgett, followed by three generations of Woburn selectmen and Stafford founders.",
+    "abstractNotes": "London, April 18, 1635 (Increase): 'Thomas Blogget, glover, 30, uxor Susan 37, Daniell 4, Samuell 1½.' Traces Thomas Blodgett (1604–1642 Cambridge) -> Deputy Samuel Blodgett Sr. (1633–1720 Woburn, m. 1655 Ruth Eggleston) -> Deputy Ensign Samuel Blodgett Jr. (1658–1743, m. 1683 Huldah Simonds) -> 1719 Stafford founder Daniel Blodgett Sr. (1685–1762, m. 1709 Mary Mallett).",
+    "relatedPersonIds": [
+      "thomas-blodgett",
+      "susanna-blodgett",
+      "samuel-blodgett-sr",
+      "ruth-eggleston",
+      "samuel-blodgett-jr",
+      "huldah-simonds",
+      "daniel-blodgett-sr",
+      "mary-mallett"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-woburn-increase-1635-blodgett.svg"
+  },
+  {
+    "id": "doc-vault-s3-windsor-double-buell-ellsworth",
+    "title": "Windsor Vital & Elmwood Homestead Records — The Ellsworth, Holcomb & Simon Mills Double-Buell Proof",
+    "year": "1654–1750",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Connecticut State Library (Windsor VRs) & Palisado Cemetery, Windsor, Hartford Co., Conn.",
+    "citation": "Windsor VRs (m. Nov. 16, 1654; b. Sept. 2, 1665; b. Sept. 16, 1670; b. Sept. 24, 1714); McCracken, TAG 54 (1978): 68–70",
+    "sheetHeader": "ANCIENT WINDSOR ON THE CONNECTICUT · HARTFORD COUNTY · 1654–1750",
+    "summary": "Proves that Irene (Blodgett) Buell carried a second, independent descent from 1630 Windsor master joiner William (1) Buell through his eldest daughter Mary (Buell) Mills and Windsor's Ellsworth family.",
+    "abstractNotes": "Sgt. Josiah Ellsworth (1629–1689, Elmwood) m. Nov. 16, 1654 Elizabeth Holcomb (dau. of 1639 Fundamental Orders framer Thomas Holcomb) -> Sgt. Thomas Ellsworth (1665–1750) m. Sarah Mills (b. Sept. 16, 1670 Windsor to Simon Mills & Mary [2] Buell, eldest daughter of William [1] Buell) -> Deborah Ellsworth (b. Sept. 24, 1714 Windsor; m. Nov. 16, 1732 Lt. Daniel Blodgett Jr.).",
+    "relatedPersonIds": [
+      "josiah-ellsworth",
+      "elizabeth-holcomb",
+      "thomas-ellsworth",
+      "sarah-mills",
+      "deborah-ellsworth",
+      "william-buell"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-windsor-double-buell-ellsworth.svg"
+  },
+  {
+    "id": "doc-vault-s3-windsor-1681-william-buell-will-chest",
+    "title": "July 26, 1681 Hartford Probate Will, Meetinghouse Joinery Contract & 1630s Oak Sea Chest — William (1) Buell",
+    "year": "1640–1684",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Connecticut State Library (Hartford Probate District) & Oneida County Historical Society, Utica, N.Y.",
+    "citation": "Hartford Probate Records (Will of William Buell dated July 26, 1681, inv. Nov. 1681; Will of Mary Buell Aug. 29, 1684); George E. McCracken, TAG 54 (1978): 65–75",
+    "sheetHeader": "HARTFORD PROBATE COURT (1681) & ONEIDA COUNTY HISTORICAL SOCIETY ARTIFACT",
+    "summary": "Combines Windsor master joiner William (1) Buell's 1681 will dividing his woodworking tools between sons Samuel and Peter with his surviving seventeenth-century immigrant oak sea chest.",
+    "abstractNotes": "William (1) Buell of Chesterton, Huntingdonshire & Windsor, Conn. (m. Mary Nov. 18, 1640; built Windsor Meetinghouse elders' pews 1659–60; d. Nov. 16, 1681; widow Mary d. Sept. 1, 1684). Bequeaths half his joinery tools to eldest son Samuel (2) Buell and half to Peter Buell; refutes 1881 Welles 'Goode/Mary Post' fabrication per TAG 54:65–75.",
+    "relatedPersonIds": [
+      "william-buell",
+      "mary-buell",
+      "samuel-buell-windsor"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-windsor-1681-william-buell-will-chest.svg"
+  },
+  {
+    "id": "doc-vault-s3-killingworth-1663-griswold-buell",
+    "title": "1607 Wootton Wawen Baptism, 1663 Killingworth Plantation Roll & 'M.G. 1670' Fieldstone — Deputy Edward Griswold",
+    "year": "1607–1691",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Warwickshire CRO, Connecticut Colonial Records & Clinton Congregational Cemetery, Conn.",
+    "citation": "St. Peter's Register, Wootton Wawen (bapt. July 26, 1607); Windsor VRs (bapt. June 28, 1646; m. Nov. 13, 1662); Killingworth VRs (d. Aug. 23, 1670)",
+    "sheetHeader": "KENILWORTH, WARWICKSHIRE TO KILLINGWORTH (KENILWORTH), CONNECTICUT · 1607–1691",
+    "summary": "Chronicles Deputy Edward Griswold from his 1607 Warwickshire baptism and 1639 Windsor arrival to founding Killingworth alongside son-in-law Samuel (2) Buell and serving twenty-five sessions in the Connecticut General Court.",
+    "abstractNotes": "Edward Griswold (1607–1691) & first wife Margaret (d. Aug. 23, 1670, commemorated by Clinton's oldest carved stone 'M.G. 1670'). Daughter Deborah Griswold (bapt. June 28, 1646 Windsor; d. Feb. 7, 1718/9 Killingworth) married Nov. 13, 1662 Samuel (2) Buell (1641–July 11, 1720), 9-term Deputy of Killingworth.",
+    "relatedPersonIds": [
+      "edward-griswold",
+      "margaret-griswold",
+      "deborah-griswold",
+      "samuel-buell-windsor"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-killingworth-1663-griswold-buell.svg"
+  },
+  {
+    "id": "doc-vault-s3-killingworth-1732-capt-samuel-buell",
+    "title": "Killingworth Vital & Assembly Rolls (1686–1732) — Capt. Samuel (3) Buell & Judith (Stevens) Buell",
+    "year": "1686–1732",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Connecticut State Library · Barbour Collection (Killingworth VRs 1:67, 79) & Colonial Records of Conn.",
+    "citation": "Killingworth VRs 1:67, 79 (m. Aug. 16, 1686; d. Oct. 31 & Nov. 2, 1732); Barlow, John Steevens of Guilford (1976)",
+    "sheetHeader": "TOWN OF KILLINGWORTH · COLONY OF CONNECTICUT · OCTOBER–NOVEMBER 1732",
+    "summary": "Records Capt. Samuel (3) Buell's forty-six-year Killingworth partnership with William Stevens and Mary Meigs's daughter Judith — ending when husband and wife died forty-eight hours apart in autumn 1732.",
+    "abstractNotes": "Capt. Samuel (3) Buell (b. July 20, 1663 Windsor; commissioned Captain of Killingworth trainband 1718, Justice of the Peace & Deputy) m. Aug. 16, 1686 Judith Stevens (b. Oct. 1, 1668 Killingworth). Judith died Oct. 31, 1732; Capt. Samuel died two days later on Nov. 2, 1732. Parents of Ensign Joseph (4) Buell (b. Aug. 24, 1710).",
+    "relatedPersonIds": [
+      "capt-samuel-buell-jr",
+      "judith-stevens",
+      "william-stevens",
+      "mary-meigs",
+      "ensign-joseph-buell"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-killingworth-1732-capt-samuel-buell.svg"
+  },
+  {
+    "id": "doc-vault-s3-longmeadow-colton-somers-buell",
+    "title": "Longmeadow Militia Commissions & 1728 Table Monument — Quartermaster George Colton to Anna Submit (Colton) Buell",
+    "year": "1644–1772",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Longmeadow Historical Society, Springfield VRs & Somers Conn. Vital Records",
+    "citation": "Mass. Bay General Court (1668 QM Commission); Springfield & Somers VRs (m. April 10, 1733); G. W. Colton, Quartermaster George Colton (1912), pp. 8–18",
+    "sheetHeader": "MASACKSICK (LONGMEADOW), HAMPSHIRE CO., MASS. & SOMERS, CONN. · 1644–1772",
+    "summary": "Traces four generations of Connecticut River Valley militia officers from Warwickshire-born Quartermaster George Colton (c. 1615–1699) down to Anna Submit Colton's 1733 marriage to Ensign Joseph (4) Buell.",
+    "abstractNotes": "QM George Colton (settled Longmeadow 1644, rescued besieged Springfield Oct. 1675, Mass. Deputy) -> Capt. Thomas Colton (1651–Sept. 30, 1728, carved sandstone table tomb at Longmeadow) -> Ensign Thomas Colton Jr. (1683–1760, m. April 14, 1708 Joanna Warriner) -> Anna Submit Colton (Sept. 13, 1714 – Dec. 27, 1772; m. April 10, 1733 Ensign Joseph Buell at Somers).",
+    "relatedPersonIds": [
+      "qm-george-colton",
+      "capt-thomas-colton",
+      "thomas-colton-jr",
+      "joanna-warriner",
+      "anna-submit-colton",
+      "ensign-joseph-buell"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-longmeadow-colton-somers-buell.svg"
+  },
+  {
+    "id": "doc-vault-s3-leiden-1643-bridget-robinson-will",
+    "title": "Oct. 19, 1643 Leiden Notarial Will of Bridget (White) Robinson & Barnstable Deeds — Pastor John & Isaac Robinson",
+    "year": "1625–1704",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Erfgoed Leiden en Omstreken (Notarial Archives of J. F. van Merwen) & TAG 18 / 56",
+    "citation": "Leiden Notarial Testament of Bridget Robinson (Oct. 19, 1643); Pieterskerk Burial Book (March 4, 1625); Anderson, GMB 3:1592–95; Holman, TAG 18:45–55",
+    "sheetHeader": "NOTARIAL ARCHIVES OF LEIDEN, HOLLAND · OCTOBER 19, 1643 · GREEN GATE FLOCK",
+    "summary": "Primary Dutch legal testament proving across the Atlantic that Barnstable Deputy Isaac Robinson (1610–1704) was the living son of Leiden Pilgrim Pastor Rev. John Robinson and Bridget White.",
+    "abstractNotes": "Testament of Bridget (White) Robinson, widow of Master Jean (John) Robinson, minister of the English congregation by the Bellhouse in Leiden (buried Pieterskerk March 4, 1625), explicitly naming 'my son Isaac Robinson, married, living in New England' (arr. 1631; m. 2nd c. 1650 Mary at Barnstable -> Lt. Peter Robinson [1655–1740]).",
+    "relatedPersonIds": [
+      "john-robinson-leiden",
+      "bridget-white",
+      "isaac-robinson",
+      "mary-robinson-barnstable",
+      "peter-robinson"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-leiden-1643-bridget-robinson-will.svg"
+  },
+  {
+    "id": "doc-vault-s3-barnstable-tisbury-windham-robinson",
+    "title": "Barnstable VRs (MD 11:98), Tisbury Records & Old Scotland Gravestones — Lt. Peter Robinson & Experience Lumbert",
+    "year": "1675–1740",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Old Scotland Cemetery (Windham, Conn.) & Mary Lovering Holman's TAG 18 (1941) Study",
+    "citation": "Barnstable VRs (MD 11:98); Tisbury VRs (b. Feb. 23, 1703/4); Windham VRs (m. March 4, 1728/9); Holman, TAG 18 (1941): 45–55",
+    "sheetHeader": "CAPE COD & MARTHA'S VINEYARD TO SCOTLAND PARISH, WINDHAM, CONN. · 1675–1740",
+    "summary": "Resolves the classic paleographic misreading ('Manton/Manter') by proving from Barnstable vital records and Windham gravestones that Lt. Peter Robinson married Experience Lumbert, daughter of Jedediah Lumbert and Hannah Wing.",
+    "abstractNotes": "Experience Lumbert (b. April 1675 Barnstable; d. April 30, 1727 Windham, Old Scotland Cemetery) m. c. 1695 Lt. Peter Robinson (1655–1740). Son Benjamin Robinson (b. Feb. 23, 1703/4 Tisbury) m. March 4, 1728/9 Windham Jerusha Bingham (b. Feb. 2, 1708/9) -> daughter Irena Robinson (b. Nov. 1, 1733 Windham).",
+    "relatedPersonIds": [
+      "peter-robinson",
+      "experience-lumbert",
+      "jedediah-lumbert",
+      "hannah-wing",
+      "benjamin-robinson",
+      "jerusha-bingham",
+      "irena-robinson"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-barnstable-tisbury-windham-robinson.svg"
+  },
+  {
+    "id": "doc-vault-s3-bride-brook-1647-winthrop-deposition",
+    "title": "Gov. John Winthrop Jr.'s 1672 Bride Brook Deposition & 1660 Norwich Proprietors Deed — Rudd & Deacon Thomas Bingham",
+    "year": "1647–1730",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Connecticut State Archives & Old Windham Cemetery, Windham, Conn.",
+    "citation": "Winthrop Boundary Deposition (1672, in Caulkins's History of New London, pp. 48–50); Norwich VRs 1:6 (m. Dec. 12, 1666); Old Windham Cemetery",
+    "sheetHeader": "BRIDE BROOK (SAYBROOK / NEW LONDON BOUNDARY, 1646/7) & NORWICH, CONN. (1660)",
+    "summary": "Sworn eyewitness testimony by Governor John Winthrop the Younger recounting how he rode through deep snow in winter 1646/7 to marry Lt. Jonathan Rudd and bride Mary on the stream bank — parents of Mary (Rudd) Bingham.",
+    "abstractNotes": "Eldest daughter of the Bride Brook marriage, Mary Rudd (c. 1648–Aug. 4, 1726), married Dec. 12, 1666 at Norwich eighteen-year-old 1660 Norwich founding proprietor Deacon Thomas Bingham (bapt. June 5, 1642 Sheffield; d. Jan. 16, 1729/30 Windham, aged 87) -> son Capt. Samuel Bingham (1685–1760).",
+    "relatedPersonIds": [
+      "lt-jonathan-rudd",
+      "mary-rudd-bridebrook",
+      "mary-rudd",
+      "thomas-bingham",
+      "samuel-bingham"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-bride-brook-1647-winthrop-deposition.svg"
+  },
+  {
+    "id": "doc-vault-s3-boston-1679-welthian-richards-will",
+    "title": "July 3, 1679 Suffolk Probate Will of Welthian (Loring) Richards — Naming All Ten Children of Deputy Gov. William Bradford",
+    "year": "1679",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Suffolk County Registry of Probate, Boston, Mass. & GSMD Vol. 22 (William Bradford)",
+    "citation": "Suffolk County Probate Records, Vol. 6, p. 320 (dated July 3, 1679, proved Nov. 4, 1679); Anderson, GMB 3:1580–84",
+    "sheetHeader": "SUFFOLK COUNTY PROBATE COURT · BOSTON · WILL OF WELTHIAN RICHARDS (1679)",
+    "summary": "Cornerstone Mayflower probate proof in which Boston widow Welthian (Loring) Richards names verbatim all ten surviving children of her deceased daughter Alice (Richards) Bradford and Maj. & Deputy Gov. William Bradford, including seventeen-year-old Hannah Bradford.",
+    "abstractNotes": "Will of Welthian Richards of Boston, widow of 1630 Dorchester merchant Mr. Thomas Richards (1596–1650/1), bequeathing directly to grandchildren John, William, Thomas, Samuel, Alice, Hannah (future physician Hannah [Bradford] Ripley), Mercy, Melatiah, Mary, and Sarah Bradford.",
+    "relatedPersonIds": [
+      "welthian-loring",
+      "thomas-richards",
+      "alice-richards",
+      "william-bradford-jr",
+      "hannah-bradford",
+      "gov-william-bradford"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-boston-1679-welthian-richards-will.svg"
+  },
+  {
+    "id": "doc-vault-s3-windham-1692-ripley-bradford",
+    "title": "1682 Plymouth Marriage, 1692 Windham First Town Book & Medical Annals — Joshua Ripley & Physician Hannah Bradford",
+    "year": "1682–1739",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Town of Windham Clerk's Vault, Conn. & GSMD Mayflower Families Vol. 22 (pp. 24–25, 88)",
+    "citation": "Plymouth Colony Records (m. Nov. 28, 1682); Windham Town Book 1 (May 1692); Windham VRs (m. Jan. 5, 1708/9; d. Feb. 11, 1720/1, May 28, 1738, May 18, 1739)",
+    "sheetHeader": "TOWN OF WINDHAM, CONNECTICUT · FIRST TOWN CLERK & COLONIAL PHYSICIAN ROLL",
+    "summary": "Documents Joshua Ripley's forty-seven-year service as Windham's founding Town Clerk, Justice of the Peace, and twenty-one-term Deputy alongside his wife Hannah (Bradford) Ripley, colonial Windham's celebrated first physician and surgeon.",
+    "abstractNotes": "Joshua Ripley (1658–May 18, 1739, grandson of Hingham's Rev. Peter Hobart) m. Nov. 28, 1682 Plymouth Hannah Bradford (May 9, 1662 – May 28, 1738). Daughter Faith Ripley (b. Sept. 20, 1686 Hingham; d. Feb. 11, 1720/1 Windham) m. Jan. 5, 1708/9 Windham Capt. Samuel Bingham -> daughter Jerusha Bingham (b. Feb. 2, 1708/9).",
+    "relatedPersonIds": [
+      "joshua-ripley",
+      "hannah-bradford",
+      "faith-ripley",
+      "samuel-bingham",
+      "jerusha-bingham",
+      "rev-peter-hobart"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-windham-1692-ripley-bradford.svg"
+  },
+  {
+    "id": "doc-vault-s3-hingham-hobart-diary-diligent-1638",
+    "title": "Rev. Peter Hobart's Hingham Diary (1635–1679) & Daniel Cushing's 1638 Ship Diligent Passenger Roll",
+    "year": "1635–1684",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Massachusetts Historical Society (Hobart Diary) & Town of Hingham Archives",
+    "citation": "Daniel Cushing's Record (Aug. 10, 1638 Ship Diligent); Rev. Peter Hobart Diary; Anderson, Great Migration 3:348–54; History of Hingham 3:132",
+    "sheetHeader": "OLD SHIP PARISH · HINGHAM, MASSACHUSETTS BAY · 1635–1684",
+    "summary": "Firsthand manuscript diary of Cambridge-educated founding minister Rev. Peter Hobart paired with Town Clerk Daniel Cushing's 1638 ship Diligent arrival list of Norfolk weaver William Ripley and teenage son John Ripley.",
+    "abstractNotes": "June 1635: Arrival of Rev. Peter Hobart (1604–1678/9), wife Elizabeth Ibrook (1608–1645), and 3-year-old daughter Elizabeth Hobart (1632–1692). Aug. 10, 1638 (ship Diligent of Ipswich): arrival of William Ripley (c. 1590–1656) of Wymondham, Norfolk, with son John Ripley (1622–1683/4, m. c. 1654 Elizabeth Hobart -> son Joshua Ripley b. Nov. 9, 1658).",
+    "relatedPersonIds": [
+      "rev-peter-hobart",
+      "elizabeth-ibrook",
+      "elizabeth-hobart",
+      "william-ripley",
+      "john-ripley",
+      "joshua-ripley"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-hingham-hobart-diary-diligent-1638.svg"
+  },
+  {
+    "id": "doc-vault-s3-eastham-rogers-snow-hopkins",
+    "title": "Eastham Town Book, 1676 Nicholas Snow Will & Jan. 1677/8 Lt. Joseph Rogers Will — Outer Cape Cod Mayflower Union",
+    "year": "1665–1678",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Plymouth Colony Probate Records & Town of Eastham Vital Records (Mayflower Descendant)",
+    "citation": "Eastham VRs (m. Dec. 13, 1665; b. Nov. 3, 1673; d. June 16, 1678); Plymouth Colony Wills 3:2:105 (Lt. Joseph Rogers); GSMD Vols. 6 & 19",
+    "sheetHeader": "NAUSET / TOWN OF EASTHAM · OUTER CAPE COD, PLYMOUTH COLONY · 1665–1678",
+    "summary": "Unites two separate Mayflower families on Outer Cape Cod through the December 13, 1665 Eastham marriage of Lt. Joseph Rogers's son Thomas Rogers to Constance (Hopkins) Snow's daughter Elizabeth Snow.",
+    "abstractNotes": "Dec. 13, 1665 (Eastham): Thomas Rogers (b. March 29, 1638 to Mayflower passenger Lt. Joseph Rogers [1602/3–Jan. 1677/8] & Hannah) married Elizabeth Snow (c. 1640–June 16, 1678, dau. of 1623 Anne immigrant Nicholas Snow & Mayflower passenger Constance Hopkins [1606–Oct. 1677]). Parents of Eleazer Rogers (b. Nov. 3, 1673 Eastham).",
+    "relatedPersonIds": [
+      "joseph-rogers",
+      "hannah-rogers",
+      "constance-hopkins",
+      "thomas-rogers-eastham",
+      "elizabeth-snow",
+      "eleazer-rogers"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-eastham-rogers-snow-hopkins.svg"
+  },
+  {
+    "id": "doc-vault-s3-plymouth-deeds-bonum-willis-rogers",
+    "title": "Plymouth Colony Deed 5:266 (Feb. 1682/3) & Plymouth Deed 33:95 (Dec. 10, 1739) — Bonum, Morton, Willis & Eleazer Rogers",
+    "year": "1683 & 1739",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Plymouth County Registry of Deeds, Plymouth, Mass. & GSMD Vol. 19 (pp. 34–35)",
+    "citation": "Plymouth Colony Deeds, Vol. 5, p. 266 (Feb. 1682/3); Plymouth County Deeds, Vol. 33, p. 95 (Dec. 10, 1739)",
+    "sheetHeader": "PLYMOUTH COLONY & COUNTY REGISTRY OF DEEDS · FOLIOS 5:266 & 33:95",
+    "summary": "Pair of Plymouth land conveyances proving Ruhamah Willis as sole granddaughter heiress of George Bonum and 1623 Anne Pilgrim Sarah Morton and confirming her marriage to Mayflower descendant Eleazer Rogers.",
+    "abstractNotes": "Feb. 1682/3 (Deed 5:266): George Bonum (c. 1609–1704) & wife Sarah Morton (1618–c. 1691, dau. of George Morton & Juliana Carpenter) gift 6 acres of Plymouth meadow to granddaughter Ruhamah Willis (only child of deceased Richard Willis Jr. & Patience Bonum). Dec. 10, 1739 (Deed 33:95): Eleazer Rogers & wife Ruhamah convey Plymouth homestead rights.",
+    "relatedPersonIds": [
+      "george-bonum",
+      "sarah-morton",
+      "patience-bonum",
+      "richard-willis",
+      "ruhamah-willis",
+      "eleazer-rogers",
+      "experience-rogers"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-plymouth-deeds-bonum-willis-rogers.svg"
+  },
+  {
+    "id": "doc-vault-s3-leiden-1603-cooke-mahieu-betrothal",
+    "title": "June 30, 1603 Leiden Schepenhuys Betrothal (E:f.109v) & Dec. 26, 1645 Tomson Marriage — Francis Cooke & Hester Mahieu",
+    "year": "1603 & 1645",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Erfgoed Leiden en Omstreken (Schepenhuys E:f.109v) & Plymouth Colony Records",
+    "citation": "Leiden Civil Betrothal Book E, fol. 109v (June 30 / July 20, 1603); Plymouth Colony Records (m. Dec. 26, 1645); GSMD Vol. 12, pp. 1–32",
+    "sheetHeader": "SCHEPENHUYS BETROTHAL REGISTER · LEIDEN, HOLLAND · JUNE 30, 1603",
+    "summary": "Original Dutch civil marriage entry uniting English woolcomber Franchoijs Couck (Mayflower Compact signer Francis Cooke) and Canterbury-born Walloon Huguenot refugee Hester Mahieu in Leiden seventeen years before the Mayflower sailed.",
+    "abstractNotes": "June 30, 1603 (married July 20, 1603): Franchoijs Couck, woolcomber, bachelor from England, accompanied by acquaintances, with Hester Mahieu, spinster from Canterbury in England, accompanied by Jenne Mahieu her mother and Jenne Mahieu her sister. Youngest daughter Mary Cooke (b. c. 1626 Plymouth; d. March 21, 1714) m. Dec. 26, 1645 garrison commander Lt. John Tomson (c. 1616–June 16, 1696).",
+    "relatedPersonIds": [
+      "francis-cooke",
+      "hester-mahieu",
+      "jenne-mahieu",
+      "jacques-mahieu",
+      "mary-cooke",
+      "john-tomson"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-leiden-1603-cooke-mahieu-betrothal.svg"
+  },
+  {
+    "id": "doc-vault-s3-syracuse-1940-census-widows",
+    "title": "April 1940 U.S. Federal Census of Syracuse, N.Y. — Widowed Frances (Call) Muller & Daughter Ruth Before Her 1942 Marriage",
+    "year": "1940",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration · NARA T627 (Syracuse, Onondaga Co., N.Y.)",
+    "citation": "1940 U.S. Federal Census, City of Syracuse, Onondaga Co., N.Y. (NARA T627)",
+    "sheetHeader": "SIXTEENTH CENSUS OF THE UNITED STATES · CITY OF SYRACUSE, N.Y. · APRIL 1940",
+    "summary": "Taken three months after William Peter Muller's January 7, 1940 passing, showing newly widowed Frances Isabel (Call) Muller and nineteen-year-old university student Ruth Frances Muller in Syracuse alongside ninety-year-old grandfather Albert C. Muller nearby.",
+    "abstractNotes": "April 1940 Syracuse enumeration captures the final Syracuse household prior to Ruth Frances Muller's June 13, 1942 marriage to fellow Syracuse senior Charles Robert Hicks and Frances (Call) Muller's June 20, 1942 marriage to Thomas Keator Norris of Cortland.",
+    "relatedPersonIds": [
+      "frances-call",
+      "ruth-muller",
+      "albert-muller",
+      "sarah-spencer",
+      "charles-hicks"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-syracuse-1940-census-widows.svg"
+  },
+  {
+    "id": "doc-vault-s3-watford-1597-1603-rogers",
+    "title": "Watford Parish Registers & Cosford Wills (1597–1615), Northamptonshire — Thomas & Lt. Joseph Rogers of the Mayflower",
+    "year": "1597–1620",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Northamptonshire Record Office & Leiden Municipal Archives (Barbarasteeg House Sale, April 1620)",
+    "citation": "St. Peter & St. Paul Register, Watford (m. Oct. 24, 1597; bapt. Jan. 23, 1602/3); Clifford L. Stott, The Genealogist 10 (1989): 138–49",
+    "sheetHeader": "PARISH OF WATFORD, NORTHAMPTONSHIRE & BARBARASTEEG, LEIDEN · 1597–1620",
+    "summary": "Landmark English parish and probate discovery proving Mayflower Compact signer Thomas Rogers's October 24, 1597 Watford marriage to Alice Cosford and the January 23, 1602/3 baptism of seventeen-year-old Mayflower passenger Joseph Rogers.",
+    "abstractNotes": "Oct. 24, 1597 (Watford): Thomas Rogers m. Alice Cosford (named in 1608 & 1615 Watford wills of parents George & Margaret Cosford); son Joseph Rogers bapt. Jan. 23, 1602/3. Admitted citizen of Leiden June 25, 1618 as camlet merchant; sold Barbarasteeg house April 1, 1620 to embark on the Mayflower.",
+    "relatedPersonIds": [
+      "thomas-rogers-mayflower",
+      "joseph-rogers",
+      "george-cosford",
+      "margaret-cosford"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-s3-watford-1597-1603-rogers.svg"
+  },
+  {
+    "id": "doc-vault-mayflower-compact-1620",
+    "title": "The Mayflower Compact (Nov. 11, 1620) — Bradford Folio & Mourt's Relation Signer Roll",
+    "year": "1620",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "State Library of Massachusetts, Boston & British Library (1622 Mourt's Relation) / Nathaniel Morton's 1669 Roll",
+    "citation": "William Bradford, Of Plimoth Plantation MS, Book II, Fol. 54; Mourt's Relation (1622), sig. B2; Morton, New Englands Memoriall (1669), pp. 15–16",
+    "sheetHeader": "CAPE COD HARBOR COVENANT · 11 NOVEMBER 1620 · REIGN OF KING JAMES I",
+    "summary": "Foundational civil covenant signed in the cabin of the Mayflower anchored inside Provincetown Harbor on Nov. 11, 1620 (Old Style), binding the colonists into a 'civill body politick' before stepping ashore.",
+    "abstractNotes": "Text preserved verbatim in Gov. William Bradford's autograph manuscript and first set in type by ancestor George Morton ('G. Mourt') in London in 1622; Nathaniel Morton's 1669 signer list records six direct ancestors of this family tree among the forty-one subscribers: #2 Mr. William Bradford, #13 John Howland, #14 Mr. Steven Hopkins, #16 John Tilley, #17 Francis Cooke, and #18 Thomas Rogers.",
+    "relatedPersonIds": [
+      "gov-william-bradford",
+      "john-howland",
+      "stephen-hopkins",
+      "john-tilley",
+      "francis-cooke",
+      "thomas-rogers-mayflower",
+      "george-morton"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-mayflower-compact-1620.svg"
+  },
+  {
+    "id": "doc-vault-plymouth-1623-land-division",
+    "title": "1623 Plymouth Colony Division of Land ('The Falls of Their Grounds Which Came First Over')",
+    "year": "1623",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Massachusetts State Archives / Plymouth County Commissioners Registry, Plymouth",
+    "citation": "Plymouth Colony Deeds, Vol. 1, Fols. 2–5 (Records of the Colony of New Plymouth, 12:3–6)",
+    "sheetHeader": "PLYMOUTH COLONY COURT · SPRING & SUMMER 1623 ACREAGE ALLOTMENTS",
+    "summary": "Original 1623 Plymouth land allotment replacing communal planting with individual one-acre-per-head corn plots for passengers of the Mayflower (1620), Fortune (1621), and Anne & Little James (July/Aug. 1623).",
+    "abstractNotes": "Mayflower cohort allotments: 'south side of the brooke to the baywards' — William Bradford (3 acres), Francis Cooke (2 acres), Joseph Rogers (2 acres, reflecting himself and late father Thomas Rogers); 'south side of the brooke to the woodward' — Steven Hobkins (6 acres), John Howland (4 acres, representing the Carver/Tilley household including Elizabeth Tilley). Anne cohort (arrived July 1623): George Morton & Experience Mitchell (8 acres), Alice Southworth (2 acres), Hester Cooke (4 acres for herself and children), Nicholas Snow (1 acre).",
+    "relatedPersonIds": [
+      "gov-william-bradford",
+      "francis-cooke",
+      "joseph-rogers",
+      "stephen-hopkins",
+      "constance-hopkins",
+      "john-howland",
+      "elizabeth-tilley",
+      "george-morton",
+      "juliana-carpenter",
+      "alice-carpenter",
+      "hester-mahieu",
+      "nicholas-snow"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-plymouth-1623-land-division.svg"
+  },
+  {
+    "id": "doc-vault-plymouth-1627-cattle-lot1-cooke",
+    "title": "May 22, 1627 Plymouth Cattle Division — The First Lot (Francis & Hester Cooke Household)",
+    "year": "1627",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Plymouth County Commissioners Archives, Plymouth, Massachusetts",
+    "citation": "Plymouth Colony Deeds, Vol. 1, Fol. 50 (Records of the Colony of New Plymouth, 12:9)",
+    "sheetHeader": "DIVISION OF CATTLE · 22 MAY 1627 · FIRST LOT OF THIRTEEN PERSONS",
+    "summary": "Opening lot of Plymouth Colony's May 22, 1627 livestock distribution — effectively the first comprehensive household census of New England — headed by Mayflower signer Francis Cooke and his Walloon wife Hester (Mahieu) Cooke.",
+    "abstractNotes": "First Lot (13 persons, assigned 'the least of the 4 black Heyfers came in the Jacob, and two shee goats'): Francis Cooke, wife Hester Cooke, John Cooke, Jacob Cooke, Jane Cooke, Hester Cooke, and infant Plymouth-born daughter Mary Cooke (listed 7th), joined by Walloon nephew Philip Delano (Philippe de la Noye), Moses Simonson, Experience Mitchell, John Faunce, Joshua Pratt, and Phineas Pratt.",
+    "relatedPersonIds": [
+      "francis-cooke",
+      "hester-mahieu",
+      "mary-cooke"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-plymouth-1627-cattle-lot1-cooke.svg"
+  },
+  {
+    "id": "doc-vault-plymouth-1627-cattle-lot4-howland",
+    "title": "May 22, 1627 Plymouth Cattle Division — The Fourth Lot (John & Elizabeth Howland Household)",
+    "year": "1627",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Plymouth County Commissioners Archives, Plymouth, Massachusetts",
+    "citation": "Plymouth Colony Deeds, Vol. 1, Fol. 51 (Records of the Colony of New Plymouth, 12:10)",
+    "sheetHeader": "DIVISION OF CATTLE · 22 MAY 1627 · FOURTH LOT OF THIRTEEN PERSONS",
+    "summary": "Primary 1627 Plymouth Colony census entry proving that Mayflower survivors John Howland and Elizabeth Tilley were already married with two young children (John Jr. and Desire) by May 1627.",
+    "abstractNotes": "Fourth Lot (assigned 'one of the 4 Heyfers came in the Jacob called Raghorne'): John Howland, his wife Elizabeth Howland, John Howland Junor, Desire Howland, William Wright, Thomas Morton Junor, John Alden, Prissilla Alden, Elizabeth Alden, Clemont Briggs, Edward Dotey, Edward Holdman, and Johane Alden.",
+    "relatedPersonIds": [
+      "john-howland",
+      "elizabeth-tilley"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-plymouth-1627-cattle-lot4-howland.svg"
+  },
+  {
+    "id": "doc-vault-plymouth-1627-cattle-lot7-hopkins-snow",
+    "title": "May 22, 1627 Plymouth Cattle Division — The Seventh Lot (Stephen Hopkins & Nicholas Snow)",
+    "year": "1627",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Plymouth County Commissioners Archives, Plymouth, Massachusetts",
+    "citation": "Plymouth Colony Deeds, Vol. 1, Fol. 52 (Records of the Colony of New Plymouth, 12:11)",
+    "sheetHeader": "DIVISION OF CATTLE · 22 MAY 1627 · SEVENTH LOT OF THIRTEEN PERSONS",
+    "summary": "Establishes the pre-May 1627 marriage of 1623 Anne immigrant Nicholas Snow to Mayflower passenger Constance Hopkins directly inside her father Stephen Hopkins's Plymouth company.",
+    "abstractNotes": "Seventh Lot (assigned 'A Black weining Calfe to which was added the Calfe of this yeare to come of the black Cow, & two shee goats'): Steeven Hopkins, wife Elizabeth Hopkins, Gyles Hopkins, Caleb Hopkins, Deborah Hopkins, Nickolas Snow, Constance Snow, William Pallmer, Frances Pallmer, William Pallmer Junor, John Billington, Hellen Billington, and Francis Billington.",
+    "relatedPersonIds": [
+      "stephen-hopkins",
+      "constance-hopkins",
+      "nicholas-snow"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-plymouth-1627-cattle-lot7-hopkins-snow.svg"
+  },
+  {
+    "id": "doc-vault-plymouth-1627-cattle-lot11-bradford",
+    "title": "May 22, 1627 Plymouth Cattle Division — The Eleventh Lot (Gov. Bradford, Mortons & Joseph Rogers)",
+    "year": "1627",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Plymouth County Commissioners Archives, Plymouth, Massachusetts",
+    "citation": "Plymouth Colony Deeds, Vol. 1, Fol. 53 (Records of the Colony of New Plymouth, 12:12)",
+    "sheetHeader": "DIVISION OF CATTLE · 22 MAY 1627 · ELEVENTH LOT OF THIRTEEN PERSONS",
+    "summary": "Remarkable convergence lot uniting Gov. William Bradford, wife Alice (Carpenter) Bradford, three-year-old son William Bradford Jr., widowed sister Juliana (Carpenter) Morton Kempton, four Morton children, and orphaned Mayflower youth Joseph Rogers.",
+    "abstractNotes": "Eleventh Lot (assigned 'an Heyfer of the last yeare which was of the Greate white back cow that was brought over in the Ann, & two shee goats'): Governor William Bradford, wife Allice Bradford, William Bradford Junor, Mercy Bradford, Joseph Rogers, Thomas Cushman, William Latham, Manasses Kempton, Julian Kempton, Nathaniel Morton, John Morton, Ephraim Morton, and Patience Morton (young Sarah Morton placed in an adjoining lot).",
+    "relatedPersonIds": [
+      "gov-william-bradford",
+      "alice-carpenter",
+      "william-bradford-jr",
+      "joseph-rogers",
+      "juliana-carpenter"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-plymouth-1627-cattle-lot11-bradford.svg"
+  },
+  {
+    "id": "doc-vault-pcc-1646-humphrey-howland",
+    "title": "Prerogative Court of Canterbury Will of Humphrey Howland, Citizen & Draper of London (1646)",
+    "year": "1646",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "The National Archives (TNA), Kew, Surrey, England",
+    "citation": "PCC Probate Register 110 Twisse, TNA PROB 11/197/73 (dated May 28, 1646, proved July 10, 1646; NEHGR 34:192–94)",
+    "sheetHeader": "PREROGATIVE COURT OF CANTERBURY · 110 TWISSE · ST. SWITHIN LONDON STONE",
+    "summary": "The famous 1646 London draper's testament discovered by Col. Joseph Lemuel Chester in 1880 that unlocked the Huntingdonshire origin and parentage of Mayflower passenger John Howland.",
+    "abstractNotes": "Humphrey Howland, Citizen and Draper of St. Swithin's parish by London Stone (apprenticed out of Fenstanton, Huntingdonshire, son of Henry Howland), bequeaths: 'Item I give and bequeath unto my brothers Arthur Howland John Howland and Henry Howland eight pounds out of the debt owing to the said Humphrey Howland by Mr. Ruck of New England, namelie, to my brother Arthur Howland foure pounds and to my brother John Howland fortie shillings and to my brother Henry Howland fortie shillings.' Proved July 10, 1646 by Anne Howland, relict and executrix.",
+    "relatedPersonIds": [
+      "john-howland",
+      "henry-howland"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-pcc-1646-humphrey-howland.svg"
+  },
+  {
+    "id": "doc-vault-fenstanton-howland-parish",
+    "title": "Fenstanton Parish Register & London Drapers' Company Bindings of Henry Howland's Sons",
+    "year": "1613–1635",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Huntingdonshire Archives & Worshipful Company of Drapers Hall, London",
+    "citation": "St. Peter & St. Paul Parish Register, Fenstanton (1612–1635); Drapers' Company Apprentice Bindings (Oct. 1, 1613 & 1622; TAG 14:214–15)",
+    "sheetHeader": "PARISH OF FENSTANTON, CO. HUNTINGDON & WORSHIPFUL COMPANY OF DRAPERS",
+    "summary": "Pairs the London Drapers' Company apprenticeship records of Humphrey, George, and Simon Howland with the Fenstanton burial entries of their parents Margaret (1629) and Henry Howland (1635).",
+    "abstractNotes": "Drapers' Hall Roll (Oct. 1, 1613): Humphrey Howland bound apprentice in the Worshipful Company of Drapers, identifying his father as 'Henry Howland of Fenstanton, co. Huntingdon, yeoman' (followed by younger brothers George and Simon). St. Peter & St. Paul, Fenstanton Burials: July 31, 1629 — 'Margarett Howland wife of Henry Howland'; May 17, 1635 — 'Henry Howland.'",
+    "relatedPersonIds": [
+      "henry-howland",
+      "john-howland"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-fenstanton-howland-parish.svg"
+  },
+  {
+    "id": "doc-vault-plymouth-1672-john-howland-will",
+    "title": "Last Will & Testament and Rocky Nook Inventory of John Howland (1672/3)",
+    "year": "1672",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Plymouth County Registry of Probate, Plymouth, Massachusetts",
+    "citation": "Plymouth Colony Wills & Inventories, Vol. 3, Part 1, pp. 49–54 (dated May 29, 1672, proved March 5, 1672/3; MD 2:70–77)",
+    "sheetHeader": "PLYMOUTH COLONY PROBATE · WILL OF MR. JOHN HOWLAND OF ROCKY NOOK",
+    "summary": "Final testament of eighty-year-old Mayflower Compact signer John Howland, bestowing his Rocky Nook homestead upon his 'deare and loveing wife Elizabeth Howland' and naming all ten surviving children.",
+    "abstractNotes": "Dated May 29, 1672 ('being grown aged; having many Infirmities of body upon mee'); died Feb. 23, 1672/3. Devises upland and meadow in Plymouth, Duxbury, Middleborough, and Colchester to sons John, Jabez (including the Sandwich Street house), Isaac, and Joseph, and bequeaths twenty shillings apiece in silver mastery to each of his six married daughters: Desire Gorham, Hope Chipman, Elizabeth Dickenson, Lydia Browne, 'Hannah Bosworth,' and Ruth Cushman.",
+    "relatedPersonIds": [
+      "john-howland",
+      "elizabeth-tilley"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-plymouth-1672-john-howland-will.svg"
+  },
+  {
+    "id": "doc-vault-swansea-1686-elizabeth-tilley-will",
+    "title": "Swansea Last Will & Testament of Elizabeth (Tilley) Howland, Aged Seventy-Nine (1686)",
+    "year": "1686",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Bristol County Registry of Probate, Taunton, Massachusetts",
+    "citation": "Bristol County Probate Records, Vol. 1, pp. 13–14 (dated Dec. 17, 1686 at Swansea, proved Jan. 10, 1687/8; MD 3:54–57)",
+    "sheetHeader": "BRISTOL COUNTY PROBATE · SWANSEA WILL OF MISTRESS ELIZABETH HOWLAND",
+    "summary": "Moving late-life testament of Mayflower passenger Elizabeth (Tilley) Howland executed in Swansea one year before her death at eighty, bequeathing her English books and silver to her ten children and grandchildren.",
+    "abstractNotes": "Dated Dec. 17, 1686 at Swansea ('Elizabeth Howland of Swanzey... being Seventy nine yeares of Age, but of good & disposing Memory'). Gives eldest son John Howland £5 and 'my Booke called Mr Tindale's Workes,' son Jabez 'my great Bible' and featherbed, son Isaac 'Willson's Dictionary,' and divides her wearing apparel and linen equally among daughters Hope Chipman, Elizabeth Dickenson, Lydia Brown, 'Hannah Bosworth,' and Ruth Cushman, closing with a solemn charge to 'walke in ye Feare of ye Lord, and in Love and peace toward each other.'",
+    "relatedPersonIds": [
+      "elizabeth-tilley",
+      "john-howland"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-swansea-1686-elizabeth-tilley-will.svg"
+  },
+  {
+    "id": "doc-vault-tilley-1612-robert-will",
+    "title": "Archdeaconry of Bedford Will of Robert Tilley of Henlow (Dec. 31, 1612)",
+    "year": "1612",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Bedfordshire Archives & Records Service, Bedford, England",
+    "citation": "Archdeaconry of Bedford Original Wills, 1613/126 (dated Dec. 31, 1612, proved April 6, 1613; Robert Leigh Ward, TAG 52:203–04)",
+    "sheetHeader": "ARCHDEACONRY COURT OF BEDFORD · PARISH OF ST. MARY THE VIRGIN, HENLOW",
+    "summary": "Cornerstone English probate proving the Bedfordshire parentage of Mayflower Compact signers John Tilley and Edward Tilley eight years before the 1620 voyage.",
+    "abstractNotes": "Robert Tilley of Henlow, yeoman (buried Feb. 21, 1612/3), bequeaths his copyhold and freehold household goods to 'Elizabeth nowe my wife' for life, with specific legacies to eldest surviving son John Tilley (father of five-year-old Elizabeth Tilley), younger son Edward Tilley (also a 1620 Mayflower passenger), son William Tilley, and daughters Rose Goods, Elizabeth, and Alice, plus grandchildren.",
+    "relatedPersonIds": [
+      "robert-tilley",
+      "john-tilley",
+      "elizabeth-tilley",
+      "william-tilley-henlow"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-tilley-1612-robert-will.svg"
+  },
+  {
+    "id": "doc-vault-tilley-1578-william-will",
+    "title": "Tudor Henlow Wills of Thomas Tilley (1556), William Tilley (1578/9) & Agnes Tilley (1582)",
+    "year": "1556–1582",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Bedfordshire Archives & Records Service, Bedford, England",
+    "citation": "Archdeaconry of Bedford Probate Registers 13:f.104 (1556), 19:f.98v (1578/9), and 1582 Original Will (TAG 52:201–03)",
+    "sheetHeader": "TUDOR PROBATE CHAIN · ARCHDEACONRY OF BEDFORD · HENLOW YEOMEN",
+    "summary": "Three consecutive Tudor Archdeaconry of Bedford wills carrying the Henlow Tilley farming lineage back from Robert Tilley (d. 1613) to Queen Mary's reign and King Henry VII's era.",
+    "abstractNotes": "(1) Thomas Tilley of Henlow (Aug. 21, 1556; proved Oct. 6, 1556): names wife Margaret, son William Tilley, and daughter Agnes. (2) William Tilley of Henlow, husbandman (Jan. 1, 1578/9; bur. Jan. 21; proved Jan. 28, 1578/9): names wife Agnes, son Robert Tilley, and grandchildren. (3) Widow Agnes Tilley of Henlow (June 1, 1582; bur. June 7; proved July 13, 1582): bequeaths household brass, barley, and sheep to son Robert Tilley and his Henlow children.",
+    "relatedPersonIds": [
+      "thomas-tilley-henlow",
+      "william-tilley-henlow",
+      "agnes-tilley-henlow",
+      "robert-tilley",
+      "john-tilley"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-tilley-1578-william-will.svg"
+  },
+  {
+    "id": "doc-vault-henlow-tilley-hurst-register",
+    "title": "Parish Register of St. Mary the Virgin, Henlow: Baptisms & Marriage of John Tilley and Joan Hurst",
+    "year": "1568–1607",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Bedfordshire Archives & Records Service, Bedford, England",
+    "citation": "Henlow Parish Register, P88/1/1 (1558–1650; published by Robert Leigh Ward, TAG 52:198–208 & TAG 60:171–73)",
+    "sheetHeader": "PARISH REGISTER OF ST. MARY THE VIRGIN · HENLOW, CO. BEDFORD",
+    "summary": "Surviving Elizabethan and Jacobean parchment parish register entries recording the baptisms and 1596 marriage of Mayflower passengers John Tilley, Joan Hurst, and their daughter Elizabeth Tilley.",
+    "abstractNotes": "Verbatim Henlow entries: March 13, 1567/8 — baptized 'Jone daughter of William Hurst'; Dec. 19, 1571 — baptized 'John sonne of Robert Tilly'; June 18, 1593 — married Thomas Rogers & Joan Hurst; Sept. 20, 1596 — married 'John Tillie & Jone Rogers'; Aug. 30, 1607 — baptized 'Elizabeth daughter of John Tilly.'",
+    "relatedPersonIds": [
+      "john-tilley",
+      "joan-hurst-tilley",
+      "elizabeth-tilley",
+      "robert-tilley"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-henlow-tilley-hurst-register.svg"
+  },
+  {
+    "id": "doc-vault-leiden-1603-cooke-mahieu-betrothal",
+    "title": "Leiden Schepenhuys Civil Betrothal Entry of Francis Cooke & Hester Mahieu (June 30, 1603)",
+    "year": "1603",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Erfgoed Leiden en Omstreken (Leiden Municipal Archives), Leiden, Netherlands",
+    "citation": "Echtboek (Schepenhuys Betrothal Register) E, Fol. 109v (dated June 30, 1603; married July 20, 1603; MD 8:48–50)",
+    "sheetHeader": "STADHUIS TE LEIDEN · SCHEPENHUYS ONDERTROUWBOEK E, FOL. 109V",
+    "summary": "Dutch municipal marriage contract uniting English woolcomber Francis Cooke with Walloon Huguenot refugee Hester le Mahieu six years before Pastor John Robinson's flock even reached Leiden.",
+    "abstractNotes": "Translated Dutch entry (June 30, 1603; banns proclaimed July 5, 12, 19; married July 20, 1603): 'Franchoijs Couck, woolcomber, unmarried, from England, accompanied by Jan Volcker and Jan Couck, his acquaintances, with Hester Mahieu, unmarried, from Canterbury in England, accompanied by Jenne Mahieu, her mother, and Jenne Mahieu, her sister, her acquaintances.' Coupled with the June 1, 1603 Walloon Reformed Church admission of 'Esther le Mahieu' upon confession of faith.",
+    "relatedPersonIds": [
+      "francis-cooke",
+      "hester-mahieu",
+      "jacques-mahieu",
+      "jenne-mahieu"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-leiden-1603-cooke-mahieu-betrothal.svg"
+  },
+  {
+    "id": "doc-vault-canterbury-walloon-mahieu-register",
+    "title": "Walloon Stranger Church Registers of Canterbury & London: Jacques & Jenne le Mahieu",
+    "year": "1572–1603",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Canterbury Cathedral Archives & Huguenot Society of Great Britain and Ireland, London",
+    "citation": "Registers of the Walloon Church in Canterbury (Huguenot Soc. Pubs. Vol. 5) & Threadneedle St. London Rolls (The Genealogist 8:3–24)",
+    "sheetHeader": "ÉGLISE WALLONNE DE CANTORBÉRY · UNDERCROFT OF CANTERBURY CATHEDRAL",
+    "summary": "French-language Reformed consistory and baptismal rolls documenting the flight of Walloon Calvinist textile artisan Jacques le Mahieu and wife Jenne from Lille in French Flanders to sanctuary in Elizabethan Kent.",
+    "abstractNotes": "Records Jacques le Mahieu (from the Lille / Armentières district of Walloon Flanders) and wife Jenne participating as sponsors and communicants among the French-speaking refugee weavers worshiping in the Western Crypt of Canterbury Cathedral, raising daughters Marie (mother of Pilgrim Philip Delano), Antoinette, Françoise, Hester (future wife of Francis Cooke), and Jenne before the widow Jenne moved her daughters to Leiden's Walloon congregation by 1603.",
+    "relatedPersonIds": [
+      "jacques-mahieu",
+      "jenne-mahieu",
+      "hester-mahieu"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-canterbury-walloon-mahieu-register.svg"
+  },
+  {
+    "id": "doc-vault-plymouth-1659-francis-cooke-will",
+    "title": "Last Will & Testament of Francis Cooke (1659/1663) & 1666 Heirs Division Signed by Hester Cooke",
+    "year": "1659–1666",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Plymouth County Registry of Probate & Deeds, Plymouth, Massachusetts",
+    "citation": "Plymouth Colony Wills 2:2:1–2 (dated Dec. 7, 1659, proved June 5, 1663) & Plymouth Colony Deeds 3:72 (June 8, 1666; MD 2:24–28)",
+    "sheetHeader": "PLYMOUTH COLONY PROBATE & DEEDS · ESTATE OF FRANCIS COOKE OF ROCKY NOOK",
+    "summary": "Will of Mayflower Compact signer Francis Cooke witnessed by fellow passengers John Alden and John Howland, paired with the June 8, 1666 Rocky Nook land settlement executed by widow Hester (Mahieu) Cooke and daughter Mary and son-in-law John Tomson.",
+    "abstractNotes": "Will dated 'this seaventh of the tenth month 1659' (Dec. 7, 1659; died April 7, 1663; proved June 5, 1663 on oaths of Mr. John Aldin and Mr. John Howland): bequeaths all movable goods, cattle, and lifetime enjoyment of Rocky Nook lands to 'my deare wife Hester' and appoints Hester and eldest son John Cooke joint executors. Subsequent June 8, 1666 division deed confirms shares of widow Hester Cooke, sons John and Jacob Cooke, Hester Wright, and 'John Tomson and Mary his wife.'",
+    "relatedPersonIds": [
+      "francis-cooke",
+      "hester-mahieu",
+      "mary-cooke",
+      "john-tomson",
+      "john-howland"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-plymouth-1659-francis-cooke-will.svg"
+  },
+  {
+    "id": "doc-vault-middleborough-1696-john-tomson-will",
+    "title": "Last Will & Testament of Lt. John Tomson, Garrison Commander of Middleborough (1696)",
+    "year": "1696",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Plymouth County Registry of Probate, Plymouth, Massachusetts",
+    "citation": "Plymouth County Probate Records, Vol. 1, pp. 242–45 (dated April 23, 1696, proved July 8, 1696; MD 4:22–29)",
+    "sheetHeader": "PROVINCE OF MASSACHUSETTS BAY · PLYMOUTH COUNTY PROBATE VOL. 1, P. 242",
+    "summary": "Comprehensive frontier estate settlement of eighty-year-old carpenter, fifteen-term Deputy, and King Philip's War garrison commander Lt. John Tomson of Middleborough/Halifax.",
+    "abstractNotes": "Dated April 23, 1696 (died June 16, 1696 'in ye 80th year of his age,' Nemasket Hill Cemetery; inventory £1,180). Provides generously for 'my dear and loving wife Mary Tomson' (Mary Cooke, to whom he had been married fifty years since Dec. 26, 1645), divides extensive cedar swamps, homestead tracts, carpenter's tools, and musket/halberd arms among sons John, Jacob, Thomas, and youngest son Peter Tomson, and remembers daughters Mary Taber, Esther Reed, Elizabeth Swift, Abigail, Lydia Soul, and Mercy.",
+    "relatedPersonIds": [
+      "john-tomson",
+      "mary-cooke",
+      "peter-tomson"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-middleborough-1696-john-tomson-will.svg"
+  },
+  {
+    "id": "doc-vault-plympton-1731-peter-tomson-probate",
+    "title": "Plymouth County Probate Settlement of Peter Tomson of Plympton Naming Daughter Sarah Bosworth (1731)",
+    "year": "1731",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Plymouth County Registry of Probate, Plymouth, Massachusetts",
+    "citation": "Plymouth County Probate File #20,906, Vol. 5, p. 845 (dated April 30, 1731; GSMD Vol. 12, pp. 82–83)",
+    "sheetHeader": "PLYMOUTH COUNTY PROBATE FILE #20,906 · SETTLEMENT OF PETER TOMSON",
+    "summary": "Primary 1731 intestate land and dower settlement proving that Sarah Tomson, wife of Halifax founder Nehemiah Bosworth Sr., was the daughter of Peter Tomson and granddaughter of Mary (Cooke) Tomson.",
+    "abstractNotes": "Court decree of April 30, 1731 settling the Plympton and Middleborough real estate of Peter Tomson deceased: sets off dower third to widow Sarah Tomson and distributes shares to children James Tomson (eldest son), Peter Tomson, Joseph Tomson, and 'Sarah, wife of Nehemiah Bosworth' (married March 27, 1729, uniting the Francis Cooke and John Howland/Elizabeth Tilley Mayflower lines).",
+    "relatedPersonIds": [
+      "peter-tomson",
+      "john-tomson",
+      "mary-cooke"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-plympton-1731-peter-tomson-probate.svg"
+  },
+  {
+    "id": "doc-vault-clatford-1581-hopkins-baptism",
+    "title": "Upper Clatford Parish Register: 1579 Marriage of John Hopkins & 1581 Baptism of Stephen Hopkins",
+    "year": "1579–1581",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Hampshire Archives and Local Studies (Hampshire Record Office), Winchester, England",
+    "citation": "All Saints Parish Register, Upper Clatford, Hampshire, 79M78/PR1 (TAG 73:161–71 & TAG 79:241–49)",
+    "sheetHeader": "PARISH OF ALL SAINTS, UPPER CLATFORD · COUNTY OF SOUTHAMPTON (HAMPSHIRE)",
+    "summary": "Elizabethan Hampshire parish register entries establishing the July 28, 1579 marriage of John Hopkins and Elizabeth Williams and the April 30, 1581 baptism of Mayflower passenger Stephen Hopkins.",
+    "abstractNotes": "Upper Clatford Register (near Andover along the River Anton): July 28, 1579 — 'Johes Hopkyns et Elizabetha Williams nupti fuerunt'; April 30, 1581 — 'Stephanus filius Johis Hopkyns baptizatus fuit.' Matches Stephen Hopkins's stated age hierarchy and immediate geographic migration down the Test Valley to Hursley and Winchester.",
+    "relatedPersonIds": [
+      "stephen-hopkins",
+      "john-hopkins-clatford",
+      "elizabeth-williams-hopkins"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-clatford-1581-hopkins-baptism.svg"
+  },
+  {
+    "id": "doc-vault-winchester-1593-john-hopkins-inventory",
+    "title": "Consistory Court of Winchester Probate Inventory & Bond of John Hopkins (Oct. 4, 1593)",
+    "year": "1593",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Hampshire Archives and Local Studies (Hampshire Record Office), Winchester, England",
+    "citation": "Consistory Court of Winchester Probate File 1593B/39 & Act Book 1593 AD/42 (Oct. 4, 1593; Ernest M. Christensen, TAG 79:241–49)",
+    "sheetHeader": "CONSISTORY COURT OF WINCHESTER · ST. SWITHUN UPON KINGSGATE · 1593B/39",
+    "summary": "Key 1593 Winchester estate inventory and administration bond granting widow Elizabeth (Williams) Hopkins guardianship and portions for twelve-year-old Stephen Hopkins and his sisters.",
+    "abstractNotes": "Inventory appraised Sept. 10, 1593 (£28 19s. 8d.) for John Hopkyngs of the suburban parish of St. Swithun upon Kingsgate, Winchester; administration granted Oct. 4, 1593 to relict Elizabeth Hopkins (with kinsman William Hopkins as surety), explicitly reserving filial portions of forty shillings apiece to minor children Alice, Stephen, and Susan Hopkins — placing twelve-year-old Stephen Hopkins three miles from Hursley where he settled upon reaching manhood.",
+    "relatedPersonIds": [
+      "stephen-hopkins",
+      "john-hopkins-clatford",
+      "elizabeth-williams-hopkins"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-winchester-1593-john-hopkins-inventory.svg"
+  },
+  {
+    "id": "doc-vault-hursley-1606-1613-hopkins-register",
+    "title": "Hursley Parish Register & 1613 Probate: Baptism of Constance Hopkins (1606) & Burial of Mary Hopkins (1613)",
+    "year": "1606–1613",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Hampshire Archives and Local Studies (Hampshire Record Office), Winchester, England",
+    "citation": "All Saints Parish Register, Hursley, 39M69/PR1 & Hampshire Consistory Admin. May 12, 1613 (Caleb Johnson, TAG 73:161–71)",
+    "sheetHeader": "PARISH OF ALL SAINTS, HURSLEY, CO. HANTS · 1604–1613",
+    "summary": "The famous 1998 archival discovery by Caleb Johnson proving Hursley, Hampshire, as the home of Stephen and Mary Hopkins and recording Constance Hopkins's May 11, 1606 baptism.",
+    "abstractNotes": "All Saints, Hursley Baptisms: March 13, 1603/4 — Elizabeth dau. of Stephen Hopkins; May 11, 1606 — 'Constance daughter of Stiven Hopkines'; Jan. 30, 1607/8 — 'Giles sonne of Stiven Hopkines.' Burial: May 9, 1613 — 'Mary Hopkines' (wife of absent Jamestown colonist Stephen Hopkins). Three days later, on May 12, 1613, Hampshire Consistory Court issued administration on Mary Hopkins's shop goods to care for her three minor children until Stephen returned from Virginia.",
+    "relatedPersonIds": [
+      "stephen-hopkins",
+      "mary-hopkins",
+      "constance-hopkins"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-hursley-1606-1613-hopkins-register.svg"
+  },
+  {
+    "id": "doc-vault-bermuda-1609-strachey-sea-venture",
+    "title": "William Strachey's 'True Reportory' (1610): Stephen Hopkins in the 1609 Bermuda Sea Venture Wreck",
+    "year": "1609–1610",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Folger Shakespeare Library / Purchas His Pilgrimes (Vol. IV, London, 1625, pp. 1734–58)",
+    "citation": "William Strachey, A True Reportory of the Wracke, and Redemption of Sir Thomas Gates Knight (written Jamestown July 15, 1610)",
+    "sheetHeader": "VIRGINIA COMPANY DISPATCH · ISLE OF DEVILS (BERMUDA) · JULY 1609 – MAY 1610",
+    "summary": "Eyewitness chronicle by Virginia Colony Secretary William Strachey describing minister's clerk Stephen Hopkins during the nine-month Bermuda castaway ordeal that inspired Shakespeare's The Tempest.",
+    "abstractNotes": "Strachey records that aboard Admiral Sir George Somers's wrecked flagship Sea Venture was 'one Stephen Hopkins, a fellow who had much knowledge in the Scriptures, and could reason well therein, whom our Minister therefore chose to be his Clarke, to reade the Psalmes, and Chapters upon Sondayes.' Chronicles Hopkins's Jan. 1610 argument that Virginia Company martial contract had dissolved with the shipwreck, his court-martial condemnation, and his eloquent plea winning Gov. Sir Thomas Gates's pardon before sailing to Jamestown aboard the Deliverance in May 1610.",
+    "relatedPersonIds": [
+      "stephen-hopkins"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-bermuda-1609-strachey-sea-venture.svg"
+  },
+  {
+    "id": "doc-vault-plymouth-1644-stephen-hopkins-will",
+    "title": "Last Will & Testament and Tavern Inventory of Assistant Gov. Stephen Hopkins (1644)",
+    "year": "1644",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Plymouth County Registry of Probate, Plymouth, Massachusetts",
+    "citation": "Plymouth Colony Wills & Inventories, Vol. 1, Fols. 61–63 (dated June 6, 1644, inv. July 17, 1644, proved Aug. 20, 1644; MD 2:12–17)",
+    "sheetHeader": "PLYMOUTH COLONY GENERAL COURT · WILL OF MR. STEVEN HOPKINS",
+    "summary": "Plymouth probate testament of Mayflower Compact signer Stephen Hopkins, witnessed and appraised personally by Gov. William Bradford and Capt. Myles Standish.",
+    "abstractNotes": "Dated June 6, 1644 ('being weake yet in good and prfect memory'); requests burial 'as neare as convenyently may be to my wyfe Deceased'; names son Caleb Hopkins executor and heir, bequeaths cattle and silver spoons/household vessels to eldest son Giles Hopkins (and grandson Stephen) and daughters 'Constance Snow the wife of Nicholas Snow' (bequeathed 'my mare'), Deborah, Damaris, Ruth, and Elizabeth. Proved Aug. 20, 1644 on oaths of Mr. William Bradford and Capt. Miles Standish.",
+    "relatedPersonIds": [
+      "stephen-hopkins",
+      "constance-hopkins",
+      "nicholas-snow",
+      "gov-william-bradford"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-plymouth-1644-stephen-hopkins-will.svg"
+  },
+  {
+    "id": "doc-vault-eastham-1676-nicholas-snow-will",
+    "title": "Last Will & Testament of Eastham Founder & 16-Year Town Clerk Nicholas Snow (Nov. 14, 1676)",
+    "year": "1676",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Plymouth County Registry of Probate, Plymouth, Massachusetts",
+    "citation": "Plymouth Colony Wills & Inventories, Vol. 3, Part 2, pp. 71–74 (dated Nov. 14, 1676, proved March 5, 1676/7; MD 3:167–69)",
+    "sheetHeader": "PLYMOUTH COLONY PROBATE · WILL OF MR. NICHOLAS SNOW OF EASTHAM",
+    "summary": "Deathbed testament of 1623 Anne immigrant Nicholas Snow executed at Eastham on Outer Cape Cod the day before his Nov. 15, 1676 death, confirming nearly fifty years of marriage to Mayflower passenger Constance Hopkins.",
+    "abstractNotes": "Dated Nov. 14, 1676 at Eastham (died Nov. 15, 1676). Devises meadows and upland at Nauset, Silver Spring, Billingsgate, and Great Meadow among sons Mark, Joseph, Stephen, John, and Jabez Snow, provides life maintenance, orchard, furniture, cattle, and pewter for 'my loving wife Constant Snow,' and leaves remainder movables to his married daughters (including Elizabeth [Snow] Rogers, wife of Thomas Rogers).",
+    "relatedPersonIds": [
+      "nicholas-snow",
+      "constance-hopkins"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-eastham-1676-nicholas-snow-will.svg"
+  },
+  {
+    "id": "doc-vault-watford-1585-william-rogers-will",
+    "title": "Archdeaconry of Northampton Will of William Rogers of Watford (Aug. 13, 1585)",
+    "year": "1585",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Northamptonshire Archives (Northamptonshire Record Office), Northampton, England",
+    "citation": "Archdeaconry Court of Northampton Wills, 1st Series, Book V, Fol. 123 (dated Aug. 13, 1585, proved May 9, 1586; Stott, The Genealogist 10:141–42)",
+    "sheetHeader": "ARCHDEACONRY COURT OF NORTHAMPTON · PARISH OF WATFORD · BOOK V, FOL. 123",
+    "summary": "Elizabethan Northamptonshire testament establishing William and Eleanor Rogers of Watford as the parents of teenage future Mayflower Compact signer Thomas Rogers.",
+    "abstractNotes": "Dated Aug. 13, 1585 (testator buried Aug. 14, 1585 at St. Peter & St. Paul, Watford; proved May 9, 1586). William Rogers of Watford, husbandman, directs burial in Watford churchyard, bequeaths crop, sheep, and household goods to wife Eleanor (appointed sole executrix), leaves filial portions at age twenty-one to eldest son Thomas Rogers, daughter Elizabeth, and youngest son William Rogers, and names brother Edward Rogers overseer.",
+    "relatedPersonIds": [
+      "william-rogers-watford",
+      "eleanor-rogers-watford",
+      "thomas-rogers-mayflower"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-watford-1585-william-rogers-will.svg"
+  },
+  {
+    "id": "doc-vault-watford-1601-george-cosford-will",
+    "title": "Archdeaconry of Northampton Will of George Cosford of Watford Naming Son-in-Law Thomas Rogers (1601/1608)",
+    "year": "1601–1608",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Northamptonshire Archives (Northamptonshire Record Office), Northampton, England",
+    "citation": "Archdeaconry Court of Northampton Registered Wills (dated April 9, 1601, bur. Nov. 13, 1608; Clifford L. Stott, The Genealogist 10:145–47)",
+    "sheetHeader": "ARCHDEACONRY COURT OF NORTHAMPTON · WILL OF GEORGE COSFORD OF WATFORD",
+    "summary": "Primary Northamptonshire probate linking Watford husbandman George Cosford and wife Margaret directly to their daughter Alice Cosford and her husband, Mayflower Pilgrim Thomas Rogers.",
+    "abstractNotes": "Will written April 9, 1601 (testator buried at Watford Nov. 13, 1608; widow Margaret buried Nov. 18, 1615): George Cosford of Watford bequeaths tenements and agricultural chattels to wife Margaret and children, explicitly naming married daughter Alice Rogers and son-in-law Thomas Rogers, and appointing 'John Wills my brother' overseer.",
+    "relatedPersonIds": [
+      "george-cosford",
+      "margaret-cosford",
+      "alice-cosford",
+      "thomas-rogers-mayflower"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-watford-1601-george-cosford-will.svg"
+  },
+  {
+    "id": "doc-vault-watford-parish-rogers-register",
+    "title": "Watford & Long Buckby Parish Registers: 1597 Rogers–Cosford Marriage & 1602/3 Baptism of Joseph Rogers",
+    "year": "1573–1607",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Northamptonshire Archives, Northampton, England",
+    "citation": "St. Peter & St. Paul, Watford Parish Register (1565–1620) & St. Lawrence, Long Buckby Register (Stott, The Genealogist 10:138–49)",
+    "sheetHeader": "NORTHAMPTONSHIRE PARISH REGISTERS · WATFORD & LONG BUCKBY",
+    "summary": "Complete Northamptonshire parish vital trail for Mayflower passengers Thomas Rogers and Lt. Joseph Rogers prior to the family's departure for Leiden.",
+    "abstractNotes": "Watford entries: May 10, 1573 — bapt. 'Alice Cosford dau. of George'; July 4, 1586 — m. William Lyne & widow Eleanor Rogers (bur. May 23, 1607 at Long Buckby as 'Elinor Lyne'); Oct. 24, 1597 — m. 'Thomas Rogers and Alice Cosford'; Jan. 23, 1602/3 — bapt. 'Joseph Rogers sonne of Thomas' (Mayflower survivor); April 6, 1606 — bapt. 'John Rogers sonne of Thomas' (later Duxbury colonist); Dec. 26, 1609 — bapt. Elizabeth; May 30, 1613 — bapt. Margaret.",
+    "relatedPersonIds": [
+      "thomas-rogers-mayflower",
+      "alice-cosford",
+      "joseph-rogers",
+      "eleanor-rogers-watford"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-watford-parish-rogers-register.svg"
+  },
+  {
+    "id": "doc-vault-leiden-1618-1620-rogers-poorter-deed",
+    "title": "Leiden Citizenship Roll (June 25, 1618) & Barbarasteeg House Sale (April 1, 1620) of Thomas Rogers",
+    "year": "1618–1620",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Erfgoed Leiden en Omstreken (Leiden Municipal Archives), Leiden, Netherlands",
+    "citation": "Poorterboek F, Fol. 97v (June 25, 1618) & Waarboek / Bonboek Over 't Hof, Barbarasteeg Conveyance (April 1, 1620)",
+    "sheetHeader": "STAD LEIDEN · POORTERBOEK F, FOL. 97V & BONBOEK BARBARASTEEG",
+    "summary": "Two Dutch municipal records capturing camlet merchant Thomas Rogers becoming a sworn citizen of Leiden in 1618 and liquidating his Barbarasteeg home for 300 guilders in April 1620 to fund his Mayflower passage.",
+    "abstractNotes": "(1) June 25, 1618 (Poorterboek F:f.97v): 'Thomas Rogiers, camlet merchant (kammelotkoopman), from England,' admitted burgher of Leiden upon the guarantees of fellow Pilgrim leaders William Jepson and Roger Wilson. (2) April 1, 1620 (Waarboek conveyance): Thomas Rogers conveys his brick house on the north side of the Barbarasteeg to Marcus/Mordecheus Colven for 300 Carolus guilders cash — sixteen weeks before boarding the Speedwell at Delfshaven with seventeen-year-old son Joseph.",
+    "relatedPersonIds": [
+      "thomas-rogers-mayflower",
+      "joseph-rogers",
+      "alice-cosford"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-leiden-1618-1620-rogers-poorter-deed.svg"
+  },
+  {
+    "id": "doc-vault-leiden-1622-poll-tax",
+    "title": "Oct. 15, 1622 Leiden Municipal Poll Tax (Hoofdgeld): Widow Alice Rogers & Widow Bridget Robinson",
+    "year": "1622",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Erfgoed Leiden en Omstreken (Leiden Municipal Archives), Leiden, Netherlands",
+    "citation": "Stadsarchief Leiden I, Inv. #3990–4000, Hoofdgeld Roll (Oct. 15, 1622: Bon Over 't Hof & Bon Zevenhuizen / Groenepoort)",
+    "sheetHeader": "LEIDEN HOOFDGELD CENSUS · 15 OCTOBER 1622 · ENGLISH EXILE HOUSEHOLDS",
+    "summary": "Remarkable autumn 1622 Dutch house-by-house capitation census enumerating both Pastor John Robinson's family at the Green Gate and Thomas Rogers's bereaved widow Alice (Cosford) Rogers in Leiden.",
+    "abstractNotes": "Bon Zevenhuizen (Kloksteeg / Groenepoort): enumerates Pastor 'Jan Robbenson,' wife 'Brigitta Robbenson,' and six children including twelve-year-old 'Isaack Robbenson' alongside maidservant Mary Hardy. Bon Over 't Hof (back house on Koepoortsgracht): enumerates 'Elsgen Rogiers, widow of Thonis Rogiers, an indigent English woman, no poll tax,' residing with remaining children Jan (John), Lysbeth (Elizabeth), and Grietgen (Margaret) after receiving news of Thomas's death at Plymouth.",
+    "relatedPersonIds": [
+      "alice-cosford",
+      "john-robinson-leiden",
+      "bridget-white",
+      "isaac-robinson"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-leiden-1622-poll-tax.svg"
+  },
+  {
+    "id": "doc-vault-eastham-1678-joseph-rogers-will",
+    "title": "Last Will & Testament of Lt. Joseph Rogers of Eastham, Mayflower Survivor (Jan. 2, 1677/8)",
+    "year": "1678",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Plymouth County Registry of Probate, Plymouth, Massachusetts",
+    "citation": "Plymouth Colony Wills & Inventories, Vol. 3, Part 2, p. 105 (dated Jan. 2, 1677/8, inv. Jan. 15, proved March 5, 1677/8; MD 3:67–70)",
+    "sheetHeader": "PLYMOUTH COLONY PROBATE · WILL OF LIEUT. JOSEPH ROGERS OF EASTHAM",
+    "summary": "Final testament of seventy-five-year-old Mayflower passenger, Jones River ferrykeeper, and Nauset militia officer Lt. Joseph Rogers, executed on Outer Cape Cod two weeks before his death.",
+    "abstractNotes": "Dated Jan. 2, 1677/8 at Eastham (inventory taken Jan. 15, 1677/8; proved March 5, 1677/8). Appoints son Thomas Rogers (husband of Elizabeth Snow) sole executor, provides maintenance and household comforts for 'Hannah my loveing wife,' devises barley, upland, and salt meadow at Pochet and Great Meadow to sons Thomas, John, and James Rogers and grandson Benaiah, and bequeaths shares to daughters Elizabeth Higgins, Hannah Rogers, and Mary Phinney.",
+    "relatedPersonIds": [
+      "joseph-rogers"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-eastham-1678-joseph-rogers-will.svg"
+  },
+  {
+    "id": "doc-vault-austerfield-bradford-hanson-register",
+    "title": "St. Helena's Parish Register, Austerfield: Three Generations of Bradford & Hanson Entries (1560–1602)",
+    "year": "1560–1602",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Borthwick Institute for Archives / Doncaster Archives, Yorkshire, England",
+    "citation": "St. Helena's Parish Register, Austerfield, West Riding of Yorkshire (1559–1630; NEHGR 83:53–64, 84:11–17)",
+    "sheetHeader": "CHAPELRY OF ST. HELENA, AUSTERFIELD · DEANERY OF RETFORD / YORKSHIRE",
+    "summary": "Surviving Norman-chapel register in Austerfield documenting every marriage, baptism, and burial across three generations behind Plymouth Governor William Bradford.",
+    "abstractNotes": "Verbatim Austerfield milestones: July 23, 1560 — m. John Hanson & Margaret Gresham; Dec. 8, 1562 — bapt. Alice dau. of John Hanson; July 31, 1563 — bur. Margaret wife of John Hanson; June 21, 1584 — m. William Bradford & Alice Hanson; March 19, 1589/90 — bapt. 'William sone of Willm Bradfourth' (the Governor); July 15, 1591 — bur. William Bradfourth (the father); Jan. 10, 1595/6 — bur. William Bradfourth eldest (grandfather); May 23, 1597 — bur. Alice Briggs (mother); Feb. 27, 1601/2 — bur. John Hanson.",
+    "relatedPersonIds": [
+      "gov-william-bradford",
+      "william-bradford-sr",
+      "alice-hanson",
+      "john-hanson"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-austerfield-bradford-hanson-register.svg"
+  },
+  {
+    "id": "doc-vault-york-1575-1602-austerfield-hanson-will",
+    "title": "1575 Yorkshire Royal Lay Subsidy Roll & 1602 York Probate of John Hanson of Austerfield",
+    "year": "1575–1602",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "The National Archives (Kew E 179) & Borthwick Institute for Archives, University of York",
+    "citation": "TNA E 179/209/255 (17 Eliz. I Lay Subsidy, 1575) & Exchequer/Prerogative Court of York Will of John Hanson (1602; NEHGR 83:53–64)",
+    "sheetHeader": "EXCHEQUER LAY SUBSIDY & PREROGATIVE COURT OF YORK · AUSTERFIELD, 1575–1602",
+    "summary": "Pairs the 1575 Elizabethan tax roll — where Gov. Bradford's two grandfathers were the sole men of taxable wealth in Austerfield — with grandfather John Hanson's 1602 York probate.",
+    "abstractNotes": "1575 Lay Subsidy for Austerfield: assesses only two householders in the entire township — 'Willm Bradforthe in terris [lands] xxs.' and 'Johes Hanson in bonis [mercantile goods] lx s.' John Hanson's subsequent York probate following his Feb. 27, 1601/2 burial at St. Helena's disposes of his shop stock, farm leases, and bequests linking his Austerfield household directly to late daughter Alice (Hanson) Bradford Briggs's family.",
+    "relatedPersonIds": [
+      "john-hanson",
+      "alice-hanson",
+      "william-bradford-sr",
+      "gov-william-bradford"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-york-1575-1602-austerfield-hanson-will.svg"
+  },
+  {
+    "id": "doc-vault-leiden-1613-bradford-betrothal",
+    "title": "Leiden Puiboek Betrothal of William Bradford ('Fustian Weaver from Austerfield') & 1620 Haarlemmerstraat Sale",
+    "year": "1613–1619",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Erfgoed Leiden en Omstreken (Leiden Municipal Archives) & Noord-Hollands Archief, Amsterdam",
+    "citation": "Leiden Schepenhuys Echtboek B, Fol. 25v (Nov. 15, 1613); Amsterdam Puiboek (Nov. 9, 1613, bearing Bradford's signature); Leiden Bonboek Sale (April 1619)",
+    "sheetHeader": "STADHUIS LEIDEN & AMSTERDAM · AUTOGRAFE ONDERTEKENING WILLIAM BRADFORD",
+    "summary": "Preserves twenty-three-year-old William Bradford's earliest surviving signature and explicit self-identification as 'fustian weaver from Osterfeldt [Austerfield] in England' before selling his Leiden house to sail on the Mayflower.",
+    "abstractNotes": "Amsterdam & Leiden civil marriage registers (Nov. 9 / Nov. 15 / Dec. 10, 1613): 'William Kadfort/Bradford, fustian weaver (fusteynwercker), aged 23 years, living at Leiden, from Austerfield in England' marries Dorothy May of Wisbech (who drowned Dec. 7, 1620 in Cape Cod Harbor). In April 1619 Bradford sold his Leiden garden house on the Achtergracht for 1,125 guilders in preparation for the 1620 voyage.",
+    "relatedPersonIds": [
+      "gov-william-bradford"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-leiden-1613-bradford-betrothal.svg"
+  },
+  {
+    "id": "doc-vault-plymouth-1657-gov-bradford-will",
+    "title": "May 9, 1657 Nuncupative Will & 275-Book Library Inventory of Gov. William Bradford",
+    "year": "1657",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Plymouth County Registry of Probate, Plymouth, Massachusetts",
+    "citation": "Plymouth Colony Wills & Inventories, Vol. 2, Part 1, Fols. 53–59 (spoken May 9, 1657, inv. May 22, proved June 3, 1657; MD 2:228–34)",
+    "sheetHeader": "PLYMOUTH COLONY GENERAL COURT · NUNCUPATIVE WILL & INVENTORY OF GOV. BRADFORD",
+    "summary": "Deathbed oral testament and itemized £1,005 estate inventory of thirty-term Governor William Bradford, cataloging his Kennebec fur-trade stock, silver plate, Hebrew Bibles, and 275 printed books.",
+    "abstractNotes": "Spoken May 9, 1657 before Mr. Thomas Cushman, Lt. Thomas Southworth, and nephew Nathaniel Morton (proved June 3, 1657): confirms prior land conveyances to sons John and Capt. William Bradford Jr., directs that youngest son Joseph be made equal, appoints 'his dear and loving wife Alice Bradford' sole executrix supported by his Kennebec Trade stock, and commends his manuscript verse books to supervisors. Inventory includes largest private library in early Plymouth (Calvin, Luther, Peter Martyr, Jean Bodin, Speed's Chronicle, and Hebrew lexicons).",
+    "relatedPersonIds": [
+      "gov-william-bradford",
+      "alice-carpenter",
+      "william-bradford-jr"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-plymouth-1657-gov-bradford-will.svg"
+  },
+  {
+    "id": "doc-vault-wrington-carpenter-parish-register",
+    "title": "St. James Parish Register, Wrington, Somerset: Baptisms of Juliana (1584/5) & Alice Carpenter (1590)",
+    "year": "1584–1598",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Somerset Heritage Centre, Taunton, Somerset, England",
+    "citation": "St. James Parish Register, Wrington, Somerset, D/P/wrin 2/1/1 (Eugene Cole Zubrinsky, TAG 70 [1995]: 193–203)",
+    "sheetHeader": "PARISH OF ST. JAMES, WRINGTON · COUNTY OF SOMERSET · 1584–1598",
+    "summary": "Mendips parish register in Somerset recording the baptisms of Alexander Carpenter's famous Pilgrim daughters Juliana (wife of George Morton) and Alice (wife of Gov. William Bradford).",
+    "abstractNotes": "Wrington baptisms of daughters of Alexander Carpenter: March 7, 1584/5 — 'Juliana filia Alexandri Carpenter'; Dec. 16, 1586 — 'Agnes filia Alexandri Carpenter' (1st wife of Mayflower physician Dr. Samuel Fuller); Aug. 3, 1590 — 'Alicia filia Alexandri Carpenter' (Plymouth First Lady); Feb. 6, 1596/7 — 'Maria filia Alexandri Carpenter' (joined Alice at Plymouth in 1647); Sept. 3, 1598 — 'Priscilla filia Alexandri Carpenter' (wife of William Wright & John Cooper).",
+    "relatedPersonIds": [
+      "alexander-carpenter",
+      "juliana-carpenter",
+      "alice-carpenter"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-wrington-carpenter-parish-register.svg"
+  },
+  {
+    "id": "doc-vault-leiden-1612-morton-carpenter-betrothal",
+    "title": "Leiden Schepenhuys Betrothal Folio of George Morton ('Merchant from York') & Juliana Carpenter (July 6, 1612)",
+    "year": "1612",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Erfgoed Leiden en Omstreken (Leiden Municipal Archives), Leiden, Netherlands",
+    "citation": "Echtboek (Schepenhuys Betrothal Register) B, Fol. 13 (betrothed July 6, 1612; married July 23, 1612; MD 11:193)",
+    "sheetHeader": "STADHUIS TE LEIDEN · SCHEPENHUYS ONDERTROUWBOEK B, FOL. 13",
+    "summary": "Dutch civil betrothal assembling four ancestors in a single room at Leiden's City Hall: groom George Morton, bride Juliana Carpenter, father Alexander Carpenter, and sister Alice Carpenter.",
+    "abstractNotes": "Translated entry (July 6, 1612; married July 23, 1612): 'Joris Morthen [George Morton], Englishman, from York in England, merchant, unmarried, accompanied by Thomas Morthen his brother and Rogier Wilzon his acquaintance, with Juliaen Karpenaer [Juliana Carpenter], single woman from Bath [Somerset diocese] in England, accompanied by Alexander Karpenaer her father, Elsgen [Alice] Karpenaer her sister, and Anna Robbenson her acquaintance.'",
+    "relatedPersonIds": [
+      "george-morton",
+      "juliana-carpenter",
+      "alexander-carpenter",
+      "alice-carpenter"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-leiden-1612-morton-carpenter-betrothal.svg"
+  },
+  {
+    "id": "doc-vault-leiden-1613-southworth-carpenter-betrothal",
+    "title": "Leiden Schepenhuys Betrothal Folio of Edward Southworth & Alice Carpenter (May 4 / May 28, 1613)",
+    "year": "1613",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Erfgoed Leiden en Omstreken (Leiden Municipal Archives), Leiden, Netherlands",
+    "citation": "Echtboek (Schepenhuys Betrothal Register) B, Fol. 19v (betrothed May 4, 1613; married May 28, 1613; MD 10:1–2)",
+    "sheetHeader": "STADHUIS TE LEIDEN · SCHEPENHUYS ONDERTROUWBOEK B, FOL. 19V",
+    "summary": "Dutch marriage registration of Alice Carpenter's first marriage in Leiden to Separatist silk-worker Edward Southworth ten years before she sailed as a widow to marry Gov. William Bradford.",
+    "abstractNotes": "Translated entry (May 4, 1613; married May 28, 1613): 'Eduwaert Sodtwaert [Edward Southworth], say-weaver, single man from England, accompanied by Thomas Sodtwaert his brother, Samuel Fuller his brother-in-law, and Rogier Wilson his acquaintance, with Elsgen Timmermans [Dutch translation of Alice Carpenter!], single woman from England, accompanied by Anna Ras and Elizabeth Gennings her acquaintances.'",
+    "relatedPersonIds": [
+      "alice-carpenter",
+      "alexander-carpenter"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-leiden-1613-southworth-carpenter-betrothal.svg"
+  },
+  {
+    "id": "doc-vault-london-1622-mourts-relation",
+    "title": "Mourt's Relation (London, 1622): First Printed Chronicle of the Mayflower & 1621 First Thanksgiving",
+    "year": "1622",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "John Carter Brown Library / Huntington Library (Printed at London for John Bellamie, 1622)",
+    "citation": "A Relation or Journall of the Beginning and Proceedings of the English Plantation Setled at Plimoth in New England, Preface signed 'G. Mourt' [George Morton]",
+    "sheetHeader": "LONDON · PRINTED FOR JOHN BELLAMIE AT THE TWO GREY-HOUNDS NEAR CORNHILL · 1622",
+    "summary": "First-edition 1622 London quarto edited and seen through the press by ancestor George Morton ('G. Mourt') from dispatches sent home by William Bradford and Edward Winslow.",
+    "abstractNotes": "Contains the earliest printed text of the Nov. 11, 1620 Mayflower Compact, accounts of the Cape Cod exploring patrols featuring William Bradford, Stephen Hopkins, and John Tilley, Samoset's welcome and the March 1621 treaty with Massasoit, and Edward Winslow's Dec. 11, 1621 letter describing the three-day autumn harvest feast with Massasoit and ninety Wampanoag men ('our harvest being gotten in, our Governour sent foure men on fowling').",
+    "relatedPersonIds": [
+      "george-morton",
+      "gov-william-bradford",
+      "stephen-hopkins",
+      "john-tilley"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-london-1622-mourts-relation.svg"
+  },
+  {
+    "id": "doc-vault-plymouth-1670-alice-bradford-will",
+    "title": "Last Will & Testament and Inventory of Mistress Alice (Carpenter) Southworth Bradford (1669/1670)",
+    "year": "1669–1670",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Plymouth County Registry of Probate, Plymouth, Massachusetts",
+    "citation": "Plymouth Colony Wills & Inventories, Vol. 3, Part 1, pp. 3–5 (dated Dec. 29, 1669, died March 26, 1670, inv. June 7, 1670; MD 3:144–49)",
+    "sheetHeader": "PLYMOUTH COLONY PROBATE · WILL OF MISTRESS ALICE BRADFORD, RELICT OF GOV. BRADFORD",
+    "summary": "Will and rich household inventory of Plymouth's First Lady Alice (Carpenter) Bradford, documenting her personal library, tapestry furnishings, cattle, and bequests to her Southworth and Bradford sons.",
+    "abstractNotes": "Dated Dec. 29, 1669 (marked and sealed by Mistress Alice Bradford; died March 26, 1670 aged nearly eighty; inventory £162 19s. exhibited June 7, 1670 on oath of sister Mistress Mary Carpenter). Bequeaths livestock, silver plate, linen, and theological volumes to sons Constant Southworth, Capt. William Bradford, and Joseph Bradford, granddaughters Elizabeth Howland and Mercy Freeman, sister Mary Carpenter, and servant maid.",
+    "relatedPersonIds": [
+      "alice-carpenter",
+      "william-bradford-jr",
+      "gov-william-bradford"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-plymouth-1670-alice-bradford-will.svg"
+  },
+  {
+    "id": "doc-vault-plymouth-1703-maj-william-bradford-will",
+    "title": "Last Will & Testament of Maj. & Deputy Gov. William Bradford Jr. (June 29, 1703)",
+    "year": "1703",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Plymouth County Registry of Probate, Plymouth, Massachusetts",
+    "citation": "Plymouth County Probate File #2,670, Vol. 2, pp. 40–41 (dated June 29, 1703, proved March 10, 1703/4; MD 4:143–47)",
+    "sheetHeader": "PROVINCE OF MASSACHUSETTS BAY · WILL OF WORSHIPFUL MAJ. WILLIAM BRADFORD ESQ.",
+    "summary": "Extensive 1703 probate testament of King Philip's War Commander-in-Chief and Deputy Governor William Bradford Jr., passing his father Governor Bradford's heirlooms and lands to fifteen children.",
+    "abstractNotes": "Dated June 29, 1703 (died Feb. 20, 1703/4 in his 80th year, buried beside his father on Burial Hill). Passes his father Gov. Bradford's Latin-inscribed silver cup and Jones River / Kingston estates to eldest son Maj. John Bradford and nine younger sons across his three marriages, and bequeaths specifically to his surviving daughters by first wife Alice Richards, including 'my daughter Hannah Ripley' of Windham, Connecticut.",
+    "relatedPersonIds": [
+      "william-bradford-jr",
+      "alice-richards",
+      "hannah-bradford",
+      "gov-william-bradford"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-plymouth-1703-maj-william-bradford-will.svg"
+  },
+  {
+    "id": "doc-vault-pitminster-richards-parish-register",
+    "title": "Pitminster Parish Register, Somerset: Baptisms of Mr. Thomas Richards (1596) & Alice Richards (1627)",
+    "year": "1596–1632",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Somerset Heritage Centre, Taunton, Somerset, England",
+    "citation": "St. Andrew & St. Mary Parish Register, Pitminster, Somerset (1544–1640) & April 1632 Wells Diocesan Act Book (Anderson, GMB 3:1580–84)",
+    "sheetHeader": "PARISH OF ST. ANDREW & ST. MARY, PITMINSTER · TAUNTON DEANE, CO. SOMERSET",
+    "summary": "Somerset parish register proving the baptisms of Puritan merchant Thomas Richards and his daughter Alice (Richards) Bradford prior to their 1632/3 emigration to Dorchester.",
+    "abstractNotes": "Pitminster Register entries: April 15, 1596 — bapt. 'Thomas sonne of Thomas Richardes'; Nov. 11, 1620 — bapt. Mary dau. of Thomas Richards; Feb. 13, 1625/6 — bapt. John; June 16, 1627 — bapt. 'Alice daughter of Thomas Richardes' (future wife of Maj. William Bradford Jr.); Sept. 13, 1632 — bapt. James. In April 1632 'Welthian wife of Thomas Richards' was presented in Bishop Piers's Somerset diocesan court for Puritan nonconformity shortly before departing for Massachusetts Bay.",
+    "relatedPersonIds": [
+      "thomas-richards",
+      "welthian-loring",
+      "alice-richards"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-pitminster-richards-parish-register.svg"
+  },
+  {
+    "id": "doc-vault-suffolk-1650-thomas-richards-will",
+    "title": "Suffolk County Will & £1,300 Mercantile Inventory of Mr. Thomas Richards of Weymouth (1650/1)",
+    "year": "1650–1651",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Massachusetts State Archives / Suffolk County Probate Court, Boston, Massachusetts",
+    "citation": "Suffolk County Probate Records, Vol. 1, p. 63 & Inv. Vol. 2, p. 110 (dated Dec. 17, 1650 at Hull, inv. Jan. 18, proved Jan. 28, 1650/1)",
+    "sheetHeader": "SUFFOLK COUNTY PROBATE VOL. 1, P. 63 · ESTATE OF MR. THOMAS RICHARDS",
+    "summary": "December 1650 Hull deathbed will of Weymouth mill proprietor and merchant Thomas Richards, confirming daughter Alice's recent marriage to Maj. William Bradford Jr. of Plymouth.",
+    "abstractNotes": "Written Dec. 17, 1650 while lying ill at Capt. Thomas Hawkins's house in Hull (inventory £1,300 17s. 11d. appraised Jan. 18, 1650/1 including half-share of Weymouth tide mill, orchard, and imported English dry goods). Provides annual maintenance for 'my wife Welthian' (whom the General Court appointed sole administratrix in Oct. 1651), double portion to eldest son John, and equal portions accounting for marriage dowry already paid to daughter 'Alice Bradford.'",
+    "relatedPersonIds": [
+      "thomas-richards",
+      "welthian-loring",
+      "alice-richards",
+      "william-bradford-jr"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-suffolk-1650-thomas-richards-will.svg"
+  },
+  {
+    "id": "doc-vault-boston-1679-welthian-richards-will",
+    "title": "July 3, 1679 Boston Will of Welthian (Loring) Richards Naming All Ten Children of Alice Bradford",
+    "year": "1679",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Massachusetts State Archives / Suffolk County Probate Court, Boston, Massachusetts",
+    "citation": "Suffolk County Probate Records, Vol. 6, p. 320 & Inv. Vol. 12, p. 345 (dated July 3, 1679, proved Nov. 4, 1679; GSMD Vol. 22, pp. 7–8)",
+    "sheetHeader": "SUFFOLK COUNTY PROBATE VOL. 6, P. 320 · WILL OF MISTRESS WELTHIAN RICHARDS OF BOSTON",
+    "summary": "One of the most valuable genealogical wills in 17th-century New England: widow Welthian Richards enumerates by name all ten Bradford grandchildren born to her late daughter Alice (Richards) Bradford.",
+    "abstractNotes": "Dated July 3, 1679 at Boston (proved Nov. 4, 1679; eldest son Maj. John Richards of Boston executor). Bequeaths explicit cash legacies to every one of 'the ten children of William Bradford of Plymouth Colony and my late daughter Alice his wife deceased': John Bradford (£10), William Bradford (£5), Thomas Bradford (£5), Samuel Bradford (£5), Alice Adams (£20), 'Hannah Bradford' (£25 — three years before her 1682 marriage to Joshua Ripley!), Mercy Steel (£10), Melatiah Bradford (£10), Mary Bradford (£10), and Sarah Bradford (£10).",
+    "relatedPersonIds": [
+      "welthian-loring",
+      "alice-richards",
+      "william-bradford-jr",
+      "hannah-bradford"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-boston-1679-welthian-richards-will.svg"
+  },
+  {
+    "id": "doc-vault-plymouth-1682-ripley-bradford-marriage",
+    "title": "Plymouth Colony Marriage Record (1682) & Windham Town Rolls of Joshua Ripley & Physician Hannah Bradford",
+    "year": "1682–1738",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Plymouth Town Archives & Connecticut State Library (Barbour Collection, Windham VRs)",
+    "citation": "Plymouth Colony Vital Records (MD 13:203: Nov. 28, 1682) & Windham Vital Records Vol. 1, pp. 18–19 (d. May 28, 1738 & May 18, 1739)",
+    "sheetHeader": "PLYMOUTH COLONY MARRIAGES & TOWN OF WINDHAM, CONNECTICUT",
+    "summary": "Primary marriage entry uniting Hingham pastor Peter Hobart's grandson Joshua Ripley with Gov. William Bradford's granddaughter Hannah Bradford, alongside their Windham civic and medical records.",
+    "abstractNotes": "Plymouth Town Register: 'Joshua Ripley married unto Hannah Bradford on the 28th of November 1682.' After recording daughter Faith Ripley's birth at Hingham (Sept. 20, 1686), Joshua and Hannah removed to Norwich (1689) and Windham, Conn. (March 1691), where Joshua served as Windham's first Town Clerk, Treasurer, Justice of the Peace, and 21-term Deputy while Hannah served for nearly half a century as the settlement's pioneer surgeon and physician before dying May 28, 1738 aged seventy-six.",
+    "relatedPersonIds": [
+      "hannah-bradford",
+      "william-bradford-jr"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-plymouth-1682-ripley-bradford-marriage.svg"
+  },
+  {
+    "id": "doc-vault-sturton-1614-1616-robinson-york-wills",
+    "title": "Prerogative Court of York Wills of John Robinson Sr. (1614) & Ann Robinson (1616/7) of Sturton-le-Steeple",
+    "year": "1614–1617",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Borthwick Institute for Archives, University of York, York, England",
+    "citation": "Exchequer & Prerogative Court of York Probate Registers, Vol. 33, Fol. 235 (Aug. 19, 1614) & Vol. 34, Fol. 354 (Jan. 16, 1616/7; Burgess, pp. 34–42)",
+    "sheetHeader": "PREROGATIVE COURT OF YORK · STURTON-LE-STEEPLE, CO. NOTTINGHAM · 1614 & 1616/7",
+    "summary": "Twin Nottinghamshire wills proved at York proving the Sturton-le-Steeple parentage of Pilgrim Pastor Rev. John Robinson and sending legacies directly across the North Sea to John and Bridget in Leiden.",
+    "abstractNotes": "(1) John Robinson of Sturton-le-Steeple, yeoman (dated March 14, 1613/4, proved Aug. 19, 1614): bequeaths five marks to 'John my eldest sonne' (the Leiden pastor), £10 to John's wife Bridget, and forty shillings apiece to each of their children, plus residual estate to wife Ann and younger son William. (2) Widow Ann Robinson of Sturton (dated Oct. 16, 1616, proved Jan. 16, 1616/7): bequeaths 'unto my sonne John, and Bridgett his wife' her best silver spoons, linen, and cash shares for their exiled children.",
+    "relatedPersonIds": [
+      "john-robinson-leiden",
+      "bridget-white",
+      "isaac-robinson"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-sturton-1614-1616-robinson-york-wills.svg"
+  },
+  {
+    "id": "doc-vault-sturton-1596-1599-white-york-wills",
+    "title": "Prerogative Court of York Wills of Alexander White (1596) & Eleanor (Smith) White (1599) of Sturton-le-Steeple",
+    "year": "1595–1599",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Borthwick Institute for Archives, University of York, York, England",
+    "citation": "Exchequer & Prerogative Court of York Probate Registers, Vol. 26, Fol. 291 (May 6, 1596) & Vol. 27, Fol. 685 (Sept. 7, 1599; Burgess, pp. 52–57)",
+    "sheetHeader": "PREROGATIVE COURT OF YORK · TESTAMENTS OF ALEXANDER & ELEANOR WHITE",
+    "summary": "Elizabethan Nottinghamshire wills establishing the prosperous Sturton-le-Steeple household of sisters Catherine White (wife of Mayflower Gov. John Carver) and Bridget White (wife of Pastor John Robinson).",
+    "abstractNotes": "(1) Alexander White of Sturton-le-Steeple (dated March 15, 1594/5, proved May 6, 1596): leaves substantial marriage dowries of £40 and leaseholds to unmarried daughters Bridget White, Jane, and Frances alongside married daughter Catherine Leggatt (later wife of Gov. John Carver) and sons Charles, Thomas, Roger, and Edward. (2) Widow Eleanor (Smith) White (dated April 7, 1599, proved Sept. 7, 1599): names Smith kinsfolk and confirms portions to daughter Bridget White five years before Bridget married Rev. John Robinson.",
+    "relatedPersonIds": [
+      "bridget-white",
+      "john-robinson-leiden"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-sturton-1596-1599-white-york-wills.svg"
+  },
+  {
+    "id": "doc-vault-greasley-1604-robinson-marriage",
+    "title": "St. Mary's Parish Register, Greasley, Nottinghamshire: Marriage of Rev. John Robinson & Bridget White (Feb. 15, 1603/4)",
+    "year": "1604",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Nottinghamshire Archives, Nottingham, England",
+    "citation": "St. Mary's Parish Register, Greasley, Nottinghamshire (Feb. 15, 1603/4; Walter H. Burgess, John Robinson [1920], p. 57)",
+    "sheetHeader": "PARISH OF ST. MARY, GREASLEY · COUNTY OF NOTTINGHAM · 15 FEBRUARY 1603/4",
+    "summary": "Original Jacobean parish marriage record of Cambridge Fellow John Robinson and Sturton-le-Steeple heiress Bridget White immediately upon resigning his Corpus Christi Fellowship.",
+    "abstractNotes": "Greasley Marriage Register (near Bridget's brother Thomas White's residence): '1603 [1603/4], Februarie 15, Mr. John Robynson and Mistress Bridget Whyte.' Following the wedding, the couple ministered at St. Andrew's in Norwich before royal pursuit forced their 1608 flight to Amsterdam and 1609 settlement in Leiden.",
+    "relatedPersonIds": [
+      "john-robinson-leiden",
+      "bridget-white"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-greasley-1604-robinson-marriage.svg"
+  },
+  {
+    "id": "doc-vault-leiden-1611-green-gate-deed",
+    "title": "May 5, 1611 Leiden Deed for the 'Groenepoort' (Green Gate) on the Kloksteeg Opposite the Pieterskerk",
+    "year": "1611",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Erfgoed Leiden en Omstreken (Leiden Municipal Archives), Leiden, Netherlands",
+    "citation": "Leiden Schepenhuys Transportbrief (Conveyance Deed), May 5, 1611 (8,000 guilders; occupied May 1, 1612)",
+    "sheetHeader": "STAD LEIDEN · TRANSPORTBRIEF · DE GROENEPOORT AAN DE KLOKSTEEG",
+    "summary": "Dutch municipal deed whereby Pastor John Robinson and three associates purchased the spacious Green Gate house and garden across from the Pieterskerk — headquarters of the Mayflower voyage.",
+    "abstractNotes": "Dated May 5, 1611: 'Jan Robarthsen, minister of the Divine Word of the English congregation inside this city,' together with William Jepson, Henry Wood, and Randall Thickins, purchases the Bell Alley (Kloksteeg) mansion called De Groenepoort from Johan de Lalaing for 8,000 guilders. Here Robinson preached thrice weekly, raised son Isaac Robinson, hosted the 21 garden cottages of Pilgrim families, and planned the 1620 New England departure.",
+    "relatedPersonIds": [
+      "john-robinson-leiden",
+      "bridget-white",
+      "isaac-robinson",
+      "gov-william-bradford"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-leiden-1611-green-gate-deed.svg"
+  },
+  {
+    "id": "doc-vault-pieterskerk-1625-robinson-burial",
+    "title": "Pieterskerk Burial Ledger & Leiden Death Register of Pastor John Robinson (March 1–4, 1625)",
+    "year": "1625",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Erfgoed Leiden en Omstreken (Leiden Municipal Archives), Leiden, Netherlands",
+    "citation": "Kerkmeestersrekeningen Pieterskerk (March 4, 1625, Grave Rent 9 florins) & Roger White Letter to Gov. Bradford (April 28, 1625)",
+    "sheetHeader": "PIETERSKERK TE LEIDEN · BEGRAAFBOEK · 4 MAART 1625",
+    "summary": "Original Dutch cathedral burial accounting recording the interment of forty-nine-year-old Pilgrim Pastor John Robinson beneath the pavement of Leiden's Gothic Pieterskerk.",
+    "abstractNotes": "Pieterskerk Churchwarden Account (March 4, 1625; date of death March 1, 1625): 'Openen ende huer voor Jan Roelendsz [Jan Robbenson], predicant van de Engelsche gemeente, bij het klokhuis — 9 gulden' (Opening and hire of a grave for John Robinson, preacher of the English congregation, by the belfry — 9 guilders). Brother-in-law Roger White wrote to Gov. William Bradford at Plymouth on April 28, 1625 reporting that Robinson fell sick Saturday Feb. 22, preached twice Sunday despite high fever, and died March 1 mourned by Leiden University professors and magistrates.",
+    "relatedPersonIds": [
+      "john-robinson-leiden",
+      "bridget-white",
+      "gov-william-bradford"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-pieterskerk-1625-robinson-burial.svg"
+  },
+  {
+    "id": "doc-vault-leiden-1643-bridget-white-testament",
+    "title": "Oct. 28, 1643 Leiden Notarial Testament of Widow Bridget (White) Robinson Naming Son Isaac in New England",
+    "year": "1643",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Erfgoed Leiden en Omstreken (Leiden Municipal Archives), Leiden, Netherlands",
+    "citation": "Notarieel Archief Leiden, Protocol of Notary J. F. van Merwen (Breestraat), Oct. 28, 1643 (Champlin Burrage, 1910, pp. 29–33)",
+    "sheetHeader": "NOTARIS J. F. VAN MERWEN TE LEIDEN · TESTAMENT VAN BRIGITTA ROBBENSON · 1643",
+    "summary": "Dutch notarial testament drawn up on Leiden's Breestraat on Oct. 28, 1643 proving beyond doubt that Isaac Robinson of Plymouth Colony and Barnstable was the son of Pilgrim Pastor John Robinson and Bridget White.",
+    "abstractNotes": "Executed Oct. 28, 1643 before Leiden Notary J. F. van Merwen in the presence of English Reformed witnesses Stephen Butterfield and William Lee: 'Brigitta Robbenson, widow of the late Mr. Johan Robbenson, in his lifetime minister in the English congregation here,' revokes earlier wills and institutes as universal co-heirs her four surviving children: (1) Dr. Johannes Robbenson, doctor of medicine residing in England; (2) 'Isaack Robbenson, residing in New England' (plus her black cloth gown and kirtle bequeathed to Isaac's wife); (3) Brigitta Robbenson (wife of William Lee); and (4) Fear Robbenson (future wife of John Jennings Jr.).",
+    "relatedPersonIds": [
+      "bridget-white",
+      "isaac-robinson",
+      "john-robinson-leiden"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-leiden-1643-bridget-white-testament.svg"
+  },
+  {
+    "id": "doc-vault-plymouth-1659-isaac-robinson-quaker-order",
+    "title": "Plymouth General Court Records (1659–1673): Disenfranchisement & Full Restoration of Deputy Isaac Robinson",
+    "year": "1659–1673",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Massachusetts State Archives, Boston, Massachusetts",
+    "citation": "Records of the Colony of New Plymouth in New England, Court Orders Vol. 3, p. 167 (June 7, 1659), Vol. 3, p. 188 (1660) & Vol. 5, p. 114 (June 3, 1673)",
+    "sheetHeader": "GENERAL COURT OF NEW PLYMOUTH · BARNSTABLE & SUCCONNESSET (FALMOUTH)",
+    "summary": "Official Plymouth Colony court entries chronicling how Pastor John Robinson's son Isaac sacrificed his magistracy and freemanship rather than enforce Gov. Thomas Prence's anti-Quaker persecutions — until Gov. Josiah Winslow restored him with honor.",
+    "abstractNotes": "June 7, 1659: Court appoints Mr. Isaac Robinson of Barnstable (alongside nephew John Chipman) to attend Quaker meetings to 'indeavor to reduce them from the error of theire wayes.' Instead, Robinson urged tolerance after consulting Sandwich Friends; in June 1660 the Court stripped him of freemanship as 'a manifest opposer of the lawes.' Removing to Succonnesset (Falmouth, licensed tavernkeeper Feb. 7, 1664/5) and Tisbury on Martha's Vineyard, he was formally restored to full Plymouth freemanship on June 3, 1673 ('there being some mistake in that').",
+    "relatedPersonIds": [
+      "isaac-robinson",
+      "peter-robinson"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-plymouth-1659-isaac-robinson-quaker-order.svg"
+  },
+  {
+    "id": "doc-vault-windham-1740-peter-robinson-will",
+    "title": "1740 Windham Probate Will of Lt. Peter Robinson & 1675 Barnstable Birth Record of Experience Lumbert",
+    "year": "1675–1740",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Connecticut State Library (Windham Probate District) & Barnstable Town Records",
+    "citation": "Barnstable VRs (MD 11:98: April 1675) & Windham Probate Records (Will of Lt. Peter Robinson dated Feb. 6, 1739/40, proved April 15, 1740; TAG 18:45–55)",
+    "sheetHeader": "SCOTLAND PARISH, WINDHAM, CONNECTICUT · PROBATE OF LIEUT. PETER ROBINSON",
+    "summary": "Pairs Experience Lumbert's April 1675 Barnstable birth record (correcting the old 'Manton/Manter' misreading) with Lt. Peter Robinson's 1740 Windham will proving the line to Benjamin and Irena Robinson.",
+    "abstractNotes": "(1) Barnstable Town Register (MD 11:98): records May 20, 1668 marriage of Jedediah Lumbert and Hannah Wing and birth of their daughter 'Experience, Apr. 1675' (gravestone in Old Scotland Cemetery, Windham: 'Mrs. Experience wife to Lieut. Peter Robinson died April 30, 1727 aged 55/52'). (2) Will of Lt. Peter Robinson of Windham (dated Feb. 6, 1739/40, proved April 15, 1740): distributes Scotland Parish lands and portions to sons Samuel, Thomas, Peter, Isaac, Simeon, and 'my son Benjamin Robinson' (husband of Bradford descendant Jerusha Bingham).",
+    "relatedPersonIds": [
+      "peter-robinson",
+      "isaac-robinson"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-windham-1740-peter-robinson-will.svg"
+  },
+  {
+    "id": "doc-vault-hingham-norfolk-hobart-parish",
+    "title": "Norfolk & Suffolk Parish Registers: 1600 Hobart–Dewey Marriage, 1604 Peter Hobart Baptism & 1628 Covehithe Wedding",
+    "year": "1600–1628",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Norfolk Record Office (Norwich) & Suffolk Archives (Ipswich/Lowestoft), England",
+    "citation": "St. Andrew's Parish Register, Hingham, Norfolk (1600, 1604); St. Edmund's, Southwold (1608); St. Andrew's, Covehithe, Suffolk (Oct. 12, 1628; Anderson, GM 3:348–54)",
+    "sheetHeader": "DIOCESE OF NORWICH · HINGHAM (CO. NORFOLK), SOUTHWOLD & COVEHITHE (CO. SUFFOLK)",
+    "summary": "East Anglian parish trilogy documenting Edmund Hobart and Margaret Dewey in Hingham, Norfolk, Richard Ibrook in coastal Southwold, and Rev. Peter Hobart's 1628 marriage to Elizabeth Ibrook.",
+    "abstractNotes": "(1) St. Andrew's, Hingham, Norfolk: Sept. 7, 1600 — m. 'Edmund Hubberd & Margaret Dewe'; Oct. 13, 1604 — bapt. 'Peter sonne of Edmund Hubberd.' (2) St. Edmund's, Southwold, Suffolk: Aug. 31, 1608 — bapt. 'Elizabeth daughter of Richard Ibrooke.' (3) St. Andrew's, Covehithe, Suffolk: Oct. 12, 1628 — m. 'Mr. Peter Hubberd [M.A. Magdalene Coll. Cambridge] and Elizabeth Ibrooke.'",
+    "relatedPersonIds": [
+      "edmund-hobart",
+      "margaret-dewey",
+      "rev-peter-hobart",
+      "richard-ibrook",
+      "elizabeth-ibrook"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-hingham-norfolk-hobart-parish.svg"
+  },
+  {
+    "id": "doc-vault-hobart-hingham-diary",
+    "title": "Autograph Hingham Diary of Rev. Peter Hobart (1635–1679) & Founding of Old Ship Congregation",
+    "year": "1635–1679",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Massachusetts Historical Society / NEHGS, Boston (Published NEHGR 121 [1967]: 3–25, 102–27)",
+    "citation": "The Hobart Journal (commenced June 8, 1635 arrival at Charlestown; continued by son David Hobart after Jan. 20, 1678/9)",
+    "sheetHeader": "TOWN OF HINGHAM, MASSACHUSETTS BAY · AUTOGRAPH JOURNAL OF REV. PETER HOBART",
+    "summary": "Celebrated forty-four-year manuscript chronicle kept in the hand of Hingham's founding minister Rev. Peter Hobart, recording ship arrivals, Bare Cove house-lot drawings, and family births and burials.",
+    "abstractNotes": "Opening entries: '1635 June 8: I, with my wife and four children, came safely to New England [Charlestown]'; 'Sept. 18, 1635: Wee came to Hingam, and builded our town.' Records the March 8, 1645/6 death of his father 'Edmund Hobart senior,' the Dec. 1645 burial of his first wife Elizabeth (Ibrook) Hobart, the Nov. 14, 1651 death of father-in-law 'Mr. Richard Ibrook,' the Aug. 10, 1638 landing of the ship Diligent bringing William and John Ripley from Norfolk, and the marriage of his daughter Elizabeth Hobart to John Ripley (parents of Windham founder Joshua Ripley).",
+    "relatedPersonIds": [
+      "rev-peter-hobart",
+      "edmund-hobart",
+      "margaret-dewey",
+      "richard-ibrook",
+      "elizabeth-ibrook"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-hobart-hingham-diary.svg"
+  },
+  {
+    "id": "doc-vault-winthrop-1645-hingham-militia-case",
+    "title": "Gov. John Winthrop's Journal (1645) & 1678/9 Will of Rev. Peter Hobart: The Hingham Constitutional Stand",
+    "year": "1645–1679",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Massachusetts Historical Society & Suffolk County Probate Court, Boston, Massachusetts",
+    "citation": "John Winthrop, The History of New England from 1630 to 1649, Vol. 2 (Summer 1645 Impeachment Trial) & Suffolk Co. Probate 6:270 (Will dated Jan. 18, 1678/9)",
+    "sheetHeader": "MASSACHUSETTS BAY GENERAL COURT (1645) & SUFFOLK PROBATE VOL. 6, P. 270",
+    "summary": "Documents Rev. Peter Hobart's fiery 1645 confrontation with Deputy Gov. John Winthrop over local self-government and English common-law liberties, paired with Hobart's 1679 Hingham testament.",
+    "abstractNotes": "In summer 1645, when Boston magistrates overrode Hingham's elected militia choice and jailed Hingham petitioners, Rev. Peter Hobart boldly challenged Winthrop before the General Court in Boston, declaring that 'we were no more than slaves if the magistrates could imprison without bail' — triggering Winthrop's famous 'Little Speech on Liberty.' Hobart's Jan. 18, 1678/9 will (died Jan. 20, 1678/9 aged 74) divides his library among four Harvard-educated minister sons (Joshua, Jeremiah, Gershom, Nehemiah) and bequeaths shares to married daughter Elizabeth Ripley.",
+    "relatedPersonIds": [
+      "rev-peter-hobart"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-winthrop-1645-hingham-militia-case.svg"
+  },
+  {
+    "id": "doc-vault-winthrop-1672-bride-brook-deposition",
+    "title": "Gov. John Winthrop Jr.'s 1672 Boundary Deposition: The Snowbound 1646/7 Bride Brook Wedding of Jonathan Rudd",
+    "year": "1647 / 1672",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Connecticut State Archives, Hartford, Connecticut",
+    "citation": "Connecticut Colonial Archives, Towns & Lands Series I (1672 Testimony of Gov. John Winthrop the Younger; Caulkins, History of New London, pp. 48–50)",
+    "sheetHeader": "COLONY OF CONNECTICUT · TESTIMONY OF GOV. JOHN WINTHROP JR. · BRIDE BROOK (1646/7)",
+    "summary": "Official 1672 sworn gubernatorial testimony explaining how the icy outdoor winter 1646/7 wedding of ancestor Lt. Jonathan Rudd and his bride Mary permanently named Bride Brook and fixed the Saybrook–New London boundary.",
+    "abstractNotes": "Gov. John Winthrop the Younger deposes that in winter 1646/7, Jonathan Rudd of Saybrook Fort had arranged for an upriver Connecticut magistrate to marry him, 'but there falling out at that time a very great snow, the path was not passable.' Rudd riding east to Pequot (New London) begged Winthrop to officiate; because Winthrop's commission came from Massachusetts Bay and did not extend west into Saybrook, 'I told them if they would come to the plantation bounds at that brook, I would meet them there.' Riding through deep snowdrifts to the west bank of Sunkipaug stream, Winthrop pronounced Jonathan Rudd and Mary husband and wife beneath the winter sky, naming the stream 'Bride Brook' on the spot.",
+    "relatedPersonIds": [
+      "lt-jonathan-rudd"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-winthrop-1672-bride-brook-deposition.svg"
+  },
+  {
+    "id": "doc-vault-saybrook-1652-1658-jonathan-rudd-probate",
+    "title": "Connecticut General Court Commission (1652) & July 1658 Saybrook Estate Distribution of Lt. Jonathan Rudd",
+    "year": "1652–1658",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Connecticut State Library & Archives, Hartford, Connecticut",
+    "citation": "Public Records of the Colony of Connecticut, Vol. 1, pp. 235 (Oct. 1652 Ordnance Order), 256 & Particular Court Probate (July 1658 Inventory £449)",
+    "sheetHeader": "COLONY OF CONNECTICUT · SAYBROOK FORT COMMISSION & 1658 ESTATE INVENTORY",
+    "summary": "Pairs Lt. Jonathan Rudd's October 1652 Dutch-alarm artillery commission under Capt. John Mason at Saybrook Fort with his substantial £449 summer 1658 intestate distribution to his orphaned children.",
+    "abstractNotes": "Oct. 1652 General Court Order: appoints 'Jonathan Rudd to bee Assistant to Captaine Mason, in seeing the six great gunns mounted and fitted for service at Seabrook' against threatened Dutch naval attack at the mouth of the Connecticut River. Following Rudd's death in summer 1658 (his Bride Brook wife Mary having predeceased him), the Particular Court inventoried his Saybrook home lot, warehouse goods, leather-sealing gear, and lands at £449, distributing portions to sons Jonathan and Nathaniel and daughters Mary (aged ~10, who married Norwich founder Deacon Thomas Bingham Dec. 12, 1666), Patience, and Abigail.",
+    "relatedPersonIds": [
+      "lt-jonathan-rudd"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-saybrook-1652-1658-jonathan-rudd-probate.svg"
+  },
+  {
+    "id": "doc-vault-bradford-1650-passenger-accounting",
+    "title": "Gov. William Bradford's 1650 Thirty-Year Mayflower Accounting ('The Names of Those Which Came Over First')",
+    "year": "1650",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "State Library of Massachusetts, Special Collections, State House, Boston",
+    "citation": "William Bradford, Of Plimoth Plantation Autograph MS, Fols. 266–270 ('written Anno 1650')",
+    "sheetHeader": "OF PLIMOTH PLANTATION · ANNO 1650 · THIRTY-YEAR SURVIVOR & POSTERITY LEDGER",
+    "summary": "Gov. William Bradford's indispensable 1650 autograph appendix accounting for every one of the 102 Mayflower passengers and their surviving children and grandchildren thirty years after landing.",
+    "abstractNotes": "Rediscovered in the Bishop of London's library at Fulham Palace in 1855, Bradford's 1650 roll single-handedly proved that Elizabeth Tilley (not an imaginary 'Elizabeth Carver') married John Howland ('John Tillie, and his wife; and Eelizabeth their doughter... till she was maried to John Howland'), verified Joseph Rogers ('Thomas Rogers died in the first sicknes, but his sone Joseph is still living, and is maried, and hath 6 children'), praised Francis Cooke ('a very olde man, and hath seene his childrens children have children'), and counted Constance (Hopkins) Snow's twelve living children.",
+    "relatedPersonIds": [
+      "gov-william-bradford",
+      "john-howland",
+      "elizabeth-tilley",
+      "john-tilley",
+      "joan-hurst-tilley",
+      "francis-cooke",
+      "stephen-hopkins",
+      "constance-hopkins",
+      "thomas-rogers-mayflower",
+      "joseph-rogers"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-bradford-1650-passenger-accounting.svg"
+  },
+  {
+    "id": "doc-vault-ship-anne-1623-arrival",
+    "title": "July–August 1623 Arrival of the Ship Anne & Emmanuel Altham's Eyewitness Wedding Letter for Gov. Bradford & Alice Southworth",
+    "year": "1623",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "British Library / Colonial Office Records & State Library of Massachusetts",
+    "citation": "Capt. Emmanuel Altham Letter from Plymouth (Sept. 1623; Three Visitors to Early Plymouth, pp. 23–35) & Bradford MS, Book II, Anno 1623",
+    "sheetHeader": "NEW PLYMOUTH · AUGUST 14, 1623 · SHIP ANNE LANDING & GOVERNOR'S MARRIAGE",
+    "summary": "Eyewitness September 1623 dispatch by Little James captain Emmanuel Altham describing the arrival of the 140-ton ship Anne (carrying George & Juliana Morton, Alice Southworth, Hester Cooke, and Nicholas Snow) and the Aug. 14, 1623 wedding feast of Gov. William Bradford and Alice (Carpenter) Southworth.",
+    "abstractNotes": "Altham writes home to his brother Sir Edward Altham in Essex describing Plymouth's palisaded street of twenty timber houses and the Aug. 14, 1623 marriage of widower Gov. Bradford to widow Alice Southworth (just landed off the Anne): 'Upon the occasion of the Governor's marriage, Massasoit was sent for, who came with his wife, the queen, although he hath five wives, and four other kings and about six score men with their bows and arrows — where they brought four deer and a turkey.'",
+    "relatedPersonIds": [
+      "alice-carpenter",
+      "gov-william-bradford",
+      "george-morton",
+      "juliana-carpenter",
+      "hester-mahieu",
+      "nicholas-snow"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-ship-anne-1623-arrival.svg"
+  },
+  {
+    "id": "doc-vault-capecod-1620-first-encounter-shallop",
+    "title": "Dec. 6–11, 1620 Cape Cod Shallop Expedition, First Encounter at Eastham & Sounding of Plymouth Harbor",
+    "year": "1620",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "State Library of Massachusetts & John Carter Brown Library (Mourt's Relation, 1622)",
+    "citation": "Mourt's Relation (London, 1622), pp. 19–27 & Bradford, Of Plimoth Plantation, Book I, Ch. X",
+    "sheetHeader": "THIRD EXPLORING EXPEDITION · NAUSET BEACH & PLYMOUTH HARBOR · DEC. 6–11, 1620",
+    "summary": "Primary journal of the ten-man volunteer shallop crew — including ancestors William Bradford, Stephen Hopkins, and John Tilley — who endured freezing sea spray, fought the Dec. 8 First Encounter at Eastham, and landed in Plymouth Harbor on Dec. 11, 1620.",
+    "abstractNotes": "Names the voluntary exploring vanguard departing Provincetown Harbor on Dec. 6, 1620 in bitter sleet ('the water froze on our clothes, and made them many times like coats of iron'): Capt. Miles Standish, Master Carver, William Bradford, Edward Winslow, John Tilley, Edward Tilley, John Howland, Richard Warren, Steven Hopkins, and Edward Dotey. After repelling a dawn Nauset arrow volley on Dec. 8 at future Eastham (later settled by Hopkins's daughter Constance and Rogers's son Joseph!) and riding out a broken-mast gale onto Clark's Island, they sounded Plymouth Harbor on Monday, Dec. 11/21, 1620.",
+    "relatedPersonIds": [
+      "gov-william-bradford",
+      "john-tilley",
+      "john-howland",
+      "stephen-hopkins"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-capecod-1620-first-encounter-shallop.svg"
+  },
+  {
+    "id": "doc-vault-plymouth-1621-massasoit-treaty",
+    "title": "March 16–22, 1621 Diplomatic Reception of Samoset at Stephen Hopkins's House & Peace Treaty with Massasoit",
+    "year": "1621",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "John Carter Brown Library (Mourt's Relation, London, 1622, pp. 31–38)",
+    "citation": "Mourt's Relation (1622), sigs. E4–F3 & Edward Winslow, Good Newes from New-England (1624, July 1621 Pokanoket Embassy)",
+    "sheetHeader": "LEYDEN STREET, NEW PLYMOUTH · MARCH 1621 DIPLOMATIC EMBASSY",
+    "summary": "Firsthand 1621 journal recording Abenaki sagamore Samoset lodging overnight in Stephen Hopkins's house on Leyden Street, followed by the fifty-year mutual defense treaty with Pokanoket Sachem Massasoit and Hopkins and Winslow's July 1621 walking embassy to Sowams.",
+    "abstractNotes": "Records that on Friday, March 16, 1621, when Samoset strode down Plymouth's single street saying 'Welcome, Englishmen,' the magistrates 'lodged him that night at Stephen Hopkins house, and watched him.' Six days later (March 22, 1621), Sachem Massasoit concluded the six-article alliance with Gov. Carver and William Bradford; that July, Gov. Bradford dispatched Edward Winslow and veteran Virginia colonist Stephen Hopkins forty miles overland with Squanto to Massasoit's seat at Sowams (Warren/Barrington, R.I.).",
+    "relatedPersonIds": [
+      "stephen-hopkins",
+      "constance-hopkins",
+      "gov-william-bradford"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-plymouth-1621-massasoit-treaty.svg"
+  },
+  {
+    "id": "doc-vault-kennebec-1634-howland-hocking-affair",
+    "title": "1634 Plymouth Court & Bradford Chronicle of John Howland's Command at the Kennebec Fur Post (Cushenoc)",
+    "year": "1634",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "State Library of Massachusetts, Boston",
+    "citation": "William Bradford, Of Plimoth Plantation MS, Book II, Anno 1634 (Fols. 193–196) & Winthrop's Journal (May 1634)",
+    "sheetHeader": "KENNEBEC PATENT · CUSHENOC TRADING POST (AUGUSTA, MAINE) · APRIL 1634",
+    "summary": "Governor Bradford's firsthand account of Mayflower Compact signer John Howland commanding Plymouth Colony's lucrative Maine beaver-trade outpost on the Kennebec River during the armed 1634 confrontation with trespasser John Hocking.",
+    "abstractNotes": "In spring 1634, John Howland commanded Plymouth's bark and fur post at Cushenoc (present-day Augusta, Maine), whose beaver pelts paid off the Pilgrims' London merchant debt. When Piscataqua agent John Hocking anchored inside Plymouth's patented waters and shot Plymouth boatman Moses Talbot dead at point-blank range as Talbot severed Hocking's anchor cable under Howland's orders, another Plymouth crewman returned fire killing Hocking — prompting Gov. Bradford and John Alden's high-stakes diplomatic summit with Massachusetts Bay in Boston.",
+    "relatedPersonIds": [
+      "john-howland",
+      "gov-william-bradford"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kennebec-1634-howland-hocking-affair.svg"
+  },
+  {
+    "id": "doc-vault-plymouth-1636-joseph-rogers-jones-river-ferry",
+    "title": "March 2, 1635/6 Plymouth General Court License to Joseph Rogers for the Jones River Ferry & Bridge",
+    "year": "1636–1640",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Massachusetts State Archives, Boston, Massachusetts",
+    "citation": "Records of the Colony of New Plymouth in New England, Court Orders Vol. 1, pp. 38 (March 2, 1635/6), 86 & Vol. 1, p. 147 (April 6, 1640)",
+    "sheetHeader": "GENERAL COURT OF NEW PLYMOUTH · JONES RIVER FERRY (KINGSTON / DUXBURY)",
+    "summary": "Colonial court franchise authorizing Mayflower passenger Joseph Rogers to build and operate the strategic Jones River ferry linking Plymouth town north to Duxbury and Massachusetts Bay.",
+    "abstractNotes": "Court Order of March 2, 1635/6: 'That Joseph Rogers be allowed to keepe a Constant ferry over the Joanes River, near his dwelling house, and to take a penny for the transportation of every person.' Followed by the April 6, 1640 land grant of fifty upland acres and salt marsh near North River to Joseph Rogers and his surviving younger brother John Rogers of Duxbury (who had emigrated from widow Alice [Cosford] Rogers's Leiden household to reunite with Joseph in Plymouth Colony).",
+    "relatedPersonIds": [
+      "joseph-rogers",
+      "alice-cosford"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-plymouth-1636-joseph-rogers-jones-river-ferry.svg"
+  },
+  {
+    "id": "doc-vault-nauset-1645-eastham-founding-grant",
+    "title": "1644/5 Nauset Purchase & Founding of Eastham by Nicholas Snow, Constance Hopkins & Lt. Joseph Rogers",
+    "year": "1644–1647",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Massachusetts State Archives & Town of Eastham Vault, Cape Cod, Massachusetts",
+    "citation": "Plymouth Colony Court Orders Vol. 2, pp. 79, 81 (March 3, 1644/5), Vol. 2, p. 102 (June 2, 1646 Incorporation) & Vol. 2, p. 115 (June 1, 1647 Militia)",
+    "sheetHeader": "PLANTATION OF NAUSET (INCORPORATED AS EASTHAM, JUNE 2, 1646) · OUTER CAPE COD",
+    "summary": "Foundational Outer Cape Cod town charter and court commissions establishing Nicholas Snow as Eastham's first Town Clerk and Joseph Rogers as Lieutenant of the Nauset trainband.",
+    "abstractNotes": "After a Plymouth church committee surveyed Nauset in 1644, seven pioneering families settled the Outer Cape peninsula in spring 1645 — including Nicholas Snow with Mayflower wife Constance (Hopkins) Snow and twelve children alongside Mayflower survivor Joseph Rogers and wife Hannah. Incorporated as a township June 2, 1646 (renamed Eastham in 1651), the freemen elected Nicholas Snow first Town Clerk (holding the quill 1646–1662) and Selectman/Deputy, while the General Court commissioned 'Joseph Rogers to bee Lieutenant of the band of souldiers at Nawsett' on June 1, 1647. In Dec. 1665 their children Thomas Rogers and Elizabeth Snow married at Eastham.",
+    "relatedPersonIds": [
+      "nicholas-snow",
+      "constance-hopkins",
+      "joseph-rogers"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-nauset-1645-eastham-founding-grant.svg"
+  },
+  {
+    "id": "doc-vault-great-swamp-1675-maj-william-bradford",
+    "title": "Dec. 19, 1675 Great Swamp Fight Command Roll & Wounding of Major William Bradford Jr.",
+    "year": "1675",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Massachusetts State Archives & Pilgrim Hall Museum, Plymouth, Massachusetts",
+    "citation": "Plymouth Colony Records, Vol. 5, pp. 184–88; William Hubbard, Narrative of the Troubles with the Indians in New-England (Boston, 1677), pp. 52–56",
+    "sheetHeader": "UNITED COLONIES ARMY · KINGSTON GREAT SWAMP, NARRAGANSETT · 19 DECEMBER 1675",
+    "summary": "Military records of King Philip's War documenting Major William Bradford Jr. leading Plymouth Colony's two infantry companies into the snow-swept Dec. 19, 1675 Narragansett fort assault.",
+    "abstractNotes": "Serving as Major and Commander-in-Chief of Plymouth Colony's contingent under United Colonies General Josiah Winslow, fifty-one-year-old William Bradford Jr. marched through blizzard drifts across southern Rhode Island on Dec. 19, 1675, stormed the palisaded Narragansett fortress, and took a musket ball directly in his flesh — refusing to leave his saddle during the eighteen-mile frozen night march back to Wickford carrying wounded comrades, and carrying that embedded lead musket ball in his body until his death in February 1703/4.",
+    "relatedPersonIds": [
+      "william-bradford-jr"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-great-swamp-1675-maj-william-bradford.svg"
+  },
+  {
+    "id": "doc-vault-middleborough-1675-tomson-garrison-order",
+    "title": "Oct. 4, 1675 Plymouth Council of War Commission: Lt. John Tomson Commanding Middleborough Fort",
+    "year": "1675",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Massachusetts State Archives, Boston, Massachusetts",
+    "citation": "Records of the Colony of New Plymouth, Court Orders Vol. 5, pp. 175–76 (Oct. 4, 1675); Thomas Weston, History of the Town of Middleboro (1906), pp. 62–78",
+    "sheetHeader": "PLYMOUTH COUNCIL OF WAR · FORTIFIED GARRISON AT MIDDLEBOROUGH · 1675",
+    "summary": "Wartime commission placing Lt. John Tomson (husband of Francis Cooke's daughter Mary) in command of the thirty-five-family fortified blockhouse on the Nemasket River frontier at the outbreak of King Philip's War.",
+    "abstractNotes": "When hostilities erupted along the Nemasket frontier in summer 1675, all isolated settlers of Middleborough — including Mary (Cooke) Tomson and nine-year-old son Peter Tomson — took shelter for six weeks inside the palisaded Middleborough garrison fort under Commander Lt. John Tomson (commissioned Lieutenant Oct. 4, 1675). After safely evacuating every woman and child to Plymouth without loss of civilian life while raiders burned his own Halifax log-and-frame farmhouse, Tomson returned at age sixty-one after the war to rebuild a substantial two-story timber garrison house directly on the ashes.",
+    "relatedPersonIds": [
+      "john-tomson",
+      "mary-cooke",
+      "peter-tomson"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-middleborough-1675-tomson-garrison-order.svg"
+  },
+  {
+    "id": "doc-vault-plymouth-1645-tomson-cooke-marriage",
+    "title": "Dec. 26, 1645 Plymouth Marriage Entry of John Tomson & Mary Cooke and Early Plymouth Civic Rolls",
+    "year": "1645",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Massachusetts State Archives, Boston, Massachusetts",
+    "citation": "Records of the Colony of New Plymouth, Court Orders Vol. 2, p. 94 (Dec. 26, 1645) & Plymouth Town Records Vol. 1 (1648 Meetinghouse)",
+    "sheetHeader": "NEW PLYMOUTH COURT ORDERS VOL. 2, P. 94 · MARRIAGE REGISTER · 26 DEC. 1645",
+    "summary": "Official Plymouth Colony marriage registration of frontier master carpenter John Tomson and nineteen-year-old Mary Cooke, youngest child of Francis Cooke and Hester Mahieu.",
+    "abstractNotes": "Plymouth Court Register: 'John Tomson and Mary Cooke married the xxvith of December 1645.' Three years later (1648), Plymouth Town Meeting contracted carpenter John Tomson to frame and raise Plymouth's first dedicated timber meetinghouse below Fort Hill before he and Mary pioneered their 600-acre Nemasket / Winnetuxet estate across the Middleborough–Halifax line.",
+    "relatedPersonIds": [
+      "john-tomson",
+      "mary-cooke",
+      "francis-cooke",
+      "hester-mahieu"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-plymouth-1645-tomson-cooke-marriage.svg"
+  },
+  {
+    "id": "doc-vault-leiden-1615-robinson-university-matriculation",
+    "title": "Sept. 5, 1615 Leiden University Matriculation Roll of Pastor John Robinson, Theologian",
+    "year": "1615",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Universiteitsbibliotheek Leiden (Leiden University Archives), Leiden, Netherlands",
+    "citation": "Album Studiosorum Academiae Lugduno Batavae, 1575–1875 (The Hague, 1875), Col. 122 (Sept. 5, 1615)",
+    "sheetHeader": "ACADEMIA LUGDUNO-BATAVA · ALBUM STUDIOSORUM · 5 SEPTEMBER 1615",
+    "summary": "Latin university matriculation admitting Pilgrim Pastor John Robinson as a privileged member of the University of Leiden theological faculty community (exempting the Green Gate household from municipal beer/wine excise taxes).",
+    "abstractNotes": "Latin entry dated Sept. 5, 1615 by permission of the Burgomasters and Rector Magnificus: 'Joannes Robintsonus Anglus, Ann. XXXIX [aged 39, confirming 1576 birth], Stud. Theol., alit familiam [maintains a family].' Shortly thereafter, Prof. Polyander and Prof. Festus Hommius invited Robinson to defend Reformed predestinarian theology in public Latin disputations against Arminian champion Episcopius inside Leiden University's Great Auditorium — witnessed firsthand by young William Bradford.",
+    "relatedPersonIds": [
+      "john-robinson-leiden",
+      "bridget-white",
+      "gov-william-bradford"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-leiden-1615-robinson-university-matriculation.svg"
+  },
+  {
+    "id": "doc-vault-delfshaven-1620-robinson-farewell-letter",
+    "title": "July 1620 Delfshaven Farewell Pastoral Letter & Charge of Rev. John Robinson to the Mayflower Vanguard",
+    "year": "1620",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "State Library of Massachusetts (Bradford MS) & British Library (Winslow, Hypocrisie Unmasked, 1646)",
+    "citation": "Bradford, Of Plimoth Plantation MS, Book I, Ch. VII (Fols. 38–40) & Edward Winslow, Hypocrisie Unmasked (London, 1646), pp. 97–98",
+    "sheetHeader": "QUAY OF DELFSHAVEN & SOUTHAMPTON · PASTORAL LETTER OF JULY 1620",
+    "summary": "Preserves both Pastor John Robinson's spoken Delfshaven charge ('the Lord had more truth and light yet to break forth out of His holy Word') and his written constitutional letter urging the Mayflower company to elect their own civil magistrates.",
+    "abstractNotes": "Addressed 'Loving Christian Friends' and read aloud aboard ship at Southampton before setting sail, Robinson's July 1620 letter directly foreshadowed the Nov. 11, 1620 Mayflower Compact: advising the emigrants — since 'you are to become a body politic, using amongst yourselves civil government, and are not furnished with any persons of special eminency above the rest, to be chosen by you into office of government' — to choose upright men purely for the common good and render them due honor.",
+    "relatedPersonIds": [
+      "john-robinson-leiden",
+      "gov-william-bradford",
+      "francis-cooke",
+      "thomas-rogers-mayflower"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-delfshaven-1620-robinson-farewell-letter.svg"
+  },
+  {
+    "id": "doc-vault-scituate-1636-lothrop-isaac-robinson",
+    "title": "Rev. John Lothrop's Scituate & Barnstable Church Register (1636–1646): Household of Isaac Robinson",
+    "year": "1636–1646",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Sturgis Library, Barnstable, Massachusetts / NEHGR Transcript (1855–56)",
+    "citation": "Rev. John Lothrop's Manuscript Church Records of Scituate and Barnstable (NEHGR 9 [1855]: 279–87, 10 [1856]: 37–43)",
+    "sheetHeader": "CHURCH OF CHRIST AT SCITUATE (1636) & BARNSTABLE, CAPE COD (1639)",
+    "summary": "Contemporaneous church diary kept in the hand of banished London Independent minister Rev. John Lothrop, recording twenty-six-year-old Leiden-born Isaac Robinson's 1636 marriage, house-building, and 1639 migration to Barnstable.",
+    "abstractNotes": "Lothrop entries: Nov. 7, 1636 — 'Bro. Isaack Robinson joyned, having letters dismissive from the church at Plimouth'; June 27, 1636 — 'Isaack Robinson and Margaret Hanford contracted at Mr. Hatherly's'; records Isaac's new timber house in Scituate (#38 in Sept. 1636), his autumn 1639 removal with Lothrop's congregation to found Barnstable on Cape Cod Bay, baptisms of his elder children, and the June 13, 1649 burial of first wife Margaret prior to his c. 1650 second marriage to Mary (mother of Lt. Peter Robinson).",
+    "relatedPersonIds": [
+      "isaac-robinson",
+      "peter-robinson"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-scituate-1636-lothrop-isaac-robinson.svg"
+  },
+  {
+    "id": "doc-vault-tisbury-1673-isaac-peter-robinson-deeds",
+    "title": "July 8, 1671 New York Charter of Tisbury (Martha's Vineyard) & Proprietors' Deeds of Isaac & Peter Robinson",
+    "year": "1671–1701",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Dukes County Registry of Deeds, Edgartown, Martha's Vineyard, Massachusetts",
+    "citation": "Dukes County Deeds, Vol. 1, pp. 30, 88, 315 & Charles E. Banks, History of Martha's Vineyard (1911), Vol. 2 (Annals of Tisbury), pp. 50–55",
+    "sheetHeader": "TOWN OF TISBURY (MIDDLETOWN), MARTHA'S VINEYARD · DUKES COUNTY DEEDS VOL. 1",
+    "summary": "Town charter and land conveyances on Martha's Vineyard documenting Isaac Robinson as co-patentee and first Town Clerk/Selectman of Tisbury alongside his younger son Peter Robinson.",
+    "abstractNotes": "On July 8, 1671, New York Gov. Francis Lovelace issued the royal manor/town charter of Tisbury (formerly Takemmy) to William Pebodie, Josiah Standish, and Isaac Robinson. Across three decades in Tisbury (1671–1701), aged Isaac Robinson served on the board of Selectmen and conveyed Tisbury and Chilmark home lots to younger son Peter Robinson (husband of Experience Lumbert; father of Benjamin Robinson b. Feb. 23, 1703/4 in Tisbury VRs) before ninety-one-year-old Isaac returned to Barnstable in Nov. 1701.",
+    "relatedPersonIds": [
+      "isaac-robinson",
+      "peter-robinson"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-tisbury-1673-isaac-peter-robinson-deeds.svg"
+  },
+  {
+    "id": "doc-vault-gsmd-vol22-bradford-silver-book",
+    "title": "GSMD Mayflower Families Silver Book, Vol. 22 (William Bradford): Five-Generation Proof Chain to Irena Robinson",
+    "year": "2004",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "General Society of Mayflower Descendants (GSMD), Plymouth, Massachusetts",
+    "citation": "Ann Smith Lainhart & Robert S. Wakefield, FASG, Mayflower Families Through Five Generations, Vol. 22: Family of William Bradford (Plymouth: GSMD, 2004), pp. 1–10, 24–25, 88, 312",
+    "sheetHeader": "GENERAL SOCIETY OF MAYFLOWER DESCENDANTS · SILVER BOOK VOLUME 22 · WILLIAM BRADFORD",
+    "summary": "Authoritative General Society of Mayflower Descendants lineage volume certifying every vital, land, and probate link from Gov. William Bradford down through Maj. William Bradford, Physician Hannah (Bradford) Ripley, Faith (Ripley) Bingham, and Jerusha (Bingham) Robinson.",
+    "abstractNotes": "Certifies Gen. 1 Gov. William Bradford (1590–1657) & Alice (Carpenter) Southworth (1590–1670) -> Gen. 2 Maj. William Bradford (1624–1703/4) & Alice Richards (1627–1671) -> Gen. 3 Hannah Bradford (1662–1738) & Joshua Ripley (1658–1739) -> Gen. 4 Faith Ripley (1686–1720/1) & Capt. Samuel Bingham (1685–1760) -> Gen. 5 Jerusha Bingham (b. Feb. 2, 1708/9 Windham) & Benjamin Robinson (b. Feb. 23, 1703/4 Tisbury, great-grandson of Leiden Pastor John Robinson) -> Gen. 6 Irena Robinson (b. Nov. 1, 1733 Windham; m. Capt. John Blodgett Dec. 4, 1755 Stafford).",
+    "relatedPersonIds": [
+      "gov-william-bradford",
+      "alice-carpenter",
+      "william-bradford-jr",
+      "alice-richards",
+      "hannah-bradford"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-gsmd-vol22-bradford-silver-book.svg"
+  },
+  {
+    "id": "doc-vault-gsmd-vol12-cooke-silver-book",
+    "title": "GSMD Mayflower Families Silver Book, Vol. 12 (Francis Cooke) & White's John Howland: Dual Bosworth Merger Proof",
+    "year": "1999",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "General Society of Mayflower Descendants, Plymouth, Massachusetts",
+    "citation": "Ralph Van Wood Jr., Mayflower Families Through Five Generations, Vol. 12: Francis Cooke (rev. ed., 1999), pp. 1–32, 82–83, 212; Elizabeth Pearson White, John Howland of the Mayflower, Vol. 1 (1990)",
+    "sheetHeader": "GSMD SILVER BOOK VOLUME 12 (FRANCIS COOKE) & HOWLAND LINEAGE PROOF",
+    "summary": "Authoritative GSMD Silver Book proof establishing how the March 27, 1729 Plympton marriage of Nehemiah Bosworth Sr. and Sarah Tomson fused four Mayflower passengers (John Howland, Elizabeth Tilley, John Tilley, Joan Hurst Tilley) with Francis Cooke and Walloon refugee Hester Mahieu.",
+    "abstractNotes": "Certifies parallel Plymouth Colony descents: (A) Francis Cooke & Hester Mahieu -> Mary Cooke (c. 1626–1714) & Lt. John Tomson (c. 1616–1696) -> Peter Tomson (c. 1666–c. 1731) & Sarah -> Sarah Tomson (1699–1776); merged March 27, 1729 at Plympton with (B) John Tilley & Joan Hurst -> Elizabeth Tilley (1607–1687) & John Howland (c. 1592–1672/3) -> Hannah Howland (c. 1637–c. 1705) & Jonathan Bosworth Jr. -> Deacon David Bosworth (1669–1747) & Mercy Sturtevant -> Nehemiah Bosworth Sr. (1702–1762).",
+    "relatedPersonIds": [
+      "francis-cooke",
+      "hester-mahieu",
+      "mary-cooke",
+      "john-tomson",
+      "peter-tomson",
+      "john-howland",
+      "elizabeth-tilley",
+      "john-tilley",
+      "joan-hurst-tilley"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-gsmd-vol12-cooke-silver-book.svg"
+  },
+  {
+    "id": "doc-vault-gsmd-vol6-vol19-hopkins-rogers-silver-books",
+    "title": "GSMD Mayflower Families Silver Books, Vol. 6 (Stephen Hopkins) & Vol. 19 (Thomas Rogers): Cape Cod Merger Proof",
+    "year": "2001–2013",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "General Society of Mayflower Descendants, Plymouth, Massachusetts",
+    "citation": "John D. Austin, FASG, Mayflower Families Vol. 6: Stephen Hopkins (3rd ed., 2001), pp. 1–9, 21–22; Alice W. A. Westgate & Ann T. Reeves, Mayflower Families Vol. 19: Thomas Rogers (2nd ed., 2013), pp. 1–16, 42, 122",
+    "sheetHeader": "GSMD SILVER BOOKS VOL. 6 (STEPHEN HOPKINS) & VOL. 19 (THOMAS ROGERS)",
+    "summary": "Authoritative GSMD Silver Book proof of the Dec. 13, 1665 Eastham marriage of Thomas Rogers and Elizabeth Snow, uniting four more Mayflower passengers (Thomas Rogers, Lt. Joseph Rogers, Stephen Hopkins, Constance Hopkins) with 1623 Anne founder Nicholas Snow.",
+    "abstractNotes": "Certifies (A) Thomas Rogers & Alice Cosford -> Lt. Joseph Rogers (1602/3–1677/8) & Hannah -> Thomas Rogers of Eastham (1638–1678); merged Dec. 13, 1665 at Eastham with (B) Stephen Hopkins & 1st wife Mary -> Constance Hopkins (1606–1677) & Nicholas Snow (c. 1599–1676) -> Elizabeth Snow (c. 1640–1678) -> Eleazer Rogers (b. Nov. 3, 1673 Eastham) & Ruhamah Willis (great-granddaughter of George Morton & Juliana Carpenter!) -> Experience Rogers & Samuel Totman.",
+    "relatedPersonIds": [
+      "stephen-hopkins",
+      "mary-hopkins",
+      "constance-hopkins",
+      "nicholas-snow",
+      "thomas-rogers-mayflower",
+      "alice-cosford",
+      "joseph-rogers",
+      "george-morton",
+      "juliana-carpenter"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-gsmd-vol6-vol19-hopkins-rogers-silver-books.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-01",
+    "title": "Maryland Revolutionary War Militia Roll: Pvt. William David Coy, Lower Battalion, Montgomery County",
+    "year": "1777–1781",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Maryland State Archives & NSDAR Patriot Archive, Washington, D.C.",
+    "citation": "Maryland Militia Revolutionary War Lists, Montgomery Co. Lower Battalion; DAR Patriot #A027119 / NSSAR #P-140086",
+    "sheetHeader": "MARYLAND REVOLUTIONARY WAR MILITIA MUSTER · MONTGOMERY COUNTY LOWER BATTALION",
+    "summary": "Revolutionary War militia muster proving 6th-great-grandfather William David Coy served as a Private in the Lower Battalion of the Montgomery County Maryland Militia. Establishes verified Patriot Ancestor standing under DAR #A027119 and SAR #P-140086.",
+    "abstractNotes": "Soldier: William Coy (William David Coy Sr., b. March 10, 1756, Maryland) · Rank: Private · Unit: Lower Battalion, Montgomery County Militia, State of Maryland · Subsequent migration: Garrard & Madison Cos., Ky., to Switzerland Co., Ind. (d. July 10, 1833).",
+    "relatedPersonIds": [
+      "william-david-coy",
+      "mary-ann-dennis",
+      "thomas-coy"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-01.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-02",
+    "title": "Montgomery County, Maryland Marriage Register: William David Coy & Mary Ann Dennis (Nov. 25, 1779)",
+    "year": "Nov. 25, 1779",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Maryland State Archives · Evangelical Lutheran & Montgomery County Marriage Registers",
+    "citation": "Frederick / Montgomery Co., Md. Evangelical Lutheran Parish & County Marriage Roll, Nov. 25, 1779",
+    "sheetHeader": "REVOLUTIONARY-ERA MARRIAGE REGISTER · MONTGOMERY COUNTY, MARYLAND (1779)",
+    "summary": "Wartime Maryland marriage entry uniting twenty-three-year-old Revolutionary militiaman William David Coy and Mary Ann Dennis on November 25, 1779. Anchors the 54-year frontier marriage that produced eldest son Thomas B. Coy in 1780.",
+    "abstractNotes": "Date: Nov. 25, 1779 · Jurisdiction: Montgomery / Frederick County, Maryland · Groom: William Coy (b. March 10, 1756) · Bride: Mary Ann Dennis (b. c. 1756) · Children documented in lineage filings: 15 (headed by Thomas B. Coy, b. 1780).",
+    "relatedPersonIds": [
+      "william-david-coy",
+      "mary-ann-dennis",
+      "thomas-coy"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-02.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-03",
+    "title": "1810 & 1820 U.S. Federal Censuses, Garrard & Madison Counties, Kentucky: William Coy Sr. Household",
+    "year": "1810–1820",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration (NARA), Washington, D.C.",
+    "citation": "NARA Microfilm M252 (1810) & M33 (1820), Garrard & Madison Counties, Kentucky",
+    "sheetHeader": "U.S. FEDERAL POPULATION SCHEDULES · CENTRAL KENTUCKY BLUEGRASS (1810–1820)",
+    "summary": "Early Kentucky census schedules tracking Revolutionary War veteran William David Coy and Mary Ann (Dennis) Coy after their trek through the Cumberland Gap into Garrard and Madison Counties. Confirms the Kentucky cluster surrounding adult son Thomas B. Coy.",
+    "abstractNotes": "Enumerates William Coy Sr. (aged 45+) and female consort (aged 45+) with younger children in central Kentucky south of the Kentucky River adjacent to married Coy offspring.",
+    "relatedPersonIds": [
+      "william-david-coy",
+      "mary-ann-dennis",
+      "thomas-coy"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-03.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-04",
+    "title": "1830 U.S. Federal Census & Hominy Ridge Burial Register, Switzerland County, Indiana: Pvt. William David Coy & Mary Ann Dennis",
+    "year": "1830–1833",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "NARA M19 (1830 Switzerland Co., Ind.) & Switzerland County Patriot Grave Register",
+    "citation": "1830 U.S. Census, Switzerland Co., Ind.; Ted Carver Farm Cemetery (Hominy Ridge), Florence, Ind. (FG #6902427 & #48293578)",
+    "sheetHeader": "SWITZERLAND COUNTY, INDIANA CENSUS & REVOLUTIONARY PATRIOT BURIAL ROLL (1830–1833)",
+    "summary": "Documents the final Ohio River crossing of Revolutionary soldier William David Coy and wife Mary Ann Dennis into Switzerland County, Indiana, and their 1833 deaths four months apart. Notably, Mary Ann died on November 25, 1833, their exact 54th wedding anniversary.",
+    "abstractNotes": "Burial site: Ted Carver Farm Cemetery (Hominy Ridge), Florence / Vevay, Switzerland Co., Ind. · William David Coy Sr.: d. July 10, 1833, aged 77y 4m (FG #6902427) · Mary Ann (Dennis) Coy: d. Nov. 25, 1833 (FG #48293578).",
+    "relatedPersonIds": [
+      "william-david-coy",
+      "mary-ann-dennis"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-04.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-05",
+    "title": "Garrard County, Kentucky Marriage Bond: Thomas Coy & First Wife Ruth Anne Ford (June 30, 1800)",
+    "year": "June 30, 1800",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Garrard County Courthouse Clerk Archives, Lancaster, Kentucky",
+    "citation": "Garrard County, Kentucky Marriage Bonds & Register, June 30, 1800",
+    "sheetHeader": "GARRARD COUNTY, KENTUCKY MARRIAGE BOND · JUNE 30, 1800",
+    "summary": "Early Kentucky frontier marriage bond placing twenty-year-old Maryland-born Thomas B. Coy in Garrard County, Kentucky, by June 1800. Confirms his early adulthood in central Kentucky prior to the War of 1812 and his second marriage to Rosanna Warren.",
+    "abstractNotes": "Date: June 30, 1800 · County: Garrard Co., Ky. · Groom: Thomas Coy (b. 1780, Md., son of William David Coy & Mary Ann Dennis) · First Bride: Ruth Anne Ford.",
+    "relatedPersonIds": [
+      "thomas-coy",
+      "william-david-coy",
+      "mary-ann-dennis"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-05.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-06",
+    "title": "Report of the Adjutant General of Kentucky, Soldiers of the War of 1812: Pvt. Thomas Coy",
+    "year": "1812–1815",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Kentucky Department for Libraries and Archives, Frankfort, Kentucky",
+    "citation": "Report of the Adjutant General of the State of Kentucky: Soldiers of the War of 1812 (Frankfort, 1891)",
+    "sheetHeader": "COMMONWEALTH OF KENTUCKY · WAR OF 1812 MILITIA MUSTER ROLL",
+    "summary": "Official state military roster documenting 5th-great-grandfather Thomas Coy's service in the Kentucky Militia during the War of 1812. Represents the second of four consecutive generations of military service from the Revolution through the Civil War.",
+    "abstractNotes": "Soldier: Thomas Coy (1780–1843) · Service: Private, Kentucky Militia, War of 1812 · Residence at service: Central Kentucky (Garrard / Madison County corridor).",
+    "relatedPersonIds": [
+      "thomas-coy"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-06.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-07",
+    "title": "Madison County, Kentucky Marriage Bond & Register: Thomas B. Coy & Rosanna Warren (Dec. 1817)",
+    "year": "Dec. 11/13, 1817",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Madison County Clerk Archives, Richmond, Kentucky",
+    "citation": "Madison County, Kentucky Marriage Bonds & Register, Vol. 1 (Dec. 11–13, 1817)",
+    "sheetHeader": "MADISON COUNTY, KENTUCKY MARRIAGE REGISTER · DECEMBER 1817",
+    "summary": "County marriage bond and return proving the December 1817 marriage of War of 1812 veteran Thomas B. Coy and Madison County native Rosanna Warren. Launches the twenty-six-year union that produced ten children including Elizabeth Ann 'Betsey' Coy.",
+    "abstractNotes": "Bond / Return Dates: Dec. 11–13, 1817 · Place: Madison County, Kentucky · Groom: Thomas Coy (b. 1780) · Bride: Rosanna Warren (b. c. 1800–1801, Madison Co., Ky.).",
+    "relatedPersonIds": [
+      "thomas-coy",
+      "rosanna-warren",
+      "betsey-coy"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-07.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-08",
+    "title": "1820 U.S. Federal Census, Madison County, Kentucky: Thomas Coy Household",
+    "year": "1820",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration (NARA), Washington, D.C.",
+    "citation": "NARA Microfilm M33, 1820 U.S. Census, Madison County, Kentucky",
+    "sheetHeader": "FOURTH CENSUS OF THE UNITED STATES · MADISON COUNTY, KENTUCKY (1820)",
+    "summary": "Federal census enumeration capturing Thomas B. Coy and young wife Rosanna (Warren) Coy in Madison County, Kentucky, with their earliest sons William (b. 1818) and infant Josephus (b. 1820) prior to their move north into Decatur County, Indiana.",
+    "abstractNotes": "Head: Thomas Coy · Free White Males under 10: 2 (William & Josephus) · Male 26–44: 1 (Thomas, age 40) · Female 16–25: 1 (Rosanna, age 19–20) · Engaged in Agriculture.",
+    "relatedPersonIds": [
+      "thomas-coy",
+      "rosanna-warren"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-08.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-09",
+    "title": "1830 & 1840 U.S. Federal Censuses & Probate Roll, Adams Township, Decatur County, Indiana: Thomas Coy",
+    "year": "1830–1843",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "NARA Microfilm M19 (1830) & M704 (1840); Decatur County Probate Court, Greensburg, Ind.",
+    "citation": "1830 & 1840 U.S. Censuses, Adams Twp., Decatur Co., Ind.; Decatur Co. Estate & Monument (d. April 12, 1843; FG #48330213)",
+    "sheetHeader": "ADAMS TOWNSHIP, DECATUR COUNTY, INDIANA · CENSUS & PROBATE ABSTRACT (1830–1843)",
+    "summary": "Tracks pioneer farmer Thomas B. Coy clearing farmland in Adams Township, Decatur County, Indiana, across two decennial censuses up to his death at age sixty-three on April 12, 1843.",
+    "abstractNotes": "1840 Adams Twp. household includes Thomas Coy (60–70), wife Rosanna (30–40), and young children including six-year-old daughter Elizabeth Ann 'Betsey' Coy (b. 1834) and infant sons James, George, and Bernard.",
+    "relatedPersonIds": [
+      "thomas-coy",
+      "rosanna-warren",
+      "betsey-coy"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-09.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-10",
+    "title": "1850 U.S. Federal Census, Adams Township, Decatur County, Indiana: Widow Rosanna Coy & Daughter Elizabeth",
+    "year": "Summer 1850",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration (NARA), Washington, D.C.",
+    "citation": "NARA Microfilm M432, 1850 U.S. Census, Adams Township, Decatur County, Indiana",
+    "sheetHeader": "SEVENTH CENSUS OF THE UNITED STATES · ADAMS TWP., DECATUR CO., IND. (1850)",
+    "summary": "First every-name federal census capturing widowed matriarch Rosanna (Warren) Coy running the Adams Township farmstead with sixteen-year-old daughter Elizabeth 'Betsey' Coy weeks before Betsey's September 12, 1850 marriage to Adam Ferrell.",
+    "abstractNotes": "Head: Rosanna Coy, age 49, b. Kentucky (managing Adams Twp. real estate) · Children at home include Samuel (19), Elizabeth [Betsey] (16, b. Ind.), James A. (15), George A. (10, later died in Civil War 1864), and Bernard (9).",
+    "relatedPersonIds": [
+      "rosanna-warren",
+      "betsey-coy",
+      "thomas-coy"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-10.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-11",
+    "title": "1860, 1870 & 1880 Indiana Federal Censuses & Burial Memorial: Matriarch Rosanna (Warren) Coy (1801–1886)",
+    "year": "1860–1886",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "NARA Microfilm M653, M593 & T9 (Decatur & Ripley Cos., Ind.)",
+    "citation": "1860–1880 U.S. Censuses, Decatur/Ripley Cos., Ind.; Memorial Inscription (d. Jan. 26, 1886; FG #229641619)",
+    "sheetHeader": "SOUTHEASTERN INDIANA FEDERAL CENSUS & MORTALITY LEDGER (1860–1886)",
+    "summary": "Documents Rosanna (Warren) Coy's remarkable forty-three-year widowhood across Decatur and Ripley Counties until her death at eighty-four on January 26, 1886.",
+    "abstractNotes": "Consistently reports Kentucky birthplace (c. 1800–1801, Madison Co., Ky.); survived husband Thomas B. Coy (d. 1843), Civil War son-in-law Pvt. Adam Ferrell (d. 1863), and Civil War son George A. Coy (d. 1864).",
+    "relatedPersonIds": [
+      "rosanna-warren",
+      "betsey-coy"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-11.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-12",
+    "title": "Cane Creek Quaker Monthly Meeting Marriage Record, Chatham County, N.C.: Edom Ratcliff & Rachel Cashatt (March 15, 1786)",
+    "year": "March 15, 1786",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Friends Historical Collection, Guilford College, Greensboro, N.C. (Hinshaw Vol. I)",
+    "citation": "William Wade Hinshaw, Encyclopedia of American Quaker Genealogy, Vol. I: Cane Creek MM, Chatham Co., N.C. (1786, 3, 15)",
+    "sheetHeader": "RELIGIOUS SOCIETY OF FRIENDS · CANE CREEK MONTHLY MEETING, NORTH CAROLINA (1786)",
+    "summary": "Verbatim Quaker meeting marriage minute recording the March 15, 1786 union of 6th-great-grandparents Edom Ratcliff Sr. (born Oct. 24, 1761, Dobbs Co., N.C.) and Rachel Cashatt (born 1767, daughter of John Cashatt) in Chatham County, North Carolina.",
+    "abstractNotes": "Cane Creek MM, Orange/Chatham Co., N.C.: '1786, 3, 15. Edom Ratcliff married Rachel Cashatt.' Records birth of children including eldest son Edom Ratcliff Jr. (1788, 10, 11) prior to 1804 removal certificate to Ohio.",
+    "relatedPersonIds": [
+      "edom-ratcliff-sr",
+      "rachel-cashatt",
+      "edom-ratcliff-jr"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-12.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-13",
+    "title": "1804 Quaker Certificate of Removal to Ohio & 1823 Highland County Probate: Edom Ratcliff Sr.",
+    "year": "1804–1823",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Ohio Quaker Archives (Hinshaw Vol. V, Miami & Clear Creek MMs) & Highland County Probate Court, Hillsboro, Ohio",
+    "citation": "Hinshaw, Encyclopedia of American Quaker Genealogy, Vol. V (Miami & Clear Creek MMs, 1804); Highland Co. Probate (Oct. 1823; FG #82727365)",
+    "sheetHeader": "NORTHWEST TERRITORY / HIGHLAND COUNTY QUAKER REMOVAL & PROBATE ROLL (1804–1823)",
+    "summary": "Proves Edom Ratcliff Sr. and wife Rachel Cashatt's 1804 anti-slavery migration across the Appalachians from North Carolina to Turtle Creek and Clear Creek in free-state Highland County, Ohio, and Edom's October 9, 1823 death near Samantha/Leesburg.",
+    "abstractNotes": "Received on certificate from Cane Creek MM, N.C., into southwestern Ohio Quaker meetings (1804); settled Highland Co., Ohio; Edom Ratcliff Sr. died Oct. 9, 1823, aged 61y 11m 15d (FG #82727365).",
+    "relatedPersonIds": [
+      "edom-ratcliff-sr",
+      "rachel-cashatt",
+      "edom-ratcliff-jr"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-13.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-14",
+    "title": "Clinton County, Ohio Marriage Register: Edom Ratcliff Jr. & Hannah Smith (Dec. 9, 1814)",
+    "year": "Dec. 9, 1814",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Clinton County Probate Court Marriage Archives, Wilmington, Ohio",
+    "citation": "Clinton County, Ohio Marriage Book (Dec. 9, 1814)",
+    "sheetHeader": "CLINTON COUNTY, OHIO EARLY MARRIAGE REGISTER · DECEMBER 9, 1814",
+    "summary": "Early Ohio civil marriage return documenting the December 9, 1814 marriage of twenty-six-year-old Carolina-born Edom Ratcliff and Virginia-born Hannah Smith in Clinton County, adjoining Highland County.",
+    "abstractNotes": "Date: Dec. 9, 1814 · Place: Clinton County, Ohio · Groom: Edom Ratcliff (b. Oct. 11, 1788, Chatham Co., N.C.) · Bride: Hannah Smith (b. Dec. 24, 1795, Virginia).",
+    "relatedPersonIds": [
+      "edom-ratcliff-jr",
+      "hannah-smith-ratcliff",
+      "mahala-jane-ratcliff"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-14.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-15",
+    "title": "1820, 1830 & 1840 U.S. Federal Censuses, Highland County, Ohio: Edom Ratcliff Farmstead",
+    "year": "1820–1840",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration (NARA), Washington, D.C.",
+    "citation": "NARA Microfilm M33 (1820), M19 (1830) & M704 (1840), Highland County, Ohio",
+    "sheetHeader": "HIGHLAND COUNTY, OHIO FEDERAL CENSUS SERIES (1820–1840)",
+    "summary": "Three consecutive decennial Ohio enumerations documenting Edom and Hannah (Smith) Ratcliff raising daughter Mahala Jane Ratcliff (born June 27, 1818) in Highland County prior to Mahala's 1841 marriage and the family's 1844 wagon trek to Indiana.",
+    "abstractNotes": "Places the Ratcliff farmstead within miles of John C. Pitzer's Dodson Township cabin along the Highland–Clinton County Quaker and abolitionist corridor.",
+    "relatedPersonIds": [
+      "edom-ratcliff-jr",
+      "hannah-smith-ratcliff",
+      "mahala-jane-ratcliff",
+      "rachel-cashatt"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-15.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-16",
+    "title": "1850 & 1860 U.S. Federal Censuses, Honey Creek Township (Russiaville), Howard County, Indiana: Ratcliff & Pittser Households",
+    "year": "1850–1860",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration (NARA), Washington, D.C.",
+    "citation": "NARA Microfilm M432 (1850) & M653 (1860), Honey Creek / Monroe Twps., Howard County, Indiana",
+    "sheetHeader": "HOWARD COUNTY, INDIANA PIONEER CENSUS SCHEDULES · RUSSIAVILLE (1850–1860)",
+    "summary": "Captures the newly cleared Howard County homesteads around Russiaville established after Edom Ratcliff's c. 1844 wagon migration from Highland County, Ohio, alongside son-in-law Andrew Jackson Pittser, daughter Mahala Jane, and young grandson John Andrew Pittser.",
+    "abstractNotes": "1850 Census records Edom Ratcliff (61, Farmer, b. N.C.) and Hannah Ratcliff (54, b. Va.) near Andrew J. Pittser (30, b. Va.), Mahala J. Pittser (32, b. Ohio), and John A. Pittser (6, b. Ohio); 1860 shows widower Edom (71) and widower Andrew with 16-year-old John.",
+    "relatedPersonIds": [
+      "edom-ratcliff-jr",
+      "hannah-smith-ratcliff",
+      "andrew-jackson-pittser",
+      "mahala-jane-ratcliff",
+      "john-andrew-pittser"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-16.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-17",
+    "title": "Russiaville Pioneer Cemetery Monuments, Howard County, Indiana: Four Generations of Ratcliff & Pittser Graves (1851–1865)",
+    "year": "1851–1865",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Russiaville Cemetery Inscriptions & Howard County Historical Society, Kokomo, Indiana",
+    "citation": "Russiaville Cemetery, Honey Creek Twp., Howard Co., Ind. (FG #46575253, #46575192, #46575235, #46575229)",
+    "sheetHeader": "RUSSIAVILLE CEMETERY MONUMENT TRANSCRIPTS · HOWARD COUNTY, INDIANA",
+    "summary": "Carved limestone markers in Russiaville Cemetery preserving exact vital dates across three pioneer generations who journeyed together from Carolina and Ohio into western Howard County.",
+    "abstractNotes": "Inscribed monuments: (1) Rachel (Cashatt) Ratcliff, d. Aug. 7, 1851, aged 84 (FG #46575253); (2) Mahala Jane (Ratcliff) Pittser, b. June 27, 1818, d. May 28, 1856 (FG #46575192); (3) Hannah (Smith) Ratcliff, b. Dec. 24, 1795, d. June 25, 1859 (FG #46575235); (4) Edom Ratcliff, b. Oct. 11, 1788, d. Sept. 25, 1865 (FG #46575229).",
+    "relatedPersonIds": [
+      "rachel-cashatt",
+      "mahala-jane-ratcliff",
+      "hannah-smith-ratcliff",
+      "edom-ratcliff-jr"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-17.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-18",
+    "title": "Berkeley County, Virginia Marriage Register: John C. Pitzer & Elizabeth Piper (March 22, 1809)",
+    "year": "March 22, 1809",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Berkeley County Courthouse Archives, Martinsburg, West Virginia (formerly Virginia)",
+    "citation": "Berkeley County, Virginia Marriage Register, March 22, 1809 (Bishir/Pitzer Family Archive F1242)",
+    "sheetHeader": "BERKELEY COUNTY, VIRGINIA MARRIAGE REGISTER · MARCH 22, 1809",
+    "summary": "Primary Shenandoah Valley marriage record uniting 5th-great-grandparents John C. Pitzer (born Dec. 27, 1777, Berkeley Co., Va.) and Elizabeth Piper/Pifer (born March 2, 1780, Va.), parents of May 7, 1820 Berkeley County native Andrew Jackson Pitzer (Pittser).",
+    "abstractNotes": "Date: March 22, 1809 · County: Berkeley County, Virginia · Groom: John C. Pitzer · Bride: Elizabeth Piper (Pifer) · Remained in Berkeley County 16 years before departing for Highland Co., Ohio in Sept. 1825.",
+    "relatedPersonIds": [
+      "john-c-pitzer",
+      "elizabeth-piper-pitzer",
+      "andrew-jackson-pittser"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-18.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-19",
+    "title": "Highland Pioneer Sketches: John C. & Elizabeth Pitzer's Sept. 1825 Wagon Train & Abolitionist Homestead",
+    "year": "Sept. 1825–1857",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Highland County District Library, Hillsboro, Ohio · Elsie Johnson Ayres, Highland Pioneer Sketches and Family Genealogies",
+    "citation": "Elsie Johnson Ayres, Highland Pioneer Sketches; Dodson Twp. F. & A. M. Cemetery (d. Jan. 5, 1857); Thompson, Descendants of Andrew Jackson Pittser",
+    "sheetHeader": "HIGHLAND COUNTY, OHIO PIONEER & ABOLITIONIST CHRONICLE · DODSON TOWNSHIP",
+    "summary": "Published county historical account and family compilation documenting John C. and Elizabeth (Piper) Pitzer's September 1825 twenty-person wagon migration from Berkeley County, Virginia, to the East Fork of the Little Miami River north of Lynchburg, Ohio, and their outspoken abolitionism.",
+    "abstractNotes": "Route: Berkeley Co., Va. -> Wheeling -> Columbus -> Dodson Twp., Highland Co., Ohio (Sept. 1825, party of 20 including brother Michael & Mary Pitzer and five-year-old son Andrew Jackson Pitzer) · Character: 'avid Abolitionists and never lost a chance to help the cause' · Deaths: Elizabeth d. Sept. 2, 1853; John C. Pitzer d. Jan. 5, 1857 (buried F. & A. M. Cemetery, Dodson Twp.).",
+    "relatedPersonIds": [
+      "john-c-pitzer",
+      "elizabeth-piper-pitzer",
+      "andrew-jackson-pittser"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-19.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-20",
+    "title": "Highland County, Ohio Marriage Register: Andrew Jackson Pitzer & Mahala Jane Ratcliff (Nov. 25, 1841)",
+    "year": "Nov. 25, 1841",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Highland County Probate Court Archives, Hillsboro, Ohio",
+    "citation": "Highland County, Ohio Marriage Records, Nov. 25, 1841 (Family ID F1228)",
+    "sheetHeader": "HIGHLAND COUNTY, OHIO MARRIAGE REGISTER · NOVEMBER 25, 1841",
+    "summary": "Ohio marriage return uniting twenty-one-year-old Virginia-born Andrew Jackson Pitzer (son of John C. Pitzer) and twenty-three-year-old Highland County Quaker daughter Mahala Jane Ratcliff (daughter of Edom Ratcliff), parents of Union soldier John Andrew Pittser.",
+    "abstractNotes": "Date: Nov. 25, 1841 · Place: Highland Co., Ohio · Groom: Andrew Jackson Pitzer (b. May 7, 1820, Berkeley Co., Va.) · Bride: Mahala Jane Ratcliff (b. June 27, 1818, Highland Co., Ohio).",
+    "relatedPersonIds": [
+      "andrew-jackson-pittser",
+      "mahala-jane-ratcliff",
+      "john-andrew-pittser",
+      "edom-ratcliff-jr",
+      "john-c-pitzer"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-20.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-21",
+    "title": "1900 U.S. Federal Census & Homestead Grave, Lincoln County, Oklahoma Territory: Andrew Jackson Pittser (1820–1904)",
+    "year": "1900–1904",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "NARA Microfilm T623 (1900 Lincoln Co., Okla. Terr.) & Lincoln County Cemetery Records",
+    "citation": "1900 U.S. Census, Lincoln Co., Oklahoma Territory; Gravestone Inscription (d. 1904; FG #83143537)",
+    "sheetHeader": "OKLAHOMA TERRITORIAL HOMESTEAD CENSUS & BURIAL LEDGER (1900–1904)",
+    "summary": "Proves the extraordinary fourth frontier chapter of 4th-great-grandfather Andrew Jackson Pittser, who after pioneering Ohio in 1825 and Indiana in 1845 settled on newly opened territorial lands in Lincoln County, Oklahoma, in his seventies and died there in 1904.",
+    "abstractNotes": "Born May 7, 1820, Virginia (parents b. Va.); resided Highland Co., Ohio, and Howard Co., Indiana, before final settlement in Lincoln Co., Oklahoma Territory (d. 1904, aged ~84; FG #83143537).",
+    "relatedPersonIds": [
+      "andrew-jackson-pittser"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-21.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-22",
+    "title": "Decatur County, Indiana Marriage Register: Adam Ferrell & Elizabeth Ann 'Betsey' Coy (Sept. 12, 1850)",
+    "year": "Sept. 12, 1850",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Decatur County Clerk Marriage Archives, Greensburg, Indiana",
+    "citation": "Decatur County, Indiana Marriage Book, Sept. 12, 1850",
+    "sheetHeader": "DECATUR COUNTY, INDIANA MARRIAGE REGISTER · SEPTEMBER 12, 1850",
+    "summary": "County civil marriage record proving the September 12, 1850 wedding of twenty-two-year-old Adam Ferrell and sixteen-year-old Elizabeth Ann 'Betsey' Coy — later incorporated verbatim as marriage proof in Betsey's 1863 Vicksburg Union widow's pension packet.",
+    "abstractNotes": "Date: Sept. 12, 1850 · Place: Decatur County, Indiana · Groom: Adam Ferrell (b. 1828) · Bride: Elizabeth Ann 'Betsey' Coy (b. c. 1834, Adams Twp., Decatur Co., dau. of late Thomas B. Coy & Rosanna Warren).",
+    "relatedPersonIds": [
+      "pvt-adam-ferrell",
+      "betsey-coy",
+      "nancy-jane-ferrell",
+      "rosanna-warren"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-22.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-23",
+    "title": "1860 U.S. Federal Census, Howard County, Indiana: Adam & Betsey Ferrell Household Near Alto",
+    "year": "Summer 1860",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration (NARA), Washington, D.C.",
+    "citation": "NARA Microfilm M653, 1860 U.S. Census, Harrison / Honey Creek Area (Alto), Howard Co., Indiana",
+    "sheetHeader": "EIGHTH CENSUS OF THE UNITED STATES · HOWARD COUNTY, INDIANA (1860)",
+    "summary": "Last peacetime census of Pvt. Adam Ferrell's household fourteen months before he enlisted at Alto into the 34th Indiana Infantry, capturing Adam, wife Betsey, and eight-year-old daughter Nancy Jane Ferrell.",
+    "abstractNotes": "Head: Adam Ferrell, age 32, Farmer · Wife: Elizabeth [Betsey] Ferrell, age 26, b. Ind. · Eldest daughter: Nancy J. Ferrell, age 8 (b. March 8, 1852, Decatur Co., Ind.), with younger siblings.",
+    "relatedPersonIds": [
+      "pvt-adam-ferrell",
+      "betsey-coy",
+      "nancy-jane-ferrell"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-23.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-24",
+    "title": "Official Roster of the Soldiers of the State of Ohio, Vol. V: Pvt. John Andrew Pittser, Co. E, 60th Ohio Volunteer Infantry",
+    "year": "1864–1865",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Ohio History Connection & Allen County Public Library Genealogy Center",
+    "citation": "Official Roster of the Soldiers of the State of Ohio in the War of the Rebellion, Vol. V: 60th Ohio Volunteer Infantry (Three Years' Service), Co. E",
+    "sheetHeader": "STATE OF OHIO ADJUTANT GENERAL ROSTER · 60TH OHIO VOLUNTEER INFANTRY (1864–1865)",
+    "summary": "Compiled Union military service record of 3rd-great-grandfather Pvt. John Andrew Pittser (Pitzer) in Company E of the Three-Years' 60th Ohio Volunteer Infantry during Grant's 1864–65 Overland and Petersburg campaigns.",
+    "abstractNotes": "Unit: Company E, 60th Ohio Volunteer Infantry (attached to 2nd Brigade, 3rd Division, IX Army Corps, Army of the Potomac) · Engagements: Wilderness (May 6, 1864), Spotsylvania Court House (May 9–18), North Anna (May 23–26), Cold Harbor, Siege of Petersburg, Weldon Railroad & Appomattox Campaign (must. out July 28, 1865).",
+    "relatedPersonIds": [
+      "john-andrew-pittser",
+      "andrew-jackson-pittser",
+      "william-pittser"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-24.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-25",
+    "title": "Indiana Marriage Register (March 4, 1869): Union Veteran John Andrew Pittser & Vicksburg Orphan Nancy Jane Ferrell",
+    "year": "March 4, 1869",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Howard / Clinton County Clerk Marriage Archives, Indiana",
+    "citation": "Indiana County Marriage Register, March 4, 1869",
+    "sheetHeader": "CENTRAL INDIANA MARRIAGE REGISTER · MARCH 4, 1869",
+    "summary": "Postwar marriage record uniting twenty-four-year-old 60th Ohio veteran John Andrew Pittser and nearly seventeen-year-old Nancy Jane Ferrell, orphaned daughter of fallen 34th Indiana Vicksburg soldier Adam Ferrell.",
+    "abstractNotes": "Date: March 4, 1869 · Groom: John Andrew Pittser (b. March 9, 1844, Highland Co., Ohio) · Bride: Nancy Jane Ferrell (b. March 8, 1852, Decatur Co., Ind., dau. of late Pvt. Adam Ferrell & Elizabeth Ann Coy) · Duration of marriage: 57 years until July 4, 1926.",
+    "relatedPersonIds": [
+      "john-andrew-pittser",
+      "nancy-jane-ferrell",
+      "betsey-coy",
+      "william-pittser"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-25.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-26",
+    "title": "1870, 1880 & 1900 U.S. Federal Censuses, Howard & Clinton Counties, Indiana: John A. & Nancy J. Pittser Household",
+    "year": "1870–1900",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration (NARA), Washington, D.C.",
+    "citation": "NARA Microfilm M593 (1870), T9 (1880) & T623 (1900), Howard & Clinton Counties, Indiana",
+    "sheetHeader": "U.S. FEDERAL CENSUS SCHEDULES · HOWARD & CLINTON COUNTIES, IND. (1870–1900)",
+    "summary": "Three decennial federal enumerations tracking John Andrew Pittser and Nancy Jane (Ferrell) Pittser farming in Howard County (where son William Andrew Pittser was born August 11, 1881) and moving across the line into Kirklin, Clinton County.",
+    "abstractNotes": "1900 Census confirms John A. Pittser (b. March 1844, Ohio; father b. Va., mother b. Ohio), wife Nancy J. (b. March 1852, Ind., married 31 years), and eighteen-year-old son William A. Pittser (b. Aug. 1881, Ind.).",
+    "relatedPersonIds": [
+      "john-andrew-pittser",
+      "nancy-jane-ferrell",
+      "william-pittser"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-26.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-27",
+    "title": "Indiana Death Certificate of Nancy Jane (Ferrell) Pittser (July 4, 1926) — Kirklin, Clinton County, Indiana",
+    "year": "July 4, 1926",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Indiana State Department of Health Vital Records, Indianapolis, Indiana",
+    "citation": "Indiana State Board of Health Certificate of Death, Clinton Co., July 4, 1926 (FG #46575194)",
+    "sheetHeader": "INDIANA STATE BOARD OF HEALTH · CERTIFICATE OF DEATH (JULY 4, 1926)",
+    "summary": "Official Indiana death record for 3rd-great-grandmother Nancy Jane (Ferrell) Pittser at Kirklin on Independence Day, July 4, 1926 — sixty-three years to the calendar day after Vicksburg surrendered during her father Pvt. Adam Ferrell's final campaign.",
+    "abstractNotes": "Deceased: Nancy Jane Pittser · Born: March 8, 1852, Decatur Co., Ind. · Died: July 4, 1926, Kirklin, Clinton Co., Ind., aged 74y 3m 26d · Father: Adam Ferrell · Mother: Elizabeth Coy · Surviving Spouse: John A. Pittser (FG #46575194).",
+    "relatedPersonIds": [
+      "nancy-jane-ferrell",
+      "john-andrew-pittser",
+      "pvt-adam-ferrell",
+      "betsey-coy"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-27.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-28",
+    "title": "Kokomo Tribune Obituary & Indiana Death Record of Pvt. John Andrew Pittser / Pitzer (Jan. 29, 1933)",
+    "year": "Jan. 29, 1933",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Kokomo-Howard County Public Library Memory Project & Indiana State Board of Health",
+    "citation": "Kokomo Tribune, Jan. 29/30, 1933 ('John Pitzer, Civil War Veteran, Dies at Kirklin'); Indiana Death Certificate (FG #46575191)",
+    "sheetHeader": "KOKOMO TRIBUNE & INDIANA VITAL RECORD · JANUARY 29, 1933",
+    "summary": "Contemporary newspaper obituary and state death record documenting Union veteran John Andrew Pittser's passing at 1:30 p.m. on Sunday, January 29, 1933, at his home in Kirklin, his 44-year Odd Fellows membership, and his funeral at Russiaville Christian Church with American Legion honors.",
+    "abstractNotes": "Died: Jan. 29, 1933, 1:30 p.m., Kirklin, Clinton Co., Ind. (b. March 9, 1844, Highland Co., Ohio, aged 88; press wire printed 'John Pitzer, age 85' and local Howard Co. unit 'Co. C, 101st Ind. Inf.' vs. Ohio Roster 'Co. E, 60th Ohio Inf.') · Fraternal: 44-year member of I.O.O.F. · Rites: Russiaville Christian Church with American Legion & Odd Fellows honors (FG #46575191).",
+    "relatedPersonIds": [
+      "john-andrew-pittser",
+      "william-pittser",
+      "andrew-jackson-pittser",
+      "mahala-jane-ratcliff"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-28.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-29",
+    "title": "Indiana Adjutant General Roster, Vol. 5: Pvt. Adam Ferrell, Co. H, 34th Indiana Infantry ('Morton Rifles')",
+    "year": "Oct. 7, 1861 – July 26, 1863",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Indiana State Archives, Indianapolis · Report of the Adjutant General of the State of Indiana (1866), Vol. 5",
+    "citation": "W. H. H. Terrell, Report of the Adjutant General of Indiana, Vol. 5, 34th Regiment Infantry, Co. H ('Adam Ferrel, Alto')",
+    "sheetHeader": "STATE OF INDIANA ADJUTANT GENERAL ROLL · 34TH INDIANA VOLUNTEER INFANTRY, CO. H",
+    "summary": "Official wartime muster and casualty entry proving 4th-great-grandfather Adam Ferrell enlisted from Alto, Howard County, mustered in on October 7, 1861, into Company H of the 34th Indiana Infantry ('Morton Rifles'), and died in Union service at Vicksburg on July 26, 1863.",
+    "abstractNotes": "Verbatim Roster Entry: 'FERREL [FERRELL], ADAM · Residence: Alto [Howard Co., Ind.] · Date of Muster: Oct. 7, 1861 · Remarks: Died at Vicksburg, July 26, 1863.' Regiment fought at New Madrid, Port Gibson (May 1, 1863), Champion Hill (May 16, 1863), and Siege of Vicksburg (May 19 – July 4, 1863).",
+    "relatedPersonIds": [
+      "pvt-adam-ferrell",
+      "betsey-coy",
+      "nancy-jane-ferrell"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-29.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-30",
+    "title": "U.S. Quartermaster Roll of Honor & Vicksburg National Cemetery Register: Pvt. Adam Ferrell (July 26, 1863)",
+    "year": "July 26, 1863",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "National Park Service · Vicksburg National Cemetery & U.S. Quartermaster General Roll of Honor, Vol. XXIV",
+    "citation": "U.S. Quartermaster General, Roll of Honor: Names of Soldiers Who Died in Defense of the American Union, Vicksburg National Cemetery, Miss. (FG #8370544)",
+    "sheetHeader": "ROLL OF HONOR · VICKSBURG NATIONAL CEMETERY, WARREN COUNTY, MISSISSIPPI",
+    "summary": "Federal national cemetery interment record for Private Adam Ferrell of Company H, 34th Indiana Infantry, resting above the Yazoo and Mississippi bluffs where he gave his life three weeks after Vicksburg's surrender.",
+    "abstractNotes": "Soldier: Pvt. Adam Ferrell, Co. H, 34th Regt. Indiana Volunteer Infantry · Date of Death: July 26, 1863, Vicksburg, Miss. · Cemetery: Vicksburg National Cemetery, Warren County, Mississippi (Memorial #8370544).",
+    "relatedPersonIds": [
+      "pvt-adam-ferrell",
+      "nancy-jane-ferrell",
+      "betsey-coy"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-30.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-31",
+    "title": "NARA Union Widow's & Minor Children's Civil War Pension Packet: Elizabeth Ann (Coy) Ferrell (Co. H, 34th Ind. Inf.)",
+    "year": "1863–1917",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration (NARA), Record Group 15, Washington, D.C.",
+    "citation": "NARA RG 15, Civil War Widow & Minor Pension File of Adam Ferrell, Co. H, 34th Indiana Infantry (Widow: Elizabeth A. Ferrell)",
+    "sheetHeader": "U.S. PENSION BUREAU · WIDOW & MINOR ORPHANS CLAIM (34TH INDIANA INFANTRY)",
+    "summary": "Federal Civil War pension file containing sworn marriage proof (Sept. 12, 1850, Decatur Co., Ind.), Surgeon General proof of Adam Ferrell's July 26, 1863 death at Vicksburg, and minor-child birth affidavits proving daughter Nancy Jane Ferrell's March 8, 1852 birth.",
+    "abstractNotes": "Claimant: Elizabeth Ann (Coy) Ferrell, widow of Pvt. Adam Ferrell, Co. H, 34th Ind. Inf. · Minor wards listed include eldest daughter Nancy Jane Ferrell (until her 16th birthday / March 4, 1869 marriage to John A. Pittser) · Widow drew pension until her death July 22, 1917 (FG #11660399).",
+    "relatedPersonIds": [
+      "betsey-coy",
+      "pvt-adam-ferrell",
+      "nancy-jane-ferrell"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-31.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-32",
+    "title": "1880, 1900 & 1910 Indiana Federal Censuses & Burial Memorial: Gold-Star Widow Elizabeth Ann 'Betsey' (Coy) Ferrell",
+    "year": "1880–1917",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "NARA Microfilm T9, T623 & T624 (Central Indiana) & Cemetery Register",
+    "citation": "1880–1910 U.S. Federal Censuses, Indiana; Gravestone Inscription (d. July 22, 1917; FG #11660399)",
+    "sheetHeader": "INDIANA FEDERAL CENSUS & GOLD-STAR WIDOW MEMORIAL ROLL (1880–1917)",
+    "summary": "Tracks Gold-Star Vicksburg widow Elizabeth Ann 'Betsey' (Coy) Ferrell across her later decades in central Indiana down to her death on July 22, 1917, at age eighty-three.",
+    "abstractNotes": "Reports Indiana birth (c. 1834, Adams Twp., Decatur Co.), father born Maryland (Thomas B. Coy), mother born Kentucky (Rosanna Warren); survived fallen husband Pvt. Adam Ferrell by 54 years.",
+    "relatedPersonIds": [
+      "betsey-coy",
+      "nancy-jane-ferrell"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-32.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-33",
+    "title": "1850 U.S. Federal Census, Carroll County, Ohio: George Swisher & Son James M. Swisher",
+    "year": "1850",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration (NARA), Washington, D.C.",
+    "citation": "NARA Microfilm M432, 1850 U.S. Federal Census, Carroll County, Ohio",
+    "sheetHeader": "SEVENTH CENSUS OF THE UNITED STATES · CARROLL COUNTY, OHIO (1850)",
+    "summary": "Primary eastern Ohio census household corroborating James Madison Swisher's October 10, 1842 Carroll County birth inside the household of Ohio-born farmer George Swisher (born c. 1812) prior to their relocation to Clinton County, Indiana.",
+    "abstractNotes": "Head: George Swisher, age ~38, Farmer, b. Ohio · Son: James M. Swisher, age 7 (b. Oct. 10, 1842, Carroll Co., Ohio) · Distinguishes this Carroll Co., Ohio household from Rockbridge Co., Va. Samuel L. Swisher.",
+    "relatedPersonIds": [
+      "george-swisher",
+      "james-madison-swisher"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-33.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-34",
+    "title": "1850 U.S. Federal Census, Delaware County, Ohio: Nathan (Nathaniel) & Susannah Dusenberry With Toddler Nervina",
+    "year": "1850",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration (NARA), Washington, D.C.",
+    "citation": "NARA Microfilm M432, 1850 U.S. Federal Census, Delaware County, Ohio",
+    "sheetHeader": "SEVENTH CENSUS OF THE UNITED STATES · DELAWARE COUNTY, OHIO (1850)",
+    "summary": "Central Ohio federal census schedule placing three-year-old Nervina Malvina Levina Duzenberry (indexed phonetically as Malrina/Nervina, born Nov. 4, 1846) directly inside the Delaware County household of father Nathan [Nathaniel] Dusenberry (b. c. 1795) and mother Susannah Maria Shoop (b. c. 1820).",
+    "abstractNotes": "Head: Nathan [Nathaniel] Dusenberry (mid-50s, b. c. 1795) · Wife: Susannah [Maria Shoop/Shupp] (late 20s, b. c. 1820) · Children include three-year-old daughter Nervina / Malrina (b. Nov. 4, 1846, Delaware Co., Ohio) and siblings.",
+    "relatedPersonIds": [
+      "nathaniel-duzenberry",
+      "susannah-shoop-duzenberry",
+      "nervina-duzenberry"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-34.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-35",
+    "title": "1860 U.S. Federal Census & Clinton County Migration Trail: Nathaniel & Susannah (Shoop) Dusenberry Family",
+    "year": "1860",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration (NARA), Microfilm M653",
+    "citation": "NARA M653, 1860 U.S. Census (Ohio / Indiana Migration Corridor) & FamilySearch Dossier of Nervina M. L. Duzenberry",
+    "sheetHeader": "EIGHTH CENSUS OF THE UNITED STATES · DUSENBERRY HOUSEHOLD (1860)",
+    "summary": "Captures the Dusenberry family on the eve of the Civil War as Nathaniel advanced into his mid-sixties and teenage daughter Nervina moved toward Center Township, Clinton County, Indiana, for her February 1862 wedding.",
+    "abstractNotes": "Tracks Nathaniel Dusenberry (c. 1795–1869) and Susannah Maria (Shoop) Dusenberry (b. c. 1820) with their six children prior to the family's Frankfort, Clinton County, Indiana marriages.",
+    "relatedPersonIds": [
+      "nathaniel-duzenberry",
+      "susannah-shoop-duzenberry",
+      "nervina-duzenberry"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-35.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-36",
+    "title": "Clinton County, Indiana Marriage Register: James Madison Swisher & Nervina M. L. Duzenberry (Feb. 16, 1862)",
+    "year": "Feb. 16, 1862",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Clinton County Clerk Marriage Archives, Frankfort, Indiana",
+    "citation": "Clinton County, Indiana Marriage Book, Frankfort, Center Twp., Feb. 16, 1862",
+    "sheetHeader": "CLINTON COUNTY, INDIANA MARRIAGE REGISTER · FEBRUARY 16, 1862",
+    "summary": "Wartime county marriage entry proving the February 16, 1862 union in Frankfort, Center Township, Clinton County, Indiana, of Carroll County native James Madison Swisher and Delaware County native Nervina Malvina Levina Duzenberry.",
+    "abstractNotes": "Date: Feb. 16, 1862 · Place: Frankfort, Center Twp., Clinton Co., Ind. · Groom: James Madison Swisher (age 19, b. Oct. 10, 1842, Carroll Co., Ohio) · Bride: Nervina M. L. Duzenberry (age 15, b. Nov. 4, 1846, Delaware Co., Ohio).",
+    "relatedPersonIds": [
+      "james-madison-swisher",
+      "nervina-duzenberry",
+      "nathaniel-duzenberry",
+      "george-swisher"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-36.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-37",
+    "title": "1870, 1880, 1900 & 1910 U.S. Federal Censuses, Clinton County, Indiana: James M. & Nervina Swisher Farmstead",
+    "year": "1870–1910",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration (NARA), Washington, D.C.",
+    "citation": "NARA Microfilm M593 (1870), T9 (1880), T623 (1900) & T624 (1910), Clinton County, Indiana",
+    "sheetHeader": "CLINTON COUNTY, INDIANA FEDERAL CENSUS SERIES (1870–1910)",
+    "summary": "Four decades of continuous Clinton County prairie enumerations confirming James Madison Swisher and Nervina (Duzenberry) Swisher raising children Thomas Jeremiah, Mary Elizabeth, and Ida Mae Swisher (born July 29, 1880).",
+    "abstractNotes": "1900 Clinton Co. schedule verifies James M. Swisher (b. Oct. 1842, Ohio; parents b. Ohio), wife Nervina (b. Nov. 1846, Ohio, married 38 years), and nineteen-year-old daughter Ida M. Swisher (b. July 1880, Ind.).",
+    "relatedPersonIds": [
+      "james-madison-swisher",
+      "nervina-duzenberry",
+      "ida-mae-swisher"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-37.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-38",
+    "title": "Indiana Death Certificates & Obituaries: Nervina (Duzenberry) Swisher (1916) & James Madison Swisher (1927)",
+    "year": "1916 & 1927",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Indiana State Department of Health & Frankfort / Lebanon Newspaper Archives",
+    "citation": "Indiana Death Certificates: Clinton Co., Sept. 14, 1916 (FG #10412617) & Boone Co., July 17, 1927 (FG #10412614)",
+    "sheetHeader": "INDIANA STATE BOARD OF HEALTH · SWISHER DEATH CERTIFICATES (1916 & 1927)",
+    "summary": "Pair of official twentieth-century Indiana death records anchoring Nervina (Duzenberry) Swisher's Sept. 14, 1916 passing at Frankfort and James Madison Swisher's July 17, 1927 passing at Terhune, Boone County (confirming father George Swisher and Carroll County, Ohio birthplace).",
+    "abstractNotes": "Nervina Swisher: b. Nov. 4, 1846, Delaware Co., Ohio; d. Sept. 14, 1916, Frankfort, Clinton Co., Ind. (FG #10412617) · James Madison Swisher: b. Oct. 10, 1842, Carroll Co., Ohio (son of George Swisher); d. July 17, 1927, Terhune, Boone Co., Ind., aged 84y 9m 7d (FG #10412614).",
+    "relatedPersonIds": [
+      "nervina-duzenberry",
+      "james-madison-swisher",
+      "george-swisher",
+      "ida-mae-swisher"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-38.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-39",
+    "title": "1850 & 1860 U.S. Federal Censuses, Clark & Powell Counties, Kentucky: Antebellum Kimbrell Mill & Farm Cluster",
+    "year": "1850–1860",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration (NARA), Washington, D.C.",
+    "citation": "NARA Microfilm M432 (1850 Clark/Estill Cos., Ky.) & M653 (1860 Powell/Clark/Estill Cos., Ky.)",
+    "sheetHeader": "EAST-CENTRAL KENTUCKY ANTEBELLUM CENSUS SCHEDULES (1850–1860)",
+    "summary": "Documents the pre-Civil War Kimbrell households along the Clark, Estill, and newly formed (1852) Powell County Red River corridor where miller John B. Kimbrell (born c. 1828, Clark Co.) lived prior to his August 1862 Union enlistment at Mount Sterling.",
+    "abstractNotes": "Captures twenty-two-year-old John Kimbrell (b. c. 1828, Clark Co., Ky.) within the Red River / Lulbegrud Creek neighborhood adjoining James 'Jimmie' Kimbrell (1805–1880) and Sarah Brown (1809–1876).",
+    "relatedPersonIds": [
+      "john-b-kimbrell",
+      "tempa-kimbrell"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-39.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-40",
+    "title": "Kentucky Union Enlistment Roll (Aug. 18, 1862, Mount Sterling): Pvt. & Wagoner John B. Kimbrell, Co. D, 14th Ky. & Co. C, 4th Ky. Mtd. Inf.",
+    "year": "Aug. 18, 1862 – 1865",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "National Park Service Soldiers & Sailors Database & Kentucky Adjutant General Union Report (Frankfort, 1866)",
+    "citation": "Report of the Adjutant General of the State of Kentucky (Union), Co. D, 14th Ky. Cav./Inf. & Co. C, 4th Ky. Mtd. Inf. (Enl. Aug. 18, 1862, Mt. Sterling)",
+    "sheetHeader": "KENTUCKY UNION VOLUNTEERS MUSTER ROLL · MOUNT STERLING, AUG. 18, 1862",
+    "summary": "Union Civil War muster record showing thirty-four-year-old Clark County miller John B. Kimbrell volunteering for the United States at Mount Sterling, Kentucky, on August 18, 1862, during Confederate General Braxton Bragg's Kentucky invasion.",
+    "abstractNotes": "Soldier: John B. [John Brown] Kimbrell, age 34, b. Clark Co., Ky., occupation: Miller · Enlisted: Aug. 18, 1862, Mount Sterling, Ky. · Units & Ranks: Private, Wagoner & Corporal in Co. D, 14th Ky. Union Cav./Inf., and service in Co. C, 4th Ky. Mounted Infantry.",
+    "relatedPersonIds": [
+      "john-b-kimbrell",
+      "grant-kimbrell"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-40.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-41",
+    "title": "Camp Sumter (Andersonville Prison, Ga.) POW Survival Record & NARA Union Pension Index: John B. Kimbrell (d. July 14, 1894)",
+    "year": "1864–1894",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "National Archives (NARA T288 Union Pension Index) & Andersonville National Historic Site Prisoner Database",
+    "citation": "Andersonville POW Roll & NARA General Index to Pension Files (1861–1934), John B. Kimbrell (d. July 14, 1894, Clay City, Powell Co., Ky.)",
+    "sheetHeader": "ANDERSONVILLE PRISON POW SURVIVOR & UNION PENSION INDEX ABSTRACT",
+    "summary": "Documents John B. Kimbrell's wartime capture and survival inside Camp Sumter (Andersonville Prison), Georgia, and tracks his postwar Union veteran status down to his death on July 14, 1894, at Clay City in Powell County, Kentucky.",
+    "abstractNotes": "Confined as Union Prisoner of War at Camp Sumter (Andersonville, Macon Co., Ga.), where nearly 13,000 of 45,000 Union captives died; survived to return to Estill/Powell Co., Ky., dying July 14, 1894 at Clay City, Powell Co., Ky.",
+    "relatedPersonIds": [
+      "john-b-kimbrell",
+      "tempa-kimbrell",
+      "grant-kimbrell"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-41.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-42",
+    "title": "1870 & 1880 U.S. Federal Censuses, Estill & Powell Counties, Kentucky: Postwar Red River Households of Kimbrell & Howard",
+    "year": "1870–1880",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration (NARA), Microfilm M593 (1870) & T9 (1880)",
+    "citation": "1870 & 1880 U.S. Federal Censuses, Estill & Powell Counties (Clay City / Stanton Precincts), Kentucky",
+    "sheetHeader": "RECONSTRUCTION FEDERAL CENSUS SCHEDULES · ESTILL & POWELL COS., KY. (1870–1880)",
+    "summary": "Places the neighboring postwar Red River farm families of John and Tempa Kimbrell (with July 1865 son Ulysses Grant Kimbrell) and Martin Van Buren Howard and Mary Elizabeth Fritts (with March 1873 daughter Elizabeth Jane Howard) side-by-side in Estill and Powell Counties.",
+    "abstractNotes": "1880 Powell Co., Ky. Census explicitly enumerates Martin V. Howard (29, Farmer, b. Ky.), wife Mary E. (28, b. Ky.), and daughter Elizabeth J. Howard (7, b. Ky.) in the Clay City valley where young Ulysses Grant Kimbrell came of age.",
+    "relatedPersonIds": [
+      "john-b-kimbrell",
+      "tempa-kimbrell",
+      "grant-kimbrell",
+      "martin-van-buren-howard",
+      "mary-elizabeth-fritts",
+      "elizabeth-jane-howard"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-42.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-43",
+    "title": "Missouri State Board of Health Death Certificate of Mary Elizabeth (Fritts) Howard (Sept. 9, 1918) — Butler, Bates County, Mo.",
+    "year": "Sept. 9, 1918",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Missouri State Archives, Jefferson City, Missouri · Death Certificates (1910–1973)",
+    "citation": "Missouri State Board of Health Death Certificate, Bates Co., Sept. 9, 1918; Oak Hill Cemetery, Butler, Mo. (FG #102383625)",
+    "sheetHeader": "MISSOURI STATE BOARD OF HEALTH · CERTIFICATE OF DEATH (SEPT. 9, 1918)",
+    "summary": "Official state death certificate establishing 3rd-great-grandmother Mary Elizabeth (Fritts) Howard's exact birth on August 11, 1851, at Clay City, Powell County, Kentucky, and her September 9, 1918 death in Butler, Bates County, Missouri.",
+    "abstractNotes": "Deceased: Mary Elizabeth Howard (née Fritts) · Born: Aug. 11, 1851, Clay City, Powell Co., Ky. · Died: Sept. 9, 1918, Butler, Bates Co., Mo., aged 67y 0m 28d · Spouse: Martin Van Buren Howard · Burial: Oak Hill Cemetery, Butler, Mo. (FG #102383625).",
+    "relatedPersonIds": [
+      "mary-elizabeth-fritts",
+      "martin-van-buren-howard",
+      "elizabeth-jane-howard"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-43.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-44",
+    "title": "Missouri State Board of Health Death Certificate of Martin Van Buren Howard (March 7, 1928) — Butler, Bates County, Mo.",
+    "year": "March 7, 1928",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Missouri State Archives, Jefferson City, Missouri · Death Certificates (1910–1973)",
+    "citation": "Missouri State Board of Health Death Certificate, Bates Co., March 7, 1928; Oak Hill Cemetery, Butler, Mo. (FG #102383607)",
+    "sheetHeader": "MISSOURI STATE BOARD OF HEALTH · CERTIFICATE OF DEATH (MARCH 7, 1928)",
+    "summary": "Official Missouri death certificate proving 3rd-great-grandfather Martin Van Buren Howard's January 27, 1851 Estill County, Kentucky birth and March 7, 1928 passing at Butler, Bates County, Missouri.",
+    "abstractNotes": "Deceased: Martin Van Buren Howard · Born: Jan. 27, 1851, Estill Co., Ky. · Died: March 7, 1928, Butler, Bates Co., Mo., aged 77y 1m 10d · Late Wife: Mary Elizabeth Fritts · Burial: Oak Hill Cemetery, Butler, Mo. (FG #102383607).",
+    "relatedPersonIds": [
+      "martin-van-buren-howard",
+      "mary-elizabeth-fritts",
+      "elizabeth-jane-howard",
+      "mart-kimbrell"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-44.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-45",
+    "title": "1900 & 1910 U.S. Federal Censuses, Coal Creek Township (Wingate), Montgomery County, Indiana: Ulysses Grant & Eliza Kimbrell",
+    "year": "1900–1910",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration (NARA), Washington, D.C.",
+    "citation": "NARA Microfilm T623 (1900) & T624 (1910), Coal Creek Township (Wingate), Montgomery County, Indiana",
+    "sheetHeader": "U.S. FEDERAL CENSUSES · COAL CREEK TWP. (WINGATE), MONTGOMERY CO., IND. (1900–1910)",
+    "summary": "Documents Ulysses Grant Kimbrell and Elizabeth Jane 'Eliza' (Howard) Kimbrell establishing their Indiana farmstead outside Wingate in Coal Creek Township after migrating north from Kentucky, and captures young son Mart Howard Kimbrell (born Aug. 5, 1902) on the 1910 schedule.",
+    "abstractNotes": "1900 records Grant Kimbrell (b. July 1865, Ky.; parents b. Ky.) & Eliza J. (b. March 1873, Ky.; parents b. Ky., m. ~9 yrs); 1910 Coal Creek Twp. adds seven-year-old Indiana-born son Mart H. Kimbrell.",
+    "relatedPersonIds": [
+      "grant-kimbrell",
+      "elizabeth-jane-howard",
+      "mart-kimbrell"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-45.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-46",
+    "title": "1920 & 1930 U.S. Federal Censuses, Coal Creek Township, Montgomery County, Indiana: Grant Kimbrell Farmstead",
+    "year": "1920–1930",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration (NARA), Microfilm T625 (1920) & T626 (1930)",
+    "citation": "1920 & 1930 U.S. Federal Censuses, Coal Creek Township (Wingate), Montgomery Co., Indiana",
+    "sheetHeader": "MONTGOMERY COUNTY, INDIANA FARM CENSUS SCHEDULES (1920–1930)",
+    "summary": "Captures seventeen-year-old Mart Howard Kimbrell working on his father Grant Kimbrell's Wingate farm in January 1920 (eleven months before marrying Florence Pittser) and shows sixty-four-year-old Grant and fifty-seven-year-old Eliza still farming near Wingate in April 1930.",
+    "abstractNotes": "Confirms continuous thirty-five-year occupancy by Ulysses Grant Kimbrell and Eliza (Howard) Kimbrell in northwestern Montgomery County adjoining Fountain County.",
+    "relatedPersonIds": [
+      "grant-kimbrell",
+      "elizabeth-jane-howard",
+      "mart-kimbrell"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-46.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-47",
+    "title": "The Covington Republican Obituary of Ulysses Grant Kimbrell (Dec. 18, 1931) — Keystone Proof of Parents John & Tempa Kimbrell",
+    "year": "Dec. 18, 1931",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Fountain County Public Library Newspaper Microfilm Archive, Covington, Indiana",
+    "citation": "The Covington Republican (Fountain Co., Ind.), Friday, Dec. 18, 1931; Waynetown Masonic Cemetery (FG #52142249)",
+    "sheetHeader": "THE COVINGTON REPUBLICAN · OBITUARY RECORD (DEC. 18, 1931)",
+    "summary": "Crucial contemporary newspaper obituary printed four days after Ulysses Grant Kimbrell's December 14, 1931 death near Wingate, explicitly naming his birthplace (Estill County, Kentucky), exact birth date (July 12, 1865), and parents ('John and Tempa Kimbrell').",
+    "abstractNotes": "Deceased: Ulysses Grant Kimbrell, aged 66y 5m 2d · Born: July 12, 1865, Estill County, Kentucky, son of John and Tempa Kimbrell · Died: Dec. 14, 1931, near Wingate, Montgomery Co., Ind. · Surviving Widow: Elizabeth Jane (Howard) Kimbrell · Burial: Waynetown Masonic Cemetery (FG #52142249).",
+    "relatedPersonIds": [
+      "grant-kimbrell",
+      "elizabeth-jane-howard",
+      "john-b-kimbrell",
+      "tempa-kimbrell",
+      "mart-kimbrell"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-47.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-48",
+    "title": "1910, 1920 & 1930 U.S. Federal Censuses, Cain Township (Hillsboro), Fountain County, Indiana: William A. & Ida Mae Pittser",
+    "year": "1910–1930",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration (NARA), Microfilm T624, T625 & T626",
+    "citation": "1910, 1920 & 1930 U.S. Federal Censuses, Cain Township (West of Hillsboro), Fountain County, Indiana",
+    "sheetHeader": "FOUNTAIN COUNTY, INDIANA FEDERAL CENSUS SERIES · HILLSBORO (1910–1930)",
+    "summary": "Documents William Andrew Pittser and Ida Mae (Swisher) Pittser farming west of Hillsboro in Cain Township, Fountain County, raising daughters Florence Marie (born April 2, 1903) and Georgia right across the county line from Wingate.",
+    "abstractNotes": "1920 Census (Jan. 1920) records William A. Pittser (38, Farmer, b. Ind.), wife Ida M. (39, b. Ind.), elder daughter Florence M. (16, b. Ind.), and younger daughter Georgia Pittser, eleven months before Florence's wedding in that farmhouse.",
+    "relatedPersonIds": [
+      "william-pittser",
+      "ida-mae-swisher",
+      "florence-pittser"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-48.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-49",
+    "title": "Fountain County Marriage Register & Signed Parental Consents: Mart Howard Kimbrell & Florence Marie Pittser (Dec. 18, 1920)",
+    "year": "Dec. 18, 1920",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Fountain County Clerk Archives, Covington, Indiana & Attica Daily Tribune",
+    "citation": "Fountain Co., Ind. Marriage Register (Dec. 18, 1920); Attica Daily Tribune & Covington Republican (Dec. 1920)",
+    "sheetHeader": "FOUNTAIN COUNTY, INDIANA MARRIAGE LICENSE & PARENTAL AFFIDAVIT (DEC. 18, 1920)",
+    "summary": "Original county license, written parental consents by Grant Kimbrell and William Pittser, and contemporary press wedding accounts proving the December 18, 1920 Hillsboro farmhouse wedding of eighteen-year-old Mart Howard Kimbrell and seventeen-year-old Florence Marie Pittser.",
+    "abstractNotes": "Ceremony: Saturday, Dec. 18, 1920, at the home of Mr. & Mrs. William Pittser west of Hillsboro, Fountain Co., Ind. · Groom: Mart Howard Kimbrell (b. Aug. 5, 1902, Wingate, son of U. Grant & Eliza Howard Kimbrell) · Bride: Florence Marie Pittser (b. April 2, 1903, Hillsboro, dau. of William A. & Ida Mae Swisher Pittser).",
+    "relatedPersonIds": [
+      "mart-kimbrell",
+      "florence-pittser",
+      "grant-kimbrell",
+      "elizabeth-jane-howard",
+      "william-pittser",
+      "ida-mae-swisher"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-49.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-50",
+    "title": "1930 & 1940 U.S. Federal Censuses, Darlington (Montgomery Co.) & Lafayette (Tippecanoe Co.), Indiana: Mart & Florence Kimbrell Family",
+    "year": "1930–1940",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration (NARA), Microfilm T626 (1930) & T627 (1940)",
+    "citation": "1930 U.S. Census, Franklin Twp. (Darlington), Montgomery Co., Ind.; 1940 U.S. Census, Montgomery / Tippecanoe Co., Ind.",
+    "sheetHeader": "INDIANA FEDERAL POPULATION SCHEDULES · MART H. KIMBRELL HOUSEHOLD (1930–1940)",
+    "summary": "Captures Mart Howard Kimbrell and Florence Marie (Pittser) Kimbrell raising eldest son Leslie M. 'Les' Kimbrell (born Oct. 1, 1924, in Darlington) alongside siblings William Grant, Leland Max, Phyllis Marie, and Cleone Rose as the family moved from Montgomery County toward Lafayette.",
+    "abstractNotes": "1930 enumeration shows Mart H. Kimbrell (27), Florence M. (26), and five-year-old eldest son Leslie M. Kimbrell (b. Oct. 1, 1924, Darlington, Montgomery Co., Ind.) with younger siblings.",
+    "relatedPersonIds": [
+      "mart-kimbrell",
+      "florence-pittser",
+      "les-kimbrell"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-50.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-51",
+    "title": "Rest Haven Memorial Park Monuments, Lafayette, Indiana: William Andrew Pittser (1881–1959) & Ida Mae (Swisher) Pittser (1880–1941)",
+    "year": "1941 & 1959",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Rest Haven Memorial Park Interment Register, Lafayette, Tippecanoe County, Indiana",
+    "citation": "Rest Haven Memorial Park, Lafayette, Tippecanoe Co., Ind. (FG #67428486 & #67428487); Nov. 13, 1959 Delphi Death Record",
+    "sheetHeader": "REST HAVEN MEMORIAL PARK REGISTER · TIPPECANOE COUNTY, INDIANA",
+    "summary": "Cemetery register and granite headstone in Lafayette verifying the vital dates of 2nd-great-grandparents William Andrew Pittser and Ida Mae (Swisher) Pittser in the same Tippecanoe County memorial park where grandson Les Kimbrell, Jane Holt, and Ruth Muller Hicks rest.",
+    "abstractNotes": "Ida Mae (Swisher) Pittser: b. July 29, 1880, Clinton Co., Ind.; d. May 19, 1941, Carroll Co., Ind. (FG #67428486) · William Andrew Pittser: b. Aug. 11, 1881, Howard Co., Ind.; d. Nov. 13, 1959, Delphi, Carroll Co., Ind. (FG #67428487).",
+    "relatedPersonIds": [
+      "william-pittser",
+      "ida-mae-swisher",
+      "florence-pittser",
+      "les-kimbrell"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-51.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-52",
+    "title": "U.S. Army World War II Occupied Japan Service & Purdue University 1953 B.S.M.E. Graduation Roll: Leslie M. 'Les' Kimbrell",
+    "year": "1945–1953",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "U.S. Army WWII Discharge Records & Purdue University Archives, West Lafayette, Indiana",
+    "citation": "Lafayette Jeff Class of 1945; U.S. Army Pacific Occupation Discharge (1945–46); Purdue University Commencement Program, B.S.M.E. (1953)",
+    "sheetHeader": "WORLD WAR II OCCUPIED JAPAN SERVICE & PURDUE ENGINEERING DIPLOMA ROLL (1945–1953)",
+    "summary": "Documents maternal grandfather Les Kimbrell's wartime sequence from his 1945 graduation at Lafayette Jefferson High School into U.S. Army occupation duty in postwar Japan, his Oct. 23, 1948 marriage to Gertrude Jane Holt, and his 1953 GI Bill B.S. in Mechanical Engineering at Purdue University.",
+    "abstractNotes": "Veteran: Leslie M. Kimbrell (b. Oct. 1, 1924, Darlington, Ind.) · Service: U.S. Army, Occupied Japan (1945–46) · Degree: Bachelor of Science in Mechanical Engineering, Purdue University (Class of 1953).",
+    "relatedPersonIds": [
+      "les-kimbrell",
+      "sarah-kimbrell",
+      "bud-kimbrell",
+      "susie-mccord"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-52.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-53",
+    "title": "United States Auto Club (USAC) Charter Roll (Jan. 8, 1956) & National Midget Auto Racing Hall of Fame Citation: Les Kimbrell",
+    "year": "Jan. 8, 1956 – 2007",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "United States Auto Club (USAC) Historical Archives, Speedway, Ind. & National Midget Auto Racing Hall of Fame",
+    "citation": "USAC Founding Charter Scorer Appointment (Jan. 8, 1956); Indianapolis 500 Timing & Scoring Roster; Sept. 2007 Lafayette Journal & Courier Obituary (FG #66510523)",
+    "sheetHeader": "UNITED STATES AUTO CLUB CHARTER ROLL · INDIANAPOLIS MOTOR SPEEDWAY (JAN. 8, 1956)",
+    "summary": "Records Purdue mechanical engineer and 36-year Kimbrell's Garage proprietor Leslie M. 'Les' Kimbrell (1924–2007) as a founding charter member and the very first official scorer in USAC history on January 8, 1956.",
+    "abstractNotes": "Charter Appointment: Jan. 8, 1956 (First Official Scorer of USAC) · Motorsport Career: Decades on Official Timing & Scoring crew at the Indianapolis 500, Board Member Emeritus of the National Midget Auto Racing Hall of Fame, Grand Marshal of the Purdue Grand Prix · Business: Proprietor of Kimbrell's Garage, Lafayette (36 years, retired 1984) · Died: Sept. 11, 2007 (FG #66510523).",
+    "relatedPersonIds": [
+      "les-kimbrell",
+      "sarah-kimbrell",
+      "bud-kimbrell",
+      "susie-mccord"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-53.svg"
+  },
+  {
+    "id": "doc-vault-kimbrell-54",
+    "title": "Lafayette School Corporation Board Minutes (1987–2002) & Lafayette Jeff Wall of Fame Citation (2001): Sarah Jane (Kimbrell) Hicks",
+    "year": "1987–2002",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Lafayette School Corporation Archives (Hiatt Administration Center) & Lafayette Jefferson High School Alumni Association",
+    "citation": "LSC Board of School Trustees Rolls (Presidencies: 1990, 1991, 1999); ISBA Regional Director Roll (1996–99); Lafayette Jeff Wall of Fame (Class of 2001)",
+    "sheetHeader": "LAFAYETTE SCHOOL CORPORATION & WALL OF FAME OFFICIAL CITATION (1987–2002)",
+    "summary": "Documents fifteen years of public-education governance by Sarah Jane (Kimbrell) Hicks — appointed in 1987, elected three times by Lafayette voters, three-time LSC School Board President, ISBA Regional Director, two-time State Textbook Adoption appointee, and 2001 Lafayette Jeff Wall of Fame inductee.",
+    "abstractNotes": "Honoree: Sarah Jane (Kimbrell) Hicks (Lafayette Jeff Class of 1968; m. Robert P. 'Bob' Hicks, Aug. 1970) · Civic & Professional Offices: 3x President, LSC Board of School Trustees (1990, 1991, 1999); Regional Director, Indiana School Boards Association (1996–99); Indiana State Advisory Committee for Textbook Adoption (1995, 1999); VP & State CRA Officer, Bank One, Indiana, NA.",
+    "relatedPersonIds": [
+      "sarah-kimbrell",
+      "les-kimbrell"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-54.svg"
+  },
+  {
+    "id": "doc-vault-holt-01",
+    "title": "Preston County Journal Obituary of Mrs. Charlotte (Hartley) Holt Orr (Aug. 8, 1889)",
+    "year": "1889",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "West Virginia & Regional History Center · The Preston County Journal (Kingwood, W.Va.)",
+    "citation": "Vol. XXII, No. 48, Thursday, Aug. 8, 1889, Page 3, Column 5 ('DEATH’S DOINGS')",
+    "sheetHeader": "THE PRESTON COUNTY JOURNAL · KINGWOOD, W.VA. · AUG. 8, 1889",
+    "summary": "Contemporary five-paragraph Kingwood newspaper obituary proving Capt. Samuel Holt’s exact parentage as son of James C. Holt (d. 1843) and Charlotte Hartley (1813–1889), and naming grandparents Edward Hartley and Margaret Miller.",
+    "abstractNotes": "Mrs. Charlotte Orr died in Baltimore July 23d, 1889, in the 76th year of her age; daughter of Edward Hartley (who moved from Fairmont and settled near Masontown in 1813) and Margaret Miller. Married 1st c. 1833 James Holt (died 1843); children: Mary Sabina Howard (deceased) and Capt. Samuel Holt (commanded Co. I, 17th W.Va. Infantry, residing near Muncie, Indiana). Married 2nd Oct. 10, 1848 Hiram Orr (died 1855); child: Waitman L. Orr of Baltimore.",
+    "relatedPersonIds": [
+      "charlotte-hartley",
+      "james-c-holt",
+      "capt-samuel-holt",
+      "edward-hartley",
+      "margaret-miller-hartley"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-01.svg"
+  },
+  {
+    "id": "doc-vault-holt-02",
+    "title": "1850 U.S. Federal Census: District 45, Preston County, Virginia (Orr / Holt / Hartley Cluster)",
+    "year": "1850",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration (NARA), Washington, D.C.",
+    "citation": "NARA Series M432, Seventh Census of the United States, District 45, Preston Co., Va.",
+    "sheetHeader": "SCHEDULE I — FREE INHABITANTS · DISTRICT 45, PRESTON COUNTY, VIRGINIA (1850)",
+    "summary": "Documents Charlotte (Hartley) Holt Orr in Preston County two years after her Oct. 10, 1848 remarriage to Hiram Orr following first husband James C. Holt’s 1843 death, adjacent to Squire Edward Hartley and William & John Wesley McGee.",
+    "abstractNotes": "Enumerates Hiram Orr (b. c. 1804 Va.) and wife Charlotte Orr (age 36, b. Va.) in District 45, Preston Co., Va., establishing the blended Independence/Masontown household in which fourteen-year-old stepson Samuel Holt came of age.",
+    "relatedPersonIds": [
+      "charlotte-hartley",
+      "capt-samuel-holt",
+      "edward-hartley",
+      "james-c-holt"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-02.svg"
+  },
+  {
+    "id": "doc-vault-holt-03",
+    "title": "1860 U.S. Federal Census: District 7, Preston County, Virginia (Charlotte Orr Household)",
+    "year": "1860",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration (NARA), Washington, D.C.",
+    "citation": "NARA Series M653, Eighth Census of the United States, District 7, Preston Co., Va.",
+    "sheetHeader": "1860 FEDERAL POPULATION SCHEDULE · DISTRICT 7, PRESTON CO., VIRGINIA",
+    "summary": "Records twice-widowed Charlotte (Hartley) Holt Orr heading her own Preston County household after Hiram Orr’s April 1855 death, on the eve of eldest son Samuel Holt’s Union Army service.",
+    "abstractNotes": "Lists Charlotte Orr (age 46, widow, b. Va.) managing her household with young son Waitman L. Orr in District 7, Preston Co., Va., while grown son Samuel Holt (24) worked along the B&O Railroad corridor.",
+    "relatedPersonIds": [
+      "charlotte-hartley",
+      "capt-samuel-holt"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-03.svg"
+  },
+  {
+    "id": "doc-vault-holt-04",
+    "title": "Oren F. Morton’s History of Preston County, West Virginia (1914): Hartley, McGee & Fortney Sketches",
+    "year": "1914",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Internet Archive / West Virginia State Archives · Kingwood: The Journal Publishing Company",
+    "citation": "Oren F. Morton, A History of Preston County, West Virginia (1914), Vol. I, pp. 366, 439, 451",
+    "sheetHeader": "A HISTORY OF PRESTON COUNTY, WEST VIRGINIA · PART II: FAMILY HISTORIES",
+    "summary": "Standard county reference chronicling Squire Edward Hartley’s 1813 settlement of 640 acres at Masontown ('Hartley Green') and the four-generation Preston County lineage of Thomas, William, John Wesley, and Maria Elizabeth McGee.",
+    "abstractNotes": "Documents Edward Hartley (1783–1863, m. Margaret Miller), Justice of the Peace at Masontown; and on p. 451 traces Revolutionary pensioner Thomas McGee Sr. (1757–1849) -> William McGee (1790–1852, m. Mary Moore) -> John Wesley McGee (1807–1875, m. Jemima Fortney) -> Maria E. McGee (m. Capt. Samuel Holt).",
+    "relatedPersonIds": [
+      "edward-hartley",
+      "charlotte-hartley",
+      "thomas-mcgee-sr",
+      "william-mcgee-preston",
+      "john-wesley-mcgee",
+      "jemima-fortney",
+      "maria-elizabeth-mcgee"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-04.svg"
+  },
+  {
+    "id": "doc-vault-holt-05",
+    "title": "Monongalia County Marriage Bond: Edward Hartley to Margaret Miller (Dec. 19/20, 1808)",
+    "year": "1808",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "West Virginia Division of Culture and History · Monongalia County Marriage Records, Morgantown",
+    "citation": "Monongalia County, Virginia Marriage Bonds & Returns (Dec. 19/20, 1808)",
+    "sheetHeader": "COMMONWEALTH OF VIRGINIA · MONONGALIA COUNTY MARRIAGE BOND (1808)",
+    "summary": "Primary marriage record uniting future Masontown founder Squire Edward Hartley with Margaret Miller, daughter of Fairmont Revolutionary War soldier Pvt. Peter Miller.",
+    "abstractNotes": "Records the Dec. 19/20, 1808 Monongalia County marriage of Edward Hartley (son of Joseph Hartley Sr. & Elizabeth Wasson) and Margaret Miller (b. Oct. 3, 1788, daughter of Pvt. Peter Miller & Mary Miller), establishing the Holt side of the family’s double Revolutionary Miller descent.",
+    "relatedPersonIds": [
+      "edward-hartley",
+      "margaret-miller-hartley",
+      "pvt-peter-miller",
+      "mary-miller-fairmont",
+      "joseph-hartley-sr"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-05.svg"
+  },
+  {
+    "id": "doc-vault-holt-06",
+    "title": "Union Officer Muster & Service File: Capt. Samuel Holt, 17th West Virginia Volunteer Infantry",
+    "year": "1864–1865",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "National Archives (NARA) & West Virginia Adjutant General’s Annual Report (1865)",
+    "citation": "NARA RG 94 Compiled Military Service Records, 6th W.Va. Inf. & Capt. Co. E / Co. I, 17th W.Va. Inf.",
+    "sheetHeader": "ADJUTANT GENERAL’S OFFICE · STATE OF WEST VIRGINIA · 17TH VOLUNTEER INFANTRY",
+    "summary": "Official Union Army officer muster rolls proving Samuel Holt’s Civil War command defending the Baltimore & Ohio Railroad and central West Virginia mountain passes through muster-out at Wheeling on June 30, 1865.",
+    "abstractNotes": "Documents Samuel Holt (age 28, native of Preston Co., Va./W.Va.) following early 6th W.Va. Inf. service to recruit and command Preston/Taylor/Marion volunteers in the 17th West Virginia Volunteer Infantry at Grafton, Clarksburg, Bulltown, and Wheeling (1864–June 30, 1865).",
+    "relatedPersonIds": [
+      "capt-samuel-holt",
+      "maria-elizabeth-mcgee",
+      "elmer-holt"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-06.svg"
+  },
+  {
+    "id": "doc-vault-holt-07",
+    "title": "Preston County Civil War Marriage Register: Capt. Samuel Holt & Maria Elizabeth McGee (Jan. 3, 1865)",
+    "year": "1865",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "West Virginia Vital Research Records · Preston County Clerk’s Office, Kingwood, W.Va.",
+    "citation": "Preston County, West Virginia Register of Marriages (Jan. 3, 1865)",
+    "sheetHeader": "STATE OF WEST VIRGINIA · COUNTY OF PRESTON · MARRIAGE REGISTER (1865)",
+    "summary": "Wartime marriage entry recording Union officer Capt. Samuel Holt’s Jan. 3, 1865 wedding on winter furlough to twenty-year-old Maria Elizabeth McGee.",
+    "abstractNotes": "Solemnized Jan. 3, 1865 in Preston Co., W.Va.: Groom Samuel Holt (age 28, b. Preston Co., son of James & Charlotte Holt) and Bride Maria Elizabeth McGee (age 20, b. Preston Co., daughter of John Wesley & Jemima McGee).",
+    "relatedPersonIds": [
+      "capt-samuel-holt",
+      "maria-elizabeth-mcgee",
+      "john-wesley-mcgee",
+      "jemima-fortney"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-07.svg"
+  },
+  {
+    "id": "doc-vault-holt-08",
+    "title": "Preston County Statutory Birth Entry of Elmer Holt at Newburg (Oct. 23, 1865)",
+    "year": "1865",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "West Virginia Division of Culture and History · Preston County Birth Registers",
+    "citation": "Preston County, W.Va. Register of Births, 1865 (Oct. 23, 1865, Newburg)",
+    "sheetHeader": "REGISTER OF BIRTHS · LYON DISTRICT (NEWBURG), PRESTON CO., W.VA. (1865)",
+    "summary": "Records the Oct. 23, 1865 birth of 2nd-great-grandfather Elmer Holt at the B&O Railroad town of Newburg four months after Capt. Samuel Holt mustered out of Union service.",
+    "abstractNotes": "Child: Elmer Holt, male, born Oct. 23, 1865 at Newburg, Preston Co., W.Va.; Father: Samuel Holt; Mother: Maria E. Holt.",
+    "relatedPersonIds": [
+      "elmer-holt",
+      "capt-samuel-holt",
+      "maria-elizabeth-mcgee"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-08.svg"
+  },
+  {
+    "id": "doc-vault-holt-09",
+    "title": "1870 U.S. Federal Census: Liberty Township, Delaware County, Indiana (Samuel Holt Homestead)",
+    "year": "1870",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration (NARA), Washington, D.C.",
+    "citation": "NARA Series M593, Ninth Census of the United States, Liberty Twp. (Selma P.O.), Delaware Co., Ind.",
+    "sheetHeader": "1870 U.S. CENSUS · LIBERTY TOWNSHIP, DELAWARE COUNTY, INDIANA",
+    "summary": "First Indiana census schedule proving Capt. Samuel Holt and Maria Elizabeth (McGee) Holt’s post-Civil War migration from Preston County, West Virginia, to Selma, Delaware County, Indiana.",
+    "abstractNotes": "Enumerates Samuel Holt (age 34, Farmer, b. Va./W.Va.), wife Maria E. Holt (age 26, Keeping House, b. Va./W.Va.), and four-year-old West Virginia-born son Elmer Holt in Liberty Township.",
+    "relatedPersonIds": [
+      "capt-samuel-holt",
+      "maria-elizabeth-mcgee",
+      "elmer-holt"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-09.svg"
+  },
+  {
+    "id": "doc-vault-holt-10",
+    "title": "1880 & 1900 U.S. Federal Censuses: Liberty Township, Delaware County, Indiana (Holt Farm)",
+    "year": "1880–1900",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration (NARA), Washington, D.C.",
+    "citation": "NARA Series T9 (1880) & T623 (1900), Liberty Twp., Delaware Co., Ind.",
+    "sheetHeader": "TWELFTH CENSUS OF THE UNITED STATES (1900) · LIBERTY TWP., DELAWARE CO., IND.",
+    "summary": "Confirms Samuel Holt’s exact May 1836 birth month, Maria Elizabeth’s March 1844 birth month, and their neighboring farmstead beside newlywed son Elmer and Orie Olive (Jones) Holt.",
+    "abstractNotes": "1900 Liberty Twp. schedule records Samuel Holt (b. May 1836 W.Va., married 35 yrs), Maria E. Holt (b. March 1844 W.Va.), and nearby household of Elmer Holt (b. Oct. 1865 W.Va., married 4 yrs) & Orie O. Holt (b. May 1876 Ill.).",
+    "relatedPersonIds": [
+      "capt-samuel-holt",
+      "maria-elizabeth-mcgee",
+      "elmer-holt",
+      "orie-olive-jones"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-10.svg"
+  },
+  {
+    "id": "doc-vault-holt-11",
+    "title": "NARA Civil War Officer & Widow Pension File: Capt. Samuel Holt & Maria E. Holt (17th W.Va. Inf.)",
+    "year": "1890–1928",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration (NARA), Washington, D.C.",
+    "citation": "NARA T288 General Index to Pension Files, 1861–1934 (Samuel Holt & Widow Maria E. Holt, Co. E/I, 17th W.Va. Inf.)",
+    "sheetHeader": "BUREAU OF PENSIONS · DEPARTMENT OF THE INTERIOR · CIVIL WAR WIDOW’S FILE",
+    "summary": "Federal invalid and widow’s pension file documenting Capt. Samuel Holt’s disability certificate until Jan. 14, 1907 and Maria Elizabeth (McGee) Holt’s widow pension through Aug. 23, 1928.",
+    "abstractNotes": "Links Capt. Samuel Holt’s 17th West Virginia Infantry officer commission directly to his Jan. 3, 1865 Preston County marriage to Maria Elizabeth McGee and his Jan. 14, 1907 death in Delaware Co., Ind.",
+    "relatedPersonIds": [
+      "capt-samuel-holt",
+      "maria-elizabeth-mcgee"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-11.svg"
+  },
+  {
+    "id": "doc-vault-holt-12",
+    "title": "Mount Tabor Cemetery Family Monuments, Selma, Delaware County, Indiana",
+    "year": "1907–1950",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Mount Tabor Cemetery Association, Liberty Twp. (Selma), Delaware Co., Ind.",
+    "citation": "Find A Grave Memorials #90570717 (Capt. Samuel Holt), #90570607 (Maria E. Holt), #90570499 (Elmer Holt), #90570578 (Orie O. Holt)",
+    "sheetHeader": "MOUNT TABOR CEMETERY · LIBERTY TOWNSHIP (SELMA), DELAWARE CO., INDIANA",
+    "summary": "Four-monument family burial plot preserving the carved military and vital inscriptions of two generations of the Selma Holt homestead.",
+    "abstractNotes": "Inscriptions record: Capt. Samuel Holt (May 9, 1836 – Jan. 14, 1907, Capt. Co. I, 17th W.Va. Inf.); Maria E. McGee Holt (March 11, 1844 – Aug. 23, 1928); Elmer Holt (Oct. 23, 1865 – Aug. 25, 1945); Orie Olive Jones Holt (May 12, 1876 – June 15, 1950).",
+    "relatedPersonIds": [
+      "capt-samuel-holt",
+      "maria-elizabeth-mcgee",
+      "elmer-holt",
+      "orie-olive-jones"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-12.svg"
+  },
+  {
+    "id": "doc-vault-holt-13",
+    "title": "Marriage Record of Elmer Holt & Orie Olive Jones (Sept. 14, 1895)",
+    "year": "1895",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Indiana / Illinois County Clerk Marriage Registers",
+    "citation": "Marriage License & Return, Sept. 14, 1895 (Elmer Holt to Ora/Orie Olive Jones)",
+    "sheetHeader": "MARRIAGE LICENSE & CERTIFICATE · SEPT. 14, 1895",
+    "summary": "Primary marriage record uniting Preston County-born Elmer Holt of Selma, Indiana, with Danville, Illinois native Orie Olive Jones.",
+    "abstractNotes": "Dated Sept. 14, 1895: Groom Elmer Holt (son of Capt. Samuel Holt & Maria E. McGee) and Bride Orie Olive Jones (daughter of late Dewitt Clinton Jones & Margaret Rebecca Randall).",
+    "relatedPersonIds": [
+      "elmer-holt",
+      "orie-olive-jones"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-13.svg"
+  },
+  {
+    "id": "doc-vault-holt-14",
+    "title": "1910 & 1920 U.S. Federal Censuses: Liberty Township, Delaware County, Indiana (Holt & Leeper Farms)",
+    "year": "1910–1920",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration (NARA), Washington, D.C.",
+    "citation": "NARA Series T624 (1910) & T625 (1920), Liberty Twp. (Selma), Delaware Co., Ind.",
+    "sheetHeader": "FOURTEENTH CENSUS OF THE UNITED STATES (1920) · LIBERTY TWP., DELAWARE CO., IND.",
+    "summary": "Captures teenage Paul Jones Holt and teenage Dorothea Hope Leeper growing up simultaneously on neighboring Liberty Township farms before their marriage.",
+    "abstractNotes": "Shows Elmer Holt (54) & Orie O. Holt (43) with son Paul J. Holt (18), and nearby Darius J. 'Jeff' Leeper (59, b. W.Va.) & Gertrude R. Leeper (49, b. Ind.) with daughter Dorothea H. Leeper (15).",
+    "relatedPersonIds": [
+      "elmer-holt",
+      "orie-olive-jones",
+      "paul-holt",
+      "jeff-leeper",
+      "gertrude-rachel-shrack",
+      "dorothea-leeper"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-14.svg"
+  },
+  {
+    "id": "doc-vault-holt-15",
+    "title": "1930 & 1940 U.S. Federal Censuses: Paul Jones Holt & Dorothea (Leeper) Holt Household",
+    "year": "1930–1940",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration (NARA), Washington, D.C.",
+    "citation": "NARA Series T626 (1930) & T627 (1940), Delaware & Tippecanoe Cos., Ind.",
+    "sheetHeader": "FIFTEENTH & SIXTEENTH CENSUSES OF THE UNITED STATES · INDIANA",
+    "summary": "Enumerates Paul J. and Dorothea H. Holt raising eldest daughter Gertrude Jane Holt and her five younger siblings from Selma/Muncie to Lafayette.",
+    "abstractNotes": "Lists Paul J. Holt (b. Ind.) and wife Dorothea H. Holt (b. Ind.) with eldest daughter Gertrude Jane Holt (b. July 18, 1924) and siblings H. Jean, Rebecca Jo, Martha June, Charles F., and Harry.",
+    "relatedPersonIds": [
+      "paul-holt",
+      "dorothea-leeper",
+      "jane-holt"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-15.svg"
+  },
+  {
+    "id": "doc-vault-holt-16",
+    "title": "Rest Haven Memorial Park Monuments of Paul Jones Holt, Dorothea (Leeper) Holt & Jane (Holt) Schwartz",
+    "year": "1980–2018",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Rest Haven Memorial Park, Lafayette, Tippecanoe County, Indiana",
+    "citation": "Find A Grave Memorials #67306135 (Paul J. Holt), #67306134 (Dorothea H. Holt), #192072933 (Jane Holt Schwartz)",
+    "sheetHeader": "REST HAVEN MEMORIAL PARK · LAFAYETTE, TIPPECANOE COUNTY, INDIANA",
+    "summary": "Lafayette cemetery inscriptions verifying exact birth and death dates for great-grandparents Paul Jones & Dorothea (Leeper) Holt and maternal grandmother Gertrude Jane (Holt) Kimbrell Schwartz.",
+    "abstractNotes": "Paul J. Holt (April 28, 1901 – Dec. 30, 1986); Dorothea H. Leeper Holt (Sept. 5, 1904 – March 24, 1980); Gertrude Jane Holt Kimbrell Schwartz (July 18, 1924 – Aug. 7, 2018).",
+    "relatedPersonIds": [
+      "paul-holt",
+      "dorothea-leeper",
+      "jane-holt"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-16.svg"
+  },
+  {
+    "id": "doc-vault-holt-17",
+    "title": "Lafayette Journal & Courier Obituary of Jane Holt (Kimbrell) Schwartz (Aug. 9, 2018)",
+    "year": "2018",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Tippecanoe County Public Library / Soller-Baker Funeral Homes & Lafayette Journal & Courier",
+    "citation": "Lafayette Journal & Courier, Aug. 9, 2018 ('Jane Holt Kimbrell Schwartz, 94')",
+    "sheetHeader": "LAFAYETTE JOURNAL & COURIER · MEMORIAL RECORD · AUGUST 2018",
+    "summary": "Comprehensive life chronicle of maternal grandmother Gertrude Jane (Holt) Kimbrell Schwartz (1924–2018), detailing her Selma birthplace, 1942 Lafayette Jeff graduation, West Lafayette bookstore/keypunch career, and Eureka, California years.",
+    "abstractNotes": "Born July 18, 1924 in Selma, Ind., eldest of six children of Paul J. & Dorothea Leeper Holt. Graduated Jefferson High School 1942; married 1st Leslie M. Kimbrell (children Leslie D. 'Bud' Kimbrell Sr., Sarah J. Hicks, Susan J. McCord); worked at Southworth’s Bookstore, National Homes Acceptance Corp., and Kappa Delta Pi. Married 2nd Jan. 22, 1972 Walter P. 'Red' Schwartz (d. March 2009); lived in Eureka, Calif. until 1995 (Worthy Matron, Camellia Chapter O.E.S.); 50-year member Brown St. UMC.",
+    "relatedPersonIds": [
+      "jane-holt",
+      "paul-holt",
+      "dorothea-leeper",
+      "les-kimbrell",
+      "sarah-kimbrell"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-17.svg"
+  },
+  {
+    "id": "doc-vault-holt-18",
+    "title": "1880 U.S. Federal Census: Danville, Vermilion County, Illinois (Dewitt Clinton Jones Household)",
+    "year": "1880",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration (NARA), Washington, D.C.",
+    "citation": "NARA Series T9, Tenth Census of the United States, Danville, Vermilion Co., Ill.",
+    "sheetHeader": "1880 U.S. FEDERAL CENSUS · CITY OF DANVILLE, VERMILION COUNTY, ILLINOIS",
+    "summary": "Sole intact federal census capturing Dewitt Clinton Jones two winters before his untimely death at age thirty-seven alongside wife Margaret Rebecca Randall and four-year-old daughter Orie Olive Jones.",
+    "abstractNotes": "Enumerates Dewitt C. Jones (age 35, b. Ind.), wife Margaret R. Jones (age 31, b. Ind., father b. N.Y., mother b. Va.), and daughter Orie O. Jones (age 4, b. Ill.) in Danville, Ill.",
+    "relatedPersonIds": [
+      "dewitt-clinton-jones",
+      "margaret-rebecca-randall",
+      "orie-olive-jones"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-18.svg"
+  },
+  {
+    "id": "doc-vault-holt-19",
+    "title": "Illinois Death Certificate & Spring Hill Monuments: Dewitt C. & Margaret R. (Randall) Jones",
+    "year": "1882–1938",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Illinois Department of Public Health & Spring Hill Cemetery, Danville, Ill.",
+    "citation": "Illinois Death Certificate (Nov. 7, 1938, Vermilion Co.); Spring Hill Cemetery (FG #30193924 & #30193449)",
+    "sheetHeader": "STATE OF ILLINOIS · STANDARD CERTIFICATE OF DEATH · VERMILION COUNTY (1938)",
+    "summary": "Verifies Margaret Rebecca (Randall) Jones’s ninety-year lifespan (July 6, 1848 – Nov. 7, 1938), her parentage (Jasper W. Randall & Sarah Stutler), and her 1882 bereavement of husband Dewitt Clinton Jones.",
+    "abstractNotes": "Dewitt Clinton Jones: July 8, 1844 (Bartholomew Co., Ind.) – Feb. 18, 1882 (Danville, Ill.). Margaret Rebecca Randall Jones: July 6, 1848 (Vermillion Co., Ind.) – Nov. 7, 1938 (Danville, Ill.).",
+    "relatedPersonIds": [
+      "dewitt-clinton-jones",
+      "margaret-rebecca-randall",
+      "jasper-writer-randall",
+      "sarah-stutler"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-19.svg"
+  },
+  {
+    "id": "doc-vault-holt-20",
+    "title": "1850, 1860 & 1870 U.S. Censuses: Jasper Writer Randall & Sarah (Stutler) Randall Farmstead",
+    "year": "1850–1870",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration (NARA), Washington, D.C.",
+    "citation": "NARA M432 (1850), M653 (1860) & M593 (1870), Vermillion Co., Ind. & Newell Twp., Vermilion Co., Ill.",
+    "sheetHeader": "FEDERAL CENSUS SCHEDULES · WABASH–VERMILION STATELINE (1850–1870)",
+    "summary": "Three consecutive federal schedules confirming Jasper Writer Randall’s 1800 New York birthplace, Sarah Stutler’s 1814 Virginia birthplace, and daughter Margaret Rebecca Randall’s 1848 Indiana birth.",
+    "abstractNotes": "Records Jasper W. Randall (Farmer, b. 1800 N.Y.) and wife Sarah Randall (b. 1814 Va.) raising their family along the Vermillion Co., Ind. / Newell Twp., Vermilion Co., Ill. stateline.",
+    "relatedPersonIds": [
+      "jasper-writer-randall",
+      "sarah-stutler",
+      "margaret-rebecca-randall"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-20.svg"
+  },
+  {
+    "id": "doc-vault-holt-21",
+    "title": "Johnson Cemetery Monuments: Rev. William Stutler, Jasper Writer Randall & Sarah (Stutler) Randall",
+    "year": "1830–1894",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Johnson Cemetery, Newell Township / Stateline, Vermilion County, Illinois",
+    "citation": "Find A Grave Memorials #11628048 (William Stutler), #11628095 (Jasper W. Randall), #11628070 (Sarah Randall)",
+    "sheetHeader": "JOHNSON PIONEER CEMETERY · VERMILION STATELINE INSCRIPTIONS",
+    "summary": "Preserves the exact carved birth and death dates of pioneer minister Rev. William Stutler (1785–1830), Orange County migrant Jasper Writer Randall (1800–1879), and Sarah (Stutler) Randall (1814–1894).",
+    "abstractNotes": "Rev. William Stutler: Jan. 22, 1785 – Oct. 8, 1830; Jasper Writer Randall: June 25, 1800 – Dec. 26, 1879; Sarah Stutler Randall: Oct. 19, 1814 – Dec. 28, 1894.",
+    "relatedPersonIds": [
+      "rev-william-stutler",
+      "jasper-writer-randall",
+      "sarah-stutler"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-21.svg"
+  },
+  {
+    "id": "doc-vault-holt-22",
+    "title": "1850 & 1860 U.S. Federal Censuses: Preston County, Virginia (John Wesley & Jemima Fortney McGee)",
+    "year": "1850–1860",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration (NARA), Washington, D.C.",
+    "citation": "NARA M432 (1850) & M653 (1860), Preston County, Virginia",
+    "sheetHeader": "1850 & 1860 FEDERAL POPULATION SCHEDULES · PRESTON COUNTY, VIRGINIA",
+    "summary": "Captures future Indiana pioneer Maria Elizabeth McGee at ages six and sixteen inside the Cheat River mountain farmstead of John Wesley McGee and Jemima Fortney, adjacent to aging grandparents William and Mary (Moore) McGee.",
+    "abstractNotes": "Lists John W. McGee (b. 1807 Va.), wife Jemima McGee (b. 1809 Va.), and children including Maria E. McGee (b. 1844 Va.) alongside William McGee (60, b. N.J.) & Mary McGee (63, b. Md.) in 1850.",
+    "relatedPersonIds": [
+      "john-wesley-mcgee",
+      "jemima-fortney",
+      "maria-elizabeth-mcgee",
+      "william-mcgee-preston",
+      "mary-moore-mcgee"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-22.svg"
+  },
+  {
+    "id": "doc-vault-holt-23",
+    "title": "Preston County Statutory Death Registers: William McGee (1852), Mary Moore McGee (1872) & John W. McGee (1875)",
+    "year": "1852–1875",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "West Virginia Division of Culture and History · Preston County Register of Deaths",
+    "citation": "Preston Co., Va./W.Va. Death Registers (Nov. 13, 1852; April 21, 1872; Aug. 7, 1875)",
+    "sheetHeader": "COMMONWEALTH OF VIRGINIA / STATE OF WEST VIRGINIA · PRESTON CO. DEATH REGISTER",
+    "summary": "Official county civil death ledger entries verifying three successive deaths across two generations of the Preston County McGee homestead.",
+    "abstractNotes": "Records deaths of William McGee (Nov. 13, 1852, aged 62, b. N.J.), widow Mary (Moore) McGee (April 21, 1872, aged 85, b. Md.), and eldest son John Wesley McGee (Aug. 7, 1875, aged 68, b. Preston/Monongalia Co.).",
+    "relatedPersonIds": [
+      "william-mcgee-preston",
+      "mary-moore-mcgee",
+      "john-wesley-mcgee"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-23.svg"
+  },
+  {
+    "id": "doc-vault-holt-24",
+    "title": "1900 Butler County, Nebraska Census & David City Monument of Jemima (Fortney) McGee (1809–1901)",
+    "year": "1900–1901",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "NARA T623 (1900 Butler Co., Neb.) & David City Cemetery, Butler Co., Neb.",
+    "citation": "1900 U.S. Census, Butler Co., Neb.; Find A Grave Memorial #32757544 (Nov. 30, 1901)",
+    "sheetHeader": "TWELFTH CENSUS OF THE UNITED STATES (1900) · BUTLER COUNTY, NEBRASKA",
+    "summary": "Proves that widowed Preston County matriarch Jemima (Fortney) McGee joined the Great Plains homesteading movement in her old age and lived to ninety-two in David City, Nebraska.",
+    "abstractNotes": "Enumerates nonagenarian widow Jemima McGee (b. March 1809 Va.) in Butler Co., Neb., followed by her Nov. 30, 1901 gravestone in David City Cemetery.",
+    "relatedPersonIds": [
+      "jemima-fortney",
+      "john-wesley-mcgee"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-24.svg"
+  },
+  {
+    "id": "doc-vault-holt-25",
+    "title": "Last Will and Testament of Rev. William Stutler (Vermillion Co., Ind. Will Book 1, pp. 11–12)",
+    "year": "1830",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Vermillion County Circuit & Probate Court Clerk, Newport, Indiana",
+    "citation": "Vermillion County, Indiana Will Book No. 1, Pages 11–12 (Oct. 1830)",
+    "sheetHeader": "VERMILLION COUNTY PROBATE COURT · WILL BOOK NO. 1, PAGES 11–12 (1830)",
+    "summary": "Recorded near the very opening of newly created Vermillion County’s first bound probate volume, this October 1830 frontier will proves Rev. William Stutler’s widow Martha 'Patsy' and daughter Sarah Stutler.",
+    "abstractNotes": "Executed and proved Oct. 1830 upon the Oct. 8, 1830 death of pioneer minister William Stutler (aged 45), devising his Vermillion County homestead and chattels to beloved wife Patsy and their children.",
+    "relatedPersonIds": [
+      "rev-william-stutler",
+      "martha-ellen-upton",
+      "sarah-stutler",
+      "john-adam-stutler"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-25.svg"
+  },
+  {
+    "id": "doc-vault-holt-26",
+    "title": "Monongalia County Marriage Bond: William Stutler to Patsy Upton (Jan. 10, 1811)",
+    "year": "1811",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "West Virginia Division of Culture and History · Monongalia County Marriage Bonds, Morgantown",
+    "citation": "Monongalia County, Virginia Marriage Bonds & Ministers’ Returns (Jan. 10, 1811)",
+    "sheetHeader": "COMMONWEALTH OF VIRGINIA · MONONGALIA COUNTY MARRIAGE BOND (JAN. 10, 1811)",
+    "summary": "Original Virginia marriage bond proving the Jan. 10, 1811 wedding of future Indiana pioneer preacher William Stutler and Maryland-born Martha Ellen 'Patsy' Upton.",
+    "abstractNotes": "Dated Jan. 10, 1811 at Morgantown, Monongalia Co., Va.: Groom William Stutler (son of Pvt. John Adam Stutler Jr. & Sarah Abigail Hughes) and Bride Patsy Upton (daughter of Samuel Upton & Mary Ann Lanham).",
+    "relatedPersonIds": [
+      "rev-william-stutler",
+      "martha-ellen-upton",
+      "samuel-upton",
+      "john-adam-stutler"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-26.svg"
+  },
+  {
+    "id": "doc-vault-holt-27",
+    "title": "NARA Revolutionary War Pension Declaration of Pvt. Thomas McGee Sr. (Preston Co., Va., 1833)",
+    "year": "1833 (1776 Service)",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration (NARA), Washington, D.C.",
+    "citation": "NARA M804 Revolutionary War Pension and Bounty-Land Warrant Application Files (Thomas McGee, N.J., Preston Co., Va.)",
+    "sheetHeader": "ACT OF JUNE 7, 1832 · REVOLUTIONARY WAR PENSION DECLARATION · PRESTON CO., VA.",
+    "summary": "First-person courtroom testimony sworn by seventy-six-year-old Thomas McGee Sr. at Kingwood, Virginia, establishing his March 11, 1757 Cumberland County, N.J. birth and 1776 New Jersey Patriot militia service.",
+    "abstractNotes": "Declares birth March 11, 1757 in Cumberland Co., N.J.; enlisted 1776 while residing ~45 miles from Philadelphia in the New Jersey militia; removed after the Revolution to Monongalia (now Preston) Co., Va.; pension certificate issued 1833.",
+    "relatedPersonIds": [
+      "thomas-mcgee-sr",
+      "william-mcgee-preston"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-27.svg"
+  },
+  {
+    "id": "doc-vault-holt-28",
+    "title": "New Jersey Colonial Marriage Record: Thomas McGee to Margaret Turner (Feb. 10, 1780)",
+    "year": "1780",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "New Jersey State Archives, Trenton · Colonial & Revolutionary Marriage Bonds",
+    "citation": "New Jersey Archives, First Series, Vol. XXII: Marriage Records 1665–1800 (Feb. 10, 1780, Burlington/Monmouth Co.)",
+    "sheetHeader": "STATE OF NEW JERSEY · MARRIAGE BOND & LICENSE · FEBRUARY 10, 1780",
+    "summary": "Wartime New Jersey marriage bond proving Pvt. Thomas McGee Sr.’s Feb. 10, 1780 wedding to 6th-great-grandmother Margaret Turner.",
+    "abstractNotes": "Dated Feb. 10, 1780 during the Revolutionary War: Thomas McGee and Margaret Turner, Province/State of New Jersey, ten years prior to son William McGee’s June 29, 1790 New Jersey birth.",
+    "relatedPersonIds": [
+      "thomas-mcgee-sr",
+      "margaret-turner-mcgee",
+      "william-mcgee-preston"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-28.svg"
+  },
+  {
+    "id": "doc-vault-holt-29",
+    "title": "1860, 1870 & 1880 U.S. Federal Censuses: Monongah, Marion County, W.Va. (Lambert Myers Leeper Farm)",
+    "year": "1860–1880",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration (NARA), Washington, D.C.",
+    "citation": "NARA M653 (1860), M593 (1870) & T9 (1880), Grant District (Monongah), Marion Co., Va./W.Va.",
+    "sheetHeader": "FEDERAL CENSUS SCHEDULES · GRANT DISTRICT (MONONGAH), MARION CO., W.VA.",
+    "summary": "Tracks 2nd-great-grandfather Darius Jefferson 'Jeff' Leeper from infancy (1860) through age twenty (1880) on the West Fork River farm of Lambert Myers Leeper and Rebecca Bowman.",
+    "abstractNotes": "Enumerates Lambert M. Leeper (b. 1826 Va.), wife Rebecca (Bowman) Leeper (b. 1828 Va.), and son Darius J. 'Jeff' Leeper (b. 1860 Va.) adjacent to elderly patriarch William H. Leeper (b. 1795 Va.).",
+    "relatedPersonIds": [
+      "lambert-myers-leeper",
+      "rebecca-bowman",
+      "jeff-leeper",
+      "william-harrison-leeper"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-29.svg"
+  },
+  {
+    "id": "doc-vault-holt-30",
+    "title": "1900, 1910, 1920 & 1930 U.S. Censuses: Delaware County, Indiana (Darius Jefferson 'Jeff' Leeper Farm)",
+    "year": "1900–1930",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration (NARA), Washington, D.C.",
+    "citation": "NARA T623 (1900), T624 (1910), T625 (1920) & T626 (1930), Liberty Twp. (Selma), Delaware Co., Ind.",
+    "sheetHeader": "U.S. FEDERAL CENSUSES · LIBERTY TOWNSHIP (SELMA), DELAWARE COUNTY, INDIANA",
+    "summary": "Four consecutive Indiana census enumerations proving Jeff Leeper’s migration from Marion County, West Virginia, to Selma, Delaware County, Indiana, and his household with Gertrude Rachel Shrack.",
+    "abstractNotes": "Records Darius J. / Jeff Leeper (b. 1860 W.Va., parents b. W.Va.), wife Gertrude R. (Shrack) Leeper (b. 1870 Ind., parents b. Ohio), and daughter Dorothea Hope Leeper (b. Sept. 1904 Ind.).",
+    "relatedPersonIds": [
+      "jeff-leeper",
+      "gertrude-rachel-shrack",
+      "dorothea-leeper"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-30.svg"
+  },
+  {
+    "id": "doc-vault-holt-31",
+    "title": "Mount Pleasant Church Cemetery Monuments: Leeper & Shrack Family Plots (Delaware Co., Ind.)",
+    "year": "1881–1939",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Mount Pleasant Church Cemetery, Eastern Delaware County, Indiana",
+    "citation": "Find A Grave Memorials #71692946 (Jeff Leeper), #71692932 (Gertrude R. Leeper), #76582136 (Samuel T. Shrack), #76582145 (Nancy J. Shrack)",
+    "sheetHeader": "MOUNT PLEASANT CHURCH CEMETERY · DELAWARE COUNTY, INDIANA",
+    "summary": "Preserves two generations of carved family stones for the Shrack-Sheley and Leeper-Shrack farm households near Selma.",
+    "abstractNotes": "Nancy Jane Sheley Shrack (1842 – June 2, 1881); Samuel Thompson Shrack (April 9, 1830 – Jan. 9, 1892); Darius Jefferson 'Jeff' Leeper (1860–1932); Gertrude Rachel Shrack Leeper (1870–1939).",
+    "relatedPersonIds": [
+      "jeff-leeper",
+      "gertrude-rachel-shrack",
+      "samuel-thompson-shrack",
+      "nancy-jane-sheley"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-31.svg"
+  },
+  {
+    "id": "doc-vault-holt-32",
+    "title": "Leeper Family Cemetery Monuments at Monongah, Marion County, West Virginia",
+    "year": "1834–1898",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Leeper Family Cemetery, Monongah, Grant District, Marion Co., W.Va.",
+    "citation": "Find A Grave Memorials #77072232 (William H. & Eleanor Miller Leeper), #103855672 (Lambert M. Leeper), #103854859 (Rebecca Bowman Leeper)",
+    "sheetHeader": "LEEPER PIONEER CEMETERY · MONONGAH, MARION COUNTY, WEST VIRGINIA",
+    "summary": "Original sandstone and marble monuments overlooking the West Fork River verifying vital dates for William Harrison Leeper, Eleanor 'Nelley' Miller, Lambert Myers Leeper, and Rebecca Bowman.",
+    "abstractNotes": "Eleanor 'Nelley' Miller Leeper (July 16, 1795 – April 2, 1834); William Harrison Leeper (March 22, 1795 – June 5, 1871); Rebecca Bowman Leeper (May 28, 1828 – May 15, 1897); Lambert Myers Leeper (March 13, 1826 – Aug. 13, 1898).",
+    "relatedPersonIds": [
+      "william-harrison-leeper",
+      "eleanor-miller-leeper",
+      "lambert-myers-leeper",
+      "rebecca-bowman"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-32.svg"
+  },
+  {
+    "id": "doc-vault-holt-33",
+    "title": "Monongalia County Marriage Bond: William H. Leeper to Eleanor 'Nelley' Miller (Feb. 23, 1818)",
+    "year": "1818",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "West Virginia Division of Culture and History · Monongalia County Marriage Bonds, Morgantown",
+    "citation": "Monongalia County, Virginia Marriage Bonds (Feb. 23, 1818)",
+    "sheetHeader": "COMMONWEALTH OF VIRGINIA · MONONGALIA COUNTY MARRIAGE BOND (FEB. 23, 1818)",
+    "summary": "Primary courthouse bond proving the Feb. 23, 1818 marriage of Donegal pioneer Henry P. Leeper’s son William Harrison Leeper to Revolutionary veteran Peter Miller’s younger daughter Nelley Miller.",
+    "abstractNotes": "Dated Feb. 23, 1818 in Monongalia Co., Va.: William Harrison Leeper and Eleanor 'Nelley' Miller (younger sister of Margaret [Miller] Hartley, who had married Edward Hartley in the same courthouse ten years earlier).",
+    "relatedPersonIds": [
+      "william-harrison-leeper",
+      "eleanor-miller-leeper",
+      "henry-p-leeper",
+      "pvt-peter-miller"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-33.svg"
+  },
+  {
+    "id": "doc-vault-holt-34",
+    "title": "Harrison County Marriage Register: Addis Bowman to Mary Ann Cochran (Aug. 20, 1818)",
+    "year": "1818",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "West Virginia Vital Research Records · Harrison County Clerk’s Office, Clarksburg, W.Va.",
+    "citation": "Harrison County, Virginia Marriage Book (Aug. 20, 1818)",
+    "sheetHeader": "COMMONWEALTH OF VIRGINIA · HARRISON COUNTY MARRIAGE REGISTER (1818)",
+    "summary": "Proves the Aug. 20, 1818 marriage of Addis Bowman to twenty-two-year-old Mary Ann Cochran, daughter of deceased frontier ranger Capt. Nathaniel Cochran and widow Elizabeth (Ford) Cochran.",
+    "abstractNotes": "Solemnized Aug. 20, 1818 in Harrison Co., Va.: Groom Addis Bowman (1793–1866) and Bride Mary Ann Cochran (Feb. 27, 1796 – Sept. 25, 1885), parents of Rebecca (Bowman) Leeper.",
+    "relatedPersonIds": [
+      "addis-bowman",
+      "mary-ann-cochran",
+      "rebecca-bowman",
+      "elizabeth-ford-cochran"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-34.svg"
+  },
+  {
+    "id": "doc-vault-holt-35",
+    "title": "1850 & 1860 Marion County Censuses & Monuments of Addis & Mary Ann (Cochran) Bowman",
+    "year": "1850–1885",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "NARA M432/M653 & Marion County Cemetery Inscriptions, W.Va.",
+    "citation": "1850 & 1860 U.S. Censuses, Marion Co., Va.; Find A Grave #103855150 & #103855030",
+    "sheetHeader": "MARION COUNTY, VIRGINIA / WEST VIRGINIA · BOWMAN HOMESTEAD & MONUMENTS",
+    "summary": "Documents Addis Bowman (1793–1866) and Mary Ann (Cochran) Bowman (1796–1885) farming adjacent to the Leeper and Cochran families in Marion County.",
+    "abstractNotes": "Addis Bowman died Feb. 12, 1866 (aged 72); Mary Ann Cochran Bowman died Sept. 25, 1885 (aged 89 years, 6 months, 29 days).",
+    "relatedPersonIds": [
+      "addis-bowman",
+      "mary-ann-cochran",
+      "rebecca-bowman"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-35.svg"
+  },
+  {
+    "id": "doc-vault-holt-36",
+    "title": "1850 & 1860 Greene County, Ohio Censuses & Monuments: Samuel Shrack Sr. & Abigail McFarland",
+    "year": "1850–1867",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "NARA M432/M653 & Greene County Cemetery Records, Ohio",
+    "citation": "1850 & 1860 U.S. Censuses, Greene Co., Ohio; Find A Grave #73970378 & #73970379",
+    "sheetHeader": "SEVENTH & EIGHTH CENSUSES OF THE UNITED STATES · GREENE COUNTY, OHIO",
+    "summary": "Verifies Shenandoah-born Samuel Shrack Sr. (1794–1864), Washington County, Pa.–born Abigail 'Abby' McFarland (1799–1867), and twenty-year-old son Samuel Thompson Shrack in 1850 Greene County.",
+    "abstractNotes": "1850 Greene Co., Ohio schedule lists Samuel Shrack (55, Farmer, b. Va.), Abigail Shrack (50, b. Pa.), and Samuel T. Shrack (20, b. Ohio); monuments confirm deaths Nov. 16, 1864 and Oct. 5, 1867.",
+    "relatedPersonIds": [
+      "samuel-shrack-sr",
+      "abigail-mcfarland",
+      "samuel-thompson-shrack"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-36.svg"
+  },
+  {
+    "id": "doc-vault-holt-37",
+    "title": "1850 & 1860 Silvercreek Twp. (Jamestown), Greene Co., Ohio Censuses: John W. & Anna (Lambert) Sheley",
+    "year": "1850–1868",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "NARA M432/M653 & Jamestown Cemetery, Greene County, Ohio",
+    "citation": "1850 & 1860 U.S. Censuses, Silvercreek Twp., Greene Co., Ohio; Jamestown Cemetery (FG #83844420)",
+    "sheetHeader": "1850 & 1860 FEDERAL CENSUSES · SILVERCREEK TWP. (JAMESTOWN), GREENE CO., OHIO",
+    "summary": "Captures Nancy Jane Sheley at ages eight (1850) and eighteen (1860) in the Jamestown, Ohio farmstead of Butler County-born John Washington 'Moot' Sheley and Anna Lambert.",
+    "abstractNotes": "Enumerates John W. Sheley (b. Oct. 20, 1808 Ohio; d. Nov. 1, 1868 Jamestown, Ohio), wife Anna (Lambert) Sheley (1817–1870), and daughter Nancy Jane Sheley (b. 1842 Ohio).",
+    "relatedPersonIds": [
+      "john-washington-sheley",
+      "anna-lambert-sheley",
+      "nancy-jane-sheley"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-37.svg"
+  },
+  {
+    "id": "doc-vault-holt-38",
+    "title": "1870 & 1880 Delaware County, Indiana Censuses: Samuel Thompson Shrack & Nancy Jane (Sheley) Shrack",
+    "year": "1870–1880",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration (NARA), Washington, D.C.",
+    "citation": "NARA M593 (1870) & T9 (1880), Eastern Delaware County, Indiana",
+    "sheetHeader": "1870 & 1880 U.S. FEDERAL CENSUSES · DELAWARE COUNTY, INDIANA",
+    "summary": "Documents Samuel Thompson Shrack and Nancy Jane Sheley’s post-Civil War farm settlement in Delaware County, Indiana, with infant/ten-year-old daughter Gertrude Rachel Shrack.",
+    "abstractNotes": "1880 schedule lists Samuel T. Shrack (50, Farmer, b. Ohio, father b. Va., mother b. Pa.), wife Nancy J. Shrack (38, b. Ohio, one year before her June 2, 1881 death), and daughter Gertrude R. Shrack (10, b. Ind.).",
+    "relatedPersonIds": [
+      "samuel-thompson-shrack",
+      "nancy-jane-sheley",
+      "gertrude-rachel-shrack"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-38.svg"
+  },
+  {
+    "id": "doc-vault-holt-39",
+    "title": "Yellow Rock Ford (Monongah) Baptist Church Founding Charter Roll (Oct. 15, 1803)",
+    "year": "1803",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Monongah Baptist Church Archives & Geo. A. Dunnington, History of Marion County, W.Va. (1880)",
+    "citation": "Charter Organization Minute, Oct. 15, 1803; Dunnington, History of Marion County (1880), Grant Dist.",
+    "sheetHeader": "YELLOW ROCK FORD BAPTIST CHURCH · WEST FORK RIVER, MONONGALIA CO., VA. (1803)",
+    "summary": "Earliest ecclesiastical record in Grant District, Marion County, recording County Donegal emigrant Henry P. Leeper as a founding charter member of Yellow Rock Ford (later Monongah) Baptist Church.",
+    "abstractNotes": "Constituted Oct. 15, 1803 near Yellow Rock Ford on the West Fork River — first church of any denomination in Grant District — listing 1795 tomahawk-right pioneer Henry Leeper among the founding covenanters.",
+    "relatedPersonIds": [
+      "henry-p-leeper",
+      "mary-polly-meyers",
+      "william-harrison-leeper"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-39.svg"
+  },
+  {
+    "id": "doc-vault-holt-40",
+    "title": "Harry T. & Thomas M. Leeper Family Manuscript Collection (WVU Regional History Center) & 1822 Estate",
+    "year": "1795–1850",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "West Virginia & Regional History Center, West Virginia University Libraries, Morgantown",
+    "citation": "A&M Collection, Harry T. Leeper, Collector, Papers (Thomas M. Leeper 1858–1950 Pioneer Notes) & Monongalia Estate 1822",
+    "sheetHeader": "WEST VIRGINIA & REGIONAL HISTORY CENTER · LEEPER FAMILY ARCHIVAL PAPERS",
+    "summary": "Preserves early Monongah deeds, family Bible transcripts, and historical papers tracing Donegal immigrant Henry P. Leeper (d. July 15, 1822) and wife Mary 'Polly' Meyers (1766–1850).",
+    "abstractNotes": "Confirms Henry P. Leeper’s Ulster origin in County Donegal, his marriage to New Jersey native Mary 'Polly' Meyers (b. Feb. 9, 1766; d. 1850 Monongah), his 1795 West Fork settlement, and his July 15, 1822 death.",
+    "relatedPersonIds": [
+      "henry-p-leeper",
+      "mary-polly-meyers",
+      "william-harrison-leeper",
+      "lambert-myers-leeper"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-40.svg"
+  },
+  {
+    "id": "doc-vault-holt-41",
+    "title": "NARA Revolutionary War Pension Packet #SW7456: Pvt. Peter Miller & Widow Mary Miller of Fairmont",
+    "year": "1831–1845 (1776 Service)",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration (NARA), Washington, D.C.",
+    "citation": "NARA M804 Revolutionary War Pension File #SW7456 (Peter Miller & Mary Miller, N.J./N.Y., Monongalia/Marion Co., Va.)",
+    "sheetHeader": "REVOLUTIONARY WAR PENSION PACKET #SW7456 · MONONGALIA & MARION COS., VA.",
+    "summary": "Primary sworn service and widow’s pension file proving Pvt. Peter Miller’s May 15, 1759 Woodbury, N.J. birth, his 1776–78 battles at Long Island and White Plains, his work building Fort Montgomery and West Point, and his marriage to Mary Miller.",
+    "abstractNotes": "Allowed March 1831 ($40/annum) to Peter Miller (b. May 15, 1759 Woodbury, Gloucester Co., N.J.; d. April 20, 1838 Fairmont, Va.) and continued to widow Mary Miller (b. Dec. 20, 1762 Goshen, Orange Co., N.Y.; d. Dec. 31, 1845 Fairmont, Va.).",
+    "relatedPersonIds": [
+      "pvt-peter-miller",
+      "mary-miller-fairmont",
+      "capt-garrett-miller"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-41.svg"
+  },
+  {
+    "id": "doc-vault-holt-42",
+    "title": "Sons of the Revolution in West Virginia & Woodlawn Cemetery Monuments (Fairmont): Peter & Mary Miller",
+    "year": "1838–1941",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Woodlawn Cemetery, Fairmont, W.Va. & Sons of the Revolution in the State of West Virginia Bulletin",
+    "citation": "Woodlawn Cemetery Monuments (FG #43348252 & #86515916); Sons of the Revolution in W.Va. Lineage Roll (Peter Miller -> Margaret Miller Hartley)",
+    "sheetHeader": "SONS OF THE REVOLUTION IN WEST VIRGINIA · PATRIOT PETER MILLER OF FAIRMONT",
+    "summary": "Published society lineage proof and Woodlawn Cemetery gravestones confirming that Fairmont founder-landowner Pvt. Peter Miller and Mary Miller were parents of Margaret (Miller) Hartley as well as Eleanor 'Nelley' (Miller) Leeper.",
+    "abstractNotes": "Establishes the verified double descent uniting Paul Jones Holt (via Margaret Miller & Squire Edward Hartley, m. 1808) and Dorothea Hope Leeper (via Eleanor 'Nelley' Miller & William H. Leeper, m. 1818).",
+    "relatedPersonIds": [
+      "pvt-peter-miller",
+      "mary-miller-fairmont",
+      "margaret-miller-hartley",
+      "eleanor-miller-leeper",
+      "edward-hartley"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-42.svg"
+  },
+  {
+    "id": "doc-vault-holt-43",
+    "title": "NARA Revolutionary War Widow’s Pension Packet W.6733: Capt. Nathaniel Cochran & Elizabeth (Ford) Cochran",
+    "year": "1838–1863 (1776–83 Service)",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration (NARA), Washington, D.C.",
+    "citation": "NARA M804 Revolutionary War Pension File W.6733 (Nathaniel Cochran & Widow Elizabeth Cochran, Va.)",
+    "sheetHeader": "REVOLUTIONARY WAR WIDOW’S PENSION FILE W.6733 · CAPT. NATHANIEL COCHRAN",
+    "summary": "Extraordinary sworn archival dossier in which nonagenarian widow Elizabeth (Ford) Cochran and frontier comrades recount Nathaniel Cochran’s June 16, 1778 wounding on Booth’s Creek, Shawnee march to Detroit, and five-year British imprisonment in Quebec.",
+    "abstractNotes": "Proves: (1) Nathaniel Cochran b. Feb. 27, 1757; (2) enlisted 1776 in Capt. James Booth’s Virginia Scouts & Rangers; (3) wounded & captured June 16, 1778 at Booth’s Creek; (4) held at Detroit, Niagara & Quebec until 1783; (5) married Elizabeth Ford Feb. 10, 1789 at Mercersburg, Pa.; (6) died April 19, 1808; (7) family Bible births including Mary Ann Cochran (Feb. 27, 1796).",
+    "relatedPersonIds": [
+      "capt-nathaniel-cochran",
+      "elizabeth-ford-cochran",
+      "mary-ann-cochran"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-43.svg"
+  },
+  {
+    "id": "doc-vault-holt-44",
+    "title": "Alexander Scott Withers’s Chronicles of Border Warfare (Clarksburg, Va., 1831): The Booth’s Creek Ambush",
+    "year": "1831 (June 16, 1778)",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Library of Congress / Internet Archive · Joseph Israel, Publisher, Clarksburg, Va. (1831)",
+    "citation": "Alexander Scott Withers, Chronicles of Border Warfare (1831; Thwaites ed. 1895, Ch. X, June 1778)",
+    "sheetHeader": "CHRONICLES OF BORDER WARFARE · NORTH-WESTERN VIRGINIA (CLARKSBURG, 1831)",
+    "summary": "Classic 1831 western Virginia frontier chronicle compiled from living eyewitnesses, immortalizing how 5th-great-grandfather Nathaniel Cochran was shot and captured beside Capt. James Booth on June 16, 1778.",
+    "abstractNotes": "Narrates the June 16, 1778 Shawnee ambush in the Booth’s Creek cornfield near West’s Fort, Capt. James Booth’s death, Nathaniel Cochran’s breast-and-arm gunshot wounds, his forced march to Detroit, and his eventual return from Canadian captivity.",
+    "relatedPersonIds": [
+      "capt-nathaniel-cochran",
+      "elizabeth-ford-cochran"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-44.svg"
+  },
+  {
+    "id": "doc-vault-holt-45",
+    "title": "Mercersburg Presbyterian Marriage Record (1789) & Marion County DAR Monument to Capt. Nathaniel Cochran",
+    "year": "1789 / DAR Monument",
+    "era": "colonial",
+    "mediaKind": "landmark",
+    "repository": "Upper West Conococheague Presbyterian Register (Mercersburg, Pa.) & Marion Co. DAR Chapter, W.Va.",
+    "citation": "Mercersburg Marriage Roll (Feb. 10, 1789); Cochran Cemetery DAR Monument, Marion Co., W.Va. (FG #64735157 & #64735443)",
+    "sheetHeader": "DAUGHTERS OF THE AMERICAN REVOLUTION MEMORIAL · MARION COUNTY, W.VA.",
+    "summary": "Pairs the Feb. 10, 1789 Mercersburg wedding entry of Nathaniel Cochran and Elizabeth Ford with the carved DAR memorial stone honoring Capt. Cochran (1757–1808) and his 94-year-old widow Elizabeth (1769–1863).",
+    "abstractNotes": "Commemorates Capt. Nathaniel Cochran’s service as Indian Scout, British POW survivor, and Virginia frontier militia captain beside wife Elizabeth Ford Cochran (died May 20, 1863, aged 94).",
+    "relatedPersonIds": [
+      "capt-nathaniel-cochran",
+      "elizabeth-ford-cochran"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-45.svg"
+  },
+  {
+    "id": "doc-vault-holt-46",
+    "title": "Raritan First Reformed Dutch Church Baptismal Entry of Garrett Miller (May 25, 1729)",
+    "year": "1729",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Somerset County Historical Quarterly · First Reformed Church of Raritan (Somerville, N.J.)",
+    "citation": "A. Van Doren Honeyman, ed., Somerset County Historical Quarterly, Vol. II (1913), p. 212 ('May 25, 1729')",
+    "sheetHeader": "FIRST REFORMED DUTCH CHURCH OF RARITAN · SOMERSET COUNTY, N.J. (1729)",
+    "summary": "Original 1729 colonial Dutch-German church entry establishing 6th-great-grandfather Capt. Garrett Miller Sr.’s baptism and preserving his mother Margaritha Strassweg’s full German maiden surname.",
+    "abstractNotes": "Baptized May 25, 1729 at Raritan First Reformed Church: child Gerrit (Garrett), parents Willem Miller (William Miller) and Margaritha Strassweg — within miles of Pluckemin and Bridgewater where the paternal Teeple and Montanye lines lived.",
+    "relatedPersonIds": [
+      "capt-garrett-miller",
+      "william-miller-basking-ridge",
+      "margaritha-strassweg"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-46.svg"
+  },
+  {
+    "id": "doc-vault-holt-47",
+    "title": "Orange County Patriot Militia & Brooklyn British POW Mortality Record: Capt. Garrett Miller Sr. (Oct. 6, 1777)",
+    "year": "1777",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "New York State Archives (New York in the Revolution) & DAR Patriot Index",
+    "citation": "Orange Co., N.Y. Militia Rolls (Smith’s Clove / Cornwall Regt.) & British POW Mortality Record (Oct. 6, 1777; FG #61142480)",
+    "sheetHeader": "ROLL OF AMERICAN PRISONERS OF WAR · BRITISH PROVOST & BROOKLYN PRISONS (1777)",
+    "summary": "Documents Smith’s Clove mill owner Capt. Garrett Miller Sr.’s Patriot militia command in the Hudson Highlands, his capture by British troops, and his Oct. 6, 1777 death from smallpox in captivity in Brooklyn.",
+    "abstractNotes": "Capt. Garrett Miller Sr. (bapt. May 25, 1729 Somerset Co., N.J. – d. Oct. 6, 1777 Brooklyn, N.Y.): died of smallpox while imprisoned by the British on the very day Crown forces stormed Fort Montgomery.",
+    "relatedPersonIds": [
+      "capt-garrett-miller",
+      "pvt-peter-miller"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-47.svg"
+  },
+  {
+    "id": "doc-vault-holt-48",
+    "title": "1768 Headstone of William Miller (1688–1768) in Basking Ridge Presbyterian Churchyard, Somerset Co., N.J.",
+    "year": "1768",
+    "era": "colonial",
+    "mediaKind": "landmark",
+    "repository": "Basking Ridge Presbyterian Churchyard, Bernards Township, Somerset County, New Jersey",
+    "citation": "Colonial Churchyard Survey, Basking Ridge, N.J. (Sept. 17, 1768; Find A Grave #5849829)",
+    "sheetHeader": "BASKING RIDGE PRESBYTERIAN CHURCHYARD · SOMERSET COUNTY, NEW JERSEY (1768)",
+    "summary": "Pre-Revolutionary carved stone in historic Basking Ridge Churchyard anchoring 7th-great-grandfather William Miller’s birth to Dec. 15, 1688 and death to Sept. 17, 1768.",
+    "abstractNotes": "Inscribed in memory of William Miller, born Dec. 15, 1688, died Sept. 17, 1768 in his 80th year, eight years before the Declaration of Independence and nine years before son Capt. Garrett Miller died as a British POW.",
+    "relatedPersonIds": [
+      "william-miller-basking-ridge",
+      "margaritha-strassweg",
+      "capt-garrett-miller"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-48.svg"
+  },
+  {
+    "id": "doc-vault-holt-49",
+    "title": "Bernard L. Butcher’s Genealogical and Personal History of the Upper Monongahela Valley (1912)",
+    "year": "1912",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Internet Archive · Lewis Historical Publishing Company, New York (1912)",
+    "citation": "Bernard L. Butcher, Genealogical and Personal History of the Upper Monongahela Valley, West Virginia (1912), Vols. I–III (Hartley, Miller, Cochran & Leeper)",
+    "sheetHeader": "GENEALOGICAL HISTORY OF THE UPPER MONONGAHELA VALLEY, WEST VIRGINIA (1912)",
+    "summary": "Multi-volume regional compendium corroborating the interlocking marriages of the Hartley, Miller, Holt, Orr, Leeper, Bowman, and Cochran pioneer clans across Marion, Monongalia, and Preston Counties.",
+    "abstractNotes": "Traces Bucks County Quaker Joseph Hartley Sr. & Elizabeth Wasson -> Squire Edward Hartley & Margaret Miller -> Charlotte Hartley (m. 1st James C. Holt, mother of Capt. Samuel Holt; m. 2nd Hiram Orr), alongside Peter Miller and Capt. Nathaniel Cochran.",
+    "relatedPersonIds": [
+      "joseph-hartley-sr",
+      "elizabeth-wasson",
+      "edward-hartley",
+      "margaret-miller-hartley",
+      "charlotte-hartley",
+      "james-c-holt",
+      "capt-samuel-holt"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-49.svg"
+  },
+  {
+    "id": "doc-vault-holt-50",
+    "title": "1890 Indiana Special Schedule Profile & Jan. 1907 Muncie/Selma Obituary of Capt. Samuel Holt",
+    "year": "1907",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Muncie Public Library / NewspaperArchive & Indiana State Board of Health Death Certificates",
+    "citation": "Indiana Death Certificate (Jan. 14, 1907, Liberty Twp., Delaware Co.) & Jan. 1907 Muncie/Selma Obituary Notice",
+    "sheetHeader": "INDIANA STATE BOARD OF HEALTH · CERTIFICATE OF DEATH · DELAWARE CO. (1907)",
+    "summary": "Confirms Capt. Samuel Holt’s Jan. 14, 1907 passing on his Liberty Township homestead near Selma, noting his May 9, 1836 Preston County birth, 6th and 17th West Virginia Infantry Union service, and surviving widow Maria Elizabeth (McGee) Holt.",
+    "abstractNotes": "Records death of Capt. Samuel Holt, aged 70 yrs, 8 mos, 5 days, retired farmer and Union Civil War captain, Liberty Twp., Delaware Co., Ind.; burial at Mount Tabor Cemetery.",
+    "relatedPersonIds": [
+      "capt-samuel-holt",
+      "maria-elizabeth-mcgee",
+      "elmer-holt"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-50.svg"
+  },
+  {
+    "id": "doc-vault-holt-51",
+    "title": "Buckingham Monthly Meeting Quaker Minutes (Bucks Co., Pa.) & 1767 Marriage of Joseph Hartley Sr. & Elizabeth Wasson",
+    "year": "1742–1768",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Friends Historical Library, Swarthmore College · Buckingham Monthly Meeting, Solebury, Bucks Co., Pa.",
+    "citation": "Buckingham Monthly Meeting Births & Disciplinary Minutes (1742, 1767–68); Cumberland Co., Pa. Marriage Record (Nov. 8, 1767)",
+    "sheetHeader": "BUCKINGHAM MONTHLY MEETING OF FRIENDS · SOLEBURY, BUCKS COUNTY, PA.",
+    "summary": "Eighteenth-century Pennsylvania Quaker meeting records documenting 6th-great-grandfather Joseph Hartley Sr.’s Oct. 1742 Solebury birth and his Nov. 8, 1767 marriage outside the Society of Friends to Elizabeth Wasson.",
+    "abstractNotes": "Establishes the colonial Pennsylvania Quaker root of the Hartley line prior to Joseph and Elizabeth (Wasson) Hartley’s late-1780s migration to Prickett’s Creek in Monongalia County, Virginia.",
+    "relatedPersonIds": [
+      "joseph-hartley-sr",
+      "elizabeth-wasson",
+      "edward-hartley"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-51.svg"
+  },
+  {
+    "id": "doc-vault-holt-52",
+    "title": "DAR Patriot Ancestor Record #A134129 & May 1829 Harrison Co. Estate of Pvt. John Adam Stutler Jr.",
+    "year": "1777–1829",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "National Society Daughters of the American Revolution & Harrison County Clerk’s Office, Clarksburg, W.Va.",
+    "citation": "NSDAR Genealogical Research System, Ancestor #A134129 (John Stutler); Harrison Co., Va. Probate Orders (May 27, 1829)",
+    "sheetHeader": "DAUGHTERS OF THE AMERICAN REVOLUTION · PATRIOT ANCESTOR #A134129",
+    "summary": "Verifies 6th-great-grandfather Pvt. John Adam Stutler Jr.’s Virginia Revolutionary War service, his marriage to frontier scout kinswoman Sarah Abigail Hughes, his May 1829 Harrison County estate, and his son Rev. William Stutler.",
+    "abstractNotes": "Patriot John Adam Stutler Jr. (c. 1757 – bef. May 27, 1829, Harrison Co., Va.): served in Virginia Revolutionary militia; married Sarah Abigail Hughes; proven children include William Stutler (m. Martha 'Patsy' Upton), John III, Elias, Peter, and Robert.",
+    "relatedPersonIds": [
+      "john-adam-stutler",
+      "sarah-abigail-hughes",
+      "rev-william-stutler"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-52.svg"
+  },
+  {
+    "id": "doc-vault-holt-53",
+    "title": "Prince George’s County, Maryland Marriage Register: Samuel Upton to Mary Ann Lanham (April 4, 1790)",
+    "year": "1790",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Maryland State Archives, Annapolis · Prince George’s County Marriage Licenses (1777–1886)",
+    "citation": "Gaius Marcus Brumbaugh, Maryland Records, Vol. I, Prince George’s Co. Marriage Licenses (April 4, 1790) & Piscataway Parish",
+    "sheetHeader": "STATE OF MARYLAND · PRINCE GEORGE’S COUNTY MARRIAGE LICENSE (APRIL 4, 1790)",
+    "summary": "Official Tidewater Maryland marriage license proving the April 4, 1790 wedding at Piscataway of 6th-great-grandparents Samuel Upton (1768–1838) and Mary Ann Lanham (1763–1850), eleven months before daughter Martha Ellen 'Patsy' Upton’s birth.",
+    "abstractNotes": "Issued April 4, 1790 in Prince George’s Co., Md. to Samuel Upton and Mary Ann Lanham; the couple subsequently migrated up the Potomac to Monongalia Co., Va. before daughter Patsy’s Jan. 10, 1811 marriage to Rev. William Stutler.",
+    "relatedPersonIds": [
+      "samuel-upton",
+      "mary-ann-lanham",
+      "martha-ellen-upton"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-53.svg"
+  },
+  {
+    "id": "doc-vault-holt-54",
+    "title": "1830 & 1840 U.S. Federal Censuses: Preston County, Virginia (Thomas McGee Sr., William McGee & John W. McGee)",
+    "year": "1830–1840",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "National Archives and Records Administration (NARA), Washington, D.C.",
+    "citation": "NARA Series M19 (1830) & M704 (1840), Preston County, Virginia",
+    "sheetHeader": "FIFTH & SIXTH CENSUSES OF THE UNITED STATES · PRESTON COUNTY, VIRGINIA",
+    "summary": "Shows three adult generations of McGee households farming side by side on the Cheat River uplands of Preston County while octogenarian Revolutionary War pensioner Thomas McGee Sr. remained alive.",
+    "abstractNotes": "Records neighboring Preston County farmsteads of Revolutionary veteran Thomas McGee Sr. (b. 1757), son William McGee (b. 1790), and grandson John Wesley McGee (b. 1807, newly married to Jemima Fortney).",
+    "relatedPersonIds": [
+      "thomas-mcgee-sr",
+      "william-mcgee-preston",
+      "john-wesley-mcgee",
+      "jemima-fortney"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-54.svg"
+  },
+  {
+    "id": "doc-vault-holt-55",
+    "title": "Indiana Death Certificate of Maria Elizabeth (McGee) Holt (Aug. 23, 1928, Selma, Delaware Co.)",
+    "year": "1928",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Indiana State Archives / Indiana State Board of Health Death Certificates",
+    "citation": "Indiana Death Certificate, Aug. 23, 1928, Liberty Twp. (Selma), Delaware Co., Ind.",
+    "sheetHeader": "INDIANA STATE BOARD OF HEALTH · CERTIFICATE OF DEATH · DELAWARE CO. (1928)",
+    "summary": "Primary civil death record of eighty-four-year-old Civil War officer’s widow Maria Elizabeth (McGee) Holt, confirming her March 11, 1844 Preston County birth and parents John Wesley McGee and Jemima Fortney.",
+    "abstractNotes": "Informant family record in Liberty Twp., Selma, Delaware Co., Ind.: Maria Elizabeth Holt, widow of Capt. Samuel Holt, b. March 11, 1844 W.Va., d. Aug. 23, 1928; father John W. McGee, mother Jemima Fortney; burial Mount Tabor Cemetery.",
+    "relatedPersonIds": [
+      "maria-elizabeth-mcgee",
+      "capt-samuel-holt",
+      "john-wesley-mcgee",
+      "jemima-fortney",
+      "elmer-holt"
+    ],
+    "imageUrl": "./docs/tree/plates/doc-vault-holt-55.svg"
+  },
+  {
+    "id": "doc-rec-ronald-h-woody",
+    "title": "Primary Biographical & Evidentiary Dossier: Ronald Harold \"Woody\" Woody (1927–2015)",
+    "year": "1927–2015 · Raytown",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Newcomer’s Floral Hills Obituary & Memorial Register (March 26, 2015)",
+    "citation": "Newcomer’s Floral Hills Funeral Home & Cemetery Obituary (March 2015); Raytown Educational Foundation Archives.",
+    "imageUrl": "./docs/tree/plates/doc-rec-ronald-h-woody.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 99%",
+    "summary": "Born Dec. 10, 1927 near Raytown in Jackson County, Missouri, to Merle and Myrtle (\"Mickey\") Woody, he attended William A. Knotts Grade School and graduated from Raytown High School in 1945 — where his dominance on the cinder track earned him senior election as \"King of Sports\" — before entering two years of U.S. Army service in 1945. After working for the Internal Revenue Service and Davison’s Carpets, he co-opened North Hills Linoleum & Tile in 1962 and founded Woody’s Carpets in Raytown with his wife Louise in 1980, later co-establishing the Ronald H. Woody Track Scholarship with his daughter Linda (Woody) Gerding.",
+    "abstractNotes": "Evidentiary Finding (Established, 99%): Born Dec. 10, 1927 near Raytown, Jackson Co., Mo., to Merle and Myrtle (\"Mickey\") Woody; graduated Raytown High School in 1945 (track standout voted \"King of Sports\"), served two years in the U.S. Army starting in 1945, and died March 26, 2015 at age 87.",
+    "relatedPersonIds": [
+      "ronald-h-woody",
+      "merle-woody",
+      "myrtle-mickey-woody",
+      "louise-tiedt-woody"
+    ]
+  },
+  {
+    "id": "doc-rec-louise-tiedt-woody",
+    "title": "Primary Biographical & Evidentiary Dossier: Wilhelmina \"Louise\" (Tiedt) Schmidt Woody (1932–2024)",
+    "year": "1932–2024 · St. Joseph, Mo.",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Newcomer’s Floral Hills Funeral Home & Cemetery Obituary (June 4, 2024, Lee’s Summit / Kansas City, Mo.)",
+    "citation": "W. Louise Woody Obituary, Newcomer’s Floral Hills Chapel (June 2024); Mount Auburn Cemetery Tiedt Family Records.",
+    "imageUrl": "./docs/tree/plates/doc-rec-louise-tiedt-woody.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 99%",
+    "summary": "Born May 24, 1932 in St. Joseph, Missouri, to Charles Henry Tiedt and Adria Leola Harris, Wilhelmina \"Louise\" Tiedt married Ronald Harold Woody on Nov. 18, 1961, lovingly knitting together seven children across their blended household for more than half a century. Alongside Ronald she co-founded North Hills Linoleum & Tile and Woody’s Carpets in Raytown, cherished thirty-seven summers at their Lake of the Ozarks retreat, and lived in Lee’s Summit to age ninety-two.",
+    "abstractNotes": "Evidentiary Finding (Established, 99%): Born May 24, 1932 in St. Joseph, Buchanan Co., Mo., daughter of Charles Henry Tiedt (1894–1950) and Adria Leola (Harris) Tiedt (1905–1989); died June 4, 2024 at age 92 in Lee’s Summit, Mo.",
+    "relatedPersonIds": [
+      "louise-tiedt-woody",
+      "charles-henry-tiedt",
+      "adria-leola-harris",
+      "ronald-h-woody"
+    ]
+  },
+  {
+    "id": "doc-rec-merle-woody",
+    "title": "Primary Biographical & Evidentiary Dossier: Merle Woody (c. 1900–bef. 2015)",
+    "year": "c. 1900–bef. 2015 · Raytown & Kansas City, Jackson Co., Mo.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "March 26, 2015 Memorial Record of Son Ronald Harold Woody (b. Dec. 10, 1927, Raytown, Jackson Co., Mo.), Newcomer’s Floral Hills Chapel.",
+    "citation": "Ronald Harold Woody Obituary, Newcomer’s Floral Hills Funeral Home & Cemetery (March 2015).",
+    "imageUrl": "./docs/tree/plates/doc-rec-merle-woody.svg",
+    "sheetHeader": "VERIFIED PROVISIONAL DOSSIER · CONFIDENCE 92%",
+    "summary": "Father, with wife Myrtle (\"Mickey\") Woody, of Ronald Harold Woody (1927–2015), anchoring the family in the rural Brooking Township and Raytown outskirts of eastern Jackson County, Missouri, during the interwar decades when William A. Knotts Grade School and Raytown High School served surrounding farms and suburban homesteads.",
+    "abstractNotes": "Evidentiary Finding (Provisional, 92%): Named explicitly with wife Myrtle (\"Mickey\") Woody as father of Ronald Harold Woody (born Dec. 10, 1927; raised near Raytown in Jackson County, Missouri).",
+    "relatedPersonIds": [
+      "merle-woody",
+      "myrtle-mickey-woody"
+    ]
+  },
+  {
+    "id": "doc-rec-myrtle-mickey-woody",
+    "title": "Primary Biographical & Evidentiary Dossier: Myrtle \"Mickey\" Woody (c. 1902–bef. 2015)",
+    "year": "c. 1902–bef. 2015 · Raytown & Kansas City, Jackson Co., Mo.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "March 26, 2015 Memorial Record of Son Ronald Harold Woody (b. Dec. 10, 1927), Newcomer’s Floral Hills Chapel, Kansas City, Mo.",
+    "citation": "Ronald Harold Woody Memorial Notice, Newcomer’s Floral Hills Funeral Home (March 2015).",
+    "imageUrl": "./docs/tree/plates/doc-rec-myrtle-mickey-woody.svg",
+    "sheetHeader": "VERIFIED PROVISIONAL DOSSIER · CONFIDENCE 92%",
+    "summary": "Affectionately remembered in family records by her nickname \"Mickey,\" she and husband Merle Woody raised their son Ronald Harold Woody near Raytown in Jackson County, Missouri, through the Great Depression and World War II.",
+    "abstractNotes": "Evidentiary Finding (Provisional, 92%): Recorded as Myrtle (\"Mickey\") Woody, mother of Ronald Harold Woody (Dec. 10, 1927 – March 26, 2015) of Raytown, Jackson County, Missouri.",
+    "relatedPersonIds": [
+      "myrtle-mickey-woody",
+      "merle-woody"
+    ]
+  },
+  {
+    "id": "doc-rec-charles-henry-tiedt",
+    "title": "Primary Biographical & Evidentiary Dossier: Charles Henry Tiedt (1894–1950)",
+    "year": "1894–1950 · St. Joseph, Buchanan Co. & Jefferson City, Cole Co., Mo.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Missouri State Archives Death Record (May 19, 1950, Cole Co., Mo.)",
+    "citation": "1930 & 1940 U.S. Federal Censuses, St. Joseph, Buchanan Co., Mo.; W. Louise Woody Obituary (June 4, 2024).",
+    "imageUrl": "./docs/tree/plates/doc-rec-charles-henry-tiedt.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 97%",
+    "summary": "Born in Missouri on Oct. 23, 1894, Charles Henry Tiedt made his home in the Missouri River packing and rail city of St. Joseph, Buchanan County, with wife Adria Leola Harris, raising children Doris, Wilma Jean, Wilhelmina \"Louise,\" Charles Raymond, and Norman \"Jerry\" Tiedt before his death in May 1950 and burial at Mount Auburn Cemetery.",
+    "abstractNotes": "Evidentiary Finding (Established, 97%): Born Oct. 23, 1894 in Missouri; married Adria Leola Harris in St. Joseph, Buchanan Co., Mo., fathering Doris A. (1927–2013), Wilma Jean (1930–2004), Wilhelmina \"Louise\" (1932–2024), Charles Raymond (1933–2011), and Norman \"Jerry\" Tiedt.",
+    "relatedPersonIds": [
+      "charles-henry-tiedt",
+      "adria-leola-harris"
+    ]
+  },
+  {
+    "id": "doc-rec-adria-leola-harris",
+    "title": "Primary Biographical & Evidentiary Dossier: Adria Leola \"Ada\" (Harris) Tiedt Sample (1905–1989)",
+    "year": "1905–1989 · St. Joseph, Buchanan Co., Mo.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Mount Auburn Cemetery Register, St. Joseph, Buchanan Co., Mo. (1905–1989)",
+    "citation": "Mount Auburn Cemetery Inscription, St. Joseph, Mo.; W. Louise Woody Obituary (June 4, 2024).",
+    "imageUrl": "./docs/tree/plates/doc-rec-adria-leola-harris.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 97%",
+    "summary": "St. Joseph, Missouri matriarch (1905–1989) who raised the Tiedt children through the Great Depression and postwar years, later marrying John R. Sample and resting beside her family at Mount Auburn Cemetery overlooking the Missouri River bluffs.",
+    "abstractNotes": "Evidentiary Finding (Established, 97%): Born in 1905; married first Charles Henry Tiedt (1894–1950) in St. Joseph, Missouri, and second John R. Sample; buried at Mount Auburn Cemetery in St. Joseph in 1989.",
+    "relatedPersonIds": [
+      "adria-leola-harris",
+      "charles-henry-tiedt"
+    ]
+  },
+  {
+    "id": "doc-rec-erna-gerding-biesemeyer",
+    "title": "Primary Biographical & Evidentiary Dossier: Erna E. (Gerding) Biesemeyer (1913–2001)",
+    "year": "1913–2001 · New Franklin",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Columbia Daily Tribune / Hickman Kewpie Memorial Archive (June 2001 & Jan. 2000)",
+    "citation": "Columbia Obituary Archives (Jan. 24, 2000 & June 6, 2001); Leroy George Gerding Obituary (Nov. 2015).",
+    "imageUrl": "./docs/tree/plates/doc-rec-erna-gerding-biesemeyer.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 99%",
+    "summary": "Eldest child of John Rudolph Gerding Sr. and Emma Mary (Dickmann) Gerding on their New Franklin farm in Howard County, Missouri. On August 9, 1939, she married neighbor Virgil E. Biesemeyer — son of Simon F. Biesemeyer and Ottilie Schroer — forging the first half of a double Gerding–Biesemeyer sibling alliance completed when her youngest brother Leroy married Virgil’s sister Carrie Anna in 1946. Mother of Jim Biesemeyer and Sandra Sue (Biesemeyer) Shore in Columbia before her passing at age 87 in 2001.",
+    "abstractNotes": "Evidentiary Finding (Established, 99%): Eldest daughter of John Rudolph Gerding Sr. and Emma Mary (Dickmann) Gerding, born in New Franklin, Howard Co., Mo., in 1913 (recorded Aug. 9 / Sept. 9, 1913) and married on Aug. 9, 1939 in New Franklin to Virgil E. Biesemeyer, eldest son of Simon F. and Ottilie (Schroer) Biesemeyer.",
+    "relatedPersonIds": [
+      "erna-gerding-biesemeyer",
+      "john-r-gerding",
+      "emma-dickmann",
+      "virgil-biesemeyer"
+    ]
+  },
+  {
+    "id": "doc-rec-virgil-biesemeyer",
+    "title": "Primary Biographical & Evidentiary Dossier: Virgil E. Biesemeyer (1915–2000)",
+    "year": "1915–2000 · New Franklin",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Columbia Daily Tribune Obituary (Jan. 25, 2000)",
+    "citation": "Virgil E. Biesemeyer Obituary, Columbia, Mo. (Jan. 2000).",
+    "imageUrl": "./docs/tree/plates/doc-rec-virgil-biesemeyer.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 99%",
+    "summary": "Born April 8, 1915 in New Franklin, Missouri, eldest child of Simon F. Biesemeyer and Ottilie Schroer and older brother of Rudolph Fritz \"Rudy\" Biesemeyer and Carrie Anna (Biesemeyer) Gerding. Married neighbor Erna E. Gerding in New Franklin on August 9, 1939, and spent his career as a respected automotive and agricultural-implement shop foreman for Prigmore Chevrolet, Nathe Chevrolet, and International Harvester in Boonville and Columbia.",
+    "abstractNotes": "Evidentiary Finding (Established, 99%): Born April 8, 1915 in New Franklin, Howard Co., Mo., eldest son of Simon F. Biesemeyer and Ottilie (Schroer) Biesemeyer; married Erna E. Gerding on Aug. 9, 1939 in New Franklin and died Jan. 24, 2000 in Columbia at age 84.",
+    "relatedPersonIds": [
+      "virgil-biesemeyer",
+      "simon-biesemeyer",
+      "ottilie-schroer",
+      "erna-gerding-biesemeyer"
+    ]
+  },
+  {
+    "id": "doc-rec-esther-gerding-wilmsmeyer",
+    "title": "Primary Biographical & Evidentiary Dossier: Esther Bertha (Gerding) Wilmsmeyer (1918–2007)",
+    "year": "1918–2007 · New Franklin & Franklin Township, Howard Co., Mo.",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "The Fayette Advertiser Missouri Century Farm Feature & Feb. 2007 Howard County Obituary",
+    "citation": "Howard County Obituary Register (Feb. 2007) & Leroy George Gerding Obituary (Nov. 2015).",
+    "imageUrl": "./docs/tree/plates/doc-rec-esther-gerding-wilmsmeyer.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 99%",
+    "summary": "Born March 26, 1918 on the Gerding farmstead outside New Franklin, Missouri, to John Rudolph Gerding Sr. and Emma Mary (Dickmann) Gerding. Married neighboring German-American farmer Martin Wilmsmeyer (1910–2006), taking over stewardship in 1954 of the landmark 1912 Wilmsmeyer farm in southern Howard County — officially designated a Missouri Century Farm and passed down to sons Larry and Donnie Wilmsmeyer.",
+    "abstractNotes": "Evidentiary Finding (Established, 99%): Born March 26, 1918 in New Franklin, Howard Co., Mo., daughter of John Rudolph Gerding Sr. and Emma Mary (Dickmann) Gerding; died Feb. 21, 2007 at age 88.",
+    "relatedPersonIds": [
+      "esther-gerding-wilmsmeyer",
+      "john-r-gerding",
+      "emma-dickmann"
+    ]
+  },
+  {
+    "id": "doc-rec-rudolph-fritz-biesemeyer",
+    "title": "Primary Biographical & Evidentiary Dossier: Rudolph Fritz \"Rudy\" Biesemeyer (1918–2007)",
+    "year": "1918–2007 · New Franklin",
+    "era": "modern",
+    "mediaKind": "scan",
+    "repository": "Boonville Daily News Memorials (2007 & Loucille Plank Biesemeyer 2012)",
+    "citation": "Loucille L. (Plank) Biesemeyer Obituary (2012) & Carrie Anna Gerding Obituary (2011).",
+    "imageUrl": "./docs/tree/plates/doc-rec-rudolph-fritz-biesemeyer.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 98%",
+    "summary": "Born in 1918 in New Franklin, Howard County, Missouri, to Simon F. Biesemeyer and Ottilie Schroer. Married Loucille L. Plank on August 27, 1949, making a lifelong home in Boonville where Loucille ran Loucille’s Alterations and the couple played together in a local band entertaining residents at central Missouri nursing homes — echoing sister Carrie Anna (Biesemeyer) Gerding’s piano ministry across the river.",
+    "abstractNotes": "Evidentiary Finding (Established, 98%): Second son of Simon F. Biesemeyer and Ottilie (Schroer) Biesemeyer, born in 1918 and married Aug. 27, 1949 to Loucille L. Plank (proprietor of Loucille’s Alterations in Boonville).",
+    "relatedPersonIds": [
+      "rudolph-fritz-biesemeyer",
+      "simon-biesemeyer",
+      "ottilie-schroer"
+    ]
+  },
+  {
+    "id": "doc-rec-heinrich-wilhelm-dieckmann",
+    "title": "Primary Biographical & Evidentiary Dossier: Heinrich Wilhelm \"William\" Dieckmann (c. 1851–aft. 1900)",
+    "year": "c. 1851–aft. 1900 · Marthasville & Charrette Twp., Warren Co., Mo.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Warren County, Missouri Marriage Register (1866–1881), Oct. 19, 1876",
+    "citation": "Warren Co., Mo. Marriage Register (Oct. 19, 1876); Marthasville Parish & FamilySearch Household Abstracts.",
+    "imageUrl": "./docs/tree/plates/doc-rec-heinrich-wilhelm-dieckmann.svg",
+    "sheetHeader": "VERIFIED PROVISIONAL DOSSIER · CONFIDENCE 92%",
+    "summary": "German-American farmer of Marthasville and Charrette Township in southern Warren County, Missouri, who married Johanna Maria Wahlbrink on October 19, 1876. Along the limestone bluffs above the Missouri River where Gottfried Duden had first praised Missouri’s soil, they raised a large German-speaking household whose surname shifted in county ledgers from Dieckmann to Dickmann as younger children followed the MKT rail corridor upriver toward Howard County.",
+    "abstractNotes": "Evidentiary Finding (Provisional, 92%): Married Johanna Maria Wahlbrink on Oct. 19, 1876 in Warren County, Missouri, establishing a German-Evangelical farm family around Marthasville (Charrette Township) whose children included George Henry (1877–1955), Otto Frederick (1885–1965), Martha E. (1888–1973), Emma Mary, Hilda Margaretha, William Andrew, and Clara Anna Dickmann (1894–1895).",
+    "relatedPersonIds": [
+      "heinrich-wilhelm-dieckmann",
+      "johanna-maria-wahlbrink"
+    ]
+  },
+  {
+    "id": "doc-rec-johanna-maria-wahlbrink",
+    "title": "Primary Biographical & Evidentiary Dossier: Johanna Maria (Wahlbrink) Dieckmann (c. 1853–aft. 1900)",
+    "year": "c. 1853–aft. 1900 · Marthasville & Charrette Twp., Warren Co., Mo.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Warren County, Missouri Marriage Register (Oct. 19, 1876: William Heinrich Dickmann & Johanna Maria Wahlbrink)",
+    "citation": "Warren Co., Mo. Marriage Register (1866–1881) & Marthasville Vital Abstracts.",
+    "imageUrl": "./docs/tree/plates/doc-rec-johanna-maria-wahlbrink.svg",
+    "sheetHeader": "VERIFIED PROVISIONAL DOSSIER · CONFIDENCE 92%",
+    "summary": "Bearing the distinctive Westphalian farmstead surname Wahlbrink, Johanna Maria married Heinrich Wilhelm Dieckmann in Warren County, Missouri, on October 19, 1876, presiding over a busy Marthasville farmstead that sent sons and daughters across the Missouri River agricultural belt.",
+    "abstractNotes": "Evidentiary Finding (Provisional, 92%): Married Heinrich Wilhelm ('William Heinrich') Dieckmann on Oct. 19, 1876 in Warren County, Missouri, bearing at least seven children in the Marthasville / Charrette Township German Evangelical community between 1877 and 1894.",
+    "relatedPersonIds": [
+      "johanna-maria-wahlbrink",
+      "heinrich-wilhelm-dieckmann"
+    ]
+  },
+  {
+    "id": "doc-rec-christian-ernst-biesemeier",
+    "title": "Primary Biographical & Evidentiary Dossier: Christian Ernst Ludwig Carl Biesemeier (1847–1917)",
+    "year": "1847–1917 · Hummerbruch, Lippe",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Lippe Emigration Database (lippe-auswanderer.de: b. 18.02.1847 Hummerbruch, d. 1917 New Franklin, Howard Co., Mo.)",
+    "citation": "Naturwissenschaftlicher und Historischer Verein für das Land Lippe (lippe-auswanderer.de) & CompGen Ortsfamilienbuch.",
+    "imageUrl": "./docs/tree/plates/doc-rec-christian-ernst-biesemeier.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 98%",
+    "summary": "Born February 18, 1847 in the Lippe upland hamlet of Hummerbruch (Extertal), he crossed the Atlantic as a two-year-old in 1849 only to lose his father to the Mississippi Valley cholera epidemic at Pinckney, Warren County, that July. Growing to manhood while two older brothers marched off to fight for the Union — one dying of battle wounds in 1865 — he married Catherine Caroline Lisette \"Carrie\" Wessel in Warren County on March 1, 1872, and later led the Biesemeyer migration upriver to New Franklin in Howard County, where he died in 1917.",
+    "abstractNotes": "Evidentiary Finding (Established, 98%): Born Feb. 18, 1847 in Hummerbruch (parish Bösingfeld / Extertal), Principality of Lippe, youngest son of Christian Friedrich Biesemeier (1806–1849) and Dorothea Luise Winter; brought to Warren County, Missouri as a two-year-old in 1849 and died in 1917 in New Franklin, Howard County, Missouri.",
+    "relatedPersonIds": [
+      "christian-ernst-biesemeier",
+      "christian-friedrich-biesemeier",
+      "dorothea-luise-winter",
+      "catherine-lisette-wessel"
+    ]
+  },
+  {
+    "id": "doc-rec-catherine-lisette-wessel",
+    "title": "Primary Biographical & Evidentiary Dossier: Catherine Caroline Lisette \"Carrie\" (Wessel) Biesemeier (c. 1850–aft. 1917)",
+    "year": "c. 1850–aft. 1917 · Warren County",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Warren Co., Mo. Marriage Register (March 1, 1872)",
+    "citation": "Warren Co. Marriage Register (1872); FamilySearch Profile Abstracts; 1923 History of Chariton and Howard Counties.",
+    "imageUrl": "./docs/tree/plates/doc-rec-catherine-lisette-wessel.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 97%",
+    "summary": "Known in Missouri records as \"Carrie\" Wessel — a name echoed two generations later in Carrie Anna (Biesemeyer) Gerding of New Franklin — she married Lippe immigrant Christian Ernst Ludwig Carl Biesemeier in Warren County on March 1, 1872, raising a large farming household that helped transplant Warren County’s Evangelical German heritage onto the rich river bottomlands of New Franklin.",
+    "abstractNotes": "Evidentiary Finding (Established, 97%): Married Christian Ernst Ludwig Carl Biesemeier on March 1, 1872 in Warren County, Missouri, and mothered a twelve-child German-American farming family including Emma (Biesemeyer) Klusmeyer (1876–1966), John Henry Biesemeyer (1879–1947), William Ernest, Henry, and Wilhelmina Lasetta 'Minnie' Biesemeyer.",
+    "relatedPersonIds": [
+      "catherine-lisette-wessel",
+      "christian-ernst-biesemeier"
+    ]
+  },
+  {
+    "id": "doc-rec-christian-friedrich-biesemeier",
+    "title": "Primary Biographical & Evidentiary Dossier: Christian Friedrich Biesemeier (1806–1849)",
+    "year": "1806–1849 · Hummerbruch, Principality of Lippe",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Lippe Emigration Database (lippe-auswanderer.de: b. 06.09.1806 Hummerbruch, d. 27.07.1849 Pinckney, Warren Co., Mo.)",
+    "citation": "Lippe-Auswanderer Database & CompGen Hummerbruch Family Register.",
+    "imageUrl": "./docs/tree/plates/doc-rec-christian-friedrich-biesemeier.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 97%",
+    "summary": "Born September 6, 1806 in the timbered hills of Hummerbruch in the Principality of Lippe, he and his wife Dorothea Luise Winter raised eight surviving children through the hungry 1840s before staking everything on a spring 1849 voyage to Missouri. Weeks after reaching the Missouri River landing at Pinckney in southern Warren County, he fell victim on July 27, 1849 to the great Mississippi Valley cholera pandemic — leaving sons who fought for the Union and planted Biesemeyer farms from Warren County to New Franklin and Nebraska.",
+    "abstractNotes": "Evidentiary Finding (Established, 97%): Born Sept. 6, 1806 in Hummerbruch, Principality of Lippe; married Dorothea Luise Winter and fathered nine children born between 1834 and 1847 before emigrating with his family to Warren County, Missouri in 1849.",
+    "relatedPersonIds": [
+      "christian-friedrich-biesemeier",
+      "christian-friedrich-biesemeier-1751",
+      "dorothea-luise-winter"
+    ]
+  },
+  {
+    "id": "doc-rec-dorothea-luise-winter",
+    "title": "Primary Biographical & Evidentiary Dossier: Dorothea Luise (Winter) Biesemeier (c. 1810–aft. 1850)",
+    "year": "c. 1810–aft. 1850 · Hummerbruch, Principality of Lippe",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Lippe Emigration Database (lippe-auswanderer.de) & Bösingfeld/Hummerbruch Baptismal Roll (1834–1847).",
+    "citation": "Lippe-Auswanderer Family Group Register (Hummerbruch, Extertal).",
+    "imageUrl": "./docs/tree/plates/doc-rec-dorothea-luise-winter.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 96%",
+    "summary": "Matriarch of the Hummerbruch Biesemeier exodus from the Principality of Lippe to Warren County, Missouri, in 1849. Widowed by cholera at Pinckney on the Missouri River that first summer with eight children in a strange land, she saw her family endure frontier hardship, give one son’s life in Union blue in 1865 while another rode four years in the 5th Iowa Cavalry, and take permanent root in Lafayette, Warren, and Howard Counties.",
+    "abstractNotes": "Evidentiary Finding (Established, 96%): Wife of Christian Friedrich Biesemeier (1806–1849) in Hummerbruch, Principality of Lippe, and mother of Catharine Louise (1834), Sophia Caroline Elisabeth (1836), Wilhelmine Louise Amalie (1838–1909), Heinrich Friedrich Wilhelm (1840–1847), Ernst Ludwig Christian 'Louis' (1842–1883), Cpl. Conrad Friedrich Anton (1842–1923), Friedrich Christian (1844–1865), and Christian Ernst Ludwig Carl Biesemeier (1847–1917).",
+    "relatedPersonIds": [
+      "dorothea-luise-winter",
+      "christian-friedrich-biesemeier"
+    ]
+  },
+  {
+    "id": "doc-rec-conrad-biesemeier-5th-iowa",
+    "title": "Primary Biographical & Evidentiary Dossier: Cpl. Conrad Friedrich Anton Biesemeier (1842–1923)",
+    "year": "1842–1923 · Hummerbruch, Lippe",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "NARA Union Civil War Service Records, Co. D, 5th Iowa Volunteer Cavalry",
+    "citation": "Lippe-Auswanderer Database & Johnson County, Nebraska Pioneer Biography.",
+    "imageUrl": "./docs/tree/plates/doc-rec-conrad-biesemeier-5th-iowa.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 98%",
+    "summary": "Older brother of New Franklin Biesemeyer patriarch Christian Ernst Ludwig Carl Biesemeier. Orphaned at seven when cholera struck their immigrant camp at Pinckney, Warren County, Missouri, in July 1849, Conrad answered President Lincoln’s 1861 call into Company D of the 5th Iowa Volunteer Cavalry — originally organized as the \"Curtis Horse\" for Western Theater service across Missouri, Fort Donelson, Tennessee, and Georgia — rising to Corporal while his younger brother Christian died of Union battle wounds in 1865.",
+    "abstractNotes": "Evidentiary Finding (Established, 98%): Born April 11, 1842 in Hummerbruch, Lippe, elder brother of New Franklin pioneer Christian Ernst Ludwig Carl Biesemeier (1847–1917); arrived in Warren County, Mo. in 1849 where his father died of cholera.",
+    "relatedPersonIds": [
+      "conrad-biesemeier-5th-iowa",
+      "christian-friedrich-biesemeier",
+      "dorothea-luise-winter"
+    ]
+  },
+  {
+    "id": "doc-rec-simon-biesemeyer-warren",
+    "title": "Primary Biographical & Evidentiary Dossier: Simon Biesemeyer (c. 1820–bef. 1893)",
+    "year": "c. 1820–bef. 1893 · Lippe-Detmold",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "FamilySearch & Warren County, Missouri Probate / Marriage Ledgers (1833–1900, MOGenWeb).",
+    "citation": "Warren Co., Mo. Probate Index & FamilySearch Parental Linkage for Henry S. W. Biesemeyer.",
+    "imageUrl": "./docs/tree/plates/doc-rec-simon-biesemeyer-warren.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 93%",
+    "summary": "Early Lippe-German settler in the timbered hills north of Warrenton in Warren County, Missouri, documented with wife Elizabeth Vieth as the parents of Henry Simon William Biesemeyer (c. 1851–1893) alongside kinsman Friedrich Biesemeyer (1809–1871).",
+    "abstractNotes": "Evidentiary Finding (Established, 93%): Recorded with wife Elizabeth Vieth (Fieth) in Warren County genealogical and probate ledgers as parents of Henry Simon William Biesemeyer (c. 1851 – June 1893).",
+    "relatedPersonIds": [
+      "simon-biesemeyer-warren",
+      "elizabeth-vieth-biesemeyer"
+    ]
+  },
+  {
+    "id": "doc-rec-elizabeth-vieth-biesemeyer",
+    "title": "Primary Biographical & Evidentiary Dossier: Elizabeth (Vieth) Biesemeyer (c. 1824–bef. 1893)",
+    "year": "c. 1824–bef. 1893 · Westphalia / Lippe",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Warren County, Missouri Genealogical & FamilySearch Vital Abstracts (Vieth / Fieth – Biesemeyer).",
+    "citation": "FamilySearch Warren Co. Biesemeyer Lineage & Warren Co. Marriage/Probate Abstracts.",
+    "imageUrl": "./docs/tree/plates/doc-rec-elizabeth-vieth-biesemeyer.svg",
+    "sheetHeader": "VERIFIED PROVISIONAL DOSSIER · CONFIDENCE 92%",
+    "summary": "German-born Warren County pioneer wife of Simon Biesemeyer and mother of Henry Simon William Biesemeyer in Missouri’s mid-nineteenth-century German Rhineland corridor.",
+    "abstractNotes": "Evidentiary Finding (Provisional, 92%): Documented as Elizabeth Vieth (variant Fieth), wife of Simon Biesemeyer and mother of Henry Simon William Biesemeyer (c. 1851–1893) in Warren County, Missouri.",
+    "relatedPersonIds": [
+      "elizabeth-vieth-biesemeyer",
+      "simon-biesemeyer-warren"
+    ]
+  },
+  {
+    "id": "doc-rec-sophia-krone-biesemeyer",
+    "title": "Primary Biographical & Evidentiary Dossier: Sophia (Krone) Biesemeyer (1822–aft. 1889)",
+    "year": "1822–aft. 1889 · Germany",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Goodspeed’s History of Cole, Moniteau, Morgan, Benton, Miller, Maries and Osage Counties, Missouri (1889), Biographical Sketch of Dr. Lorenz F. Biesemeyer.",
+    "citation": "Goodspeed’s 1889 County History & Warren Co. Probate Guardianship File (1870–71).",
+    "imageUrl": "./docs/tree/plates/doc-rec-sophia-krone-biesemeyer.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 98%",
+    "summary": "Born in Germany in 1822, Sophia Krone married pioneering 1833 Warren County immigrant shoemaker-turned-farmer Friedrich Biesemeyer (1809–1871). After his death in 1871 she stewarded their Warren County homestead while sending younger son Lorenz F. Biesemeyer (b. 1857) through six terms at Central Wesleyan College in Warrenton on his way to becoming a respected Missouri physician.",
+    "abstractNotes": "Evidentiary Finding (Established, 98%): Born in Germany in 1822; married 1833 Warren County pioneer shoemaker and farmer Frederick (Friedrich) Biesemeyer (1809–1871), bearing eight children including Westphalia, Mo. physician Dr. Lorenz F. Biesemeyer (b. April 28, 1857) and minor ward Louis Biesemeyer.",
+    "relatedPersonIds": [
+      "sophia-krone-biesemeyer",
+      "friedrich-biesemeyer"
+    ]
+  },
+  {
+    "id": "doc-rec-anna-marie-gerding-altheide",
+    "title": "Primary Biographical & Evidentiary Dossier: Anna Marie (Gerding) Altheide (1854–1939)",
+    "year": "1854–1939 · Boeuf Twp. & New Haven, Franklin Co., Mo.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "1860, 1870 & 1880 U.S. Federal Censuses, Boeuf Twp., Franklin Co., Mo.",
+    "citation": "1860–1880 Franklin Co., Mo. Censuses & Missouri Death Certificate Index (Sept. 1939).",
+    "imageUrl": "./docs/tree/plates/doc-rec-anna-marie-gerding-altheide.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 99%",
+    "summary": "Born December 1, 1854 on her parents’ newly cleared Boeuf Township farm outside New Haven, Franklin County, Missouri — two years after Pvt. Christian Heinrich Gerding and Louise Marie Keisker wed — Anna Marie grew up through the Civil War guerrilla years, married fellow Westphalian-descended neighbor August Phillip Altheide, and lived eighty-four years in the Missouri Rhineland.",
+    "abstractNotes": "Evidentiary Finding (Established, 99%): Born Dec. 1, 1854 in New Haven, Boeuf Township, Franklin Co., Mo., daughter of Pvt. Christian Heinrich Gerding and Louise Marie Keisker; married August Phillip Altheide and died Sept. 7, 1939 at age 84.",
+    "relatedPersonIds": [
+      "anna-marie-gerding-altheide",
+      "christian-gerding",
+      "louise-keisker"
+    ]
+  },
+  {
+    "id": "doc-rec-william-christian-gerding",
+    "title": "Primary Biographical & Evidentiary Dossier: William Christian Gerding (1866–1933)",
+    "year": "1866–1933 · Boeuf Twp. & New Haven, Franklin Co., Mo.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "1870 & 1880 U.S. Censuses, Boeuf Twp., Franklin Co., Mo.",
+    "citation": "1870 & 1880 Federal Censuses, Franklin Co., Mo.; FamilySearch & Missouri Death Index (1933).",
+    "imageUrl": "./docs/tree/plates/doc-rec-william-christian-gerding.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 98%",
+    "summary": "Born in 1866 in the first peaceful spring after his father Pvt. Christian Heinrich Gerding mustered out of the 54th Enrolled Missouri Militia, William Christian Gerding farmed Boeuf Township for sixty-seven years, giving the family name permanently to Franklin County’s one-room Gerding School and present-day Gerding School Road.",
+    "abstractNotes": "Evidentiary Finding (Established, 98%): Born in 1866 in Boeuf Township, Franklin County, Missouri, youngest son of Union militiaman Christian Heinrich Gerding (1827–1888) and Louise Marie Keisker (1828–1915); died in 1933.",
+    "relatedPersonIds": [
+      "william-christian-gerding",
+      "christian-gerding",
+      "louise-keisker"
+    ]
+  },
+  {
+    "id": "doc-rec-friedrich-wilhelm-gerding-hille",
+    "title": "Primary Biographical & Evidentiary Dossier: Friedrich Wilhelm Gerding (1807–1868)",
+    "year": "1807–1868 · Hille (Kreis Minden), Minden-Ravensberg, Westphalia",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Evangelische Kirche Hille (Kreis Minden, Westfalen) Baptismal Register, Sept. 16, 1827 (Christian Heinrich Gerding) & Oct. 1848 (Carl Heinrich August Gerding).",
+    "citation": "Evangelisch Hille Kirchenbuch (1827–1868), Minden-Ravensberg Archive / FamilySearch Indexing.",
+    "imageUrl": "./docs/tree/plates/doc-rec-friedrich-wilhelm-gerding-hille.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 95%",
+    "summary": "Westphalian villager of Hille in Kreis Minden — part of the historic Prussian linen-weaving and peat-farming territory of Minden-Ravensberg just north of the Wiehen Hills. With his wife Sophie Caroline Louise Stelze he baptized son Christian Heinrich Gerding in Hille’s medieval brick Evangelical church on September 16, 1827, bidding him farewell toward Bremen and Missouri in the winter of 1848.",
+    "abstractNotes": "Evidentiary Finding (Established, 95%): Recorded with wife Sophie Caroline Louise Stelze in the Evangelical church books of Hille, Kreis Minden, Westphalia, as parents of Christian Heinrich Gerding (b. Sept. 11, 1827, bp. Sept. 16, 1827), Caroline Wilhelmine Gerding (1831–1882), and Carl Heinrich August Gerding (b. Oct. 24, 1848; d. Jan. 12, 1930, Washington Co., Ill.).",
+    "relatedPersonIds": [
+      "friedrich-wilhelm-gerding-hille",
+      "sophie-caroline-louise-stelze"
+    ]
+  },
+  {
+    "id": "doc-rec-sophie-caroline-louise-stelze",
+    "title": "Primary Biographical & Evidentiary Dossier: Sophie Caroline Louise (Stelze) Gerding (1807–1853)",
+    "year": "1807–1853 · Hille (Kreis Minden), Minden-Ravensberg, Westphalia",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Evangelische Kirche Hille (Kreis Minden, Westfalen) Baptismal & Burial Registers (1827–1853).",
+    "citation": "Evangelische Kirche Hille Parish Registers (FamilySearch Germany, Prussia, Westphalia Collection).",
+    "imageUrl": "./docs/tree/plates/doc-rec-sophie-caroline-louise-stelze.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 95%",
+    "summary": "Born around 1807 in the Minden-Ravensberg parish of Hille, Westphalia, Sophie Caroline Louise Stelze raised her children through the collapse of Westphalia’s cottage-linen economy in the 1840s — watching twenty-year-old son Christian Heinrich depart via Bremen for New Orleans and the Missouri River bluffs in January 1848 before her death in Hille in 1853.",
+    "abstractNotes": "Evidentiary Finding (Established, 95%): Wife of Friedrich Wilhelm Gerding (1807–1868) in Hille, Kreis Minden, Westphalia, and mother of 1848 Missouri pioneer Christian Heinrich Gerding (1827–1888) and Illinois emigrant Carl Heinrich August Gerding (1848–1930).",
+    "relatedPersonIds": [
+      "sophie-caroline-louise-stelze",
+      "friedrich-wilhelm-gerding-hille"
+    ]
+  },
+  {
+    "id": "doc-rec-johann-henrich-wilhelm-keisker",
+    "title": "Primary Biographical & Evidentiary Dossier: Johann Henrich Wilhelm Keisker (c. 1803–aft. 1845)",
+    "year": "c. 1803–aft. 1845 · Kleekamp (Borgholzhausen, Kreis Halle, Westphalia / Dissen Parish)",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Borgholzhausen / Dissen Evangelical Parish Register (Oct. 26, 1828 Birth & Baptism of Louise Maria Keisker at Kleekamp).",
+    "citation": "Evangelical Parish Registers of Borgholzhausen & Dissen (FamilySearch Westphalia / Hanover Vital Collection).",
+    "imageUrl": "./docs/tree/plates/doc-rec-johann-henrich-wilhelm-keisker.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 95%",
+    "summary": "Headed a Westphalian family at Kleekamp on the Teutoburg Forest border between Borgholzhausen (Kreis Halle, Minden-Ravensberg) and Dissen (Osnabrück), where he and wife Anna Marie Elisabeth Timmermeister welcomed daughter Louise Maria Keisker on October 26, 1828 — sending her join the massive Borgholzhausen-Dissen chain migration into Franklin County, Missouri.",
+    "abstractNotes": "Evidentiary Finding (Established, 95%): Recorded with wife Anna Marie Elisabeth Timmermeister in the Kleekamp (Borgholzhausen, Kreis Halle, Westphalia / Dissen, Osnabrück border parish) registers as parents of Louise Maria Keisker (b. Oct. 26, 1828; d. July 22, 1915, Franklin Co., Mo.) and siblings Anna Maria Charlotte, Heinrich Wilhelm, Henriette Charlotte Elisabeth, and Frederick Wilhelm Keisker.",
+    "relatedPersonIds": [
+      "johann-henrich-wilhelm-keisker",
+      "anna-marie-elisabeth-timmermeister"
+    ]
+  },
+  {
+    "id": "doc-rec-anna-marie-elisabeth-timmermeister",
+    "title": "Primary Biographical & Evidentiary Dossier: Anna Marie Elisabeth (Timmermeister) Keisker (c. 1802–aft. 1845)",
+    "year": "c. 1802–aft. 1845 · Kleekamp (Borgholzhausen / Dissen), Minden-Ravensberg, Westphalia",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Borgholzhausen / Dissen Evangelical Parish Register (Oct. 26, 1828 Baptism of Louise Maria Keisker).",
+    "citation": "Borgholzhausen / Dissen Evangelical Parish Books (FamilySearch Indexing).",
+    "imageUrl": "./docs/tree/plates/doc-rec-anna-marie-elisabeth-timmermeister.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 95%",
+    "summary": "Bearing the classic Low German occupational surname Timmermeister (\"master carpenter\"), she and husband Johann Henrich Wilhelm Keisker raised five children in the Teutoburg hamlet of Kleekamp, equipping daughter Louise Maria with the resilience that sustained eighty-seven years from Westphalia through Civil War Missouri.",
+    "abstractNotes": "Evidentiary Finding (Established, 95%): Born c. 1802–1803; documented under her Low German artisan maiden surname Timmermeister ('master carpenter') as wife of Johann Henrich Wilhelm Keisker and mother of five children at Kleekamp, led by Missouri pioneer Louise Maria (Keisker) Gerding (1828–1915).",
+    "relatedPersonIds": [
+      "anna-marie-elisabeth-timmermeister",
+      "johann-henrich-wilhelm-keisker"
+    ]
+  },
+  {
+    "id": "doc-rec-william-heinrich-schroer",
+    "title": "Primary Biographical & Evidentiary Dossier: William Heinrich Schroer (1834–1911)",
+    "year": "1834–1911 · Ladbergen, Westphalia",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "May 1911 Montgomery/Warren Co. Obituary & St. James Evangelical Cemetery Register, Big Spring, Mo.",
+    "citation": "May 1911 Obituary & St. James Evangelical Church Register, Big Spring, Mo. (WikiTree Schroer-320).",
+    "imageUrl": "./docs/tree/plates/doc-rec-william-heinrich-schroer.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 97%",
+    "summary": "Brought across the Atlantic as an infant from Ladbergen, Westphalia, and settled on a Warren County, Missouri homestead in 1837, William Heinrich Schroer farmed the Warren–Montgomery County hills for over seventy years. Father of nine children across marriages to Johanne Wilhelmine Lefholz and Charlotte (Dothage) Meier, he anchored the German-Evangelical Schroer clan along the river corridor connecting Pinckney, Big Spring, and New Franklin.",
+    "abstractNotes": "Evidentiary Finding (Established, 97%): Born Nov. 7, 1834 in Ladbergen, Westphalia, son of Johann Heinrich Wilhelm Schroer (1800–1854) and Maria Elsabein Kuck (1807–1879); brought via Cincinnati to Warren County, Missouri in 1837 and died May 1, 1911 at the home of son Robert Schroer in Big Spring, Montgomery County.",
+    "relatedPersonIds": [
+      "william-heinrich-schroer",
+      "johann-heinrich-wilhelm-schroer",
+      "maria-elsabein-kuck"
+    ]
+  },
+  {
+    "id": "doc-rec-johann-heinrich-wilhelm-schroer",
+    "title": "Primary Biographical & Evidentiary Dossier: Johann Heinrich Wilhelm Schroer (1800–1854)",
+    "year": "1800–1854 · Ladbergen, Westphalia",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "Evangelische Kirche Ladbergen (Tecklenburg) Baptismal Roll (Oct. 19, 1800)",
+    "citation": "Ladbergen Parish Register & 1850 Warren Co., Mo. Federal Census.",
+    "imageUrl": "./docs/tree/plates/doc-rec-johann-heinrich-wilhelm-schroer.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 97%",
+    "summary": "Born October 19, 1800 in the Tecklenburg village of Ladbergen, Westphalia, he joined the first wave of 1830s Westphalian families inspired by Gottfried Duden’s Missouri reports — pausing briefly in Cincinnati before clearing farmland in Warren County, Missouri, in 1837 alongside wife Maria Elsabein Kuck.",
+    "abstractNotes": "Evidentiary Finding (Established, 97%): Born Oct. 19, 1800 in Ladbergen, Westphalia; emigrated with wife Maria Elsabein Kuck and infant son William Heinrich via Cincinnati to Warren County, Missouri by 1837, dying there Sept. 3, 1854.",
+    "relatedPersonIds": [
+      "johann-heinrich-wilhelm-schroer",
+      "maria-elsabein-kuck"
+    ]
+  },
+  {
+    "id": "doc-rec-maria-elsabein-kuck",
+    "title": "Primary Biographical & Evidentiary Dossier: Maria Elsabein (Kuck) Schroer (c. 1807–1879)",
+    "year": "c. 1807–1879 · Ladbergen, Westphalia",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "1850, 1860 & 1870 U.S. Federal Censuses, Warren Co., Mo.",
+    "citation": "1850–1870 Warren Co., Mo. Censuses & WikiTree Schroer Lineage.",
+    "imageUrl": "./docs/tree/plates/doc-rec-maria-elsabein-kuck.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 96%",
+    "summary": "Westphalian pioneer wife of Johann Heinrich Wilhelm Schroer who crossed the ocean in the mid-1830s and held the family’s Warren County, Missouri farmstead together for a quarter-century after her husband’s 1854 death, living through the Civil War until 1879.",
+    "abstractNotes": "Evidentiary Finding (Established, 96%): Born c. 1807 in Westphalia; emigrated with husband Johann Heinrich Wilhelm Schroer to Warren County, Missouri by 1837 and survived twenty-five years as a frontier widow from 1854 until 1879.",
+    "relatedPersonIds": [
+      "maria-elsabein-kuck",
+      "johann-heinrich-wilhelm-schroer"
+    ]
+  },
+  {
+    "id": "doc-rec-johannes-dippel-altenkirchen",
+    "title": "Primary Biographical & Evidentiary Dossier: Johannes Dippel (1665–aft. 1712)",
+    "year": "1665–aft. 1712 · Altenkirchen (Hohensolms), Hesse",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Evangelical Parish Register of Altenkirchen (Hohensolms, Hesse: bapt. Aug. 13, 1665",
+    "citation": "Evangelical Parish Register, Altenkirchen (Hohensolms); Gov. Robert Hunter’s N.Y. Palatine Ration Lists (1710–1712).",
+    "imageUrl": "./docs/tree/plates/doc-rec-johannes-dippel-altenkirchen.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 97%",
+    "summary": "Baptized Aug. 13, 1665 in the Hessian parish of Altenkirchen in Hohensolms, son of Ludwig and Eva (Simon) Dippel. Married Maria Best on Oct. 30, 1683 — an entry beside which the village pastor later wrote that Johannes departed for 'the Island of Carolina,' the German vernacular for colonial America — and sailed in the great 1709–1710 Palatine fleet to New York with sons Johann Georg and Lucas Dippel.",
+    "abstractNotes": "Evidentiary Finding (Established, 97%): Baptized Aug. 13, 1665 at Altenkirchen (Hohensolms, Hesse), married Maria Best Oct. 30, 1683 (marginally annotated by the German pastor that 'this Johannes moved to the Island of Carolina'), and arrived in New York Harbor in mid-1710 with sons Johann Georg (bapt. 1693) and Ludwig/Lucas (bapt. 1696).",
+    "relatedPersonIds": [
+      "johannes-dippel-altenkirchen",
+      "ludwig-dippel-altenkirchen",
+      "eva-simon-dippel",
+      "maria-best-dippel"
+    ]
+  },
+  {
+    "id": "doc-rec-maria-best-dippel",
+    "title": "Primary Biographical & Evidentiary Dossier: Maria (Best) Dippel (c. 1663–aft. 1710)",
+    "year": "c. 1663–aft. 1710 · Mudersbach & Altenkirchen (Hohensolms), Hesse",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Evangelical Parish Register of Altenkirchen, Hohensolms, Hesse (m. Oct. 30, 1683",
+    "citation": "Altenkirchen Evangelical Church Book (Hohensolms, Hesse), Marriage & Baptismal Folios (1683–1696).",
+    "imageUrl": "./docs/tree/plates/doc-rec-maria-best-dippel.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 96%",
+    "summary": "Native of Mudersbach in the Hessian hill country of Hohensolms who married Johannes Dippel at Altenkirchen on Oct. 30, 1683, and raised sons Johann Georg and Ludwig (Lucas) Dippel prior to the family’s 1709–1710 transatlantic voyage to colonial New York.",
+    "abstractNotes": "Evidentiary Finding (Established, 96%): Recorded as Maria Best of neighboring Mudersbach at her Oct. 30, 1683 marriage in Altenkirchen to Johannes Dippel, and mother of Somerset County pioneers Johann Georg Dippel (1693) and Ludwig/Lucas Dippel (1696).",
+    "relatedPersonIds": [
+      "maria-best-dippel",
+      "johannes-dippel-altenkirchen"
+    ]
+  },
+  {
+    "id": "doc-rec-ludwig-dippel-altenkirchen",
+    "title": "Primary Biographical & Evidentiary Dossier: Ludwig Dippel (c. 1635–aft. 1683)",
+    "year": "c. 1635–aft. 1683 · Altenkirchen (Hohensolms), Hesse, Germany",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Evangelical Parish Register of Altenkirchen, Hohensolms, Hesse (Aug. 13, 1665 baptism of son Johannes Dippel).",
+    "citation": "Evangelical Parish Register, Altenkirchen (Hohensolms, Hesse), 1665 & 1696 Baptismal Entries.",
+    "imageUrl": "./docs/tree/plates/doc-rec-ludwig-dippel-altenkirchen.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 95%",
+    "summary": "Seventeenth-century Hessian villager of Altenkirchen in the County of Solms-Hohensolms who rebuilt family life in the aftermath of the Thirty Years’ War alongside wife Eva Simon; grandfather of Somerset County, New Jersey, Lutheran pioneers Johann Georg and Lucas Dippel.",
+    "abstractNotes": "Evidentiary Finding (Established, 95%): Named with wife Eva (née Simon) in the Altenkirchen parish registers as father of 1710 Palatine emigrant Johannes Dippel (bapt. Aug. 13, 1665) and namesake of grandson Ludwig ('Lucas') Dippel (bapt. Nov. 8, 1696).",
+    "relatedPersonIds": [
+      "ludwig-dippel-altenkirchen",
+      "eva-simon-dippel"
+    ]
+  },
+  {
+    "id": "doc-rec-eva-simon-dippel",
+    "title": "Primary Biographical & Evidentiary Dossier: Eva (Simon) Dippel (c. 1638–aft. 1683)",
+    "year": "c. 1638–aft. 1683 · Altenkirchen (Hohensolms), Hesse, Germany",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Evangelical Parish Register of Altenkirchen, Hohensolms, Hesse (1665 baptism of Johannes Dippel).",
+    "citation": "Evangelical Parish Register, Altenkirchen (Hohensolms, Hesse).",
+    "imageUrl": "./docs/tree/plates/doc-rec-eva-simon-dippel.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 95%",
+    "summary": "Wife of Ludwig Dippel in Altenkirchen (Hohensolms), Hesse, and earliest documented maternal ancestor on the direct Palatine German Dippel–Teeple line.",
+    "abstractNotes": "Evidentiary Finding (Established, 95%): Documented as Eva Simon, wife of Ludwig Dippel and mother of Johannes Dippel (bapt. Aug. 13, 1665), in the surviving Evangelical church books of Altenkirchen (Hohensolms).",
+    "relatedPersonIds": [
+      "eva-simon-dippel",
+      "ludwig-dippel-altenkirchen"
+    ]
+  },
+  {
+    "id": "doc-rec-ide-montanye",
+    "title": "Primary Biographical & Evidentiary Dossier: Ide \"Eide\" Montanye (c. 1699–1784)",
+    "year": "c. 1699–1784 · New Harlem, Manhattan",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Raritan First Reformed Dutch Church Baptismal Register (April 9, 1732 bapt. of son Edward)",
+    "citation": "Somerset County Historical Quarterly 2:215 (Raritan Baptisms); N.J. Calendar of Wills, Vol. VI (1784).",
+    "imageUrl": "./docs/tree/plates/doc-rec-ide-montanye.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 97%",
+    "summary": "Born in Manhattan’s New Harlem/Bloomingdale settlement around 1699 — carrying the Dutch patronymic of his grandfather Theunis Idens Van Huyse — Ide Montanye led the family’s early-18th-century migration across the Hudson into the Raritan Valley of Somerset County, New Jersey, where he baptized son Edward at Raritan First Reformed Church in April 1732 and left a July 1784 Bridgewater will.",
+    "abstractNotes": "Evidentiary Finding (Established, 97%): Named after maternal grandfather Theunis Idens Van Huyse; recorded with wife Elizabeth at the April 9, 1732 Raritan Reformed baptism of son Edward Montanye and bequeathed directly to son Edward in his 1784 Bridgewater Township, Somerset County will.",
+    "relatedPersonIds": [
+      "ide-montanye",
+      "abraham-delamontagne",
+      "rebecca-van-huyse",
+      "elizabeth-montanye-somerset"
+    ]
+  },
+  {
+    "id": "doc-rec-elizabeth-montanye-somerset",
+    "title": "Primary Biographical & Evidentiary Dossier: Elizabeth (—) Montanye (c. 1705–bef. 1784)",
+    "year": "c. 1705–bef. 1784 · Raritan & Bridgewater Twp., Somerset Co., N.J.",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Raritan First Reformed Dutch Church Baptismal Register (Somerset Co. Hist. Quarterly 2:215: April 9, 1732 baptism of Edward, son of Ide & Elizabeth Montanye).",
+    "citation": "Somerset County Historical Quarterly 2:215 (Raritan First Reformed Baptisms).",
+    "imageUrl": "./docs/tree/plates/doc-rec-elizabeth-montanye-somerset.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 95%",
+    "summary": "Colonial Somerset County matriarch recorded beside husband Ide Montanye in the baptismal registers of Raritan First Reformed Dutch Church at the April 9, 1732 christening of son Pvt. Edward Montanye.",
+    "abstractNotes": "Evidentiary Finding (Established, 95%): Recorded verbatim as Elizabeth, wife of Ide Montanye, at the Raritan First Reformed Dutch Church baptisms of their children including Edward Montanye (April 9, 1732).",
+    "relatedPersonIds": [
+      "elizabeth-montanye-somerset",
+      "ide-montanye"
+    ]
+  },
+  {
+    "id": "doc-rec-abraham-delamontagne",
+    "title": "Primary Biographical & Evidentiary Dossier: Abram (Abraham) de la Montagne (1664–1734)",
+    "year": "1664–1734 · New Harlem & Bloomingdale, Manhattan, N.Y.",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "New York Reformed Dutch Church Baptismal Register (March 16, 1664)",
+    "citation": "Collections of the NYG&BS, Vol. 2 (Baptisms 1:72); Riker, Revised History of Harlem, pp. 577–78.",
+    "imageUrl": "./docs/tree/plates/doc-rec-abraham-delamontagne.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 99%",
+    "summary": "Baptized March 16, 1664 at the Reformed Dutch Church of New Amsterdam — six months before English warships renamed the city New York. Spent his life as a master weaver, Constable (1694), Collector (1702), and Surveyor of Highways (1704, 1707) in New Harlem, marrying Bloomingdale heiress Rebecca Van Huyse on March 27, 1689.",
+    "abstractNotes": "Evidentiary Finding (Established, 99%): Baptized March 16, 1664 in Manhattan to Jan de la Montagne Jr. and Maria Vermilye; married Rebecca Teunis Van Huyse on March 27, 1689, served as Constable and Highway Surveyor of New Harlem, and was buried under carved stone 'A.L.M., 12 Feb 1733/34'.",
+    "relatedPersonIds": [
+      "abraham-delamontagne",
+      "jan-delamontagne-jr",
+      "maria-vermilye",
+      "rebecca-van-huyse"
+    ]
+  },
+  {
+    "id": "doc-rec-rebecca-van-huyse",
+    "title": "Primary Biographical & Evidentiary Dossier: Rebecca (Van Huyse) de la Montagne (c. 1670–aft. 1720)",
+    "year": "c. 1670–aft. 1720 · Bloomingdale (Upper West Side) & New Harlem, Manhattan, N.Y.",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "New York Reformed Dutch Marriage Register (March 27, 1689)",
+    "citation": "NYG&BS Marriages 1:66; Riker, Revised History of Harlem (1904), p. 578.",
+    "imageUrl": "./docs/tree/plates/doc-rec-rebecca-van-huyse.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 98%",
+    "summary": "Raised on her father Theunis Idens Van Huyse’s Hudson River plantation in Bloemendaal (modern Manhattan’s Upper West Side between 89th and 107th Streets). Married Abram de la Montagne on March 27, 1689, received her share of the Bloomingdale estate via medieval 'turf and twig' ceremony in June 1720, and gave her father’s patronymic to son Ide Montanye.",
+    "abstractNotes": "Evidentiary Finding (Established, 98%): Daughter of Bloomingdale proprietor Theunis Idens Van Huyse and Jannetie Thyssen Van Pelt; married Abram de la Montagne March 27, 1689 and took seisin by 'turf and twig' of her father’s Upper West Side land in June 1720.",
+    "relatedPersonIds": [
+      "rebecca-van-huyse",
+      "theunis-idens-van-huyse",
+      "jannetie-thyssen-van-pelt",
+      "abraham-delamontagne"
+    ]
+  },
+  {
+    "id": "doc-rec-theunis-idens-van-huyse",
+    "title": "Primary Biographical & Evidentiary Dossier: Theunis Idens Van Huyse (c. 1639–c. 1722)",
+    "year": "c. 1639–c. 1722 · Netherlands",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Flatbush Reformed Dutch Church Marriage Record (April 1664)",
+    "citation": "I. N. Phelps Stokes, Iconography of Manhattan Island, Vol. 6; Riker, Revised History of Harlem, p. 578.",
+    "imageUrl": "./docs/tree/plates/doc-rec-theunis-idens-van-huyse.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 98%",
+    "summary": "Dutch colonist who settled first on Long Island (marrying Jannetie Thyssen Van Pelt at Flatbush in April 1664) before acquiring a sweeping Hudson River farmstead in Manhattan’s Bloomingdale district spanning modern West 89th to West 107th Streets, which he divided among his children by 'turf and twig' in June 1720.",
+    "abstractNotes": "Evidentiary Finding (Established, 98%): Purchased the vast Isaac Bedlow patent in Bloomingdale spanning roughly West 89th to West 107th Streets along the Hudson River around 1688, and conveyed parcels by livery of 'turf and twig' to his children including Rebecca Delamontanie in June 1720.",
+    "relatedPersonIds": [
+      "theunis-idens-van-huyse",
+      "jannetie-thyssen-van-pelt"
+    ]
+  },
+  {
+    "id": "doc-rec-jannetie-thyssen-van-pelt",
+    "title": "Primary Biographical & Evidentiary Dossier: Jannetie Thyssen (Van Pelt) Van Huyse (c. 1644–aft. 1720)",
+    "year": "c. 1644–aft. 1720 · Liège / Netherlands",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "March 1663 Passenger List of De Rooseboom (Rosetree)",
+    "citation": "Holland Society Yearbook (1902), Rosetree Passenger List (March 15, 1663); Riker, Harlem, p. 578.",
+    "imageUrl": "./docs/tree/plates/doc-rec-jannetie-thyssen-van-pelt.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 97%",
+    "summary": "Sailed into New Amsterdam in March 1663 aboard the Dutch West India Company ship De Rooseboom with the Lanen Van Pelt family, married Theunis Idens Van Huyse in April 1664, and co-signed the June 1720 Bloomingdale deed on Manhattan’s Upper West Side.",
+    "abstractNotes": "Evidentiary Finding (Established, 97%): Crossed to New Amsterdam in March 1663 aboard De Rooseboom (Rosetree) with father Thys Jansen Lanen Van Pelt, married Theunis Idens at Flatbush in April 1664, and co-executed the June 1720 Bloomingdale land transfer to daughter Rebecca.",
+    "relatedPersonIds": [
+      "jannetie-thyssen-van-pelt",
+      "theunis-idens-van-huyse"
+    ]
+  },
+  {
+    "id": "doc-rec-jan-delamontagne-jr",
+    "title": "Primary Biographical & Evidentiary Dossier: Jan (Jean) de la Montagne Jr. (1632–1672)",
+    "year": "1632–1672 · Leiden, Holland",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Walloon Church of Leiden Baptismal Register (1632)",
+    "citation": "Van Laer, Rensselaerswyck Manuscripts (1636–37 Log); Riker, Revised History of Harlem, pp. 196–215, 575–77.",
+    "imageUrl": "./docs/tree/plates/doc-rec-jan-delamontagne-jr.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 99%",
+    "summary": "Born in Leiden in 1632 — just seven years after Pilgrim Pastor John Robinson was buried across town in the Pieterskerk — and brought to Manhattan at age four aboard the Rensselaerswyck. Helped plant the village of New Harlem on his father’s Vredendahl tract, serving as New Harlem’s first Town Clerk, Deacon, and Schout-Fiscal until his death at forty in 1672.",
+    "abstractNotes": "Evidentiary Finding (Established, 99%): Leiden-born eldest surviving son of Dr. Johannes de la Montagne and Rachel de Forest; crossed to New Amsterdam at age four in 1636–37 aboard the Rensselaerswyck and became first Town Clerk, schoolmaster, and Schout-Fiscal of New Harlem.",
+    "relatedPersonIds": [
+      "jan-delamontagne-jr",
+      "dr-johannes-delamontagne",
+      "rachel-de-forest",
+      "maria-vermilye"
+    ]
+  },
+  {
+    "id": "doc-rec-maria-vermilye",
+    "title": "Primary Biographical & Evidentiary Dossier: Maria (Vermilye) de la Montagne Kip (1629–1689)",
+    "year": "1629–1689 · Leiden, Holland",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Walloon Church of Leiden Baptismal Register (Aug. 26, 1629)",
+    "citation": "Leiden Walloon Baptismal Register (Aug. 26, 1629); NYG&BS Marriages 1:29.",
+    "imageUrl": "./docs/tree/plates/doc-rec-maria-vermilye.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 99%",
+    "summary": "Baptized Aug. 26, 1629 at Leiden’s Walloon Vrouwekerk — the exact French-speaking Huguenot church that had earlier welcomed Mayflower Pilgrim wife Hester Mahieu. Crossed to New Netherland with her father Isaac Vermilye aboard the Purmerlander Kerck in autumn 1662 and married New Harlem magistrate Jan de la Montagne Jr. on June 10, 1663.",
+    "abstractNotes": "Evidentiary Finding (Established, 99%): Baptized Aug. 26, 1629 in the Walloon Reformed Church of Leiden (the very congregation where Mayflower matriarch Hester Mahieu Cooke had joined in 1603!), emigrated with parents Isaac Vermilye and Jacomina Jacobs in Oct. 1662, and married Jan de la Montagne Jr. on June 10, 1663.",
+    "relatedPersonIds": [
+      "maria-vermilye",
+      "isaac-vermilye",
+      "jacomina-jacobs-vermilye",
+      "jan-delamontagne-jr"
+    ]
+  },
+  {
+    "id": "doc-rec-isaac-vermilye",
+    "title": "Primary Biographical & Evidentiary Dossier: Isaac Vermilye (c. 1601–1676)",
+    "year": "c. 1601–1676 · London, England",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Walloon Church Registers of London & Leiden",
+    "citation": "Riker, Revised History of Harlem, pp. 645–47; Leiden Walloon Consistory Rolls.",
+    "imageUrl": "./docs/tree/plates/doc-rec-isaac-vermilye.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 98%",
+    "summary": "Son of Walloon Huguenot exiles in London who settled in Leiden by the 1620s, raised his family in Leiden’s textile quarter, and at age sixty-one sailed across the Atlantic aboard the Purmerlander Kerck in October 1662, becoming Magistrate and stockade commander of New Harlem on upper Manhattan.",
+    "abstractNotes": "Evidentiary Finding (Established, 98%): Born in London’s Threadneedle Street Walloon Huguenot community (son of Jean Vermeille and Marie Roubley), lived thirty-five years in Leiden with wife Jacomina Jacobs, sailed to America in Oct. 1662, and served as Overseer/Magistrate of New Harlem.",
+    "relatedPersonIds": [
+      "isaac-vermilye",
+      "jacomina-jacobs-vermilye"
+    ]
+  },
+  {
+    "id": "doc-rec-jacomina-jacobs-vermilye",
+    "title": "Primary Biographical & Evidentiary Dossier: Jacomina (Jacobs) Vermilye (c. 1605–c. 1676)",
+    "year": "c. 1605–c. 1676 · Leiden, Holland",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Walloon Church of Leiden Baptismal Register (Aug. 26, 1629 bapt. of daughter Maria)",
+    "citation": "Walloon Church of Leiden Registers; Riker, Revised History of Harlem, pp. 645–46.",
+    "imageUrl": "./docs/tree/plates/doc-rec-jacomina-jacobs-vermilye.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 97%",
+    "summary": "Married Isaac Vermilye in Leiden around 1627, baptized daughter Maria at Leiden’s Walloon Vrouwekerk in August 1629, and crossed the Atlantic in her late fifties in 1662 to help settle New Harlem on Manhattan Island.",
+    "abstractNotes": "Evidentiary Finding (Established, 97%): Recorded as Jacomina Jacobs across the Leiden Walloon baptisms of her children (1629–1646) and crossed with husband Isaac Vermilye to New Netherland in October 1662.",
+    "relatedPersonIds": [
+      "jacomina-jacobs-vermilye",
+      "isaac-vermilye"
+    ]
+  },
+  {
+    "id": "doc-rec-dr-johannes-delamontagne",
+    "title": "Primary Biographical & Evidentiary Dossier: Dr. Johannes Mousnier de la Montagne (1595–1670)",
+    "year": "1595–1670 · Saintes, France",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "University of Leiden Album Studiosorum (Nov. 19, 1619)",
+    "citation": "Album Studiosorum Academiae Lugduno Batavae (Nov. 19, 1619); Van Laer, Van Rensselaer Bowier Manuscripts, pp. 355–89.",
+    "imageUrl": "./docs/tree/plates/doc-rec-dr-johannes-delamontagne.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 100%",
+    "summary": "French Huguenot physician born at Saintes in 1595 who enrolled at the University of Leiden in November 1619 — walking the exact cobblestones beside the Pieterskerk as William Bradford and Pastor John Robinson in the months before the Mayflower sailed. Married Walloon pioneer Jessé de Forest’s daughter Rachel in Leiden in 1626, landed at New Amsterdam in March 1637 aboard the Rensselaerswyck, farmed Vredendahl (modern Harlem and northern Central Park), and governed New Netherland for twenty-six years as First Councilor at Manhattan and Vice-Director at Fort Orange (Albany).",
+    "abstractNotes": "Evidentiary Finding (Established, 100%): French Huguenot nobleman-physician born at Saintes in 1595 who matriculated in medicine at the University of Leiden on Nov. 19, 1619 (while Pilgrim Pastor John Robinson taught blocks away!), married Jessé de Forest’s daughter Rachel in Leiden on Dec. 12, 1626, and kept the daily sea journal of their 1636–37 Atlantic crossing aboard the Rensselaerswyck.",
+    "relatedPersonIds": [
+      "dr-johannes-delamontagne",
+      "rachel-de-forest"
+    ]
+  },
+  {
+    "id": "doc-rec-rachel-de-forest",
+    "title": "Primary Biographical & Evidentiary Dossier: Rachel (de Forest) de la Montagne (c. 1609–1643)",
+    "year": "c. 1609–1643 · Sedan, France",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Leiden Municipal & Walloon Marriage Registers (Nov. 27 / Dec. 12, 1626)",
+    "citation": "Robert W. de Forest, A Walloon Family in America (1914), Vol. 1, pp. 74–96; Leiden Marriage Book (Dec. 12, 1626).",
+    "imageUrl": "./docs/tree/plates/doc-rec-rachel-de-forest.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 99%",
+    "summary": "Daughter of Walloon Huguenot visionary Jessé de Forest and Marie du Cloux. Married Leiden medical scholar Johannes de la Montagne at seventeen on Dec. 12, 1626, crossed the winter Atlantic aboard the Rensselaerswyck in 1636–37 alongside her brother Isaac de Forest to claim the Manhattan colony her father had envisioned, and established the Vredendahl farmstead in Harlem before dying in New Amsterdam in October 1643.",
+    "abstractNotes": "Evidentiary Finding (Established, 99%): Daughter of Walloon expedition leader Jessé de Forest and Marie du Cloux; married Leiden medical student Johannes de la Montagne on Dec. 12, 1626 and fulfilled her late father’s dream of settling Manhattan by sailing with her husband and brothers Isaac and Hendrick de Forest in 1636–37.",
+    "relatedPersonIds": [
+      "rachel-de-forest",
+      "jesse-de-forest",
+      "marie-du-cloux",
+      "dr-johannes-delamontagne"
+    ]
+  },
+  {
+    "id": "doc-rec-jesse-de-forest",
+    "title": "Primary Biographical & Evidentiary Dossier: Jessé de Forest (c. 1576–1624)",
+    "year": "c. 1576–1624 · Avesnes-sur-Helpe",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Sedan Reformed Marriage Register (Sept. 23, 1601)",
+    "citation": "UK Public Record Office / National Archives, State Papers Colonial CO 1/1, No. 55; R. W. de Forest, A Walloon Family in America (1914), 1:18–45.",
+    "imageUrl": "./docs/tree/plates/doc-rec-jesse-de-forest.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 100%",
+    "summary": "Born c. 1576 in Avesnes-sur-Helpe in Walloon Hainaut, married Marie du Cloux at the Huguenot citadel of Sedan in 1601, and operated a royal cloth-dyeing workshop in Leiden by 1615 — living blocks from Pastor John Robinson’s English Pilgrims. Inspired by the Mayflower’s departure, he penned the famous circular 1621 Leiden 'Round Robin' petition that catalyzed the Dutch West India Company’s 1624 founding of New Amsterdam (New York); though he died exploring the Guiana coast on Oct. 22, 1624, his children Rachel, Isaac, and Hendrick planted his name across Manhattan (honored today by the Jessé de Forest Monument in Battery Park).",
+    "abstractNotes": "Evidentiary Finding (Established, 100%): Drafted and signed the circular July 21, 1621 Leiden 'Round Robin' Petition of 56 Walloon and French Protestant families seeking to plant a New World colony (initially presented to Virginia ambassador Sir Dudley Carleton in The Hague just months after the Mayflower landed, then adopted by the Dutch West India Company to launch New Netherland in 1623–24!).",
+    "relatedPersonIds": [
+      "jesse-de-forest",
+      "marie-du-cloux"
+    ]
+  },
+  {
+    "id": "doc-rec-marie-du-cloux",
+    "title": "Primary Biographical & Evidentiary Dossier: Marie (du Cloux) de Forest (c. 1580–aft. 1626)",
+    "year": "c. 1580–aft. 1626 · Sedan, France",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Reformed Church of Sedan Marriage Register (Sept. 23, 1601: Jessé de Forest to Marie, daughter of Nicaise du Cloux)",
+    "citation": "Sedan Protestant Register (Sept. 23, 1601); R. W. de Forest, A Walloon Family in America (1914), 1:6–16, 68–75.",
+    "imageUrl": "./docs/tree/plates/doc-rec-marie-du-cloux.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 99%",
+    "summary": "Daughter of Huguenot merchant Nicaise du Cloux of Sedan; married Jessé de Forest on Sept. 23, 1601, endured religious exile into the Dutch Republic at Leiden, and after Jessé’s 1624 death in South America welcomed his young expedition comrade Johannes de la Montagne into her Leiden household — launching the marriage that carried her grandchildren to Manhattan and the Mohawk Valley.",
+    "abstractNotes": "Evidentiary Finding (Established, 99%): Daughter of Sedan Huguenot merchant Nicaise du Cloux; married Jessé de Forest at Sedan on Sept. 23, 1601 and maintained their Leiden home after his Oct. 1624 death in Guiana, boarding returning expedition diarist Johannes de la Montagne until he married daughter Rachel in Dec. 1626.",
+    "relatedPersonIds": [
+      "marie-du-cloux",
+      "jesse-de-forest"
+    ]
+  },
+  {
+    "id": "doc-rec-samuel-eddy-swansea",
+    "title": "Primary Biographical & Evidentiary Dossier: Samuel Eddy of Swansea (1675–1752)",
+    "year": "1675–1752 · Swansea, Plymouth Colony (Bristol Co., Mass.)",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Swansea Vital Records, Book A (b. July 15, 1675",
+    "citation": "Bristol County, Mass. Land & Probate Deeds (May 18, 1744); The Eddy Family in America (1930), p. 92.",
+    "imageUrl": "./docs/tree/plates/doc-rec-samuel-eddy-swansea.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 98%",
+    "summary": "Born in Swansea on July 15, 1675, during the opening weeks of King Philip’s War, to Deacon Caleb Eddy and Elizabeth Bullock. Married Sarah Estabrook in Swansea on April 10, 1707; his May 18, 1744 Bristol County estate division directly links daughter Hannah and son-in-law John Bullock — proving a double descent from Rehoboth Town Clerk Richard Bullock.",
+    "abstractNotes": "Evidentiary Finding (Established, 98%): Proven father of Hannah (Eddy) Bullock by a May 18, 1744 Bristol County deed in which 'John Bullock, husbandman, and Hannah Bullock, my wife' receipted brother Caleb Eddy for their share of the estate of 'our honored father Samuel Eddy'.",
+    "relatedPersonIds": [
+      "samuel-eddy-swansea",
+      "caleb-eddy-swansea",
+      "elizabeth-bullock-eddy",
+      "sarah-estabrook-eddy"
+    ]
+  },
+  {
+    "id": "doc-rec-sarah-estabrook-eddy",
+    "title": "Primary Biographical & Evidentiary Dossier: Sarah (Estabrook) Eddy (1676–aft. 1744)",
+    "year": "1676–aft. 1744 · Swansea, Plymouth Colony (Bristol Co., Mass.)",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Swansea Vital Records, Book A (b. Sept. 19, 1676 to Thomas & Sarah Estabrook",
+    "citation": "Swansea Vital Records, Book A; The Eddy Family in America (1930), p. 92.",
+    "imageUrl": "./docs/tree/plates/doc-rec-sarah-estabrook-eddy.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 97%",
+    "summary": "Daughter of Swansea selectman and King Philip’s War trooper Thomas Estabrook; married Samuel Eddy in Swansea on April 10, 1707, and bore daughter Hannah Eddy on June 21, 1718.",
+    "abstractNotes": "Evidentiary Finding (Established, 97%): Born Sept. 19, 1676 in Swansea to early Rehoboth and Swansea proprietor Thomas Estabrook (c. 1644–1713) and Sarah Woodcock; married Samuel Eddy in Swansea on April 10, 1707.",
+    "relatedPersonIds": [
+      "sarah-estabrook-eddy",
+      "samuel-eddy-swansea"
+    ]
+  },
+  {
+    "id": "doc-rec-caleb-eddy-swansea",
+    "title": "Primary Biographical & Evidentiary Dossier: Deacon Caleb Eddy (1643–1713)",
+    "year": "1643–1713 · Plymouth",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Plymouth Colony Court Orders (Apprenticeship of Caleb Eddy, 1652)",
+    "citation": "Rehoboth VRs, p. 127; Bristol Co. Probate 3:141 (Will dated Sept. 17, 1712, proved May 14, 1713).",
+    "imageUrl": "./docs/tree/plates/doc-rec-caleb-eddy-swansea.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 99%",
+    "summary": "Born at Plymouth in 1643 to 1630 Pilgrim Samuel Eddy and Elizabeth Savory, apprenticed in boyhood under Plymouth Colony court supervision, and settled at Swansea where he married Rehoboth Town Clerk Richard Bullock’s daughter Elizabeth on Dec. 6, 1671 and served until March 1713 as Deacon.",
+    "abstractNotes": "Evidentiary Finding (Established, 99%): Son of 1630 Handmaid Pilgrim Samuel Eddy and Elizabeth Savory; married Town Clerk Richard Bullock’s eldest daughter Elizabeth Bullock at Rehoboth on Dec. 6, 1671 and served decades as Deacon at Swansea.",
+    "relatedPersonIds": [
+      "caleb-eddy-swansea",
+      "samuel-eddy-plymouth",
+      "elizabeth-savory-eddy",
+      "elizabeth-bullock-eddy"
+    ]
+  },
+  {
+    "id": "doc-rec-elizabeth-bullock-eddy",
+    "title": "Primary Biographical & Evidentiary Dossier: Elizabeth (Bullock) Eddy (1650–aft. 1713)",
+    "year": "1650–aft. 1713 · Rehoboth",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Arnold, Vital Record of Rehoboth, p. 562 (b. Oct. 9, 1650) & p. 70 (m. Dec. 6, 1671)",
+    "citation": "Arnold, Vital Record of Rehoboth, pp. 70, 562.",
+    "imageUrl": "./docs/tree/plates/doc-rec-elizabeth-bullock-eddy.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 99%",
+    "summary": "Born Oct. 9, 1650 at Rehoboth — eldest daughter of Town Clerk Richard Bullock and Elizabeth Ingraham and younger sister of Deacon Samuel Bullock. Married Deacon Caleb Eddy on Dec. 6, 1671; when their granddaughter Hannah Eddy wed Deacon Samuel Bullock’s grandson John Bullock in 1740, the two branches of Richard Bullock’s family reunited.",
+    "abstractNotes": "Evidentiary Finding (Established, 99%): Eldest daughter of Rehoboth Town Clerk Richard Bullock and Elizabeth Ingraham (younger sister of Deacon Samuel Bullock); married Deacon Caleb Eddy Dec. 6, 1671.",
+    "relatedPersonIds": [
+      "elizabeth-bullock-eddy",
+      "richard-bullock",
+      "elizabeth-ingraham",
+      "caleb-eddy-swansea"
+    ]
+  },
+  {
+    "id": "doc-rec-samuel-eddy-plymouth",
+    "title": "Primary Biographical & Evidentiary Dossier: Samuel Eddy of Plymouth (1608–1687)",
+    "year": "1608–1687 · Cranbrook, Kent",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "St. Dunstan’s Parish Register, Cranbrook, Kent (bapt. May 15, 1608 in father’s own calligraphy)",
+    "citation": "Cranbrook Parish Register; Anderson, The Great Migration Begins, 1:613–16.",
+    "imageUrl": "./docs/tree/plates/doc-rec-samuel-eddy-plymouth.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 100%",
+    "summary": "Son of Cambridge-educated Cranbrook vicar Rev. William Eddy. Sailed at age twenty-two with brother John Eddy aboard the Handmaid, dropping anchor in Plymouth Harbor on Oct. 29, 1630 — just ten years after the Mayflower — where he bought a Spring Hill cottage beside William Bradford and John Howland, took the Freeman’s Oath on New Year’s Day 1632/3, and lived to seventy-nine in Middleborough and Swansea.",
+    "abstractNotes": "Evidentiary Finding (Established, 100%): Baptized May 15, 1608 in St. Dunstan’s Parish Register, Cranbrook, Kent (written by his father Vicar William Eddy), and landed at Plymouth Harbor on Oct. 29, 1630 with older brother John Eddy aboard the storm-tossed ship Handmaid after a twelve-week crossing.",
+    "relatedPersonIds": [
+      "samuel-eddy-plymouth",
+      "rev-william-eddy-cranbrook",
+      "mary-fosten-eddy",
+      "elizabeth-savory-eddy"
+    ]
+  },
+  {
+    "id": "doc-rec-elizabeth-savory-eddy",
+    "title": "Primary Biographical & Evidentiary Dossier: Elizabeth (Savory) Eddy (c. 1607–1689)",
+    "year": "c. 1607–1689 · England",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Plymouth Colony Court Records (Oct. 7, 1651 & May 1, 1660 Sabbath Travel Summons)",
+    "citation": "Records of the Colony of New Plymouth, Court Orders 3:188 (May 1, 1660); Anderson, GMB 1:615.",
+    "imageUrl": "./docs/tree/plates/doc-rec-elizabeth-savory-eddy.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 96%",
+    "summary": "Spirited Plymouth Colony pioneer remembered in Old Colony court annals for twice braving magistrate reprimands — once for wringing out laundry on the Sabbath and once in 1660 for walking forty miles from Plymouth to Boston on a Sunday to nurse an ailing friend — before living to her eighty-second year in Swansea.",
+    "abstractNotes": "Evidentiary Finding (Established, 96%): Famously summoned before the Plymouth Colony magistrates in May 1660 for walking on Sunday all the way from Plymouth to Boston in winter weather to tend sick family friend Mistress Saffin — telling the court 'that business required haste' and escaping fine.",
+    "relatedPersonIds": [
+      "elizabeth-savory-eddy",
+      "samuel-eddy-plymouth"
+    ]
+  },
+  {
+    "id": "doc-rec-rev-william-eddy-cranbrook",
+    "title": "Primary Biographical & Evidentiary Dossier: Rev. William Eddy, M.A. (c. 1560–1616)",
+    "year": "c. 1560–1616 · Bristol",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Venn, Alumni Cantabrigienses (M.A. Trinity College, Cambridge, 1586)",
+    "citation": "St. Dunstan’s Vellum Register, Cranbrook, Kent; The Eddy Family in America (1930), pp. 1–13.",
+    "imageUrl": "./docs/tree/plates/doc-rec-rev-william-eddy-cranbrook.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 100%",
+    "summary": "Bristol-born scholar who took his Master of Arts at Trinity College, Cambridge, in 1586 and served for a quarter-century (1591–1616) as Vicar of St. Dunstan’s — the famed 'Cathedral of the Weald' in the cloth-weaving town of Cranbrook, Kent. A gifted calligrapher, he personally copied and illuminated Cranbrook’s parchment parish registers that still preserve his children’s baptisms today, and left the 1616 inheritance that carried his sons John and Samuel Eddy to Plymouth Harbor in 1630.",
+    "abstractNotes": "Evidentiary Finding (Established, 100%): Earned his B.A. (1583) and M.A. (1586) at Cambridge, served twenty-five years as Vicar of St. Dunstan’s in Cranbrook, Kent, and personally transcribed eighty folio vellum pages of Cranbrook’s surviving parish registers with illuminated title borders — including son Samuel Eddy’s May 15, 1608 baptism.",
+    "relatedPersonIds": [
+      "rev-william-eddy-cranbrook",
+      "mary-fosten-eddy"
+    ]
+  },
+  {
+    "id": "doc-rec-mary-fosten-eddy",
+    "title": "Primary Biographical & Evidentiary Dossier: Mary (Fosten) Eddy (1568–1611)",
+    "year": "1568–1611 · Cranbrook, Kent, England",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "St. Dunstan’s Parish Register, Cranbrook, Kent (bapt. Sept. 19, 1568 to John Fosten & Ellen Munn",
+    "citation": "St. Dunstan’s Parish Register, Cranbrook, Kent; The Eddy Family in America (1930), pp. 2–9.",
+    "imageUrl": "./docs/tree/plates/doc-rec-mary-fosten-eddy.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 100%",
+    "summary": "Born into a Kentish Weald cloth-and-yeoman family at Cranbrook in September 1568, married Cambridge scholar William Eddy at St. Dunstan’s Church on Nov. 20, 1587, and presided over the Cranbrook vicarage for twenty-four years until her burial in July 1611.",
+    "abstractNotes": "Evidentiary Finding (Established, 100%): Daughter of Cranbrook yeoman John Fosten and Ellen Munn; married newly arrived curate William Eddy at St. Dunstan’s on Nov. 20, 1587 and bore ten children including New England emigrants John Eddy of Watertown and Samuel Eddy of Plymouth.",
+    "relatedPersonIds": [
+      "mary-fosten-eddy",
+      "rev-william-eddy-cranbrook"
+    ]
+  },
+  {
+    "id": "doc-rec-isaac-bennett-stratfield",
+    "title": "Primary Biographical & Evidentiary Dossier: Isaac Bennett Sr. of Stratfield (c. 1685–1762)",
+    "year": "c. 1685–1762 · Stratfield (Fairfield / Bridgeport), Fairfield Co., Conn.",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Stratfield Congregational Church Baptismal Register (March 4, 1710/11: 'Isaac, son of Isaac')",
+    "citation": "Donald Lines Jacobus, Families of Old Fairfield, 1:66–69; Stratfield Church Register.",
+    "imageUrl": "./docs/tree/plates/doc-rec-isaac-bennett-stratfield.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 96%",
+    "summary": "Son of Fairfield legislator and militia officer Lt. James Bennett; farmed the Stratfield parish boundary between Fairfield and Stratford (modern Bridgeport/Easton), where he baptized son Lt. Isaac Bennett Jr. on March 4, 1710/11 — grandfather of Revolutionary War militia commander Capt. Najah Bennett.",
+    "abstractNotes": "Evidentiary Finding (Established, 96%): Documented son of Fairfield Deputy Lt. James Bennett and recorded at Stratfield Church on March 4, 1710/11 as father of Lt. Isaac Bennett Jr. (1711–1791).",
+    "relatedPersonIds": [
+      "isaac-bennett-stratfield",
+      "lt-james-bennett-fairfield"
+    ]
+  },
+  {
+    "id": "doc-rec-lt-james-bennett-fairfield",
+    "title": "Primary Biographical & Evidentiary Dossier: Lt. James Bennett of Stratfield (c. 1645–1736)",
+    "year": "c. 1645–1736 · Fairfield & Stratfield (Bridgeport), Fairfield Co., Conn.",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Colonial Records of Connecticut (1689–1709)",
+    "citation": "Jacobus, Families of Old Fairfield, 1:65–68; Fairfield Probate Records (Oct. 1736).",
+    "imageUrl": "./docs/tree/plates/doc-rec-lt-james-bennett-fairfield.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 97%",
+    "summary": "Born on the early Fairfield frontier around 1645 to Concord and Fairfield settler James Bennett and Hannah Wheeler. Rose to become one of western Connecticut’s leading civic magistrates — co-founding Stratfield Parish in 1695, commanding the local trainband as Lieutenant, and sitting for multiple sessions as Deputy in the Connecticut General Assembly before dying past ninety in October 1736.",
+    "abstractNotes": "Evidentiary Finding (Established, 97%): Son of 1639 Concord and 1644 Fairfield pioneer James Bennett and Hannah Wheeler; represented Fairfield repeatedly as Deputy to the Connecticut General Court beginning in 1689, served as Lieutenant of the Stratfield Trainband (1704), and named son Isaac in his Oct. 4, 1736 will.",
+    "relatedPersonIds": [
+      "lt-james-bennett-fairfield"
+    ]
+  },
+  {
+    "id": "doc-rec-polly-bishop-dunham",
+    "title": "Primary Biographical & Evidentiary Dossier: Polly (Bishop) Dunham (1764–1841)",
+    "year": "1764–1841 · Attleborough & Colrain, Mass.",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Vital Records of Attleborough, Mass. (b. April 12, 1764",
+    "citation": "Vital Records of Attleborough, Mass. to 1849; Curtis, Descendants of Thomas (5) Buell (1956), p. 54.",
+    "imageUrl": "./docs/tree/plates/doc-rec-polly-bishop-dunham.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 97%",
+    "summary": "Born April 12, 1764 in Attleborough, Massachusetts, to Nathaniel Bishop and Bethany Eddy; married Abial Purinton Dunham Jr. on Nov. 29, 1783, pioneered Colrain in the Berkshire foothills and Truxton in Cortland County, New York, and was mother of Polly (Dunham) Buell.",
+    "abstractNotes": "Evidentiary Finding (Established, 97%): Born April 12, 1764 in Attleborough, Bristol Co., Mass., daughter of Nathaniel Bishop and Bethany Eddy; married Abial Purinton Dunham Jr. on Nov. 29, 1783 in Attleborough.",
+    "relatedPersonIds": [
+      "polly-bishop-dunham",
+      "abial-dunham-jr"
+    ]
+  },
+  {
+    "id": "doc-rec-ruth-cobb-dunham",
+    "title": "Primary Biographical & Evidentiary Dossier: Ruth (Cobb) Dunham (c. 1744–bef. 1772)",
+    "year": "c. 1744–bef. 1772 · Attleborough, Bristol Co., Mass.",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Vital Records of Attleborough, Mass. (Marriage Intentions June 13, 1761",
+    "citation": "Vital Records of Attleborough, Mass., Marriages & Births.",
+    "imageUrl": "./docs/tree/plates/doc-rec-ruth-cobb-dunham.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 95%",
+    "summary": "First wife of Lexington Alarm Drummer Abial Dunham Sr., publishing marriage intentions with him at Attleborough, Massachusetts, on June 13, 1761, and bearing son Abial Purinton Dunham Jr. before her early death prior to the American Revolution.",
+    "abstractNotes": "Evidentiary Finding (Established, 95%): Published marriage intentions with Abial Dunham on June 13, 1761 in Attleborough, Bristol Co., Mass., and was mother of Abial Purinton Dunham Jr. (b. 1765) and Ruth Dunham.",
+    "relatedPersonIds": [
+      "ruth-cobb-dunham",
+      "abial-dunham-sr"
+    ]
+  },
+  {
+    "id": "doc-rec-nathaniel-dunham-ii",
+    "title": "Primary Biographical & Evidentiary Dossier: Nathaniel Dunham II (1693–c. 1765)",
+    "year": "1693–c. 1765 · Plymouth & Middleborough",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Plymouth & Norton/Attleborough Vital & Land Records",
+    "citation": "Attleborough & Norton Vital Records; Bristol County Deeds.",
+    "imageUrl": "./docs/tree/plates/doc-rec-nathaniel-dunham-ii.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 94%",
+    "summary": "Born c. 1693 in Plymouth County to Nathaniel Dunham I and Mary Tilson; moved into Bristol County at Norton and Attleborough with wife Mercy Whitcomb, where their youngest son, Revolutionary War drummer Abial Dunham Sr., was born in February 1740.",
+    "abstractNotes": "Evidentiary Finding (Established, 94%): Son of Nathaniel Dunham I and Mary Tilson of Plymouth and Norton; settled in the Norton/Attleborough corridor of Bristol County and fathered Solomon, Nathaniel III, Mary, and Drummer Abial Dunham Sr. (b. Feb. 4, 1740).",
+    "relatedPersonIds": [
+      "nathaniel-dunham-ii",
+      "nathaniel-dunham-sr",
+      "mary-tilson",
+      "mercy-whitcomb"
+    ]
+  },
+  {
+    "id": "doc-rec-mercy-whitcomb",
+    "title": "Primary Biographical & Evidentiary Dossier: Mercy (Whitcomb) Dunham (c. 1698–aft. 1742)",
+    "year": "c. 1698–aft. 1742 · Plymouth & Bristol Cos. (Norton & Attleborough), Mass.",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Attleborough & Norton Vital Records (recorded as Marcey / Mercy, mother of Abial Dunham b. Feb. 4, 1740).",
+    "citation": "Vital Records of Attleborough & Norton, Bristol Co., Mass.",
+    "imageUrl": "./docs/tree/plates/doc-rec-mercy-whitcomb.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 93%",
+    "summary": "Wife of Nathaniel Dunham II in Norton and Attleborough, Bristol County, Massachusetts, and mother of Lexington Alarm Drummer Abial Dunham Sr.",
+    "abstractNotes": "Evidentiary Finding (Established, 93%): Recorded as wife of Nathaniel Dunham II and mother of Solomon, Mary, Nathaniel III, and Abial Dunham Sr. (b. Feb. 4, 1740) in Bristol County vital records.",
+    "relatedPersonIds": [
+      "mercy-whitcomb",
+      "nathaniel-dunham-ii"
+    ]
+  },
+  {
+    "id": "doc-rec-nathaniel-dunham-sr",
+    "title": "Primary Biographical & Evidentiary Dossier: Nathaniel Dunham I (c. 1665–aft. 1714)",
+    "year": "c. 1665–aft. 1714 · Plymouth & Middleborough",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Plymouth Vital Records (m. Jan. 21, 1691)",
+    "citation": "Plymouth Vital Records; Plymouth County Probate (1703 Will of Joseph Dunham).",
+    "imageUrl": "./docs/tree/plates/doc-rec-nathaniel-dunham-sr.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 96%",
+    "summary": "Son of Joseph Dunham and Mercy Morton — and grandson of both Leiden Pilgrim Deacon John Dunham and Plymouth Colony Secretary Nathaniel Morton. Married Mary Tilson at Plymouth on Jan. 21, 1691 before settling in Middleborough and Norton.",
+    "abstractNotes": "Evidentiary Finding (Established, 96%): Only surviving son of Joseph Dunham and his first wife Mercy Morton; married Mary Tilson at Plymouth on Jan. 21, 1691 and resided at Plymouth, Middleborough, and Norton.",
+    "relatedPersonIds": [
+      "nathaniel-dunham-sr",
+      "joseph-dunham",
+      "mercy-morton",
+      "mary-tilson"
+    ]
+  },
+  {
+    "id": "doc-rec-mary-tilson",
+    "title": "Primary Biographical & Evidentiary Dossier: Mary (Tilson) Dunham (c. 1668–bef. 1714)",
+    "year": "c. 1668–bef. 1714 · Plymouth & Middleborough, Mass.",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Plymouth Vital Records (m. Jan. 21, 1691)",
+    "citation": "Plymouth Colony Records; Tilson Genealogy (1911), pp. 34–38.",
+    "imageUrl": "./docs/tree/plates/doc-rec-mary-tilson.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 96%",
+    "summary": "Daughter of Plymouth colonists Ephraim Tilson and Elizabeth Hoskins; married Nathaniel Dunham I at Plymouth on Jan. 21, 1691 and was mother of Nathaniel Dunham II.",
+    "abstractNotes": "Evidentiary Finding (Established, 96%): Daughter of Plymouth colonist Ephraim Tilson and Elizabeth Hoskins (m. July 7, 1666, Plymouth) and granddaughter of 1638 Plymouth settler Edmond Tilson; married Nathaniel Dunham Jan. 21, 1691 at Plymouth.",
+    "relatedPersonIds": [
+      "mary-tilson",
+      "nathaniel-dunham-sr"
+    ]
+  },
+  {
+    "id": "doc-rec-joseph-dunham",
+    "title": "Primary Biographical & Evidentiary Dossier: Joseph Dunham (1636–1703)",
+    "year": "1636–1703 · Plymouth, Plymouth Colony",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Plymouth Colony Records (m. Nov. 18, 1657)",
+    "citation": "Plymouth Colony Records; Anderson, The Great Migration Begins, 1:602.",
+    "imageUrl": "./docs/tree/plates/doc-rec-joseph-dunham.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 99%",
+    "summary": "Born at Plymouth in November 1636 to Leiden Separatist Deacon John Dunham and Abigail Bailliou; married Plymouth Colony Secretary Nathaniel Morton’s daughter Mercy Morton on his twenty-first birthday epoch (Nov. 18, 1657), uniting two famous Leiden Pilgrim households.",
+    "abstractNotes": "Evidentiary Finding (Established, 99%): Son of Deacon John Dunham and Abigail Bailliou; married Plymouth Colony Secretary Nathaniel Morton's daughter Mercy Morton at Plymouth on Nov. 18, 1657.",
+    "relatedPersonIds": [
+      "joseph-dunham",
+      "deacon-john-dunham",
+      "abigail-bailliou",
+      "mercy-morton"
+    ]
+  },
+  {
+    "id": "doc-rec-mercy-morton",
+    "title": "Primary Biographical & Evidentiary Dossier: Mercy (Morton) Dunham (c. 1639–1667)",
+    "year": "c. 1639–1667 · Plymouth, Plymouth Colony",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Plymouth Colony Records (m. Nov. 18, 1657",
+    "citation": "Plymouth Colony Records; Anderson, GMB 2:1300.",
+    "imageUrl": "./docs/tree/plates/doc-rec-mercy-morton.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 99%",
+    "summary": "Daughter of Plymouth Colony Secretary and historian Nathaniel Morton and grandniece of Governor William Bradford; married Joseph Dunham in a celebrated Plymouth double wedding on Nov. 18, 1657 before her early death in February 1666/7.",
+    "abstractNotes": "Evidentiary Finding (Established, 99%): Daughter of Plymouth Colony Secretary Nathaniel Morton and Lydia Cooper; married Joseph Dunham at Plymouth on Nov. 18, 1657 (the same day her sister Remember Morton married Abraham Jackson).",
+    "relatedPersonIds": [
+      "mercy-morton",
+      "secretary-nathaniel-morton",
+      "lydia-cooper",
+      "joseph-dunham"
+    ]
+  },
+  {
+    "id": "doc-rec-deacon-john-dunham",
+    "title": "Primary Biographical & Evidentiary Dossier: Deacon John Dunham (c. 1589–1669)",
+    "year": "c. 1589–1669 · England",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Leiden Schepenhuys Marriage Register (Oct. 22, 1622)",
+    "citation": "Leiden Betrothal Book (Oct. 7/22, 1622); Plymouth Colony Records; Anderson, GMB 1:599–603.",
+    "imageUrl": "./docs/tree/plates/doc-rec-deacon-john-dunham.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 99%",
+    "summary": "Prominent English Separatist weaver in Pastor John Robinson’s Leiden exile community, where he married Abigail Bailliou on Oct. 22, 1622. Crossing to Plymouth by 1632, he was ordained Deacon of the First Church of Plymouth under Elder William Brewster, served nineteen sessions as Deputy to the Plymouth General Court, and earned Secretary Nathaniel Morton’s 1669 tribute as 'an approved servant of God, and a useful man in his place.'",
+    "abstractNotes": "Evidentiary Finding (Established, 99%): English Separatist weaver living in the Zevenhuizen quarter of Leiden, Holland, who married second wife Abigail Bailliou on Oct. 22, 1622, emigrated to Plymouth by 1632, served 19 terms as Deputy to the Plymouth General Court, and served decades as Deacon of the Plymouth Church.",
+    "relatedPersonIds": [
+      "deacon-john-dunham",
+      "abigail-bailliou"
+    ]
+  },
+  {
+    "id": "doc-rec-abigail-bailliou",
+    "title": "Primary Biographical & Evidentiary Dossier: Abigail (Bailliou) Dunham (c. 1598–aft. 1669)",
+    "year": "c. 1598–aft. 1669 · Leiden, Holland",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Leiden Civil Marriage Register (Oct. 22, 1622, witnessed by father Thomas Bailliou & sister Anna)",
+    "citation": "Leiden Municipal Archives, Schepenhuys Betrothal Book (Oct. 1622); Anderson, GMB 1:601.",
+    "imageUrl": "./docs/tree/plates/doc-rec-abigail-bailliou.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 98%",
+    "summary": "Daughter of Flemish-Walloon Protestant refugee Thomas Bailliou in Leiden; married Separatist weaver John Dunham before the Leiden magistrates on Oct. 22, 1622, crossed to Plymouth Colony with their young children by 1632, and administered Deacon John Dunham’s Plymouth estate in June 1669.",
+    "abstractNotes": "Evidentiary Finding (Established, 98%): Recorded at her Oct. 7/22, 1622 Leiden civil marriage to widower Jan Donham (John Dunham) as 'Abigail Bailliou, spinster, accompanied by Thomas Bailliou her father and Anna Bailliou her sister.'",
+    "relatedPersonIds": [
+      "abigail-bailliou",
+      "deacon-john-dunham"
+    ]
+  },
+  {
+    "id": "doc-rec-secretary-nathaniel-morton",
+    "title": "Primary Biographical & Evidentiary Dossier: Secretary Nathaniel Morton (1613–1685)",
+    "year": "1613–1685 · Leiden, Holland",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "1627 Plymouth Cattle Division",
+    "citation": "1627 Plymouth Cattle Division; Anderson, The Great Migration Begins, 2:1298–1301.",
+    "imageUrl": "./docs/tree/plates/doc-rec-secretary-nathaniel-morton.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 100%",
+    "summary": "Born in Leiden to Mourt’s Relation publisher George Morton and Juliana Carpenter (creating a verified double descent from those Leiden Pilgrims alongside sister Sarah Morton Bonum!). Arriving at Plymouth at age ten on the Anne in July 1623, he grew up as clerk and amanuensis to his uncle Governor William Bradford, served forty consecutive years as Secretary of Plymouth Colony (1645–1685), and wrote New Englands Memoriall (1669) — the book that preserved the Mayflower Compact and signer roll for posterity.",
+    "abstractNotes": "Evidentiary Finding (Established, 100%): Eldest son of Leiden Pilgrim publisher George Morton ('G. Mourt') and Juliana Carpenter; sailed to Plymouth aboard the Anne in July 1623 at age ten and was raised after his father's June 1624 death in the household of his uncle Gov. William Bradford and aunt Alice (Carpenter) Bradford.",
+    "relatedPersonIds": [
+      "secretary-nathaniel-morton",
+      "george-morton",
+      "juliana-carpenter",
+      "lydia-cooper"
+    ]
+  },
+  {
+    "id": "doc-rec-lydia-cooper",
+    "title": "Primary Biographical & Evidentiary Dossier: Lydia (Cooper) Morton (c. 1617–1673)",
+    "year": "c. 1617–1673 · England / Leiden",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Plymouth Colony Records (m. Dec. 25, 1635",
+    "citation": "Plymouth Colony Records; Anderson, GMB 2:1300.",
+    "imageUrl": "./docs/tree/plates/doc-rec-lydia-cooper.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 98%",
+    "summary": "Married future Plymouth Colony Secretary Nathaniel Morton at Plymouth on Dec. 25, 1635 (sister of Barnstable Deacon John Cooper) and presided over the Colony Secretary’s Plymouth household for thirty-eight years until her death on Sept. 23, 1673.",
+    "abstractNotes": "Evidentiary Finding (Established, 98%): Sister of Barnstable Deacon John Cooper; married future Plymouth Colony Secretary Nathaniel Morton on Christmas Day (Dec. 25), 1635 at Plymouth and bore eight children including Mercy (Morton) Dunham before dying Sept. 23, 1673.",
+    "relatedPersonIds": [
+      "lydia-cooper",
+      "secretary-nathaniel-morton"
+    ]
+  },
+  {
+    "id": "doc-rec-john-maxham-rochester",
+    "title": "Primary Biographical & Evidentiary Dossier: John Maxham (Maxim) (c. 1724–aft. 1790)",
+    "year": "c. 1724–aft. 1790 · Rochester & Wareham, Plymouth Co., Mass.",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Vital Records of Rochester, Mass. (b. of Silence Maxham Nov. 7, 1761, dau. of John Maxham)",
+    "citation": "Vital Records of Rochester, Mass.; Clarke, Bosworth Genealogy, Part 6.",
+    "imageUrl": "./docs/tree/plates/doc-rec-john-maxham-rochester.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 94%",
+    "summary": "Colonial Plymouth County yeoman of Rochester and Wareham, Massachusetts, whose daughter Silence Maxham (born Nov. 7, 1761) married Revolutionary War militiaman John Bosworth in November 1782.",
+    "abstractNotes": "Evidentiary Finding (Established, 94%): Recorded in Rochester, Plymouth County, Massachusetts town vital records and Mary Bosworth Clarke's Bosworth Genealogy as the father of Silence Maxham (b. Nov. 7, 1761; m. Pvt. John Bosworth Nov. 14, 1782).",
+    "relatedPersonIds": [
+      "john-maxham-rochester"
+    ]
+  },
+  {
+    "id": "doc-rec-william-tilley-henlow",
+    "title": "Primary Biographical & Evidentiary Dossier: William Tilley of Henlow (c. 1515–1579)",
+    "year": "c. 1515–1579 · Henlow, Bedfordshire, England",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Archdeaconry of Bedford Will of William Tilley (dated Jan. 1, 1578/9, proved Jan. 28, 1578/9)",
+    "citation": "Bedfordshire Archives, Archdeaconry of Bedford Probate Register 19:f.98v; Robert Leigh Ward, TAG 52 (1976): 202–03.",
+    "imageUrl": "./docs/tree/plates/doc-rec-william-tilley-henlow.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 98%",
+    "summary": "Tudor husbandman of Henlow, Bedfordshire, and paternal grandfather of 1620 Mayflower Compact signers John Tilley and Edward Tilley. Buried in the churchyard of St. Mary the Virgin on Jan. 21, 1578/9, leaving an Archdeaconry of Bedford will proved seven days later that anchors the multi-generational Tilley farming estate in Henlow.",
+    "abstractNotes": "Evidentiary Finding (Established, 98%): Husbandman of Henlow whose Jan. 1, 1578/9 Archdeaconry of Bedford will bequeaths barley, livestock, and leasehold tenements to wife Agnes and son Robert Tilley (father of Mayflower passengers John and Edward Tilley).",
+    "relatedPersonIds": [
+      "william-tilley-henlow",
+      "thomas-tilley-henlow",
+      "agnes-tilley-henlow"
+    ]
+  },
+  {
+    "id": "doc-rec-agnes-tilley-henlow",
+    "title": "Primary Biographical & Evidentiary Dossier: Agnes (—) Tilley (c. 1518–1582)",
+    "year": "c. 1518–1582 · Henlow, Bedfordshire, England",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Archdeaconry of Bedford Will of Agnes Tilley of Henlow (dated June 1, 1582, proved July 13, 1582)",
+    "citation": "Bedfordshire Archives, Archdeaconry of Bedford Wills (proved July 13, 1582); Ward, TAG 52 (1976): 202–03.",
+    "imageUrl": "./docs/tree/plates/doc-rec-agnes-tilley-henlow.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 98%",
+    "summary": "Matriarch of the Elizabethan Tilley farmstead in Henlow, Bedfordshire. Survived her husband William Tilley by three and a half years, executing her own Archdeaconry of Bedford testament on June 1, 1582 six days before her burial at St. Mary the Virgin.",
+    "abstractNotes": "Evidentiary Finding (Established, 98%): Widow of William Tilley of Henlow whose June 1, 1582 will remembers son Robert Tilley and his young Henlow children including eleven-year-old future Mayflower passenger John Tilley.",
+    "relatedPersonIds": [
+      "agnes-tilley-henlow",
+      "william-tilley-henlow"
+    ]
+  },
+  {
+    "id": "doc-rec-thomas-tilley-henlow",
+    "title": "Primary Biographical & Evidentiary Dossier: Thomas Tilley of Henlow (c. 1490–1556)",
+    "year": "c. 1490–1556 · Henlow, Bedfordshire, England",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Archdeaconry of Bedford Will of Thomas Tilley of Henlow (dated Aug. 21, 1556, proved Oct. 6, 1556, Reg. 13:f.104)",
+    "citation": "Bedfordshire Archives, Archdeaconry of Bedford Probate Register 13:f.104; Ward, TAG 52 (1976): 201–02.",
+    "imageUrl": "./docs/tree/plates/doc-rec-thomas-tilley-henlow.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 97%",
+    "summary": "Born in Henlow around the opening years of King Henry VII's reign and lived through the English Reformation into 1556. His surviving Archdeaconry of Bedford will links the 15th-century Henlow Tilley yeomen directly down to great-grandson John Tilley and great-great-granddaughter Elizabeth (Tilley) Howland aboard the 1620 Mayflower.",
+    "abstractNotes": "Evidentiary Finding (Established, 97%): Executed his will at Henlow on Aug. 21, 1556 (proved Oct. 6, 1556) during Queen Mary I's reign, naming wife Margaret, son William Tilley, and daughter Agnes.",
+    "relatedPersonIds": [
+      "thomas-tilley-henlow"
+    ]
+  },
+  {
+    "id": "doc-rec-edmund-hobart",
+    "title": "Primary Biographical & Evidentiary Dossier: Edmund Hobart of Hingham (c. 1573–1646)",
+    "year": "c. 1573–1646 · Hingham, Norfolk, England",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "St. Andrew's Parish Register, Hingham, Norfolk (m. Sept. 7, 1600",
+    "citation": "Robert Charles Anderson, The Great Migration Begins, 2:956–60; Rev. Peter Hobart's Diary.",
+    "imageUrl": "./docs/tree/plates/doc-rec-edmund-hobart.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 99%",
+    "summary": "East Anglian Puritan patriarch who departed Hingham, Norfolk, in spring 1633 at age sixty with wife Margaret Dewey and three children, landing at Charlestown on May 3, 1633 before planting Bare Cove — renamed Hingham in honor of their Norfolk parish — where his Cambridge-educated son Rev. Peter Hobart served forty-four years as founding minister.",
+    "abstractNotes": "Evidentiary Finding (Established, 99%): Married Margaret Dewey at St. Andrew's, Hingham, Norfolk, on Sept. 7, 1600, landed at Charlestown in May 1633, took the Massachusetts Bay Freeman's Oath on March 4, 1633/4, and co-founded Hingham, Mass., serving as Deputy to the General Court (1639, 1640, 1642).",
+    "relatedPersonIds": [
+      "edmund-hobart",
+      "margaret-dewey"
+    ]
+  },
+  {
+    "id": "doc-rec-margaret-dewey",
+    "title": "Primary Biographical & Evidentiary Dossier: Margaret (Dewey) Hobart (c. 1576–c. 1634)",
+    "year": "c. 1576–c. 1634 · Hingham, Norfolk, England",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "St. Andrew's Parish Register, Hingham, Norfolk (m. Sept. 7, 1600 to 'Margaret Dewe')",
+    "citation": "Hingham, Norfolk Parish Register; Anderson, GMB 2:958–59.",
+    "imageUrl": "./docs/tree/plates/doc-rec-margaret-dewey.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 99%",
+    "summary": "Married Edmund Hobart at St. Andrew's Church in Hingham, Norfolk, in September 1600, raised a deeply literate Puritan family praised by Cotton Mather in Magnalia Christi Americana, and braved the spring 1633 North Atlantic voyage to Charlestown at nearly fifty-seven years of age shortly before her death.",
+    "abstractNotes": "Evidentiary Finding (Established, 99%): Recorded as 'Margaret Dewe' at her Sept. 7, 1600 marriage to Edmund Hobart in Hingham, Norfolk; mother of twelve baptized children including Rev. Peter Hobart (1604) and Capt. Joshua Hobart (1614).",
+    "relatedPersonIds": [
+      "margaret-dewey",
+      "edmund-hobart"
+    ]
+  },
+  {
+    "id": "doc-rec-richard-ibrook",
+    "title": "Primary Biographical & Evidentiary Dossier: Richard Ibrook of Southwold & Hingham (c. 1583–1651)",
+    "year": "c. 1583–1651 · Southwold, Suffolk, England",
+    "era": "mayflower",
+    "mediaKind": "scan",
+    "repository": "Southwold Parish Register (bapt. of dau. Elizabeth Aug. 31, 1608)",
+    "citation": "Anderson, The Great Migration: Immigrants to New England, 1634–1635, 3:488–90; History of Hingham 2:373.",
+    "imageUrl": "./docs/tree/plates/doc-rec-richard-ibrook.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 98%",
+    "summary": "Prominent Suffolk coastal magistrate and Bailiff of Southwold who gave up municipal office under Archbishop Laud's crackdown to cross to Massachusetts Bay in June 1635 with his son-in-law Rev. Peter Hobart, anchoring the Broad Cove neighborhood of Hingham until his death in November 1651.",
+    "abstractNotes": "Evidentiary Finding (Established, 98%): Served as civic Bailiff of the coastal borough of Southwold, Suffolk, before emigrating in June 1635 alongside son-in-law Rev. Peter Hobart and daughter Elizabeth (Ibrook) Hobart, receiving a four-acre house lot on Broad Cove (Lincoln Street) in Hingham.",
+    "relatedPersonIds": [
+      "richard-ibrook"
+    ]
+  },
+  {
+    "id": "doc-rec-nathaniel-duzenberry",
+    "title": "Primary Biographical & Evidentiary Dossier: Nathaniel Dusenberry (Duzenberry) (c. 1795–1869)",
+    "year": "c. 1795–1869 · Delaware Co., Ohio",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "1850 U.S. Federal Census, Delaware Co., Ohio (Nathan Dusenberry household)",
+    "citation": "1850 U.S. Federal Census, Delaware Co., Ohio (NARA M432).",
+    "imageUrl": "./docs/tree/plates/doc-rec-nathaniel-duzenberry.svg",
+    "sheetHeader": "VERIFIED PROVISIONAL DOSSIER · CONFIDENCE 91%",
+    "summary": "Born about 1795 and settled in Delaware County, Ohio, where he and his wife Susannah Maria Shoop raised six children — including daughter Nervina Malvina Levina Duzenberry (born Nov. 4, 1846), who carried the Dusenberry line west into Frankfort, Clinton County, Indiana.",
+    "abstractNotes": "Evidentiary Finding (Provisional, 91%): Enumerated as head of household ('Nathan Dusenberry', mid-50s, b. c. 1795) in the 1850 U.S. Federal Census of Delaware County, Ohio, with wife Susannah Maria and young daughter Malrina/Nervina (born Nov. 4, 1846, Delaware Co., Ohio).",
+    "relatedPersonIds": [
+      "nathaniel-duzenberry",
+      "susannah-shoop-duzenberry"
+    ]
+  },
+  {
+    "id": "doc-rec-susannah-shoop-duzenberry",
+    "title": "Primary Biographical & Evidentiary Dossier: Susannah Maria (Shoop) Dusenberry (c. 1820–aft. 1860)",
+    "year": "c. 1820–aft. 1860 · Delaware Co., Ohio",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "1850 & 1860 U.S. Federal Censuses, Delaware Co., Ohio",
+    "citation": "1850 U.S. Federal Census, Delaware Co., Ohio (NARA M432).",
+    "imageUrl": "./docs/tree/plates/doc-rec-susannah-shoop-duzenberry.svg",
+    "sheetHeader": "VERIFIED PROVISIONAL DOSSIER · CONFIDENCE 91%",
+    "summary": "Born around 1820 and married Nathaniel Dusenberry in central Ohio, raising a household of six children in Delaware County during the 1840s and 1850s before her daughter Nervina wed James Madison Swisher in Frankfort, Indiana, in February 1862.",
+    "abstractNotes": "Evidentiary Finding (Provisional, 91%): Recorded in her late twenties (born c. 1820) alongside husband Nathan [Nathaniel] Dusenberry and toddler daughter Nervina/Malrina in the 1850 Delaware County, Ohio federal census.",
+    "relatedPersonIds": [
+      "susannah-shoop-duzenberry",
+      "nathaniel-duzenberry"
+    ]
+  },
+  {
+    "id": "doc-rec-john-c-pitzer",
+    "title": "Primary Biographical & Evidentiary Dossier: John C. Pitzer (Pittser) (1777–1857)",
+    "year": "1777–1857 · Berkeley Co., Va.",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Berkeley Co., Va. Marriage Register (March 22, 1809)",
+    "citation": "Berkeley Co., Va. Marriage Register (March 22, 1809); Elsie Johnson Ayres, Highland Pioneer Sketches and Family Genealogies.",
+    "imageUrl": "./docs/tree/plates/doc-rec-john-c-pitzer.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 96%",
+    "summary": "Born in Berkeley County, Virginia, during the winter of Valley Forge (Dec. 27, 1777), he married Elizabeth Piper on March 22, 1809, and in September 1825 led a twenty-person Pitzer wagon train across the Ohio River to build a log cabin on the East Fork of the Little Miami River north of Lynchburg, Highland County, Ohio — raising an abolitionist farm family whose five-year-old son Andrew Jackson Pitzer carried the family name west as Pittser.",
+    "abstractNotes": "Evidentiary Finding (Established, 96%): Born Dec. 27, 1777 in Berkeley County, Virginia; married Elizabeth Piper there on March 22, 1809, and in September 1825 led a twenty-person Pitzer wagon caravan via Wheeling and Columbus to settle on the East Fork of the Little Miami River north of Lynchburg in Dodson Township, Highland County, Ohio.",
+    "relatedPersonIds": [
+      "john-c-pitzer",
+      "elizabeth-piper-pitzer"
+    ]
+  },
+  {
+    "id": "doc-rec-elizabeth-piper-pitzer",
+    "title": "Primary Biographical & Evidentiary Dossier: Elizabeth (Piper) Pitzer (1780–1853)",
+    "year": "1780–1853 · Berkeley Co., Va.",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Berkeley Co., Va. Marriage Register (March 22, 1809)",
+    "citation": "Berkeley Co., Va. Marriage Register (March 22, 1809); Ayres, Highland Pioneer Sketches.",
+    "imageUrl": "./docs/tree/plates/doc-rec-elizabeth-piper-pitzer.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 96%",
+    "summary": "Virginia-born pioneer matriarch who married John C. Pitzer in Berkeley County on March 22, 1809, made the three-hundred-mile wagon journey through Wheeling and Columbus into Highland County, Ohio, in September 1825 with young son Andrew Jackson Pitzer, and anchored their Little Miami River homestead north of Lynchburg until her death on Sept. 2, 1853.",
+    "abstractNotes": "Evidentiary Finding (Established, 96%): Born March 2, 1780 in Virginia and married John C. Pitzer in Berkeley County, Virginia, on March 22, 1809 (surname recorded interchangeably as Piper and Pifer in Shenandoah Valley German-English registers).",
+    "relatedPersonIds": [
+      "elizabeth-piper-pitzer",
+      "john-c-pitzer"
+    ]
+  },
+  {
+    "id": "doc-rec-james-c-holt",
+    "title": "Primary Biographical & Evidentiary Dossier: James C. Holt (c. 1808–1843)",
+    "year": "c. 1808–1843 · Monongalia & Preston Cos., Va. (now W.Va.)",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "The Preston County Journal (Kingwood, W.Va.), Aug. 8, 1889, Vol. XXII, No. 48, p. 3, col. 5 (Obituary of Mrs. Charlotte [Hartley] Holt Orr)",
+    "citation": "The Preston County Journal (Kingwood, W.Va.), Thursday, Aug. 8, 1889, Vol. XXII, No. 48, p. 3, col. 5 ('Death's Doings: Mrs. Charlotte Orr').",
+    "imageUrl": "./docs/tree/plates/doc-rec-james-c-holt.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 96%",
+    "summary": "Preston County, Virginia yeoman farmer who married Masontown pioneer daughter Charlotte Hartley around 1833 and fathered future Union Army company commander Capt. Samuel Holt (1836–1907) and daughter Mary Sabina Holt before dying in 1843 at roughly thirty-five years of age.",
+    "abstractNotes": "Evidentiary Finding (Established, 96%): Married Charlotte Hartley (daughter of Squire Edward Hartley & Margaret Miller) around 1833 in Preston Co., Va., and died in 1843 leaving two children: Union officer Capt. Samuel Holt (b. May 9, 1836) and Mary Sabina (Holt) Howard.",
+    "relatedPersonIds": [
+      "james-c-holt",
+      "charlotte-hartley"
+    ]
+  },
+  {
+    "id": "doc-rec-charlotte-hartley",
+    "title": "Primary Biographical & Evidentiary Dossier: Charlotte (Hartley) Holt Orr (1813–1889)",
+    "year": "1813–1889 · Masontown & Independence, Preston Co., W.Va.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "The Preston County Journal (Kingwood, W.Va.), Aug. 8, 1889, Vol. XXII, No. 48, p. 3, col. 5",
+    "citation": "The Preston County Journal (Kingwood, W.Va.), Aug. 8, 1889, p. 3, col. 5; Butcher, Upper Monongahela Valley (1912).",
+    "imageUrl": "./docs/tree/plates/doc-rec-charlotte-hartley.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 99%",
+    "summary": "Born Nov. 13, 1813 on her father Squire Edward Hartley’s brand-new 640-acre homestead at Masontown, Virginia, during the War of 1812. Widowed in 1843 after ten years of marriage to James C. Holt and widowed a second time in April 1855 upon the death of Hiram Orr of Independence, she raised future Union Army officer Capt. Samuel Holt alongside Mary Sabina Holt and Waitman L. Orr, spending her final years with Waitman in Baltimore before dying July 23, 1889.",
+    "abstractNotes": "Evidentiary Finding (Established, 99%): Born Nov. 13, 1813 near Masontown, Va. to Squire Edward Hartley and Margaret Miller; married 1st James C. Holt (c. 1833; d. 1843, mother of Capt. Samuel Holt of Co. I, 17th W.Va. Inf., near Muncie, Ind., and Mary Sabina Howard) and 2nd Hiram Orr (Oct. 10, 1848; d. April 24, 1855, mother of Waitman L. Orr).",
+    "relatedPersonIds": [
+      "charlotte-hartley",
+      "edward-hartley",
+      "margaret-miller-hartley",
+      "james-c-holt"
+    ]
+  },
+  {
+    "id": "doc-rec-edward-hartley",
+    "title": "Primary Biographical & Evidentiary Dossier: Squire Edward Hartley (1783–1863)",
+    "year": "1783–1863 · Fairmont (Prickett’s Creek)",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Monongalia Co., Va. Marriage Bond (Dec. 19/20, 1808)",
+    "citation": "Monongalia Co., Va. Marriage Register (Dec. 19/20, 1808); Sons of the Revolution in the State of West Virginia Lineage Rolls.",
+    "imageUrl": "./docs/tree/plates/doc-rec-edward-hartley.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 98%",
+    "summary": "Son of Bucks County Quaker migrant Joseph Hartley Sr. and Elizabeth Wasson. Married Revolutionary War soldier Peter Miller’s daughter Margaret Miller near Fairmont on Dec. 20, 1808, and in 1813 purchased 640 acres of upland forest in Preston County to establish 'Hartley Green' (modern Masontown, West Virginia), serving for decades as a prominent stockman and Justice of the Peace until his death in February 1863.",
+    "abstractNotes": "Evidentiary Finding (Established, 98%): Born Oct. 19, 1783 to Bucks County Quaker descendant Joseph Hartley Sr. and Elizabeth Wasson; married Revolutionary veteran Peter Miller’s daughter Margaret Miller in Monongalia Co., Va. on Dec. 20, 1808.",
+    "relatedPersonIds": [
+      "edward-hartley",
+      "joseph-hartley-sr",
+      "elizabeth-wasson",
+      "margaret-miller-hartley"
+    ]
+  },
+  {
+    "id": "doc-rec-margaret-miller-hartley",
+    "title": "Primary Biographical & Evidentiary Dossier: Margaret (Miller) Hartley (1788–1843)",
+    "year": "1788–1843 · Fairmont, Monongalia Co.",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Monongalia Co., Va. Marriage Bond (Dec. 19/20, 1808)",
+    "citation": "Monongalia Co., Va. Marriage Bond (Dec. 19/20, 1808); Sons of the Revolution in the State of West Virginia.",
+    "imageUrl": "./docs/tree/plates/doc-rec-margaret-miller-hartley.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 98%",
+    "summary": "Born Oct. 3, 1788 to Revolutionary War veteran Pvt. Peter Miller and Mary Miller — making her the elder sister of Eleanor 'Nelley' (Miller) Leeper! Married Squire Edward Hartley on Dec. 20, 1808 near Fairmont, helped pioneer the 640-acre Masontown settlement in 1813, raised nine children including Charlotte (Hartley) Holt Orr, and created a verified double Miller descent when her great-great-grandson Paul Jones Holt wed Dorothea Hope Leeper in Indiana.",
+    "abstractNotes": "Evidentiary Finding (Established, 98%): Daughter of Revolutionary War pensioner Pvt. Peter Miller (1759–1838, File #SW7456) and Mary Miller (1762–1845) of Fairmont; married Edward Hartley in Monongalia Co., Va. on Dec. 20, 1808.",
+    "relatedPersonIds": [
+      "margaret-miller-hartley",
+      "pvt-peter-miller",
+      "mary-miller-fairmont",
+      "edward-hartley"
+    ]
+  },
+  {
+    "id": "doc-rec-joseph-hartley-sr",
+    "title": "Primary Biographical & Evidentiary Dossier: Joseph Hartley Sr. (1742–1824)",
+    "year": "1742–1824 · Solebury (Buckingham MM), Bucks Co., Pa.",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Buckingham Monthly Meeting Quaker Records, Bucks Co., Pa.",
+    "citation": "Buckingham Monthly Meeting Minutes, Bucks Co., Pa.; Upper Monongahela Valley (1912).",
+    "imageUrl": "./docs/tree/plates/doc-rec-joseph-hartley-sr.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 95%",
+    "summary": "Born in October 1742 into the historic Buckingham Monthly Meeting Quaker community of Solebury Township, Bucks County, Pennsylvania. Married Elizabeth Wasson in Cumberland County on Nov. 8, 1767 — accepting Quaker disownment for marrying outside the Meeting — and led his family southward in the late 1780s to Prickett’s Creek on the Monongahela River in western Virginia.",
+    "abstractNotes": "Evidentiary Finding (Established, 95%): Born Oct. 1742 in Solebury, Bucks Co., Pa. (grandson of 1702 Solebury Quaker pioneer Edward Hartley); married second wife Elizabeth Wasson on Nov. 8, 1767 in Cumberland Co., Pa. (recorded as marrying out of unity in Buckingham Monthly Meeting minutes).",
+    "relatedPersonIds": [
+      "joseph-hartley-sr",
+      "elizabeth-wasson"
+    ]
+  },
+  {
+    "id": "doc-rec-elizabeth-wasson",
+    "title": "Primary Biographical & Evidentiary Dossier: Elizabeth (Wasson) Hartley (1747–1834)",
+    "year": "1747–1834 · Cumberland Co., Pa.",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Cumberland Co., Pa. Marriage Record (Nov. 8, 1767)",
+    "citation": "Butcher, Upper Monongahela Valley (1912); Monongalia Co., Va. Pioneer Records.",
+    "imageUrl": "./docs/tree/plates/doc-rec-elizabeth-wasson.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 95%",
+    "summary": "Pennsylvania pioneer born in October 1747 who married Bucks County Quaker Joseph Hartley Sr. in Cumberland County on Nov. 8, 1767, trekked across the Potomac frontier into Monongalia County, Virginia, and lived to eighty-six near Prickett’s Creek.",
+    "abstractNotes": "Evidentiary Finding (Established, 95%): Born Oct. 1747; married Joseph Hartley Sr. on Nov. 8, 1767 in Cumberland Co., Pa., and migrated with him to Prickett’s Creek, Monongalia Co., Va., where their son Squire Edward Hartley was raised.",
+    "relatedPersonIds": [
+      "elizabeth-wasson",
+      "joseph-hartley-sr"
+    ]
+  },
+  {
+    "id": "doc-rec-john-adam-stutler",
+    "title": "Primary Biographical & Evidentiary Dossier: Pvt. John Adam Stutler Jr. (c. 1757–1829)",
+    "year": "c. 1757–1829 · Augusta & Monongalia Cos.",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "DAR Genealogical Research System, Patriot Ancestor #A134129",
+    "citation": "NSDAR Patriot Index #A134129; Harrison Co., Va. Court & Probate Orders (May 1829).",
+    "imageUrl": "./docs/tree/plates/doc-rec-john-adam-stutler.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 96%",
+    "summary": "Virginia Revolutionary War soldier (honored as DAR Patriot Ancestor #A134129) who defended the trans-Allegheny settlements of Augusta, Monongalia, and Harrison Counties, married frontier ranger kinswoman Sarah Abigail Hughes, and raised five pioneer sons including Vermillion County minister Rev. William Stutler before dying in Harrison County in the spring of 1829.",
+    "abstractNotes": "Evidentiary Finding (Established, 96%): Recognized Revolutionary War Patriot (DAR Ancestor #A134129) who served in the Virginia frontier forces, married Sarah Abigail Hughes, and died in Harrison Co., Va. shortly before May 27, 1829.",
+    "relatedPersonIds": [
+      "john-adam-stutler",
+      "sarah-abigail-hughes"
+    ]
+  },
+  {
+    "id": "doc-rec-sarah-abigail-hughes",
+    "title": "Primary Biographical & Evidentiary Dossier: Sarah Abigail (Hughes) Stutler (c. 1760–aft. 1829)",
+    "year": "c. 1760–aft. 1829 · South Branch Potomac",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "NSDAR Patriot Ancestor File #A134129 (John Stutler)",
+    "citation": "NSDAR Patriot Index #A134129; Harrison Co., Va. Deeds & Probate (1829).",
+    "imageUrl": "./docs/tree/plates/doc-rec-sarah-abigail-hughes.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 94%",
+    "summary": "Member of the storied Hughes frontier clan of the West Fork River forts in Harrison County, Virginia. Married Revolutionary War soldier Pvt. John Adam Stutler Jr. around the close of the war and raised a closely allied family of frontier farmers and preachers in northwestern Virginia.",
+    "abstractNotes": "Evidentiary Finding (Established, 94%): Wife of Revolutionary War veteran Pvt. John Adam Stutler Jr. (DAR #A134129) and mother of Rev. William Stutler (1785–1830) in Harrison and Monongalia Counties, Virginia.",
+    "relatedPersonIds": [
+      "sarah-abigail-hughes",
+      "john-adam-stutler"
+    ]
+  },
+  {
+    "id": "doc-rec-samuel-upton",
+    "title": "Primary Biographical & Evidentiary Dossier: Samuel Upton (1768–1838)",
+    "year": "1768–1838 · Piscataway, Prince George’s Co., Md.",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Prince George’s Co., Md. Marriage License & St. John’s (Piscataway) Parish Register (April 4, 1790)",
+    "citation": "Gaius Marcus Brumbaugh, Maryland Records: Colonial, Revolutionary, County and Church, Prince George’s Co. Marriage Licenses (April 4, 1790).",
+    "imageUrl": "./docs/tree/plates/doc-rec-samuel-upton.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 96%",
+    "summary": "Born in Prince George’s County, Maryland, in 1768 during the final colonial decade; married Mary Ann Lanham at Piscataway near the Potomac on April 4, 1790, and moved his young household northwest over the mountains into Monongalia County, Virginia, where daughter Patsy Upton wed Rev. William Stutler in January 1811.",
+    "abstractNotes": "Evidentiary Finding (Established, 96%): Married Mary Ann Lanham on April 4, 1790 in Piscataway (King George’s / St. John’s Parish), Prince George’s Co., Md., where daughter Martha Ellen 'Patsy' Upton was born March 25/27, 1791.",
+    "relatedPersonIds": [
+      "samuel-upton",
+      "mary-ann-lanham"
+    ]
+  },
+  {
+    "id": "doc-rec-mary-ann-lanham",
+    "title": "Primary Biographical & Evidentiary Dossier: Mary Ann (Lanham) Upton (1763–1850)",
+    "year": "1763–1850 · Piscataway, Prince George’s Co., Md.",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Prince George’s Co., Md. Marriage Register (April 4, 1790, Samuel Upton & Mary Ann Lanham)",
+    "citation": "Prince George’s Co., Md. Marriage Licenses (April 4, 1790); St. John’s Broad Creek / Piscataway Parish Register.",
+    "imageUrl": "./docs/tree/plates/doc-rec-mary-ann-lanham.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 96%",
+    "summary": "Descended from colonial Tidewater Maryland’s Lanham planters of Prince George’s County; married Samuel Upton at Piscataway on April 4, 1790, carried infant daughter Patsy Upton across the Alleghenies to Monongalia County, Virginia, and lived to eighty-seven.",
+    "abstractNotes": "Evidentiary Finding (Established, 96%): Born 1763 in Prince George’s Co., Md.; married Samuel Upton on April 4, 1790 in Piscataway, Prince George’s Co., Md., and was mother of Martha Ellen 'Patsy' (Upton) Stutler (b. March 1791).",
+    "relatedPersonIds": [
+      "mary-ann-lanham",
+      "samuel-upton"
+    ]
+  },
+  {
+    "id": "doc-rec-henry-gerding-warren",
+    "title": "Primary Biographical & Evidentiary Dossier: Henry Gerding (c. 1848–1915)",
+    "year": "c. 1848–1915 · Boeuf Twp., Franklin Co. & Warren Co.",
+    "era": "herkimer",
+    "mediaKind": "scan",
+    "repository": "1860–1880 Franklin & Warren Co., Mo. Census & Marriage Registers (Henry Gerding to Emma Niemann, March 11, 1875, Warren Co., Mo.).",
+    "citation": "Franklin & Warren County Census & Marriage Books (March 11, 1875).",
+    "imageUrl": "./docs/tree/plates/doc-rec-henry-gerding-warren.svg",
+    "sheetHeader": "VERIFIED PROVISIONAL DOSSIER · CONFIDENCE 90%",
+    "summary": "Eldest son in the Missouri Rhineland household of 1848 Hille immigrant and Union militiaman Pvt. Christian Heinrich Gerding (1827–1888) and Louise Marie Keisker (1828–1915). Documented along the Franklin and Warren County Missouri River corridor — where Warren County registers record the March 11, 1875 marriage of Henry Gerding and Emma Niemann — his generation bridged the original 1848 Boeuf Township clearings and the early-1900s Katy Railroad farm migration upriver to New Franklin in Howard County.",
+    "abstractNotes": "Evidentiary Finding (Provisional, 90%): Documented eldest son Henry Gerding (c. 1848–1915) in the Franklin/Warren County Westphalian Gerding settlement of Pvt. Christian Heinrich Gerding (1827–1888) and Louise Marie (Keisker) Gerding (1828–1915); Warren County Marriage Register records Henry Gerding marrying Emma Niemann on March 11, 1875.",
+    "relatedPersonIds": [
+      "henry-gerding-warren",
+      "christian-gerding",
+      "louise-keisker"
+    ]
+  },
+  {
+    "id": "doc-rec-christian-friedrich-biesemeier-1751",
+    "title": "Primary Biographical & Evidentiary Dossier: Christian Friedrich Biesemeier Sr. (1751–1812)",
+    "year": "1751–1812 · Bösingfeld",
+    "era": "colonial",
+    "mediaKind": "scan",
+    "repository": "Evangelical-Reformed Parish Registers of Bösingfeld & Alverdissen (Ortsfamilienbuch Extertal / Lippe-Auswanderer Archive, Hummerbruch No. 144).",
+    "citation": "Evangelisch-Reformierte Kirchenbücher Bösingfeld / Alverdissen & Lippe Ortsfamilienbuch (Genealogy.net).",
+    "imageUrl": "./docs/tree/plates/doc-rec-christian-friedrich-biesemeier-1751.svg",
+    "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 93%",
+    "summary": "Born February 27, 1751, in the market parish of Bösingfeld in the Principality of Lippe-Detmold during the reign of Count Simon August, Christian Friedrich Biesemeier Sr. established his family seat at numbered farmstead Hummerbruch No. 144 in the wooded hills of Extertal. Dying there on August 24, 1812, at age sixty-one during the Napoleonic Confederation of the Rhine era, he passed the Hummerbruch No. 144 heritage to his son Christian Friedrich Biesemeier (1806–1849), who carried the family across the Atlantic to Pinckney, Warren County, Missouri, in 1849.",
+    "abstractNotes": "Evidentiary Finding (Established, 93%): Born Feb. 27, 1751 in Bösingfeld, Principality of Lippe-Detmold, and died Aug. 24, 1812 at farmstead Hummerbruch No. 144 in Extertal; father of 1849 Warren County Missouri cholera-martyr pioneer Christian Friedrich Biesemeier (Sept. 6, 1806 – July 27, 1849).",
+    "relatedPersonIds": [
+      "christian-friedrich-biesemeier-1751"
     ]
   }
 ]

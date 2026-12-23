@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
+  <rect width="800" height="520" fill="#F5EFE4"/>
+  <rect x="16" y="16" width="768" height="488" fill="none" stroke="#6B573F" stroke-width="2"/>
+  <rect x="22" y="22" width="756" height="476" fill="none" stroke="#6B573F" stroke-width="0.8" stroke-dasharray="4,2"/>
+  <rect x="22" y="22" width="756" height="46" fill="#4A2C23"/>
+  <text x="42" y="50" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="bold" letter-spacing="1.4" fill="#F4EFE4">SOUTH SIDE SYRACUSE ENUMERATIONS · WEST BORDEN AVENUE ·...</text>
+  <rect x="612" y="31" width="150" height="28" rx="3" fill="none" stroke="#E8B04B" stroke-width="1.2"/>
+  <text x="687" y="49" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="bold" letter-spacing="1.1" fill="#E8B04B">PRIMARY RECORD</text>
+  <text x="44" y="96" font-family="Georgia, 'Times New Roman', serif" font-size="20" font-weight="bold" fill="#1E1915">1900 &amp; 1910 Federal + 1905 &amp; 1915 N.Y. State Censuses:</text>
+  <text x="44" y="121" font-family="Georgia, 'Times New Roman', serif" font-size="20" font-weight="bold" fill="#1E1915">West Borden Ave., Syracuse — Charles E. &amp; Jennie Wo...</text>
+  <text x="44" y="148" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#5A5247">U.S. National Archives (NARA T623, T624) &amp; Onondaga County Clerk’s Office, Syracuse,...</text>
+  <rect x="44" y="160" width="712" height="30" fill="rgba(0,0,0,0.035)" stroke="#C7B9A2" stroke-width="0.7"/>
+  <text x="56" y="180" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="bold" letter-spacing="0.7" fill="#7A2E1D">SUBJECT / KIN</text>
+  <text x="192" y="180" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#1E1915">Charles Edward Teeple · Jennie E. (Wood) Teeple · Abigail &quot;Abbie&quot; Wood (T...</text>
+  <rect x="44" y="193" width="712" height="30" fill="rgba(0,0,0,0.035)" stroke="#C7B9A2" stroke-width="0.7"/>
+  <text x="56" y="213" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="bold" letter-spacing="0.7" fill="#7A2E1D">DATE &amp; ERA</text>
+  <text x="192" y="213" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#1E1915">1900–1915  ·  20TH–21ST C. ARCHIVAL ROLL</text>
+  <rect x="44" y="226" width="712" height="30" fill="rgba(0,0,0,0.035)" stroke="#C7B9A2" stroke-width="0.7"/>
+  <text x="56" y="246" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="bold" letter-spacing="0.7" fill="#7A2E1D">CITATION</text>
+  <text x="192" y="246" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#1E1915">1900 &amp; 1910 U.S. Censuses &amp; 1905 &amp; 1915 N.Y. State Censuses, 19th Ward (West Bord...</text>
+  <rect x="44" y="267" width="712" height="196" fill="#FAF6EE" stroke="#B9A88E" stroke-width="1"/>
+  <text x="60" y="291" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="bold" letter-spacing="1.1" fill="#6B573F">VERIFIED ARCHIVAL ABSTRACT &amp; EVIDENTIARY EXTRACT</text>
+  <line x1="60" y1="299" x2="740" y2="299" stroke="#D5C7B2" stroke-width="0.8"/>
+  <text x="60" y="321" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" fill="#231D18">Traces fifteen years of the Teeple household on Syracuse’s south side near Oakwood</text>
+  <text x="60" y="341" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" fill="#231D18">Cemetery as daughter Abbie Wood Teeple grew from an eleven-year-old schoolgirl to young</text>
+  <text x="60" y="361" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" fill="#231D18">adulthood.</text>
+  <line x1="60" y1="377" x2="740" y2="377" stroke="#E3D8C6" stroke-width="0.7" stroke-dasharray="3,2"/>
+  <text x="60" y="391" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#4F463C">Household on West Borden Ave.: Charles E. Teeple (b. Sept. 1863, N.Y.), wife Jennie E.</text>
+  <text x="60" y="408" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#4F463C">Teeple (b. March 1865, N.Y.), daughter Abigail &#x27;Abbie&#x27; W. Teeple (b. 1888, N.Y.), and</text>
+  <text x="60" y="425" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#4F463C">younger son William Harold Teeple (1894–1955).</text>
+  <text x="44" y="486" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10" letter-spacing="0.6" fill="#7A6E5D">HICKS · GERDING · KIMBRELL · HOLT · BLISS · MAYFLOWER ARCHIVAL VAULT  |  ID: doc-vault-cbt-1900-1915-syracuse-teeple</text>
+</svg>

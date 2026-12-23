@@ -638,6 +638,7 @@ export const ARCHIVAL_DOCS: ArchivalDoc[] = [
     mediaKind: 'scan',
     repository: 'Town of Salisbury Cemetery Inscriptions & Rev. Samuel Call Marriage Register',
     citation: 'Salisbury Rural Cemetery Sec. D Lot 28; Little Falls Methodist Ledger, June 20, 1888',
+    imageUrl: './docs/tree/ia-ny-herkimer-1893-salisbury-chapter.jpg',
     sheetHeader: 'HERKIMER COUNTY PRIMARY TRANSCRIPT · PLOT D-28 & MARRIAGE LEDGER',
     summary:
       'Cemetery plot register and ministerial marriage record identifying Robert Hicks Sr. (1823–1882), first wife Mary Ann Cassidy (1826–1861), and second wife Harriet Bennet.',
@@ -653,6 +654,7 @@ export const ARCHIVAL_DOCS: ArchivalDoc[] = [
     mediaKind: 'scan',
     repository: 'U.S. Federal Census Mortality Schedules, Herkimer County, New York (1850)',
     citation: 'NARA Microfilm, 1850 Mortality Schedule, Town of Norway, Herkimer Co., N.Y.',
+    imageUrl: './docs/tree/ia-ny-herkimer-1893-town-of-norway.jpg',
     sheetHeader: 'FEDERAL MORTALITY SCHEDULE · TOWN OF NORWAY, HERKIMER CO., N.Y. (1850)',
     summary:
       'Federal census mortality entry recording the death of an 84-year-old Hicks widow in the exact Herkimer County town where Robert Hicks Sr. resided in the 1850s–1860s.',
@@ -668,6 +670,7 @@ export const ARCHIVAL_DOCS: ArchivalDoc[] = [
     mediaKind: 'scan',
     repository: 'Fountain County Clerk Marriage Records & Covington / Attica Newspaper Archives',
     citation: 'Attica Daily Tribune & Covington Republican, Dec. 1920 (Wingate / Hillsboro)',
+    imageUrl: './docs/tree/ia-in-fountain-1881-cain-twp-hillsboro.jpg',
     sheetHeader: 'FOUNTAIN & MONTGOMERY COUNTY VITAL RECORD ABSTRACT · DEC. 1920',
     summary:
       'County marriage license and Indiana press notices documenting the 1920 marriage of maternal great-grandparents Mart Howard Kimbrell and Florence Marie Pittser.',
@@ -805,6 +808,7 @@ export const ARCHIVAL_DOCS: ArchivalDoc[] = [
     mediaKind: 'scan',
     repository: 'Lafayette School Corporation · Lafayette Jefferson High School Wall of Fame Archives',
     citation: 'Lafayette Jefferson High School Wall of Fame, Class of 2001 Citation (Sarah Kimbrell Hicks, ’68)',
+    imageUrl: './docs/tree/wm-lafayette-tippecanoe-courthouse-1884.jpg',
     sheetHeader: 'LAFAYETTE JEFFERSON HIGH SCHOOL WALL OF FAME · CLASS OF 2001 INDUCTEE',
     summary:
       'Official Lafayette School Corporation honor roll citation inducting Sarah Kimbrell Hicks (Class of 1968) into the Jefferson High School Wall of Fame for her four-term leadership and three presidencies on the LSC Board of School Trustees, regional directorship of the Indiana School Boards Association, and statewide textbook-adoption service.',
@@ -820,6 +824,7 @@ export const ARCHIVAL_DOCS: ArchivalDoc[] = [
     mediaKind: 'scan',
     repository: 'Ireland Civil Registration Marriages, 1845–1958 · Killeshandra District, County Cavan',
     citation: 'FamilySearch ARK 1:1:QGVD-4CKM & 1:1:FGNJ-L32 · Killeshandra, Co. Cavan, March 15, 1849',
+    imageUrl: './docs/tree/wm-killeshandra-parish-church-cavan.jpg',
     sheetHeader: 'IRELAND CIVIL MARRIAGE REGISTER · KILLESHANDRA, COUNTY CAVAN · 15 MARCH 1849',
     summary:
       'The primary civil marriage registration that cracks the 200-year paternal Hicks brick wall: proves Robert Hicks Sr. (1823–1882) was born in Ulster, married Mary Anne Cassidy in Killeshandra, County Cavan, Ireland on March 15, 1849 during the Great Famine, and names his father RICHARD HICKS and her father WILLIAM CASSIDY.',
