@@ -14318,7 +14318,9 @@ export const PEOPLE: PersonNode[] = [
         "claim": "First cousin of Ensign Joseph (4) Buell of Killingworth & Somers — creating a verified cross-branch cousin link between the Bliss-Bennett and Muller-Buell ancestors.",
         "citation": "Killingworth Vital Records & Curtis, 1956 Buell Genealogy, p. 1."
       }
-    ]
+    ],
+    "fatherId": "deacon-josiah-stevens",
+    "motherId": "sarah-hubbell-stevens"
   },
   {
     "id": "mary-hull-stevens",
@@ -21779,6 +21781,71 @@ export const PEOPLE: PersonNode[] = [
       "doc-ia-mo-warren-1885-duden-german-pioneers",
       "doc-rec-christian-friedrich-biesemeier",
       "doc-rec-christian-friedrich-biesemeier-1751"
+    ]
+  },
+  {
+    "id": "deacon-josiah-stevens",
+    "name": "Deacon Josiah Stevens",
+    "gen": 10,
+    "genTitle": "Generation 10 · 7th-Great-Grandfather · Killingworth Cousin Bridge",
+    "years": "1670–1754",
+    "birth": "Dec. 8, 1670 · Killingworth, Middlesex Co., Conn.",
+    "death": "March 15, 1754 · Killingworth, Conn. (Aged 83)",
+    "places": "Killingworth, Connecticut Colony",
+    "role": "Deacon of Killingworth Church & Son of William Stevens & Mary Meigs",
+    "branch": "bliss",
+    "fatherId": "william-stevens",
+    "motherId": "mary-meigs",
+    "spouseIds": [
+      "sarah-hubbell-stevens"
+    ],
+    "spouseNames": [
+      "Sarah Hubbell (m. June 25, 1699, Killingworth, Conn.)"
+    ],
+    "confidenceScore": 98,
+    "evidenceGrade": "Established",
+    "primarySource": "Barbour Collection of Killingworth, Conn. Vital Records (Vol. 1, pp. 68, 79)",
+    "researchClaims": [
+      {
+        "grade": "Established",
+        "claim": "Born Dec. 8, 1670 in Killingworth to William Stevens and Mary Meigs; married Sarah Hubbell June 25, 1699; father of Elnathan Stevens (b. April 13, 1703) — proving Grandpa Charles R. Hicks and Grandma Ruth Frances Muller were 7th cousins once removed sharing William Stevens & Mary Meigs.",
+        "citation": "Killingworth Vital Records (Barbour Collection) & Killingworth Congregational Church Records"
+      }
+    ],
+    "bio": "Son of Killingworth pioneers William Stevens and Mary Meigs and younger brother of Judith (Stevens) Buell (ancestor of Ruth Frances Muller). Served for decades as Deacon of the Killingworth church and married Sarah Hubbell on June 25, 1699, fathering Elnathan Stevens — creating a verified colonial cousin bridge between Grandpa Charles R. Hicks and Grandma Ruth Frances Muller.",
+    "docIds": [
+      "doc-buell-1956-bradford"
+    ]
+  },
+  {
+    "id": "sarah-hubbell-stevens",
+    "name": "Sarah (Hubbell) Stevens",
+    "gen": 10,
+    "genTitle": "Generation 10 · 7th-Great-Grandmother",
+    "years": "c. 1676–1726",
+    "birth": "c. 1676 · Guilford / Fairfield Co., Conn. (dau. of Sgt. Richard Hubbell & Elizabeth Gaylord)",
+    "death": "Dec. 17, 1726 · Killingworth, Middlesex Co., Conn.",
+    "places": "Fairfield & Killingworth, Connecticut Colony",
+    "branch": "bliss",
+    "spouseIds": [
+      "deacon-josiah-stevens"
+    ],
+    "spouseNames": [
+      "Deacon Josiah Stevens (m. June 25, 1699, Killingworth, Conn.)"
+    ],
+    "confidenceScore": 97,
+    "evidenceGrade": "Established",
+    "primarySource": "Barbour Collection of Killingworth, Conn. Vital Records (m. June 25, 1699; d. Dec. 17, 1726)",
+    "researchClaims": [
+      {
+        "grade": "Established",
+        "claim": "Married Deacon Josiah Stevens in Killingworth on June 25, 1699 and recorded as mother of Elnathan Stevens (b. April 13, 1703) prior to her death on Dec. 17, 1726.",
+        "citation": "Killingworth Vital Records (Barbour Collection); Walter Hubbell, History of the Hubbell Family"
+      }
+    ],
+    "bio": "Daughter of Connecticut colonist Sgt. Richard Hubbell; married Deacon Josiah Stevens in Killingworth on June 25, 1699 and raised Elnathan Stevens alongside his Buell first cousins in Killingworth.",
+    "docIds": [
+      "doc-buell-1956-bradford"
     ]
   }
 ]

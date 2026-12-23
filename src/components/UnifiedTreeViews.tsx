@@ -40,6 +40,9 @@ import {
   FAMILY_WARS,
   WORLD_TIMELINE,
 } from '../data/familyTreeTimeline'
+import {
+  CROSSED_PATHS_ENCOUNTERS,
+} from '../data/familyCrossedPaths'
 
 export type EvidenceGradeLabel =
   | 'Established'
@@ -1198,7 +1201,7 @@ export function WarmTimelineView({
   onOpenDoc,
 }: {
   surface: 'paper' | 'dark'
-  lens: 'all' | 'wars' | 'crises'
+  lens: 'all' | 'wars' | 'crossed' | 'crises'
   onSelectPerson: (personId: string) => void
   onOpenDoc: (docId: string) => void
 }) {
@@ -1213,14 +1216,22 @@ export function WarmTimelineView({
     <div className={`utv-page-scroll is-${surface}`}>
       <div className="utv-timeline-container">
         <header className="utv-editorial-head">
-          <div className="utv-ed-kicker">1588–2026 · Four Centuries of World History</div>
+          <div className="utv-ed-kicker">
+            {lens === 'crossed'
+              ? '1597–1953 · Twelve Non-Marital Cross-Branch Historical Encounters'
+              : '1588–2026 · Four Centuries of World History'}
+          </div>
           <h1 className="utv-ed-title">
             {lens === 'wars'
               ? 'Every Major War — and Our Soldiers Who Stood in It'
-              : 'Wars, Famines, Voyages & the Family Inside Them'}
+              : lens === 'crossed'
+                ? 'Paths That Crossed Centuries Before the Branches Married'
+                : 'Wars, Famines, Crossed Paths & the Family Inside Them'}
           </h1>
           <p className="utv-ed-sub">
-            Click any soldier or ancestor below to open their Life Story card immediately.
+            {lens === 'crossed'
+              ? 'Twelve verified moments when distant ancestors from completely separate branches worshiped in the same church, served as each other’s Town Clerk, marched past each other’s farms, or fought in adjacent trenches 17 to 330+ years before their descendants wed.'
+              : 'Click any soldier or ancestor below to open their Life Story card immediately.'}
           </p>
         </header>
 
@@ -1316,7 +1327,73 @@ export function WarmTimelineView({
           </section>
         )}
 
-        {lens !== 'wars' && (
+        {(lens === 'crossed' || lens === 'all') && (
+          <section style={{ marginBottom: 44 }}>
+            <div className="utv-section-kicker" style={{ marginBottom: 14 }}>
+              Paths That Crossed Early · Non-Marital Encounters Across Separate Branches (1597–1953)
+            </div>
+            <div className="utv-war-list">
+              {CROSSED_PATHS_ENCOUNTERS.map((cp) => (
+                <article key={cp.id} className="utv-war-card utv-crossed-card">
+                  <div className="utv-war-top">
+                    <div>
+                      <div className="utv-crossed-meta">
+                        <span className="utv-war-years">
+                          {cp.years} · {cp.location}
+                        </span>
+                        <span className="utv-crossed-gap-badge">
+                          {cp.yearsBeforeUnionBadge}
+                        </span>
+                      </div>
+                      <div className="utv-crossed-type">{cp.interactionType}</div>
+                      <h2 className="utv-war-name">{cp.headline}</h2>
+                      <p className="utv-war-overview">{cp.narrative}</p>
+                    </div>
+                    <button
+                      type="button"
+                      className="utv-war-img"
+                      onClick={() => onOpenDoc(cp.docId)}
+                    >
+                      <img src={cp.imageUrl} alt={cp.headline} loading="lazy" />
+                    </button>
+                  </div>
+
+                  <div className="utv-crossed-branches">
+                    {cp.branchesInvolved.map((bg, bIdx) => (
+                      <div key={bIdx} className="utv-crossed-branch-box">
+                        <div className="utv-crossed-branch-label">{bg.branchLabel}</div>
+                        <div className="utv-inline-people">
+                          {bg.ancestorIds.map((pid) => {
+                            const p = PEOPLE_MAP[pid]
+                            if (!p) return null
+                            const col = getSurnameHex(getPersonSurname(p))
+                            return (
+                              <button
+                                key={pid}
+                                type="button"
+                                className="utv-person-chip"
+                                onClick={() => onSelectPerson(pid)}
+                              >
+                                <span className="tb-branch-dot" style={{ background: col }} />
+                                {p.name} ({p.years})
+                              </button>
+                            )
+                          })}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="utv-crossed-proof">
+                    <strong>Primary Record Proof:</strong> {cp.primaryProof}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {(lens === 'crises' || lens === 'all') && (
           <section>
             <div className="utv-section-kicker" style={{ marginBottom: 14 }}>
               Chronological World Events, Famines &amp; Crossings

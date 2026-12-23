@@ -63,7 +63,7 @@ export default function FamilyTree() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('tree')
   const [surface, setSurface] = useState<'paper' | 'dark'>('paper')
   const [artifactsMode, setArtifactsMode] = useState<'gallery' | 'index'>('gallery')
-  const [timelineLens, setTimelineLens] = useState<'all' | 'wars' | 'crises'>('all')
+  const [timelineLens, setTimelineLens] = useState<'all' | 'wars' | 'crossed' | 'crises'>('all')
   const [egoMenuOpen, setEgoMenuOpen] = useState<boolean>(false)
   const [searchOpen, setSearchOpen] = useState<boolean>(false)
   const [egoPersonId, setEgoPersonId] = useState<string>(autoEgoId)
@@ -261,21 +261,28 @@ export default function FamilyTree() {
                   className={`tb-dock-tab ${timelineLens === 'all' ? 'is-active' : ''}`}
                   onClick={() => setTimelineLens('all')}
                 >
-                  All History
+                  All<span className="tb-hide-mobile"> History</span>
                 </button>
                 <button
                   type="button"
                   className={`tb-dock-tab ${timelineLens === 'wars' ? 'is-active' : ''}`}
                   onClick={() => setTimelineLens('wars')}
                 >
-                  Our Soldiers by War
+                  <span className="tb-hide-mobile">Our </span>Soldiers
+                </button>
+                <button
+                  type="button"
+                  className={`tb-dock-tab ${timelineLens === 'crossed' ? 'is-active' : ''}`}
+                  onClick={() => setTimelineLens('crossed')}
+                >
+                  Crossed Paths
                 </button>
                 <button
                   type="button"
                   className={`tb-dock-tab ${timelineLens === 'crises' ? 'is-active' : ''}`}
                   onClick={() => setTimelineLens('crises')}
                 >
-                  Famines &amp; Voyages
+                  <span className="tb-hide-mobile">Famines &amp; </span>Voyages
                 </button>
               </div>
             </div>
