@@ -12,6 +12,7 @@ import {
   ARCHIVAL_DOCS,
   getPersonVisual,
   isAiGeneratedVisual,
+  REAL_FAMILY_PHOTO_DOC_IDS,
   type ArchivalDoc,
 } from '../data/familyTreeDocs'
 import {
@@ -925,8 +926,16 @@ export function WarmArtifactsView({
     const q = query.trim().toLowerCase()
     return ARCHIVAL_DOCS.filter((d) => {
       if (!d.imageUrl) return false
+      if (catFilter === 'real-people' && !REAL_FAMILY_PHOTO_DOC_IDS.has(d.id)) return false
       if (catFilter === 'originals' && d.imageUrl.endsWith('.svg')) return false
-      if (catFilter !== 'all' && catFilter !== 'originals' && d.era !== catFilter && d.mediaKind !== catFilter) return false
+      if (
+        catFilter !== 'all' &&
+        catFilter !== 'real-people' &&
+        catFilter !== 'originals' &&
+        d.era !== catFilter &&
+        d.mediaKind !== catFilter
+      )
+        return false
       if (!q) return true
       return (
         d.title.toLowerCase().includes(q) ||
@@ -950,6 +959,7 @@ export function WarmArtifactsView({
         <div className="utv-filter-pills">
           {[
             { id: 'all', label: `All Artifacts (${ARCHIVAL_DOCS.length})` },
+            { id: 'real-people', label: `Real Family Photos (${REAL_FAMILY_PHOTO_DOC_IDS.size})` },
             { id: 'originals', label: 'Photographs, Scans & Maps' },
             { id: 'scan', label: 'Census, Manifests & Plates' },
             { id: 'mayflower', label: 'Mayflower & Plymouth' },

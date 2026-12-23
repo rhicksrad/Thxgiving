@@ -80,6 +80,9 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "Robert P. 'Bob' Hicks Memorial Roll (June 2019, Lafayette, Ind.); Pepperdine University Scholar Citation; Hicks–Gerding Family Register.",
     "bio": "Son of Ryan Gerding and Kelly (Hicks) Gerding of Lee’s Summit, Missouri, and Pepperdine University scholar whose achievement filled his grandfather Bob Hicks with pride; grandson of Bob & Sarah Hicks of Lafayette and Mike & Linda Gerding of Lee’s Summit, carrying both the 1620 Mayflower / 1760 County Cavan Hicks ancestry and the 1848 Westphalian Missouri Gerding–Biesemeyer heritage.",
     "docIds": [
+      "doc-real-portrait-jack-gerding-kantorei",
+      "doc-real-photo-bob-sarah-hicks-15person-family",
+      "doc-real-photo-jack-gerding-opera-stage",
       "doc-portrait-ryan-gerding",
       "doc-mizzou-columns",
       "doc-bob-hicks-service-honors",
@@ -149,6 +152,8 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "Robert P. 'Bob' Hicks Memorial Roll (June 2019); Hicks–Gerding Family Register (Lee’s Summit, Mo.).",
     "bio": "Son of Ryan Gerding and Kelly (Hicks) Gerding of Lee’s Summit, Missouri; football and baseball athlete who traded regular game-day texts with his former-Athletic-Director grandfather Bob Hicks; brother of Jack and Nick Gerding, uniting five generations of Missouri River Gerding history with fifteen generations of New England, County Cavan, and Hoosier roots.",
     "docIds": [
+      "doc-real-portrait-kyle-gerding-lees-summit-44",
+      "doc-real-photo-bob-sarah-hicks-15person-family",
       "doc-portrait-ryan-gerding",
       "doc-mizzou-columns",
       "doc-bob-hicks-service-honors",
@@ -219,6 +224,11 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "Berlin Opera Academy Production Roll (Theater im Delphi, Berlin, Germany: Mozart’s Die Zauberflöte); Pepperdine University Music & NATS Honors; Robert P. 'Bob' Hicks Memorial Roll (June 2019).",
     "bio": "Son of Ryan Gerding and Kelly (Hicks) Gerding of Lee’s Summit, Missouri; classical and operatic bass vocalist who trained at Pepperdine University and performed Mozart’s Die Zauberflöte on stage in Berlin, Germany, with the Berlin Opera Academy — returning the family’s voice to Germany nearly two centuries after his Westphalian and Rhineland ancestors emigrated — and avid angler whose grandfather Bob Hicks famously braved a Missouri January to take him fishing.",
     "docIds": [
+      "doc-real-portrait-nick-gerding-pepperdine",
+      "doc-real-photo-bob-sarah-hicks-15person-family",
+      "doc-real-portrait-nick-gerding-nats-certificate",
+      "doc-real-portrait-nick-gerding-newsnation",
+      "doc-real-portrait-nick-gerding-oklahoma-jud",
       "doc-portrait-ryan-gerding",
       "doc-mizzou-columns",
       "doc-bob-hicks-service-honors",
@@ -288,6 +298,10 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "Hippensteel Funeral Service Memorial Tribute of Robert P. 'Bob' Hicks (June 27, 2019, naming grandchild Avery Hicks & Purdue enrollment); Hicks Family Vital Register.",
     "bio": "Raised in Valparaiso, Indiana, by Kevin and Cindy Hicks alongside Carson, Xavier, and Maddie, and carried the third-generation Boilermaker torch onto the Purdue University campus to the immense pride of grandfather Bob Hicks.",
     "docIds": [
+      "doc-real-portrait-avery-hicks-psychology-today",
+      "doc-real-photo-avery-hicks-2018-grad-bob-sarah",
+      "doc-real-photo-bob-sarah-hicks-15person-family",
+      "doc-real-portrait-avery-hicks-purdue-lcsw",
       "doc-portrait-bob-hicks",
       "doc-bob-hicks-service-honors",
       "doc-photo-purdue-bell-tower",
@@ -335,6 +349,7 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "Hippensteel Memorial Tribute of Robert P. 'Bob' Hicks (Lafayette, June 27, 2019); Valparaiso Hicks Family Vital Register.",
     "bio": "Raised in Valparaiso, Indiana, by Kevin and Cindy Hicks alongside Avery, Xavier, and Maddie; shared a deep love of exploring historical places with grandfather Bob Hicks.",
     "docIds": [
+      "doc-real-photo-bob-sarah-hicks-15person-family",
       "doc-portrait-bob-hicks",
       "doc-bob-hicks-service-honors",
       "doc-vital-birth-carson-hicks",
@@ -378,6 +393,8 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "United States Navy Active Service Roll; Hippensteel Memorial Tribute of Robert P. 'Bob' Hicks (Lafayette, June 27, 2019); Valparaiso Hicks Family Vital Register.",
     "bio": "Raised in Valparaiso, Indiana, by Kevin and Cindy Hicks alongside Avery, Carson, and Maddie, and serves in the United States Navy — carrying the unbroken 1760 Drumbullion, County Cavan paternal Hicks surname and four centuries of family maritime heritage (from 1620 Mayflower passenger John Howland and 1864 Union Seaman Jesse M. Buell to WWII Naval Ordnance statistician Dr. Charles R. Hicks) back out onto the world’s oceans.",
     "docIds": [
+      "doc-real-portrait-xavier-hicks-valparaiso-crop",
+      "doc-real-photo-bob-sarah-hicks-15person-family",
       "doc-portrait-bob-hicks",
       "doc-bob-hicks-service-honors",
       "doc-vital-birth-xavier-hicks",
@@ -421,6 +438,9 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "Hippensteel Memorial Tribute of Robert P. 'Bob' Hicks (Lafayette, June 27, 2019, recording 'GrandBob' and 'Bobbette' nicknames); Valparaiso Hicks Family Register.",
     "bio": "Raised in Valparaiso, Indiana, by Kevin and Cindy Hicks alongside Avery, Carson, and Xavier; coined her grandfather Bob Hicks’s favorite title \"GrandBob\" — and was affectionately dubbed \"Bobbette\" in return.",
     "docIds": [
+      "doc-real-portrait-maddie-hicks-2016-vca",
+      "doc-real-photo-bob-sarah-hicks-15person-family",
+      "doc-real-photo-sarah-maddie-bob-hicks-2016-vca",
       "doc-portrait-bob-hicks",
       "doc-bob-hicks-service-honors",
       "doc-vital-birth-maddie-hicks",
@@ -465,6 +485,10 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "Tippecanoe County, Ind. Birth Record (1981); Hippensteel Memorial Tribute of Robert P. 'Bob' Hicks (June 27, 2019); Granville Island Dispatch (Dec. 18, 2026).",
     "bio": "Born in Lafayette, Indiana, in 1981 to Robert Peter \"Bob\" Hicks and Sarah Jane (Kimbrell) Hicks; raised alongside sister Kelly (Hicks) Gerding and brother Kevin Hicks where Upstate New York academic and County Cavan / Mohawk Valley merchant roots met West-Central Indiana engineering, auto-racing, and public-school board leadership.",
     "docIds": [
+      "doc-real-photo-bob-sarah-hicks-15person-family",
+      "doc-real-photo-bob-sarah-hicks-nuclear-family-1980s",
+      "doc-real-photo-bob-sarah-ryan-amber-hicks-wedding",
+      "doc-real-portrait-ryan-hicks-wedding-crop",
       "doc-portrait-ryan-hicks",
       "doc-portrait-bob-hicks",
       "doc-photo-lafayette-courthouse",
@@ -539,6 +563,10 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "Missouri Students Association (MSA) Executive Roll (Univ. of Missouri, mid-1990s); Mizzou Alumni Association KC Tiger Ball Archive; Kappa Delta Alumnae Register.",
     "bio": "Daughter of Bob and Sarah (Kimbrell) Hicks of Lafayette. Attended the University of Missouri in Columbia, where she was active in Kappa Delta and served as an executive officer of the Missouri Students Association (MSA) right alongside fellow student-government leader Ryan Gerding. Together in Lee’s Summit, Missouri, they raised sons Jack, Kyle, and Nick, while Kelly has chaired Kansas City’s annual Mizzou Tiger Ball scholarship gala.",
     "docIds": [
+      "doc-real-portrait-kelly-hicks-gerding-studio-1980s",
+      "doc-real-photo-bob-sarah-hicks-15person-family",
+      "doc-real-photo-bob-sarah-hicks-nuclear-family-1980s",
+      "doc-real-portrait-kelly-gerding-family-crop",
       "doc-mizzou-columns",
       "doc-portrait-ryan-gerding",
       "doc-portrait-bob-hicks",
@@ -635,6 +663,8 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "Univ. of Missouri MSA Vice Presidential Roll (1994–95); Mizzou School of Journalism Alumni File; EAG Advertising & Marketing Executive Bio; Leroy G. Gerding (2015) & Ronald H. Woody (2015) Obituaries.",
     "bio": "Son of Mike and Linda Gerding of Lee’s Summit and grandson of WWII U.S. Navy veteran Leroy George Gerding and Carrie Anna (Biesemeyer) Gerding of Boonville and New Franklin, Missouri. Served as Vice President of the Missouri Students Association (1994–95) while earning his journalism degree at Mizzou, worked as a television broadcast journalist, founded INK inc. Public Relations, and serves as Chief Public Relations Officer at EAG Advertising & Marketing in Kansas City. Father of Jack, Kyle, and Nick Gerding.",
     "docIds": [
+      "doc-real-portrait-ryan-gerding-eag",
+      "doc-real-photo-bob-sarah-hicks-15person-family",
       "doc-portrait-ryan-gerding",
       "doc-mizzou-columns",
       "doc-boonville-missouri",
@@ -740,6 +770,10 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "Tippecanoe County Vital Records; Lafayette Jeff Wall of Fame Citation of Sarah Kimbrell Hicks (2001); Robert P. 'Bob' Hicks Memorial Tribute (June 27, 2019).",
     "bio": "Son of Bob and Sarah (Kimbrell) Hicks of Lafayette; resides in Valparaiso, Indiana, with his wife Cindy Hicks, where they raised four children: Avery, Carson, Xavier, and Maddie Hicks.",
     "docIds": [
+      "doc-real-portrait-kevin-hicks-valparaiso",
+      "doc-real-photo-bob-sarah-hicks-15person-family",
+      "doc-real-photo-bob-sarah-hicks-nuclear-family-1980s",
+      "doc-real-photo-kevin-cindy-hicks-couple-valparaiso",
       "doc-portrait-bob-hicks",
       "doc-lsc-wall-of-fame-sarah",
       "doc-ai-wanakena-camp",
@@ -816,6 +850,10 @@ export const PEOPLE: PersonNode[] = [
       }
     ],
     "docIds": [
+      "doc-real-portrait-cindy-hicks-valparaiso",
+      "doc-real-photo-bob-sarah-hicks-15person-family",
+      "doc-real-photo-kevin-cindy-hicks-couple-valparaiso",
+      "doc-real-portrait-cindy-hicks-solo-redeemed",
       "doc-photo-hilton-head",
       "doc-vital-birth-avery-hicks",
       "doc-modern-residence-avery-hicks",
@@ -856,6 +894,20 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "Harlow Dunham Curtis, Descendants of Thomas (5) Buell (1956), p. 145; Original Framed Gov. Otis R. Bowen Sagamore of the Wabash Commission (Oct. 13, 1976); Hippensteel Memorial (June 27, 2019).",
     "bio": "Born Jan. 12, 1950 in Syracuse, N.Y., moving at age three to 1016 S. 22nd Street in Lafayette (recorded at age six in the 1956 Buell Genealogy alongside brothers Bill and John). Married Sarah Jane Kimbrell at First Baptist Church in Aug. 1970 and graduated Purdue University in 1975. Commissioned a Sagamore of the Wabash by Gov. Otis R. Bowen, M.D. on Oct. 13, 1976 at age 26 ('distinguished by his Humanity in Living, his Loyalty in Friendship, his Wisdom in Council, and his Inspiration in Leadership'), he spent 38 years as a beloved teacher and Athletic Director in the Tippecanoe School Corporation (Southwestern and Wea Ridge Middle Schools). Stood as the 2002 Republican nominee for Indiana House District 27, chaired the Tippecanoe County Republican Party for six years beginning in 2007 (2007–2013), and managed scores of local campaigns as \"C.B.\" (\"Campaign Bob\"), while spending cherished summers at the family camp in Wanakena in the Adirondacks and cheering on his seven grandchildren as \"GrandBob.\"",
     "docIds": [
+      "doc-real-portrait-bob-hicks-2019-hippensteel-full",
+      "doc-real-nautilus-1967-bob-hicks-spread",
+      "doc-real-photo-avery-hicks-2018-grad-bob-sarah",
+      "doc-real-photo-bob-sarah-hicks-15person-family",
+      "doc-real-photo-bob-sarah-hicks-1970-wedding",
+      "doc-real-photo-bob-sarah-hicks-2016-hawaii",
+      "doc-real-photo-bob-sarah-hicks-nuclear-family-1980s",
+      "doc-real-photo-bob-sarah-hicks-porch",
+      "doc-real-photo-bob-sarah-hicks-studio",
+      "doc-real-photo-bob-sarah-ryan-amber-hicks-wedding",
+      "doc-real-photo-sarah-maddie-bob-hicks-2016-vca",
+      "doc-real-portrait-bob-hicks-1967-jefferson",
+      "doc-real-portrait-bob-hicks-1967-managers",
+      "doc-real-portrait-bob-hicks-speaking-crop",
       "doc-portrait-bob-hicks",
       "doc-sagamore-wabash-1976",
       "doc-bob-hicks-service-honors",
@@ -954,6 +1006,19 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "Lafayette School Corporation Board of School Trustees Official Rolls (1987–2002); Lafayette Jefferson High School Wall of Fame Citation (Class of 2001); Tippecanoe Co. Marriage Register (Aug. 1970).",
     "bio": "Lafayette Jefferson High School graduate (Class of 1968) and 2001 inductee into the Lafayette Jeff Wall of Fame. Appointed to the Lafayette School Corporation (LSC) Board of School Trustees in 1987 and elected three times (1990, 1994, 1998), she served three terms as LSC School Board President (1990, 1991, and 1999), served as Regional Director of the Indiana School Boards Association (1996–1999), was twice appointed to the Indiana State Advisory Committee for Textbook Adoption (1995, 1999), and served as Vice President & State Community Reinvestment Act Officer at Bank One, Indiana, NA.",
     "docIds": [
+      "doc-real-portrait-sarah-kimbrell-hicks-adult-studio",
+      "doc-real-nautilus-1967-sarah-kimbrell-spread",
+      "doc-real-photo-avery-hicks-2018-grad-bob-sarah",
+      "doc-real-photo-bob-sarah-hicks-15person-family",
+      "doc-real-photo-bob-sarah-hicks-1970-wedding",
+      "doc-real-photo-bob-sarah-hicks-2016-hawaii",
+      "doc-real-photo-bob-sarah-hicks-nuclear-family-1980s",
+      "doc-real-photo-bob-sarah-hicks-porch",
+      "doc-real-photo-bob-sarah-hicks-studio",
+      "doc-real-photo-bob-sarah-ryan-amber-hicks-wedding",
+      "doc-real-photo-sarah-maddie-bob-hicks-2016-vca",
+      "doc-real-portrait-sarah-kimbrell-1967-jefferson",
+      "doc-real-portrait-sarah-kimbrell-hicks-2016",
       "doc-lsc-wall-of-fame-sarah",
       "doc-portrait-bob-hicks",
       "doc-photo-lafayette-courthouse",
@@ -1047,6 +1112,7 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "Harlow Dunham Curtis, Descendants of Thomas (5) Buell (1956), p. 145; Sept. 15, 1948 Syracuse Post-Standard; 1966 Purdue University Debris, p. 374.",
     "bio": "Born in wartime Syracuse in July 1944 — given his grandfather Seward Bliss Hicks’s name — and moved with his parents to 1016 South 22nd Street in Lafayette in 1953 at age nine. Photographed in the 1966 Purdue University Debris yearbook (p. 374); resides in Indianapolis with wife Charlotte.",
     "docIds": [
+      "doc-real-portrait-bill-hicks-1962-jefferson",
       "doc-debris-1966-bill",
       "doc-buell-1956-hicks",
       "doc-portrait-charles-hicks",
@@ -1160,6 +1226,8 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "Sept. 2007 Lafayette Journal & Courier Obituary of Leslie M. 'Les' Kimbrell; Aug. 2018 Obituary of Gertrude Jane (Holt) Kimbrell Schwartz.",
     "bio": "Son of Les Kimbrell and Gertrude Jane Holt and brother of Sarah (Kimbrell) Hicks and Susan \"Susie\" McCord in Lafayette, Indiana.",
     "docIds": [
+      "doc-real-portrait-bud-kimbrell-1962-jefferson",
+      "doc-real-portrait-bud-kimbrell-1962-diving",
       "doc-photo-indy-speedway",
       "doc-vital-birth-bud-kimbrell",
       "doc-vital-marriage-bud-kimbrell",
@@ -1210,6 +1278,7 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "Sept. 2007 Lafayette Journal & Courier Obituary of Leslie M. 'Les' Kimbrell; Aug. 2018 Lafayette Memorial of Gertrude Jane (Holt) Kimbrell Schwartz.",
     "bio": "Daughter of Les Kimbrell and Gertrude Jane Holt and sister of Sarah (Kimbrell) Hicks and Bud Kimbrell.",
     "docIds": [
+      "doc-real-portrait-susie-kimbrell-1965-jefferson",
       "doc-photo-lafayette-courthouse",
       "doc-vital-birth-susie-mccord",
       "doc-census-1950-susie-mccord",
@@ -1359,6 +1428,7 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "Ronald Harold Woody Obituary (March 26, 2015) & W. Louise Woody Obituary (June 4, 2024), Newcomer’s Floral Hills; Raytown Educational Foundation & Truman Heartland Community Foundation Board Rolls.",
     "bio": "Daughter of Raytown track standout, U.S. Army veteran, and Woody’s Carpets founder Ronald Harold \"Woody\" Woody (1927–2015), and cherished daughter of blended-family matriarch Wilhelmina \"Louise\" (Tiedt) Woody (1932–2024). With husband Mike Gerding she raised sons Ryan and Chris Gerding across Raytown and Lee’s Summit, presided over the Raytown Educational Foundation (2006–2014), co-founded the Ronald H. Woody Track Scholarship at Raytown High School, and serves as a Board Director of the Truman Heartland Community Foundation.",
     "docIds": [
+      "doc-real-portrait-linda-gerding-ref",
       "doc-portrait-ryan-gerding",
       "doc-vault-woody-2015-floral-hills",
       "doc-vault-woody-track-scholarship",
@@ -1434,6 +1504,11 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "1942 Syracuse University Onondagan, pp. 276–77 (221 McLennan Ave.); 1956 Buell Genealogy, p. 145; 1973 Purdue Debris, p. 368; March 10, 2015 Purdue/Hippensteel Obituary.",
     "bio": "Orphaned at twenty when both parents died in Syracuse in 1940, he lived at 221 McLennan Avenue while completing his 1942 Syracuse A.B., married Ruth Frances Muller, and spent WWII engineering statistical quality control on the top-secret Mark 53 VT Proximity Fuze for U.S. Naval Ordnance at Eastman Kodak. Co-founded the American Society for Quality Control (1946), earned his Syracuse Ph.D. (1953), and served decades at Purdue as Professor of Statistics, Head of the Department of Education, Phi Beta Kappa President, and Lafayette School Board trustee.",
     "docIds": [
+      "doc-real-portrait-charles-hicks-2001-purdue",
+      "doc-real-onondagan-1941-charles-hicks-spread",
+      "doc-real-portrait-charles-hicks-1941-syracuse",
+      "doc-real-portrait-charles-hicks-1978-school-board",
+      "doc-real-purdue-1985-charlie-hicks-stat",
       "doc-portrait-charles-hicks",
       "doc-syracuse-1942-charles",
       "doc-wwii-proximity-fuze",
@@ -1614,6 +1689,10 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "1930 & 1940 U.S. Federal Censuses (Montgomery & Tippecanoe Cos., Ind.); U.S. Army WWII Occupied Japan Discharge; Purdue University 1953 B.S.M.E. Roll; USAC Charter Scorer Roll (Jan. 8, 1956); Sept. 11, 2007 Soller-Baker Obituary (FG #66510523).",
     "bio": "Graduated Lafayette Jefferson High School in 1945, served in the U.S. Army stationed in Japan at the close of World War II, and returned on the GI Bill to earn his B.S. in Mechanical Engineering from Purdue University in 1953. Owned Kimbrell’s Garage in Lafayette for 36 years (retiring 1984), became a charter member and the very first official scorer in USAC history (Jan. 8, 1956), worked Timing & Scoring for decades at the Indianapolis 500, and was inducted as Board Member Emeritus of the National Midget Auto Racing Hall of Fame.",
     "docIds": [
+      "doc-real-portrait-les-kimbrell-1945-jefferson",
+      "doc-real-nautilus-1940-holt-kimbrell-spread",
+      "doc-real-nautilus-1945-les-kimbrell-spread",
+      "doc-real-portrait-les-kimbrell-1940-jefferson",
       "doc-photo-indy-speedway",
       "doc-wwii-tokyo-bay",
       "doc-fountain-1920-kimbrell",
@@ -1704,6 +1783,8 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "1930 & 1940 U.S. Federal Censuses (Delaware & Tippecanoe Cos., Ind.); Lafayette Journal & Courier Obituary (Aug. 9, 2018); Rest Haven Memorial Park Monument (FG #192072933).",
     "bio": "Born in Selma near Muncie in Delaware County, Indiana, eldest among the six children of Paul J. Holt and Dorothea Leeper (with sisters H. Jean Goodwin, Rebecca Jo \"Becky\" Strange, and Martha June Pechin, and brothers Charles F. and Harry Holt). Lived to age 94 in Lafayette.",
     "docIds": [
+      "doc-real-portrait-jane-holt-1941-jefferson",
+      "doc-real-nautilus-1940-holt-kimbrell-spread",
       "doc-portrait-martha-holt",
       "doc-photo-lafayette-courthouse",
       "doc-lsc-wall-of-fame-sarah",
@@ -1783,6 +1864,7 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "Millard Family Chapels Obituary (Nov. 11, 2015); WWII U.S. Navy Service Roll; Mount Pleasant Cemetery Inscription, New Franklin, Howard Co., Mo.",
     "bio": "Raised on his parents’ Howard County farm outside New Franklin, graduated Boonville High School in 1941, and served aboard ship in the U.S. Navy during World War II. Married Carrie Anna Biesemeyer in November 1946, spent 18 years at the National Bank of Boonville, co-owned the Cooper County Abstract Company, chaired the Boonville Public School Board, served five years as Scoutmaster of Troop 69, and sat in the St. Louis Cardinals dugout in a Joe \"Ducky\" Medwick jersey for his 90th birthday before passing away on Veterans Day 2015.",
     "docIds": [
+      "doc-real-portrait-leroy-gerding",
       "doc-wwii-tokyo-bay",
       "doc-boonville-missouri",
       "doc-vault-leroy-gerding-2015-obit",
@@ -2100,6 +2182,10 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "Curtis, Descendants of Thomas (5) Buell (1956), p. 145; 1900, 1910, 1920 & 1930 U.S. Censuses, Syracuse, Onondaga Co., N.Y.; Truxton Rural Cemetery Monument (FG #82180104).",
     "bio": "Syracuse native uniting Upstate New York Muller and English Warwickshire Spencer heritage with the Cortland County Call and Buell families.",
     "docIds": [
+      "doc-real-portrait-william-muller-1919",
+      "doc-real-photo-sarah-spencer-william-muller-cabinet",
+      "doc-real-photo-william-muller-1919-inscribed-mount",
+      "doc-real-portrait-william-muller-1906",
       "doc-buell-1956-hicks",
       "doc-photo-syracuse",
       "doc-art-1918-flu",
@@ -2408,6 +2494,7 @@ export const PEOPLE: PersonNode[] = [
       }
     ],
     "docIds": [
+      "doc-real-portrait-dorothea-leeper-1922",
       "doc-portrait-martha-holt",
       "doc-photo-muncie-delaware",
       "doc-vital-birth-jane-holt",
@@ -3067,6 +3154,7 @@ export const PEOPLE: PersonNode[] = [
       }
     ],
     "docIds": [
+      "doc-real-portrait-charles-teeple-1920",
       "doc-photo-oakwood-syracuse",
       "doc-vital-birth-abbie-teeple",
       "doc-vital-marriage-abbie-teeple",
@@ -3180,6 +3268,8 @@ export const PEOPLE: PersonNode[] = [
       }
     ],
     "docIds": [
+      "doc-real-portrait-albert-muller",
+      "doc-real-photo-albert-sarah-muller-60th-anniversary",
       "doc-photo-syracuse-1900",
       "doc-vital-birth-william-muller",
       "doc-vital-marriage-william-muller",
@@ -3235,6 +3325,9 @@ export const PEOPLE: PersonNode[] = [
       }
     ],
     "docIds": [
+      "doc-real-portrait-sarah-spencer-muller",
+      "doc-real-photo-albert-sarah-muller-60th-anniversary",
+      "doc-real-photo-sarah-spencer-william-muller-cabinet",
       "doc-photo-honington",
       "doc-photo-syracuse-1900",
       "doc-vital-birth-william-muller",
@@ -4443,6 +4536,7 @@ export const PEOPLE: PersonNode[] = [
       }
     ],
     "docIds": [
+      "doc-real-portrait-william-spencer",
       "doc-photo-honington",
       "doc-vital-birth-sarah-spencer",
       "doc-vital-marriage-sarah-spencer",
@@ -4498,6 +4592,7 @@ export const PEOPLE: PersonNode[] = [
       }
     ],
     "docIds": [
+      "doc-real-portrait-sarah-jutton-spencer",
       "doc-photo-honington",
       "doc-vital-birth-sarah-spencer",
       "doc-vital-marriage-sarah-spencer",
@@ -4747,7 +4842,7 @@ export const PEOPLE: PersonNode[] = [
       "Eunice Bennett (m. Sept. 1, 1811)"
     ],
     "evidenceGrade": "Established",
-    "primarySource": "John Homer Bliss, Bliss Family Genealogy (1881), #1409, p. 202; 1810–1875 Stratford & Salisbury Censuses; Fairview Cemetery Left Section Monument (d. Feb. 26, 1877; FG #35395017).",
+    "primarySource": "John Homer Bliss, Bliss Family Genealogy (1881), #1409, p. 202; 1810–1875 Stratford & Salisbury Censuses; Fairview Cemetery Left Section Monument, Salisbury Center, N.Y. (d. Feb. 26, 1877).",
     "bio": "Bound out at age eleven after his mother’s death, he earned his freedom four months early by clearing four acres of heavy virgin timber at one acre per month — his lifelong \"freedom job.\" Bought 100 acres in Stratford in Sept. 1803, farmed there forty years, and retired across the town line to Salisbury, living to age 94.",
     "docIds": [
       "doc-bliss-1881-jacob",
@@ -4796,7 +4891,7 @@ export const PEOPLE: PersonNode[] = [
       {
         "grade": "Established",
         "claim": "Married Capt. Najah Bennett’s daughter Eunice Bennett on Sept. 1, 1811, raised ten children, and lived to age 94 in Salisbury (d. Feb. 26, 1877, Fairview Cemetery).",
-        "citation": "1850–1875 Salisbury Censuses; Fairview Cemetery Monument (FG #35395017)."
+        "citation": "1850–1875 Salisbury Censuses; Fairview Cemetery Left Section Monument, Salisbury Center, N.Y."
       }
     ]
   },
@@ -5890,6 +5985,7 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "Watford Parish Register (bapt. Jan. 23, 1602/3); Bradford Passenger Roll; 1623 Land Division (2 acres) & 1627 Cattle Division (11th Lot in Gov. Bradford's household); Plymouth Colony Wills 3:2:105 (Will dated Jan. 2, 1677/8, proved March 5, 1677/8); GSMD Vol. 19.",
     "bio": "Sailed aboard the Mayflower in 1620 as a seventeen-year-old youth alongside his father Thomas. Survived the devastating first winter after his father died, operated the Jones River ferry at Duxbury, and served as Lieutenant of the Nauset (Eastham) militia and member of Plymouth’s Council of War.",
     "docIds": [
+      "doc-real-plaque-lt-joseph-rogers-mayflower",
       "doc-bradford-passengers",
       "doc-photo-plymouth-rock",
       "doc-photo-delfshaven",
@@ -5960,6 +6056,7 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "Watford Parish Register, Northamptonshire (m. Alice Cosford Oct. 24, 1597); Aug. 13, 1585 Will of William Rogers & April 9, 1601 Will of George Cosford; Leiden Poorterboek F:f.97v (June 25, 1618) & Barbarasteeg Sale (April 1, 1620); 1620 Compact; GSMD Vol. 19.",
     "bio": "Camlet merchant and citizen of Leiden, Holland (1618), who sold his house on the Barbarasteeg in April 1620 to embark on the Mayflower with eldest son Joseph. Signed the Mayflower Compact on Nov. 11, 1620, and died during the first winter’s \"general sickness.\"",
     "docIds": [
+      "doc-real-relief-mayflower-compact-dallin-provincetown",
       "doc-bradford-compact",
       "doc-bradford-passengers",
       "doc-photo-plymouth-rock",
@@ -6098,6 +6195,8 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "All Saints Parish Register, Upper Clatford, Hampshire (bapt. April 30, 1581); William Strachey, True Reportory (1610 Bermuda); 1620 Mayflower Compact; Plymouth Colony Wills 1:61–63 (Will dated June 6, 1644, proved Aug. 20, 1644); GSMD Vol. 6.",
     "bio": "The only Mayflower passenger who had previously lived in the New World: shipwrecked on Bermuda aboard the Sea Venture in 1609 (the tempest that inspired Shakespeare’s The Tempest), survived Jamestown until 1614, returned to London, and sailed again on the Mayflower in 1620. Signed the Mayflower Compact, accompanied Myles Standish on first contact patrols, hosted diplomat Samoset in his house, and served as Assistant Governor of Plymouth Colony.",
     "docIds": [
+      "doc-real-relief-mayflower-compact-dallin-provincetown",
+      "doc-real-autograph-stephen-hopkins-1644-will",
       "doc-bradford-compact",
       "doc-bradford-passengers",
       "doc-art-mayflower-harbor",
@@ -6764,6 +6863,8 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "Corpus Christi College, Cambridge Matriculation & Fellowship Rolls (1592–1604); St. Mary's Greasley Parish Register (m. Bridget White Feb. 15, 1603/4); Green Gate Deed, Leiden (May 5, 1611); Oct. 15, 1622 Leiden Poll Tax; Pieterskerk Burial Ledger (March 4, 1625).",
     "bio": "Fellow of Corpus Christi College, Cambridge, and spiritual leader of the Scrooby and Leiden Separatist congregation. Organized the 1620 Mayflower expedition from his Green Gate residence in Leiden, delivering the famous farewell charge at Delfshaven (\"the Lord hath more truth and light yet to break forth out of His holy Word\") while remaining temporarily with the majority of the flock before dying in 1625.",
     "docIds": [
+      "doc-real-autograph-john-robinson-leiden",
+      "doc-real-plaque-john-robinson-pieterskerk-leiden-1891",
       "doc-buell-1956-bradford",
       "doc-photo-leiden-pieterskerk",
       "doc-photo-robinson-prayer",
@@ -7063,6 +7164,11 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "Austerfield Parish Register (bapt. March 19, 1589/90); Leiden Betrothal Book (Nov. 1613); Of Plimoth Plantation Autograph MS; Plymouth Colony Wills 2:1:53 (May 9, 1657 nuncupative will); GSMD Vol. 22, pp. 1–6.",
     "bio": "Orphaned Yorkshire yeoman’s son who joined the Scrooby Separatists as a teenager, escaped to Holland in 1608, and sailed on the Mayflower in 1620. Signed the Mayflower Compact, succeeded John Carver as Governor in spring 1621, was re-elected thirty times through 1656, negotiated the fifty-year peace treaty with Pokanoket Sachem Massasoit, and wrote the foundational American chronicle Of Plimoth Plantation — whose surviving autograph manuscript is displayed in this archive.",
     "docIds": [
+      "doc-real-portrait-gov-william-bradford-dallin-statue",
+      "doc-real-coin-gov-william-bradford-1920-pilgrim-half-dollar",
+      "doc-real-relief-mayflower-compact-dallin-provincetown",
+      "doc-real-statue-gov-william-bradford-dallin-plymouth",
+      "doc-real-autograph-gov-william-bradford-1613-plymouth",
       "doc-bradford-compact",
       "doc-bradford-passengers",
       "doc-buell-1956-bradford",
@@ -7551,6 +7657,10 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "Bradford, Of Plimoth Plantation MS; PCC Will of Humphrey Howland (May 28, 1646, PROB 11/197/73, 110 Twisse); Plymouth Colony Wills 3:1:49–54 (Will dated May 29, 1672, proved March 5, 1672/3); GSMD Vol. 23 / White, Vol. 1.",
     "bio": "Sailed on the Mayflower in 1620 as steward to Gov. John Carver. During a fierce mid-Atlantic storm, a lurch of the ship hurled him into the ocean; as Bradford recorded, he caught hold of the trailing topsail halyards underwater, held fast, and was hauled back aboard with a boat hook — living past eighty to sign the Mayflower Compact, command Plymouth’s Kennebec fur post in Maine, serve as Deputy and Assistant Governor, and leave ten surviving children with fellow Mayflower passenger Elizabeth Tilley.",
     "docIds": [
+      "doc-real-relief-mayflower-compact-dallin-provincetown",
+      "doc-real-autograph-john-howland-mayflower",
+      "doc-real-monument-john-howland-burial-hill-plymouth",
+      "doc-real-plaque-tilley-howland-henlow-mayflower",
       "doc-bradford-compact",
       "doc-bradford-passengers",
       "doc-bosworth-howland",
@@ -7625,6 +7735,8 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "Henlow Parish Register, Bedfordshire (bapt. Aug. 30, 1607); Bradford 1650 Passenger Accounting; Bristol Co. Probate 1:13–14 (Swansea Will dated Dec. 17, 1686, proved Jan. 10, 1687/8); White, John Howland, Vol. 1.",
     "bio": "Arrived at Plymouth aboard the Mayflower at age thirteen, lost both her father and mother during the first winter, and grew up in the Carver–Howland household before marrying John Howland. One of the very last living survivors of the 1620 voyage when she died at age eighty in Swansea in December 1687.",
     "docIds": [
+      "doc-real-monument-john-howland-burial-hill-plymouth",
+      "doc-real-plaque-tilley-howland-henlow-mayflower",
       "doc-bradford-passengers",
       "doc-bosworth-howland",
       "doc-photo-howland-house",
@@ -7693,6 +7805,8 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "Henlow Parish Register, Bedfordshire (bapt. Dec. 19, 1571; m. Joan [Hurst] Rogers Sept. 20, 1596; bapt. of Elizabeth Aug. 30, 1607); Dec. 31, 1612 Will of Robert Tilley; Bradford, Of Plimoth Plantation; Ward, TAG 52:198–208.",
     "bio": "Bedfordshire yeoman who signed the Mayflower Compact on Nov. 11, 1620, volunteered for the snowy Dec. 6 Cape Cod shallop expedition that fought the First Encounter at Eastham and sounded Plymouth Harbor, and succumbed with his wife Joan later that first winter.",
     "docIds": [
+      "doc-real-relief-mayflower-compact-dallin-provincetown",
+      "doc-real-plaque-tilley-howland-henlow-mayflower",
       "doc-bradford-compact",
       "doc-bradford-passengers",
       "doc-photo-plymouth-rock",
@@ -7758,6 +7872,7 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "Henlow Parish Register, Bedfordshire (bapt. March 13, 1567/8 as dau. of William Hurst; m.1 Thomas Rogers June 18, 1593; m.2 John Tilley Sept. 20, 1596); Bradford Passenger Accounting; Ward, TAG 52:198–208 & TAG 60:171–73.",
     "bio": "Crossed the Atlantic aboard the Mayflower with her husband John Tilley and thirteen-year-old daughter Elizabeth; died during the first winter at Plymouth.",
     "docIds": [
+      "doc-real-plaque-tilley-howland-henlow-mayflower",
       "doc-bradford-passengers",
       "doc-photo-plymouth-rock",
       "doc-photo-henlow-church",
@@ -8016,6 +8131,7 @@ export const PEOPLE: PersonNode[] = [
     ],
     "bio": "Woolcomber already living in Leiden before the Scrooby congregation arrived, marrying French-speaking Walloon Protestant refugee Hester Mahieu there in 1603. Embarked on the Speedwell and transferred onto the Mayflower in 1620 with eldest son John, signed the Mayflower Compact, welcomed Hester and their younger children on the Anne in 1623, surveyed Plymouth Colony highways, and lived past eighty — Bradford writing in 1650 that \"Francis Cooke is still living, a very olde man, and hath seene his childrens children have children.\"",
     "docIds": [
+      "doc-real-relief-mayflower-compact-dallin-provincetown",
       "doc-bradford-compact",
       "doc-bradford-passengers",
       "doc-photo-leiden-pieterskerk",
@@ -10764,6 +10880,8 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "St. Peter's Parish Register, Wootton Wawen, Warwickshire (bapt. July 26, 1607); Colonial Records of Connecticut (25-term Deputy); Killingworth Town Records; Anderson, GMD (2015), p. 142.",
     "bio": "Son of George Griswold of Wootton Wawen and Kenilworth, Warwickshire. Emigrated to Windsor in 1639 with Rev. Ephraim Huit, founded Killingworth (named \"Kenilworth\" after his Warwickshire parish), and served as its first Deacon, Justice of the Peace, and twenty-five-term Deputy to the Connecticut General Court.",
     "docIds": [
+      "doc-real-monument-edward-griswold-killingworth",
+      "doc-real-seal-arms-matthew-edward-griswold-1892",
       "doc-rec-edward-griswold",
       "doc-rec-deborah-griswold",
       "doc-rec-margaret-griswold",
@@ -11541,6 +11659,7 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "Cathedral Church of St. Peter & St. Paul, Sheffield, Yorkshire (bapt. June 5, 1642); Norwich Vital Records 1:6 (m. Dec. 12, 1666); Old Windham Cemetery Monument (d. Jan. 16, 1729/30, aged 87).",
     "bio": "Son of Sheffield master cutler Thomas Bingham and Anna Stenton; crossed to Connecticut at seventeen, became one of the thirty-five original 1660 founding proprietors of Norwich at age eighteen, and served thirty-five years as Selectman and Deacon of Windham.",
     "docIds": [
+      "doc-real-autograph-deacon-thomas-bingham-1696",
       "doc-rec-thomas-bingham",
       "doc-rec-mary-rudd",
       "doc-wm-norwich-colonial-green-connecticut",
@@ -15094,6 +15213,8 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "1880 U.S. Census, Powell Co., Ky.; Missouri State Board of Health Death Certificate (March 7, 1928, Bates Co., Mo.); Oak Hill Cemetery Monument, Butler, Bates Co., Mo. (FG #102383607).",
     "bio": "Born Jan. 27, 1851 in Estill County, Kentucky — whose nickname \"Mart\" was passed directly to his Indiana grandson Mart Howard Kimbrell! Farmed in Kentucky before moving west to Bates County on the Missouri border.",
     "docIds": [
+      "doc-real-portrait-martin-van-buren-howard",
+      "doc-real-photo-martin-mary-fritts-howard-couple",
       "doc-rec-martin-van-buren-howard",
       "doc-rec-elizabeth-jane-howard",
       "doc-rec-mary-elizabeth-fritts",
@@ -15136,6 +15257,8 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "1880 U.S. Census, Powell Co., Ky.; Missouri State Board of Health Death Certificate (Sept. 9, 1918, Bates Co., Mo.); Oak Hill Cemetery Monument, Butler, Bates Co., Mo. (FG #102383625).",
     "bio": "Born in Clay City, Powell County, Kentucky, in August 1851; mother of Wingate farm matriarch Elizabeth Jane (Howard) Kimbrell.",
     "docIds": [
+      "doc-real-portrait-mary-elizabeth-fritts-howard",
+      "doc-real-photo-martin-mary-fritts-howard-couple",
       "doc-rec-mary-elizabeth-fritts",
       "doc-rec-elizabeth-jane-howard",
       "doc-rec-martin-van-buren-howard",
@@ -15288,6 +15411,7 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "1860 U.S. Census, Howard Co., Ind.; NARA Minor Children's Civil War Pension File of Pvt. Adam Ferrell (Co. H, 34th Ind. Inf.); March 4, 1869 Indiana Marriage Record; July 4, 1926 Indiana Death Certificate (FG #46575194).",
     "bio": "Eleven years old when her father Pvt. Adam Ferrell of the 34th Indiana Infantry perished at Vicksburg in July 1863; married fellow Union soldier John Andrew Pittser in 1869 and passed away on Independence Day 1926 in Kirklin.",
     "docIds": [
+      "doc-real-portrait-nancy-jane-ferrell-pittser",
       "doc-rec-nancy-jane-ferrell",
       "doc-rec-john-andrew-pittser",
       "doc-wm-vicksburg-siege-lines-1863",
@@ -15433,6 +15557,7 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "Highland Co., Ohio Marriage Register (Nov. 25, 1841); Ayres, Highland Pioneer Sketches & Thompson, Descendants of Andrew Jackson Pittser (Bishir/Pitzer Archive F1228); 1850 & 1860 Howard Co., Ind. Censuses; Lincoln Co., Okla. Gravestone (FG #83143537).",
     "bio": "Born in the Shenandoah/Potomac valley of Berkeley County, Virginia, married Quaker-descended Mahala Jane Ratcliff in Highland County, Ohio, on Nov. 25, 1841, pioneered Howard County, Indiana, by the 1850s, and joined the Oklahoma territorial homesteading frontier in his seventies.",
     "docIds": [
+      "doc-real-portrait-andrew-jackson-pittser",
       "doc-rec-andrew-jackson-pittser",
       "doc-rec-john-andrew-pittser",
       "doc-rec-mahala-jane-ratcliff",
@@ -16046,6 +16171,7 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "Preston Co., W.Va. Birth Register (Oct. 23, 1865); Sept. 14, 1895 Marriage Record to Orie Olive Jones; 1870–1940 Liberty Twp., Delaware Co., Ind. Censuses; Mount Tabor Cemetery (FG #90570499).",
     "bio": "Born Oct. 23, 1865 in Newburg, Preston County, in two-year-old West Virginia — eldest child of Union Capt. Samuel Holt and Maria Elizabeth McGee — and brought as a toddler to Liberty Township (Selma) in Delaware County, Indiana.",
     "docIds": [
+      "doc-real-portrait-elmer-holt",
       "doc-rec-elmer-holt",
       "doc-rec-orie-olive-jones",
       "doc-wm-harpers-ferry-bo-railroad-civil-war",
@@ -16282,6 +16408,8 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "1880 U.S. Federal Census, Danville, Vermilion Co., Ill. (NARA T9); Spring Hill Cemetery Monument & Interment Register, Danville, Ill. (FG #30193924).",
     "bio": "Born in Bartholomew County, Indiana, in July 1844 and settled across the Wabash line in Vermilion County, Illinois, with wife Margaret Rebecca Randall before dying at age thirty-seven.",
     "docIds": [
+      "doc-real-portrait-dewitt-clinton-jones-1865",
+      "doc-real-photo-dewitt-margaret-randall-jones-1865",
       "doc-rec-dewitt-clinton-jones",
       "doc-rec-orie-olive-jones",
       "doc-rec-margaret-rebecca-randall",
@@ -16326,6 +16454,9 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "1850–1870 Vermillion Co., Ind. / Vermilion Co., Ill. Censuses; Illinois State Death Certificate (Nov. 7, 1938); Spring Hill Cemetery, Danville, Ill. (FG #30193449).",
     "bio": "Widowed at thirty-three in 1882, she raised daughter Orie Olive (Jones) Holt and lived to ninety in Danville, Illinois.",
     "docIds": [
+      "doc-real-portrait-margaret-rebecca-randall",
+      "doc-real-photo-dewitt-margaret-randall-jones-1865",
+      "doc-real-portrait-margaret-rebecca-randall-1865",
       "doc-rec-margaret-rebecca-randall",
       "doc-rec-orie-olive-jones",
       "doc-rec-dewitt-clinton-jones",
@@ -16466,6 +16597,8 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "1850, 1860 & 1870 U.S. Federal Censuses (Vermillion Co., Ind. & Vermilion Co., Ill.); Johnson Cemetery Monument, Vermilion Co., Ill. (FG #11628095).",
     "bio": "Migrated west from Orange County in the Hudson Highlands of New York to the Wabash River valley, marrying pioneer preacher Rev. William Stutler’s daughter Sarah.",
     "docIds": [
+      "doc-real-portrait-jasper-writer-randall",
+      "doc-real-photo-sarah-stutler-jasper-randall-tintype",
       "doc-rec-jasper-writer-randall",
       "doc-rec-margaret-rebecca-randall",
       "doc-rec-sarah-stutler",
@@ -16511,6 +16644,8 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "Vermillion Co., Ind. Will Book 1, pp. 11–12 (Oct. 1830 Will of Rev. William Stutler); 1850–1880 Censuses; Johnson Cemetery Monument (FG #11628070).",
     "bio": "Daughter of western Virginia pioneer minister Rev. William Stutler and Martha Ellen Upton; named in her father’s 1830 Vermillion County, Indiana will and lived to eighty in Danville.",
     "docIds": [
+      "doc-real-portrait-sarah-stutler-randall",
+      "doc-real-photo-sarah-stutler-jasper-randall-tintype",
       "doc-rec-sarah-stutler",
       "doc-rec-margaret-rebecca-randall",
       "doc-rec-jasper-writer-randall",
@@ -16687,6 +16822,7 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "Monongalia Co., Va. Marriage Bond (Jan. 10, 1811); Vermillion Co., Ind. Will Book 1, pp. 11–12 (1830); 1840–1860 Indiana Censuses; FG #88702670.",
     "bio": "Born in Prince George’s County, Maryland, in 1791, married Rev. William Stutler in Monongalia County in 1811, and held the young Vermillion County homestead together after his death in 1830.",
     "docIds": [
+      "doc-real-portrait-martha-ellen-upton-stutler",
       "doc-rec-martha-ellen-upton",
       "doc-rec-sarah-stutler",
       "doc-rec-rev-william-stutler",
@@ -17859,6 +17995,9 @@ export const PEOPLE: PersonNode[] = [
     ],
     "bio": "Born Dec. 10, 1927 near Raytown in Jackson County, Missouri, to Merle and Myrtle (\"Mickey\") Woody, he attended William A. Knotts Grade School and graduated from Raytown High School in 1945 — where his dominance on the cinder track earned him senior election as \"King of Sports\" — before entering two years of U.S. Army service in 1945. After working for the Internal Revenue Service and Davison’s Carpets, he co-opened North Hills Linoleum & Tile in 1962 and founded Woody’s Carpets in Raytown with his wife Louise in 1980, later co-establishing the Ronald H. Woody Track Scholarship with his daughter Linda (Woody) Gerding.",
     "docIds": [
+      "doc-real-portrait-ronald-h-woody-head",
+      "doc-real-portrait-ronald-h-woody-t2",
+      "doc-real-portrait-ronald-h-woody",
       "doc-vault-woody-1945-raytown-army",
       "doc-vault-woody-1961-1980-carpets",
       "doc-vault-woody-2015-floral-hills",
@@ -17919,6 +18058,7 @@ export const PEOPLE: PersonNode[] = [
     ],
     "bio": "Born May 24, 1932 in St. Joseph, Missouri, to Charles Henry Tiedt and Adria Leola Harris, Wilhelmina \"Louise\" Tiedt married Ronald Harold Woody on Nov. 18, 1961, lovingly knitting together seven children across their blended household for more than half a century. Alongside Ronald she co-founded North Hills Linoleum & Tile and Woody’s Carpets in Raytown, cherished thirty-seven summers at their Lake of the Ozarks retreat, and lived in Lee’s Summit to age ninety-two.",
     "docIds": [
+      "doc-real-portrait-louise-tiedt-woody",
       "doc-vault-louise-woody-2024-obit",
       "doc-vault-woody-1961-1980-carpets",
       "doc-vault-tiedt-st-joseph-mount-auburn",
@@ -18073,6 +18213,7 @@ export const PEOPLE: PersonNode[] = [
     ],
     "bio": "Born in Missouri on Oct. 23, 1894, Charles Henry Tiedt made his home in the Missouri River packing and rail city of St. Joseph, Buchanan County, with wife Adria Leola Harris, raising children Doris, Wilma Jean, Wilhelmina \"Louise,\" Charles Raymond, and Norman \"Jerry\" Tiedt before his death in May 1950 and burial at Mount Auburn Cemetery.",
     "docIds": [
+      "doc-real-portrait-charles-henry-tiedt",
       "doc-vault-tiedt-st-joseph-mount-auburn",
       "doc-vault-louise-woody-2024-obit",
       "doc-vault-1950-cole-co-death-charles-tiedt",
@@ -18119,6 +18260,7 @@ export const PEOPLE: PersonNode[] = [
     ],
     "bio": "St. Joseph, Missouri matriarch (1905–1989) who raised the Tiedt children through the Great Depression and postwar years, later marrying John R. Sample and resting beside her family at Mount Auburn Cemetery overlooking the Missouri River bluffs.",
     "docIds": [
+      "doc-real-portrait-adria-leola-harris",
       "doc-vault-tiedt-st-joseph-mount-auburn",
       "doc-vault-louise-woody-2024-obit",
       "doc-vault-1950-cole-co-death-charles-tiedt",
@@ -18703,6 +18845,9 @@ export const PEOPLE: PersonNode[] = [
     ],
     "bio": "Older brother of New Franklin Biesemeyer patriarch Christian Ernst Ludwig Carl Biesemeier. Orphaned at seven when cholera struck their immigrant camp at Pinckney, Warren County, Missouri, in July 1849, Conrad answered President Lincoln’s 1861 call into Company D of the 5th Iowa Volunteer Cavalry — originally organized as the \"Curtis Horse\" for Western Theater service across Missouri, Fort Donelson, Tennessee, and Georgia — rising to Corporal while his younger brother Christian died of Union battle wounds in 1865.",
     "docIds": [
+      "doc-real-portrait-conrad-biesemeier-crop",
+      "doc-real-photo-biesemeier-family-group",
+      "doc-real-portrait-conrad-biesemeier-1899",
       "doc-vault-5th-iowa-cavalry-conrad-biesemeier",
       "doc-vault-pinckney-1849-cholera-probate",
       "doc-vault-lippe-hummerbruch-1847-biesemeier",
@@ -19716,6 +19861,7 @@ export const PEOPLE: PersonNode[] = [
     ],
     "bio": "Born in Leiden in 1632 — just seven years after Pilgrim Pastor John Robinson was buried across town in the Pieterskerk — and brought to Manhattan at age four aboard the Rensselaerswyck. Helped plant the village of New Harlem on his father’s Vredendahl tract, serving as New Harlem’s first Town Clerk, Deacon, and Schout-Fiscal until his death at forty in 1672.",
     "docIds": [
+      "doc-real-autograph-jan-delamontagne-jr-harlem",
       "doc-vault-cbt-1626-1637-leiden-new-amsterdam-montagne",
       "doc-rec-abraham-delamontagne",
       "doc-rec-jan-delamontagne-jr",
@@ -19878,6 +20024,9 @@ export const PEOPLE: PersonNode[] = [
     ],
     "bio": "French Huguenot physician born at Saintes in 1595 who enrolled at the University of Leiden in November 1619 — walking the exact cobblestones beside the Pieterskerk as William Bradford and Pastor John Robinson in the months before the Mayflower sailed. Married Walloon pioneer Jessé de Forest’s daughter Rachel in Leiden in 1626, landed at New Amsterdam in March 1637 aboard the Rensselaerswyck, farmed Vredendahl (modern Harlem and northern Central Park), and governed New Netherland for twenty-six years as First Councilor at Manhattan and Vice-Director at Fort Orange (Albany).",
     "docIds": [
+      "doc-real-autograph-dr-johannes-delamontagne-1636",
+      "doc-real-manuscript-jesse-de-forest-1621-round-robin",
+      "doc-real-manuscript-montagne-rachel-de-forest-1626-leiden-banns",
       "doc-vault-cbt-1626-1637-leiden-new-amsterdam-montagne",
       "doc-rec-jan-delamontagne-jr",
       "doc-rec-dr-johannes-delamontagne",
@@ -19919,6 +20068,8 @@ export const PEOPLE: PersonNode[] = [
     ],
     "bio": "Daughter of Walloon Huguenot visionary Jessé de Forest and Marie du Cloux. Married Leiden medical scholar Johannes de la Montagne at seventeen on Dec. 12, 1626, crossed the winter Atlantic aboard the Rensselaerswyck in 1636–37 alongside her brother Isaac de Forest to claim the Manhattan colony her father had envisioned, and established the Vredendahl farmstead in Harlem before dying in New Amsterdam in October 1643.",
     "docIds": [
+      "doc-real-manuscript-montagne-rachel-de-forest-1626-leiden-banns",
+      "doc-real-monument-jesse-de-forest-avesnes-hainaut",
       "doc-vault-cbt-1626-1637-leiden-new-amsterdam-montagne",
       "doc-rec-jan-delamontagne-jr",
       "doc-rec-dr-johannes-delamontagne",
@@ -19959,6 +20110,10 @@ export const PEOPLE: PersonNode[] = [
     ],
     "bio": "Born c. 1576 in Avesnes-sur-Helpe in Walloon Hainaut, married Marie du Cloux at the Huguenot citadel of Sedan in 1601, and operated a royal cloth-dyeing workshop in Leiden by 1615 — living blocks from Pastor John Robinson’s English Pilgrims. Inspired by the Mayflower’s departure, he penned the famous circular 1621 Leiden 'Round Robin' petition that catalyzed the Dutch West India Company’s 1624 founding of New Amsterdam (New York); though he died exploring the Guiana coast on Oct. 22, 1624, his children Rachel, Isaac, and Hendrick planted his name across Manhattan (honored today by the Jessé de Forest Monument in Battery Park).",
     "docIds": [
+      "doc-real-autograph-jesse-de-forest-1621",
+      "doc-real-manuscript-jesse-de-forest-1621-round-robin",
+      "doc-real-monument-jesse-de-forest-avesnes-hainaut",
+      "doc-real-monument-jesse-de-forest-battery-park-1924",
       "doc-vault-cbt-1626-1637-leiden-new-amsterdam-montagne",
       "doc-rec-rachel-de-forest",
       "doc-rec-jesse-de-forest",
@@ -20303,6 +20458,8 @@ export const PEOPLE: PersonNode[] = [
     ],
     "bio": "Bristol-born scholar who took his Master of Arts at Trinity College, Cambridge, in 1586 and served for a quarter-century (1591–1616) as Vicar of St. Dunstan’s — the famed 'Cathedral of the Weald' in the cloth-weaving town of Cranbrook, Kent. A gifted calligrapher, he personally copied and illuminated Cranbrook’s parchment parish registers that still preserve his children’s baptisms today, and left the 1616 inheritance that carried his sons John and Samuel Eddy to Plymouth Harbor in 1630.",
     "docIds": [
+      "doc-real-tablet-rev-william-eddy-cranbrook-1902",
+      "doc-real-manuscript-rev-william-eddy-cranbrook-register-1598",
       "doc-vault-cbt-1744-1778-bristol-deeds-eddy-bullock",
       "doc-rec-samuel-eddy-plymouth",
       "doc-rec-rev-william-eddy-cranbrook",

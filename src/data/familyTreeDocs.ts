@@ -1,5 +1,12 @@
 import { EXPANDED_ARCHIVAL_DOCS } from './familyTreeExpandedDocs'
 import { BESPOKE_PORTRAITS, BESPOKE_PORTRAIT_DOCS } from './familyBespokePortraits'
+import {
+  REAL_FAMILY_PHOTO_DOC_IDS,
+  REAL_PERSON_PORTRAITS,
+  REAL_PORTRAIT_ARCHIVAL_DOCS,
+} from './familyRealPortraits'
+
+export { REAL_FAMILY_PHOTO_DOC_IDS, REAL_PERSON_PORTRAITS }
 
 export type BranchKey =
   | 'hicks'
@@ -89,6 +96,7 @@ export const BRANCH_META: Record<BranchKey, { label: string; short: string; colo
 }
 
 export const ARCHIVAL_DOCS: ArchivalDoc[] = [
+  ...REAL_PORTRAIT_ARCHIVAL_DOCS,
   // --- RAW MANUSCRIPT & GENEALOGICAL SCANS ---
   {
     id: 'doc-bradford-compact',
@@ -2183,6 +2191,11 @@ export function isAiGeneratedVisual(
 
 /** Resolve a rich historical photograph, portrait, landmark, or scan for every ancestor in the 17-generation tree. */
 export function getPersonVisual(personId: string, branch: BranchKey, gen: number): PersonVisual {
+  // #1 Priority: Verified real human photographs & authentic historical portrait likenesses
+  const realPortrait = REAL_PERSON_PORTRAITS[personId]
+  if (realPortrait) return realPortrait
+
+  // #2 Priority: Bespoke period copperplate/watercolor portraits (with AI fine-print label)
   const bespoke = BESPOKE_PORTRAITS[personId]
   if (bespoke) return bespoke
 
