@@ -89,10 +89,10 @@ export interface FeedEventItem {
   subline: string
 }
 
-const BIRTH_CELEBRATION_WINDOW = 4.8
-const DEATH_MEMORIAL_WINDOW = 4.8
-const OCEAN_CAMPAIGN_WINDOW = 6.5
-const OVERLAND_GLIDE_WINDOW = 5.0
+const BIRTH_CELEBRATION_WINDOW = 2.8
+const DEATH_MEMORIAL_WINDOW = 2.8
+const OCEAN_CAMPAIGN_WINDOW = 6.2
+const OVERLAND_GLIDE_WINDOW = 4.6
 const GOLDEN_ANGLE_RAD = 2.3999632297286533
 
 // Canonical historical waypoints
@@ -1690,8 +1690,8 @@ function computeTrackPriority(
   if (legs.some((l) => l.kind === 'military')) score += 140
   else if (legs.length > 0) score += 45
 
-  if (hasLiveAvatar) score += 140
-  else if (!isAiArt) score += 110
+  if (hasLiveAvatar) score += 170
+  else if (!isAiArt) score += 155
   else if (BESPOKE_PORTRAITS[person.id]) score += 80
 
   return score
@@ -1925,86 +1925,93 @@ export const CAMERA_DIRECTOR_KEYFRAMES: CameraDirectorKeyframe[] = [
   {
     startYear: 1550,
     endYear: 1618,
-    center: [52.3, -0.6],
-    zoom: 5,
+    center: [52.35, -0.6],
+    zoom: 6,
     regionTitle: 'Tudor & Stuart England, Leiden & Old-World Parish Roots',
   },
   {
     startYear: 1618,
     endYear: 1626,
-    center: [46.2, -37.5],
-    zoom: 3,
+    center: [46.5, -35.5],
+    zoom: 4,
     regionTitle: '1620 Mayflower Crossing Across the North Atlantic',
   },
   {
     startYear: 1626,
     endYear: 1695,
-    center: [41.85, -71.7],
-    zoom: 6,
+    center: [41.78, -71.95],
+    zoom: 7,
     regionTitle: 'Plymouth Colony, Rehoboth, Connecticut & New Amsterdam',
   },
   {
     startYear: 1695,
     endYear: 1786,
-    center: [41.5, -74.0],
+    center: [41.6, -73.7],
     zoom: 6,
     regionTitle: 'Colonial New England, Raritan Valley & Mohawk Frontier',
   },
   {
     startYear: 1786,
     endYear: 1815,
-    center: [41.8, -58.0],
+    center: [43.2, -46.0],
     zoom: 4,
     regionTitle: 'Donegal Crossing, Braddock’s Road & 1804 Free-Soil Ohio Trek',
   },
   {
     startYear: 1815,
     endYear: 1846,
-    center: [39.6, -83.5],
+    center: [40.2, -83.2],
     zoom: 5,
     regionTitle: 'Erie Canal, Ohio Valley & Early Missouri Rhineland Pioneers',
   },
   {
     startYear: 1846,
     endYear: 1858,
-    center: [40.8, -46.0],
-    zoom: 3,
-    regionTitle: '1848–1852 Great Atlantic Wave: Cavan to NY & Bremen to New Orleans',
+    center: [44.5, -43.5],
+    zoom: 4,
+    regionTitle: '1848–1852 Great Atlantic Wave: Cavan to NY & Bremen to Missouri',
   },
   {
     startYear: 1858,
     endYear: 1868,
-    center: [36.8, -84.2],
+    center: [37.6, -83.6],
     zoom: 5,
     regionTitle: 'Civil War Campaigns: Vicksburg, Andersonville, Fort Donelson & Petersburg',
   },
   {
     startYear: 1868,
     endYear: 1941,
-    center: [40.3, -85.0],
+    center: [40.4, -84.6],
     zoom: 5,
     regionTitle: 'Heartland Homesteads: Upstate New York, Indiana & Missouri River Valley',
   },
   {
     startYear: 1941,
     endYear: 1948,
-    center: [33.5, -132.0],
-    zoom: 3,
-    regionTitle: 'World War II Duty: Pearl Harbor, Pacific Fleet & Occupied Japan',
+    center: [40.3, -82.8],
+    zoom: 5,
+    regionTitle: 'World War II Duty: Naval Ordnance, Heartland & Pacific Fleet Inset',
   },
   {
     startYear: 1948,
     endYear: 1972,
-    center: [41.1, -83.4],
-    zoom: 5,
+    center: [40.5, -84.4],
+    zoom: 6,
     regionTitle: '1953 Road from Syracuse to Purdue, Lafayette & Boonville',
   },
   {
     startYear: 1972,
-    endYear: 2026,
-    center: [39.6, -90.6],
+    endYear: 2021,
+    center: [39.6, -89.8],
     zoom: 6,
     regionTitle: 'Lafayette & Purdue Meets Boonville, Mizzou & Greater Kansas City',
+  },
+  {
+    startYear: 2021,
+    endYear: 2026,
+    center: [44.2, -41.5],
+    zoom: 4,
+    regionTitle: 'Next Generation: Purdue, Kansas City, U.S. Navy & Opera in Germany',
   },
 ]
 
@@ -2070,9 +2077,19 @@ export function buildPopulationAndWaveSeries(
   return series
 }
 
-export const TIMELAPSE_WAVE_HISTOGRAM: PopulationWaveSample[] = buildPopulationAndWaveSeries(
-  buildAllPortraitTracks()
-)
+let _cachedWaveHistogram: PopulationWaveSample[] | null = null
+
+/**
+ * Lazy-computed & cached wave histogram (zero main-thread cost until Places view opens).
+ */
+export function getTimelapseWaveHistogram(
+  tracks?: PersonPortraitTrack[]
+): PopulationWaveSample[] {
+  if (!_cachedWaveHistogram) {
+    _cachedWaveHistogram = buildPopulationAndWaveSeries(tracks ?? buildAllPortraitTracks())
+  }
+  return _cachedWaveHistogram
+}
 
 /**
  * Build the live scrolling historical chronicle feed for `year`, surfacing active ocean voyages,

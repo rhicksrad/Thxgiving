@@ -14,6 +14,12 @@ export default defineConfig({
         advancedChunks: {
           groups: [
             { name: 'react', test: /node_modules[\\/](react|react-dom|react-router|scheduler)[\\/]/ },
+            { name: 'leaflet', test: /node_modules[\\/]leaflet[\\/]/ },
+            { name: 'tree-people', test: /src[\\/]data[\\/](familyTreePeople|familySurnameColors)\.ts/ },
+            { name: 'tree-vault', test: /src[\\/]data[\\/](familyTreeDocs|familyTreeExpandedDocs|familyBespokePortraits|familyRealPortraits)\.ts/ },
+            { name: 'tree-stories', test: /src[\\/]data[\\/]familyTreeStories\.ts/ },
+            { name: 'tree-chronicle', test: /src[\\/]data[\\/](familyCohesiveStory|familyCohesiveStoryFarsi|familyTreeTimeline|familyCrossedPaths)\.ts/ },
+            { name: 'tree-atlas-data', test: /src[\\/]data[\\/](familyTimelapseRoutes|familyTreePlaces)\.ts/ },
           ],
         },
       },

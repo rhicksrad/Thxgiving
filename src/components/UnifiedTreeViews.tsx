@@ -10,6 +10,7 @@ import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import {
   ARCHIVAL_DOCS,
+  getArchivalDocsForPerson,
   getPersonVisual,
   isAiGeneratedVisual,
   REAL_FAMILY_PHOTO_DOC_IDS,
@@ -45,6 +46,7 @@ import {
   type PersonNode,
 } from '../data/familyTreePeople'
 import {
+  getChildrenOfPerson,
   getLifespanRange,
   getPersonNytArticle,
   getRelationshipToEgo,
@@ -62,14 +64,16 @@ import {
   evaluateTrackAtYear,
   getDirectorCameraForYear,
   getLiveChronicleFeed,
-  TIMELAPSE_WAVE_HISTOGRAM,
+  getTimelapseWaveHistogram,
 } from '../data/familyTimelapseRoutes'
 import {
   PlacesTimelapseOverlay,
   type OverlayHubInput,
+  type TimelapseClarityLens,
 } from './PlacesTimelapseOverlay'
 import {
   PlacesTimelapsePlayer,
+  type AtlasTheaterFocus,
 } from './PlacesTimelapsePlayer'
 import {
   PlacesPeriodAtmosphere,
@@ -315,26 +319,10 @@ export function PersonSlideOverDrawer({
     return () => window.removeEventListener('keydown', onKey)
   }, [person, onClose])
 
-  const personDocs = useMemo(() => {
-    if (!person) return []
-    const byId = new Map(ARCHIVAL_DOCS.map((d) => [d.id, d]))
-    const list: ArchivalDoc[] = []
-    const seen = new Set<string>()
-    for (const did of person.docIds ?? []) {
-      const d = byId.get(did)
-      if (d && !seen.has(d.id)) {
-        list.push(d)
-        seen.add(d.id)
-      }
-    }
-    for (const d of ARCHIVAL_DOCS) {
-      if (!seen.has(d.id) && d.relatedPersonIds?.includes(person.id)) {
-        list.push(d)
-        seen.add(d.id)
-      }
-    }
-    return list
-  }, [person])
+  const personDocs = useMemo(
+    () => (person ? getArchivalDocsForPerson(person.id, person.docIds) : []),
+    [person]
+  )
 
   const journeyStops = useMemo(
     () => (person ? buildPersonStandardJourney(person) : []),
@@ -356,16 +344,19 @@ export function PersonSlideOverDrawer({
       .map((id) => PEOPLE_MAP[id])
       .filter((x): x is PersonNode => Boolean(x))
 
-    const siblings = PEOPLE.filter(
-      (cand) =>
-        cand.id !== person.id &&
-        ((person.fatherId && cand.fatherId === person.fatherId) ||
-          (person.motherId && cand.motherId === person.motherId))
-    )
+    const sibSeen = new Set<string>([person.id])
+    const siblings: PersonNode[] = []
+    for (const parentId of [person.fatherId, person.motherId]) {
+      if (!parentId) continue
+      for (const cand of getChildrenOfPerson(parentId)) {
+        if (!sibSeen.has(cand.id)) {
+          sibSeen.add(cand.id)
+          siblings.push(cand)
+        }
+      }
+    }
 
-    const children = PEOPLE.filter(
-      (cand) => cand.fatherId === person.id || cand.motherId === person.id
-    )
+    const children = getChildrenOfPerson(person.id)
 
     return { parents, spouses, siblings, children }
   }, [person])
@@ -1110,6 +1101,17 @@ export function WarmArtifactsView({
   )
 }
 
+let _docIndexById: Map<string, number> | null = null
+function getArchivalDocIndex(docId: string): number {
+  if (!_docIndexById) {
+    _docIndexById = new Map<string, number>()
+    for (let i = 0; i < ARCHIVAL_DOCS.length; i++) {
+      _docIndexById.set(ARCHIVAL_DOCS[i].id, i)
+    }
+  }
+  return _docIndexById.get(docId) ?? -1
+}
+
 // ============================================================================
 // 4. DARK MUSEUM FULLSCREEN ARTIFACT INSPECTOR (MATCHES SCREENSHOT 3)
 // ============================================================================
@@ -1127,7 +1129,7 @@ export function MuseumArtifactLightbox({
   const [zoom, setZoom] = useState<number>(1)
 
   const currentIndex = useMemo(
-    () => (docId ? ARCHIVAL_DOCS.findIndex((d) => d.id === docId) : -1),
+    () => (docId ? getArchivalDocIndex(docId) : -1),
     [docId]
   )
   const doc = currentIndex >= 0 ? ARCHIVAL_DOCS[currentIndex] : null
@@ -1972,6 +1974,18 @@ const TIMELAPSE_MILESTONES: { start: number; end: number; headline: string }[] =
   { start: 1980, end: 2027, headline: '1981–2026 · Next Generation Out in the World: Purdue, U.S. Navy (Xavier) & Opera in Berlin (Nick)' },
 ]
 
+// Strict Euro-American Family Corridor bounds — crops out empty Russia, China, Asia,
+// South America, and wrapping world copies so 100% of screen area frames our family geography.
+const EURO_AMERICAN_BOUNDS: L.LatLngBoundsExpression = [
+  [22.0, -106.5],
+  [59.5, 19.5],
+]
+
+const TRANSATLANTIC_FIT_BOUNDS: L.LatLngBoundsExpression = [
+  [31.0, -96.5],
+  [55.2, 11.5],
+]
+
 export function WarmPlacesAtlasView({
   surface,
   liveAvatarByPersonId,
@@ -2005,13 +2019,18 @@ export function WarmPlacesAtlasView({
   const [playYear, setPlayYear] = useState<number>(1555)
   const [playSpeed, setPlaySpeed] = useState<0.5 | 1 | 2 | 4 | 8>(1)
   const [autoSlowCrossings, setAutoSlowCrossings] = useState<boolean>(true)
-  const [followCamera, setFollowCamera] = useState<boolean>(false)
+  const [followCamera, setFollowCamera] = useState<boolean>(true)
+  const [clarityLens, setClarityLens] = useState<TimelapseClarityLens>('smart')
   const [mapProjTick, setMapProjTick] = useState<number>(0)
 
-  // Precompute all 466 historical portrait tracks (multi-waypoint sea/river/overland corridors + bespoke art)
+  // Precompute historical portrait tracks & wave histogram lazily when Places tab mounts
   const portraitTracks = useMemo(
     () => buildAllPortraitTracks(liveAvatarByPersonId),
     [liveAvatarByPersonId]
+  )
+  const waveHistogram = useMemo(
+    () => getTimelapseWaveHistogram(portraitTracks),
+    [portraitTracks]
   )
 
   // Deliberate, unhurried 60fps requestAnimationFrame loop (1.8 yr/s at 1×, adaptive ~0.94 yr/s during crossings)
@@ -2087,10 +2106,13 @@ export function WarmPlacesAtlasView({
   useEffect(() => {
     if (!mapElRef.current || mapRef.current) return
     const map = L.map(mapElRef.current, {
-      center: [45.0, -44.0],
+      center: [44.5, -43.0],
       zoom: 4,
-      minZoom: 2,
-      maxZoom: 14,
+      minZoom: 4,
+      maxZoom: 13,
+      maxBounds: EURO_AMERICAN_BOUNDS,
+      maxBoundsViscosity: 1.0,
+      worldCopyJump: false,
       zoomControl: false,
       attributionControl: false,
     })
@@ -2104,17 +2126,22 @@ export function WarmPlacesAtlasView({
         ? 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}'
         : 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}'
 
-    // Mount Modern Editorial base + preloaded Historical Physical & Topographic Relief layers for seamless cross-fading
-    const modernBase = L.tileLayer(baseUrl, { maxZoom: 16, opacity: 1 }).addTo(map)
+    // Mount bounded Euro-American tiles (noWrap + bounds eliminates Russia, China & duplicate wrapping continents)
+    const tileBoundsOpts: L.TileLayerOptions = {
+      maxZoom: 16,
+      noWrap: true,
+      bounds: EURO_AMERICAN_BOUNDS,
+    }
+    const modernBase = L.tileLayer(baseUrl, { ...tileBoundsOpts, opacity: 1 }).addTo(map)
     const physicalRelief = L.tileLayer(
       'https://server.arcgisonline.com/ArcGIS/rest/services/World_Physical_Map/MapServer/tile/{z}/{y}/{x}',
-      { maxNativeZoom: 8, maxZoom: 16, opacity: 0 }
+      { ...tileBoundsOpts, maxNativeZoom: 8, opacity: 0 }
     ).addTo(map)
     const topoSurvey = L.tileLayer(
       'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
-      { maxZoom: 16, opacity: 0 }
+      { ...tileBoundsOpts, opacity: 0 }
     ).addTo(map)
-    const modernRef = L.tileLayer(refUrl, { maxZoom: 16, opacity: 0.75 }).addTo(map)
+    const modernRef = L.tileLayer(refUrl, { ...tileBoundsOpts, opacity: 0.75 }).addTo(map)
 
     modernBaseLayerRef.current = modernBase
     reliefLayerRef.current = physicalRelief
@@ -2122,6 +2149,7 @@ export function WarmPlacesAtlasView({
     modernRefLayerRef.current = modernRef
 
     markersRef.current = L.layerGroup().addTo(map)
+    map.fitBounds(TRANSATLANTIC_FIT_BOUNDS, { padding: [26, 26], maxZoom: 5, animate: false })
     const syncOverlay = () => {
       setZoomLevel(map.getZoom())
       setZoomPct(Math.round((map.getZoom() / 8) * 100))
@@ -2319,13 +2347,18 @@ export function WarmPlacesAtlasView({
   }, [isTimeMode, playYear])
 
   const startTimeLapse = useCallback(() => {
+    const targetYr = playYear >= 2025 ? 1555 : playYear
     setIsTimeMode(true)
-    setPlayYear((prev) => (prev >= 2025 ? 1555 : prev))
+    setPlayYear(targetYr)
+    setFollowCamera(true)
     setIsPlaying(true)
-    if (mapRef.current && mapRef.current.getZoom() > 4) {
-      mapRef.current.flyTo([45.5, -38.0], 3, { duration: 0.9 })
+    if (mapRef.current) {
+      const kf = getDirectorCameraForYear(targetYr)
+      lastDirectorRegionRef.current = kf.regionTitle
+      lastDirectorFlyTsRef.current = performance.now()
+      mapRef.current.flyTo(kf.center, kf.zoom, { duration: 1.05 })
     }
-  }, [])
+  }, [playYear])
 
   const exitTimeLapse = useCallback(() => {
     setIsPlaying(false)
@@ -2343,7 +2376,14 @@ export function WarmPlacesAtlasView({
 
   const handleRestart = useCallback(() => {
     setPlayYear(1555)
+    setFollowCamera(true)
     setIsPlaying(true)
+    if (mapRef.current) {
+      const kf = getDirectorCameraForYear(1555)
+      lastDirectorRegionRef.current = kf.regionTitle
+      lastDirectorFlyTsRef.current = performance.now()
+      mapRef.current.flyTo(kf.center, kf.zoom, { duration: 0.95 })
+    }
   }, [])
 
   const handleStepYears = useCallback((delta: number) => {
@@ -2351,11 +2391,48 @@ export function WarmPlacesAtlasView({
     setPlayYear((prev) => Math.max(1555, Math.min(2026, prev + delta)))
   }, [])
 
+  const handleFocusTheater = useCallback((theater: AtlasTheaterFocus) => {
+    const map = mapRef.current
+    if (!map) return
+    setFollowCamera(false)
+    if (theater === 'atlantic') {
+      map.fitBounds(TRANSATLANTIC_FIT_BOUNDS, { padding: [32, 32], maxZoom: 5, animate: true })
+    } else if (theater === 'europe') {
+      map.flyTo([52.45, -1.0], 6, { duration: 0.85 })
+    } else if (theater === 'colonial') {
+      map.flyTo([41.95, -72.9], 7, { duration: 0.85 })
+    } else if (theater === 'heartland') {
+      map.flyTo([39.55, -88.2], 6, { duration: 0.85 })
+    }
+  }, [])
+
   const fitAll = () => {
     setSelectedHubId(null)
     setFollowCamera(false)
-    mapRef.current?.flyTo([45.0, -44.0], 4, { duration: 0.65 })
+    mapRef.current?.fitBounds(TRANSATLANTIC_FIT_BOUNDS, {
+      padding: [28, 28],
+      maxZoom: 5,
+      animate: true,
+    })
   }
+
+  // When a settlement hub is open during Time-Lapse, highlight who is living/moving there in `playYear`
+  const activeHubResidentsAtYear = useMemo(() => {
+    if (!isTimeMode || !selectedHub) return []
+    const hubIds = new Set(selectedHub.people.map((p) => p.id))
+    const list: { person: PersonNode; age: number; state: 'born' | 'resident' | 'traveling' | 'died' }[] = []
+    for (const tr of portraitTracks) {
+      if (!hubIds.has(tr.person.id)) continue
+      const snap = evaluateTrackAtYear(tr, playYear)
+      if (!snap) continue
+      list.push({ person: tr.person, age: snap.age, state: snap.state })
+    }
+    list.sort((a, b) => {
+      const rank = (s: string) => (s === 'traveling' ? 0 : s === 'born' ? 1 : s === 'resident' ? 2 : 3)
+      return rank(a.state) - rank(b.state) || a.age - b.age
+    })
+    return list
+  }, [isTimeMode, selectedHub, portraitTracks, playYear])
 
   const eraLabels: Record<typeof eraFilter, string> = {
     all: 'All years',
@@ -2391,6 +2468,7 @@ export function WarmPlacesAtlasView({
           surface={surface}
           zoomLevel={zoomLevel}
           playYear={playYear}
+          clarityLens={clarityLens}
           tracks={portraitTracks}
           hubs={overlayHubs}
           selectedHubId={selectedHubId}
@@ -2410,12 +2488,13 @@ export function WarmPlacesAtlasView({
         playSpeed={playSpeed}
         autoSlowCrossings={autoSlowCrossings}
         followCamera={followCamera}
+        clarityLens={clarityLens}
         milestoneHeadline={timeHudStats.milestoneHeadline}
         aliveCount={timeHudStats.aliveCount}
         bornCount={timeHudStats.bornCount}
         travelCount={timeHudStats.travelCount}
         diedCount={timeHudStats.diedCount}
-        waveSeries={TIMELAPSE_WAVE_HISTOGRAM}
+        waveSeries={waveHistogram}
         feedEvents={timeHudStats.feedEvents}
         onStartTimeLapse={startTimeLapse}
         onExitTimeLapse={exitTimeLapse}
@@ -2426,6 +2505,8 @@ export function WarmPlacesAtlasView({
         onChangeSpeed={(spd) => setPlaySpeed(spd)}
         onToggleAutoSlow={() => setAutoSlowCrossings((v) => !v)}
         onToggleFollowCamera={() => setFollowCamera((v) => !v)}
+        onChangeClarityLens={setClarityLens}
+        onFocusTheater={handleFocusTheater}
         onSelectPerson={onSelectPerson}
       />
 
@@ -2513,8 +2594,55 @@ export function WarmPlacesAtlasView({
             <h3 className="utv-place-title">{selectedHub.label}</h3>
             <p className="utv-place-desc">{selectedHub.summary}</p>
 
+            {isTimeMode && activeHubResidentsAtYear.length > 0 && (
+              <>
+                <div className="utv-section-kicker" style={{ marginTop: 14, color: '#8E5B3A', opacity: 1 }}>
+                  Active Here in {Math.round(playYear)} ({activeHubResidentsAtYear.length}) · Click for Story
+                </div>
+                <div className="utv-rel-list">
+                  {activeHubResidentsAtYear.map(({ person: p, age, state }) => {
+                    const sn = getPersonSurname(p)
+                    const col = getSurnameHex(sn)
+                    const stateBadge =
+                      state === 'born'
+                        ? '✦ Newborn'
+                        : state === 'traveling'
+                          ? '⛵ Moving'
+                          : state === 'died'
+                            ? '✝ Passing'
+                            : `Age ${age}`
+                    return (
+                      <button
+                        key={`yr-${p.id}`}
+                        type="button"
+                        className="utv-rel-card"
+                        onClick={() => onSelectPerson(p.id)}
+                      >
+                        <img
+                          src={resolveAvatarUrl(p, liveAvatarByPersonId)}
+                          alt=""
+                          className="utv-rel-avatar"
+                          style={{ borderColor: col }}
+                          loading="lazy"
+                        />
+                        <div style={{ flex: 1, minWidth: 0 }}>
+                          <div className="utv-rel-name">{p.name}</div>
+                          <div className="utv-rel-meta">
+                            <span className="tb-branch-dot" style={{ background: col }} />
+                            <span style={{ fontWeight: 700 }}>{stateBadge}</span>
+                            <span>· {p.years}</span>
+                          </div>
+                        </div>
+                        <span className="utv-rel-arrow">→</span>
+                      </button>
+                    )
+                  })}
+                </div>
+              </>
+            )}
+
             <div className="utv-section-kicker" style={{ marginTop: 14 }}>
-              Relatives Documented Here ({selectedHub.people.length}) · Click for Story
+              All Generations Documented Here ({selectedHub.people.length}) · Click for Story
             </div>
             <div className="utv-rel-list">
               {selectedHub.people.slice(0, 40).map((p) => {

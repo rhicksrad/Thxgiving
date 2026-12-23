@@ -3950,12 +3950,12 @@
   color: var(--tb-ink);
 }
 
-/* Floating Corner Islands */
+/* Floating Corner Islands (Always Above Map Stages & Overlays) */
 .tb-float-tl {
   position: absolute;
   top: 18px;
   left: 20px;
-  z-index: 30;
+  z-index: 720;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -3966,7 +3966,7 @@
   position: absolute;
   top: 18px;
   right: 20px;
-  z-index: 30;
+  z-index: 720;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -3976,7 +3976,7 @@
   position: absolute;
   bottom: 18px;
   right: 20px;
-  z-index: 30;
+  z-index: 720;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -4218,7 +4218,7 @@
   position: fixed;
   bottom: 18px;
   left: 20px;
-  z-index: 45;
+  z-index: 760;
   display: inline-flex;
   align-items: center;
   gap: 2px;
@@ -4803,7 +4803,7 @@
   top: 18px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 30;
+  z-index: 715;
 }
 
 @media (max-width: 820px) {
@@ -6173,6 +6173,8 @@
 /* ------------------------------------------------------------------------- */
 .utv-places-stage {
   position: relative;
+  isolation: isolate;
+  z-index: 1;
   flex: 1;
   width: 100%;
   height: 100%;
@@ -6183,6 +6185,11 @@
   width: 100%;
   height: 100%;
   z-index: 1;
+  background: #DDD5C4;
+}
+
+.utv-places-stage.is-dark .utv-places-map {
+  background: #171A1C;
 }
 
 .utv-map-credit {
@@ -6203,7 +6210,7 @@
   right: 18px;
   bottom: 72px;
   width: min(410px, calc(100vw - 28px));
-  z-index: 35;
+  z-index: 640;
   border-radius: 18px;
   overflow: hidden;
   display: flex;
@@ -7756,7 +7763,7 @@
     max-width: calc(100vw - 24px);
     max-height: 60dvh;
     overflow-y: auto;
-    z-index: 95;
+    z-index: 860;
   }
 
   .tb-up-popover {
@@ -7793,7 +7800,7 @@
     height: min(68dvh, calc(var(--app-h, 100dvh) - var(--topbar-h, 56px) - 60px));
     border-radius: 22px 22px 0 0;
     padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
-    z-index: 40;
+    z-index: 640;
   }
 
   @keyframes utvSheetUp {

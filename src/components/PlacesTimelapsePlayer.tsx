@@ -1,5 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { FeedEventItem } from '../data/familyTimelapseRoutes'
+import type { TimelapseClarityLens } from './PlacesTimelapseOverlay'
+
+export type AtlasTheaterFocus = 'atlantic' | 'europe' | 'colonial' | 'heartland'
 
 export interface WaveSeriesPoint {
   year: number
@@ -15,6 +18,7 @@ export interface PlacesTimelapsePlayerProps {
   playSpeed: 0.5 | 1 | 2 | 4 | 8
   autoSlowCrossings: boolean
   followCamera: boolean
+  clarityLens: TimelapseClarityLens
   milestoneHeadline: string
   aliveCount: number
   bornCount: number
@@ -31,6 +35,8 @@ export interface PlacesTimelapsePlayerProps {
   onChangeSpeed: (speed: 0.5 | 1 | 2 | 4 | 8) => void
   onToggleAutoSlow: () => void
   onToggleFollowCamera: () => void
+  onChangeClarityLens: (lens: TimelapseClarityLens) => void
+  onFocusTheater: (theater: AtlasTheaterFocus) => void
   onSelectPerson: (personId: string) => void
 }
 
@@ -54,6 +60,55 @@ const ERA_BOOKMARKS: readonly { year: number; label: string }[] = [
 ]
 
 const CENTURY_TICKS: readonly number[] = [1600, 1700, 1800, 1900, 2000]
+
+const CLARITY_LENS_OPTIONS: readonly {
+  id: TimelapseClarityLens
+  label: string
+  hint: string
+}[] = [
+  {
+    id: 'smart',
+    label: '✦ Smart Clusters',
+    hint: 'Group co-travelers into expedition convoys and merge nearby settlements with zero overlapping labels',
+  },
+  {
+    id: 'movers',
+    label: '⛵ Movers & Wars',
+    hint: 'Spotlight active Atlantic voyages, frontier migrations, and wartime deployments while quieting settled towns',
+  },
+  {
+    id: 'photos',
+    label: '📸 Real Photos',
+    hint: 'Prioritize relatives with verified historical & modern photographs',
+  },
+]
+
+const THEATER_FOCUS_OPTIONS: readonly {
+  id: AtlasTheaterFocus
+  label: string
+  hint: string
+}[] = [
+  {
+    id: 'atlantic',
+    label: '🌊 Atlantic',
+    hint: 'Frame the full Euro-American family corridor (Missouri ↔ Westphalia)',
+  },
+  {
+    id: 'europe',
+    label: '⛪ Old World',
+    hint: 'Zoom to Ireland (Cavan & Donegal), England, Leiden & Westphalia',
+  },
+  {
+    id: 'colonial',
+    label: '⛵ New England & NY',
+    hint: 'Zoom to Plymouth, Boston, Rehoboth, Connecticut, New Jersey & Mohawk Valley',
+  },
+  {
+    id: 'heartland',
+    label: '🌾 Heartland',
+    hint: 'Zoom to Indiana (Lafayette & Purdue), Ohio, Kentucky, West Virginia & Missouri',
+  },
+]
 
 const EVENT_BADGE_META: Record<
   FeedEventItem['kind'],
@@ -88,6 +143,7 @@ export function PlacesTimelapsePlayer({
   playSpeed,
   autoSlowCrossings,
   followCamera,
+  clarityLens,
   milestoneHeadline,
   aliveCount,
   bornCount,
@@ -104,6 +160,8 @@ export function PlacesTimelapsePlayer({
   onChangeSpeed,
   onToggleAutoSlow,
   onToggleFollowCamera,
+  onChangeClarityLens,
+  onFocusTheater,
   onSelectPerson,
 }: PlacesTimelapsePlayerProps) {
   const trackRef = useRef<HTMLDivElement | null>(null)
@@ -324,20 +382,36 @@ export function PlacesTimelapsePlayer({
         onDoubleClick={(e) => e.stopPropagation()}
       >
         {!isTimeMode ? (
-          <button
-            type="button"
-            className="ptp-launch-pill"
-            onClick={onStartTimeLapse}
-            aria-label="Play Living Portrait Time-Lapse from 1555 to 2026"
-          >
-            <span className="ptp-mini-stack" aria-hidden="true">
-              <span className="ptp-mini-ring is-r1">✦</span>
-              <span className="ptp-mini-ring is-r2">⛵</span>
-              <span className="ptp-mini-ring is-play">▶</span>
-            </span>
-            <span className="ptp-launch-label">Play Living Portrait Time-Lapse</span>
-            <span className="ptp-launch-years">1555 → 2026</span>
-          </button>
+          <div className="ptp-collapsed-stack">
+            <button
+              type="button"
+              className="ptp-launch-pill"
+              onClick={onStartTimeLapse}
+              aria-label="Play Living Portrait Time-Lapse from 1555 to 2026"
+            >
+              <span className="ptp-mini-stack" aria-hidden="true">
+                <span className="ptp-mini-ring is-r1">✦</span>
+                <span className="ptp-mini-ring is-r2">⛵</span>
+                <span className="ptp-mini-ring is-play">▶</span>
+              </span>
+              <span className="ptp-launch-label">Play Living Portrait Time-Lapse</span>
+              <span className="ptp-launch-years">1555 → 2026</span>
+            </button>
+
+            <div className="ptp-theater-bar" role="group" aria-label="Focus family map theater">
+              {THEATER_FOCUS_OPTIONS.map((th) => (
+                <button
+                  key={th.id}
+                  type="button"
+                  className="ptp-theater-chip is-floating"
+                  onClick={() => onFocusTheater(th.id)}
+                  title={th.hint}
+                >
+                  {th.label}
+                </button>
+              ))}
+            </div>
+          </div>
         ) : (
           <div className="ptp-hud-card" role="region" aria-label="Living Portrait Time-Lapse Controls">
             {/* ROW 1: Precision Transport, Big Newsreader Year, Milestone, Speed & Mode Toggles */}
@@ -663,6 +737,40 @@ export function PlacesTimelapsePlayer({
                 })}
               </div>
             </div>
+
+            {/* ROW 4: Declutter Clarity Lens Switcher + Bounded Theater Quick-Focus */}
+            <div className="ptp-row-4">
+              <div className="ptp-lens-seg" role="group" aria-label="Map clarity lens">
+                <span className="ptp-row4-kicker">View:</span>
+                {CLARITY_LENS_OPTIONS.map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    className={`ptp-lens-btn ${clarityLens === opt.id ? 'is-active' : ''}`}
+                    onClick={() => onChangeClarityLens(opt.id)}
+                    aria-pressed={clarityLens === opt.id}
+                    title={opt.hint}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="ptp-theater-pills" role="group" aria-label="Focus map region">
+                <span className="ptp-row4-kicker">Theater:</span>
+                {THEATER_FOCUS_OPTIONS.map((th) => (
+                  <button
+                    key={th.id}
+                    type="button"
+                    className="ptp-theater-chip"
+                    onClick={() => onFocusTheater(th.id)}
+                    title={th.hint}
+                  >
+                    {th.label}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
         )}
       </div>
@@ -836,6 +944,26 @@ const PTP_PLAYER_CSS = `
 }
 
 /* ---------------- A. COLLAPSED LAUNCH PILL ---------------- */
+
+.ptp-collapsed-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.ptp-theater-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 5px;
+  border-radius: 999px;
+  border: 1px solid var(--ptp-border);
+  background: var(--ptp-bg);
+  box-shadow: 0 6px 18px rgba(20, 18, 15, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
 
 .ptp-launch-pill {
   appearance: none;
@@ -1408,6 +1536,108 @@ const PTP_PLAYER_CSS = `
   border-color: var(--ptp-border-strong);
 }
 
+/* Row 4: Declutter Clarity Lens + Bounded Theater Focus Strip */
+.ptp-row-4 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 5px;
+  border-top: 1px solid var(--ptp-border);
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.ptp-row4-kicker {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ptp-muted);
+  margin-right: 2px;
+  white-space: nowrap;
+}
+
+.ptp-lens-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+
+.ptp-lens-btn {
+  appearance: none;
+  padding: 2.5px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--ptp-border);
+  background: var(--ptp-bg-elev);
+  color: var(--ptp-ink);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  opacity: 0.84;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, opacity 0.14s ease;
+}
+
+.ptp-lens-btn:hover {
+  opacity: 1;
+  border-color: var(--ptp-border-strong);
+}
+
+.ptp-lens-btn.is-active {
+  opacity: 1;
+  background: #8E5B3A;
+  border-color: #8E5B3A;
+  color: #FAF8F3;
+}
+
+.ptp-dock-wrap.is-dark .ptp-lens-btn.is-active {
+  background: #C88355;
+  border-color: #D99668;
+  color: #161412;
+}
+
+.ptp-theater-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 3.5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.ptp-theater-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.ptp-theater-chip {
+  appearance: none;
+  padding: 2.5px 7.5px;
+  border-radius: 999px;
+  border: 1px solid var(--ptp-border);
+  background: transparent;
+  color: var(--ptp-ink);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+  opacity: 0.82;
+  transition: opacity 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.ptp-theater-chip.is-floating {
+  border-color: transparent;
+  font-weight: 700;
+}
+
+.ptp-theater-chip:hover {
+  opacity: 1;
+  background: var(--ptp-bg-hover);
+  border-color: var(--ptp-border-strong);
+}
+
 /* ---------------- C. FLOATING LEFT-SIDE LIVE CHRONICLE FEED ---------------- */
 
 .ptp-feed-wrap {
@@ -1729,7 +1959,7 @@ const PTP_PLAYER_CSS = `
     width: min(760px, calc(100vw - 24px));
   }
   .ptp-feed-wrap {
-    top: 196px;
+    top: 236px;
   }
 }
 

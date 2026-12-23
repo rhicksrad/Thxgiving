@@ -14,6 +14,8 @@ import {
   type WaypointCoord,
 } from '../data/familyTimelapseRoutes'
 
+export type TimelapseClarityLens = 'smart' | 'movers' | 'photos'
+
 export interface OverlayHubInput {
   id: string
   label: string
@@ -28,6 +30,7 @@ export interface PlacesTimelapseOverlayProps {
   surface: 'paper' | 'dark'
   zoomLevel: number
   playYear: number
+  clarityLens: TimelapseClarityLens
   tracks: PersonPortraitTrack[]
   hubs: OverlayHubInput[]
   selectedHubId: string | null
@@ -40,6 +43,13 @@ type AncestorEvalState = 'born' | 'resident' | 'traveling' | 'died'
 interface ScreenPoint {
   x: number
   y: number
+}
+
+interface OccupiedRect {
+  x0: number
+  y0: number
+  x1: number
+  y1: number
 }
 
 interface EvaluatedEntry {
@@ -66,48 +76,45 @@ interface TravelWakeRender {
   completedWakeD: string
   originPt: ScreenPoint | null
   destPt: ScreenPoint | null
+  memberCount: number
 }
 
-interface ClusterBucket {
+interface MergedSettlementCluster {
   id: string
-  isNamedHub: boolean
-  hubId: string | null
+  primaryHubId: string | null
   label: string
-  lat: number
-  lng: number
+  shortLabel: string
   x: number
   y: number
-  sumX: number
-  sumY: number
-  everVisited: number
-  regionalAlive: number
-  residents: EvaluatedEntry[]
+  isSelected: boolean
+  members: EvaluatedEntry[]
+  bornCount: number
+  diedCount: number
 }
 
 interface HubBadgeRender {
   id: string
   hubId: string | null
-  isNamedHub: boolean
   label: string
+  shortLabel: string
   x: number
   y: number
   aliveCount: number
+  bornCount: number
   hiddenCount: number
-  isGhost: boolean
   isSelected: boolean
+  labelMode: 'full' | 'compact' | 'dot'
+  pillOffsetY: number
 }
 
-interface DisplayedMedallion {
+interface DisplayedOrbitalMedallion {
   id: string
   track: PersonPortraitTrack
-  state: AncestorEvalState
+  state: 'resident' | 'born' | 'died'
   age: number
   placeLabel: string
   activityText: string
   fadeAlpha: number
-  activeLeg?: PersonMotionLeg
-  legProgress?: number
-  shortDest: string
   size: number
   anchorX: number
   anchorY: number
@@ -116,7 +123,28 @@ interface DisplayedMedallion {
   showTether: boolean
 }
 
-const GOLDEN_ANGLE = 2.399963229728653
+interface DisplayedConvoy {
+  id: string
+  members: EvaluatedEntry[]
+  lead: EvaluatedEntry
+  kind: ChronoMotionKind
+  shortDest: string
+  headline: string
+  subline: string
+  x: number
+  y: number
+  avatarSize: number
+  stackWidth: number
+  pillPlacement: { dx: number; dy: number } | null
+}
+
+interface OffTheaterInsetEntry {
+  track: PersonPortraitTrack
+  state: AncestorEvalState
+  age: number
+  theaterTag: string
+  activityText: string
+}
 
 function normalizeAngle(rad: number): number {
   return Math.atan2(Math.sin(rad), Math.cos(rad))
@@ -141,41 +169,54 @@ function getTransportLabel(kind: ChronoMotionKind): string {
     case 'ocean':
       return 'Ocean Voyage'
     case 'river':
-      return 'River Passage'
+      return 'River & Canal'
     case 'military':
-      return 'Military March'
+      return 'Wartime Duty'
     case 'overland':
     default:
-      return 'Overland Trail'
+      return 'Pioneer Trail'
   }
 }
 
-function shortenPlaceLabel(raw: string | undefined, maxLen = 24): string {
+function shortenPlaceLabel(raw: string | undefined, maxLen = 22): string {
   if (!raw) return 'Frontier'
   const cleaned = raw
     .replace(/\s*\([^)]*\)/g, '')
+    .replace(/\s*·.*$/g, '')
     .replace(/\s+/g, ' ')
     .trim()
   if (!cleaned) return 'Frontier'
   if (cleaned.length <= maxLen) return cleaned
 
   const segments = cleaned
-    .split(',')
+    .split(/,|&|\/|->|→/)
     .map((s) => s.trim())
     .filter(Boolean)
-  if (segments.length >= 2) {
-    const firstTwo = `${segments[0]}, ${segments[1]}`
-    if (firstTwo.length <= maxLen) return firstTwo
-  }
   const primary = segments[0] ?? cleaned
   if (primary.length <= maxLen) return primary
-  return `${primary.slice(0, Math.max(12, maxLen - 1)).trimEnd()}…`
+  return `${primary.slice(0, Math.max(11, maxLen - 1)).trimEnd()}…`
 }
 
 function getInitials(firstName: string, surname: string): string {
   const f = firstName.trim().charAt(0).toUpperCase()
   const s = surname.trim().charAt(0).toUpperCase()
   return `${f}${s}` || '✦'
+}
+
+function rectsOverlap(a: OccupiedRect, b: OccupiedRect, pad = 3): boolean {
+  return !(
+    a.x1 + pad < b.x0 ||
+    a.x0 - pad > b.x1 ||
+    a.y1 + pad < b.y0 ||
+    a.y0 - pad > b.y1
+  )
+}
+
+function hitsAnyOccupied(cand: OccupiedRect, occupied: OccupiedRect[], pad = 3): boolean {
+  for (let i = 0; i < occupied.length; i++) {
+    if (rectsOverlap(cand, occupied[i], pad)) return true
+  }
+  return false
 }
 
 function projectWaypointsToSvgPath(
@@ -189,7 +230,7 @@ function projectWaypointsToSvgPath(
     const p = map.latLngToContainerPoint([wp.lat, wp.lng])
     if (
       pts.length === 0 ||
-      Math.hypot(p.x - pts[pts.length - 1].x, p.y - pts[pts.length - 1].y) >= 0.6
+      Math.hypot(p.x - pts[pts.length - 1].x, p.y - pts[pts.length - 1].y) >= 0.8
     ) {
       pts.push({ x: p.x, y: p.y })
     }
@@ -200,7 +241,7 @@ function projectWaypointsToSvgPath(
       Math.hypot(
         tailScreenPt.x - pts[pts.length - 1].x,
         tailScreenPt.y - pts[pts.length - 1].y
-      ) >= 0.5
+      ) >= 0.6
     ) {
       pts.push(tailScreenPt)
     }
@@ -225,35 +266,31 @@ function projectWaypointsToSvgPath(
 }
 
 /**
- * Compute slot angles on a ring of size `count` that deliberately straddle +90deg (6 o'clock)
- * so the central Hub Badge label pill directly beneath the hub center is never occluded.
+ * Evenly distribute `count` orbital angles in the upper/side arc around a settlement pin,
+ * leaving 6 o'clock (+90deg) clear for the settlement title pill.
  */
-function computeRingAngles(count: number, ringIdx = 0): number[] {
+function computeHaloAngles(count: number): number[] {
   if (count <= 0) return []
-  if (count === 1) {
-    return [ringIdx % 2 === 0 ? -Math.PI * 0.26 : -Math.PI * 0.74]
-  }
-  if (count === 2) {
-    return [-Math.PI * 0.8, -Math.PI * 0.2]
-  }
-  const step = (2 * Math.PI) / count
-  // Choose startAngle so +PI/2 sits halfway between two consecutive slots:
-  // We want +PI/2 = startAngle + (m + 0.5) * step for integer m
-  const m = Math.floor(count / 2)
-  const startAngle = Math.PI / 2 - (m + 0.5) * step
-  const angles: number[] = []
+  if (count === 1) return [-Math.PI * 0.5]
+  if (count === 2) return [-Math.PI * 0.76, -Math.PI * 0.24]
+  if (count === 3) return [-Math.PI * 0.84, -Math.PI * 0.5, -Math.PI * 0.16]
+  // Spread across a 270-degree horseshoe from +135deg around the top (-90deg) to +45deg
+  const start = -Math.PI * 1.22
+  const end = Math.PI * 0.22
+  const span = end - start
+  const out: number[] = []
   for (let i = 0; i < count; i++) {
-    angles.push(normalizeAngle(startAngle + i * step))
+    const t = count === 1 ? 0.5 : i / (count - 1)
+    out.push(normalizeAngle(start + t * span))
   }
-  angles.sort((a, b) => a - b)
-  return angles
+  return out
 }
 
 export const PTL_OVERLAY_CSS = `
 .ptl-overlay {
   position: absolute;
   inset: 0;
-  z-index: 410;
+  z-index: 420;
   pointer-events: none;
   overflow: hidden;
   user-select: none;
@@ -269,7 +306,7 @@ export const PTL_OVERLAY_CSS = `
   z-index: 1;
 }
 
-/* Central Regional Hub & Town Cluster Badges */
+/* Settlement Hub Badges */
 .ptl-hub-btn {
   position: absolute;
   left: 0;
@@ -282,27 +319,20 @@ export const PTL_OVERLAY_CSS = `
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
   cursor: pointer;
   pointer-events: auto;
   will-change: transform;
-  z-index: 3;
-}
-
-.ptl-hub-btn.is-town-cluster {
-  cursor: default;
-  pointer-events: none;
-  z-index: 2;
+  z-index: 4;
 }
 
 .ptl-hub-pin-dot {
-  width: 10px;
-  height: 10px;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
   background: #8E5B3A;
   border: 2px solid #FAF8F3;
-  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.28);
-  transition: transform 0.16s ease, background-color 0.16s ease;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.3);
+  transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
 .ptl-overlay.is-dark .ptl-hub-pin-dot {
@@ -310,72 +340,46 @@ export const PTL_OVERLAY_CSS = `
   border-color: #181614;
 }
 
+.ptl-hub-btn:hover .ptl-hub-pin-dot,
 .ptl-hub-btn.is-selected .ptl-hub-pin-dot {
-  width: 13px;
-  height: 13px;
+  transform: scale(1.22);
   background: #C87D3B;
-  box-shadow: 0 0 0 4px rgba(200, 125, 59, 0.28), 0 3px 10px rgba(0, 0, 0, 0.36);
-}
-
-.ptl-hub-btn.is-ghost .ptl-hub-pin-dot {
-  width: 8px;
-  height: 8px;
-  background: rgba(126, 118, 106, 0.42);
-  border: 1.5px dashed rgba(90, 82, 72, 0.56);
-  box-shadow: none;
+  box-shadow: 0 0 0 4px rgba(200, 125, 59, 0.28), 0 3px 10px rgba(0, 0, 0, 0.38);
 }
 
 .ptl-hub-pill {
-  margin-top: 2px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
   padding: 2.5px 8.5px;
   border-radius: 999px;
-  background: rgba(250, 247, 240, 0.94);
-  border: 1px solid rgba(124, 106, 84, 0.32);
+  background: rgba(250, 247, 240, 0.95);
+  border: 1px solid rgba(124, 106, 84, 0.34);
   color: #231F1B;
   font-family: 'Libre Franklin', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: -0.01em;
-  line-height: 1.25;
+  line-height: 1.22;
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  box-shadow: 0 3px 10px rgba(20, 17, 13, 0.14);
+  gap: 4.5px;
+  box-shadow: 0 3px 10px rgba(20, 17, 13, 0.15);
   backdrop-filter: blur(6px);
-  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .ptl-overlay.is-dark .ptl-hub-pill {
-  background: rgba(22, 20, 17, 0.92);
-  border-color: rgba(226, 198, 160, 0.26);
+  background: rgba(22, 20, 17, 0.93);
+  border-color: rgba(226, 198, 160, 0.28);
   color: #F2EDE2;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.46);
-}
-
-.ptl-hub-btn:hover .ptl-hub-pill,
-.ptl-hub-btn:focus-visible .ptl-hub-pill {
-  transform: translateY(-1px);
-  border-color: #8E5B3A;
-  box-shadow: 0 6px 16px rgba(20, 17, 13, 0.22);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.48);
 }
 
 .ptl-hub-btn.is-selected .ptl-hub-pill {
   background: #8E5B3A;
   border-color: #FAF8F3;
   color: #FAF8F3;
-}
-
-.ptl-overlay.is-dark .ptl-hub-btn.is-selected .ptl-hub-pill {
-  background: #A96B42;
-  border-color: rgba(255, 248, 236, 0.85);
-  color: #FFFDF9;
-}
-
-.ptl-hub-label-text {
-  max-width: 176px;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .ptl-hub-count {
@@ -391,26 +395,13 @@ export const PTL_OVERLAY_CSS = `
   color: #FFE7C7;
 }
 
-.ptl-hub-more {
-  padding: 0.5px 5px;
-  border-radius: 999px;
-  background: rgba(142, 91, 58, 0.13);
-  color: #7A4B2C;
+.ptl-hub-born-dot {
+  color: #C4821A;
   font-size: 9.5px;
   font-weight: 800;
 }
 
-.ptl-overlay.is-dark .ptl-hub-more {
-  background: rgba(231, 175, 128, 0.18);
-  color: #ECC09A;
-}
-
-.ptl-hub-btn.is-selected .ptl-hub-more {
-  background: rgba(255, 255, 255, 0.22);
-  color: #FFFFFF;
-}
-
-/* Portrait Medallion Buttons */
+/* Orbital Resident / Newborn / Memorial Portrait Medallions */
 .ptl-medallion-btn {
   position: absolute;
   left: 0;
@@ -422,19 +413,11 @@ export const PTL_OVERLAY_CSS = `
   margin: 0;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  justify-content: center;
   cursor: pointer;
   pointer-events: auto;
   will-change: transform, opacity;
   outline: none;
-  z-index: 5;
-}
-
-.ptl-medallion-btn.is-resident {
-  z-index: 5;
-}
-
-.ptl-medallion-btn.is-died {
   z-index: 6;
 }
 
@@ -442,14 +425,10 @@ export const PTL_OVERLAY_CSS = `
   z-index: 8;
 }
 
-.ptl-medallion-btn.is-traveling {
-  z-index: 10;
-}
-
 .ptl-medallion-btn.is-hovered,
 .ptl-medallion-btn:hover,
 .ptl-medallion-btn:focus-visible {
-  z-index: 28;
+  z-index: 34;
 }
 
 .ptl-avatar-stage {
@@ -469,9 +448,9 @@ export const PTL_OVERLAY_CSS = `
   box-sizing: border-box;
   background: var(--ptl-col, #7C5A3B);
   box-shadow:
-    0 0 0 1.5px rgba(255, 252, 245, 0.92),
-    0 4px 12px rgba(16, 14, 11, 0.28);
-  transition: transform 0.16s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.16s ease;
+    0 0 0 1.5px rgba(255, 252, 245, 0.94),
+    0 4px 11px rgba(16, 14, 11, 0.28);
+  transition: transform 0.15s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.15s ease;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -479,48 +458,29 @@ export const PTL_OVERLAY_CSS = `
 
 .ptl-overlay.is-dark .ptl-avatar-ring {
   box-shadow:
-    0 0 0 1.5px rgba(20, 18, 15, 0.92),
-    0 5px 14px rgba(0, 0, 0, 0.55);
+    0 0 0 1.5px rgba(20, 18, 15, 0.94),
+    0 5px 14px rgba(0, 0, 0, 0.56);
 }
 
 .ptl-medallion-btn:hover .ptl-avatar-ring,
-.ptl-medallion-btn:focus-visible .ptl-avatar-ring,
 .ptl-medallion-btn.is-hovered .ptl-avatar-ring {
-  transform: scale(1.13);
+  transform: scale(1.16);
   box-shadow:
     0 0 0 2.5px #FAF8F3,
     0 0 0 5px var(--ptl-col, #8E5B3A),
     0 8px 22px rgba(0, 0, 0, 0.38);
 }
 
-/* Traveling 40px Glowing Halo */
-.ptl-medallion-btn.is-traveling .ptl-avatar-ring {
-  box-shadow:
-    0 0 0 2px rgba(255, 252, 245, 0.95),
-    0 0 0 6px color-mix(in srgb, var(--ptl-col, #C97A3E) 30%, transparent),
-    0 0 18px color-mix(in srgb, var(--ptl-col, #C97A3E) 52%, transparent),
-    0 7px 18px rgba(0, 0, 0, 0.36);
-}
-
-/* Passing 30px Ivory Memorial Ring & Sepia Filter */
-.ptl-medallion-btn.is-died .ptl-avatar-ring {
-  border-color: #EFE6D4 !important;
-  box-shadow:
-    0 0 0 1.5px rgba(96, 88, 76, 0.48),
-    0 3px 10px rgba(18, 16, 14, 0.24);
-}
-
 .ptl-medallion-btn.is-died .ptl-avatar-img {
-  filter: sepia(0.45) contrast(0.95);
+  filter: sepia(0.5) contrast(0.94);
 }
 
 .ptl-avatar-initials {
   color: #FAF8F3;
   font-family: 'Libre Franklin', sans-serif;
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.02em;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 
 .ptl-avatar-img {
@@ -529,17 +489,141 @@ export const PTL_OVERLAY_CSS = `
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 22%;
+  object-position: center 20%;
   display: block;
 }
 
-/* Corner Transport Badge on Traveling Medallions */
-.ptl-transport-corner {
+.ptl-state-micro {
   position: absolute;
   right: -3px;
   bottom: -3px;
-  width: 18px;
-  height: 18px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  font-size: 8.5px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #FAF8F3;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+}
+
+.ptl-state-micro.is-born {
+  background: #D99626;
+  color: #FFFFFF;
+}
+
+.ptl-state-micro.is-died {
+  background: #5E564B;
+  color: #FAF8F3;
+}
+
+.ptl-birth-ripple {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid #E5A93C;
+  pointer-events: none;
+  animation: ptlBirthRipple 1.9s cubic-bezier(0.16, 0.72, 0.34, 1) infinite;
+}
+
+@keyframes ptlBirthRipple {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+/* Expedition / Convoy Grouped Travelers (Zero Overlap Ships, Wagons & Regiments) */
+.ptl-convoy-wrap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 14;
+  pointer-events: auto;
+  will-change: transform;
+}
+
+.ptl-convoy-wrap:hover,
+.ptl-convoy-wrap.is-active {
+  z-index: 38;
+}
+
+.ptl-convoy-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.ptl-convoy-stack {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+}
+
+.ptl-convoy-face {
+  position: relative;
+  border-radius: 50%;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: #7C5A3B;
+  box-shadow:
+    0 0 0 2px rgba(255, 252, 245, 0.96),
+    0 6px 16px rgba(14, 12, 9, 0.36);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+.ptl-overlay.is-dark .ptl-convoy-face {
+  box-shadow:
+    0 0 0 2px rgba(20, 18, 15, 0.96),
+    0 7px 18px rgba(0, 0, 0, 0.6);
+}
+
+.ptl-convoy-btn:hover .ptl-convoy-face {
+  transform: scale(1.08);
+}
+
+.ptl-convoy-count-badge {
+  margin-left: -8px;
+  height: 24px;
+  min-width: 24px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #241F1A;
+  color: #FAF8F3;
+  border: 2px solid #FAF8F3;
+  font-family: 'Libre Franklin', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  box-shadow: 0 3px 9px rgba(0, 0, 0, 0.34);
+}
+
+.ptl-transport-corner {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 19px;
+  height: 19px;
   border-radius: 50%;
   background: var(--ptl-col, #8E5B3A);
   border: 1.8px solid #FAF8F3;
@@ -549,76 +633,17 @@ export const PTL_OVERLAY_CSS = `
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  z-index: 6;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.34);
   pointer-events: none;
 }
 
-.ptl-overlay.is-dark .ptl-transport-corner {
-  border-color: #1A1815;
-}
-
-/* Expanding Golden / Surname Birth Ripple Rings */
-.ptl-birth-ripple {
+.ptl-convoy-callout {
   position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  border: 2px solid #E5A93C;
-  pointer-events: none;
-  animation: ptlBirthRipple 1.85s cubic-bezier(0.16, 0.72, 0.34, 1) infinite;
-}
-
-.ptl-birth-ripple.is-second {
-  border-color: var(--ptl-col, #C98A3E);
-  animation-delay: 0.62s;
-}
-
-@keyframes ptlBirthRipple {
-  0% {
-    transform: scale(0.78);
-    opacity: 0.92;
-  }
-  100% {
-    transform: scale(1.72);
-    opacity: 0;
-  }
-}
-
-/* Floating Pill Tags Next to Medallions */
-.ptl-tag-pill {
-  padding: 2px 7.5px;
-  border-radius: 999px;
-  background: rgba(250, 248, 243, 0.94);
-  border: 1px solid rgba(120, 108, 92, 0.28);
-  color: #1F1C18;
-  font-family: 'Libre Franklin', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1.22;
-  white-space: nowrap;
-  box-shadow: 0 2px 8px rgba(15, 13, 10, 0.14);
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.ptl-overlay.is-dark .ptl-tag-pill {
-  background: rgba(24, 22, 19, 0.92);
-  border-color: rgba(235, 220, 196, 0.22);
-  color: #F3EFE6;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
-}
-
-.ptl-tag-age {
-  opacity: 0.68;
-  font-weight: 600;
-}
-
-/* Traveling Two-Line Floating Pill */
-.ptl-travel-pill {
   padding: 3.5px 9px;
   border-radius: 10px;
   background: rgba(251, 248, 242, 0.96);
-  border: 1.5px solid color-mix(in srgb, var(--ptl-col, #8E5B3A) 58%, rgba(120, 108, 92, 0.3));
+  border: 1.5px solid color-mix(in srgb, var(--ptl-col, #8E5B3A) 58%, rgba(120, 108, 92, 0.32));
   color: #1C1916;
   font-family: 'Libre Franklin', -apple-system, BlinkMacSystemFont, sans-serif;
   display: flex;
@@ -626,15 +651,16 @@ export const PTL_OVERLAY_CSS = `
   align-items: flex-start;
   gap: 1px;
   white-space: nowrap;
-  box-shadow: 0 5px 15px rgba(16, 13, 10, 0.19);
-  backdrop-filter: blur(6px);
+  box-shadow: 0 5px 15px rgba(16, 13, 10, 0.2);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
 }
 
-.ptl-overlay.is-dark .ptl-travel-pill {
+.ptl-overlay.is-dark .ptl-convoy-callout {
   background: rgba(22, 20, 17, 0.95);
   border-color: color-mix(in srgb, var(--ptl-col, #D4936A) 62%, rgba(255, 255, 255, 0.18));
   color: #F6F2E9;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.54);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.56);
 }
 
 .ptl-travel-name {
@@ -655,112 +681,31 @@ export const PTL_OVERLAY_CSS = `
   color: #DFB58E;
 }
 
-/* Newborn Pill */
-.ptl-born-pill {
-  border-color: rgba(217, 155, 48, 0.58);
-  background: linear-gradient(135deg, rgba(255, 251, 240, 0.97) 0%, rgba(250, 242, 222, 0.96) 100%);
-  color: #4A3211;
-}
-
-.ptl-overlay.is-dark .ptl-born-pill {
-  background: linear-gradient(135deg, rgba(38, 31, 20, 0.95) 0%, rgba(28, 23, 16, 0.95) 100%);
-  border-color: rgba(230, 174, 76, 0.55);
-  color: #F8E5BE;
-}
-
-.ptl-born-spark {
-  padding: 0.5px 4.5px;
-  border-radius: 999px;
-  background: rgba(221, 155, 42, 0.2);
-  color: #9E650E;
-  font-size: 8.5px;
-  font-weight: 800;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-}
-
-.ptl-overlay.is-dark .ptl-born-spark {
-  background: rgba(235, 177, 74, 0.24);
-  color: #F5C975;
-}
-
-/* Passing Memorial Pill */
-.ptl-died-pill {
-  background: rgba(245, 240, 230, 0.92);
-  border-color: rgba(150, 138, 120, 0.42);
-  color: #4E463C;
-  font-weight: 600;
-}
-
-.ptl-overlay.is-dark .ptl-died-pill {
-  background: rgba(29, 27, 24, 0.9);
-  border-color: rgba(196, 184, 166, 0.28);
-  color: #D7CFC1;
-}
-
-/* Interactive Hover / Focus Live Portrait Tooltip Card */
+/* Hover / Click Tooltip & Multi-Traveler Convoy Roster Card */
 .ptl-tooltip-card {
   position: absolute;
   left: 0;
   top: 0;
-  width: 308px;
+  width: 316px;
   max-width: calc(100vw - 24px);
   padding: 12px 13px 11px;
   border-radius: 14px;
   background: rgba(251, 248, 241, 0.98);
-  border: 1px solid rgba(132, 112, 86, 0.34);
+  border: 1px solid rgba(132, 112, 86, 0.36);
   color: #1F1C18;
   box-shadow:
-    0 16px 38px rgba(18, 15, 11, 0.24),
+    0 16px 38px rgba(18, 15, 11, 0.25),
     0 2px 8px rgba(18, 15, 11, 0.1);
   backdrop-filter: blur(12px);
   pointer-events: auto;
-  cursor: pointer;
-  z-index: 45;
-  animation: ptlTooltipIn 0.14s cubic-bezier(0.2, 0.85, 0.3, 1);
+  z-index: 55;
 }
 
 .ptl-overlay.is-dark .ptl-tooltip-card {
   background: rgba(23, 21, 18, 0.97);
-  border-color: rgba(232, 206, 170, 0.26);
+  border-color: rgba(232, 206, 170, 0.28);
   color: #F4EFE5;
-  box-shadow:
-    0 18px 42px rgba(0, 0, 0, 0.62),
-    0 2px 10px rgba(0, 0, 0, 0.4);
-}
-
-@keyframes ptlTooltipIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-.ptl-tooltip-caret {
-  position: absolute;
-  width: 11px;
-  height: 11px;
-  background: rgba(251, 248, 241, 0.98);
-  border-right: 1px solid rgba(132, 112, 86, 0.34);
-  border-bottom: 1px solid rgba(132, 112, 86, 0.34);
-  pointer-events: none;
-}
-
-.ptl-overlay.is-dark .ptl-tooltip-caret {
-  background: rgba(23, 21, 18, 0.97);
-  border-color: rgba(232, 206, 170, 0.26);
-}
-
-.ptl-tooltip-card.is-above .ptl-tooltip-caret {
-  bottom: -6.5px;
-  transform: translateX(-50%) rotate(45deg);
-}
-
-.ptl-tooltip-card.is-below .ptl-tooltip-caret {
-  top: -6.5px;
-  transform: translateX(-50%) rotate(225deg);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
 }
 
 .ptl-tooltip-head {
@@ -771,20 +716,19 @@ export const PTL_OVERLAY_CSS = `
 
 .ptl-tooltip-portrait-wrap {
   position: relative;
-  width: 56px;
-  height: 56px;
+  width: 54px;
+  height: 54px;
   flex-shrink: 0;
 }
 
 .ptl-tooltip-portrait {
   position: relative;
-  width: 56px;
-  height: 56px;
+  width: 54px;
+  height: 54px;
   border-radius: 50%;
   overflow: hidden;
   box-sizing: border-box;
   background: var(--ptl-col, #7C5A3B);
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -796,12 +740,7 @@ export const PTL_OVERLAY_CSS = `
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 22%;
-  display: block;
-}
-
-.ptl-tooltip-portrait.is-died img {
-  filter: sepia(0.45) contrast(0.95);
+  object-position: center 20%;
 }
 
 .ptl-ai-micro-tag {
@@ -809,26 +748,17 @@ export const PTL_OVERLAY_CSS = `
   left: 50%;
   bottom: -5px;
   transform: translateX(-50%);
-  padding: 1px 5.5px;
+  padding: 1px 5px;
   border-radius: 999px;
   background: #2A2520;
   border: 1px solid rgba(255, 244, 224, 0.55);
   color: #F7E8CC;
   font-family: 'Libre Franklin', sans-serif;
-  font-size: 8px;
+  font-size: 7.5px;
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   white-space: nowrap;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.32);
-}
-
-.ptl-tooltip-meta {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
 }
 
 .ptl-tooltip-name {
@@ -836,7 +766,6 @@ export const PTL_OVERLAY_CSS = `
   font-size: 16px;
   font-weight: 600;
   line-height: 1.18;
-  letter-spacing: -0.01em;
   margin: 0;
 }
 
@@ -845,6 +774,7 @@ export const PTL_OVERLAY_CSS = `
   flex-wrap: wrap;
   align-items: center;
   gap: 5px;
+  margin-top: 3px;
 }
 
 .ptl-surname-pill {
@@ -868,25 +798,49 @@ export const PTL_OVERLAY_CSS = `
 }
 
 .ptl-tooltip-activity {
-  margin-top: 9px;
+  margin-top: 8px;
   padding-top: 8px;
   border-top: 1px solid rgba(132, 112, 86, 0.2);
   font-family: 'Newsreader', Georgia, serif;
-  font-size: 13.5px;
-  line-height: 1.42;
-  opacity: 0.92;
+  font-size: 13px;
+  line-height: 1.4;
 }
 
-.ptl-overlay.is-dark .ptl-tooltip-activity {
-  border-top-color: rgba(255, 255, 255, 0.13);
+.ptl-convoy-roster-list {
+  margin-top: 8px;
+  max-height: 215px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
-.ptl-tooltip-leg-sub {
-  margin-top: 4px;
+.ptl-convoy-roster-row {
+  appearance: none;
+  border: 1px solid rgba(130, 116, 98, 0.2);
+  background: rgba(130, 116, 98, 0.07);
+  color: inherit;
+  border-radius: 9px;
+  padding: 5px 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  cursor: pointer;
   font-family: 'Libre Franklin', sans-serif;
-  font-size: 10px;
-  font-weight: 600;
-  opacity: 0.7;
+}
+
+.ptl-convoy-roster-row:hover {
+  background: rgba(142, 91, 58, 0.16);
+}
+
+.ptl-convoy-roster-row img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+  flex-shrink: 0;
 }
 
 .ptl-tooltip-cta {
@@ -903,6 +857,86 @@ export const PTL_OVERLAY_CSS = `
 .ptl-overlay.is-dark .ptl-tooltip-cta {
   color: #E7AF80;
 }
+
+/* Picture-in-Picture Pacific & Far-West Theater Inset Card (WWII Fleet / California / Pacific NW) */
+.ptl-pacific-inset {
+  position: absolute;
+  right: 18px;
+  bottom: 72px;
+  width: 256px;
+  padding: 9px 11px;
+  border-radius: 13px;
+  background: rgba(248, 245, 237, 0.95);
+  border: 1px solid rgba(71, 106, 99, 0.38);
+  color: #1F1D19;
+  box-shadow: 0 10px 26px rgba(18, 16, 12, 0.2);
+  backdrop-filter: blur(10px);
+  pointer-events: auto;
+  z-index: 42;
+  font-family: 'Libre Franklin', sans-serif;
+}
+
+.ptl-overlay.is-dark .ptl-pacific-inset {
+  background: rgba(20, 23, 24, 0.94);
+  border-color: rgba(115, 186, 169, 0.32);
+  color: #EEF2F0;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.56);
+}
+
+.ptl-pacific-kicker {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #3D6B62;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ptl-overlay.is-dark .ptl-pacific-kicker {
+  color: #7CC2B2;
+}
+
+.ptl-pacific-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ptl-pacific-row {
+  appearance: none;
+  border: 1px solid rgba(120, 114, 102, 0.2);
+  background: rgba(120, 114, 102, 0.07);
+  color: inherit;
+  border-radius: 9px;
+  padding: 5px 7px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.ptl-pacific-row:hover {
+  background: rgba(71, 106, 99, 0.16);
+}
+
+.ptl-pacific-row img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+  flex-shrink: 0;
+}
+
+@media (max-width: 760px) {
+  .ptl-pacific-inset {
+    display: none;
+  }
+}
 `
 
 export function PlacesTimelapseOverlay({
@@ -911,6 +945,7 @@ export function PlacesTimelapseOverlay({
   surface,
   zoomLevel,
   playYear,
+  clarityLens,
   tracks,
   hubs,
   selectedHubId,
@@ -918,7 +953,8 @@ export function PlacesTimelapseOverlay({
   onSelectPerson,
 }: PlacesTimelapseOverlayProps): React.ReactElement | null {
   const [hoveredPersonId, setHoveredPersonId] = useState<string | null>(null)
-  const [focusedPersonId, setFocusedPersonId] = useState<string | null>(null)
+  const [hoveredConvoyId, setHoveredConvoyId] = useState<string | null>(null)
+  const [pinnedConvoyId, setPinnedConvoyId] = useState<string | null>(null)
   const [failedPortraits, setFailedPortraits] = useState<Record<string, true>>({})
   const leaveTimerRef = useRef<number | null>(null)
 
@@ -937,19 +973,12 @@ export function PlacesTimelapseOverlay({
     }
   }, [])
 
-  const handleMedallionEnter = useCallback(
-    (personId: string) => {
-      clearLeaveTimer()
-      setHoveredPersonId(personId)
-    },
-    [clearLeaveTimer]
-  )
-
-  const handleMedallionLeave = useCallback(() => {
+  const scheduleClearHover = useCallback(() => {
     clearLeaveTimer()
     leaveTimerRef.current = window.setTimeout(() => {
       setHoveredPersonId(null)
-    }, 85)
+      setHoveredConvoyId(null)
+    }, 130)
   }, [clearLeaveTimer])
 
   const handleImgError = useCallback((url: string) => {
@@ -957,85 +986,56 @@ export function PlacesTimelapseOverlay({
     setFailedPortraits((prev) => (prev[url] ? prev : { ...prev, [url]: true }))
   }, [])
 
-  const trackById = useMemo(() => {
-    const m = new Map<string, PersonPortraitTrack>()
-    for (let i = 0; i < tracks.length; i++) {
-      m.set(tracks[i].person.id, tracks[i])
-    }
-    return m
-  }, [tracks])
-
-  const hubMembershipByPerson = useMemo(() => {
-    const m = new Map<string, Set<string>>()
-    for (let i = 0; i < hubs.length; i++) {
-      const h = hubs[i]
-      for (let j = 0; j < h.peopleIds.length; j++) {
-        const pid = h.peopleIds[j]
-        let set = m.get(pid)
-        if (!set) {
-          set = new Set<string>()
-          m.set(pid, set)
-        }
-        set.add(h.id)
-      }
-    }
-    return m
-  }, [hubs])
-
   const frameLayout = useMemo(() => {
     if (!map) return null
-    // Reference projTick & zoomLevel so pan/zoom/resize re-projects every coordinate cleanly
     void projTick
 
     const containerSize = map.getSize()
     const viewW = containerSize.x || 1200
     const viewH = containerSize.y || 800
-    const pad = 210
+    const pad = 160
     const inPaddedView = (x: number, y: number) =>
       x >= -pad && x <= viewW + pad && y >= -pad && y <= viewH + pad
 
     const zTier = Math.round(zoomLevel)
-    const isGlobal = zTier <= 4
+    const isWide = zTier <= 4
     const isRegional = zTier === 5 || zTier === 6
-    const maxResidentsPerCluster = isGlobal ? 5 : isRegional ? 10 : Number.POSITIVE_INFINITY
-    const residentMedallionSize = isGlobal ? 28 : isRegional ? 30 : 34
 
-    // 1. Initialize named hub cluster buckets
-    const clusters: ClusterBucket[] = hubs.map((h) => {
-      const pt = map.latLngToContainerPoint([h.lat, h.lng])
-      let everVisited = 0
-      for (let i = 0; i < h.peopleIds.length; i++) {
-        const tr = trackById.get(h.peopleIds[i])
-        if (tr && tr.birthYear <= playYear) {
-          everVisited++
-        }
-      }
-      return {
-        id: `hub:${h.id}`,
-        isNamedHub: true,
-        hubId: h.id,
-        label: h.label,
-        lat: h.lat,
-        lng: h.lng,
-        x: pt.x,
-        y: pt.y,
-        sumX: pt.x,
-        sumY: pt.y,
-        everVisited,
-        regionalAlive: 0,
-        residents: [],
-      }
-    })
-    const namedHubCount = clusters.length
+    // Cap orbital portraits per settlement strictly so neighboring towns NEVER collide
+    const maxHaloPerSettlement =
+      clarityLens === 'movers'
+        ? 0
+        : isWide
+          ? 3
+          : isRegional
+            ? 5
+            : 9
+    const haloMedallionSize = isWide ? 27 : isRegional ? 30 : 33
 
-    // 2. Evaluate all tracks at playYear
-    const specialEntries: EvaluatedEntry[] = []
-    const travelWakes: TravelWakeRender[] = []
+    // 1. Evaluate all active tracks at `playYear`
+    const settledEntries: EvaluatedEntry[] = []
+    const travelingEntries: EvaluatedEntry[] = []
+    const offTheaterEntries: OffTheaterInsetEntry[] = []
 
     for (let i = 0; i < tracks.length; i++) {
       const track = tracks[i]
+      if (clarityLens === 'photos' && track.isAiArt) continue
+
       const snap = evaluateTrackAtYear(track, playYear)
       if (!snap) continue
+
+      // Any Pacific / Far-West deployment outside the Euro-American corridor (-105°W .. +22°E)
+      // renders inside the Picture-in-Picture Pacific Theater Inset so we never zoom out across Russia/China
+      if (snap.lng < -105.5 || snap.lng > 22.5) {
+        offTheaterEntries.push({
+          track,
+          state: snap.state,
+          age: snap.age,
+          theaterTag: snap.lng < -128 || snap.lng > 100 ? 'WWII Pacific Theater' : 'Pacific Coast',
+          activityText: snap.activityText,
+        })
+        continue
+      }
 
       const pt = map.latLngToContainerPoint([snap.lat, snap.lng])
       const entry: EvaluatedEntry = {
@@ -1054,679 +1054,685 @@ export function PlacesTimelapseOverlay({
         completedPath: snap.completedPath,
       }
 
-      if (
-        snap.state === 'traveling' ||
-        snap.state === 'born' ||
-        snap.state === 'died'
-      ) {
-        if (snap.state === 'traveling' && snap.activeLeg && snap.activeLeg.path.length >= 2) {
-          const preview = projectWaypointsToSvgPath(map, snap.activeLeg.path)
-          const completedSeed =
-            snap.completedPath && snap.completedPath.length > 0
-              ? snap.completedPath
-              : [snap.activeLeg.path[0]]
-          const wake = projectWaypointsToSvgPath(map, completedSeed, {
-            x: pt.x,
-            y: pt.y,
-          })
+      if (snap.state === 'traveling') {
+        travelingEntries.push(entry)
+      } else if (inPaddedView(pt.x, pt.y)) {
+        settledEntries.push(entry)
+      }
+    }
 
-          const anyVisible =
-            inPaddedView(pt.x, pt.y) ||
-            (preview.first !== null && inPaddedView(preview.first.x, preview.first.y)) ||
-            (preview.last !== null && inPaddedView(preview.last.x, preview.last.y))
+    // 2. Group co-traveling ancestors along shared corridors into clean Expedition Convoys
+    const sortedTravelers = [...travelingEntries].sort(
+      (a, b) => b.track.priority - a.track.priority
+    )
+    const convoyBuckets: {
+      entries: EvaluatedEntry[]
+      sumX: number
+      sumY: number
+      destPt: ScreenPoint | null
+      kind: ChronoMotionKind
+    }[] = []
 
-          if (anyVisible && preview.d) {
-            travelWakes.push({
-              id: track.person.id,
-              color: track.color,
-              kind: snap.activeLeg.kind,
-              fullPreviewD: preview.d,
-              completedWakeD: wake.d,
-              originPt: preview.first,
-              destPt: preview.last,
-            })
-          }
+    for (let i = 0; i < sortedTravelers.length; i++) {
+      const tr = sortedTravelers[i]
+      const leg = tr.activeLeg
+      const lastWp = leg && leg.path.length > 0 ? leg.path[leg.path.length - 1] : null
+      const destPt = lastWp ? map.latLngToContainerPoint([lastWp.lat, lastWp.lng]) : null
+      const kind = leg?.kind ?? 'overland'
+
+      let matchedIdx = -1
+      let bestD = 54
+      for (let c = 0; c < convoyBuckets.length; c++) {
+        const b = convoyBuckets[c]
+        if (b.kind !== kind) continue
+        const cx = b.sumX / b.entries.length
+        const cy = b.sumY / b.entries.length
+        const dPos = Math.hypot(tr.screenX - cx, tr.screenY - cy)
+        if (dPos > bestD) continue
+        if (destPt && b.destPt) {
+          const dDest = Math.hypot(destPt.x - b.destPt.x, destPt.y - b.destPt.y)
+          if (dDest > 82) continue
         }
-
-        if (inPaddedView(pt.x, pt.y)) {
-          specialEntries.push(entry)
-        }
-        continue
+        bestD = dPos
+        matchedIdx = c
       }
 
-      // Resident living ancestor: tally regional hub presence + assign to screen cluster
-      const memberHubs = hubMembershipByPerson.get(track.person.id)
-      for (let hIdx = 0; hIdx < namedHubCount; hIdx++) {
-        const hb = clusters[hIdx]
-        const degDist = Math.hypot(snap.lat - hb.lat, snap.lng - hb.lng)
-        if (degDist <= 2.25 || (memberHubs && hb.hubId && memberHubs.has(hb.hubId) && degDist <= 3.4)) {
-          hb.regionalAlive++
-        }
-      }
-
-      if (!inPaddedView(pt.x, pt.y)) continue
-
-      // Match nearest named hub within zoom-appropriate screen radius (44px at close zoom, 50px regional/global)
-      const hubSnapPx = isGlobal ? 52 : isRegional ? 48 : 44
-      let bestClusterIdx = -1
-      let bestDist = hubSnapPx
-
-      for (let hIdx = 0; hIdx < namedHubCount; hIdx++) {
-        const hb = clusters[hIdx]
-        const dPx = Math.hypot(pt.x - hb.x, pt.y - hb.y)
-        if (dPx <= bestDist) {
-          bestDist = dPx
-          bestClusterIdx = hIdx
-        }
-      }
-
-      // Otherwise match or create an ad-hoc town cluster within 44px
-      if (bestClusterIdx === -1) {
-        let bestTownDist = 44
-        for (let cIdx = namedHubCount; cIdx < clusters.length; cIdx++) {
-          const cb = clusters[cIdx]
-          const dPx = Math.hypot(pt.x - cb.x, pt.y - cb.y)
-          if (dPx <= bestTownDist) {
-            bestTownDist = dPx
-            bestClusterIdx = cIdx
-          }
-        }
-      }
-
-      if (bestClusterIdx !== -1) {
-        const target = clusters[bestClusterIdx]
-        target.residents.push(entry)
-        if (!target.isNamedHub) {
-          target.sumX += pt.x
-          target.sumY += pt.y
-          const count = target.residents.length + 1
-          target.x = target.sumX / count
-          target.y = target.sumY / count
-        }
+      if (matchedIdx !== -1) {
+        const b = convoyBuckets[matchedIdx]
+        b.entries.push(tr)
+        b.sumX += tr.screenX
+        b.sumY += tr.screenY
       } else {
-        clusters.push({
-          id: `town:${clusters.length}:${Math.round(pt.x)}:${Math.round(pt.y)}`,
-          isNamedHub: false,
-          hubId: null,
-          label: shortenPlaceLabel(snap.placeLabel || track.birthPlaceLabel, 22),
-          lat: snap.lat,
-          lng: snap.lng,
-          x: pt.x,
-          y: pt.y,
-          sumX: pt.x * 2,
-          sumY: pt.y * 2,
-          everVisited: 1,
-          regionalAlive: 1,
-          residents: [entry],
+        convoyBuckets.push({
+          entries: [tr],
+          sumX: tr.screenX,
+          sumY: tr.screenY,
+          destPt,
+          kind,
         })
       }
     }
 
-    // 3. Build Hub Badges & place Resident Constellation Medallions
-    const hubBadges: HubBadgeRender[] = []
-    const medallions: DisplayedMedallion[] = []
+    const travelWakes: TravelWakeRender[] = []
+    const convoys: DisplayedConvoy[] = []
 
-    for (let cIdx = 0; cIdx < clusters.length; cIdx++) {
-      const cluster = clusters[cIdx]
-      const resCount = cluster.residents.length
-      const isSelected = cluster.hubId !== null && cluster.hubId === selectedHubId
+    for (let c = 0; c < convoyBuckets.length; c++) {
+      const bucket = convoyBuckets[c]
+      const lead = bucket.entries[0]
+      const cx = bucket.sumX / bucket.entries.length
+      const cy = bucket.sumY / bucket.entries.length
 
-      if (cluster.isNamedHub) {
-        const aliveDisplayCount =
-          resCount > 0 ? Math.max(resCount, cluster.regionalAlive) : cluster.regionalAlive
-        const shownHere = Math.min(resCount, maxResidentsPerCluster)
-        const hiddenHere = Math.max(0, resCount - shownHere)
-        const shouldRenderHub =
-          aliveDisplayCount > 0 || cluster.everVisited > 0 || isSelected
+      if (lead.activeLeg && lead.activeLeg.path.length >= 2) {
+        const preview = projectWaypointsToSvgPath(map, lead.activeLeg.path)
+        const completedSeed =
+          lead.completedPath && lead.completedPath.length > 0
+            ? lead.completedPath
+            : [lead.activeLeg.path[0]]
+        const wake = projectWaypointsToSvgPath(map, completedSeed, { x: cx, y: cy })
+        const anyVisible =
+          inPaddedView(cx, cy) ||
+          (preview.first !== null && inPaddedView(preview.first.x, preview.first.y)) ||
+          (preview.last !== null && inPaddedView(preview.last.x, preview.last.y))
 
-        if (shouldRenderHub && inPaddedView(cluster.x, cluster.y)) {
-          hubBadges.push({
-            id: cluster.id,
-            hubId: cluster.hubId,
-            isNamedHub: true,
-            label: cluster.label,
-            x: cluster.x,
-            y: cluster.y,
-            aliveCount: aliveDisplayCount,
-            hiddenCount: hiddenHere,
-            isGhost: aliveDisplayCount === 0,
-            isSelected,
+        if (anyVisible && preview.d) {
+          travelWakes.push({
+            id: `wake-${lead.track.person.id}`,
+            color: lead.track.color,
+            kind: bucket.kind,
+            fullPreviewD: preview.d,
+            completedWakeD: wake.d,
+            originPt: preview.first,
+            destPt: preview.last,
+            memberCount: bucket.entries.length,
           })
         }
       }
 
-      if (resCount === 0) continue
+      if (!inPaddedView(cx, cy)) continue
 
-      // Deterministic priority sort so highest-priority portraits are always featured
-      const sortedByPriority = [...cluster.residents].sort(
-        (a, b) =>
-          b.track.priority - a.track.priority ||
-          a.track.orbitRank - b.track.orbitRank ||
-          a.track.person.id.localeCompare(b.track.person.id)
-      )
-
-      const chosen = sortedByPriority.slice(0, maxResidentsPerCluster)
-      const hiddenCount = Math.max(0, resCount - chosen.length)
-
-      if (!cluster.isNamedHub && hiddenCount > 0 && inPaddedView(cluster.x, cluster.y)) {
-        hubBadges.push({
-          id: cluster.id,
-          hubId: null,
-          isNamedHub: false,
-          label: cluster.label,
-          x: cluster.x,
-          y: cluster.y,
-          aliveCount: resCount,
-          hiddenCount,
-          isGhost: false,
-          isSelected: false,
-        })
-      }
-
-      const K = chosen.length
-      if (isGlobal) {
-        // Global zoom (<= 4): up to 5 highest-priority 28px medallions in an orbital ring (radius 24px-38px)
-        const ringRadius =
-          K === 1 ? 26 : K === 2 ? 29 : K === 3 ? 32 : K === 4 ? 35 : 37
-        const orderedByAngle = [...chosen].sort(
-          (a, b) => normalizeAngle(a.track.orbitAngle) - normalizeAngle(b.track.orbitAngle)
-        )
-        const slotAngles = computeRingAngles(K, 0)
-        for (let j = 0; j < K; j++) {
-          const item = orderedByAngle[j]
-          const ang = slotAngles[j]
-          medallions.push({
-            id: item.track.person.id,
-            track: item.track,
-            state: 'resident',
-            age: item.age,
-            placeLabel: item.placeLabel,
-            activityText: item.activityText,
-            fadeAlpha: item.fadeAlpha,
-            shortDest: '',
-            size: residentMedallionSize,
-            anchorX: cluster.x,
-            anchorY: cluster.y,
-            x: cluster.x + Math.cos(ang) * ringRadius,
-            y: cluster.y + Math.sin(ang) * ringRadius,
-            showTether: false,
-          })
-        }
-      } else if (isRegional) {
-        // Regional zoom (5-6): up to 10 medallions (30px) fanned out around hub with first-name pills
-        const rings: { items: EvaluatedEntry[]; radius: number }[] =
-          K <= 6
-            ? [
-                {
-                  items: chosen,
-                  radius: K <= 2 ? 36 : K <= 4 ? 42 : 48,
-                },
-              ]
-            : [
-                { items: chosen.slice(0, 5), radius: 38 },
-                { items: chosen.slice(5), radius: 68 },
-              ]
-
-        for (let rIdx = 0; rIdx < rings.length; rIdx++) {
-          const ring = rings[rIdx]
-          const ordered = [...ring.items].sort(
-            (a, b) =>
-              normalizeAngle(a.track.orbitAngle) - normalizeAngle(b.track.orbitAngle)
-          )
-          const slotAngles = computeRingAngles(ordered.length, rIdx)
-          for (let j = 0; j < ordered.length; j++) {
-            const item = ordered[j]
-            const ang = slotAngles[j]
-            medallions.push({
-              id: item.track.person.id,
-              track: item.track,
-              state: 'resident',
-              age: item.age,
-              placeLabel: item.placeLabel,
-              activityText: item.activityText,
-              fadeAlpha: item.fadeAlpha,
-              shortDest: '',
-              size: residentMedallionSize,
-              anchorX: cluster.x,
-              anchorY: cluster.y,
-              x: cluster.x + Math.cos(ang) * ring.radius,
-              y: cluster.y + Math.sin(ang) * ring.radius,
-              showTether: false,
-            })
-          }
-        }
+      const count = bucket.entries.length
+      const shortDest = shortenPlaceLabel(lead.activeLeg?.toLabel || lead.placeLabel, 22)
+      let headline: string
+      if (count === 1) {
+        headline = `${lead.track.firstName} ${lead.track.surname}`
+      } else if (count === 2) {
+        headline = `${bucket.entries[0].track.firstName} & ${bucket.entries[1].track.firstName} ${lead.track.surname}`
       } else {
-        // Close zoom (>= 7): ALL resident living portraits (34px) in concentric collision-free rings
-        if (K === 1 && !cluster.isNamedHub) {
-          const solo = chosen[0]
-          medallions.push({
-            id: solo.track.person.id,
-            track: solo.track,
-            state: 'resident',
-            age: solo.age,
-            placeLabel: solo.placeLabel,
-            activityText: solo.activityText,
-            fadeAlpha: solo.fadeAlpha,
-            shortDest: '',
-            size: residentMedallionSize,
-            anchorX: solo.screenX,
-            anchorY: solo.screenY,
-            x: solo.screenX,
-            y: solo.screenY,
-            showTether: false,
-          })
-        } else {
-          let cursor = 0
-          let ringIdx = 0
-          const baseRadius = cluster.isNamedHub ? 46 : 38
-          while (cursor < K) {
-            const cap = 6 + ringIdx * 4
-            const slice = chosen.slice(cursor, cursor + cap)
-            const radius = baseRadius + ringIdx * 40
-            const ordered = [...slice].sort(
-              (a, b) =>
-                normalizeAngle(a.track.orbitAngle) - normalizeAngle(b.track.orbitAngle)
-            )
-            const slotAngles = computeRingAngles(ordered.length, ringIdx)
-            for (let j = 0; j < ordered.length; j++) {
-              const item = ordered[j]
-              const ang = slotAngles[j]
-              medallions.push({
-                id: item.track.person.id,
-                track: item.track,
-                state: 'resident',
-                age: item.age,
-                placeLabel: item.placeLabel,
-                activityText: item.activityText,
-                fadeAlpha: item.fadeAlpha,
-                shortDest: '',
-                size: residentMedallionSize,
-                anchorX: cluster.x,
-                anchorY: cluster.y,
-                x: cluster.x + Math.cos(ang) * radius,
-                y: cluster.y + Math.sin(ang) * radius,
-                showTether: false,
-              })
-            }
-            cursor += slice.length
-            ringIdx++
-          }
-        }
+        const twoNames = `${bucket.entries[0].track.firstName}, ${bucket.entries[1].track.firstName}`
+        headline = `${twoNames} +${count - 2}`
       }
-    }
 
-    // 4. Add ALL individual Traveling (40px), Newborn (34px), and Passing (30px) medallions
-    // Pre-seed a tiny deterministic golden-angle micro-offset if multiple travelers share the exact same ship/road pixel
-    for (let i = 0; i < specialEntries.length; i++) {
-      const sp = specialEntries[i]
-      const sz = sp.state === 'traveling' ? 40 : sp.state === 'born' ? 34 : 30
-      const seedAng = sp.track.orbitAngle || i * GOLDEN_ANGLE
-      const seedR = 2.5 + (i % 5) * 1.1
-      const shortDest =
-        sp.state === 'traveling'
-          ? shortenPlaceLabel(sp.activeLeg?.toLabel || sp.placeLabel, 24)
-          : ''
+      const shownStackFaces = Math.min(3, count)
+      const avatarSize = isWide ? 34 : 38
+      const stackWidth =
+        avatarSize +
+        (shownStackFaces - 1) * (avatarSize - 11) +
+        (count > 3 ? 22 : 0)
 
-      medallions.push({
-        id: sp.track.person.id,
-        track: sp.track,
-        state: sp.state,
-        age: sp.age,
-        placeLabel: sp.placeLabel,
-        activityText: sp.activityText,
-        fadeAlpha: sp.fadeAlpha,
-        activeLeg: sp.activeLeg,
-        legProgress: sp.legProgress,
+      convoys.push({
+        id: `convoy-${lead.track.person.id}`,
+        members: bucket.entries,
+        lead,
+        kind: bucket.kind,
         shortDest,
-        size: sz,
-        anchorX: sp.screenX,
-        anchorY: sp.screenY,
-        x: sp.screenX + Math.cos(seedAng) * seedR,
-        y: sp.screenY + Math.sin(seedAng) * seedR,
-        showTether: false,
+        headline,
+        subline: `→ ${shortDest}`,
+        x: cx,
+        y: cy,
+        avatarSize,
+        stackWidth,
+        pillPlacement: null,
       })
     }
 
-    // 5. Fast 2-pass screen-space repulsion nudge (minDist >= 26px, scaled to medallion radii)
-    const count = medallions.length
-    for (let pass = 0; pass < 2; pass++) {
-      for (let i = 0; i < count; i++) {
-        const a = medallions[i]
-        for (let j = i + 1; j < count; j++) {
-          const b = medallions[j]
-          const minDist = Math.max(26, (a.size + b.size) * 0.5 + 3)
-          let dx = b.x - a.x
-          let dy = b.y - a.y
-          let dist = Math.hypot(dx, dy)
-          if (dist >= minDist) continue
+    // 3. Build Populated Named Hubs & Dynamically Merge Nearby Hubs so Rings & Labels Never Collide
+    const rawHubProjected = hubs.map((h) => {
+      const pt = map.latLngToContainerPoint([h.lat, h.lng])
+      return {
+        hub: h,
+        x: pt.x,
+        y: pt.y,
+        entries: [] as EvaluatedEntry[],
+      }
+    })
 
-          if (dist < 0.01) {
-            const fallbackAng = normalizeAngle(
-              a.track.orbitAngle - b.track.orbitAngle + (i + j + 1) * GOLDEN_ANGLE
-            )
-            dx = Math.cos(fallbackAng)
-            dy = Math.sin(fallbackAng)
-            dist = 1
-          } else {
-            dx /= dist
-            dy /= dist
-          }
+    const adHocTowns: {
+      label: string
+      x: number
+      y: number
+      sumX: number
+      sumY: number
+      entries: EvaluatedEntry[]
+    }[] = []
 
-          const push = (minDist - dist) * 0.52
-          // Keep traveling/born medallions slightly more anchored than orbiting residents
-          const wA = a.state === 'resident' ? 0.56 : 0.44
-          const wB = 1 - wA
-          a.x -= dx * push * (wA * 2) * 0.5
-          a.y -= dy * push * (wA * 2) * 0.5
-          b.x += dx * push * (wB * 2) * 0.5
-          b.y += dy * push * (wB * 2) * 0.5
+    const snapHubRadius = isWide ? 62 : isRegional ? 52 : 44
+    for (let i = 0; i < settledEntries.length; i++) {
+      const e = settledEntries[i]
+      let bestIdx = -1
+      let bestD = snapHubRadius
+      for (let h = 0; h < rawHubProjected.length; h++) {
+        const d = Math.hypot(e.screenX - rawHubProjected[h].x, e.screenY - rawHubProjected[h].y)
+        if (d <= bestD) {
+          bestD = d
+          bestIdx = h
         }
       }
+      if (bestIdx !== -1) {
+        rawHubProjected[bestIdx].entries.push(e)
+      } else {
+        let townIdx = -1
+        let bestTownD = isWide ? 56 : 44
+        for (let t = 0; t < adHocTowns.length; t++) {
+          const d = Math.hypot(e.screenX - adHocTowns[t].x, e.screenY - adHocTowns[t].y)
+          if (d <= bestTownD) {
+            bestTownD = d
+            townIdx = t
+          }
+        }
+        if (townIdx !== -1) {
+          const tb = adHocTowns[townIdx]
+          tb.entries.push(e)
+          tb.sumX += e.screenX
+          tb.sumY += e.screenY
+          tb.x = tb.sumX / tb.entries.length
+          tb.y = tb.sumY / tb.entries.length
+        } else {
+          adHocTowns.push({
+            label: shortenPlaceLabel(e.placeLabel || e.track.birthPlaceLabel, 19),
+            x: e.screenX,
+            y: e.screenY,
+            sumX: e.screenX,
+            sumY: e.screenY,
+            entries: [e],
+          })
+        }
+      }
+    }
 
-      // Gently keep medallions off populated Hub Badge center pins
-      for (let h = 0; h < hubBadges.length; h++) {
-        const hb = hubBadges[h]
-        if (hb.isGhost) continue
-        for (let i = 0; i < count; i++) {
-          const m = medallions[i]
-          const hubClear = 21 + m.size * 0.25
-          const dx = m.x - hb.x
-          const dy = m.y - hb.y
+    // Collect only ACTUALLY POPULATED settlements in `playYear` (zero empty ghost hubs!)
+    const populatedRaw: MergedSettlementCluster[] = []
+    for (let h = 0; h < rawHubProjected.length; h++) {
+      const rh = rawHubProjected[h]
+      const isSel = rh.hub.id === selectedHubId
+      if (rh.entries.length === 0 && !isSel) continue
+      populatedRaw.push({
+        id: `hub:${rh.hub.id}`,
+        primaryHubId: rh.hub.id,
+        label: rh.hub.label,
+        shortLabel: shortenPlaceLabel(rh.hub.label, 18),
+        x: rh.x,
+        y: rh.y,
+        isSelected: isSel,
+        members: rh.entries,
+        bornCount: rh.entries.filter((m) => m.state === 'born').length,
+        diedCount: rh.entries.filter((m) => m.state === 'died').length,
+      })
+    }
+    for (let t = 0; t < adHocTowns.length; t++) {
+      const at = adHocTowns[t]
+      populatedRaw.push({
+        id: `town:${t}:${Math.round(at.x)}`,
+        primaryHubId: null,
+        label: at.label,
+        shortLabel: shortenPlaceLabel(at.label, 18),
+        x: at.x,
+        y: at.y,
+        isSelected: false,
+        members: at.entries,
+        bornCount: at.entries.filter((m) => m.state === 'born').length,
+        diedCount: at.entries.filter((m) => m.state === 'died').length,
+      })
+    }
+
+    // Sort settlements by population descending so major settlements absorb tiny adjacent ones at wide zoom
+    populatedRaw.sort(
+      (a, b) =>
+        Number(b.isSelected) - Number(a.isSelected) ||
+        b.members.length - a.members.length
+    )
+
+    const mergeDistPx = isWide ? 102 : isRegional ? 78 : 48
+    const mergedSettlements: MergedSettlementCluster[] = []
+
+    for (let i = 0; i < populatedRaw.length; i++) {
+      const cand = populatedRaw[i]
+      let target: MergedSettlementCluster | null = null
+      for (let m = 0; m < mergedSettlements.length; m++) {
+        const ex = mergedSettlements[m]
+        if (Math.hypot(cand.x - ex.x, cand.y - ex.y) < mergeDistPx) {
+          target = ex
+          break
+        }
+      }
+      if (target) {
+        const totalBefore = Math.max(1, target.members.length)
+        const addCount = cand.members.length
+        if (!target.isSelected && addCount > 0) {
+          target.x = (target.x * totalBefore + cand.x * addCount) / (totalBefore + addCount)
+          target.y = (target.y * totalBefore + cand.y * addCount) / (totalBefore + addCount)
+        }
+        target.members.push(...cand.members)
+        target.bornCount += cand.bornCount
+        target.diedCount += cand.diedCount
+        if (cand.isSelected) {
+          target.isSelected = true
+          target.primaryHubId = cand.primaryHubId
+        } else if (!target.primaryHubId && cand.primaryHubId) {
+          target.primaryHubId = cand.primaryHubId
+        }
+      } else {
+        mergedSettlements.push({ ...cand, members: [...cand.members] })
+      }
+    }
+
+    // 4. Screen-Space Occupied Rectangle Registry (Reserves UI Chrome + Solves All Callout & Hub Labels With Zero Overlap!)
+    const occupied: OccupiedRect[] = [
+      // Top-center cinema HUD bar
+      { x0: viewW * 0.5 - 410, y0: 0, x1: viewW * 0.5 + 410, y1: 148 },
+      // Top-left & Top-right corner islands
+      { x0: 0, y0: 0, x1: 250, y1: 68 },
+      { x0: viewW - 220, y0: 0, x1: viewW, y1: 68 },
+      // Bottom-left 5-tab dock & Bottom-right zoom controls
+      { x0: 0, y0: viewH - 68, x1: 390, y1: viewH },
+      { x0: viewW - 320, y0: viewH - 68, x1: viewW, y1: viewH },
+    ]
+    if (viewW > 900) {
+      // Reserve left Live Chronicle panel & bottom-left period cartouche
+      occupied.push({ x0: 0, y0: 148, x1: 295, y1: 470 })
+      occupied.push({ x0: 0, y0: viewH - 250, x1: 268, y1: viewH - 68 })
+    }
+    if (offTheaterEntries.length > 0 && viewW > 780) {
+      occupied.push({ x0: viewW - 280, y0: viewH - 245, x1: viewW, y1: viewH - 68 })
+    }
+
+    // Register convoy avatar stacks first (highest visual importance!)
+    for (let c = 0; c < convoys.length; c++) {
+      const cv = convoys[c]
+      const halfW = cv.stackWidth * 0.5
+      const halfH = cv.avatarSize * 0.5
+      occupied.push({
+        x0: cv.x - halfW - 3,
+        y0: cv.y - halfH - 3,
+        x1: cv.x + halfW + 3,
+        y1: cv.y + halfH + 3,
+      })
+    }
+
+    // Place orbital medallions around merged settlements (newborns -> memorials -> real photos -> highest priority!)
+    const orbitalMedallions: DisplayedOrbitalMedallion[] = []
+    for (let s = 0; s < mergedSettlements.length; s++) {
+      const st = mergedSettlements[s]
+      occupied.push({
+        x0: st.x - 8,
+        y0: st.y - 8,
+        x1: st.x + 8,
+        y1: st.y + 8,
+      })
+
+      if (maxHaloPerSettlement <= 0 || st.members.length === 0) continue
+
+      const ranked = [...st.members].sort((a, b) => {
+        const stateRank = (e: EvaluatedEntry) =>
+          e.state === 'born' ? 3 : e.state === 'died' ? 2 : 1
+        const srDiff = stateRank(b) - stateRank(a)
+        if (srDiff !== 0) return srDiff
+        const realDiff = Number(!b.track.isAiArt) - Number(!a.track.isAiArt)
+        if (realDiff !== 0) return realDiff
+        return b.track.priority - a.track.priority
+      })
+
+      const chosen = ranked.slice(0, maxHaloPerSettlement)
+      const K = chosen.length
+      const haloRadius =
+        K === 1 ? 24 : K <= 3 ? 28 : K <= 5 ? 34 : 42
+      const angles = computeHaloAngles(K)
+
+      for (let j = 0; j < K; j++) {
+        const item = chosen[j]
+        const ang = angles[j]
+        const mx = st.x + Math.cos(ang) * haloRadius
+        const my = st.y + Math.sin(ang) * haloRadius
+        const sz =
+          item.state === 'born'
+            ? haloMedallionSize + 3
+            : item.state === 'died'
+              ? haloMedallionSize - 2
+              : haloMedallionSize
+
+        orbitalMedallions.push({
+          id: item.track.person.id,
+          track: item.track,
+          state: item.state === 'born' ? 'born' : item.state === 'died' ? 'died' : 'resident',
+          age: item.age,
+          placeLabel: item.placeLabel,
+          activityText: item.activityText,
+          fadeAlpha: item.fadeAlpha,
+          size: sz,
+          anchorX: st.x,
+          anchorY: st.y,
+          x: mx,
+          y: my,
+          showTether: false,
+        })
+      }
+    }
+
+    // Gentle repulsion pass on orbital medallions so neighboring hubs never overlap faces
+    for (let pass = 0; pass < 2; pass++) {
+      for (let i = 0; i < orbitalMedallions.length; i++) {
+        const a = orbitalMedallions[i]
+        for (let j = i + 1; j < orbitalMedallions.length; j++) {
+          const b = orbitalMedallions[j]
+          const minDist = (a.size + b.size) * 0.5 + 3
+          const dx = b.x - a.x
+          const dy = b.y - a.y
           const dist = Math.hypot(dx, dy)
-          if (dist > 0.01 && dist < hubClear) {
-            const push = (hubClear - dist) * 0.65
-            m.x += (dx / dist) * push
-            m.y += (dy / dist) * push
+          if (dist > 0.01 && dist < minDist) {
+            const push = (minDist - dist) * 0.5
+            const ux = dx / dist
+            const uy = dy / dist
+            a.x -= ux * push
+            a.y -= uy * push
+            b.x += ux * push
+            b.y += uy * push
           }
         }
       }
     }
 
-    // 6. Flag any medallion nudged > 16px from its anchor point for an ultra-thin SVG tether line
-    for (let i = 0; i < count; i++) {
-      const m = medallions[i]
-      m.showTether = Math.hypot(m.x - m.anchorX, m.y - m.anchorY) > 16
+    for (let i = 0; i < orbitalMedallions.length; i++) {
+      const m = orbitalMedallions[i]
+      const r = m.size * 0.5
+      m.showTether = Math.hypot(m.x - m.anchorX, m.y - m.anchorY) > 18
+      occupied.push({
+        x0: m.x - r,
+        y0: m.y - r,
+        x1: m.x + r,
+        y1: m.y + r,
+      })
+    }
+
+    // 5. Solve Non-Overlapping 2D Callout Positions for Every Active Convoy / Traveler!
+    for (let c = 0; c < convoys.length; c++) {
+      const cv = convoys[c]
+      const estW = Math.min(
+        186,
+        Math.max(cv.headline.length, cv.subline.length) * 6.1 + 20
+      )
+      const estH = 34
+      const halfStack = cv.stackWidth * 0.5
+      const halfAv = cv.avatarSize * 0.5
+
+      const candidates: { dx: number; dy: number }[] = [
+        { dx: halfStack + 7, dy: -estH * 0.5 }, // Right
+        { dx: -halfStack - 7 - estW, dy: -estH * 0.5 }, // Left
+        { dx: -estW * 0.5, dy: halfAv + 7 }, // Below
+        { dx: -estW * 0.5, dy: -halfAv - 7 - estH }, // Above
+        { dx: halfStack + 5, dy: halfAv + 4 }, // Bottom-Right
+        { dx: -halfStack - 5 - estW, dy: -halfAv - 4 - estH }, // Top-Left
+      ]
+
+      for (let k = 0; k < candidates.length; k++) {
+        const slot = candidates[k]
+        const rect: OccupiedRect = {
+          x0: cv.x + slot.dx,
+          y0: cv.y + slot.dy,
+          x1: cv.x + slot.dx + estW,
+          y1: cv.y + slot.dy + estH,
+        }
+        if (
+          rect.x0 >= 8 &&
+          rect.x1 <= viewW - 8 &&
+          rect.y0 >= 8 &&
+          rect.y1 <= viewH - 8 &&
+          !hitsAnyOccupied(rect, occupied, 4)
+        ) {
+          cv.pillPlacement = slot
+          occupied.push(rect)
+          break
+        }
+      }
+    }
+
+    // 6. Solve Non-Overlapping Settlement Hub Pills (Full Name -> Compact Count -> Dot Only)
+    const hubBadges: HubBadgeRender[] = []
+    for (let s = 0; s < mergedSettlements.length; s++) {
+      const st = mergedSettlements[s]
+      const aliveCount = st.members.filter((m) => m.state !== 'died').length
+      const shownHere = Math.min(st.members.length, maxHaloPerSettlement)
+      const hiddenCount = Math.max(0, st.members.length - shownHere)
+
+      const fullTextLen = st.shortLabel.length + String(aliveCount).length + 4
+      const fullW = fullTextLen * 6.2 + 22
+      const compactW = String(aliveCount).length * 7 + 20
+      const pillH = 21
+      const belowY = 9
+
+      const fullBelow: OccupiedRect = {
+        x0: st.x - fullW * 0.5,
+        y0: st.y + belowY,
+        x1: st.x + fullW * 0.5,
+        y1: st.y + belowY + pillH,
+      }
+      const compactBelow: OccupiedRect = {
+        x0: st.x - compactW * 0.5,
+        y0: st.y + belowY,
+        x1: st.x + compactW * 0.5,
+        y1: st.y + belowY + pillH,
+      }
+
+      let labelMode: 'full' | 'compact' | 'dot' = 'dot'
+      if (!hitsAnyOccupied(fullBelow, occupied, 3) || st.isSelected) {
+        labelMode = 'full'
+        occupied.push(fullBelow)
+      } else if (!hitsAnyOccupied(compactBelow, occupied, 2)) {
+        labelMode = 'compact'
+        occupied.push(compactBelow)
+      }
+
+      hubBadges.push({
+        id: st.id,
+        hubId: st.primaryHubId,
+        label: st.label,
+        shortLabel: st.shortLabel,
+        x: st.x,
+        y: st.y,
+        aliveCount: Math.max(aliveCount, st.members.length),
+        bornCount: st.bornCount,
+        hiddenCount,
+        isSelected: st.isSelected,
+        labelMode,
+        pillOffsetY: belowY,
+      })
     }
 
     return {
       viewW,
       viewH,
       yearInt: Math.round(playYear),
-      isGlobal,
-      isRegional,
       travelWakes,
       hubBadges,
-      medallions,
+      orbitalMedallions,
+      convoys,
+      offTheaterEntries,
     }
   }, [
     map,
     projTick,
     zoomLevel,
     playYear,
+    clarityLens,
     tracks,
     hubs,
     selectedHubId,
-    trackById,
-    hubMembershipByPerson,
   ])
 
   if (!map || !frameLayout) return null
 
-  const activeTooltipId = hoveredPersonId ?? focusedPersonId
-  const activeTooltipItem = activeTooltipId
-    ? frameLayout.medallions.find((m) => m.id === activeTooltipId) ?? null
+  // Resolve active hover/pinned tooltip (either a Convoy Roster or a Solo Medallion Card)
+  const effectiveConvoyId = pinnedConvoyId ?? hoveredConvoyId
+  const activeConvoy = effectiveConvoyId
+    ? frameLayout.convoys.find((c) => c.id === effectiveConvoyId) ?? null
     : null
 
-  // Compute clamped screen coordinates for the floating Live Portrait Tooltip Card
-  let tooltipRender: {
-    item: DisplayedMedallion
-    cardX: number
-    cardY: number
-    caretLeftPx: number
-    placeBelow: boolean
-    ageSummary: string
-  } | null = null
+  const activeOrbital =
+    !activeConvoy && hoveredPersonId
+      ? frameLayout.orbitalMedallions.find((m) => m.id === hoveredPersonId) ?? null
+      : null
 
-  if (activeTooltipItem) {
-    const item = activeTooltipItem
-    const cardWidth = 308
-    const halfCard = cardWidth / 2
-    const edgeMargin = 14
-    const minCenterX = halfCard + edgeMargin
-    const maxCenterX = Math.max(minCenterX, frameLayout.viewW - halfCard - edgeMargin)
-    const clampedCenterX = Math.min(maxCenterX, Math.max(minCenterX, item.x))
-    const cardLeft = clampedCenterX - halfCard
-    const caretLeftPx = Math.min(
-      cardWidth - 22,
-      Math.max(22, item.x - cardLeft)
-    )
-    const placeBelow = item.y < 195
-    const verticalGap = item.size / 2 + 12
-    const cardY = placeBelow ? item.y + verticalGap : item.y - verticalGap
-
-    const tr = item.track
-    let ageSummary: string
-    if (item.state === 'died') {
-      ageSummary = `Died ${tr.deathYear} at age ${item.age}`
-    } else if (item.state === 'born') {
-      ageSummary =
-        item.age <= 0
-          ? `Born ${tr.birthYear}`
-          : `Born ${tr.birthYear} · Age ${item.age} in ${frameLayout.yearInt}`
-    } else {
-      ageSummary = `Age ${item.age} in ${frameLayout.yearInt}`
-    }
-
-    tooltipRender = {
-      item,
-      cardX: cardLeft,
-      cardY,
-      caretLeftPx,
-      placeBelow,
-      ageSummary,
-    }
+  const computeCardScreenPos = (
+    anchorX: number,
+    anchorY: number,
+    anchorHalf: number,
+    isTallRoster = false
+  ) => {
+    const cardW = 316
+    const x = Math.min(frameLayout.viewW - cardW - 14, Math.max(14, anchorX - cardW * 0.5))
+    const topHudClearance = isTallRoster ? 470 : 325
+    const placeBelow =
+      anchorY < topHudClearance && anchorY + anchorHalf + 295 < frameLayout.viewH
+    const y = placeBelow ? anchorY + anchorHalf + 12 : Math.max(isTallRoster ? 455 : 295, anchorY - anchorHalf - 12)
+    return { x, y, placeBelow }
   }
 
   return (
     <div className={`ptl-overlay is-${surface}`} aria-live="off">
       <style>{PTL_OVERLAY_CSS}</style>
 
-      {/* SVG Layer: Ultra-Thin Constellation Tether Lines & Curved Multi-Segment Wake Trails */}
+      {/* SVG Layer: Subtle Orbital Tethers, Leader Ticks & Glowing Multi-Waypoint Wake Trails */}
       <svg className="ptl-svg">
-        {/* Ultra-thin tether lines back to anchor points whenever nudged > 16px */}
-        {frameLayout.medallions.map((m) => {
+        {frameLayout.orbitalMedallions.map((m) => {
           if (!m.showTether) return null
           return (
             <line
-              key={`tether-${m.id}`}
+              key={`teth-${m.id}`}
               x1={m.anchorX.toFixed(1)}
               y1={m.anchorY.toFixed(1)}
               x2={m.x.toFixed(1)}
               y2={m.y.toFixed(1)}
               stroke={m.track.color}
               strokeWidth={0.9}
-              opacity={m.state === 'died' ? m.fadeAlpha * 0.28 : 0.34}
+              opacity={m.state === 'died' ? m.fadeAlpha * 0.25 : 0.32}
             />
           )
         })}
 
-        {/* Travel Route Previews & Glowing Surname-Colored Wake Trails */}
         {frameLayout.travelWakes.map((w) => (
-          <g key={`wake-${w.id}`}>
-            {/* Faint dashed full route preview */}
+          <g key={w.id}>
             <path
               d={w.fullPreviewD}
               fill="none"
               stroke={w.color}
-              strokeWidth={1.65}
+              strokeWidth={1.6}
               strokeDasharray="4 5"
               strokeLinecap="round"
-              strokeLinejoin="round"
               opacity={0.32}
             />
-            {w.destPt && (
-              <circle
-                cx={w.destPt.x.toFixed(1)}
-                cy={w.destPt.y.toFixed(1)}
-                r={3}
-                fill="none"
-                stroke={w.color}
-                strokeWidth={1.4}
-                opacity={0.45}
-              />
-            )}
-            {/* Soft glow backdrop along completed path */}
             {w.completedWakeD && (
               <path
                 d={w.completedWakeD}
                 fill="none"
                 stroke={w.color}
-                strokeWidth={7.5}
+                strokeWidth={w.memberCount > 1 ? 9 : 6.5}
                 strokeLinecap="round"
-                strokeLinejoin="round"
-                opacity={0.22}
+                opacity={0.2}
               />
             )}
-            {/* Rich glowing solid surname-colored wake trail */}
             {w.completedWakeD && (
               <path
                 d={w.completedWakeD}
                 fill="none"
                 stroke={w.color}
-                strokeWidth={2.8}
+                strokeWidth={w.memberCount > 1 ? 3.4 : 2.6}
                 strokeLinecap="round"
-                strokeLinejoin="round"
-                opacity={0.86}
-              />
-            )}
-            {w.originPt && (
-              <circle
-                cx={w.originPt.x.toFixed(1)}
-                cy={w.originPt.y.toFixed(1)}
-                r={2.5}
-                fill={w.color}
-                opacity={0.75}
+                opacity={0.88}
               />
             )}
           </g>
         ))}
       </svg>
 
-      {/* Central Regional Hub Badges & Overflow Town Cluster Badges */}
-      {frameLayout.hubBadges.map((hb) => {
-        const showPill =
-          !hb.isGhost || zoomLevel >= 5 || hb.isSelected
-        if (hb.isNamedHub && hb.hubId) {
-          const hubId = hb.hubId
-          return (
-            <button
-              key={hb.id}
-              type="button"
-              className={`ptl-hub-btn ${hb.isGhost ? 'is-ghost' : ''} ${
-                hb.isSelected ? 'is-selected' : ''
-              }`}
-              style={{
-                transform: `translate3d(${hb.x.toFixed(1)}px, ${hb.y.toFixed(1)}px, 0) translate(-50%, -4px)`,
-              }}
-              title={`${hb.label}: ${hb.aliveCount} living in ${frameLayout.yearInt}`}
-              onClick={(e) => {
-                e.stopPropagation()
-                onSelectHub(hubId)
-              }}
+      {/* Populated Settlement Hub Badges (Collision-Solved, Zero Ghost Clutter) */}
+      {frameLayout.hubBadges.map((hb) => (
+        <button
+          key={hb.id}
+          type="button"
+          className={`ptl-hub-btn ${hb.isSelected ? 'is-selected' : ''}`}
+          style={{
+            transform: `translate3d(${hb.x.toFixed(1)}px, ${hb.y.toFixed(1)}px, 0) translate(-50%, -50%)`,
+          }}
+          title={`${hb.label}: ${hb.aliveCount} relatives in ${frameLayout.yearInt} (click to inspect)`}
+          onClick={(e) => {
+            e.stopPropagation()
+            if (hb.hubId) onSelectHub(hb.hubId)
+          }}
+        >
+          <span className="ptl-hub-pin-dot" />
+          {hb.labelMode === 'full' && (
+            <span
+              className="ptl-hub-pill"
+              style={{ top: `${hb.pillOffsetY}px` }}
             >
-              <span className="ptl-hub-pin-dot" />
-              {showPill && (
-                <span className="ptl-hub-pill">
-                  <span className="ptl-hub-label-text">{hb.label}</span>
-                  <span>·</span>
-                  <span className="ptl-hub-count">{hb.aliveCount}</span>
-                  {hb.hiddenCount > 0 && (
-                    <span className="ptl-hub-more">+{hb.hiddenCount} more</span>
-                  )}
-                </span>
-              )}
-            </button>
-          )
-        }
-
-        return (
-          <div
-            key={hb.id}
-            className="ptl-hub-btn is-town-cluster"
-            style={{
-              transform: `translate3d(${hb.x.toFixed(1)}px, ${hb.y.toFixed(1)}px, 0) translate(-50%, -4px)`,
-            }}
-          >
-            <span className="ptl-hub-pin-dot" />
-            <span className="ptl-hub-pill">
-              <span className="ptl-hub-label-text">{hb.label}</span>
+              <span>{hb.shortLabel}</span>
               <span>·</span>
               <span className="ptl-hub-count">{hb.aliveCount}</span>
-              {hb.hiddenCount > 0 && (
-                <span className="ptl-hub-more">+{hb.hiddenCount} more</span>
-              )}
+              {hb.bornCount > 0 && <span className="ptl-hub-born-dot">✦{hb.bornCount}</span>}
             </span>
-          </div>
-        )
-      })}
+          )}
+          {hb.labelMode === 'compact' && (
+            <span
+              className="ptl-hub-pill"
+              style={{ top: `${hb.pillOffsetY}px` }}
+            >
+              <span className="ptl-hub-count">{hb.aliveCount}</span>
+            </span>
+          )}
+        </button>
+      ))}
 
-      {/* Living, Newborn, Traveling & Passing Real-Art Portrait Medallions */}
-      {frameLayout.medallions.map((m) => {
+      {/* Unified Orbital Settlement Portrait Medallions */}
+      {frameLayout.orbitalMedallions.map((m) => {
         const { track } = m
         const hasValidImg =
           Boolean(track.portraitUrl) && !failedPortraits[track.portraitUrl]
-        const isHovered = activeTooltipId === m.id
-        const half = m.size / 2
-
-        const showResidentFirstPill =
-          m.state === 'resident' && frameLayout.isRegional
-        const showResidentDetailPill =
-          m.state === 'resident' && !frameLayout.isGlobal && !frameLayout.isRegional
+        const isHovered = hoveredPersonId === m.id
+        const half = m.size * 0.5
 
         return (
           <button
-            key={`med-${m.id}`}
+            key={`orb-${m.id}`}
             type="button"
-            className={`ptl-medallion-btn is-${m.state} ${
-              isHovered ? 'is-hovered' : ''
-            }`}
+            className={`ptl-medallion-btn is-${m.state} ${isHovered ? 'is-hovered' : ''}`}
             style={
               {
-                transform: `translate3d(${(m.x - half).toFixed(1)}px, ${(
-                  m.y - half
-                ).toFixed(1)}px, 0)`,
+                transform: `translate3d(${(m.x - half).toFixed(1)}px, ${(m.y - half).toFixed(1)}px, 0)`,
                 opacity: m.state === 'died' ? m.fadeAlpha : 1,
                 '--ptl-col': track.color,
               } as React.CSSProperties
             }
             aria-label={`${track.person.name} — ${m.activityText}`}
-            onMouseEnter={() => handleMedallionEnter(m.id)}
-            onMouseLeave={handleMedallionLeave}
-            onFocus={() => setFocusedPersonId(m.id)}
-            onBlur={() =>
-              setFocusedPersonId((prev) => (prev === m.id ? null : prev))
-            }
+            onMouseEnter={() => {
+              clearLeaveTimer()
+              setHoveredConvoyId(null)
+              setHoveredPersonId(m.id)
+            }}
+            onMouseLeave={scheduleClearHover}
             onClick={(e) => {
               e.stopPropagation()
               onSelectPerson(track.person.id)
             }}
           >
-            <span
-              className="ptl-avatar-stage"
-              style={{ width: m.size, height: m.size }}
-            >
-              {m.state === 'born' && (
-                <>
-                  <span className="ptl-birth-ripple" />
-                  <span className="ptl-birth-ripple is-second" />
-                </>
-              )}
-
+            <span className="ptl-avatar-stage" style={{ width: m.size, height: m.size }}>
+              {m.state === 'born' && <span className="ptl-birth-ripple" />}
               <span
                 className="ptl-avatar-ring"
                 style={{
                   border: `2.5px solid ${
-                    m.state === 'died' ? '#EFE6D4' : track.color
+                    m.state === 'died'
+                      ? '#EFE6D4'
+                      : m.state === 'born'
+                        ? '#E5A93C'
+                        : track.color
                   }`,
                 }}
               >
@@ -1743,154 +1749,399 @@ export function PlacesTimelapseOverlay({
                   />
                 )}
               </span>
-
-              {m.state === 'traveling' && (
-                <span
-                  className="ptl-transport-corner"
-                  title={getTransportLabel(m.activeLeg?.kind ?? 'overland')}
-                >
-                  {getTransportBadge(m.activeLeg?.kind ?? 'overland')}
-                </span>
-              )}
+              {m.state === 'born' && <span className="ptl-state-micro is-born">✦</span>}
+              {m.state === 'died' && <span className="ptl-state-micro is-died">✝</span>}
             </span>
-
-            {m.state === 'traveling' && (
-              <span className="ptl-travel-pill">
-                <span className="ptl-travel-name">
-                  {track.firstName} {track.surname}
-                </span>
-                <span className="ptl-travel-dest">→ {m.shortDest}</span>
-              </span>
-            )}
-
-            {m.state === 'born' && (
-              <span className="ptl-tag-pill ptl-born-pill">
-                <span>+ {track.firstName}</span>
-                <span className="ptl-born-spark">✦ Born</span>
-              </span>
-            )}
-
-            {m.state === 'died' && (
-              <span className="ptl-tag-pill ptl-died-pill">
-                ✝ {track.firstName} ({m.age})
-              </span>
-            )}
-
-            {showResidentFirstPill && (
-              <span className="ptl-tag-pill">{track.firstName}</span>
-            )}
-
-            {showResidentDetailPill && (
-              <span className="ptl-tag-pill">
-                <span>{track.firstName}</span>
-                <span className="ptl-tag-age">· {m.age}y</span>
-              </span>
-            )}
           </button>
         )
       })}
 
-      {/* Floating Live Portrait Tooltip Card on Hover / Focus */}
-      {tooltipRender && (
-        <div
-          role="dialog"
-          aria-label={`${tooltipRender.item.track.person.name} live status`}
-          className={`ptl-tooltip-card ${
-            tooltipRender.placeBelow ? 'is-below' : 'is-above'
-          }`}
-          style={
-            {
-              transform: tooltipRender.placeBelow
-                ? `translate3d(${tooltipRender.cardX.toFixed(1)}px, ${tooltipRender.cardY.toFixed(1)}px, 0)`
-                : `translate3d(${tooltipRender.cardX.toFixed(1)}px, ${tooltipRender.cardY.toFixed(1)}px, 0) translateY(-100%)`,
-              '--ptl-col': tooltipRender.item.track.color,
-            } as React.CSSProperties
-          }
-          onMouseEnter={clearLeaveTimer}
-          onMouseLeave={handleMedallionLeave}
-          onClick={(e) => {
-            e.stopPropagation()
-            onSelectPerson(tooltipRender.item.track.person.id)
-          }}
-        >
-          <span
-            className="ptl-tooltip-caret"
-            style={{ left: `${tooltipRender.caretLeftPx.toFixed(1)}px` }}
-          />
+      {/* Grouped Expedition Convoys & Solo Voyagers/Soldiers (Collision-Solved Callouts) */}
+      {frameLayout.convoys.map((cv) => {
+        const stackFaces = cv.members.slice(0, 3)
+        const extraCount = Math.max(0, cv.members.length - stackFaces.length)
+        const isActive = effectiveConvoyId === cv.id
+        const halfW = cv.stackWidth * 0.5
+        const halfH = cv.avatarSize * 0.5
 
-          <div className="ptl-tooltip-head">
-            <div className="ptl-tooltip-portrait-wrap">
+        return (
+          <div
+            key={cv.id}
+            className={`ptl-convoy-wrap ${isActive ? 'is-active' : ''}`}
+            style={
+              {
+                transform: `translate3d(${cv.x.toFixed(1)}px, ${cv.y.toFixed(1)}px, 0)`,
+                '--ptl-col': cv.lead.track.color,
+              } as React.CSSProperties
+            }
+            onMouseEnter={() => {
+              clearLeaveTimer()
+              setHoveredPersonId(null)
+              setHoveredConvoyId(cv.id)
+            }}
+            onMouseLeave={scheduleClearHover}
+          >
+            <button
+              type="button"
+              className="ptl-convoy-btn"
+              style={{
+                transform: `translate(${(-halfW).toFixed(1)}px, ${(-halfH).toFixed(1)}px)`,
+              }}
+              onClick={(e) => {
+                e.stopPropagation()
+                if (cv.members.length === 1) {
+                  onSelectPerson(cv.lead.track.person.id)
+                } else {
+                  setPinnedConvoyId((prev) => (prev === cv.id ? null : cv.id))
+                }
+              }}
+            >
+              <span className="ptl-convoy-stack">
+                {stackFaces.map((entry, idx) => {
+                  const u = entry.track.portraitUrl
+                  const ok = Boolean(u) && !failedPortraits[u]
+                  return (
+                    <span
+                      key={entry.track.person.id}
+                      className="ptl-convoy-face"
+                      style={{
+                        width: cv.avatarSize,
+                        height: cv.avatarSize,
+                        marginLeft: idx === 0 ? 0 : -11,
+                        zIndex: 4 - idx,
+                        border: `2.5px solid ${entry.track.color}`,
+                      }}
+                    >
+                      <span className="ptl-avatar-initials">
+                        {getInitials(entry.track.firstName, entry.track.surname)}
+                      </span>
+                      {ok && (
+                        <img
+                          className="ptl-avatar-img"
+                          src={u}
+                          alt=""
+                          decoding="async"
+                          onError={() => handleImgError(u)}
+                        />
+                      )}
+                    </span>
+                  )
+                })}
+                {extraCount > 0 && (
+                  <span className="ptl-convoy-count-badge">+{extraCount}</span>
+                )}
+              </span>
+              <span
+                className="ptl-transport-corner"
+                title={getTransportLabel(cv.kind)}
+              >
+                {getTransportBadge(cv.kind)}
+              </span>
+            </button>
+
+            {cv.pillPlacement && (
               <div
-                className={`ptl-tooltip-portrait ${
-                  tooltipRender.item.state === 'died' ? 'is-died' : ''
-                }`}
+                className="ptl-convoy-callout"
                 style={{
-                  border: `2.5px solid ${
-                    tooltipRender.item.state === 'died'
-                      ? '#EFE6D4'
-                      : tooltipRender.item.track.color
-                  }`,
+                  left: `${cv.pillPlacement.dx.toFixed(1)}px`,
+                  top: `${cv.pillPlacement.dy.toFixed(1)}px`,
+                }}
+                onClick={(e) => {
+                  e.stopPropagation()
+                  if (cv.members.length === 1) {
+                    onSelectPerson(cv.lead.track.person.id)
+                  } else {
+                    setPinnedConvoyId((prev) => (prev === cv.id ? null : cv.id))
+                  }
                 }}
               >
-                <span className="ptl-avatar-initials">
-                  {getInitials(
-                    tooltipRender.item.track.firstName,
-                    tooltipRender.item.track.surname
-                  )}
+                <span className="ptl-travel-name">
+                  {cv.members.length > 1 ? `${getTransportBadge(cv.kind)} ` : ''}
+                  {cv.headline}
                 </span>
-                {tooltipRender.item.track.portraitUrl &&
-                  !failedPortraits[tooltipRender.item.track.portraitUrl] && (
+                <span className="ptl-travel-dest">{cv.subline}</span>
+              </div>
+            )}
+          </div>
+        )
+      })}
+
+      {/* Picture-in-Picture Pacific & Far-West Theater Inset (WWII Fleet / Occupied Japan / California) */}
+      {frameLayout.offTheaterEntries.length > 0 && (
+        <aside
+          className="ptl-pacific-inset"
+          onClick={(e) => e.stopPropagation()}
+          aria-label="Pacific Theater Inset"
+        >
+          <div className="ptl-pacific-kicker">
+            <span>⚓ {frameLayout.offTheaterEntries[0].theaterTag}</span>
+            <span>{frameLayout.yearInt}</span>
+          </div>
+          <div className="ptl-pacific-list">
+            {frameLayout.offTheaterEntries.slice(0, 3).map((oe) => (
+              <button
+                key={oe.track.person.id}
+                type="button"
+                className="ptl-pacific-row"
+                onClick={() => onSelectPerson(oe.track.person.id)}
+              >
+                <img
+                  src={oe.track.portraitUrl}
+                  alt=""
+                  style={{ border: `2px solid ${oe.track.color}` }}
+                />
+                <div style={{ minWidth: 0, flex: 1 }}>
+                  <div style={{ fontSize: 11.5, fontWeight: 700, lineHeight: 1.2 }}>
+                    {oe.track.person.name}
+                  </div>
+                  <div
+                    style={{
+                      fontSize: 10,
+                      opacity: 0.76,
+                      whiteSpace: 'nowrap',
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                    }}
+                  >
+                    {oe.activityText}
+                  </div>
+                </div>
+              </button>
+            ))}
+          </div>
+        </aside>
+      )}
+
+      {/* Hover Tooltip for Solo Orbital Medallion */}
+      {activeOrbital && (() => {
+        const pos = computeCardScreenPos(
+          activeOrbital.x,
+          activeOrbital.y,
+          activeOrbital.size * 0.5
+        )
+        const tr = activeOrbital.track
+        const ageSummary =
+          activeOrbital.state === 'died'
+            ? `Died ${tr.deathYear} at age ${activeOrbital.age}`
+            : activeOrbital.state === 'born'
+              ? `Born ${tr.birthYear}`
+              : `Age ${activeOrbital.age} in ${frameLayout.yearInt}`
+
+        return (
+          <div
+            role="dialog"
+            className="ptl-tooltip-card"
+            style={
+              {
+                transform: pos.placeBelow
+                  ? `translate3d(${pos.x.toFixed(1)}px, ${pos.y.toFixed(1)}px, 0)`
+                  : `translate3d(${pos.x.toFixed(1)}px, ${pos.y.toFixed(1)}px, 0) translateY(-100%)`,
+                '--ptl-col': tr.color,
+                cursor: 'pointer',
+              } as React.CSSProperties
+            }
+            onMouseEnter={clearLeaveTimer}
+            onMouseLeave={scheduleClearHover}
+            onClick={(e) => {
+              e.stopPropagation()
+              onSelectPerson(tr.person.id)
+            }}
+          >
+            <div className="ptl-tooltip-head">
+              <div className="ptl-tooltip-portrait-wrap">
+                <div
+                  className="ptl-tooltip-portrait"
+                  style={{ border: `2.5px solid ${tr.color}` }}
+                >
+                  <span className="ptl-avatar-initials">
+                    {getInitials(tr.firstName, tr.surname)}
+                  </span>
+                  {tr.portraitUrl && !failedPortraits[tr.portraitUrl] && (
                     <img
-                      src={tooltipRender.item.track.portraitUrl}
+                      src={tr.portraitUrl}
                       alt=""
-                      decoding="async"
-                      onError={() =>
-                        handleImgError(tooltipRender.item.track.portraitUrl)
-                      }
+                      onError={() => handleImgError(tr.portraitUrl)}
                     />
                   )}
-              </div>
-              {tooltipRender.item.track.isAiArt && (
-                <span className="ptl-ai-micro-tag">AI art</span>
-              )}
-            </div>
-
-            <div className="ptl-tooltip-meta">
-              <h4 className="ptl-tooltip-name">
-                {tooltipRender.item.track.person.name}
-              </h4>
-              <div className="ptl-tooltip-badges">
-                <span
-                  className="ptl-surname-pill"
-                  style={{ background: tooltipRender.item.track.color }}
-                >
-                  {tooltipRender.item.track.surname}
-                </span>
-                <span className="ptl-age-readout">
-                  {tooltipRender.ageSummary}
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <div className="ptl-tooltip-activity">
-            {tooltipRender.item.activityText}
-            {tooltipRender.item.state === 'traveling' &&
-              tooltipRender.item.activeLeg && (
-                <div className="ptl-tooltip-leg-sub">
-                  {getTransportBadge(tooltipRender.item.activeLeg.kind)}{' '}
-                  {getTransportLabel(tooltipRender.item.activeLeg.kind)} ·{' '}
-                  {Math.round(tooltipRender.item.activeLeg.departYear)}–
-                  {Math.round(tooltipRender.item.activeLeg.arriveYear)}
                 </div>
-              )}
+                {tr.isAiArt && <span className="ptl-ai-micro-tag">AI art</span>}
+              </div>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <h4 className="ptl-tooltip-name">{tr.person.name}</h4>
+                <div className="ptl-tooltip-badges">
+                  <span className="ptl-surname-pill" style={{ background: tr.color }}>
+                    {tr.surname}
+                  </span>
+                  <span className="ptl-age-readout">{ageSummary}</span>
+                </div>
+              </div>
+            </div>
+            <div className="ptl-tooltip-activity">{activeOrbital.activityText}</div>
+            <div className="ptl-tooltip-cta">
+              <span>Click to open Life Story →</span>
+            </div>
           </div>
+        )
+      })()}
 
-          <div className="ptl-tooltip-cta">
-            <span>Click to open Life Story →</span>
+      {/* Hover / Click Popover for Solo Voyager OR Multi-Person Expedition Convoy Roster */}
+      {activeConvoy && (() => {
+        const pos = computeCardScreenPos(
+          activeConvoy.x,
+          activeConvoy.y,
+          activeConvoy.avatarSize * 0.5,
+          activeConvoy.members.length > 1
+        )
+        const leadTr = activeConvoy.lead.track
+
+        if (activeConvoy.members.length === 1) {
+          return (
+            <div
+              role="dialog"
+              className="ptl-tooltip-card"
+              style={
+                {
+                  transform: pos.placeBelow
+                    ? `translate3d(${pos.x.toFixed(1)}px, ${pos.y.toFixed(1)}px, 0)`
+                    : `translate3d(${pos.x.toFixed(1)}px, ${pos.y.toFixed(1)}px, 0) translateY(-100%)`,
+                  '--ptl-col': leadTr.color,
+                  cursor: 'pointer',
+                } as React.CSSProperties
+              }
+              onMouseEnter={clearLeaveTimer}
+              onMouseLeave={scheduleClearHover}
+              onClick={(e) => {
+                e.stopPropagation()
+                onSelectPerson(leadTr.person.id)
+              }}
+            >
+              <div className="ptl-tooltip-head">
+                <div className="ptl-tooltip-portrait-wrap">
+                  <div
+                    className="ptl-tooltip-portrait"
+                    style={{ border: `2.5px solid ${leadTr.color}` }}
+                  >
+                    {leadTr.portraitUrl && !failedPortraits[leadTr.portraitUrl] && (
+                      <img
+                        src={leadTr.portraitUrl}
+                        alt=""
+                        onError={() => handleImgError(leadTr.portraitUrl)}
+                      />
+                    )}
+                  </div>
+                  {leadTr.isAiArt && <span className="ptl-ai-micro-tag">AI art</span>}
+                </div>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <h4 className="ptl-tooltip-name">{leadTr.person.name}</h4>
+                  <div className="ptl-tooltip-badges">
+                    <span className="ptl-surname-pill" style={{ background: leadTr.color }}>
+                      {leadTr.surname}
+                    </span>
+                    <span className="ptl-age-readout">
+                      Age {activeConvoy.lead.age} in {frameLayout.yearInt}
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div className="ptl-tooltip-activity">
+                {activeConvoy.lead.activityText}
+              </div>
+              <div className="ptl-tooltip-cta">
+                <span>Click to open Life Story →</span>
+              </div>
+            </div>
+          )
+        }
+
+        return (
+          <div
+            role="dialog"
+            className="ptl-tooltip-card"
+            style={
+              {
+                transform: pos.placeBelow
+                  ? `translate3d(${pos.x.toFixed(1)}px, ${pos.y.toFixed(1)}px, 0)`
+                  : `translate3d(${pos.x.toFixed(1)}px, ${pos.y.toFixed(1)}px, 0) translateY(-100%)`,
+                '--ptl-col': leadTr.color,
+              } as React.CSSProperties
+            }
+            onMouseEnter={clearLeaveTimer}
+            onMouseLeave={scheduleClearHover}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+              <span
+                style={{
+                  fontSize: 10.5,
+                  fontWeight: 800,
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.06em',
+                  color: '#8E5B3A',
+                }}
+              >
+                {getTransportBadge(activeConvoy.kind)} {getTransportLabel(activeConvoy.kind)} ·{' '}
+                {activeConvoy.members.length} Relatives
+              </span>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <span style={{ fontSize: 11, fontWeight: 700, opacity: 0.7 }}>
+                  {frameLayout.yearInt}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPinnedConvoyId(null)
+                    setHoveredConvoyId(null)
+                  }}
+                  aria-label="Close convoy roster"
+                  style={{
+                    appearance: 'none',
+                    border: '1px solid rgba(130, 116, 98, 0.28)',
+                    background: 'rgba(130, 116, 98, 0.1)',
+                    color: 'inherit',
+                    width: 20,
+                    height: 20,
+                    borderRadius: '50%',
+                    fontSize: 11,
+                    lineHeight: 1,
+                    cursor: 'pointer',
+                  }}
+                >
+                  ✕
+                </button>
+              </div>
+            </div>
+            <h4 className="ptl-tooltip-name" style={{ marginTop: 3 }}>
+              Bound for {activeConvoy.shortDest}
+            </h4>
+            <div className="ptl-convoy-roster-list">
+              {activeConvoy.members.map((entry) => (
+                <button
+                  key={entry.track.person.id}
+                  type="button"
+                  className="ptl-convoy-roster-row"
+                  onClick={() => onSelectPerson(entry.track.person.id)}
+                >
+                  <img
+                    src={entry.track.portraitUrl}
+                    alt=""
+                    style={{ border: `2px solid ${entry.track.color}` }}
+                  />
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ fontSize: 12, fontWeight: 700, lineHeight: 1.2 }}>
+                      {entry.track.person.name}
+                    </div>
+                    <div style={{ fontSize: 10.5, opacity: 0.74 }}>
+                      Age {entry.age} · {entry.track.surname}
+                      {!entry.track.isAiArt ? ' · Actual Portrait' : ''}
+                    </div>
+                  </div>
+                  <span style={{ fontSize: 11, fontWeight: 800, opacity: 0.65 }}>→</span>
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
-      )}
+        )
+      })()}
     </div>
   )
 }

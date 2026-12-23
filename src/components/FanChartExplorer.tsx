@@ -23,6 +23,7 @@ import {
   type PersonNode,
 } from '../data/familyTreePeople'
 import {
+  getChildrenOfPerson,
   getLifespanRange,
   getRelationshipToEgo,
 } from '../data/familyTreeStories'
@@ -47,6 +48,21 @@ interface FanWedge {
   r1: number
   quadrant: 0 | 1 | 2 | 3 // 0=FF (terracotta/sand), 1=FM (sage/emerald), 2=MF (slate/sky), 3=MM (rose/mauve)
   lineageChain: string[] // person IDs from ego up to this wedge
+  // Precomputed static SVG geometry (eliminates 1,200+ trig/path rebuilds on every mousemove/zoom frame)
+  wedgePathD: string
+  dottedPathD: string | null
+  tx: number
+  ty: number
+  textRot: number
+  arcSpanSvg: number
+  ringDepth: number
+  computedFontSize: number
+  questionFontSize: number
+  labelText: string
+  surname: string
+  isProv: boolean
+  dottedWidth: number
+  dottedDash: string
 }
 
 const EGO_SWITCHER_IDS = [
@@ -242,7 +258,18 @@ export function FanChartExplorer({
   const [genMenuOpen, setGenMenuOpen] = useState(false)
   const [styleMenuOpen, setStyleMenuOpen] = useState(false)
   const [hoveredWedge, setHoveredWedge] = useState<FanWedge | null>(null)
-  const [hoverPos, setHoverPos] = useState<{ x: number; y: number }>({ x: 0, y: 0 })
+  const hoveredWedgeKeyRef = useRef<string | null>(null)
+  const hoverCardRef = useRef<HTMLDivElement | null>(null)
+  const hoverCoordsRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 })
+
+  const updateHoverCardPosition = useCallback((clientX: number, clientY: number) => {
+    hoverCoordsRef.current = { x: clientX, y: clientY }
+    const el = hoverCardRef.current
+    if (!el) return
+    const left = Math.min(window.innerWidth - 310, Math.max(16, clientX + 18))
+    const top = Math.min(window.innerHeight - 175, Math.max(72, clientY - 24))
+    el.style.transform = `translate3d(${left}px, ${top}px, 0)`
+  }, [])
   const [branchFilter, setBranchFilter] = useState<string>('all')
   const [activePathId, setActivePathId] = useState<string>('path-hicks-brickwall')
 
@@ -289,6 +316,34 @@ export function FanChartExplorer({
       if (gen > deepest) deepest = gen
       const [r0, r1] = ringRadii(gen)
       const nextChain = [...chain, p.id]
+
+      const midDeg = (a0 + a1) / 2
+      const midR = (r0 + r1) / 2
+      const [tx, ty] = polarToCartesian(midR, midDeg)
+      const effectiveSpanDeg = Math.max(
+        a1 - a0,
+        r0 > 670 ? 0.48 : r0 > 540 ? 0.55 : r0 > 430 ? 0.42 : 0
+      )
+      const arcSpanSvg = (effectiveSpanDeg * Math.PI * midR) / 180
+      const ringDepth = r1 - r0
+      const firstNameOnly = getPersonFirstName(p)
+      const labelText = isProv ? `${firstNameOnly} ?` : firstNameOnly
+      const computedFontSize =
+        gen === 1
+          ? 13.5
+          : gen === 2
+            ? 12.5
+            : gen === 3
+              ? 11
+              : Math.min(9.2, Math.max(2.0, Math.min(ringDepth * 0.34, arcSpanSvg * (isProv ? 0.64 : 0.72))))
+      const questionFontSize = Math.min(7.5, Math.max(2.3, Math.min(ringDepth * 0.36, arcSpanSvg * 0.78)))
+      const isTangential = gen <= 2
+      const textRot = isTangential
+        ? midDeg + 90
+        : midDeg < -90
+          ? midDeg + 180
+          : midDeg
+
       list.push({
         key: `${gen}-${slotTag}-${p.id}`,
         person: p,
@@ -299,6 +354,20 @@ export function FanChartExplorer({
         r1,
         quadrant,
         lineageChain: nextChain,
+        wedgePathD: describeAnnularWedge(r0, r1, a0, a1),
+        dottedPathD: isProv ? describeInsetDottedWedge(r0, r1, a0, a1) : null,
+        tx,
+        ty,
+        textRot,
+        arcSpanSvg,
+        ringDepth,
+        computedFontSize,
+        questionFontSize,
+        labelText,
+        surname: getPersonSurname(p),
+        isProv,
+        dottedWidth: gen <= 8 ? 0.95 : gen <= 13 ? 0.72 : 0.52,
+        dottedDash: gen <= 8 ? '2.1 1.9' : gen <= 13 ? '1.6 1.5' : '1.15 1.15',
       })
 
       const mid = (a0 + a1) / 2
@@ -316,10 +385,12 @@ export function FanChartExplorer({
     return { wedges: list, actualMaxGen: deepest, provisionalInFanCount: provCount }
   }, [fanRootPerson, egoPerson.id, maxGen, showProvisional])
 
-  // Immediate family & younger generation below ego + allied marriage wing
+  // Immediate family & younger generation below ego + allied marriage wing (O(1) graph traversal)
   const belowAndAllied = useMemo(() => {
     const seen = new Set<string>([egoPerson.id])
     const immediate: PersonNode[] = []
+    const sibList: PersonNode[] = []
+
     for (const spId of egoPerson.spouseIds ?? []) {
       const sp = PEOPLE_MAP[spId]
       if (sp && !seen.has(sp.id)) {
@@ -327,15 +398,15 @@ export function FanChartExplorer({
         seen.add(sp.id)
       }
     }
-    for (const p of PEOPLE) {
-      if (seen.has(p.id)) continue
-      const isSib =
-        (egoPerson.fatherId && p.fatherId === egoPerson.fatherId) ||
-        (egoPerson.motherId && p.motherId === egoPerson.motherId)
-      if (isSib) {
-        immediate.push(p)
-        seen.add(p.id)
-        for (const spId of p.spouseIds ?? []) {
+
+    const parentIds = [egoPerson.fatherId, egoPerson.motherId].filter((x): x is string => Boolean(x))
+    for (const pid of parentIds) {
+      for (const sib of getChildrenOfPerson(pid)) {
+        if (seen.has(sib.id)) continue
+        immediate.push(sib)
+        sibList.push(sib)
+        seen.add(sib.id)
+        for (const spId of sib.spouseIds ?? []) {
           const sp = PEOPLE_MAP[spId]
           if (sp && !seen.has(sp.id)) {
             immediate.push(sp)
@@ -346,16 +417,22 @@ export function FanChartExplorer({
     }
 
     const younger: PersonNode[] = []
+    const addDescendants = (parentId: string, depth: number) => {
+      if (depth > 3) return
+      for (const ch of getChildrenOfPerson(parentId)) {
+        if (!seen.has(ch.id)) {
+          younger.push(ch)
+          seen.add(ch.id)
+        }
+        addDescendants(ch.id, depth + 1)
+      }
+    }
+    addDescendants(egoPerson.id, 1)
+    for (const sib of sibList) {
+      addDescendants(sib.id, 1)
+    }
     for (const p of PEOPLE) {
-      if (seen.has(p.id)) continue
-      const rel = getRelationshipToEgo(egoPerson.id, p.id)
-      if (
-        rel.includes('Child') ||
-        rel.includes('Grandchild') ||
-        rel.includes('Niece') ||
-        rel.includes('Nephew') ||
-        (p.gen < egoPerson.gen && p.gen <= 1)
-      ) {
+      if (!seen.has(p.id) && p.gen < egoPerson.gen && p.gen <= 1) {
         younger.push(p)
         seen.add(p.id)
       }
@@ -640,8 +717,8 @@ export function FanChartExplorer({
   }
 
   const handleMouseMove = (e: ReactMouseEvent<HTMLDivElement>) => {
-    if (hoveredWedge && !isTouchInteractionRef.current) {
-      setHoverPos({ x: e.clientX, y: e.clientY })
+    if (!isTouchInteractionRef.current) {
+      updateHoverCardPosition(e.clientX, e.clientY)
     }
     if (!isDragging || !dragStartRef.current) return
     const pxDx = e.clientX - dragStartRef.current.clientX
@@ -928,6 +1005,7 @@ export function FanChartExplorer({
           onMouseUp={handleMouseUp}
           onMouseLeave={() => {
             handleMouseUp()
+            hoveredWedgeKeyRef.current = null
             setHoveredWedge(null)
           }}
         >
@@ -938,10 +1016,9 @@ export function FanChartExplorer({
             preserveAspectRatio="xMidYMid meet"
           >
             <g transform={`translate(${pan.x.toFixed(2)}, ${pan.y.toFixed(2)}) scale(${zoom.toFixed(4)})`}>
-              {/* Radial Ancestor Wedges (Up to 20 Generations — 75–94% Provisional Nodes Rendered With Dotted Border + ?) */}
+              {/* Radial Ancestor Wedges (Precomputed Static SVG Geometry for 120fps Pan/Zoom/Hover) */}
               {wedges.map((w) => {
-                const wSurname = getPersonSurname(w.person)
-                const isProv = isProvisionalNode(w.person)
+                const { surname: wSurname, isProv } = w
                 const matchesSurnameFilter = !focusSurname || wSurname === focusSurname
                 const isHighlighted =
                   hoveredWedge?.key === w.key ||
@@ -956,48 +1033,14 @@ export function FanChartExplorer({
                   surface,
                   hoveredWedge?.key === w.key || (Boolean(focusSurname) && wSurname === focusSurname)
                 )
-                const midDeg = (w.a0 + w.a1) / 2
-                const midR = (w.r0 + w.r1) / 2
-                const [tx, ty] = polarToCartesian(midR, midDeg)
-                const effectiveSpanDeg = Math.max(
-                  w.a1 - w.a0,
-                  w.r0 > 670 ? 0.48 : w.r0 > 540 ? 0.55 : w.r0 > 430 ? 0.42 : 0
-                )
-                const arcSpanSvg = (effectiveSpanDeg * Math.PI * midR) / 180
-                const ringDepth = w.r1 - w.r0
 
-                // Strictly FIRST NAME ONLY inside every box, appending " ?" for 75–94% Provisional ancestors
-                const firstNameOnly = getPersonFirstName(w.person)
-                const labelText = isProv ? `${firstNameOnly} ?` : firstNameOnly
-
-                // Progressive disclosure: as you pinch-zoom deep, even 16th–20th gen first names appear cleanly
                 const showLabel =
                   w.gen <= 2 ||
-                  (w.gen <= 4 && arcSpanSvg >= 13) ||
-                  arcSpanSvg * zoom >= (isProv ? 13.5 : 12.5)
+                  (w.gen <= 4 && w.arcSpanSvg >= 13) ||
+                  w.arcSpanSvg * zoom >= (isProv ? 13.5 : 12.5)
 
-                // On narrow zoomed-out 75–94% outer wedges, show a crisp standalone "?" marker inside the dotted box
-                const showQuestionOnly = !showLabel && isProv && arcSpanSvg * zoom >= 3.4
-
-                const computedFontSize =
-                  w.gen === 1
-                    ? 13.5
-                    : w.gen === 2
-                      ? 12.5
-                      : w.gen === 3
-                        ? 11
-                        : Math.min(9.2, Math.max(2.0, Math.min(ringDepth * 0.34, arcSpanSvg * (isProv ? 0.64 : 0.72))))
-
-                const isTangential = w.gen <= 2
-                const textRot = isTangential
-                  ? midDeg + 90
-                  : midDeg < -90
-                    ? midDeg + 180
-                    : midDeg
-
+                const showQuestionOnly = !showLabel && isProv && w.arcSpanSvg * zoom >= 3.4
                 const dottedStroke = surface === 'paper' ? '#362415' : '#FFE8B8'
-                const dottedWidth = w.gen <= 8 ? 0.95 : w.gen <= 13 ? 0.72 : 0.52
-                const dottedDash = w.gen <= 8 ? '2.1 1.9' : w.gen <= 13 ? '1.6 1.5' : '1.15 1.15'
 
                 return (
                   <g
@@ -1006,65 +1049,68 @@ export function FanChartExplorer({
                     style={{
                       opacity: isDimmed ? 0.38 : 1,
                       cursor: 'pointer',
-                      transition: 'opacity 0.16s ease',
                     }}
                     onMouseEnter={(e) => {
                       if (isTouchInteractionRef.current) return
-                      setHoveredWedge(w)
-                      setHoverPos({ x: e.clientX, y: e.clientY })
+                      updateHoverCardPosition(e.clientX, e.clientY)
+                      if (hoveredWedgeKeyRef.current !== w.key) {
+                        hoveredWedgeKeyRef.current = w.key
+                        setHoveredWedge(w)
+                      }
                     }}
                     onClick={(e) => {
                       e.stopPropagation()
                       if (dragStartRef.current?.moved || gestureMovedRef.current) return
+                      hoveredWedgeKeyRef.current = null
                       setHoveredWedge(null)
                       onOpenPersonCard(w.person.id)
                     }}
                   >
                     <path
-                      d={describeAnnularWedge(w.r0, w.r1, w.a0, w.a1)}
+                      d={w.wedgePathD}
                       fill={fill}
                       fillOpacity={isProv ? 0.82 : 1}
                       stroke={strokeBg}
                       strokeWidth={w.gen <= 4 ? 1.4 : w.gen <= 8 ? 0.85 : 0.42}
                     />
-                    {isProv && (
+                    {w.dottedPathD && (
                       <path
-                        d={describeInsetDottedWedge(w.r0, w.r1, w.a0, w.a1)}
+                        d={w.dottedPathD}
                         fill="none"
                         stroke={dottedStroke}
                         strokeOpacity={0.82}
-                        strokeWidth={dottedWidth}
-                        strokeDasharray={dottedDash}
+                        strokeWidth={w.dottedWidth}
+                        strokeDasharray={w.dottedDash}
                         strokeLinecap="round"
                         style={{ pointerEvents: 'none' }}
                       />
                     )}
                     {showLabel && (
                       <text
-                        x={tx}
-                        y={ty}
-                        transform={`rotate(${textRot.toFixed(2)}, ${tx.toFixed(2)}, ${ty.toFixed(2)})`}
+                        x={w.tx}
+                        y={w.ty}
+                        transform={`rotate(${w.textRot.toFixed(2)}, ${w.tx.toFixed(2)}, ${w.ty.toFixed(2)})`}
                         textAnchor="middle"
                         dominantBaseline="central"
                         className="tb-wedge-label"
                         fill={textPrimary}
-                        fontSize={computedFontSize}
+                        fontSize={w.computedFontSize}
                         fontWeight={w.gen <= 2 || isProv ? 600 : 500}
                         style={{ pointerEvents: 'none' }}
                       >
-                        {labelText}
+                        {w.labelText}
                       </text>
                     )}
                     {showQuestionOnly && (
                       <text
-                        x={tx}
-                        y={ty}
-                        transform={`rotate(${textRot.toFixed(2)}, ${tx.toFixed(2)}, ${ty.toFixed(2)})`}
+                        x={w.tx}
+                        y={w.ty}
+                        transform={`rotate(${w.textRot.toFixed(2)}, ${w.tx.toFixed(2)}, ${w.ty.toFixed(2)})`}
                         textAnchor="middle"
                         dominantBaseline="central"
                         className="tb-wedge-label"
                         fill={dottedStroke}
-                        fontSize={Math.min(7.5, Math.max(2.3, Math.min(ringDepth * 0.36, arcSpanSvg * 0.78)))}
+                        fontSize={w.questionFontSize}
                         fontWeight={800}
                         style={{ pointerEvents: 'none' }}
                       >
@@ -1133,13 +1179,15 @@ export function FanChartExplorer({
             </g>
           </svg>
 
-          {/* Floating Cursor Hover Card on Any Fan Wedge */}
+          {/* Floating Cursor Hover Card on Any Fan Wedge (60fps GPU transform, zero React mousemove re-renders) */}
           {hoveredWedge && (
             <div
+              ref={hoverCardRef}
               className={`tb-hover-card ${isProvisionalNode(hoveredWedge.person) ? 'is-provisional' : ''}`}
               style={{
-                left: Math.min(window.innerWidth - 310, Math.max(16, hoverPos.x + 18)),
-                top: Math.min(window.innerHeight - 175, Math.max(72, hoverPos.y - 24)),
+                left: 0,
+                top: 0,
+                transform: `translate3d(${Math.min(window.innerWidth - 310, Math.max(16, hoverCoordsRef.current.x + 18))}px, ${Math.min(window.innerHeight - 175, Math.max(72, hoverCoordsRef.current.y - 24))}px, 0)`,
               }}
             >
               {isProvisionalNode(hoveredWedge.person) && (

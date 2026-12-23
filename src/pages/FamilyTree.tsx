@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState, type ComponentType } from 'react'
 import { useSearchParams } from 'react-router'
 import '../styles/familyTree.css'
 import { useAuth } from '../auth'
@@ -11,14 +11,56 @@ import {
   CommandSearchModal,
   FanChartExplorer,
 } from '../components/FanChartExplorer'
-import {
-  CohesiveSummaryView,
-  MuseumArtifactLightbox,
-  PersonSlideOverDrawer,
-  WarmArtifactsView,
-  WarmPlacesAtlasView,
-  WarmTimelineView,
-} from '../components/UnifiedTreeViews'
+
+const SUBVIEW_RELOAD_KEY = 'tg:tree-subview-reload'
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function lazyTreeView<T extends ComponentType<any>>(
+  loader: () => Promise<{ default: T }>
+) {
+  return lazy(async (): Promise<{ default: T }> => {
+    try {
+      const mod = await loader()
+      try {
+        sessionStorage.removeItem(SUBVIEW_RELOAD_KEY)
+      } catch {
+        /* ignore */
+      }
+      return mod
+    } catch (err) {
+      let alreadyReloaded = true
+      try {
+        alreadyReloaded = sessionStorage.getItem(SUBVIEW_RELOAD_KEY) === '1'
+        sessionStorage.setItem(SUBVIEW_RELOAD_KEY, '1')
+      } catch {
+        /* ignore */
+      }
+      if (alreadyReloaded) throw err
+      window.location.reload()
+      return new Promise<never>(() => {})
+    }
+  })
+}
+
+const loadUnifiedViews = () => import('../components/UnifiedTreeViews')
+
+const WarmArtifactsView = lazyTreeView(() =>
+  loadUnifiedViews().then((m) => ({ default: m.WarmArtifactsView }))
+)
+const WarmTimelineView = lazyTreeView(() =>
+  loadUnifiedViews().then((m) => ({ default: m.WarmTimelineView }))
+)
+const WarmPlacesAtlasView = lazyTreeView(() =>
+  loadUnifiedViews().then((m) => ({ default: m.WarmPlacesAtlasView }))
+)
+const CohesiveSummaryView = lazyTreeView(() =>
+  loadUnifiedViews().then((m) => ({ default: m.CohesiveSummaryView }))
+)
+const PersonSlideOverDrawer = lazyTreeView(() =>
+  loadUnifiedViews().then((m) => ({ default: m.PersonSlideOverDrawer }))
+)
+const MuseumArtifactLightbox = lazyTreeView(() =>
+  loadUnifiedViews().then((m) => ({ default: m.MuseumArtifactLightbox }))
+)
 
 type ActiveTab = 'tree' | 'artifacts' | 'timeline' | 'places' | 'summary'
 
@@ -108,6 +150,14 @@ export default function FamilyTree() {
       setLightboxDocId(d)
     }
   }, [searchParams])
+
+  // Background prefetch UnifiedTreeViews (articles drawer, Leaflet atlas & summary) right after initial paint
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      loadUnifiedViews().catch(() => {})
+    }, 180)
+    return () => window.clearTimeout(timer)
+  }, [])
 
   // Global Cmd+K / Ctrl+K shortcut for instant search across relatives, towns, wars & manifests
   useEffect(() => {
@@ -351,41 +401,59 @@ export default function FamilyTree() {
           </div>
 
           {/* Active Sub-View Content */}
-          {activeTab === 'artifacts' && (
-            <WarmArtifactsView
-              surface={surface}
-              mode={artifactsMode}
-              onSelectPerson={openPersonCard}
-              onOpenDoc={setLightboxDocId}
-            />
-          )}
+          <Suspense
+            fallback={
+              <div
+                style={{
+                  flex: 1,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontFamily: "'Newsreader', Georgia, serif",
+                  fontSize: 17,
+                  opacity: 0.72,
+                }}
+              >
+                Opening archive view…
+              </div>
+            }
+          >
+            {activeTab === 'artifacts' && (
+              <WarmArtifactsView
+                surface={surface}
+                mode={artifactsMode}
+                onSelectPerson={openPersonCard}
+                onOpenDoc={setLightboxDocId}
+              />
+            )}
 
-          {activeTab === 'timeline' && (
-            <WarmTimelineView
-              surface={surface}
-              lens={timelineLens}
-              onSelectPerson={openPersonCard}
-              onOpenDoc={setLightboxDocId}
-            />
-          )}
+            {activeTab === 'timeline' && (
+              <WarmTimelineView
+                surface={surface}
+                lens={timelineLens}
+                onSelectPerson={openPersonCard}
+                onOpenDoc={setLightboxDocId}
+              />
+            )}
 
-          {activeTab === 'places' && (
-            <WarmPlacesAtlasView
-              surface={surface}
-              liveAvatarByPersonId={liveAvatarByPersonId}
-              onSelectPerson={openPersonCard}
-              onOpenDoc={setLightboxDocId}
-            />
-          )}
+            {activeTab === 'places' && (
+              <WarmPlacesAtlasView
+                surface={surface}
+                liveAvatarByPersonId={liveAvatarByPersonId}
+                onSelectPerson={openPersonCard}
+                onOpenDoc={setLightboxDocId}
+              />
+            )}
 
-          {activeTab === 'summary' && (
-            <CohesiveSummaryView
-              surface={surface}
-              initialLang={initialLangParam}
-              onSelectPerson={openPersonCard}
-              onOpenDoc={setLightboxDocId}
-            />
-          )}
+            {activeTab === 'summary' && (
+              <CohesiveSummaryView
+                surface={surface}
+                initialLang={initialLangParam}
+                onSelectPerson={openPersonCard}
+                onOpenDoc={setLightboxDocId}
+              />
+            )}
+          </Suspense>
         </div>
       )}
 
@@ -422,27 +490,60 @@ export default function FamilyTree() {
       />
 
       {/* Right-Side Slide-Over Person Drawer Card (Matches Screenshot 1 — Non-Blocking!) */}
-      <PersonSlideOverDrawer
-        personId={selectedPersonId}
-        egoPersonId={egoPersonId}
-        surface={surface}
-        liveAvatarByPersonId={liveAvatarByPersonId}
-        onClose={() => setSelectedPersonId(null)}
-        onSelectPerson={openPersonCard}
-        onCenterTreeOn={(pid) => {
-          handleChangeEgo(pid)
-          setActiveTab('tree')
-        }}
-        onOpenDoc={setLightboxDocId}
-      />
+      {selectedPersonId && (
+        <Suspense
+          fallback={
+            <aside
+              className={`utv-person-drawer is-${surface}`}
+              role="dialog"
+              aria-label="Loading ancestor article"
+            >
+              <header className="utv-drawer-header">
+                <div style={{ fontFamily: "'Newsreader', Georgia, serif", fontSize: 19 }}>
+                  {PEOPLE_MAP[selectedPersonId]?.name ?? 'Loading Life Story…'}
+                </div>
+                <button
+                  type="button"
+                  className="utv-icon-btn"
+                  onClick={() => setSelectedPersonId(null)}
+                  aria-label="Close card"
+                >
+                  ✕
+                </button>
+              </header>
+              <div className="utv-drawer-body" style={{ padding: '24px 20px', opacity: 0.72 }}>
+                Opening Life Story &amp; primary records…
+              </div>
+            </aside>
+          }
+        >
+          <PersonSlideOverDrawer
+            personId={selectedPersonId}
+            egoPersonId={egoPersonId}
+            surface={surface}
+            liveAvatarByPersonId={liveAvatarByPersonId}
+            onClose={() => setSelectedPersonId(null)}
+            onSelectPerson={openPersonCard}
+            onCenterTreeOn={(pid) => {
+              handleChangeEgo(pid)
+              setActiveTab('tree')
+            }}
+            onOpenDoc={setLightboxDocId}
+          />
+        </Suspense>
+      )}
 
       {/* Fullscreen Dark Museum Artifact Lightbox (Matches Screenshot 3) */}
-      <MuseumArtifactLightbox
-        docId={lightboxDocId}
-        onClose={() => setLightboxDocId(null)}
-        onChangeDoc={setLightboxDocId}
-        onSelectPerson={openPersonCard}
-      />
+      {lightboxDocId && (
+        <Suspense fallback={null}>
+          <MuseumArtifactLightbox
+            docId={lightboxDocId}
+            onClose={() => setLightboxDocId(null)}
+            onChangeDoc={setLightboxDocId}
+            onSelectPerson={openPersonCard}
+          />
+        </Suspense>
+      )}
     </article>
   )
 }

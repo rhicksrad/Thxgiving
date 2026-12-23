@@ -2189,8 +2189,82 @@ export function isAiGeneratedVisual(
   )
 }
 
-/** Resolve a rich historical photograph, portrait, landmark, or scan for every ancestor in the 17-generation tree. */
+let _docByIdMap: Map<string, ArchivalDoc> | null = null
+let _docsByPersonMap: Map<string, ArchivalDoc[]> | null = null
+const _personVisualCache = new Map<string, PersonVisual>()
+
+function ensureDocIndexes(): {
+  byId: Map<string, ArchivalDoc>
+  byPerson: Map<string, ArchivalDoc[]>
+} {
+  if (!_docByIdMap || !_docsByPersonMap) {
+    const byId = new Map<string, ArchivalDoc>()
+    const byPerson = new Map<string, ArchivalDoc[]>()
+    for (let i = 0; i < ARCHIVAL_DOCS.length; i++) {
+      const d = ARCHIVAL_DOCS[i]
+      if (!byId.has(d.id)) byId.set(d.id, d)
+      const pids = d.relatedPersonIds
+      if (pids) {
+        for (let j = 0; j < pids.length; j++) {
+          const pid = pids[j]
+          let arr = byPerson.get(pid)
+          if (!arr) {
+            arr = []
+            byPerson.set(pid, arr)
+          }
+          arr.push(d)
+        }
+      }
+    }
+    _docByIdMap = byId
+    _docsByPersonMap = byPerson
+  }
+  return { byId: _docByIdMap, byPerson: _docsByPersonMap }
+}
+
+/** O(1) lookup of an ArchivalDoc by ID (avoids linear scans across ~2,000 archival items). */
+export function getArchivalDocById(docId: string): ArchivalDoc | undefined {
+  return ensureDocIndexes().byId.get(docId)
+}
+
+/** O(1)-indexed retrieval of all ArchivalDocs linked to a person (honoring `docIds` priority order first). */
+export function getArchivalDocsForPerson(personId: string, preferredDocIds?: string[]): ArchivalDoc[] {
+  const { byId, byPerson } = ensureDocIndexes()
+  const list: ArchivalDoc[] = []
+  const seen = new Set<string>()
+  if (preferredDocIds) {
+    for (let i = 0; i < preferredDocIds.length; i++) {
+      const d = byId.get(preferredDocIds[i])
+      if (d && !seen.has(d.id)) {
+        list.push(d)
+        seen.add(d.id)
+      }
+    }
+  }
+  const linked = byPerson.get(personId)
+  if (linked) {
+    for (let i = 0; i < linked.length; i++) {
+      const d = linked[i]
+      if (!seen.has(d.id)) {
+        list.push(d)
+        seen.add(d.id)
+      }
+    }
+  }
+  return list
+}
+
+/** Resolve a rich historical photograph, portrait, landmark, or scan for every ancestor in the 17-generation tree (O(1) cached). */
 export function getPersonVisual(personId: string, branch: BranchKey, gen: number): PersonVisual {
+  const cached = _personVisualCache.get(personId)
+  if (cached) return cached
+
+  const resolved = computePersonVisualUncached(personId, branch, gen)
+  _personVisualCache.set(personId, resolved)
+  return resolved
+}
+
+function computePersonVisualUncached(personId: string, branch: BranchKey, gen: number): PersonVisual {
   // #1 Priority: Verified real human photographs & authentic historical portrait likenesses
   const realPortrait = REAL_PERSON_PORTRAITS[personId]
   if (realPortrait) return realPortrait
@@ -2202,12 +2276,12 @@ export function getPersonVisual(personId: string, branch: BranchKey, gen: number
   const direct = PERSON_VISUALS[personId]
   if (direct) return direct
 
-  const realPhotoDoc = ARCHIVAL_DOCS.find(
+  const linkedDocs = ensureDocIndexes().byPerson.get(personId) ?? []
+  const realPhotoDoc = linkedDocs.find(
     (d) =>
       Boolean(d.imageUrl) &&
       !d.imageUrl!.endsWith('.svg') &&
-      !d.id.startsWith('doc-ia-') &&
-      d.relatedPersonIds.includes(personId)
+      !d.id.startsWith('doc-ia-')
   )
   if (realPhotoDoc && realPhotoDoc.imageUrl) {
     return {
@@ -2223,11 +2297,10 @@ export function getPersonVisual(personId: string, branch: BranchKey, gen: number
     }
   }
 
-  const anyRealImgDoc = ARCHIVAL_DOCS.find(
+  const anyRealImgDoc = linkedDocs.find(
     (d) =>
       Boolean(d.imageUrl) &&
-      !d.imageUrl!.endsWith('.svg') &&
-      d.relatedPersonIds.includes(personId)
+      !d.imageUrl!.endsWith('.svg')
   )
   if (anyRealImgDoc && anyRealImgDoc.imageUrl) {
     return {
