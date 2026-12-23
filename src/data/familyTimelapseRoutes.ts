@@ -1042,6 +1042,45 @@ function buildCuratedHistoricalLegs(
     ]
   }
 
+  // 4b. 1851-1852 WARWICKSHIRE & WEST SUSSEX -> SYRACUSE / DEWITT ERIE CANAL IMMIGRANTS (Spencer & Jutton)
+  if (
+    person.id === 'william-spencer' ||
+    person.id === 'richard-spencer-dewitt' ||
+    person.id === 'sarah-jutton' ||
+    person.id === 'jacob-jutton' ||
+    person.id === 'sarah-helen-ansell'
+  ) {
+    const isSpencer = person.id.includes('spencer')
+    const anchor = isSpencer ? 1852 : 1851
+    return [
+      {
+        id: `${person.id}-england-syracuse-${anchor}`,
+        kind: 'ocean',
+        anchorYear: anchor,
+        departYear: anchor - 2.8,
+        arriveYear: anchor + 2.8,
+        fromLabel: bornTitle,
+        toLabel: 'Syracuse & DeWitt, Onondaga Co., N.Y.',
+        narrative: isSpencer
+          ? 'Emigrated from Honington, Warwickshire across the Atlantic to New York and traveled up the Hudson River and Erie Canal to DeWitt and Syracuse, N.Y. (1852).'
+          : 'Emigrated from Shipley, West Sussex across the Atlantic to New York and west via the Erie Canal to Syracuse, Onondaga County, N.Y. (1851).',
+        path: dedupePolyline([
+          born,
+          isSpencer ? WP.liverpool : WP.plymouthUk,
+          WP.irishAtl1,
+          WP.irishAtl2,
+          WP.irishAtl3,
+          WP.nantucketShoals,
+          WP.castleGardenNy,
+          WP.hudsonHighlands,
+          WP.albany,
+          WP.mohawkValley,
+          WP.syracuse,
+        ]),
+      },
+    ]
+  }
+
   // 5. GERMAN BREMEN -> NEW ORLEANS -> MISSISSIPPI & MISSOURI RIVER PIONEERS (+ CONRAD BIESEMEIER 5TH IOWA CAVALRY)
   if (person.id === 'conrad-biesemeier-5th-iowa') {
     const pinckneyMo = { lat: 38.6592, lng: -91.1574 }
@@ -2116,11 +2155,11 @@ function buildSmoothedLivingEnvelopes(tracks: PersonPortraitTrack[]): GeoEnvelop
     raw[i] = carry
   }
 
-  // Gaussian temporal filter (sigma = 7.5 years, window +-18 years) so expansions (e.g. 1620
+  // Gaussian temporal filter (sigma = 5.2 years, window +-13 years) so expansions (e.g. 1620
   // Atlantic voyages) and contractions (e.g. 1876 when 100% of living relatives are in North America)
   // glide slowly and organically without sudden jumps.
-  const SIGMA = 7.5
-  const RADIUS = 18
+  const SIGMA = 5.2
+  const RADIUS = 13
   const weights: number[] = []
   for (let k = -RADIUS; k <= RADIUS; k++) {
     weights.push(Math.exp(-(k * k) / (2 * SIGMA * SIGMA)))
