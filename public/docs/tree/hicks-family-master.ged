@@ -34,12 +34,12 @@
 1 SEX M
 1 REFN kyle-gerding
 1 RESI
-2 PLAC Lee’s Summit & Kansas City, Mo.
-1 OCCU Uniting the Hicks–Kimbrell–Mayflower & Gerding–Biesemeyer Lines
-1 NOTE Younger Generation · Son of Ryan & Kelly Gerding (Living)
+2 PLAC Lee’s Summit -> St. Louis (KSDK) -> Kansas City, Mo.
+1 OCCU Mid-America Emmy Award-Winning Broadcast Journalist · News Colleague With Kelly (Hicks) Gerding
+1 NOTE Younger Generation · Emmy-Winning Journalist · Son of Ryan & Kelly Gerding (Living)
 2 CONT Full Display Name: Kyle Gerding
 2 CONT Confidence Score: 99% · Evidence Grade: Established
-2 CONT Biography: Son of Ryan Gerding and Kelly (Hicks) Gerding of Lee’s Summit, Missouri; football and baseball athlete who traded regular game-day texts with his former-Athletic-Director grandfather Bob Hicks; brother of Jack and Nick Gerding, uniting
+2 CONT Biography: Son of Ryan Gerding and Kelly (Hicks) Gerding of Lee’s Summit, Missouri; college graduate and Mid-America Emmy Award-winning broadcast journalist (honored at the 50th Annual Mid-America Emmys in Category 203 Evening Newscast — Larger M
 1 FAMC @F1@
 1 SOUR @S2@
 0 @I3@ INDI
@@ -110,11 +110,11 @@
 1 REFN maddie-hicks
 1 RESI
 2 PLAC Valparaiso, Ind.
-1 OCCU 16th Generation of the Hicks–Bliss–Mayflower–Kimbrell Tree
-1 NOTE Younger Generation · Child of Kevin & Cindy Hicks (Living)
+1 OCCU Valparaiso High School Student (Age 16) · Coined “GrandBob” · 16th Generation
+1 NOTE Younger Generation · Valparaiso High Schooler · Daughter of Kevin & Cindy Hicks (Living)
 2 CONT Full Display Name: Maddie Hicks
 2 CONT Confidence Score: 99% · Evidence Grade: Established
-2 CONT Biography: Raised in Valparaiso, Indiana, by Kevin and Cindy Hicks alongside Avery, Carson, and Xavier; coined her grandfather Bob Hicks’s favorite title "GrandBob" — and was affectionately dubbed "Bobbette" in return.
+2 CONT Biography: Sixteen-year-old high school student in Valparaiso, Indiana, raised by Kevin and Cindy Hicks alongside older siblings Avery, Carson, and U.S. Navy sailor Xavier; as a young girl she coined her grandfather Bob Hicks’s favorite title in 
 1 FAMC @F2@
 1 SOUR @S7@
 0 @I8@ INDI
@@ -145,7 +145,7 @@
 2 PLAC Lafayette, Tippecanoe Co., Ind.
 1 RESI
 2 PLAC Lafayette, Ind. -> Columbia (Mizzou) -> Lee’s Summit, Mo.
-1 OCCU Mizzou Student Leader & Kansas City Tiger Ball Chair
+1 OCCU News Organization Professional (Working Alongside Son Kyle) · Mizzou Leader & KC Tiger Ball Chair
 1 NOTE Generation 1 · Sister · Hicks–Gerding Bridge (Living)
 2 CONT Full Display Name: Kelly (Hicks) Gerding
 2 CONT Confidence Score: 100% · Evidence Grade: Established
@@ -16098,7 +16098,7 @@
 0 @S1@ SOUR
 1 TITL Robert P. 'Bob' Hicks Memorial Roll (June 2019, Lafayette, Ind.); Pepperdine University Scholar Citation; Hicks–Gerding Family Register.
 0 @S2@ SOUR
-1 TITL Robert P. 'Bob' Hicks Memorial Roll (June 2019); Hicks–Gerding Family Register (Lee’s Summit, Mo.).
+1 TITL 50th Annual Mid-America Emmy Awards Roll (Category 203 Evening Newscast — Larger Markets 1–49: 'House Explosion 5PM,' KSDK, St. Louis, Mo.); Hicks–Gerding Family Register; Robert P. 'Bob' Hicks Memorial Roll (June 2019).
 0 @S3@ SOUR
 1 TITL Berlin Opera Academy Production Roll (Theater im Delphi, Berlin, Germany: Mozart’s Die Zauberflöte); Pepperdine University Music & NATS Honors; Robert P. 'Bob' Hicks Memorial Roll (June 2019).
 0 @S4@ SOUR

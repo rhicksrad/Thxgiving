@@ -942,10 +942,17 @@ export const CURATED_RESIDENCES: Record<string, CensusAddressEntry[]> = {
       "sourceCitation": "Robert P. 'Bob' Hicks Memorial Roll (June 27, 2019)"
     },
     {
-      "year": "2024–2026",
-      "recordType": "Greater Kansas City Residence",
-      "addressOrPlace": "Lee’s Summit & Greater Kansas City, Missouri",
-      "householdOrNote": "Carries forward the sixth Missouri generation of the Gerding–Biesemeyer heritage alongside fifteenth-generation Hoosier and New England roots.",
+      "year": "2020s",
+      "recordType": "College Graduation & 50th Mid-America Emmy Award (KSDK St. Louis)",
+      "addressOrPlace": "KSDK 5 On Your Side, St. Louis, Missouri",
+      "householdOrNote": "Graduated from college into broadcast journalism and won a Mid-America Emmy Award at the 50th Annual Mid-America Emmys in Category 203 (Evening Newscast — Larger Markets 1–49) for \"House Explosion 5PM\" at KSDK in St. Louis alongside Andrea Firestone.",
+      "sourceCitation": "NATAS Mid-America Chapter · 50th Annual Mid-America Emmy Awards (#EMMYMIDAM)"
+    },
+    {
+      "year": "2025–2026",
+      "recordType": "Shared Newsroom Career Alongside Kelly (Hicks) Gerding",
+      "addressOrPlace": "Greater Kansas City & Missouri",
+      "householdOrNote": "Working for a news organization right alongside his mother Kelly (Hicks) Gerding — turning a two-generation Missouri journalism household into a shared mother-and-son newsroom beat.",
       "sourceCitation": "Hicks–Gerding Family Archive (2026)"
     }
   ],
@@ -1022,11 +1029,11 @@ export const CURATED_RESIDENCES: Record<string, CensusAddressEntry[]> = {
   ],
   "maddie-hicks": [
     {
-      "year": "2000s–2026",
-      "recordType": "Valparaiso Residence & Family Chronicle",
+      "year": "2010–2026",
+      "recordType": "Valparaiso High School Years & 'GrandBob' Naming Tradition",
       "addressOrPlace": "Valparaiso, Porter County, Indiana",
-      "householdOrNote": "Raised in Valparaiso by Kevin and Cindy Hicks alongside Avery, Carson, and Xavier; coined grandfather Bob Hicks’s cherished family title \"GrandBob\" and was affectionately nicknamed \"Bobbette\" in return.",
-      "sourceCitation": "Hippensteel Memorial Tribute of Robert P. 'Bob' Hicks (June 27, 2019)"
+      "householdOrNote": "Sixteen-year-old high school student in Valparaiso raised by Kevin and Cindy Hicks alongside older siblings Avery, Carson, and U.S. Navy sailor Xavier; coined grandfather Bob Hicks’s cherished family title \"GrandBob\" and was affectionately nicknamed \"Bobbette\" in return.",
+      "sourceCitation": "Hippensteel Memorial Tribute of Robert P. 'Bob' Hicks (June 27, 2019) & Family Register (2026)"
     }
   ],
   "linda-gerding": [
@@ -9518,18 +9525,18 @@ export const FEATURED_ARTICLES: Record<string, Omit<PersonNytArticle, 'residence
     }
   },
   "kyle-gerding": {
-    "rubric": "Regional Profiles · Lee’s Summit, Missouri · Generation 0",
-    "headline": "Friday-Night Lights, Diamond Dust, and Game-Day Texts With \"GrandBob\"",
-    "deck": "On the football gridirons and baseball diamonds of Lee’s Summit, Kyle Gerding carried forward an athletic tradition stretching from his Raytown great-grandfather’s 1945 track trophies to his Hoosier grandfather’s thirty-eight years as an Athletic Director.",
-    "dateline": "LEE’S SUMMIT, Mo.",
+    "rubric": "Broadcast Journalism Profiles · Lee’s Summit & St. Louis to Kansas City · Generation 0",
+    "headline": "From Game-Day Texts With \"GrandBob\" to a Mid-America Emmy and a Newsroom Shared With Mom",
+    "deck": "After trading Friday-night box scores with his Hoosier grandfather in Lee’s Summit, college graduate Kyle Gerding won a 50th Annual Mid-America Emmy Award at KSDK in St. Louis and now works in news alongside his mother Kelly (Hicks) Gerding.",
+    "dateline": "ST. LOUIS & KANSAS CITY, Mo.",
     "paragraphs": [
-      "Every time Kyle Gerding walked off a Lee’s Summit football field or stepped out of a baseball dugout, his phone was likely to buzz with a message from three hundred miles east in Lafayette, Indiana. On the other end of the thread was his grandfather Robert P. \"Bob\" Hicks — who had spent nearly four decades scheduling, coaching, and officiating youth sports at Southwestern and Wea Ridge Middle Schools — trading box-score notes, encouragement, and quiet pride with his Missouri grandson.",
-      "Sportsmanship ran just as deeply on Kyle’s paternal side of the bracket. In the spring of 1945 at nearby Raytown High School in eastern Jackson County, his great-grandfather Ronald Harold \"Woody\" Woody had burned up the cinder oval in track, competed across basketball and baseball, and been elected senior \"King of Sports\" by his classmates before putting on a United States Army uniform. One county farther east along the Missouri River, his great-grandfather Seaman Leroy George Gerding had grown up cheering the 1934 St. Louis Cardinals Gas House Gang from a New Franklin farmhouse radio and lived to wear a Joe \"Ducky\" Medwick jersey inside the Busch Stadium dugout on his ninetieth birthday.",
-      "Raised in Lee’s Summit by Ryan and Kelly (Hicks) Gerding between brothers Jack and Nick, Kyle stands in the sixteenth documented generation of the combined family archive — linking Plymouth Harbor, Ulster’s Erne valley, and Westphalia’s Wiehen Hills directly to modern Jackson County."
+      "Long before his name flashed in gold across the 50th Annual Mid-America Emmy Awards broadcast screen, Kyle Gerding grew up in a Lee’s Summit household where deadlines, storytelling, and competition were second nature. Every time he walked off a Lee’s Summit football gridiron or stepped out of a baseball dugout, his phone was likely to buzz from three hundred miles east in Lafayette, Indiana, where his grandfather Robert P. \"Bob\" Hicks — a thirty-eight-year Tippecanoe County teacher and middle-school Athletic Director — traded game-day notes and quiet pride with his Missouri grandson, echoing the athletic streak of Kyle’s paternal great-grandfather Ronald Harold \"Woody\" Woody, Raytown High School’s 1945 \"King of Sports.\"",
+      "Graduating from college into television journalism, Kyle stepped directly into breaking-news production in major-market broadcasting — following a Missouri newsroom trail blazed a generation earlier when his father Ryan Gerding graduated from Mizzou’s School of Journalism and spent eight years in local television news. At NBC affiliate KSDK (5 On Your Side) in St. Louis, Kyle and colleague Andrea Firestone earned a Mid-America Emmy Award at the 50th Annual Mid-America Emmys in Category 203 (Evening Newscast — Larger Markets, 1–49) for their urgent, fast-moving 5 p.m. breaking broadcast \"House Explosion 5PM.\"",
+      "Today the family journalism thread has come full circle in an even rarer way: Kyle now works for a news organization right alongside his mother, Kelly (Hicks) Gerding. Standing in the sixteenth documented generation of the combined archive alongside brothers Jack (Pepperdine & Heidelberg-trained baritone with Kantorei KC) and Nick (classical bass on stage in Berlin), Kyle carries four centuries of family dispatches forward into modern American newsrooms."
     ],
     "pullQuote": {
-      "quote": "From Raytown High School’s 1945 'King of Sports' cinder track and Boonville Cardinals broadcasts to Wea Ridge athletic fields and Lee’s Summit game nights.",
-      "attribution": "Four Generations of Family Athletics · Missouri & Indiana"
+      "quote": "50th Annual Mid-America Emmy Awards · Category 203 Evening Newscast — Larger Markets (1–49): 'House Explosion 5PM,' KSDK, St. Louis, MO — Andrea Firestone, Kyle Gerding.",
+      "attribution": "NATAS Mid-America Emmy Roll (#EMMYMIDAM) & Hicks–Gerding Family Archive"
     }
   },
   "nick-gerding": {
@@ -9598,7 +9605,7 @@ export const FEATURED_ARTICLES: Record<string, Omit<PersonNytArticle, 'residence
     "dateline": "VALPARAISO, Ind.",
     "paragraphs": [
       "Across a forty-year public career in Tippecanoe County, Robert Peter Hicks accumulated plenty of formal titles: Sagamore of the Wabash commissioned by Governor Otis R. Bowen in 1976, Athletic Director, legislative nominee, six-year County Chairman, and \"Campaign Bob.\" Yet as his 2019 memorial recorded with affection, his favorite title of all was bestowed by his granddaughter Maddie Hicks of Valparaiso, who christened him \"GrandBob\" — earning the reciprocal nickname \"Bobbette\" whenever the family gathered between Lafayette, Valparaiso, Wanakena, and Hilton Head.",
-      "Raised in Valparaiso by Kevin and Cindy Hicks alongside Avery, Carson, and U.S. Navy sailor Xavier, Maddie carries sixteen documented generations of New England, Ulster Irish, Mohawk Valley, and Hoosier heritage forward into the next chapter of the family story."
+      "Raised in Valparaiso by Kevin and Cindy Hicks as the youngest sibling alongside Purdue Boilermaker Avery, Carson, and U.S. Navy sailor Xavier, sixteen-year-old Maddie — now in high school in Valparaiso — carries sixteen documented generations of New England, Ulster Irish, Mohawk Valley, and Hoosier heritage forward into the next chapter of the family story."
     ],
     "pullQuote": {
       "quote": "Of every title bestowed across four decades of Indiana public life, none meant more than 'GrandBob' — coined by granddaughter Maddie ('Bobbette').",

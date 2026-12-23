@@ -1339,6 +1339,22 @@ export const ARCHIVAL_DOCS: ArchivalDoc[] = [
       'Illustrates paternal and maternal Union ancestors fighting along the same Virginia siege front 106 years before Bob Hicks and Sarah Kimbrell married.',
     relatedPersonIds: ['james-b-hicks', 'john-andrew-pittser'],
   },
+  {
+    id: 'doc-kyle-gerding-mid-america-emmy',
+    title: '50th Annual Mid-America Emmy Award — Evening Newscast Larger Markets ("House Explosion 5PM," KSDK St. Louis: Kyle Gerding)',
+    year: '50th Mid-America Emmys · St. Louis, Mo.',
+    era: 'modern',
+    mediaKind: 'scan',
+    repository: 'NATAS Mid-America Chapter (50th Annual Mid-America Emmy Awards) · Hicks–Gerding Family Archive',
+    citation:
+      '50th Annual Mid-America Emmy Awards (#EMMYMIDAM) · Category 203 Evening Newscast — Larger Markets (1–49): "House Explosion 5PM," KSDK, St. Louis, MO — Andrea Firestone, Kyle Gerding',
+    imageUrl: './docs/tree/kyle-gerding-mid-america-emmy.jpg',
+    summary:
+      'Official 50th Annual Mid-America Emmy Awards presentation card honoring Kyle Gerding and Andrea Firestone at KSDK (5 On Your Side, St. Louis, Missouri) in Category 203: Evening Newscast — Larger Markets (1–49) for "House Explosion 5PM."',
+    abstractNotes:
+      'Documents college graduate Kyle Gerding’s Mid-America Emmy Award win in television broadcast journalism prior to teaming up at a news organization alongside his mother Kelly (Hicks) Gerding.',
+    relatedPersonIds: ['kyle-gerding', 'kelly-gerding', 'ryan-gerding'],
+  },
   ...BESPOKE_PORTRAIT_DOCS,
   ...EXPANDED_ARCHIVAL_DOCS,
 ]

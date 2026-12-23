@@ -13,6 +13,17 @@ import {
 } from '../components/FanChartExplorer'
 
 const SUBVIEW_RELOAD_KEY = 'tg:tree-subview-reload'
+const TREE_SURFACE_STORAGE_KEY = 'tg:tree-surface'
+
+function readSavedSurface(): 'paper' | 'dark' {
+  try {
+    const saved = localStorage.getItem(TREE_SURFACE_STORAGE_KEY)
+    if (saved === 'dark' || saved === 'paper') return saved
+  } catch {
+    /* private mode */
+  }
+  return 'paper'
+}
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function lazyTreeView<T extends ComponentType<any>>(
   loader: () => Promise<{ default: T }>
@@ -116,7 +127,27 @@ export default function FamilyTree() {
   const initialLangParam = searchParams.get('lang') === 'fa' ? 'fa' : 'en'
 
   const [activeTab, setActiveTab] = useState<ActiveTab>(validInitialTab)
-  const [surface, setSurface] = useState<'paper' | 'dark'>('paper')
+  const [surface, setSurface] = useState<'paper' | 'dark'>(readSavedSurface)
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(TREE_SURFACE_STORAGE_KEY, surface)
+    } catch {
+      /* private mode */
+    }
+  }, [surface])
+
+  const toggleSurface = useCallback(() => {
+    setSurface((prev) => {
+      const next = prev === 'paper' ? 'dark' : 'paper'
+      try {
+        localStorage.setItem(TREE_SURFACE_STORAGE_KEY, next)
+      } catch {
+        /* private mode */
+      }
+      return next
+    })
+  }, [])
   const [artifactsMode, setArtifactsMode] = useState<'gallery' | 'index'>('gallery')
   const [timelineLens, setTimelineLens] = useState<'all' | 'wars' | 'crossed' | 'crises'>('all')
   const [egoMenuOpen, setEgoMenuOpen] = useState<boolean>(false)
@@ -251,7 +282,7 @@ export default function FamilyTree() {
           loggedInName={me?.display_name}
           liveAvatarByPersonId={liveAvatarByPersonId}
           surface={surface}
-          onToggleSurface={() => setSurface((s) => (s === 'paper' ? 'dark' : 'paper'))}
+          onToggleSurface={toggleSurface}
           onChangeEgoPerson={handleChangeEgo}
           onOpenPersonCard={openPersonCard}
           onOpenSearch={() => setSearchOpen(true)}
@@ -394,7 +425,7 @@ export default function FamilyTree() {
             <button
               type="button"
               className="tb-pill tb-icon-pill"
-              onClick={() => setSurface((s) => (s === 'paper' ? 'dark' : 'paper'))}
+              onClick={toggleSurface}
               title={surface === 'paper' ? 'Switch to dark canvas' : 'Switch to warm paper canvas'}
               aria-label="Toggle canvas theme"
             >

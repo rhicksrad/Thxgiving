@@ -3261,6 +3261,36 @@ export function CohesiveSummaryView({
                           </figcaption>
                         </figure>
                       )}
+                      {ch.id === 'chapter-6' && bIdx === ch.blocks.length - 1 && (
+                        <figure
+                          className="utv-book-figure is-primary-doc-inset"
+                          style={{ maxWidth: 610 }}
+                        >
+                          <button
+                            type="button"
+                            className="utv-book-img-btn"
+                            onClick={() => onOpenDoc?.('doc-kyle-gerding-mid-america-emmy')}
+                            title="Inspect Kyle Gerding’s 50th Annual Mid-America Emmy Award broadcast card in full resolution"
+                          >
+                            <img
+                              src="./docs/tree/kyle-gerding-mid-america-emmy.jpg"
+                              alt="50th Annual Mid-America Emmy Awards presentation card honoring Kyle Gerding and Andrea Firestone at KSDK St. Louis in Category 203 Evening Newscast — Larger Markets (1–49) for House Explosion 5PM"
+                              className="utv-book-img is-framed-doc"
+                              loading="lazy"
+                            />
+                          </button>
+                          <figcaption className="utv-book-figcaption">
+                            <span className="utv-book-plate-label">
+                              {lang === 'fa'
+                                ? 'افتخارِ نسلِ جوان · پنجاهمین دورهٔ جوایز منطقه‌ای اِمی'
+                                : 'Next-Generation Milestone · 50th Annual Mid-America Emmy Awards'}
+                            </span>
+                            {lang === 'fa'
+                              ? 'لوحِ معرفیِ پنجاهمین دورهٔ جوایز اِمی (Mid-America Emmys) در بخش ۲۰۳ «خبر شامگاهی — بازارهای بزرگ»: برنامهٔ «House Explosion 5PM» از شبکهٔ KSDK سنت‌لوئیس به تهیه‌کنندگیِ کایل گردینگ (Kyle Gerding) و آندریا فایرستون — پیش از همکار شدن کایل با مادرش کِلی (هیکس) گردینگ در یک سازمان خبری.'
+                              : '50th Annual Mid-America Emmy Awards presentation card honoring Kyle Gerding and Andrea Firestone at KSDK (5 On Your Side, St. Louis) in Category 203: Evening Newscast — Larger Markets (1–49) for “House Explosion 5PM,” ahead of Kyle teaming up at a news organization alongside his mother Kelly (Hicks) Gerding.'}
+                          </figcaption>
+                        </figure>
+                      )}
                     </div>
                   )
                 })}

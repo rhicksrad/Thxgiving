@@ -158,10 +158,10 @@ export const PEOPLE: PersonNode[] = [
     "id": "kyle-gerding",
     "name": "Kyle Gerding",
     "gen": 0,
-    "genTitle": "Younger Generation · Son of Ryan & Kelly Gerding",
+    "genTitle": "Younger Generation · Emmy-Winning Journalist · Son of Ryan & Kelly Gerding",
     "years": "Living",
-    "places": "Lee’s Summit & Kansas City, Mo.",
-    "role": "Uniting the Hicks–Kimbrell–Mayflower & Gerding–Biesemeyer Lines",
+    "places": "Lee’s Summit -> St. Louis (KSDK) -> Kansas City, Mo.",
+    "role": "Mid-America Emmy Award-Winning Broadcast Journalist · News Colleague With Kelly (Hicks) Gerding",
     "branch": "gerding",
     "badges": [
       "MIZZOU / KC"
@@ -173,9 +173,10 @@ export const PEOPLE: PersonNode[] = [
       "kyle gerding"
     ],
     "evidenceGrade": "Established",
-    "primarySource": "Robert P. 'Bob' Hicks Memorial Roll (June 2019); Hicks–Gerding Family Register (Lee’s Summit, Mo.).",
-    "bio": "Son of Ryan Gerding and Kelly (Hicks) Gerding of Lee’s Summit, Missouri; football and baseball athlete who traded regular game-day texts with his former-Athletic-Director grandfather Bob Hicks; brother of Jack and Nick Gerding, uniting five generations of Missouri River Gerding history with fifteen generations of New England, County Cavan, and Hoosier roots.",
+    "primarySource": "50th Annual Mid-America Emmy Awards Roll (Category 203 Evening Newscast — Larger Markets 1–49: 'House Explosion 5PM,' KSDK, St. Louis, Mo.); Hicks–Gerding Family Register; Robert P. 'Bob' Hicks Memorial Roll (June 2019).",
+    "bio": "Son of Ryan Gerding and Kelly (Hicks) Gerding of Lee’s Summit, Missouri; college graduate and Mid-America Emmy Award-winning broadcast journalist (honored at the 50th Annual Mid-America Emmys in Category 203 Evening Newscast — Larger Markets 1–49 for 'House Explosion 5PM' at KSDK 5 On Your Side in St. Louis, Mo.) who now works for a news organization alongside his mother Kelly (Hicks) Gerding, after growing up as a two-sport football and baseball athlete trading game-day texts with his former-Athletic-Director grandfather Bob Hicks.",
     "docIds": [
+      "doc-kyle-gerding-mid-america-emmy",
       "doc-real-portrait-kyle-gerding-lees-summit-44",
       "doc-real-photo-bob-sarah-hicks-15person-family",
       "doc-portrait-ryan-gerding",
@@ -215,13 +216,13 @@ export const PEOPLE: PersonNode[] = [
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Son of Ryan Gerding and Kelly (Hicks) Gerding of Lee’s Summit, Missouri; two-sport football and baseball athlete documented trading post-game texts with grandfather and 38-year Athletic Director Bob Hicks.",
-        "citation": "Robert P. 'Bob' Hicks Memorial Tribute (June 27, 2019, Lafayette, Ind.)."
+        "claim": "Graduated college into television and news journalism, winning a Mid-America Emmy Award at the 50th Annual Mid-America Emmys (Category 203 Evening Newscast — Larger Markets 1–49: 'House Explosion 5PM,' KSDK, St. Louis, Mo., with Andrea Firestone) and working for a news organization alongside his mother Kelly (Hicks) Gerding.",
+        "citation": "NATAS Mid-America Chapter · 50th Annual Mid-America Emmy Awards Roll (#EMMYMIDAM) & Family Register (2026)."
       },
       {
         "grade": "Established",
-        "claim": "Carries both his great-grandfather Ronald H. Woody’s 1945 Raytown 'King of Sports' athletic heritage and six generations of Missouri River Gerding–Biesemeyer roots.",
-        "citation": "Ronald H. Woody Memorial (March 2015) & Leroy G. Gerding Memorial (Nov. 2015)."
+        "claim": "Son of Ryan Gerding and Kelly (Hicks) Gerding of Lee’s Summit, Missouri; two-sport football and baseball athlete documented trading post-game texts with grandfather and 38-year Athletic Director Bob Hicks.",
+        "citation": "Robert P. 'Bob' Hicks Memorial Tribute (June 27, 2019, Lafayette, Ind.)."
       }
     ]
   },
@@ -443,10 +444,10 @@ export const PEOPLE: PersonNode[] = [
     "id": "maddie-hicks",
     "name": "Maddie Hicks",
     "gen": 0,
-    "genTitle": "Younger Generation · Child of Kevin & Cindy Hicks",
+    "genTitle": "Younger Generation · Valparaiso High Schooler · Daughter of Kevin & Cindy Hicks",
     "years": "Living",
     "places": "Valparaiso, Ind.",
-    "role": "16th Generation of the Hicks–Bliss–Mayflower–Kimbrell Tree",
+    "role": "Valparaiso High School Student (Age 16) · Coined “GrandBob” · 16th Generation",
     "branch": "hicks",
     "badges": [
       "PURDUE / LAFAYETTE"
@@ -460,7 +461,7 @@ export const PEOPLE: PersonNode[] = [
     ],
     "evidenceGrade": "Established",
     "primarySource": "Hippensteel Memorial Tribute of Robert P. 'Bob' Hicks (Lafayette, June 27, 2019, recording 'GrandBob' and 'Bobbette' nicknames); Valparaiso Hicks Family Register.",
-    "bio": "Raised in Valparaiso, Indiana, by Kevin and Cindy Hicks alongside Avery, Carson, and Xavier; coined her grandfather Bob Hicks’s favorite title \"GrandBob\" — and was affectionately dubbed \"Bobbette\" in return.",
+    "bio": "Sixteen-year-old high school student in Valparaiso, Indiana, raised by Kevin and Cindy Hicks alongside older siblings Avery, Carson, and U.S. Navy sailor Xavier; as a young girl she coined her grandfather Bob Hicks’s favorite title in life — \"GrandBob\" — and was affectionately dubbed \"Bobbette\" in return.",
     "docIds": [
       "doc-real-portrait-maddie-hicks-2016-vca",
       "doc-real-photo-bob-sarah-hicks-15person-family",
@@ -563,7 +564,7 @@ export const PEOPLE: PersonNode[] = [
     "years": "Living",
     "birth": "Lafayette, Tippecanoe Co., Ind.",
     "places": "Lafayette, Ind. -> Columbia (Mizzou) -> Lee’s Summit, Mo.",
-    "role": "Mizzou Student Leader & Kansas City Tiger Ball Chair",
+    "role": "News Organization Professional (Working Alongside Son Kyle) · Mizzou Leader & KC Tiger Ball Chair",
     "branch": "gerding",
     "badges": [
       "PURDUE / LAFAYETTE",
@@ -585,9 +586,10 @@ export const PEOPLE: PersonNode[] = [
     ],
     "evidenceGrade": "Established",
     "primarySource": "Missouri Students Association (MSA) Executive Roll (Univ. of Missouri, mid-1990s); Mizzou Alumni Association KC Tiger Ball Archive; Kappa Delta Alumnae Register.",
-    "bio": "Daughter of Bob and Sarah (Kimbrell) Hicks of Lafayette. Attended the University of Missouri in Columbia, where she was active in Kappa Delta and served as an executive officer of the Missouri Students Association (MSA) right alongside fellow student-government leader Ryan Gerding. Together in Lee’s Summit, Missouri, they raised sons Jack, Kyle, and Nick, while Kelly has chaired Kansas City’s annual Mizzou Tiger Ball scholarship gala.",
+    "bio": "Daughter of Bob and Sarah (Kimbrell) Hicks of Lafayette. Attended the University of Missouri in Columbia, where she was active in Kappa Delta and served as an executive officer of the Missouri Students Association (MSA) right alongside fellow student-government leader Ryan Gerding. Together in Lee’s Summit, Missouri, they raised sons Jack, Kyle, and Nick; Kelly chairs Kansas City’s annual Mizzou Tiger Ball scholarship gala and works at a news organization alongside her Emmy Award-winning son Kyle Gerding.",
     "docIds": [
       "doc-real-portrait-kelly-hicks-gerding-studio-1980s",
+      "doc-kyle-gerding-mid-america-emmy",
       "doc-real-photo-bob-sarah-hicks-15person-family",
       "doc-real-photo-bob-sarah-hicks-nuclear-family-1980s",
       "doc-real-portrait-kelly-gerding-family-crop",

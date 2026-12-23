@@ -927,6 +927,16 @@ const GAZETTEER: GazetteerMatch[] = [
 
   // --- INDIANA: LAFAYETTE, PURDUE, WINGATE, HILLSBORO, MUNCIE, VALPARAISO, INDIANAPOLIS ---
   {
+    keywords: ['st. louis', 'st louis', 'ksdk'],
+    canonical: 'St. Louis (KSDK Newsroom), Missouri',
+    lat: 38.627,
+    lng: -90.1994,
+    zoom: 11,
+    imageUrl: './docs/tree/kyle-gerding-mid-america-emmy.jpg',
+    caption: 'St. Louis, Missouri — newsroom seat of KSDK (5 On Your Side), where Kyle Gerding won a 50th Annual Mid-America Emmy Award for Evening Newscast ("House Explosion 5PM").',
+    docId: 'doc-kyle-gerding-mid-america-emmy',
+  },
+  {
     keywords: ['valparaiso', 'porter co'],
     canonical: 'Valparaiso, Porter County, Indiana',
     lat: 41.4731,
