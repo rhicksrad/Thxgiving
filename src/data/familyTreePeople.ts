@@ -1583,7 +1583,7 @@ export const PEOPLE: PersonNode[] = [
     "birth": "Oct. 14, 1920 · Richmond, Va.",
     "death": "March 3, 1983 · Lafayette, Tippecanoe Co., Ind. (Rest Haven Memorial Park; FG #66510444)",
     "places": "Richmond, Va. -> Syracuse & Cortland, N.Y. -> Lafayette, Ind.",
-    "role": "Gateway to All Four Verified Mayflower (1620) Lines",
+    "role": "Onondaga Valley Academy ’38 · Gateway to All Four Verified Mayflower (1620) Lines",
     "branch": "mayflower",
     "badges": [
       "PURDUE / LAFAYETTE"
@@ -1597,9 +1597,11 @@ export const PEOPLE: PersonNode[] = [
       "Dr. Charles Robert Hicks (m. June 13, 1942, Syracuse, N.Y.)"
     ],
     "evidenceGrade": "Established",
-    "primarySource": "Harlow Dunham Curtis, Descendants of Thomas (5) Buell (1956), p. 145; Rest Haven Memorial Park Monument, Lafayette, Ind. (FG #66510444); 1930 & 1940 U.S. Censuses, Syracuse, N.Y.",
-    "bio": "Born in Richmond during a brief paternal posting and raised in Syracuse and Cortland, New York, alongside older sister Susan Isabel (Muller) Hardisty (b. 1915). Through her mother Frances Isabel Call’s Cortland and Wayne County ancestry, she carries documented descent from ten Mayflower passengers across the Bradford, Howland/Tilley, Cooke, and Rogers/Hopkins Pilgrim families.",
+    "primarySource": "1938 Onondaga Valley Academy Yearbook, Syracuse, N.Y., p. 14 ('MULLER, RUTH'); Harlow Dunham Curtis, Descendants of Thomas (5) Buell (1956), p. 145; Rest Haven Memorial Park Monument, Lafayette, Ind. (FG #66510444).",
+    "bio": "Born in Richmond during a brief paternal posting and raised in Syracuse and Cortland, New York, alongside older sister Susan Isabel (Muller) Hardisty (b. 1915). Graduated from Syracuse’s Onondaga Valley Academy in 1938 (active three years in the Dracova dramatic society and Glee Club, remembered in her senior verse as 'a worthwhile friend for me or you') before marrying Dr. Charles Robert Hicks on June 13, 1942. Through her mother Frances Isabel Call’s Cortland and Wayne County ancestry, she carries documented descent from ten Mayflower passengers across the Bradford, Howland/Tilley, Cooke, and Rogers/Hopkins Pilgrim families.",
     "docIds": [
+      "doc-real-portrait-ruth-muller-1938-ova",
+      "doc-real-yearbook-1938-ova-ruth-muller-p14",
       "doc-buell-1956-hicks",
       "doc-syracuse-1942-charles",
       "doc-photo-syracuse",
@@ -2027,10 +2029,10 @@ export const PEOPLE: PersonNode[] = [
     "name": "Seward Bliss Hicks",
     "gen": 4,
     "genTitle": "Generation 4 · Great-Grandfather",
-    "years": "1895–1940",
+    "years": "1895–aft. 1950",
     "birth": "Nov. 18, 1895 · Salisbury, Herkimer Co., N.Y.",
-    "death": "1940 · Syracuse, Onondaga Co., N.Y.",
-    "places": "Salisbury & West Winfield, N.Y. -> Syracuse, N.Y.",
+    "death": "After April 4, 1950 · Syracuse, Onondaga Co., N.Y.",
+    "places": "Salisbury & West Winfield, N.Y. -> 221 McLennan Ave., Syracuse, N.Y.",
     "branch": "hicks",
     "fatherId": "robert-h-hicks",
     "motherId": "ina-bliss",
@@ -2041,9 +2043,12 @@ export const PEOPLE: PersonNode[] = [
       "Abigail \"Abbie\" Wood Teeple (m. June 15, 1918, Syracuse, N.Y.)"
     ],
     "evidenceGrade": "Established",
-    "primarySource": "U.S. WWI Selective Service Draft Registration Card (June 5, 1917, Syracuse, N.Y.); 1900 Salisbury, 1910 Winfield & 1920–1940 Syracuse Censuses; 1956 Buell Genealogy, p. 145.",
-    "bio": "Born in Salisbury Center where his father served as merchant and Postmaster, and raised in Salisbury and Winfield alongside brother Leonard B. Hicks. Given his mother’s maiden name Bliss as his middle name; married Abbie Wood Teeple in Syracuse in June 1918. Both Seward and Abbie passed away in 1940.",
+    "primarySource": "April 4, 1950 U.S. Federal Census, 221 McLennan Ave., Syracuse, ED 71-343, Sheet 28, Line 18; April 12, 1930 U.S. Census, Sheet 11-A, Line 6; June 5, 1917 WWI Draft Card; 1900 Salisbury Census Sheet 5-B.",
+    "bio": "Born in Salisbury Center where his father served as merchant and Postmaster, given his mother’s maiden name Bliss as his middle name, and married Abbie Wood Teeple in Syracuse on June 15, 1918. Overturning a condensed 1956 genealogy note that erroneously placed his death in 1940 (and an OCR misindex of his cursive name as 'Leonard B. Hicks' on the 1940 schedule), the newly recovered April 4, 1950 U.S. Federal Census manuscript sheet proves Seward B. Hicks was alive at age 55 at 221 McLennan Avenue in Syracuse, working 40 hours a week as a factory maintenance carpenter alongside Abbie.",
     "docIds": [
+      "doc-mh-census-1950-syracuse-221-mclennan",
+      "doc-mh-census-1930-syracuse-221-mclennan",
+      "doc-mh-census-1900-salisbury-robert-ina-seward-bliss",
       "doc-buell-1956-hicks",
       "doc-bliss-1881-ina",
       "doc-photo-syracuse",
@@ -2086,8 +2091,8 @@ export const PEOPLE: PersonNode[] = [
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Born Nov. 18, 1895 in Salisbury Center, Herkimer Co., N.Y., elder son of Postmaster Robert H. Hicks and Ina A. Bliss; married Abigail Wood Teeple in Syracuse on June 15, 1918 and died in Syracuse in 1940 at age 44.",
-        "citation": "June 5, 1917 WWI Draft Card; 1900–1940 U.S. Censuses; 1956 Buell Genealogy, p. 145."
+        "claim": "Born Nov. 18, 1895 in Salisbury Center, Herkimer Co., N.Y. to Postmaster Robert H. Hicks and Ina A. Bliss; married Abigail Wood Teeple in Syracuse on June 15, 1918, and proved living past April 4, 1950 at 221 McLennan Ave., Syracuse (age 55, factory maintenance carpenter), overturning a 1940 death typo in the 1956 Buell Genealogy.",
+        "citation": "1950 U.S. Federal Census, Syracuse ED 71-343, Sheet 28, Line 18; June 5, 1917 WWI Draft Card; 1900–1940 U.S. Censuses."
       },
       {
         "grade": "Established",
@@ -2124,12 +2129,14 @@ export const PEOPLE: PersonNode[] = [
       },
       {
         "grade": "Conflicted",
-        "claim": "Secondary mid-century family notes grouped her passing with husband Seward Bliss Hicks’s 1940 death, whereas Oakwood Cemetery’s official Section 66 Plot 20 interment ledger records her death on Nov. 26, 1969.",
-        "citation": "Oakwood Cemetery Burial Register (#103936289) vs. condensed family notes."
+        "claim": "Secondary 1956 genealogy notes erroneously recorded both Seward and Abbie dying in 1940; the April 4, 1950 U.S. Census at 221 McLennan Ave. (ED 71-343, Sheet 28) proves both were still living together in 1950, and Oakwood Cemetery’s Section 66 Plot 20 ledger records Abbie’s death on Nov. 26, 1969.",
+        "citation": "1950 U.S. Federal Census (ED 71-343, Sheet 28) & Oakwood Cemetery Burial Register (#103936289)."
       }
     ],
-    "bio": "Born in Fonda, Montgomery County, New York, in 1888 to Charles Edward Teeple and Jennie E. Wood; raised on West Borden Avenue in Syracuse alongside brother William Harold Teeple (1894–1955), married Seward Bliss Hicks in Syracuse on June 15, 1918, and rests in Section 66, Plot 20 of Syracuse’s Oakwood Cemetery.",
+    "bio": "Born in Fonda, Montgomery County, New York, in 1888 to Charles Edward Teeple and Jennie E. Wood; raised on West Borden Avenue in Syracuse alongside brother William Harold Teeple (1894–1955), married Seward Bliss Hicks in Syracuse on June 15, 1918, lived for decades at 221 McLennan Avenue (recorded there in the 1930, 1940, and 1950 U.S. Censuses), and rests in Section 66, Plot 20 of Syracuse’s Oakwood Cemetery.",
     "docIds": [
+      "doc-mh-census-1950-syracuse-221-mclennan",
+      "doc-mh-census-1930-syracuse-221-mclennan",
       "doc-buell-1956-hicks",
       "doc-photo-syracuse",
       "doc-art-1918-flu",
@@ -2877,6 +2884,9 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "George A. Hardin, History of Herkimer County, N.Y. (1893), Pt. I p. 325 & Pt. II p. 243; 1860–1940 Federal/State Censuses; Oakwood Cemetery Register, Syracuse (d. Jan. 17, 1954; FG #103844392).",
     "bio": "Born in Norway, Herkimer County, on July 14, 1858 — first American-born surviving son of County Cavan famine immigrants Robert Hicks Sr. and Mary Ann Cassidy — and lost his mother at age three. Graduated Fairfield Academy in 1882, taught school seven years, partnered with his father at Salisbury Corners, bought the Salisbury Center store in 1889 while serving as village Postmaster, later kept store in West Winfield, and lived to age 95 in Syracuse (d. Jan. 17, 1954, buried Oakwood Cemetery).",
     "docIds": [
+      "doc-mh-census-1920-winfield-robert-ina-hicks",
+      "doc-mh-census-1900-salisbury-robert-ina-seward-bliss",
+      "doc-mh-census-1870-salisbury-robert-william-hicks",
       "doc-herkimer-1893-bio",
       "doc-herkimer-1893-salisbury",
       "doc-photo-salisbury-bridge",
@@ -2928,8 +2938,8 @@ export const PEOPLE: PersonNode[] = [
       },
       {
         "grade": "Established",
-        "claim": "Operated a dry-goods store in West Winfield (1910 Census) before retiring to Syracuse, surviving his son Seward (d. 1940) to die Jan. 17, 1954 at age 95 (buried Oakwood Cemetery, Syracuse).",
-        "citation": "1910 Winfield Census; N.Y. State Death Index (Jan. 17, 1954); Oakwood Cemetery (#103844392)."
+        "claim": "Married Ina A. Bliss on Nov. 22, 1888 in Salisbury (N.Y. State Cert. #19214), operated a dry-goods store in West Winfield (1910 & 1920 Censuses), and retired to Syracuse, living to age 95 (d. Jan. 17, 1954, buried Oakwood Cemetery, Syracuse).",
+        "citation": "N.Y. State Marriage Index (#19214); 1910 & 1920 Winfield Censuses; N.Y. State Death Index (Jan. 17, 1954); Oakwood Cemetery (#103844392)."
       }
     ]
   },
@@ -2938,8 +2948,9 @@ export const PEOPLE: PersonNode[] = [
     "name": "Christopher Hicks",
     "gen": 5,
     "genTitle": "Generation 5 · Great-Great-Granduncle (Irish-Born Eldest Brother)",
-    "years": "c. 1849–aft. 1900",
+    "years": "c. 1849–1907",
     "birth": "c. 1849–1850 · Killeshandra, County Cavan, Ireland",
+    "death": "May 12, 1907 · Salisbury, Herkimer Co., N.Y. (N.Y. State Death File #22905)",
     "places": "Killeshandra, Co. Cavan -> Norway & Salisbury, Herkimer Co., N.Y.",
     "role": "Irish-Born Eldest Son of Robert Hicks Sr. & Mary Anne Cassidy",
     "branch": "hicks",
@@ -2950,9 +2961,10 @@ export const PEOPLE: PersonNode[] = [
     "fatherId": "robert-hicks-sr",
     "motherId": "mary-cassidy",
     "evidenceGrade": "Established",
-    "primarySource": "1860 Norway U.S. Census (ARK 1:1:MC76-RBX); 1865 Stratford N.Y. Census (#152); 1870, 1875 (#421), 1880 & 1900 Salisbury Censuses; 1898 Rome Daily Sentinel Obituary of Emma Scannell.",
-    "bio": "Born in County Cavan shortly after his parents’ March 15, 1849 wedding in Killeshandra and carried across the Atlantic during the Great Irish Famine exodus. Enumerated with his father in 1860 Norway (age 10, b. Ireland), 1865 Stratford (age 16), 1870 & 1875 Salisbury, and in the 1900 Salisbury census caring for his widowed stepmother Harriet (Bennett) Hicks.",
+    "primarySource": "N.Y. State Death Index (d. May 12, 1907, Salisbury, File #22905); 1860 Norway U.S. Census (ARK 1:1:MC76-RBX); 1865 Stratford N.Y. Census (#152); 1870, 1875 (#421), 1880 & 1900 Salisbury Censuses.",
+    "bio": "Born in County Cavan shortly after his parents’ March 15, 1849 wedding in Killeshandra and carried across the Atlantic during the Great Irish Famine exodus. Enumerated with his father in 1860 Norway (age 10, b. Ireland), 1865 Stratford (age 16), 1870 & 1875 Salisbury, and in the 1900 Salisbury census caring for his widowed stepmother Harriet (Bennett) Hicks prior to his death in Salisbury on May 12, 1907 (N.Y. State Death File #22905).",
     "docIds": [
+      "doc-mh-census-1870-salisbury-robert-william-hicks",
       "doc-cavan-1849-marriage",
       "doc-irish-famine-1849",
       "doc-ai-castle-garden-1851",
@@ -3048,7 +3060,7 @@ export const PEOPLE: PersonNode[] = [
     "name": "Ina A. (Bliss) Hicks",
     "gen": 5,
     "genTitle": "Generation 5 · 2nd-Great-Grandmother",
-    "years": "1867–aft. 1918",
+    "years": "1867–aft. 1920",
     "birth": "March 1, 1867 · Salisbury, Herkimer Co., N.Y.",
     "places": "Salisbury, Fairfield & West Winfield, Herkimer Co., N.Y.",
     "role": "Fairfield Schoolteacher · #5686 in 1881 Bliss Genealogy",
@@ -3062,12 +3074,14 @@ export const PEOPLE: PersonNode[] = [
       "robert-h-hicks"
     ],
     "spouseNames": [
-      "Robert H. Hicks"
+      "Robert H. Hicks (m. Nov. 22, 1888, Salisbury, N.Y. · Cert. #19214)"
     ],
     "evidenceGrade": "Established",
-    "primarySource": "John Homer Bliss, Genealogy of the Bliss Family in America (1881), Entry #5686, p. 367; Hardin, History of Herkimer County (1893), Pt. II p. 243; 1870–1940 Censuses.",
-    "bio": "Recorded at age fourteen as entry #5686 on page 367 of the 1881 Bliss Family Genealogy. Taught school in Fairfield Village District No. 3 before marrying fellow teacher-turned-merchant Robert H. Hicks — carrying eleven documented generations of Rehoboth Bliss and Mohawk Valley Palatine Dockstader ancestry into the paternal Hicks line.",
+    "primarySource": "John Homer Bliss, Genealogy of the Bliss Family in America (1881), Entry #5686, p. 367; N.Y. State Marriage Index (Nov. 22, 1888, Salisbury, Cert. #19214); 1900 Salisbury & 1920 West Winfield U.S. Censuses.",
+    "bio": "Recorded at age fourteen as entry #5686 on page 367 of the 1881 Bliss Family Genealogy. Taught school in Fairfield Village District No. 3 before marrying fellow teacher-turned-merchant Robert H. Hicks in Salisbury on November 22, 1888 (N.Y. State Cert. #19214) — residing with him in Salisbury Center (1900) and on East Street in West Winfield (1920), and carrying eleven documented generations of Rehoboth Bliss and Mohawk Valley Palatine Dockstader ancestry into the paternal Hicks line.",
     "docIds": [
+      "doc-mh-census-1920-winfield-robert-ina-hicks",
+      "doc-mh-census-1900-salisbury-robert-ina-seward-bliss",
       "doc-bliss-1881-ina",
       "doc-herkimer-1893-bio",
       "doc-photo-salisbury-bridge",
@@ -3930,6 +3944,7 @@ export const PEOPLE: PersonNode[] = [
     ],
     "bio": "Enumerated at age 18 (\"Robert Hix, 18, Son, Labourer, Read, b. Cavan\") on the surviving June 6, 1841 Irish Census in House 23 of Drumbullion townland, Killashandra Parish, County Cavan, in the household of cartmaker Richard Hicks (50) and Ann Hicks (45). Married neighbor Mary Anne Cassidy (daughter of William Cassidy of adjacent Drumconlester) in Killeshandra on March 15, 1849 during the Great Irish Famine. Exhaustive NARA passenger screening points either to sailing ahead with brothers William (20) and Samuel (18) from Liverpool to New York aboard the packet ship President (arr. March 7, 1851, NARA Manifest #5120, where 29-year-old \"Rich.\" matches Robert’s exact March 1822 birth age via cursive \"Robt.\") or crossing with Mary Anne and infant Christopher via the St. Lawrence/Quebec corridor into Stratford, Norway, and Salisbury, where he registered for the July 1863 Union Civil War draft and kept a father–son general store with Robert H. Hicks until his death in December 1882.",
     "docIds": [
+      "doc-mh-census-1870-salisbury-robert-william-hicks",
       "doc-cavan-1841-census-drumbullion",
       "doc-cavan-1849-marriage",
       "doc-ship-president-1851",
@@ -4091,7 +4106,7 @@ export const PEOPLE: PersonNode[] = [
     "genTitle": "Generation 6 · 3rd-Great-Granduncle · Union Civil War Soldier",
     "years": "c. 1815–1891",
     "birth": "c. 1815–1816 · Drumbullion / Corradarren, Killashandra, County Cavan, Ireland",
-    "death": "July 18, 1891 · Salisbury Center, Herkimer Co., N.Y. (Stratford Cemetery)",
+    "death": "July 18, 1891 · Salisbury Center, Herkimer Co., N.Y. (N.Y. State Death File #29300 · Stratford Cemetery)",
     "places": "Killashandra (Corradarren House 38, 1841), Co. Cavan -> Manhattan (1850) -> Stratford & Salisbury, N.Y.",
     "role": "Private, 16th New York Heavy Artillery (Union Civil War)",
     "branch": "hicks",
@@ -4166,7 +4181,7 @@ export const PEOPLE: PersonNode[] = [
     "genTitle": "Generation 6 · 3rd-Great-Granduncle",
     "years": "1828–1908",
     "birth": "c. 1828 · Drumbullion (House 23), Killashandra, County Cavan, Ireland",
-    "death": "1908 · Salisbury Center, Herkimer Co., N.Y.",
+    "death": "Jan. 21, 1908 · Salisbury Center, Herkimer Co., N.Y. (N.Y. State Death File #3465)",
     "places": "Drumbullion, Killashandra, Co. Cavan -> Salisbury Center, Herkimer Co., N.Y.",
     "role": "Famine Emigrant & Salisbury Center Farmer",
     "branch": "hicks",
@@ -4177,9 +4192,11 @@ export const PEOPLE: PersonNode[] = [
     "fatherId": "richard-hicks",
     "motherId": "ann-hicks-cavan",
     "evidenceGrade": "Established",
-    "primarySource": "June 6, 1841 Killashandra Census, Drumbullion House 23 (NAI 007246500_00542.pdf); Ship President Manifest #5120 (March 7, 1851); 1860–1905 Salisbury Censuses.",
-    "bio": "Enumerated at age 13 (\"William Hix, 13, Son, b. Cavan\") in House 23 of Drumbullion townland on the June 6, 1841 Killashandra Census right below 18-year-old brother Robert and above 10-year-old brother Samuel; crossed from Liverpool to New York aboard the packet ship President (arr. March 7, 1851, NARA Manifest #5120: Wm. 20, Saml. 18, Rich./Robt. 29) and farmed beside his brothers in Salisbury until 1908.",
+    "primarySource": "June 6, 1841 Killashandra Census, Drumbullion House 23 (NAI); Ship President Manifest #5120 (March 7, 1851); 1900 Salisbury U.S. Census Sheet 5-B ('immigrated 1851'); N.Y. State Death Index (Jan. 21, 1908, File #3465).",
+    "bio": "Enumerated at age 13 (\"William Hix, 13, Son, b. Cavan\") in House 23 of Drumbullion townland on the June 6, 1841 Killashandra Census right below 18-year-old brother Robert and above 10-year-old brother Samuel; crossed from Liverpool to New York aboard the packet ship President (arr. March 7, 1851, NARA Manifest #5120 — independently confirmed by his 1900 Salisbury Census Sheet 5-B return stating 'immigrated 1851') and farmed beside his brothers in Salisbury until his death on January 21, 1908 (N.Y. State Death File #3465).",
     "docIds": [
+      "doc-mh-census-1900-salisbury-robert-ina-seward-bliss",
+      "doc-mh-census-1870-salisbury-robert-william-hicks",
       "doc-ship-president-1851",
       "doc-cavan-1841-census-drumbullion",
       "doc-cavan-killeshandra",
@@ -8207,6 +8224,7 @@ export const PEOPLE: PersonNode[] = [
     ],
     "bio": "Pinpointed across five interlocking County Cavan primary records: (1) 1832 Killashandra Tithe Applotment Book (\"Richd Hicks\", Drumbullion, alongside brother John Hicks); (2) surviving June 6, 1841 Killashandra Census, House 23, Drumbullion (NAI Reel c19/007246500_00542.pdf: \"Richard Hix, age 50 [b. c. 1791], Married 1817, Cartmaker, Read & Write, b. Cavan\", with wife Ann [45] and children John [22], Elizabeth [20], Robert [18], Richard [14], William [13], Samuel [10], and deceased infant Fanny [9m, d. 1832]); (3) March 1847 Anglo-Celt Voter Registry during Black ’47 (\"#15. HIX, Richard, farmer, Drumbullion, House & Land, £10 Freeholder, Tullyhunco\"); (4) son Robert’s March 15, 1849 Killeshandra marriage register; and (5) 1857 Griffith’s Valuation (Drumbullion, Sheet 19, under Lord Farnham).",
     "docIds": [
+      "doc-mh-census-1870-salisbury-robert-william-hicks",
       "doc-cavan-1841-census-drumbullion",
       "doc-cavan-1847-freeholder",
       "doc-cavan-1849-marriage",
@@ -8272,6 +8290,7 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "National Archives of Ireland, Surviving June 6, 1841 Census of Ireland, Killashandra Parish, Drumbullion House 23 (Reel c19/007246500_00542.pdf).",
     "bio": "Recovered from the sole surviving 1841 Census parish in County Cavan (Drumbullion House 23, NAI 007246500_00542.pdf): recorded on June 6, 1841 as \"Ann Hix, age 45 (born c. 1796 in County Cavan), Wife, Married 1817, Can Read & Write.\" Remarkably literate for an Ulster woman born in the 1790s, she taught her older children John, Elizabeth, and Robert to read under her roof before four of her sons crossed the Atlantic to Herkimer County, New York.",
     "docIds": [
+      "doc-mh-census-1870-salisbury-robert-william-hicks",
       "doc-cavan-1841-census-drumbullion",
       "doc-cavan-killeshandra",
       "doc-irish-famine-1849",
@@ -8380,6 +8399,7 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "National Archives of Ireland, June 6, 1841 Killashandra Census, Drumbullion House 25 (Reel c19/007246500_00546.pdf).",
     "bio": "Wife of Drumbullion shoemaker John McCormick in House 25 (two doors from Richard Hicks in House 23 and John Hicks Jr. in House 22). Caretaker of her octogenarian father John Hix Sr. (c. 1760–1840), whose 1840 death at age 80 (\"Father In Law, Oldage\") on House 25’s 1841 Census sheet pushed the documented Drumbullion Hicks lineage back into the reign of George II.",
     "docIds": [
+      "doc-mh-census-1870-salisbury-robert-william-hicks",
       "doc-cavan-1841-census-drumbullion",
       "doc-farnham-1838-drumbullion-lease",
       "doc-photo-ulster-cottage",
