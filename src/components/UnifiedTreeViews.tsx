@@ -1620,7 +1620,7 @@ const PLACE_HUBS: PlaceHub[] = [
     imageUrl: './docs/tree/indiana-courthouse-square.jpg',
     summary:
       'East-central and southeastern Hoosier farmsteads of the Holt, Leeper, Shrack, Ferrell, and Coy families across Selma, Muncie, Swayzee, Decatur County, Switzerland County, and the Wabash-Vermilion border.',
-    keywords: ['selma', 'muncie', 'delaware co., ind', 'decatur co', 'switzerland co', 'swayzee', 'grant co., ind', 'vermillion co', 'danville'],
+    keywords: ['selma', 'muncie', 'delaware co., ind', 'decatur', 'vicksburg', 'switzerland co', 'swayzee', 'grant co., ind', 'vermillion co', 'danville'],
   },
   {
     id: 'hub-ohio',
@@ -1888,6 +1888,60 @@ const PLACE_HUBS: PlaceHub[] = [
   },
 ]
 
+interface PersonMotionLeg {
+  fromLat: number
+  fromLng: number
+  toLat: number
+  toLng: number
+  departYear: number
+  arriveYear: number
+  toLabel: string
+  isOceanic: boolean
+}
+
+interface PersonChronoTrack {
+  person: PersonNode
+  firstName: string
+  surname: string
+  color: string
+  birthYear: number
+  deathYear: number
+  isLiving: boolean
+  birthLat: number
+  birthLng: number
+  deathLat: number
+  deathLng: number
+  spiralDLat: number
+  spiralDLng: number
+  laneOffset: number
+  legs: PersonMotionLeg[]
+}
+
+const TIMELAPSE_MILESTONES: { start: number; end: number; headline: string }[] = [
+  { start: 1530, end: 1607, headline: 'Elizabethan England, Reformed Flanders & German Parishes before the Atlantic Wager' },
+  { start: 1608, end: 1619, headline: '1608–1619 · Scrooby & Leiden Exile around the Pieterskerk; Stephen Hopkins at Bermuda & Jamestown' },
+  { start: 1620, end: 1629, headline: '1620 · Ten Direct Ancestors Sail Aboard the Mayflower into Cape Cod & Plymouth Harbor' },
+  { start: 1630, end: 1645, headline: '1630–1643 · Great Migration to Boston Bay, Windsor, New Harlem (1637) & Rehoboth Ring-Town (1643)' },
+  { start: 1646, end: 1674, headline: '1650s–1670s · Second-Generation Clearings across Cape Cod, Swansea, Killingworth & Fort Orange' },
+  { start: 1675, end: 1705, headline: '1675–1698 · King Philip’s War on the Swansea–Rehoboth Frontier & New Towns at Windham' },
+  { start: 1706, end: 1769, headline: '1710–1760s · Palatine Crossing to New York & Somerset Co., N.J.; Ulster Roots in Cavan & Donegal' },
+  { start: 1770, end: 1789, headline: '1775–1783 · Lexington Alarm, Pluckemin Winter March & Trans-Allegheny Push Begins' },
+  { start: 1790, end: 1815, headline: '1795–1805 · Henry P. Leeper’s Donegal→Monongah Tomahawk Rights; N.C. Quakers Move to Free-Soil Ohio' },
+  { start: 1816, end: 1846, headline: '1816–1845 · Erie Canal & Mohawk Foothills, Indiana Frontier Clearings & First Lippe Pioneers in Missouri' },
+  { start: 1847, end: 1860, headline: '1848–1851 · Cavan Hicks Brothers Sail Liverpool Packets to N.Y.; Christian Gerding Steams Up the Missouri' },
+  { start: 1861, end: 1866, headline: '1861–1865 · Civil War: Eleven Family Soldiers March Under 100% Union Blue Across Six States' },
+  { start: 1867, end: 1913, headline: '1875–1910 · Salisbury Center General Store, Katy Railroad to New Franklin & Hoosier Farmsteads' },
+  { start: 1914, end: 1940, headline: '1918–1940 · Syracuse, Boonville, Raytown, Wingate, Hillsboro & Selma Converge Toward Mid-Century' },
+  { start: 1941, end: 1951, headline: '1941–1948 · WWII: Mark 53 Proximity Fuze in Syracuse/Rochester, U.S. Navy Fleet & Tokyo Bay' },
+  { start: 1952, end: 1979, headline: '1953–1976 · Two Workshops Open on the Wabash at Purdue & Lafayette; Bob & Sarah Wed (1970)' },
+  { start: 1980, end: 2027, headline: '1981–2026 · Seventeen Generations Living On in Lafayette, Valparaiso, Boonville & Lee’s Summit' },
+]
+
+function easeInOutCubic(x: number): number {
+  const t = Math.max(0, Math.min(1, x))
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
+}
+
 export function WarmPlacesAtlasView({
   surface,
   onSelectPerson,
@@ -1906,6 +1960,149 @@ export function WarmPlacesAtlasView({
   const [selectedHubId, setSelectedHubId] = useState<string | null>(null)
   const [zoomLevel, setZoomLevel] = useState<number>(4)
   const [zoomPct, setZoomPct] = useState<number>(50)
+
+  // Playable Time-Lapse State (1540 → 2026)
+  const [isTimeMode, setIsTimeMode] = useState<boolean>(false)
+  const [isPlaying, setIsPlaying] = useState<boolean>(false)
+  const [playYear, setPlayYear] = useState<number>(1560)
+  const [playSpeed, setPlaySpeed] = useState<1 | 2 | 4>(1)
+  const [mapProjTick, setMapProjTick] = useState<number>(0)
+
+  // Precompute continuous birth -> travel legs -> death trajectories for all 466 relatives
+  const chronoTracks = useMemo<PersonChronoTrack[]>(() => {
+    return PEOPLE.map((person, idx) => {
+      const range = getLifespanRange(person)
+      const birthYear = range.start
+      const deathYear = Math.max(birthYear + 1, range.end)
+      const stops = buildPersonStandardJourney(person)
+      const surname = getPersonSurname(person)
+      const color = getSurnameHex(surname)
+      const firstName = getPersonFirstName(person)
+
+      const birthStop = stops[0]
+      const finalStop = stops[stops.length - 1] ?? birthStop
+
+      // Extract distinct travel stops (deduping final resting offset)
+      const rawWaypoints: { lat: number; lng: number; yearHint: number | null; label: string }[] = [
+        { lat: birthStop.lat, lng: birthStop.lng, yearHint: birthYear, label: birthStop.placeTitle },
+      ]
+
+      for (let i = 1; i < stops.length; i++) {
+        const st = stops[i]
+        const prev = rawWaypoints[rawWaypoints.length - 1]
+        const dist = Math.hypot(st.lat - prev.lat, st.lng - prev.lng)
+        if (dist < 0.08) continue
+        const m = st.yearLabel.match(/\b(1[5-9]\d{2}|20[0-2]\d)\b/)
+        let parsedYr = m ? Number(m[1]) : null
+        if (st.stage === 'died' || st.stage === 'living') {
+          // If their death place is a new town not yet visited, they migrated there during life before death
+          parsedYr = null
+        }
+        rawWaypoints.push({
+          lat: st.lat,
+          lng: st.lng,
+          yearHint: parsedYr,
+          label: st.placeTitle,
+        })
+      }
+
+      // Pin exact historical crossing years for group voyages
+      if (person.badges?.includes('MAYFLOWER 1620')) {
+        for (const wp of rawWaypoints) {
+          if (wp.lng < -50 && !wp.yearHint) wp.yearHint = 1620
+          if (wp.label.toLowerCase().includes('provincetown') || wp.label.toLowerCase().includes('plymouth')) {
+            wp.yearHint = 1620
+          }
+        }
+      }
+
+      const legs: PersonMotionLeg[] = []
+      if (rawWaypoints.length > 1) {
+        const moveCount = rawWaypoints.length - 1
+        const minAdult = Math.min(deathYear - 1, birthYear + Math.min(18, (deathYear - birthYear) * 0.35))
+        const maxMove = Math.max(minAdult + 1, deathYear - (range.isLiving ? 2 : 4))
+        let lastAnchor = birthYear + 1
+
+        for (let k = 1; k < rawWaypoints.length; k++) {
+          const fromWp = rawWaypoints[k - 1]
+          const toWp = rawWaypoints[k]
+          const frac = k / (moveCount + 0.35)
+          let anchor =
+            toWp.yearHint !== null
+              ? Math.max(birthYear + 1, Math.min(deathYear - 0.5, toWp.yearHint))
+              : minAdult + (maxMove - minAdult) * frac
+          if (anchor <= lastAnchor) anchor = Math.min(deathYear - 0.3, lastAnchor + 2.2)
+          lastAnchor = anchor
+
+          const isOceanic = Math.abs(toWp.lng - fromWp.lng) > 24
+          const halfSpan = isOceanic ? 2.4 : 1.9
+          const departYear = Math.max(birthYear + 0.2, anchor - halfSpan)
+          const arriveYear = Math.min(deathYear + 0.4, Math.max(departYear + 1.6, anchor + halfSpan))
+
+          legs.push({
+            fromLat: fromWp.lat,
+            fromLng: fromWp.lng,
+            toLat: toWp.lat,
+            toLng: toWp.lng,
+            departYear,
+            arriveYear,
+            toLabel: toWp.label,
+            isOceanic,
+          })
+        }
+      }
+
+      // Golden-angle micro-spiral offset so co-located relatives form a clear constellation instead of overlapping
+      const goldenAngle = idx * 2.399963
+      const rad = 0.08 + (idx % 9) * 0.038
+      const spiralDLat = Math.sin(goldenAngle) * rad * 0.72
+      const spiralDLng = Math.cos(goldenAngle) * rad
+      const laneOffset = ((idx % 7) - 3) * 0.28
+
+      return {
+        person,
+        firstName,
+        surname,
+        color,
+        birthYear,
+        deathYear,
+        isLiving: range.isLiving,
+        birthLat: birthStop?.lat ?? 40.4167,
+        birthLng: birthStop?.lng ?? -86.8753,
+        deathLat: finalStop?.lat ?? 40.4167,
+        deathLng: finalStop?.lng ?? -86.8753,
+        spiralDLat,
+        spiralDLng,
+        laneOffset,
+        legs,
+      }
+    })
+  }, [])
+
+  // 60fps requestAnimationFrame loop while playing
+  useEffect(() => {
+    if (!isPlaying) return
+    let rafId = 0
+    let lastTs = performance.now()
+    const baseYearsPerSec = 7.5
+
+    const tick = (now: number) => {
+      const dt = Math.min(0.08, (now - lastTs) / 1000)
+      lastTs = now
+      setPlayYear((prev) => {
+        const next = prev + dt * baseYearsPerSec * playSpeed
+        if (next >= 2026) {
+          setIsPlaying(false)
+          return 2026
+        }
+        return next
+      })
+      rafId = requestAnimationFrame(tick)
+    }
+
+    rafId = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(rafId)
+  }, [isPlaying, playSpeed])
 
   // Match people & archival records to each geographic hub, filtered by year range
   const hubsWithCounts = useMemo(() => {
@@ -1963,13 +2160,16 @@ export function WarmPlacesAtlasView({
     L.tileLayer(refUrl, { maxZoom: 16, opacity: 0.75 }).addTo(map)
 
     markersRef.current = L.layerGroup().addTo(map)
-    map.on('zoomend', () => {
+    const syncOverlay = () => {
       setZoomLevel(map.getZoom())
       setZoomPct(Math.round((map.getZoom() / 8) * 100))
-    })
+      setMapProjTick((t) => t + 1)
+    }
+    map.on('zoomend move zoom viewreset resize', syncOverlay)
     mapRef.current = map
 
     return () => {
+      map.off('zoomend move zoom viewreset resize', syncOverlay)
       map.remove()
       mapRef.current = null
       markersRef.current = null
@@ -1980,6 +2180,10 @@ export function WarmPlacesAtlasView({
     const map = mapRef.current
     const group = markersRef.current
     if (!map || !group) return
+
+    group.clearLayers()
+    // When Time-Lapse mode is active, the live 60fps overlay renders all moving ancestor & hub buttons!
+    if (isTimeMode) return
 
     const primaryWorldLabelIds = new Set([
       'hub-lafayette',
@@ -2031,7 +2235,211 @@ export function WarmPlacesAtlasView({
         map.flyTo([hub.lat, hub.lng], Math.max(map.getZoom(), 6), { duration: 0.65 })
       })
     })
-  }, [hubsWithCounts, selectedHubId, surface, zoomLevel])
+  }, [hubsWithCounts, selectedHubId, surface, zoomLevel, isTimeMode])
+
+  // Compute live frame snapshot of every person & regional hub at `playYear`
+  const timeFrame = useMemo(() => {
+    if (!isTimeMode) return null
+    const map = mapRef.current
+    if (!map) return null
+    // Reference mapProjTick so pan/zoom re-projects screen coordinates cleanly
+    void mapProjTick
+
+    const Y = playYear
+    const activePeople: {
+      track: PersonChronoTrack
+      x: number
+      y: number
+      lat: number
+      lng: number
+      state: 'born' | 'resident' | 'traveling' | 'died'
+      leg?: {
+        xFrom: number
+        yFrom: number
+        xCtrl: number
+        yCtrl: number
+        xTo: number
+        yTo: number
+        progress: number
+        toLabel: string
+      }
+      fadeAlpha: number
+    }[] = []
+
+    let aliveCount = 0
+    let bornCount = 0
+    let travelCount = 0
+    let diedCount = 0
+
+    for (const tr of chronoTracks) {
+      const diedWindow = !tr.isLiving ? 3.2 : 0
+      if (Y < tr.birthYear || Y > tr.deathYear + diedWindow) continue
+
+      const isDying = !tr.isLiving && Y > tr.deathYear
+      const isNewborn = !isDying && Y - tr.birthYear <= 3.2
+
+      if (isDying) {
+        diedCount++
+        const fadeAlpha = Math.max(0.12, 1 - (Y - tr.deathYear) / 3.2)
+        const lat = tr.deathLat + tr.spiralDLat * 0.6
+        const lng = tr.deathLng + tr.spiralDLng * 0.6
+        const pt = map.latLngToContainerPoint([lat, lng])
+        activePeople.push({
+          track: tr,
+          x: pt.x,
+          y: pt.y,
+          lat,
+          lng,
+          state: 'died',
+          fadeAlpha,
+        })
+        continue
+      }
+
+      aliveCount++
+      if (isNewborn) bornCount++
+
+      // Determine current or in-transit position
+      let curLat = tr.birthLat
+      let curLng = tr.birthLng
+      let inTransitLeg: PersonMotionLeg | null = null
+      let transitU = 0
+
+      for (const leg of tr.legs) {
+        if (Y >= leg.arriveYear) {
+          curLat = leg.toLat
+          curLng = leg.toLng
+        } else if (Y >= leg.departYear && Y < leg.arriveYear) {
+          inTransitLeg = leg
+          transitU = easeInOutCubic((Y - leg.departYear) / (leg.arriveYear - leg.departYear))
+          const arcLift = leg.isOceanic
+            ? Math.min(9.5, Math.abs(leg.toLng - leg.fromLng) * 0.13) + tr.laneOffset
+            : tr.laneOffset * 0.65
+          const parabola = 4 * transitU * (1 - transitU)
+          curLat = leg.fromLat + (leg.toLat - leg.fromLat) * transitU + arcLift * parabola
+          curLng = leg.fromLng + (leg.toLng - leg.fromLng) * transitU
+          break
+        } else {
+          break
+        }
+      }
+
+      if (inTransitLeg) {
+        travelCount++
+        const ptCur = map.latLngToContainerPoint([curLat, curLng])
+        const ptFrom = map.latLngToContainerPoint([inTransitLeg.fromLat, inTransitLeg.fromLng])
+        const ptTo = map.latLngToContainerPoint([inTransitLeg.toLat, inTransitLeg.toLng])
+        const midArcLat =
+          (inTransitLeg.fromLat + inTransitLeg.toLat) / 2 +
+          (inTransitLeg.isOceanic
+            ? Math.min(9.5, Math.abs(inTransitLeg.toLng - inTransitLeg.fromLng) * 0.13) + tr.laneOffset
+            : tr.laneOffset * 0.65)
+        const midArcLng = (inTransitLeg.fromLng + inTransitLeg.toLng) / 2
+        const ptCtrl = map.latLngToContainerPoint([midArcLat, midArcLng])
+
+        activePeople.push({
+          track: tr,
+          x: ptCur.x,
+          y: ptCur.y,
+          lat: curLat,
+          lng: curLng,
+          state: 'traveling',
+          leg: {
+            xFrom: ptFrom.x,
+            yFrom: ptFrom.y,
+            xCtrl: ptCtrl.x,
+            yCtrl: ptCtrl.y,
+            xTo: ptTo.x,
+            yTo: ptTo.y,
+            progress: transitU,
+            toLabel: inTransitLeg.toLabel,
+          },
+          fadeAlpha: 1,
+        })
+      } else {
+        const lat = curLat + tr.spiralDLat
+        const lng = curLng + tr.spiralDLng
+        const pt = map.latLngToContainerPoint([lat, lng])
+        activePeople.push({
+          track: tr,
+          x: pt.x,
+          y: pt.y,
+          lat,
+          lng,
+          state: isNewborn ? 'born' : 'resident',
+          fadeAlpha: 1,
+        })
+      }
+    }
+
+    // Aggregate live regional hub counts & historical visited status
+    const liveHubs = hubsWithCounts
+      .map((hub) => {
+        let aliveHere = 0
+        let everVisited = 0
+        let sumLat = 0
+        let sumLng = 0
+
+        for (const p of hub.people) {
+          const rng = getLifespanRange(p)
+          if (rng.start <= Y) everVisited++
+        }
+
+        for (const ap of activePeople) {
+          if (ap.state === 'traveling' || ap.state === 'died') continue
+          const d = Math.hypot(ap.lat - hub.lat, ap.lng - hub.lng)
+          if (d <= 2.35) {
+            aliveHere++
+            sumLat += ap.lat
+            sumLng += ap.lng
+          }
+        }
+
+        // Hub button gently drifts toward the live center of gravity of living relatives in that region!
+        const dispLat = aliveHere > 0 ? hub.lat * 0.65 + (sumLat / aliveHere) * 0.35 : hub.lat
+        const dispLng = aliveHere > 0 ? hub.lng * 0.65 + (sumLng / aliveHere) * 0.35 : hub.lng
+        const pt = map.latLngToContainerPoint([dispLat, dispLng])
+        return {
+          hub,
+          x: pt.x,
+          y: pt.y,
+          aliveHere,
+          everVisited,
+        }
+      })
+      .filter((h) => h.aliveHere > 0 || h.everVisited > 0)
+
+    const yearInt = Math.round(Y)
+    const milestone =
+      TIMELAPSE_MILESTONES.find((m) => yearInt >= m.start && yearInt <= m.end)?.headline ??
+      'Four Centuries of Family Crossings & Homesteads'
+
+    return {
+      yearInt,
+      milestone,
+      activePeople,
+      liveHubs,
+      aliveCount,
+      bornCount,
+      travelCount,
+      diedCount,
+    }
+  }, [isTimeMode, playYear, chronoTracks, hubsWithCounts, mapProjTick])
+
+  const startTimeLapse = () => {
+    setIsTimeMode(true)
+    if (playYear >= 2025) setPlayYear(1555)
+    setIsPlaying(true)
+    // Frame the North Atlantic + North America + Europe stage so crossings are visible end-to-end
+    if (mapRef.current && mapRef.current.getZoom() > 4) {
+      mapRef.current.flyTo([44.5, -42.0], 3, { duration: 0.7 })
+    }
+  }
+
+  const exitTimeLapse = () => {
+    setIsPlaying(false)
+    setIsTimeMode(false)
+  }
 
   const fitAll = () => {
     setSelectedHubId(null)
@@ -2051,6 +2459,266 @@ export function WarmPlacesAtlasView({
       onClick={() => setEraMenuOpen(false)}
     >
       <div ref={mapElRef} className="utv-places-map" />
+
+      {/* =================================================================== */}
+      {/* 60FPS PLAYABLE TIME-LAPSE MOTION OVERLAY (BIRTHS, TRAVELS, DEATHS)  */}
+      {/* =================================================================== */}
+      {isTimeMode && timeFrame && (
+        <div className="utv-tl-overlay" aria-live="off">
+          {/* Curved Flight/Ship Wake Arcs for Traveling Ancestors */}
+          <svg className="utv-tl-svg">
+            {timeFrame.activePeople.map((ap) => {
+              if (ap.state !== 'traveling' || !ap.leg) return null
+              const { xFrom, yFrom, xCtrl, yCtrl, xTo, yTo } = ap.leg
+              const fullPath = `M ${xFrom.toFixed(1)} ${yFrom.toFixed(1)} Q ${xCtrl.toFixed(1)} ${yCtrl.toFixed(1)} ${xTo.toFixed(1)} ${yTo.toFixed(1)}`
+              const curLine = `M ${xFrom.toFixed(1)} ${yFrom.toFixed(1)} L ${ap.x.toFixed(1)} ${ap.y.toFixed(1)}`
+              return (
+                <g key={`arc-${ap.track.person.id}`}>
+                  <path
+                    d={fullPath}
+                    fill="none"
+                    stroke={ap.track.color}
+                    strokeWidth={1.6}
+                    strokeDasharray="4 5"
+                    opacity={0.36}
+                  />
+                  <path
+                    d={curLine}
+                    fill="none"
+                    stroke={ap.track.color}
+                    strokeWidth={2.4}
+                    strokeLinecap="round"
+                    opacity={0.78}
+                  />
+                </g>
+              )
+            })}
+          </svg>
+
+          {/* Dynamic Regional Hub Buttons (Growing, Drifting & Shrinking Over Time) */}
+          {timeFrame.liveHubs.map(({ hub, x, y, aliveHere }) => {
+            const isSel = hub.id === selectedHubId
+            const isGhost = aliveHere === 0
+            const sz = isGhost
+              ? 22
+              : Math.min(56, Math.max(28, 24 + Math.round(Math.sqrt(aliveHere) * 6.5)))
+            return (
+              <button
+                key={`tl-hub-${hub.id}`}
+                type="button"
+                className={`utv-tl-hub-btn ${isGhost ? 'is-ghost' : ''} ${isSel ? 'is-selected' : ''}`}
+                style={{
+                  transform: `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%)`,
+                }}
+                title={`${hub.label}: ${aliveHere} living in ${timeFrame.yearInt} (click for regional archive)`}
+                onClick={(e) => {
+                  e.stopPropagation()
+                  setSelectedHubId(hub.id)
+                }}
+              >
+                <span
+                  className="utv-tl-hub-circle"
+                  style={{ width: sz, height: sz }}
+                >
+                  {aliveHere > 0 ? aliveHere : '·'}
+                </span>
+                {(aliveHere > 0 || zoomLevel >= 5 || isSel) && (
+                  <span className="utv-tl-hub-tag">{hub.label}</span>
+                )}
+              </button>
+            )
+          })}
+
+          {/* Individual Ancestor Buttons: Birth Blooms, Residents, Moving Travelers & Passing Halos */}
+          {timeFrame.activePeople.map((ap) => {
+            const { person, firstName, surname, color } = ap.track
+            const showNamePill =
+              ap.state === 'traveling' ||
+              ap.state === 'born' ||
+              ap.state === 'died' ||
+              zoomLevel >= 6
+            return (
+              <button
+                key={`tl-p-${person.id}`}
+                type="button"
+                className={`utv-tl-person-btn is-${ap.state}`}
+                style={{
+                  transform: `translate3d(${ap.x.toFixed(1)}px, ${ap.y.toFixed(1)}px, 0) translate(-50%, -50%)`,
+                  opacity: ap.fadeAlpha,
+                  '--p-col': color,
+                } as React.CSSProperties}
+                title={`${person.name} (${person.years}) — ${
+                  ap.state === 'traveling'
+                    ? `Traveling to ${ap.leg?.toLabel}`
+                    : ap.state === 'born'
+                      ? `Born (${person.years})`
+                      : ap.state === 'died'
+                        ? `Passed away (${person.years})`
+                        : person.places
+                }`}
+                onClick={(e) => {
+                  e.stopPropagation()
+                  onSelectPerson(person.id)
+                }}
+              >
+                {ap.state === 'born' && <span className="utv-tl-pulse-ring is-birth" />}
+                {ap.state === 'died' && <span className="utv-tl-pulse-ring is-death" />}
+                <span
+                  className="utv-tl-person-dot"
+                  style={{ background: ap.state === 'died' ? '#7D7468' : color }}
+                >
+                  {ap.state === 'traveling'
+                    ? '➔'
+                    : ap.state === 'born'
+                      ? '✦'
+                      : ap.state === 'died'
+                        ? '✝'
+                        : ''}
+                </span>
+                {showNamePill && (
+                  <span className="utv-tl-person-label">
+                    {ap.state === 'born' && '+ '}
+                    {ap.state === 'died' && '✝ '}
+                    {firstName}
+                    {ap.state === 'traveling' ? ` ${surname}` : ''}
+                  </span>
+                )}
+              </button>
+            )
+          })}
+        </div>
+      )}
+
+      {/* =================================================================== */}
+      {/* TOP-CENTER PLAYABLE TIME-LAPSE CONTROLLER DOCK (1540–2026)          */}
+      {/* =================================================================== */}
+      <div
+        className={`utv-tl-player-wrap is-${surface} ${isTimeMode ? 'is-expanded' : ''}`}
+        onClick={(e) => e.stopPropagation()}
+      >
+        {!isTimeMode ? (
+          <button
+            type="button"
+            className="utv-tl-launch-pill"
+            onClick={startTimeLapse}
+          >
+            <span className="utv-tl-play-circle">▶</span>
+            <span>Play Migration Time-Lapse</span>
+            <span className="utv-tl-year-range">1555 → 2026</span>
+          </button>
+        ) : (
+          <div className="utv-tl-player-card">
+            <div className="utv-tl-top-row">
+              <button
+                type="button"
+                className="utv-tl-ctrl-btn is-primary"
+                onClick={() => {
+                  if (!isPlaying && playYear >= 2025.5) setPlayYear(1555)
+                  setIsPlaying((p) => !p)
+                }}
+                aria-label={isPlaying ? 'Pause time-lapse' : 'Play time-lapse'}
+              >
+                {isPlaying ? '⏸' : '▶'}
+              </button>
+
+              <button
+                type="button"
+                className="utv-tl-ctrl-btn"
+                onClick={() => {
+                  setPlayYear(1555)
+                  setIsPlaying(true)
+                }}
+                title="Restart from 1555"
+                aria-label="Restart from 1555"
+              >
+                ↺
+              </button>
+
+              <div className="utv-tl-year-readout">{Math.round(playYear)}</div>
+
+              <div className="utv-tl-headline" title={timeFrame?.milestone}>
+                {timeFrame?.milestone}
+              </div>
+
+              <button
+                type="button"
+                className="utv-tl-speed-btn"
+                onClick={() =>
+                  setPlaySpeed((s) => (s === 1 ? 2 : s === 2 ? 4 : 1))
+                }
+                title="Playback speed"
+              >
+                {playSpeed}×
+              </button>
+
+              <button
+                type="button"
+                className="utv-tl-close-btn"
+                onClick={exitTimeLapse}
+                title="Exit time-lapse and show all-time totals"
+              >
+                All years ✕
+              </button>
+            </div>
+
+            <div className="utv-tl-slider-row">
+              <input
+                type="range"
+                min={1555}
+                max={2026}
+                step={0.25}
+                value={playYear}
+                onChange={(e) => {
+                  setPlayYear(Number(e.target.value))
+                }}
+                className="utv-tl-range"
+                aria-label="Scrub year from 1555 to 2026"
+              />
+            </div>
+
+            <div className="utv-tl-bottom-row">
+              <div className="utv-tl-stats">
+                <span className="utv-tl-stat">
+                  <i style={{ background: '#4B8378' }} />
+                  {timeFrame?.aliveCount ?? 0} alive
+                </span>
+                <span className="utv-tl-stat">
+                  <i style={{ background: '#C98A3E' }} />
+                  ✦ {timeFrame?.bornCount ?? 0} born
+                </span>
+                <span className="utv-tl-stat">
+                  <i style={{ background: '#D9644A' }} />
+                  ➔ {timeFrame?.travelCount ?? 0} traveling
+                </span>
+                <span className="utv-tl-stat">
+                  <i style={{ background: '#7D7468' }} />
+                  ✝ {timeFrame?.diedCount ?? 0} passing
+                </span>
+              </div>
+
+              <div className="utv-tl-eras">
+                {[
+                  { yr: 1620, lbl: '1620 Mayflower' },
+                  { yr: 1776, lbl: '1776 Rev.' },
+                  { yr: 1849, lbl: '1849 Cavan/Mo.' },
+                  { yr: 1863, lbl: '1863 Union' },
+                  { yr: 1953, lbl: '1953 Purdue' },
+                  { yr: 2026, lbl: '2026' },
+                ].map((m) => (
+                  <button
+                    key={m.yr}
+                    type="button"
+                    className={`utv-tl-era-chip ${Math.abs(playYear - m.yr) <= 6 ? 'is-near' : ''}`}
+                    onClick={() => setPlayYear(m.yr)}
+                  >
+                    {m.lbl}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
 
       {/* Bottom-Center Subtle Attribution Matching Screenshot 4 */}
       <div className="utv-map-credit">Esri World Light Gray · Hicks Family Gazetteer</div>
