@@ -5526,11 +5526,17 @@
   align-items: center;
   gap: 9px;
   text-align: center;
-  transition: transform 0.2s ease;
+  content-visibility: auto;
+  contain-intrinsic-size: 180px 235px;
 }
 
-.utv-artifact-sheet:hover {
-  transform: translateY(-4px);
+@media (hover: hover) {
+  .utv-artifact-sheet {
+    transition: transform 0.2s ease;
+  }
+  .utv-artifact-sheet:hover {
+    transform: translateY(-4px);
+  }
 }
 
 .utv-sheet-paper {
@@ -5740,6 +5746,15 @@
   min-height: 0;
 }
 
+/* Free background gallery/map GPU compositing layers on iOS while fullscreen lightbox is open,
+   while preserving exact scrollTop scroll position */
+.nyt-tree-root.has-artifact-lightbox .tb-tree-shell,
+.nyt-tree-root.has-artifact-lightbox .tb-bottom-dock,
+.nyt-tree-root.has-artifact-lightbox .utv-person-drawer {
+  visibility: hidden;
+  pointer-events: none;
+}
+
 .utv-mlb-canvas {
   flex: 1;
   min-height: 0;
@@ -5747,15 +5762,30 @@
   align-items: center;
   justify-content: center;
   overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
   padding: 12px 44px;
+}
+
+/* When zoomed >100%, switch from centered flex (which clips top/left overflow) to block scroll box
+   and drop GPU-heavy 60px drop-shadow so iOS WebKit uses lightweight 512px viewport tiles (~4 MB RAM) */
+.utv-mlb-canvas.is-zoomed {
+  display: block;
+  text-align: center;
+  padding: 8px;
 }
 
 .utv-mlb-canvas img {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.72);
-  transition: transform 0.16s ease;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.58);
+}
+
+.utv-mlb-canvas.is-zoomed img {
+  box-shadow: none;
+  display: block;
+  margin: 0 auto;
 }
 
 .utv-mlb-nav {
@@ -7982,10 +8012,20 @@
   }
 
   .utv-mlb-canvas {
-    height: min(38dvh, 300px);
-    min-height: 195px;
-    max-height: 38dvh;
+    height: min(40dvh, 320px);
+    min-height: 200px;
+    max-height: 40dvh;
     padding: 4px 42px;
+  }
+
+  .utv-mlb-canvas.is-zoomed {
+    height: min(50dvh, 410px);
+    max-height: 50dvh;
+    padding: 6px;
+  }
+
+  .utv-mlb-canvas img {
+    box-shadow: none;
   }
 
   .utv-mlb-sidebar {

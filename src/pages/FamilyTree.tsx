@@ -237,7 +237,9 @@ export default function FamilyTree() {
 
   return (
     <article
-      className={`nyt-tree-root is-canvas-mode ${selectedPersonId ? 'has-person-drawer' : ''}`}
+      className={`nyt-tree-root is-canvas-mode ${selectedPersonId ? 'has-person-drawer' : ''} ${
+        lightboxDocId ? 'has-artifact-lightbox' : ''
+      }`}
       onClick={() => setEgoMenuOpen(false)}
     >
       {/* =================================================================== */}

@@ -909,9 +909,14 @@ export function WarmArtifactsView({
   onSelectPerson: (personId: string) => void
   onOpenDoc: (docId: string) => void
 }) {
+  const isMobileViewport = () =>
+    typeof window !== 'undefined' && window.innerWidth <= 760
+
   const [catFilter, setCatFilter] = useState<string>('all')
   const [query, setQuery] = useState<string>('')
-  const [visibleCount, setVisibleCount] = useState<number>(84)
+  const [visibleCount, setVisibleCount] = useState<number>(() =>
+    isMobileViewport() ? 28 : 84
+  )
 
   const filteredDocs = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -939,7 +944,7 @@ export function WarmArtifactsView({
   }, [catFilter, query])
 
   useEffect(() => {
-    setVisibleCount(84)
+    setVisibleCount(isMobileViewport() ? 28 : 84)
   }, [catFilter, query, mode])
 
   const shownDocs = filteredDocs.slice(0, visibleCount)
@@ -993,7 +998,7 @@ export function WarmArtifactsView({
                   onClick={() => onOpenDoc(doc.id)}
                 >
                   <div className="utv-sheet-paper">
-                    <img src={doc.imageUrl} alt={doc.title} loading="lazy" />
+                    <img src={doc.imageUrl} alt={doc.title} loading="lazy" decoding="async" />
                   </div>
                   <div className="utv-sheet-caption">
                     <span className="utv-sheet-year">{doc.year}</span>
@@ -1012,7 +1017,9 @@ export function WarmArtifactsView({
               <button
                 type="button"
                 className="tb-pill"
-                onClick={() => setVisibleCount((c) => c + 96)}
+                onClick={() =>
+                  setVisibleCount((c) => c + (isMobileViewport() ? 32 : 96))
+                }
               >
                 Show more artifacts ({shownDocs.length} of {filteredDocs.length})
               </button>
@@ -1043,7 +1050,7 @@ export function WarmArtifactsView({
                       onClick={() => onOpenDoc(doc.id)}
                       title={`Inspect ${doc.title}`}
                     >
-                      <img src={doc.imageUrl} alt="" loading="lazy" />
+                      <img src={doc.imageUrl} alt="" loading="lazy" decoding="async" />
                     </button>
                   </td>
                   <td style={{ whiteSpace: 'nowrap', fontWeight: 600 }}>{doc.year}</td>
@@ -1127,6 +1134,14 @@ export function MuseumArtifactLightbox({
   onSelectPerson: (personId: string) => void
 }) {
   const [zoom, setZoom] = useState<number>(1)
+  const lightboxRef = useRef<HTMLDivElement | null>(null)
+  const canvasRef = useRef<HTMLDivElement | null>(null)
+  const zoomRef = useRef<number>(1)
+  const lastTapTsRef = useRef<number>(0)
+
+  useEffect(() => {
+    zoomRef.current = zoom
+  }, [zoom])
 
   const currentIndex = useMemo(
     () => (docId ? getArchivalDocIndex(docId) : -1),
@@ -1136,7 +1151,83 @@ export function MuseumArtifactLightbox({
 
   useEffect(() => {
     setZoom(1)
+    zoomRef.current = 1
+    if (canvasRef.current) {
+      canvasRef.current.scrollTo({ top: 0, left: 0 })
+    }
   }, [docId])
+
+  // Crash-proof iOS pinch-to-zoom inside the tiled scroll canvas (prevents iOS Safari
+  // whole-page viewport zoom from re-rasterizing the entire background DOM at 4x Retina)
+  useEffect(() => {
+    const overlayEl = lightboxRef.current
+    const canvasEl = canvasRef.current
+    if (!doc || !overlayEl || !canvasEl) return
+
+    let pinchStartDist = 0
+    let pinchStartZoom = 1
+
+    const getTouchDist = (t1: Touch, t2: Touch) =>
+      Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY)
+
+    const onOverlayTouchMove = (e: TouchEvent) => {
+      if (e.touches.length > 1) {
+        e.preventDefault()
+      }
+    }
+
+    const onGestureBlock = (e: Event) => {
+      e.preventDefault()
+    }
+
+    const onCanvasTouchStart = (e: TouchEvent) => {
+      if (e.touches.length === 2) {
+        e.preventDefault()
+        pinchStartDist = getTouchDist(e.touches[0], e.touches[1])
+        pinchStartZoom = zoomRef.current
+      } else if (e.touches.length === 1) {
+        const now = performance.now()
+        if (now - lastTapTsRef.current < 280) {
+          e.preventDefault()
+          setZoom((z) => (z > 1.15 ? 1 : 2))
+          lastTapTsRef.current = 0
+        } else {
+          lastTapTsRef.current = now
+        }
+      }
+    }
+
+    const onCanvasTouchMove = (e: TouchEvent) => {
+      if (e.touches.length === 2 && pinchStartDist > 12) {
+        e.preventDefault()
+        const dist = getTouchDist(e.touches[0], e.touches[1])
+        const next = Math.min(2.5, Math.max(1, Number((pinchStartZoom * (dist / pinchStartDist)).toFixed(2))))
+        setZoom(next)
+      }
+    }
+
+    const onCanvasTouchEnd = (e: TouchEvent) => {
+      if (e.touches.length < 2) {
+        pinchStartDist = 0
+      }
+    }
+
+    overlayEl.addEventListener('touchmove', onOverlayTouchMove, { passive: false })
+    overlayEl.addEventListener('gesturestart', onGestureBlock, { passive: false })
+    overlayEl.addEventListener('gesturechange', onGestureBlock, { passive: false })
+    canvasEl.addEventListener('touchstart', onCanvasTouchStart, { passive: false })
+    canvasEl.addEventListener('touchmove', onCanvasTouchMove, { passive: false })
+    canvasEl.addEventListener('touchend', onCanvasTouchEnd)
+
+    return () => {
+      overlayEl.removeEventListener('touchmove', onOverlayTouchMove)
+      overlayEl.removeEventListener('gesturestart', onGestureBlock)
+      overlayEl.removeEventListener('gesturechange', onGestureBlock)
+      canvasEl.removeEventListener('touchstart', onCanvasTouchStart)
+      canvasEl.removeEventListener('touchmove', onCanvasTouchMove)
+      canvasEl.removeEventListener('touchend', onCanvasTouchEnd)
+    }
+  }, [doc])
 
   useEffect(() => {
     if (!doc) return
@@ -1165,6 +1256,7 @@ export function MuseumArtifactLightbox({
 
   return createPortal(
     <div
+      ref={lightboxRef}
       className="utv-museum-lightbox"
       role="dialog"
       aria-modal="true"
@@ -1213,11 +1305,24 @@ export function MuseumArtifactLightbox({
             </button>
           )}
 
-          <div className="utv-mlb-canvas">
+          <div
+            ref={canvasRef}
+            className={`utv-mlb-canvas ${zoom > 1.02 ? 'is-zoomed' : ''}`}
+          >
             <img
               src={doc.imageUrl}
               alt={doc.title}
-              style={{ transform: `scale(${zoom})` }}
+              decoding="async"
+              style={
+                zoom > 1.02
+                  ? {
+                      width: `${Math.round(zoom * 100)}%`,
+                      maxWidth: 'none',
+                      maxHeight: 'none',
+                      height: 'auto',
+                    }
+                  : undefined
+              }
             />
           </div>
 
@@ -1248,14 +1353,23 @@ export function MuseumArtifactLightbox({
             <div className="utv-mlb-zoom-pill">
               <button
                 type="button"
-                onClick={() => setZoom((z) => Math.max(0.6, Number((z - 0.25).toFixed(2))))}
+                onClick={() => setZoom((z) => Math.max(1, Number((z - 0.25).toFixed(2))))}
+                aria-label="Zoom out"
               >
                 −
               </button>
-              <span>{Math.round(zoom * 100)}%</span>
               <button
                 type="button"
-                onClick={() => setZoom((z) => Math.min(2.75, Number((z + 0.25).toFixed(2))))}
+                onClick={() => setZoom(1)}
+                style={{ width: 'auto', padding: '0 4px', fontSize: 12 }}
+                title="Reset zoom to 100%"
+              >
+                {Math.round(zoom * 100)}%
+              </button>
+              <button
+                type="button"
+                onClick={() => setZoom((z) => Math.min(2.5, Number((z + 0.25).toFixed(2))))}
+                aria-label="Zoom in"
               >
                 +
               </button>
