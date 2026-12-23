@@ -71,8 +71,10 @@ import {
   type TimelapseClarityLens,
 } from './PlacesTimelapseOverlay'
 import {
+  CLARITY_LENS_OPTIONS,
   PlacesLiveChronicleList,
   PlacesTimelapsePlayer,
+  SPEED_OPTIONS,
 } from './PlacesTimelapsePlayer'
 import {
   PlacesEraSidebarCard,
@@ -1926,7 +1928,25 @@ export function WarmPlacesAtlasView({
   const [followCamera, setFollowCamera] = useState<boolean>(true)
   const [showHistoricalCartography, setShowHistoricalCartography] = useState<boolean>(true)
   const [clarityLens, setClarityLens] = useState<TimelapseClarityLens>('smart')
+  const [optionsMenuOpen, setOptionsMenuOpen] = useState<boolean>(false)
+  const optionsMenuRef = useRef<HTMLDivElement | null>(null)
   const [mapProjTick, setMapProjTick] = useState<number>(0)
+
+  useEffect(() => {
+    if (!optionsMenuOpen) return
+    const onAway = (e: PointerEvent) => {
+      if (!optionsMenuRef.current?.contains(e.target as Node)) setOptionsMenuOpen(false)
+    }
+    const onEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOptionsMenuOpen(false)
+    }
+    document.addEventListener('pointerdown', onAway)
+    document.addEventListener('keydown', onEsc)
+    return () => {
+      document.removeEventListener('pointerdown', onAway)
+      document.removeEventListener('keydown', onEsc)
+    }
+  }, [optionsMenuOpen])
 
   // Precompute historical portrait tracks & wave histogram lazily when Places tab mounts
   const portraitTracks = useMemo(
@@ -2897,7 +2917,7 @@ export function WarmPlacesAtlasView({
           className={`utv-places-sidebar is-${surface}`}
           aria-label="Places Atlas & Time-Lapse Controls"
         >
-          {/* Unified Top Camera & Panel Header (clears global top-right Search ⌘K pill) */}
+          {/* Slim Header: Title on Left · Single "Options ▾" Dropdown + Collapse on Right */}
           <div className="utv-psb-topbar">
             <div className="utv-psb-heading">
               <span className="utv-psb-kicker">
@@ -2906,60 +2926,275 @@ export function WarmPlacesAtlasView({
             </div>
 
             <div className="utv-psb-cam-controls">
-              <div className="utv-psb-zoom-seg" role="group" aria-label="Map zoom">
+              {atlasEngineMode === 'book' && bookZoom > 1.02 && (
                 <button
                   type="button"
-                  onClick={() => {
-                    if (atlasEngineMode === 'book') {
-                      setBookZoom((z) => Math.max(1, Number((z - 0.25).toFixed(2))))
-                    } else {
-                      setFollowCamera(false)
-                      mapRef.current?.zoomOut(0.6)
-                      if (isSplitActive) eastMapRef.current?.zoomOut(0.6)
-                    }
-                  }}
-                  aria-label="Zoom out"
-                  title="Zoom out"
+                  className="utv-psb-opt-trigger"
+                  onClick={() => setBookZoom(1)}
+                  title="Reset book zoom to 100%"
                 >
-                  −
+                  {Math.round(bookZoom * 100)}% ↺
                 </button>
-                <span>
-                  {atlasEngineMode === 'book' ? `${Math.round(bookZoom * 100)}%` : `${zoomPct}%`}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (atlasEngineMode === 'book') {
-                      setBookZoom((z) => Math.min(2.75, Number((z + 0.25).toFixed(2))))
-                    } else {
-                      setFollowCamera(false)
-                      mapRef.current?.zoomIn(0.6)
-                      if (isSplitActive) eastMapRef.current?.zoomIn(0.6)
-                    }
-                  }}
-                  aria-label="Zoom in"
-                  title="Zoom in"
-                >
-                  +
-                </button>
-              </div>
+              )}
 
-              <button
-                type="button"
-                className="utv-psb-icon-btn"
-                onClick={() => {
-                  if (atlasEngineMode === 'book') {
-                    setBookZoom(1)
-                    setSelectedHubId(null)
-                  } else {
-                    fitAll()
-                  }
-                }}
-                title="Reset full two-page open book spread"
-                aria-label="Reset map view"
-              >
-                ⛶
-              </button>
+              <div className="utv-psb-opt-wrap" ref={optionsMenuRef}>
+                <button
+                  type="button"
+                  className={`utv-psb-opt-trigger ${optionsMenuOpen ? 'is-open' : ''}`}
+                  onClick={() => setOptionsMenuOpen((o) => !o)}
+                  aria-expanded={optionsMenuOpen}
+                  title="Map style, playback speed, zoom & filter options"
+                >
+                  ⚙ Options ▾
+                </button>
+
+                {optionsMenuOpen && (
+                  <div className={`utv-psb-opt-popover is-${surface}`} role="dialog" aria-label="Map and playback options">
+                    {/* 1. Map Engine */}
+                    <div className="utv-opt-label">Map View</div>
+                    <div className="utv-psb-style-switch" role="group" aria-label="Atlas rendering engine">
+                      <button
+                        type="button"
+                        className={`utv-psb-style-btn ${atlasEngineMode === 'book' ? 'is-active' : ''}`}
+                        onClick={() => setAtlasEngineMode('book')}
+                      >
+                        📖 Illustrated Book
+                      </button>
+                      <button
+                        type="button"
+                        className={`utv-psb-style-btn ${atlasEngineMode === 'gis' ? 'is-active' : ''}`}
+                        onClick={() => {
+                          setAtlasEngineMode('gis')
+                          window.setTimeout(() => {
+                            mapRef.current?.invalidateSize({ animate: false })
+                            eastMapRef.current?.invalidateSize({ animate: false })
+                          }, 40)
+                        }}
+                      >
+                        🗺️ Street-Zoom GIS
+                      </button>
+                    </div>
+
+                    {atlasEngineMode === 'gis' && (
+                      <>
+                        <div className="utv-opt-label">Atlantic Split</div>
+                        <div className="utv-psb-split-switch" role="group">
+                          <button
+                            type="button"
+                            className={`utv-psb-style-btn ${splitAtlasMode === 'auto' ? 'is-active' : ''}`}
+                            onClick={() => {
+                              setSplitAtlasMode('auto')
+                              if (isTimeMode) setFollowCamera(true)
+                            }}
+                          >
+                            Auto Split
+                          </button>
+                          <button
+                            type="button"
+                            className={`utv-psb-style-btn ${splitAtlasMode === 'split' ? 'is-active' : ''}`}
+                            onClick={() => {
+                              setSplitAtlasMode('split')
+                              if (isTimeMode) setFollowCamera(true)
+                            }}
+                          >
+                            Always Split
+                          </button>
+                          <button
+                            type="button"
+                            className={`utv-psb-style-btn ${splitAtlasMode === 'single' ? 'is-active' : ''}`}
+                            onClick={() => {
+                              setSplitAtlasMode('single')
+                              if (isTimeMode) setFollowCamera(true)
+                            }}
+                          >
+                            Full Ocean
+                          </button>
+                        </div>
+                      </>
+                    )}
+
+                    {/* 2. Zoom Controls */}
+                    <div className="utv-opt-label">Zoom</div>
+                    <div className="utv-opt-zoom-row">
+                      <div className="utv-psb-zoom-seg" role="group" aria-label="Map zoom">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (atlasEngineMode === 'book') {
+                              setBookZoom((z) => Math.max(1, Number((z - 0.25).toFixed(2))))
+                            } else {
+                              setFollowCamera(false)
+                              mapRef.current?.zoomOut(0.6)
+                              if (isSplitActive) eastMapRef.current?.zoomOut(0.6)
+                            }
+                          }}
+                          aria-label="Zoom out"
+                        >
+                          −
+                        </button>
+                        <span>
+                          {atlasEngineMode === 'book' ? `${Math.round(bookZoom * 100)}%` : `${zoomPct}%`}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (atlasEngineMode === 'book') {
+                              setBookZoom((z) => Math.min(2.75, Number((z + 0.25).toFixed(2))))
+                            } else {
+                              setFollowCamera(false)
+                              mapRef.current?.zoomIn(0.6)
+                              if (isSplitActive) eastMapRef.current?.zoomIn(0.6)
+                            }
+                          }}
+                          aria-label="Zoom in"
+                        >
+                          +
+                        </button>
+                      </div>
+                      <button
+                        type="button"
+                        className="utv-opt-reset-btn"
+                        onClick={() => {
+                          if (atlasEngineMode === 'book') {
+                            setBookZoom(1)
+                            setSelectedHubId(null)
+                          } else {
+                            fitAll()
+                          }
+                        }}
+                      >
+                        Reset View
+                      </button>
+                    </div>
+
+                    {/* 3. Time-Lapse Speed, Portrait Filter & Overlays */}
+                    {isTimeMode ? (
+                      <>
+                        <div className="utv-opt-label">Playback Speed</div>
+                        <div className="utv-opt-speed-row">
+                          {SPEED_OPTIONS.map((spd) => (
+                            <button
+                              key={spd}
+                              type="button"
+                              className={`utv-opt-chip ${playSpeed === spd ? 'is-active' : ''}`}
+                              onClick={() => setPlaySpeed(spd)}
+                            >
+                              {spd}×
+                            </button>
+                          ))}
+                        </div>
+
+                        <div className="utv-opt-label">Portrait Display</div>
+                        <div className="utv-opt-speed-row">
+                          {CLARITY_LENS_OPTIONS.map((opt) => (
+                            <button
+                              key={opt.id}
+                              type="button"
+                              className={`utv-opt-chip ${clarityLens === opt.id ? 'is-active' : ''}`}
+                              onClick={() => setClarityLens(opt.id)}
+                              title={opt.hint}
+                            >
+                              {opt.shortLabel}
+                            </button>
+                          ))}
+                        </div>
+
+                        <div className="utv-opt-label">Pacing &amp; Map Markers</div>
+                        <div className="utv-opt-checks">
+                          <button
+                            type="button"
+                            className={`utv-opt-check-row ${autoSlowCrossings ? 'is-on' : ''}`}
+                            onClick={() => setAutoSlowCrossings((v) => !v)}
+                          >
+                            <span>⏳ Auto-Slow on Voyages &amp; Wars</span>
+                            <span>{autoSlowCrossings ? '✓' : ''}</span>
+                          </button>
+                          <button
+                            type="button"
+                            className={`utv-opt-check-row ${showHistoricalCartography ? 'is-on' : ''}`}
+                            onClick={() => setShowHistoricalCartography((v) => !v)}
+                          >
+                            <span>🗺️ Wars &amp; Newly Founded Towns</span>
+                            <span>{showHistoricalCartography ? '✓' : ''}</span>
+                          </button>
+                          {atlasEngineMode === 'gis' && (
+                            <button
+                              type="button"
+                              className={`utv-opt-check-row ${followCamera ? 'is-on' : ''}`}
+                              onClick={() => setFollowCamera((v) => !v)}
+                            >
+                              <span>🎥 Auto-Zoom GIS Camera</span>
+                              <span>{followCamera ? '✓' : ''}</span>
+                            </button>
+                          )}
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        <div className="utv-opt-label">Filter Family Hubs by Era</div>
+                        <div className="utv-psb-era-filter" role="group">
+                          {(['all', 'pre1700', '1700_1850', 'post1850'] as const).map((k) => (
+                            <button
+                              key={k}
+                              type="button"
+                              className={`utv-psb-era-tab ${eraFilter === k ? 'is-active' : ''}`}
+                              onClick={() => setEraFilter(k)}
+                            >
+                              {eraLabels[k]}
+                            </button>
+                          ))}
+                        </div>
+
+                        {atlasEngineMode === 'book' ? (
+                          <>
+                            <div className="utv-opt-label">Preview Book Era Artwork</div>
+                            <div className="utv-opt-era-chips">
+                              {[
+                                { yr: 1570, label: '1570 Renaissance' },
+                                { yr: 1675, label: '1675 Woodcut' },
+                                { yr: 1755, label: '1755 Colonial' },
+                                { yr: 1848, label: '1848 Colton' },
+                                { yr: 1863, label: '1863 Civil War' },
+                                { yr: 1944, label: '1944 Radar' },
+                                { yr: 2015, label: 'Modern' },
+                              ].map((chip) => (
+                                <button
+                                  key={chip.yr}
+                                  type="button"
+                                  className={`utv-opt-chip ${starterSpreadYear === chip.yr ? 'is-active' : ''}`}
+                                  onClick={() => setStarterSpreadYear(chip.yr)}
+                                >
+                                  {chip.label}
+                                </button>
+                              ))}
+                            </div>
+                          </>
+                        ) : (
+                          <>
+                            <div className="utv-opt-label">Starter Map Backdrop</div>
+                            <div className="utv-psb-style-switch" role="group">
+                              <button
+                                type="button"
+                                className={`utv-psb-style-btn ${starterRenaissance ? 'is-active' : ''}`}
+                                onClick={() => setStarterRenaissance(true)}
+                              >
+                                🐉 Renaissance
+                              </button>
+                              <button
+                                type="button"
+                                className={`utv-psb-style-btn ${!starterRenaissance ? 'is-active' : ''}`}
+                                onClick={() => setStarterRenaissance(false)}
+                              >
+                                🗺️ Modern
+                              </button>
+                            </div>
+                          </>
+                        )}
+                      </>
+                    )}
+                  </div>
+                )}
+              </div>
 
               <button
                 type="button"
@@ -2973,7 +3208,7 @@ export function WarmPlacesAtlasView({
             </div>
           </div>
 
-          {/* Sticky Time-Lapse Control Deck + All-Years Era Filter */}
+          {/* Minimal Time-Lapse Scrubber Deck (All Extra Filters Tucked Inside ⚙ Options ▾) */}
           <div className="utv-psb-controls-block">
             <PlacesTimelapsePlayer
               surface={surface}
@@ -3012,151 +3247,6 @@ export function WarmPlacesAtlasView({
               onChangeClarityLens={setClarityLens}
               onSelectPerson={onSelectPerson}
             />
-
-            <div className="utv-psb-style-switch" role="group" aria-label="Atlas rendering engine">
-              <button
-                type="button"
-                className={`utv-psb-style-btn ${atlasEngineMode === 'book' ? 'is-active' : ''}`}
-                onClick={() => setAtlasEngineMode('book')}
-                title="Unified full-art open-book historical atlas spreads (43 era plates cross-fading with zero GIS tile overlay)"
-              >
-                📖 Illustrated Book
-              </button>
-              <button
-                type="button"
-                className={`utv-psb-style-btn ${atlasEngineMode === 'gis' ? 'is-active' : ''}`}
-                onClick={() => {
-                  setAtlasEngineMode('gis')
-                  window.setTimeout(() => {
-                    mapRef.current?.invalidateSize({ animate: false })
-                    eastMapRef.current?.invalidateSize({ animate: false })
-                  }, 40)
-                }}
-                title="Interactive street-level zoomable GIS map"
-              >
-                🗺️ Street-Zoom GIS
-              </button>
-            </div>
-
-            {atlasEngineMode === 'gis' && (
-              <div className="utv-psb-split-switch" role="group" aria-label="Atlantic ocean split-screen mode">
-                <button
-                  type="button"
-                  className={`utv-psb-style-btn ${splitAtlasMode === 'auto' ? 'is-active' : ''}`}
-                  onClick={() => {
-                    setSplitAtlasMode('auto')
-                    if (isTimeMode) setFollowCamera(true)
-                  }}
-                  title="Automatically split North America (left) & Old World (right) to cut out 2,600 miles of open ocean whenever relatives live on both sides of the Atlantic"
-                >
-                  ✂️ Auto Split
-                </button>
-                <button
-                  type="button"
-                  className={`utv-psb-style-btn ${splitAtlasMode === 'split' ? 'is-active' : ''}`}
-                  onClick={() => {
-                    setSplitAtlasMode('split')
-                    if (isTimeMode) setFollowCamera(true)
-                  }}
-                  title="Always show North America on left and Old World on right"
-                >
-                  🌎 Always Split
-                </button>
-                <button
-                  type="button"
-                  className={`utv-psb-style-btn ${splitAtlasMode === 'single' ? 'is-active' : ''}`}
-                  onClick={() => {
-                    setSplitAtlasMode('single')
-                    if (isTimeMode) setFollowCamera(true)
-                  }}
-                  title="Single continuous map including full North Atlantic ocean"
-                >
-                  🗺️ Full Ocean
-                </button>
-              </div>
-            )}
-
-            {!isTimeMode && atlasEngineMode === 'book' && (
-              <div
-                style={{
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  gap: 4,
-                }}
-                role="group"
-                aria-label="Preview historical book era"
-              >
-                {[
-                  { yr: 1570, label: '1570 Sea Monsters' },
-                  { yr: 1675, label: '1675 Woodcut' },
-                  { yr: 1755, label: '1755 Colonial' },
-                  { yr: 1848, label: '1848 Colton' },
-                  { yr: 1863, label: '1863 Civil War' },
-                  { yr: 1944, label: '1944 Radar' },
-                  { yr: 2015, label: 'Modern' },
-                ].map((chip) => (
-                  <button
-                    key={chip.yr}
-                    type="button"
-                    onClick={() => setStarterSpreadYear(chip.yr)}
-                    style={{
-                      appearance: 'none',
-                      padding: '3px 7px',
-                      borderRadius: 999,
-                      border: '1px solid rgba(132, 98, 62, 0.28)',
-                      background:
-                        starterSpreadYear === chip.yr
-                          ? '#8E5B3A'
-                          : 'rgba(132, 98, 62, 0.08)',
-                      color: starterSpreadYear === chip.yr ? '#FAF8F3' : 'inherit',
-                      fontSize: 10,
-                      fontWeight: 700,
-                      cursor: 'pointer',
-                    }}
-                  >
-                    {chip.label}
-                  </button>
-                ))}
-              </div>
-            )}
-
-            {!isTimeMode && (
-              <>
-                {atlasEngineMode === 'gis' && (
-                  <div className="utv-psb-style-switch" role="group" aria-label="Starter map style">
-                    <button
-                      type="button"
-                      className={`utv-psb-style-btn ${starterRenaissance ? 'is-active' : ''}`}
-                      onClick={() => setStarterRenaissance(true)}
-                      title="16th-century Renaissance vellum chart with North Atlantic sea monsters & wind cherubs"
-                    >
-                      🐉 Renaissance Chart
-                    </button>
-                    <button
-                      type="button"
-                      className={`utv-psb-style-btn ${!starterRenaissance ? 'is-active' : ''}`}
-                      onClick={() => setStarterRenaissance(false)}
-                      title="Clean modern reference gazetteer"
-                    >
-                      🗺️ Modern Map
-                    </button>
-                  </div>
-                )}
-
-                <div className="utv-psb-era-filter" role="group" aria-label="Filter places by era">
-                  {(['all', 'pre1700', '1700_1850', 'post1850'] as const).map((k) => (
-                    <button
-                      key={k}
-                      type="button"
-                      className={`utv-psb-era-tab ${eraFilter === k ? 'is-active' : ''}`}
-                      onClick={() => setEraFilter(k)}
-                    >
-                      {eraLabels[k]}
-                    </button>
-                  ))}
-                </div>
-              </>
-            )}
           </div>
 
           {/* Scrollable Unified Sidebar Content */}

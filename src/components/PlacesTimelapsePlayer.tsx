@@ -48,6 +48,7 @@ const MAX_YEAR = 2026
 const YEAR_SPAN = MAX_YEAR - MIN_YEAR
 
 const SPEED_OPTIONS: readonly (0.5 | 1 | 2 | 4 | 8)[] = [0.5, 1, 2, 4, 8]
+export { SPEED_OPTIONS, CLARITY_LENS_OPTIONS }
 
 const ERA_BOOKMARKS: readonly { year: number; label: string }[] = [
   { year: 1609, label: '1609 Leiden' },
@@ -225,11 +226,6 @@ export function PlacesTimelapsePlayer({
   isTimeMode,
   isPlaying,
   playYear,
-  playSpeed,
-  autoSlowCrossings,
-  followCamera,
-  showHistoricalCartography = true,
-  clarityLens,
   aliveCount,
   bornCount,
   travelCount,
@@ -241,16 +237,29 @@ export function PlacesTimelapsePlayer({
   onRestart,
   onChangeYear,
   onStepYears,
-  onChangeSpeed,
-  onToggleAutoSlow,
-  onToggleFollowCamera,
-  onToggleHistoricalCartography,
-  onChangeClarityLens,
 }: PlacesTimelapsePlayerProps) {
   const trackRef = useRef<HTMLDivElement | null>(null)
+  const eraMenuRef = useRef<HTMLDivElement | null>(null)
   const isDraggingRef = useRef(false)
   const [hoverYear, setHoverYear] = useState<number | null>(null)
   const [isScrubbing, setIsScrubbing] = useState(false)
+  const [eraMenuOpen, setEraMenuOpen] = useState(false)
+
+  useEffect(() => {
+    if (!eraMenuOpen) return
+    const onAway = (e: PointerEvent) => {
+      if (!eraMenuRef.current?.contains(e.target as Node)) setEraMenuOpen(false)
+    }
+    const onEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setEraMenuOpen(false)
+    }
+    document.addEventListener('pointerdown', onAway)
+    document.addEventListener('keydown', onEsc)
+    return () => {
+      document.removeEventListener('pointerdown', onAway)
+      document.removeEventListener('keydown', onEsc)
+    }
+  }, [eraMenuOpen])
 
   // Keyboard shortcuts when time-lapse is active
   useEffect(() => {
@@ -471,7 +480,7 @@ export function PlacesTimelapsePlayer({
           </button>
         ) : (
           <div className="ptp-sb-active">
-            {/* Row A: Big Newsreader Year, Transport Cluster & Exit */}
+            {/* Row A: Big Newsreader Year, Minimal Play/Restart, Compact "Eras ▾" Jump Menu & Exit */}
             <div className="ptp-sb-top-row">
               <span className="ptp-big-year">{displayYearInt}</span>
 
@@ -487,24 +496,6 @@ export function PlacesTimelapsePlayer({
                 </button>
                 <button
                   type="button"
-                  className="ptp-tbtn"
-                  onClick={() => onStepYears(-10)}
-                  title="Back 10 years (Shift + ←)"
-                  aria-label="Step back 10 years"
-                >
-                  «
-                </button>
-                <button
-                  type="button"
-                  className="ptp-tbtn"
-                  onClick={() => onStepYears(-1)}
-                  title="Back 1 year (←)"
-                  aria-label="Step back 1 year"
-                >
-                  ‹
-                </button>
-                <button
-                  type="button"
                   className={`ptp-tbtn is-play ${isPlaying ? 'is-active' : ''}`}
                   onClick={onTogglePlay}
                   title={isPlaying ? 'Pause (Space)' : 'Play (Space)'}
@@ -512,24 +503,39 @@ export function PlacesTimelapsePlayer({
                 >
                   {isPlaying ? '⏸' : '▶'}
                 </button>
+              </div>
+
+              <div className="ptp-era-drop-wrap" ref={eraMenuRef}>
                 <button
                   type="button"
-                  className="ptp-tbtn"
-                  onClick={() => onStepYears(1)}
-                  title="Forward 1 year (→)"
-                  aria-label="Step forward 1 year"
+                  className="ptp-exit-btn ptp-era-drop-btn"
+                  onClick={() => setEraMenuOpen((o) => !o)}
+                  aria-expanded={eraMenuOpen}
+                  title="Jump directly to a key family milestone year"
                 >
-                  ›
+                  Jump ▾
                 </button>
-                <button
-                  type="button"
-                  className="ptp-tbtn"
-                  onClick={() => onStepYears(10)}
-                  title="Forward 10 years (Shift + →)"
-                  aria-label="Step forward 10 years"
-                >
-                  »
-                </button>
+                {eraMenuOpen && (
+                  <div className="ptp-era-drop-menu" role="menu">
+                    {ERA_BOOKMARKS.map((bm) => {
+                      const isNear = Math.abs(clampedYear - bm.year) <= 4.5
+                      return (
+                        <button
+                          key={bm.year}
+                          type="button"
+                          role="menuitem"
+                          className={`ptp-era-drop-item ${isNear ? 'is-near' : ''}`}
+                          onClick={() => {
+                            onChangeYear(bm.year)
+                            setEraMenuOpen(false)
+                          }}
+                        >
+                          <span>{bm.label}</span>
+                        </button>
+                      )
+                    })}
+                  </div>
+                )}
               </div>
 
               <button
@@ -538,7 +544,7 @@ export function PlacesTimelapsePlayer({
                 onClick={onExitTimeLapse}
                 title="Exit time-lapse and return to All-Years Gazetteer"
               >
-                All years ✕
+                ✕
               </button>
             </div>
 
@@ -697,96 +703,7 @@ export function PlacesTimelapsePlayer({
               </div>
             </div>
 
-            {/* Row C: Quick-Jump Era Bookmark Chips */}
-            <div className="ptp-bookmarks" role="navigation" aria-label="Historical era bookmarks">
-              {ERA_BOOKMARKS.map((bm) => {
-                const isNear = Math.abs(clampedYear - bm.year) <= 4.5
-                return (
-                  <button
-                    key={bm.year}
-                    type="button"
-                    className={`ptp-bookmark-chip ${isNear ? 'is-near' : ''}`}
-                    onClick={() => onChangeYear(bm.year)}
-                    title={`Jump to ${bm.label}`}
-                  >
-                    {bm.label}
-                  </button>
-                )
-              })}
-            </div>
-
-            {/* Row D: Speed & Clarity Lens */}
-            <div className="ptp-sb-controls-row">
-              <div className="ptp-speed-seg" role="group" aria-label="Playback speed">
-                {SPEED_OPTIONS.map((spd) => (
-                  <button
-                    key={spd}
-                    type="button"
-                    className={`ptp-speed-opt ${playSpeed === spd ? 'is-active' : ''}`}
-                    onClick={() => onChangeSpeed(spd)}
-                    title={spd === 1 ? '1× Cinematic pace' : `${spd}× playback speed`}
-                    aria-pressed={playSpeed === spd}
-                  >
-                    {spd}×
-                  </button>
-                ))}
-              </div>
-
-              <div className="ptp-lens-seg" role="group" aria-label="Map clarity lens">
-                {CLARITY_LENS_OPTIONS.map((opt) => (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    className={`ptp-lens-btn ${clarityLens === opt.id ? 'is-active' : ''}`}
-                    onClick={() => onChangeClarityLens(opt.id)}
-                    aria-pressed={clarityLens === opt.id}
-                    title={opt.hint}
-                  >
-                    {opt.shortLabel}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Row E: Smart Camera & Historical Cartography Toggles */}
-            <div className="ptp-sb-toggles-row">
-              <button
-                type="button"
-                className={`ptp-toggle-pill ${followCamera ? 'is-copper' : ''}`}
-                onClick={onToggleFollowCamera}
-                aria-pressed={followCamera}
-                title="Automatically and gently expand & contract map zoom around all living ancestors"
-              >
-                <span aria-hidden="true">🎥</span>
-                <span>Auto-Zoom</span>
-              </button>
-
-              <button
-                type="button"
-                className={`ptp-toggle-pill ${autoSlowCrossings ? 'is-amber' : ''}`}
-                onClick={onToggleAutoSlow}
-                aria-pressed={autoSlowCrossings}
-                title="Automatically slow pace during peak Atlantic voyages and Civil War / WWII deployments"
-              >
-                <span aria-hidden="true">⏳</span>
-                <span>Auto-Slow</span>
-              </button>
-
-              {onToggleHistoricalCartography && (
-                <button
-                  type="button"
-                  className={`ptp-toggle-pill ${showHistoricalCartography ? 'is-copper' : ''}`}
-                  onClick={onToggleHistoricalCartography}
-                  aria-pressed={showHistoricalCartography}
-                  title="Fade historical borders & territorial ownership, family conflicts, and family towns onto the map as they are founded"
-                >
-                  <span aria-hidden="true">🗺️</span>
-                  <span>Borders, Wars &amp; Towns</span>
-                </button>
-              )}
-            </div>
-
-            {/* Row F: Live Counters Strip */}
+            {/* Row C: Slim Live Counters Strip (All speed, filter & layer options live in ⚙ Options ▾) */}
             <div className="ptp-counters">
               <span className="ptp-counter is-alive" title="Living ancestors in this year">
                 <i aria-hidden="true">●</i> {aliveCount} Living
@@ -871,6 +788,54 @@ const PTP_SIDEBAR_CSS = `
 .ptp-sb-launch-btn:hover {
   transform: translateY(-1px);
   border-color: var(--ptp-copper);
+}
+
+.ptp-era-drop-wrap {
+  position: relative;
+  margin-left: auto;
+}
+
+.ptp-era-drop-btn {
+  padding: 0 10px !important;
+}
+
+.ptp-era-drop-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 680;
+  width: 185px;
+  padding: 5px;
+  border-radius: 12px;
+  background: var(--ptp-bg);
+  border: 1px solid var(--ptp-border-strong);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ptp-era-drop-item {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--ptp-ink);
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ptp-era-drop-item:hover {
+  background: var(--ptp-bg-hover);
+}
+
+.ptp-era-drop-item.is-near {
+  background: var(--ptp-copper);
+  color: #FAF8F3;
 }
 
 .ptp-mini-stack {
