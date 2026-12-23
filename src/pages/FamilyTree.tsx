@@ -464,6 +464,7 @@ export default function FamilyTree() {
               <WarmTimelineView
                 surface={surface}
                 lens={timelineLens}
+                liveAvatarByPersonId={liveAvatarByPersonId}
                 onSelectPerson={openPersonCard}
                 onOpenDoc={setLightboxDocId}
               />

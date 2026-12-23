@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react'
 import {
   HISTORICAL_CONFLICTS,
   HISTORICAL_TOWN_FOUNDINGS,
+  resolveHistoricalTownName,
 } from '../data/familyHistoricalMapData'
 
 export interface PeriodEraSpec {
@@ -156,12 +157,14 @@ export function PlacesPeriodAtmosphere({
   isTimeMode,
   playYear,
   surface,
+  hideFloatingCartouche = false,
   onOpenDoc,
   onSelectPerson,
 }: {
   isTimeMode: boolean
   playYear: number
   surface: 'paper' | 'dark'
+  hideFloatingCartouche?: boolean
   onOpenDoc?: (docId: string) => void
   onSelectPerson?: (personId: string) => void
 }) {
@@ -485,8 +488,9 @@ export function PlacesPeriodAtmosphere({
       </div>
 
       {/* ===================================================================== */}
-      {/* CROSS-FADING HISTORICAL PERIOD ARTWORK CARTOUCHE CARD (BOTTOM-LEFT)   */}
+      {/* CROSS-FADING HISTORICAL PERIOD ARTWORK CARTOUCHE CARD (OPTIONAL)      */}
       {/* ===================================================================== */}
+      {!hideFloatingCartouche && (
       <aside
         className={`ppa-cartouche-card is-${surface} ${cartoucheMinimized ? 'is-minimized' : ''}`}
         style={{ '--ppa-accent': dominantEra.accentHex } as React.CSSProperties}
@@ -586,6 +590,122 @@ export function PlacesPeriodAtmosphere({
           </div>
         )}
       </aside>
+      )}
     </>
+  )
+}
+
+export function PlacesEraSidebarCard({
+  playYear,
+  surface,
+  milestoneHeadline,
+  onOpenDoc,
+  onSelectPerson,
+}: {
+  playYear: number
+  surface: 'paper' | 'dark'
+  milestoneHeadline: string
+  onOpenDoc?: (docId: string) => void
+  onSelectPerson?: (personId: string) => void
+}) {
+  const weights = useMemo(() => computePeriodEraWeights(playYear), [playYear])
+
+  const dominantEra = useMemo(() => {
+    let best = PERIOD_MAP_ERAS[0]
+    let bestVal = -1
+    for (const era of PERIOD_MAP_ERAS) {
+      const v = weights[era.id]
+      if (v > bestVal) {
+        bestVal = v
+        best = era
+      }
+    }
+    return best
+  }, [weights])
+
+  const liveMapStatus = useMemo(() => {
+    const activeConflict =
+      HISTORICAL_CONFLICTS.find(
+        (c) => playYear >= c.startYear - 0.3 && playYear <= c.endYear + 0.6
+      ) ?? null
+
+    let latestTown = null as (typeof HISTORICAL_TOWN_FOUNDINGS)[number] | null
+    for (const tw of HISTORICAL_TOWN_FOUNDINGS) {
+      if (tw.foundedYear >= 1555 && tw.foundedYear <= playYear + 0.2) {
+        if (!latestTown || tw.foundedYear >= latestTown.foundedYear) {
+          latestTown = tw
+        }
+      }
+    }
+    return { activeConflict, latestTown }
+  }, [playYear])
+
+  return (
+    <section
+      className={`utv-psb-era-card is-${surface}`}
+      style={{ '--ppa-accent': dominantEra.accentHex } as React.CSSProperties}
+    >
+      <div
+        className="utv-psb-era-art"
+        role="button"
+        tabIndex={0}
+        title="Open full-resolution period illustration in archive viewer"
+        onClick={() => onOpenDoc?.(dominantEra.docId)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault()
+            onOpenDoc?.(dominantEra.docId)
+          }
+        }}
+      >
+        {PERIOD_MAP_ERAS.map((era) => (
+          <img
+            key={`sb-art-${era.id}`}
+            src={era.artUrl}
+            alt={era.eraTitle}
+            className="ppa-art-img"
+            style={{ opacity: Number(weights[era.id].toFixed(3)) }}
+          />
+        ))}
+        <span className="utv-psb-era-pill">{dominantEra.romanLabel}</span>
+        <span className="ppa-ai-fineprint">AI-generated period illustration</span>
+      </div>
+
+      <div className="utv-psb-era-body">
+        <div className="utv-psb-era-title">{dominantEra.eraTitle}</div>
+        <p className="utv-psb-milestone">{milestoneHeadline}</p>
+
+        {(liveMapStatus.activeConflict || liveMapStatus.latestTown) && (
+          <div className="utv-psb-era-badges">
+            {liveMapStatus.activeConflict && (
+              <button
+                type="button"
+                className="utv-psb-status-btn is-conflict"
+                onClick={() => onSelectPerson?.(liveMapStatus.activeConflict!.primaryPersonId)}
+                title={liveMapStatus.activeConflict.ancestorNote}
+              >
+                <span>⚔ {liveMapStatus.activeConflict.title}</span>
+                <span className="utv-psb-status-arrow">→</span>
+              </button>
+            )}
+            {liveMapStatus.latestTown && (
+              <button
+                type="button"
+                className="utv-psb-status-btn is-town"
+                onClick={() => onSelectPerson?.(liveMapStatus.latestTown!.primaryPersonId)}
+                title={liveMapStatus.latestTown.familySignificance}
+              >
+                <span>
+                  ✦ Town Added:{' '}
+                  <strong>{resolveHistoricalTownName(liveMapStatus.latestTown, playYear)}</strong> (
+                  {liveMapStatus.latestTown.foundedYear})
+                </span>
+                <span className="utv-psb-status-arrow">→</span>
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+    </section>
   )
 }

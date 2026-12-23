@@ -6261,7 +6261,7 @@
 }
 
 /* ------------------------------------------------------------------------- */
-/* FULL-BLEED PLACES WORLD MAP (SCREENSHOT 4)                                */
+/* PLACES WORLD MAP + ONE CONSOLIDATED NON-OVERLAPPING SIDEBAR               */
 /* ------------------------------------------------------------------------- */
 .utv-places-stage {
   position: relative;
@@ -6269,6 +6269,16 @@
   z-index: 1;
   flex: 1;
   width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: row;
+}
+
+.utv-places-map-column {
+  position: relative;
+  flex: 1;
+  min-width: 0;
   height: 100%;
   overflow: hidden;
 }
@@ -6287,13 +6297,504 @@
 .utv-map-credit {
   position: absolute;
   bottom: 10px;
-  left: 50%;
-  transform: translateX(-50%);
+  right: 16px;
   z-index: 15;
   font-family: var(--nyt-font-sans);
-  font-size: 11px;
-  opacity: 0.52;
+  font-size: 10.5px;
+  opacity: 0.55;
   pointer-events: none;
+}
+
+.utv-places-reopen-btn {
+  position: absolute;
+  top: 66px;
+  right: 16px;
+  z-index: 540;
+  appearance: none;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(142, 91, 58, 0.42);
+  background: rgba(250, 248, 243, 0.96);
+  color: #1F1D1A;
+  font-family: 'Libre Franklin', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(18, 15, 11, 0.18);
+  backdrop-filter: blur(10px);
+}
+
+.utv-places-stage.is-dark .utv-places-reopen-btn {
+  background: rgba(22, 20, 18, 0.95);
+  color: #F3EFE6;
+  border-color: rgba(226, 171, 128, 0.45);
+}
+
+/* Consolidated Right-Hand Sidebar (Zero Map Overlap!) */
+.utv-places-sidebar {
+  width: 386px;
+  flex-shrink: 0;
+  height: 100%;
+  z-index: 530;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: var(--nyt-font-sans, 'Libre Franklin', sans-serif);
+  user-select: text;
+}
+
+.utv-places-sidebar.is-paper {
+  background: #FAF8F3;
+  color: #1E1C18;
+  border-left: 1px solid rgba(31, 28, 24, 0.14);
+  box-shadow: -8px 0 28px rgba(24, 20, 15, 0.08);
+}
+
+.utv-places-sidebar.is-dark {
+  background: #181614;
+  color: #F3F0E8;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: -10px 0 32px rgba(0, 0, 0, 0.45);
+}
+
+.utv-psb-topbar {
+  padding: 62px 14px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid rgba(128, 116, 98, 0.18);
+  flex-shrink: 0;
+}
+
+.utv-psb-kicker {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.utv-psb-cam-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.utv-psb-zoom-seg {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px solid rgba(128, 116, 98, 0.28);
+  background: rgba(128, 116, 98, 0.08);
+  height: 28px;
+  padding: 0 3px;
+}
+
+.utv-psb-zoom-seg button {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: inherit;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.utv-psb-zoom-seg button:hover {
+  background: rgba(142, 91, 58, 0.16);
+}
+
+.utv-psb-zoom-seg span {
+  font-size: 10.5px;
+  font-weight: 700;
+  min-width: 34px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.utv-psb-icon-btn {
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(128, 116, 98, 0.28);
+  background: rgba(128, 116, 98, 0.08);
+  color: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.utv-psb-icon-btn:hover {
+  border-color: rgba(142, 91, 58, 0.5);
+  background: rgba(142, 91, 58, 0.14);
+}
+
+.utv-psb-controls-block {
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(128, 116, 98, 0.18);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.utv-psb-era-filter {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  padding: 2.5px;
+  border-radius: 9px;
+  background: rgba(128, 116, 98, 0.09);
+  border: 1px solid rgba(128, 116, 98, 0.2);
+}
+
+.utv-psb-era-tab {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: inherit;
+  padding: 4.5px 4px;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+  opacity: 0.72;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.utv-psb-era-tab.is-active {
+  background: #8E5B3A;
+  color: #FAF8F3;
+  opacity: 1;
+}
+
+.utv-psb-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 14px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scrollbar-width: thin;
+}
+
+/* Era Artwork, Milestone & Active Conflict / Founded Town Card Inside Sidebar */
+.utv-psb-era-card {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(128, 116, 98, 0.25);
+  background: rgba(128, 116, 98, 0.06);
+  flex-shrink: 0;
+}
+
+.utv-psb-era-art {
+  position: relative;
+  width: 100%;
+  height: 98px;
+  background: #2C261F;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.utv-psb-era-pill {
+  position: absolute;
+  top: 7px;
+  left: 8px;
+  z-index: 3;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: rgba(20, 17, 14, 0.76);
+  color: #FAF8F3;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+}
+
+.utv-psb-era-body {
+  padding: 9px 11px 10px;
+  border-top: 2px solid var(--ppa-accent, #8E5B3A);
+}
+
+.utv-psb-era-title {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.22;
+}
+
+.utv-psb-milestone {
+  margin: 3px 0 0;
+  font-size: 11.3px;
+  line-height: 1.38;
+  opacity: 0.85;
+}
+
+.utv-psb-era-badges {
+  margin-top: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.utv-psb-status-btn {
+  appearance: none;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  text-align: left;
+  padding: 4.5px 8px;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: inherit;
+  cursor: pointer;
+}
+
+.utv-psb-status-btn.is-conflict {
+  border: 1px solid rgba(181, 52, 38, 0.36);
+  background: rgba(181, 52, 38, 0.1);
+}
+
+.utv-psb-status-btn.is-town {
+  border: 1px solid rgba(186, 122, 34, 0.36);
+  background: rgba(186, 122, 34, 0.1);
+}
+
+.utv-psb-status-arrow {
+  opacity: 0.6;
+}
+
+/* WWII Off-Theater Pacific Roster Card Inside Sidebar */
+.utv-psb-pacific-card {
+  padding: 9px 11px;
+  border-radius: 11px;
+  border: 1px solid rgba(58, 110, 128, 0.34);
+  background: rgba(58, 110, 128, 0.1);
+  flex-shrink: 0;
+}
+
+.utv-psb-pacific-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.utv-psb-pacific-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.utv-psb-pacific-row {
+  appearance: none;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 7px;
+  border-radius: 8px;
+  border: 1px solid rgba(128, 116, 98, 0.22);
+  background: rgba(255, 255, 255, 0.45);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.utv-places-sidebar.is-dark .utv-psb-pacific-row {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.utv-psb-pacific-row img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 2px solid #476A63;
+  flex-shrink: 0;
+}
+
+.utv-psb-pacific-name {
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.utv-psb-pacific-act {
+  font-size: 10px;
+  opacity: 0.78;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Gazetteer Directory & Hub Inspector Inside Sidebar */
+.utv-psb-search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 11px;
+  border-radius: 9px;
+  border: 1px solid rgba(128, 116, 98, 0.28);
+  background: rgba(128, 116, 98, 0.06);
+  color: inherit;
+  font-family: inherit;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.utv-psb-hub-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.utv-psb-hub-row {
+  appearance: none;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6.5px 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(128, 116, 98, 0.2);
+  background: rgba(128, 116, 98, 0.045);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.utv-psb-hub-row:hover {
+  border-color: rgba(142, 91, 58, 0.48);
+  background: rgba(142, 91, 58, 0.1);
+}
+
+.utv-psb-hub-thumb {
+  width: 36px;
+  height: 36px;
+  border-radius: 7px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.utv-psb-hub-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5px;
+}
+
+.utv-psb-hub-name {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.22;
+}
+
+.utv-psb-hub-sub {
+  font-size: 10.2px;
+  opacity: 0.68;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.utv-psb-hub-count {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(142, 91, 58, 0.14);
+  color: #8E5B3A;
+  font-size: 10.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.utv-places-sidebar.is-dark .utv-psb-hub-count {
+  background: rgba(226, 171, 128, 0.18);
+  color: #E2AB80;
+}
+
+.utv-psb-back-btn {
+  appearance: none;
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(128, 116, 98, 0.26);
+  background: rgba(128, 116, 98, 0.08);
+  color: inherit;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  margin-bottom: 9px;
+}
+
+.utv-psb-back-btn:hover {
+  border-color: rgba(142, 91, 58, 0.5);
+}
+
+.utv-psb-hub-photo {
+  position: relative;
+  height: 132px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.utv-psb-hub-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 860px) {
+  .utv-places-stage {
+    flex-direction: column;
+  }
+
+  .utv-places-map-column {
+    flex: 1;
+    min-height: 46%;
+  }
+
+  .utv-places-sidebar {
+    width: 100%;
+    height: 46%;
+    border-left: none;
+    border-top: 1px solid rgba(128, 116, 98, 0.24);
+    padding-bottom: calc(54px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .utv-psb-topbar {
+    padding: 8px 12px 7px;
+  }
+
+  .utv-places-reopen-btn {
+    top: auto;
+    bottom: calc(62px + env(safe-area-inset-bottom, 0px));
+    right: 12px;
+  }
 }
 
 .utv-place-drawer {

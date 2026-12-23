@@ -35,6 +35,7 @@ export interface PlacesTimelapseOverlayProps {
   tracks: PersonPortraitTrack[]
   hubs: OverlayHubInput[]
   selectedHubId: string | null
+  hideFloatingInset?: boolean
   onSelectHub: (hubId: string) => void
   onSelectPerson: (personId: string) => void
 }
@@ -139,12 +140,36 @@ interface DisplayedConvoy {
   pillPlacement: { dx: number; dy: number } | null
 }
 
-interface OffTheaterInsetEntry {
+export interface OffTheaterInsetEntry {
   track: PersonPortraitTrack
   state: AncestorEvalState
   age: number
   theaterTag: string
   activityText: string
+}
+
+export function getOffTheaterEntriesAtYear(
+  tracks: PersonPortraitTrack[],
+  playYear: number,
+  clarityLens: TimelapseClarityLens
+): OffTheaterInsetEntry[] {
+  const out: OffTheaterInsetEntry[] = []
+  for (let i = 0; i < tracks.length; i++) {
+    const track = tracks[i]
+    if (clarityLens === 'photos' && track.isAiArt) continue
+    const snap = evaluateTrackAtYear(track, playYear)
+    if (!snap) continue
+    if (snap.lng < -105.5 || snap.lng > 22.5) {
+      out.push({
+        track,
+        state: snap.state,
+        age: snap.age,
+        theaterTag: snap.lng < -128 || snap.lng > 100 ? 'WWII Pacific Theater' : 'Pacific Coast',
+        activityText: snap.activityText,
+      })
+    }
+  }
+  return out
 }
 
 function normalizeAngle(rad: number): number {
@@ -985,6 +1010,7 @@ export function PlacesTimelapseOverlay({
   tracks,
   hubs,
   selectedHubId,
+  hideFloatingInset = false,
   onSelectHub,
   onSelectPerson,
 }: PlacesTimelapseOverlayProps): React.ReactElement | null {
@@ -1362,22 +1388,24 @@ export function PlacesTimelapseOverlay({
     }
 
     // 4. Screen-Space Occupied Rectangle Registry (Reserves UI Chrome + Solves All Callout & Hub Labels With Zero Overlap!)
-    const occupied: OccupiedRect[] = [
-      // Top-center cinema HUD bar
-      { x0: viewW * 0.5 - 410, y0: 0, x1: viewW * 0.5 + 410, y1: 148 },
-      // Top-left & Top-right corner islands
-      { x0: 0, y0: 0, x1: 250, y1: 68 },
-      { x0: viewW - 220, y0: 0, x1: viewW, y1: 68 },
-      // Bottom-left 5-tab dock & Bottom-right zoom controls
-      { x0: 0, y0: viewH - 68, x1: 390, y1: viewH },
-      { x0: viewW - 320, y0: viewH - 68, x1: viewW, y1: viewH },
-    ]
-    if (viewW > 900) {
-      // Reserve left Live Chronicle panel & bottom-left period cartouche
+    const occupied: OccupiedRect[] = hideFloatingInset
+      ? [
+          // Only top-left Family Tree pill & bottom-left 5-tab dock sit near the unobstructed map column!
+          { x0: 0, y0: 0, x1: 235, y1: 64 },
+          { x0: 0, y0: viewH - 64, x1: 390, y1: viewH },
+        ]
+      : [
+          { x0: viewW * 0.5 - 410, y0: 0, x1: viewW * 0.5 + 410, y1: 148 },
+          { x0: 0, y0: 0, x1: 250, y1: 68 },
+          { x0: viewW - 220, y0: 0, x1: viewW, y1: 68 },
+          { x0: 0, y0: viewH - 68, x1: 390, y1: viewH },
+          { x0: viewW - 320, y0: viewH - 68, x1: viewW, y1: viewH },
+        ]
+    if (!hideFloatingInset && viewW > 900) {
       occupied.push({ x0: 0, y0: 148, x1: 295, y1: 470 })
       occupied.push({ x0: 0, y0: viewH - 250, x1: 268, y1: viewH - 68 })
     }
-    if (offTheaterEntries.length > 0 && viewW > 780) {
+    if (!hideFloatingInset && offTheaterEntries.length > 0 && viewW > 780) {
       occupied.push({ x0: viewW - 280, y0: viewH - 245, x1: viewW, y1: viewH - 68 })
     }
 
@@ -1601,6 +1629,7 @@ export function PlacesTimelapseOverlay({
     tracks,
     hubs,
     selectedHubId,
+    hideFloatingInset,
   ])
 
   if (!map || !frameLayout) return null
@@ -1624,10 +1653,17 @@ export function PlacesTimelapseOverlay({
   ) => {
     const cardW = 316
     const x = Math.min(frameLayout.viewW - cardW - 14, Math.max(14, anchorX - cardW * 0.5))
-    const topHudClearance = isTallRoster ? 470 : 325
+    const topHudClearance = hideFloatingInset
+      ? isTallRoster
+        ? 300
+        : 190
+      : isTallRoster
+        ? 470
+        : 325
+    const minTopY = hideFloatingInset ? (isTallRoster ? 285 : 175) : isTallRoster ? 455 : 295
     const placeBelow =
       anchorY < topHudClearance && anchorY + anchorHalf + 295 < frameLayout.viewH
-    const y = placeBelow ? anchorY + anchorHalf + 12 : Math.max(isTallRoster ? 455 : 295, anchorY - anchorHalf - 12)
+    const y = placeBelow ? anchorY + anchorHalf + 12 : Math.max(minTopY, anchorY - anchorHalf - 12)
     return { x, y, placeBelow }
   }
 
@@ -1909,8 +1945,8 @@ export function PlacesTimelapseOverlay({
         )
       })}
 
-      {/* Picture-in-Picture Pacific & Far-West Theater Inset (WWII Fleet / Occupied Japan / California) */}
-      {frameLayout.offTheaterEntries.length > 0 && (
+      {/* Picture-in-Picture Pacific & Far-West Theater Inset (only when not consolidated into sidebar) */}
+      {!hideFloatingInset && frameLayout.offTheaterEntries.length > 0 && (
         <aside
           className="ptl-pacific-inset"
           onClick={(e) => e.stopPropagation()}

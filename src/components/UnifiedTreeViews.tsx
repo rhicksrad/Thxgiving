@@ -54,13 +54,6 @@ import {
   getRelationshipToEgo,
 } from '../data/familyTreeStories'
 import {
-  FAMILY_WARS,
-  WORLD_TIMELINE,
-} from '../data/familyTreeTimeline'
-import {
-  CROSSED_PATHS_ENCOUNTERS,
-} from '../data/familyCrossedPaths'
-import {
   buildAllPortraitTracks,
   computeAdaptiveTempoFactor,
   evaluateTrackAtYear,
@@ -70,19 +63,23 @@ import {
 } from '../data/familyTimelapseRoutes'
 import {
   PlacesTimelapseOverlay,
+  getOffTheaterEntriesAtYear,
   type OverlayHubInput,
   type TimelapseClarityLens,
 } from './PlacesTimelapseOverlay'
 import {
+  PlacesLiveChronicleList,
   PlacesTimelapsePlayer,
 } from './PlacesTimelapsePlayer'
 import {
+  PlacesEraSidebarCard,
   PlacesPeriodAtmosphere,
   PERIOD_MAP_ERAS,
   computePeriodEraWeights,
   computePeriodTileFilterCss,
 } from './PlacesPeriodAtmosphere'
 import { PlacesHistoricalCartography } from './PlacesHistoricalCartography'
+import { HorizontalEventTimeline } from './HorizontalEventTimeline'
 import { isProvisionalNode } from './FanChartExplorer'
 
 export type EvidenceGradeLabel =
@@ -1458,328 +1455,29 @@ export function MuseumArtifactLightbox({
 }
 
 // ============================================================================
-// 5. UNIFIED WARM-PAPER TIMELINE: WARS, OUR SOLDIERS & WORLD CRISES
+// 5. LEFT-TO-RIGHT EVENT-DRIVEN HISTORICAL TIMELINE FRIEZE (1588 → 2026)
 // ============================================================================
 export function WarmTimelineView({
   surface,
   lens,
+  liveAvatarByPersonId,
   onSelectPerson,
   onOpenDoc,
 }: {
   surface: 'paper' | 'dark'
   lens: 'all' | 'wars' | 'crossed' | 'crises'
+  liveAvatarByPersonId?: Record<string, string>
   onSelectPerson: (personId: string) => void
   onOpenDoc: (docId: string) => void
 }) {
-  const events = useMemo(() => {
-    if (lens === 'crises') {
-      return WORLD_TIMELINE.filter((e) => e.category !== 'war')
-    }
-    return WORLD_TIMELINE
-  }, [lens])
-
   return (
-    <div className={`utv-page-scroll is-${surface}`}>
-      <div className="utv-timeline-container">
-        <header className="utv-editorial-head">
-          <div className="utv-ed-kicker">
-            {lens === 'crossed'
-              ? '1597–1953 · Twelve Non-Marital Cross-Branch Historical Encounters'
-              : '1588–2026 · Four Centuries of World History'}
-          </div>
-          <h1 className="utv-ed-title">
-            {lens === 'wars'
-              ? 'Every Major War — and Our Soldiers Who Stood in It'
-              : lens === 'crossed'
-                ? 'Paths That Crossed Centuries Before the Branches Married'
-                : 'Wars, Famines, Crossed Paths & the Family Inside Them'}
-          </h1>
-          <p className="utv-ed-sub">
-            {lens === 'crossed'
-              ? 'Twelve verified moments when distant ancestors from completely separate branches worshiped in the same church, served as each other’s Town Clerk, marched past each other’s farms, or fought in adjacent trenches 17 to 330+ years before their descendants wed.'
-              : 'Click any soldier or ancestor below to open their Life Story card immediately.'}
-          </p>
-          <figure className="utv-tl-banner-fig">
-            <button
-              type="button"
-              className="utv-book-img-btn"
-              onClick={() =>
-                onOpenDoc(
-                  lens === 'crossed'
-                    ? 'doc-art-timeline-crossed'
-                    : lens === 'crises'
-                      ? 'doc-art-timeline-crises'
-                      : 'doc-art-timeline-wars'
-                )
-              }
-              title="Open full-resolution frieze in archive viewer"
-            >
-              <img
-                src={
-                  lens === 'crossed'
-                    ? './docs/tree/summary-art/timeline-banner-crossed-paths.jpg'
-                    : lens === 'crises'
-                      ? './docs/tree/summary-art/timeline-banner-world-crises.jpg'
-                      : './docs/tree/summary-art/timeline-banner-wars.jpg'
-                }
-                alt="Historical timeline editorial frieze"
-                className="utv-tl-banner-img"
-              />
-            </button>
-            <figcaption className="utv-ai-fineprint" style={{ textAlign: 'center', marginTop: 6 }}>
-              AI-generated editorial illustration
-            </figcaption>
-          </figure>
-        </header>
-
-        {(lens === 'wars' || lens === 'all') && (
-          <section style={{ marginBottom: 44 }}>
-            <div className="utv-section-kicker" style={{ marginBottom: 14 }}>
-              Roll of Honor by Conflict · King Philip’s War (1675) to World War II (1945)
-            </div>
-            <div className="utv-war-list">
-              {FAMILY_WARS.map((war) => (
-                <article key={war.id} className="utv-war-card">
-                  <div className="utv-war-top">
-                    <div>
-                      <div className="utv-war-years">
-                        {war.years} · {war.eraBadge}
-                      </div>
-                      <h2 className="utv-war-name">{war.warTitle}</h2>
-                      <p className="utv-war-overview">{war.historicalOverview}</p>
-                    </div>
-                    <button
-                      type="button"
-                      className="utv-war-img"
-                      onClick={() => onOpenDoc(war.heroDocId)}
-                    >
-                      <img src={war.heroImageUrl} alt={war.warTitle} loading="lazy" />
-                      {isAiGeneratedVisual(war.heroImageUrl, war.heroDocId) && (
-                        <span className="utv-ai-micro-tag">AI-generated</span>
-                      )}
-                    </button>
-                  </div>
-
-                  {war.id === 'war-civil-1861' && (
-                    <div className="utv-civil-allegiance-box">
-                      <div className="utv-civil-allegiance-head">
-                        <span className="utv-union-badge">
-                          ★ 100% UNION (UNITED STATES) · {war.soldiers.length} OF {war.soldiers.length} ROLL OF HONOR ENTRIES (11 SOLDIERS) · 0 CONFEDERATE
-                        </span>
-                      </div>
-                      <p className="utv-civil-allegiance-lead">
-                        <strong>Which side our family fought on:</strong> 100% of documented Civil War soldiers across <strong>Ryan Hicks’s paternal &amp; maternal lines</strong> (8 of 8 Union) and <strong>Mike Gerding’s German-Missouri lines</strong> (2 entries / 3 soldiers Union) wore <strong>Union blue</strong>—with <strong>0 Confederates</strong> anywhere on the verified tree, even inside three bitterly divided slaveholding Border States (<strong>Kentucky</strong>, <strong>breakaway Western Virginia</strong>, and <strong>Missouri</strong>):
-                      </p>
-                      <div className="utv-civil-state-grid">
-                        <div className="utv-civil-state-item">
-                          <strong>Ryan Hicks Paternal · Upstate New York (4 of 4 Union)</strong>
-                          <span>Cavan immigrant Pvt. James B. Hicks (16th N.Y. Heavy Artillery, Fort Fisher), brother Robert Hicks Sr. (July 1863 N.Y. Union Draft Roll), Lt. Samuel L. Bliss (N.Y. Militia), and Seaman Jesse M. Buell (U.S. Navy).</span>
-                        </div>
-                        <div className="utv-civil-state-item">
-                          <strong>Ryan Hicks Maternal · IN, OH, KY &amp; W.Va. (4 of 4 Union)</strong>
-                          <span>Pvt. Adam Ferrell (34th Ind. Inf., died at Vicksburg), Pvt. John Andrew Pittser (60th Ohio Inf.), Andersonville POW survivor Pvt. John B. Kimbrell (14th &amp; 4th Ky. Inf., named 1865 son <em>Ulysses Grant Kimbrell</em>), and Capt. Samuel Holt (6th &amp; 17th W.Va. Inf.).</span>
-                        </div>
-                        <div className="utv-civil-state-item">
-                          <strong>Mike Gerding German-Missouri Lines · MO &amp; IA (100% Union)</strong>
-                          <span>Westphalian immigrant Pvt. Christian Heinrich Gerding (Co. I, 54th Enrolled Mo. Militia, Franklin Co.) &amp; Lippe-Detmold immigrant Cpl. Conrad Biesemeier (Co. D, 5th Iowa Cavalry; brother Friedrich Christian also died of Union wounds in 1865).</span>
-                        </div>
-                        <div className="utv-civil-state-item">
-                          <strong>Linda (Woody) Gerding Branch · Western Missouri (0 Civil War Soldiers)</strong>
-                          <span>0 Civil War soldiers (neither Union nor Confederate) appear in verified Jackson Co. / St. Joseph generations (Merle &amp; Myrtle Woody; Tiedt–Harris); documented military service begins in WWII with U.S. Army veteran Ronald H. Woody (1945–47).</span>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-
-                  <div className="utv-soldier-grid">
-                    {war.soldiers.map((sol) => {
-                      const p = PEOPLE_MAP[sol.personId]
-                      const surname = p ? getPersonSurname(p) : 'Hicks'
-                      const col = getSurnameHex(surname)
-                      const solThumb = p ? resolveAvatarUrl(p) : war.heroImageUrl
-                      return (
-                        <button
-                          key={`${war.id}-${sol.personId}`}
-                          type="button"
-                          className="utv-soldier-card"
-                          style={{ borderLeftColor: col }}
-                          onClick={() => onSelectPerson(sol.personId)}
-                        >
-                          <div className="utv-soldier-head">
-                            <div className="utv-soldier-id-row">
-                              <img
-                                src={solThumb}
-                                alt=""
-                                className="utv-soldier-avatar"
-                                style={{ borderColor: col }}
-                                loading="lazy"
-                              />
-                              <span style={{ fontWeight: 700 }}>
-                                {sol.rankAndName}
-                              </span>
-                            </div>
-                            <span
-                              className="utv-surname-pill"
-                              style={{ background: `${col}22`, color: col }}
-                            >
-                              {sol.unitOrProgram}
-                            </span>
-                          </div>
-                          <div className="utv-soldier-theater">{sol.theater}</div>
-                          <p className="utv-soldier-note">{sol.serviceStory}</p>
-                        </button>
-                      )
-                    })}
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {(lens === 'crossed' || lens === 'all') && (
-          <section style={{ marginBottom: 44 }}>
-            <div className="utv-section-kicker" style={{ marginBottom: 14 }}>
-              Paths That Crossed Early · Non-Marital Encounters Across Separate Branches (1597–1953)
-            </div>
-            <div className="utv-war-list">
-              {CROSSED_PATHS_ENCOUNTERS.map((cp) => (
-                <article key={cp.id} className="utv-war-card utv-crossed-card">
-                  <div className="utv-war-top">
-                    <div>
-                      <div className="utv-crossed-meta">
-                        <span className="utv-war-years">
-                          {cp.years} · {cp.location}
-                        </span>
-                        <span className="utv-crossed-gap-badge">
-                          {cp.yearsBeforeUnionBadge}
-                        </span>
-                      </div>
-                      <div className="utv-crossed-type">{cp.interactionType}</div>
-                      <h2 className="utv-war-name">{cp.headline}</h2>
-                      <p className="utv-war-overview">{cp.narrative}</p>
-                    </div>
-                    <button
-                      type="button"
-                      className="utv-war-img"
-                      onClick={() => onOpenDoc(cp.docId)}
-                    >
-                      <img src={cp.imageUrl} alt={cp.headline} loading="lazy" />
-                      {isAiGeneratedVisual(cp.imageUrl, cp.docId) && (
-                        <span className="utv-ai-micro-tag">AI-generated</span>
-                      )}
-                    </button>
-                  </div>
-
-                  <div className="utv-crossed-branches">
-                    {cp.branchesInvolved.map((bg, bIdx) => (
-                      <div key={bIdx} className="utv-crossed-branch-box">
-                        <div className="utv-crossed-branch-label">{bg.branchLabel}</div>
-                        <div className="utv-inline-people">
-                          {bg.ancestorIds.map((pid) => {
-                            const p = PEOPLE_MAP[pid]
-                            if (!p) return null
-                            const col = getSurnameHex(getPersonSurname(p))
-                            return (
-                              <button
-                                key={pid}
-                                type="button"
-                                className="utv-person-chip"
-                                onClick={() => onSelectPerson(pid)}
-                              >
-                                <span className="tb-branch-dot" style={{ background: col }} />
-                                {p.name} ({p.years})
-                              </button>
-                            )
-                          })}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="utv-crossed-proof">
-                    <strong>Primary Record Proof:</strong> {cp.primaryProof}
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {(lens === 'crises' || lens === 'all') && (
-          <section>
-            <div className="utv-section-kicker" style={{ marginBottom: 14 }}>
-              Chronological World Events, Famines &amp; Crossings
-            </div>
-            <div className="utv-world-rail">
-              {events.map((ev) => (
-                <article key={ev.id} className="utv-world-item">
-                  <div className="utv-world-year-col">
-                    <span className="utv-world-year">{ev.years}</span>
-                    <span className="utv-world-cat">{ev.categoryLabel}</span>
-                  </div>
-
-                  <div className="utv-world-content">
-                    <div className="utv-world-head">
-                      <div style={{ flex: 1 }}>
-                        <h3 className="utv-world-title">{ev.headline}</h3>
-                        <div className="utv-world-metric">{ev.metricBadge}</div>
-                      </div>
-                      <button
-                        type="button"
-                        className="utv-world-thumb"
-                        onClick={() => onOpenDoc(ev.imageDocId)}
-                      >
-                        <img src={ev.imageUrl} alt={ev.headline} loading="lazy" />
-                        {isAiGeneratedVisual(ev.imageUrl, ev.imageDocId) && (
-                          <span className="utv-ai-micro-tag">AI gen</span>
-                        )}
-                      </button>
-                    </div>
-                    <p className="utv-world-p">{ev.worldContext}</p>
-                    {(ev.id === 'evt-1861-civil-war' || ev.id === 'evt-1856-epidemic-civil-war') && (
-                      <div className="utv-civil-allegiance-box" style={{ marginTop: 10, marginBottom: 12 }}>
-                        <div className="utv-civil-allegiance-head">
-                          <span className="utv-union-badge">
-                            ★ ALLEGIANCE BREAKDOWN · 100% UNION (10 ENTRIES / 11 SOLDIERS) · 0 CONFEDERATE
-                          </span>
-                        </div>
-                        <p className="utv-civil-allegiance-lead" style={{ marginBottom: 0 }}>
-                          <strong>Ryan Hicks Paternal (NY):</strong> 4/4 Union (16th N.Y. Heavy Artillery, 1863 Draft, N.Y. Militia, U.S. Navy) ·{' '}
-                          <strong>Ryan Hicks Maternal (IN, OH, KY, WV):</strong> 4/4 Union (34th Ind., 60th Ohio, 14th/4th Ky. Andersonville POW, 17th W.Va.) ·{' '}
-                          <strong>Mike Gerding German-Missouri (MO, IA):</strong> 100% Union (54th Enrolled Mo. Militia &amp; two Lippe-born Biesemeier brothers in 5th Iowa Cavalry / Union service) ·{' '}
-                          <strong>Linda Woody Gerding (MO):</strong> 0 Civil War soldiers identified in verified Jackson Co. / St. Joseph lines (WWII U.S. Army service via Ronald H. Woody).
-                        </p>
-                      </div>
-                    )}
-                    <p className="utv-world-p is-family">{ev.familyParticipation}</p>
-
-                    <div className="utv-inline-people" style={{ marginTop: 10 }}>
-                      {ev.ancestorIds.map((pid) => {
-                        const p = PEOPLE_MAP[pid]
-                        if (!p) return null
-                        const col = getSurnameHex(getPersonSurname(p))
-                        return (
-                          <button
-                            key={pid}
-                            type="button"
-                            className="utv-person-chip"
-                            onClick={() => onSelectPerson(pid)}
-                          >
-                            <span className="tb-branch-dot" style={{ background: col }} />
-                            {p.name}
-                          </button>
-                        )
-                      })}
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
-        )}
-      </div>
-    </div>
+    <HorizontalEventTimeline
+      surface={surface}
+      lens={lens}
+      liveAvatarByPersonId={liveAvatarByPersonId}
+      onSelectPerson={onSelectPerson}
+      onOpenDoc={onOpenDoc}
+    />
   )
 }
 
@@ -2143,9 +1841,8 @@ export function WarmPlacesAtlasView({
   const mapElRef = useRef<HTMLDivElement | null>(null)
   const mapRef = useRef<L.Map | null>(null)
   const markersRef = useRef<L.LayerGroup | null>(null)
+  const oceanTerrainLayerRef = useRef<L.TileLayer | null>(null)
   const reliefLayerRef = useRef<L.TileLayer | null>(null)
-  const natGeoLayerRef = useRef<L.TileLayer | null>(null)
-  const topoLayerRef = useRef<L.TileLayer | null>(null)
   const modernBaseLayerRef = useRef<L.TileLayer | null>(null)
   const modernRefLayerRef = useRef<L.TileLayer | null>(null)
   const playYearRef = useRef<number>(1555)
@@ -2159,7 +1856,8 @@ export function WarmPlacesAtlasView({
   })
 
   const [eraFilter, setEraFilter] = useState<'all' | 'pre1700' | '1700_1850' | 'post1850'>('all')
-  const [eraMenuOpen, setEraMenuOpen] = useState(false)
+  const [hubQuery, setHubQuery] = useState<string>('')
+  const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(false)
   const [selectedHubId, setSelectedHubId] = useState<string | null>(null)
   const [zoomLevel, setZoomLevel] = useState<number>(4)
   const [zoomPct, setZoomPct] = useState<number>(50)
@@ -2303,29 +2001,24 @@ export function WarmPlacesAtlasView({
       keepBuffer: 6,
       updateWhenZooming: false,
     }
-    // Era V (1966–2026) & All-Years Base: Crisp NYT Light/Dark Gray Editorial Gazetteer
-    const modernBase = L.tileLayer(baseUrl, { ...tileOpts, opacity: 1 }).addTo(map)
-    // Era I (1555–1645 Age of Sail): Natural Vellum Physical Coastlines, Rivers & Bathymetry (zero modern roads/borders)
+    // 1. High-zoom 100% borderless, label-free physical coastlines, rivers, shaded relief & ocean bathymetry
+    //    (guarantees ZERO anachronistic modern state borders or modern cities during 1555–1958 Time-Lapse!)
+    const oceanTerrain = L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}',
+      { ...tileOpts, maxNativeZoom: 10, opacity: 0 }
+    ).addTo(map)
+    // 2. Painted natural physical Earth & ocean relief (zero political borders, zero cities)
     const physicalRelief = L.tileLayer(
       'https://server.arcgisonline.com/ArcGIS/rest/services/World_Physical_Map/MapServer/tile/{z}/{y}/{x}',
       { ...tileOpts, maxNativeZoom: 8, opacity: 0 }
     ).addTo(map)
-    // Era II & III (1646–1899 Colonial Survey & 19th-Century Steel-Engraved Atlas): Shaded Relief & Classic Engraved Borders
-    const natGeoAtlas = L.tileLayer(
-      'https://server.arcgisonline.com/ArcGIS/rest/services/NatGeo_World_Map/MapServer/tile/{z}/{y}/{x}',
-      { ...tileOpts, maxNativeZoom: 12, opacity: 0 }
-    ).addTo(map)
-    // Era IV (1900–1965 Mid-Century Plotting Atlas): Detailed Topographic Contour & Corridor Survey
-    const topoSurvey = L.tileLayer(
-      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
-      { ...tileOpts, maxNativeZoom: 15, opacity: 0 }
-    ).addTo(map)
+    // 3. Modern Gazetteer Base & Reference (shown in All-Years mode, and faded in ONLY after 1959 in Time-Lapse!)
+    const modernBase = L.tileLayer(baseUrl, { ...tileOpts, opacity: 1 }).addTo(map)
     const modernRef = L.tileLayer(refUrl, { ...tileOpts, opacity: 0.75 }).addTo(map)
 
-    modernBaseLayerRef.current = modernBase
+    oceanTerrainLayerRef.current = oceanTerrain
     reliefLayerRef.current = physicalRelief
-    natGeoLayerRef.current = natGeoAtlas
-    topoLayerRef.current = topoSurvey
+    modernBaseLayerRef.current = modernBase
     modernRefLayerRef.current = modernRef
 
     markersRef.current = L.layerGroup().addTo(map)
@@ -2356,7 +2049,16 @@ export function WarmPlacesAtlasView({
     map.on('dragstart', onUserManualCamera)
     mapRef.current = map
 
+    const ro =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => {
+            map.invalidateSize({ animate: false })
+          })
+        : null
+    ro?.observe(el)
+
     return () => {
+      ro?.disconnect()
       el.removeEventListener('wheel', onWheelOrPinch)
       el.removeEventListener('touchstart', onWheelOrPinch)
       map.off('zoomend move zoom viewreset', syncOverlay)
@@ -2365,10 +2067,9 @@ export function WarmPlacesAtlasView({
       map.remove()
       mapRef.current = null
       markersRef.current = null
-      modernBaseLayerRef.current = null
+      oceanTerrainLayerRef.current = null
       reliefLayerRef.current = null
-      natGeoLayerRef.current = null
-      topoLayerRef.current = null
+      modernBaseLayerRef.current = null
       modernRefLayerRef.current = null
     }
   }, [surface])
@@ -2379,49 +2080,40 @@ export function WarmPlacesAtlasView({
 
   useEffect(() => {
     const map = mapRef.current
+    const ocean = oceanTerrainLayerRef.current
     const relief = reliefLayerRef.current
-    const natGeo = natGeoLayerRef.current
-    const topo = topoLayerRef.current
+    const modBase = modernBaseLayerRef.current
     const modRef = modernRefLayerRef.current
-    if (!map || !relief || !natGeo || !topo || !modRef) return
+    if (!map || !ocean || !relief || !modBase || !modRef) return
 
     const tilePane = map.getPane('tilePane')
     if (!isTimeMode) {
+      ocean.setOpacity(0)
       relief.setOpacity(0)
-      natGeo.setOpacity(0)
-      topo.setOpacity(0)
+      modBase.setOpacity(1)
       modRef.setOpacity(0.75)
       if (tilePane) tilePane.style.filter = 'none'
       return
     }
 
-    const w = computePeriodEraWeights(eraStyleBucketYear)
+    // Strictly hide modern 50-state & modern city tiles until 1959+ so states/cities NEVER appear before they existed!
+    const tModern =
+      eraStyleBucketYear <= 1959
+        ? 0
+        : eraStyleBucketYear >= 1974
+          ? 1
+          : ((eraStyleBucketYear - 1959) / 15) ** 2 * (3 - (2 * (eraStyleBucketYear - 1959)) / 15)
 
-    // When `showHistoricalCartography` is active, keep `World_Physical_Map` (pure natural relief &
-    // ocean bathymetry with ZERO anachronistic modern 50-state borders or 1950s cities) dominant
-    // through 1895 so our historical sovereignties (Dutch New Netherland, Plymouth Colony, Penn's Pa.,
-    // French Louisiana, 1787 Northwest Territory, 1803 Louisiana Purchase, 1816 Indiana, 1821 Missouri,
-    // 1861-65 Union/Border/Confederacy), wars, and newly-founded family towns own the cartography cleanly!
-    const reliefOp = showHistoricalCartography
-      ? Math.min(0.96, w.sail * 0.96 + w.colonial * 0.9 + w.steel * 0.72 + w.midcentury * 0.14)
-      : Math.min(0.96, w.sail * 0.96 + w.colonial * 0.46)
-    const natGeoOp = showHistoricalCartography
-      ? Math.min(0.55, w.colonial * 0.12 + w.steel * 0.34 + w.midcentury * 0.16)
-      : Math.min(0.92, w.colonial * 0.56 + w.steel * 0.92 + w.midcentury * 0.16)
-    const topoOp = Math.min(0.86, w.midcentury * 0.84 + w.modern * 0.06)
-    const refOp = showHistoricalCartography
-      ? Math.max(0, w.modern * 0.78 + w.midcentury * 0.08)
-      : Math.max(0.08, w.modern * 0.78 + w.midcentury * 0.12)
-
-    relief.setOpacity(Number(reliefOp.toFixed(3)))
-    natGeo.setOpacity(Number(natGeoOp.toFixed(3)))
-    topo.setOpacity(Number(topoOp.toFixed(3)))
-    modRef.setOpacity(Number(refOp.toFixed(3)))
+    const zoomReliefBlend = zoomLevel <= 5.5 ? 0.9 : zoomLevel <= 7 ? 0.62 : 0.32
+    ocean.setOpacity(Number((1 - tModern * 0.85).toFixed(3)))
+    relief.setOpacity(Number(((1 - tModern) * zoomReliefBlend).toFixed(3)))
+    modBase.setOpacity(Number(tModern.toFixed(3)))
+    modRef.setOpacity(Number((tModern * 0.76).toFixed(3)))
 
     if (tilePane) {
       tilePane.style.filter = computePeriodTileFilterCss(eraStyleBucketYear, surface, true)
     }
-  }, [isTimeMode, eraStyleBucketYear, surface, showHistoricalCartography])
+  }, [isTimeMode, eraStyleBucketYear, zoomLevel, surface])
 
   // Helper: compute target center & quarter-step zoom for the Gaussian-smoothed living ancestor envelope
   const computeAutoCameraTarget = useCallback(
@@ -2581,7 +2273,7 @@ export function WarmPlacesAtlasView({
       }
     }
 
-    const feedEvents = getLiveChronicleFeed(portraitTracks, playYear, 5)
+    const feedEvents = getLiveChronicleFeed(portraitTracks, playYear, 8)
 
     return {
       milestoneHeadline,
@@ -2699,215 +2391,359 @@ export function WarmPlacesAtlasView({
       .map((h) => ({ lat: h.lat, lng: h.lng }))
   }, [isTimeMode, Math.round(playYear), portraitTracks, overlayHubs])
 
+  const offTheaterEntries = useMemo(
+    () =>
+      isTimeMode
+        ? getOffTheaterEntriesAtYear(portraitTracks, playYear, clarityLens)
+        : [],
+    [isTimeMode, portraitTracks, playYear, clarityLens]
+  )
+
+  const sortedFilteredHubs = useMemo(() => {
+    const q = hubQuery.trim().toLowerCase()
+    const base = [...hubsWithCounts].sort((a, b) => b.totalRecords - a.totalRecords)
+    if (!q) return base
+    return base.filter(
+      (h) =>
+        h.label.toLowerCase().includes(q) ||
+        h.regionSub.toLowerCase().includes(q) ||
+        h.summary.toLowerCase().includes(q)
+    )
+  }, [hubsWithCounts, hubQuery])
+
+  const selectAndFlyToHub = useCallback((hub: (typeof hubsWithCounts)[number]) => {
+    setSelectedHubId(hub.id)
+    setFollowCamera(false)
+    mapRef.current?.flyTo([hub.lat, hub.lng], Math.max(mapRef.current?.getZoom() ?? 4, 6), {
+      duration: 0.65,
+    })
+  }, [])
+
   const eraLabels: Record<typeof eraFilter, string> = {
     all: 'All years',
-    pre1700: 'Before 1700',
+    pre1700: 'Pre-1700',
     '1700_1850': '1700–1855',
-    post1850: '1856–Present',
+    post1850: '1856+',
   }
 
   return (
     <div
-      className={`utv-places-stage is-${surface}`}
-      onClick={() => setEraMenuOpen(false)}
+      className={`utv-places-stage is-${surface} ${
+        sidebarCollapsed ? 'is-sidebar-collapsed' : ''
+      }`}
     >
-      <div ref={mapElRef} className="utv-places-map" />
+      {/* =================================================================== */}
+      {/* LEFT COLUMN: 100% UNOBSTRUCTED HISTORICAL & GAZETTEER MAP CANVAS    */}
+      {/* =================================================================== */}
+      <div className="utv-places-map-column">
+        <div ref={mapElRef} className="utv-places-map" />
 
-      {/* =================================================================== */}
-      {/* TRACK 1B: FADING HISTORICAL BORDERS/OWNERSHIP, CONFLICTS & TOWNS    */}
-      {/* =================================================================== */}
-      <PlacesHistoricalCartography
-        map={mapRef.current}
-        projTick={mapProjTick}
-        isTimeMode={isTimeMode}
-        enabled={showHistoricalCartography}
-        playYear={playYear}
-        zoomLevel={zoomLevel}
-        surface={surface}
-        populatedHubCoords={populatedHubCoordsAtYear}
-        onSelectPerson={onSelectPerson}
-      />
-
-      {/* =================================================================== */}
-      {/* TRACK 4: CROSS-FADING HISTORICAL PERIOD MAP ATMOSPHERE & ARTWORK    */}
-      {/* =================================================================== */}
-      <PlacesPeriodAtmosphere
-        isTimeMode={isTimeMode}
-        playYear={playYear}
-        surface={surface}
-        onOpenDoc={onOpenDoc}
-        onSelectPerson={onSelectPerson}
-      />
-
-      {/* =================================================================== */}
-      {/* TRACK 2: 60FPS PORTRAIT MEDALLIONS, MULTI-WAYPOINT WAKES & BIO CARDS */}
-      {/* =================================================================== */}
-      {isTimeMode && (
-        <PlacesTimelapseOverlay
+        <PlacesHistoricalCartography
           map={mapRef.current}
           projTick={mapProjTick}
-          surface={surface}
-          zoomLevel={zoomLevel}
+          isTimeMode={isTimeMode}
+          enabled={showHistoricalCartography}
           playYear={playYear}
-          clarityLens={clarityLens}
-          tracks={portraitTracks}
-          hubs={overlayHubs}
-          selectedHubId={selectedHubId}
-          onSelectHub={(hubId) => setSelectedHubId(hubId)}
+          zoomLevel={zoomLevel}
+          surface={surface}
+          populatedHubCoords={populatedHubCoordsAtYear}
           onSelectPerson={onSelectPerson}
         />
-      )}
 
-      {/* =================================================================== */}
-      {/* TRACK 3: CINEMA TIMELINE HUD, SPARKLINE SCRUBBER & LIVE CHRONICLE   */}
-      {/* =================================================================== */}
-      <PlacesTimelapsePlayer
-        surface={surface}
-        isTimeMode={isTimeMode}
-        isPlaying={isPlaying}
-        playYear={playYear}
-        playSpeed={playSpeed}
-        autoSlowCrossings={autoSlowCrossings}
-        followCamera={followCamera}
-        showHistoricalCartography={showHistoricalCartography}
-        clarityLens={clarityLens}
-        milestoneHeadline={timeHudStats.milestoneHeadline}
-        aliveCount={timeHudStats.aliveCount}
-        bornCount={timeHudStats.bornCount}
-        travelCount={timeHudStats.travelCount}
-        diedCount={timeHudStats.diedCount}
-        waveSeries={waveHistogram}
-        feedEvents={timeHudStats.feedEvents}
-        onStartTimeLapse={startTimeLapse}
-        onExitTimeLapse={exitTimeLapse}
-        onTogglePlay={handleTogglePlay}
-        onRestart={handleRestart}
-        onChangeYear={(nextYr) => {
-          playYearRef.current = nextYr
-          setPlayYear(nextYr)
-          if (followCamera && !isPlayingRef.current) {
-            flyToLivingEnvelope(nextYr, 1.25)
-          }
-        }}
-        onStepYears={handleStepYears}
-        onChangeSpeed={(spd) => setPlaySpeed(spd)}
-        onToggleAutoSlow={() => setAutoSlowCrossings((v) => !v)}
-        onToggleFollowCamera={() => setFollowCamera((v) => !v)}
-        onToggleHistoricalCartography={() => setShowHistoricalCartography((v) => !v)}
-        onChangeClarityLens={setClarityLens}
-        onSelectPerson={onSelectPerson}
-      />
+        <PlacesPeriodAtmosphere
+          isTimeMode={isTimeMode}
+          playYear={playYear}
+          surface={surface}
+          hideFloatingCartouche
+          onOpenDoc={onOpenDoc}
+          onSelectPerson={onSelectPerson}
+        />
 
-      {/* Bottom-Center Dynamic Cartographic Attribution */}
-      <div className="utv-map-credit">{activePeriodCredit}</div>
+        {isTimeMode && (
+          <PlacesTimelapseOverlay
+            map={mapRef.current}
+            projTick={mapProjTick}
+            surface={surface}
+            zoomLevel={zoomLevel}
+            playYear={playYear}
+            clarityLens={clarityLens}
+            tracks={portraitTracks}
+            hubs={overlayHubs}
+            selectedHubId={selectedHubId}
+            hideFloatingInset
+            onSelectHub={(hubId) => setSelectedHubId(hubId)}
+            onSelectPerson={onSelectPerson}
+          />
+        )}
 
-      {/* Bottom-Right Floating Map Controls (All years ▾ | − 50% + | ⛶) */}
-      <div className="tb-float-br" onClick={(e) => e.stopPropagation()}>
-        <div style={{ position: 'relative' }}>
+        <div className="utv-map-credit">{activePeriodCredit}</div>
+
+        {sidebarCollapsed && (
           <button
             type="button"
-            className="tb-pill"
-            onClick={() => setEraMenuOpen((o) => !o)}
+            className="utv-places-reopen-btn"
+            onClick={() => setSidebarCollapsed(false)}
+            title="Expand consolidated Places & Time-Lapse sidebar"
           >
-            <span>📅 {eraLabels[eraFilter]}</span>
-            <span className="tb-caret">▾</span>
+            ⟨ Places &amp; Time-Lapse
           </button>
-          {eraMenuOpen && (
-            <div className="tb-popover tb-up-popover">
-              {(['all', 'pre1700', '1700_1850', 'post1850'] as const).map((k) => (
-                <button
-                  key={k}
-                  type="button"
-                  className={`tb-pop-item ${eraFilter === k ? 'is-active' : ''}`}
-                  onClick={() => {
-                    setEraFilter(k)
-                    setEraMenuOpen(false)
-                  }}
-                >
-                  {eraLabels[k]}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-
-        <div className="tb-pill tb-zoom-pill">
-          <button
-            type="button"
-            onClick={() => {
-              setFollowCamera(false)
-              mapRef.current?.zoomOut(0.6)
-            }}
-            aria-label="Zoom out"
-          >
-            −
-          </button>
-          <span>{zoomPct}%</span>
-          <button
-            type="button"
-            onClick={() => {
-              setFollowCamera(false)
-              mapRef.current?.zoomIn(0.6)
-            }}
-            aria-label="Zoom in"
-          >
-            +
-          </button>
-        </div>
-
-        <button
-          type="button"
-          className="tb-pill tb-icon-pill"
-          onClick={fitAll}
-          title="Show full transatlantic view"
-          aria-label="Reset map view"
-        >
-          ⛶
-        </button>
+        )}
       </div>
 
-      {/* Right-Side Place Hub Drawer When Clicking Any Bubble */}
-      {selectedHub && (
-        <aside className={`utv-place-drawer is-${surface}`}>
-          <div className="utv-place-photo">
-            <img src={selectedHub.imageUrl} alt={selectedHub.label} />
-            {isAiGeneratedVisual(selectedHub.imageUrl) && (
-              <span className="utv-ai-micro-tag">AI-generated illustration</span>
-            )}
-            <button
-              type="button"
-              className="utv-place-close"
-              onClick={() => setSelectedHubId(null)}
-              aria-label="Close place card"
-            >
-              ✕
-            </button>
-          </div>
-          <div className="utv-place-body">
-            <div className="utv-section-kicker">{selectedHub.regionSub}</div>
-            <h3 className="utv-place-title">{selectedHub.label}</h3>
-            <p className="utv-place-desc">{selectedHub.summary}</p>
+      {/* =================================================================== */}
+      {/* RIGHT COLUMN: ONE CONSOLIDATED NON-OVERLAPPING PLACES SIDEBAR       */}
+      {/* =================================================================== */}
+      {!sidebarCollapsed && (
+        <aside
+          className={`utv-places-sidebar is-${surface}`}
+          aria-label="Places Atlas & Time-Lapse Controls"
+        >
+          {/* Unified Top Camera & Panel Header (clears global top-right Search ⌘K pill) */}
+          <div className="utv-psb-topbar">
+            <div className="utv-psb-heading">
+              <span className="utv-psb-kicker">
+                {isTimeMode ? 'Living Time-Lapse' : `${hubsWithCounts.length} Family Hubs`}
+              </span>
+            </div>
 
-            {isTimeMode && activeHubResidentsAtYear.length > 0 && (
+            <div className="utv-psb-cam-controls">
+              <div className="utv-psb-zoom-seg" role="group" aria-label="Map zoom">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFollowCamera(false)
+                    mapRef.current?.zoomOut(0.6)
+                  }}
+                  aria-label="Zoom out"
+                  title="Zoom out"
+                >
+                  −
+                </button>
+                <span>{zoomPct}%</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFollowCamera(false)
+                    mapRef.current?.zoomIn(0.6)
+                  }}
+                  aria-label="Zoom in"
+                  title="Zoom in"
+                >
+                  +
+                </button>
+              </div>
+
+              <button
+                type="button"
+                className="utv-psb-icon-btn"
+                onClick={fitAll}
+                title="Show full transatlantic view"
+                aria-label="Reset map view"
+              >
+                ⛶
+              </button>
+
+              <button
+                type="button"
+                className="utv-psb-icon-btn"
+                onClick={() => setSidebarCollapsed(true)}
+                title="Collapse sidebar for full-bleed map"
+                aria-label="Collapse sidebar"
+              >
+                ⟩
+              </button>
+            </div>
+          </div>
+
+          {/* Sticky Time-Lapse Control Deck + All-Years Era Filter */}
+          <div className="utv-psb-controls-block">
+            <PlacesTimelapsePlayer
+              surface={surface}
+              variant="sidebar"
+              isTimeMode={isTimeMode}
+              isPlaying={isPlaying}
+              playYear={playYear}
+              playSpeed={playSpeed}
+              autoSlowCrossings={autoSlowCrossings}
+              followCamera={followCamera}
+              showHistoricalCartography={showHistoricalCartography}
+              clarityLens={clarityLens}
+              milestoneHeadline={timeHudStats.milestoneHeadline}
+              aliveCount={timeHudStats.aliveCount}
+              bornCount={timeHudStats.bornCount}
+              travelCount={timeHudStats.travelCount}
+              diedCount={timeHudStats.diedCount}
+              waveSeries={waveHistogram}
+              feedEvents={timeHudStats.feedEvents}
+              onStartTimeLapse={startTimeLapse}
+              onExitTimeLapse={exitTimeLapse}
+              onTogglePlay={handleTogglePlay}
+              onRestart={handleRestart}
+              onChangeYear={(nextYr) => {
+                playYearRef.current = nextYr
+                setPlayYear(nextYr)
+                if (followCamera && !isPlayingRef.current) {
+                  flyToLivingEnvelope(nextYr, 1.25)
+                }
+              }}
+              onStepYears={handleStepYears}
+              onChangeSpeed={(spd) => setPlaySpeed(spd)}
+              onToggleAutoSlow={() => setAutoSlowCrossings((v) => !v)}
+              onToggleFollowCamera={() => setFollowCamera((v) => !v)}
+              onToggleHistoricalCartography={() => setShowHistoricalCartography((v) => !v)}
+              onChangeClarityLens={setClarityLens}
+              onSelectPerson={onSelectPerson}
+            />
+
+            {!isTimeMode && (
+              <div className="utv-psb-era-filter" role="group" aria-label="Filter places by era">
+                {(['all', 'pre1700', '1700_1850', 'post1850'] as const).map((k) => (
+                  <button
+                    key={k}
+                    type="button"
+                    className={`utv-psb-era-tab ${eraFilter === k ? 'is-active' : ''}`}
+                    onClick={() => setEraFilter(k)}
+                  >
+                    {eraLabels[k]}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Scrollable Unified Sidebar Content */}
+          <div className="utv-psb-scroll">
+            {isTimeMode && (
               <>
-                <div className="utv-section-kicker" style={{ marginTop: 14, color: '#8E5B3A', opacity: 1 }}>
-                  Active Here in {Math.round(playYear)} ({activeHubResidentsAtYear.length}) · Click for Story
+                <PlacesEraSidebarCard
+                  playYear={playYear}
+                  surface={surface}
+                  milestoneHeadline={timeHudStats.milestoneHeadline}
+                  onOpenDoc={onOpenDoc}
+                  onSelectPerson={onSelectPerson}
+                />
+
+                {offTheaterEntries.length > 0 && (
+                  <section className="utv-psb-pacific-card">
+                    <div className="utv-psb-pacific-kicker">
+                      <span>⚓ {offTheaterEntries[0].theaterTag}</span>
+                      <span>{Math.round(playYear)}</span>
+                    </div>
+                    <div className="utv-psb-pacific-list">
+                      {offTheaterEntries.slice(0, 4).map((oe) => (
+                        <button
+                          key={oe.track.person.id}
+                          type="button"
+                          className="utv-psb-pacific-row"
+                          onClick={() => onSelectPerson(oe.track.person.id)}
+                        >
+                          <img
+                            src={oe.track.portraitUrl}
+                            alt=""
+                            style={{ borderColor: oe.track.color }}
+                          />
+                          <div style={{ minWidth: 0, flex: 1 }}>
+                            <div className="utv-psb-pacific-name">
+                              {oe.track.person.name}
+                            </div>
+                            <div className="utv-psb-pacific-act">
+                              {oe.activityText}
+                            </div>
+                          </div>
+                          <span style={{ opacity: 0.55, fontSize: 12 }}>→</span>
+                        </button>
+                      ))}
+                    </div>
+                  </section>
+                )}
+              </>
+            )}
+
+            {selectedHub ? (
+              <section className="utv-psb-hub-inspector">
+                <button
+                  type="button"
+                  className="utv-psb-back-btn"
+                  onClick={() => setSelectedHubId(null)}
+                >
+                  ← {isTimeMode ? 'Back to Live Family Chronicle' : `All ${hubsWithCounts.length} Family Places`}
+                </button>
+
+                <div className="utv-psb-hub-photo">
+                  <img src={selectedHub.imageUrl} alt={selectedHub.label} />
+                  {isAiGeneratedVisual(selectedHub.imageUrl) && (
+                    <span className="utv-ai-micro-tag">AI-generated illustration</span>
+                  )}
+                </div>
+
+                <div className="utv-section-kicker" style={{ marginTop: 10 }}>
+                  {selectedHub.regionSub}
+                </div>
+                <h3 className="utv-place-title" style={{ fontSize: 20 }}>
+                  {selectedHub.label}
+                </h3>
+                <p className="utv-place-desc">{selectedHub.summary}</p>
+
+                {isTimeMode && activeHubResidentsAtYear.length > 0 && (
+                  <>
+                    <div
+                      className="utv-section-kicker"
+                      style={{ marginTop: 14, color: '#8E5B3A', opacity: 1 }}
+                    >
+                      Active Here in {Math.round(playYear)} ({activeHubResidentsAtYear.length}) · Click for Story
+                    </div>
+                    <div className="utv-rel-list">
+                      {activeHubResidentsAtYear.map(({ person: p, age, state }) => {
+                        const sn = getPersonSurname(p)
+                        const col = getSurnameHex(sn)
+                        const stateBadge =
+                          state === 'born'
+                            ? '✦ Newborn'
+                            : state === 'traveling'
+                              ? '⛵ Moving'
+                              : state === 'died'
+                                ? '✝ Passing'
+                                : `Age ${age}`
+                        return (
+                          <button
+                            key={`yr-${p.id}`}
+                            type="button"
+                            className="utv-rel-card"
+                            onClick={() => onSelectPerson(p.id)}
+                          >
+                            <img
+                              src={resolveAvatarUrl(p, liveAvatarByPersonId)}
+                              alt=""
+                              className="utv-rel-avatar"
+                              style={{ borderColor: col }}
+                              loading="lazy"
+                            />
+                            <div style={{ flex: 1, minWidth: 0 }}>
+                              <div className="utv-rel-name">{p.name}</div>
+                              <div className="utv-rel-meta">
+                                <span className="tb-branch-dot" style={{ background: col }} />
+                                <span style={{ fontWeight: 700 }}>{stateBadge}</span>
+                                <span>· {p.years}</span>
+                              </div>
+                            </div>
+                            <span className="utv-rel-arrow">→</span>
+                          </button>
+                        )
+                      })}
+                    </div>
+                  </>
+                )}
+
+                <div className="utv-section-kicker" style={{ marginTop: 14 }}>
+                  All Generations Documented Here ({selectedHub.people.length}) · Click for Story
                 </div>
                 <div className="utv-rel-list">
-                  {activeHubResidentsAtYear.map(({ person: p, age, state }) => {
+                  {selectedHub.people.slice(0, 40).map((p) => {
                     const sn = getPersonSurname(p)
                     const col = getSurnameHex(sn)
-                    const stateBadge =
-                      state === 'born'
-                        ? '✦ Newborn'
-                        : state === 'traveling'
-                          ? '⛵ Moving'
-                          : state === 'died'
-                            ? '✝ Passing'
-                            : `Age ${age}`
                     return (
                       <button
-                        key={`yr-${p.id}`}
+                        key={p.id}
                         type="button"
                         className="utv-rel-card"
                         onClick={() => onSelectPerson(p.id)}
@@ -2923,8 +2759,7 @@ export function WarmPlacesAtlasView({
                           <div className="utv-rel-name">{p.name}</div>
                           <div className="utv-rel-meta">
                             <span className="tb-branch-dot" style={{ background: col }} />
-                            <span style={{ fontWeight: 700 }}>{stateBadge}</span>
-                            <span>· {p.years}</span>
+                            <span>{p.years} · {p.places}</span>
                           </div>
                         </div>
                         <span className="utv-rel-arrow">→</span>
@@ -2932,72 +2767,117 @@ export function WarmPlacesAtlasView({
                     )
                   })}
                 </div>
-              </>
-            )}
 
-            <div className="utv-section-kicker" style={{ marginTop: 14 }}>
-              All Generations Documented Here ({selectedHub.people.length}) · Click for Story
-            </div>
-            <div className="utv-rel-list">
-              {selectedHub.people.slice(0, 40).map((p) => {
-                const sn = getPersonSurname(p)
-                const col = getSurnameHex(sn)
-                return (
-                  <button
-                    key={p.id}
-                    type="button"
-                    className="utv-rel-card"
-                    onClick={() => onSelectPerson(p.id)}
-                  >
-                    <img
-                      src={resolveAvatarUrl(p)}
-                      alt=""
-                      className="utv-rel-avatar"
-                      style={{ borderColor: col }}
-                      loading="lazy"
-                    />
-                    <div style={{ flex: 1, minWidth: 0 }}>
-                      <div className="utv-rel-name">{p.name}</div>
-                      <div className="utv-rel-meta">
-                        <span className="tb-branch-dot" style={{ background: col }} />
-                        <span>{p.years} · {p.places}</span>
-                      </div>
+                {selectedHub.docs.length > 0 && (
+                  <>
+                    <div className="utv-section-kicker" style={{ marginTop: 16 }}>
+                      Regional Photographs, Records &amp; Plates ({selectedHub.docs.length})
                     </div>
-                    <span className="utv-rel-arrow">→</span>
-                  </button>
-                )
-              })}
-            </div>
-
-            {selectedHub.docs.length > 0 && (
+                    <div className="utv-place-doc-grid">
+                      {selectedHub.docs
+                        .slice()
+                        .sort(
+                          (a, b) =>
+                            Number(a.imageUrl?.endsWith('.svg')) -
+                            Number(b.imageUrl?.endsWith('.svg'))
+                        )
+                        .slice(0, 12)
+                        .map((d) => (
+                          <button
+                            key={d.id}
+                            type="button"
+                            className="utv-place-doc-tile"
+                            onClick={() => onOpenDoc(d.id)}
+                          >
+                            {d.imageUrl && (
+                              <img src={d.imageUrl} alt={d.title} loading="lazy" />
+                            )}
+                            <div className="utv-place-doc-meta">
+                              <span className="utv-place-doc-yr">{d.year}</span>
+                              <span className="utv-place-doc-ttl">{d.title}</span>
+                              {isAiGeneratedVisual(d.imageUrl, d.id, d.repository) && (
+                                <span className="utv-ai-fineprint">AI-generated</span>
+                              )}
+                            </div>
+                          </button>
+                        ))}
+                    </div>
+                  </>
+                )}
+              </section>
+            ) : isTimeMode ? (
               <>
-                <div className="utv-section-kicker" style={{ marginTop: 16 }}>
-                  Regional Photographs, Records &amp; Plates ({selectedHub.docs.length})
-                </div>
-                <div className="utv-place-doc-grid">
-                  {selectedHub.docs
-                    .slice()
-                    .sort((a, b) => Number(a.imageUrl?.endsWith('.svg')) - Number(b.imageUrl?.endsWith('.svg')))
-                    .slice(0, 12)
-                    .map((d) => (
+                <PlacesLiveChronicleList
+                  surface={surface}
+                  playYear={playYear}
+                  feedEvents={timeHudStats.feedEvents}
+                  maxItems={8}
+                  onSelectPerson={onSelectPerson}
+                />
+
+                <section className="utv-psb-directory" style={{ marginTop: 14 }}>
+                  <div className="utv-section-kicker" style={{ marginBottom: 8 }}>
+                    Jump to Any Family Hub ({hubsWithCounts.length})
+                  </div>
+                  <div className="utv-psb-hub-list">
+                    {sortedFilteredHubs.map((hub) => (
                       <button
-                        key={d.id}
+                        key={hub.id}
                         type="button"
-                        className="utv-place-doc-tile"
-                        onClick={() => onOpenDoc(d.id)}
+                        className="utv-psb-hub-row"
+                        onClick={() => selectAndFlyToHub(hub)}
                       >
-                        {d.imageUrl && <img src={d.imageUrl} alt={d.title} loading="lazy" />}
-                        <div className="utv-place-doc-meta">
-                          <span className="utv-place-doc-yr">{d.year}</span>
-                          <span className="utv-place-doc-ttl">{d.title}</span>
-                          {isAiGeneratedVisual(d.imageUrl, d.id, d.repository) && (
-                            <span className="utv-ai-fineprint">AI-generated</span>
-                          )}
+                        <img
+                          src={hub.imageUrl}
+                          alt=""
+                          className="utv-psb-hub-thumb"
+                          loading="lazy"
+                        />
+                        <div className="utv-psb-hub-copy">
+                          <span className="utv-psb-hub-name">{hub.label}</span>
+                          <span className="utv-psb-hub-sub">{hub.regionSub}</span>
                         </div>
+                        <span className="utv-psb-hub-count">{hub.people.length}</span>
                       </button>
                     ))}
-                </div>
+                  </div>
+                </section>
               </>
+            ) : (
+              <section className="utv-psb-directory">
+                <input
+                  type="search"
+                  className="utv-psb-search"
+                  placeholder={`Filter ${hubsWithCounts.length} family places or counties…`}
+                  value={hubQuery}
+                  onChange={(e) => setHubQuery(e.target.value)}
+                />
+
+                <div className="utv-psb-hub-list">
+                  {sortedFilteredHubs.map((hub) => (
+                    <button
+                      key={hub.id}
+                      type="button"
+                      className="utv-psb-hub-row"
+                      onClick={() => selectAndFlyToHub(hub)}
+                    >
+                      <img
+                        src={hub.imageUrl}
+                        alt=""
+                        className="utv-psb-hub-thumb"
+                        loading="lazy"
+                      />
+                      <div className="utv-psb-hub-copy">
+                        <span className="utv-psb-hub-name">{hub.label}</span>
+                        <span className="utv-psb-hub-sub">{hub.regionSub}</span>
+                      </div>
+                      <span className="utv-psb-hub-count">
+                        {hub.totalRecords.toLocaleString()}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </section>
             )}
           </div>
         </aside>

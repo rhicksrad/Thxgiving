@@ -12,6 +12,7 @@ export interface WaveSeriesPoint {
 
 export interface PlacesTimelapsePlayerProps {
   surface: 'paper' | 'dark'
+  variant?: 'sidebar' | 'floating'
   isTimeMode: boolean
   isPlaying: boolean
   playYear: number
@@ -53,7 +54,7 @@ const ERA_BOOKMARKS: readonly { year: number; label: string }[] = [
   { year: 1620, label: '1620 Mayflower' },
   { year: 1675, label: '1675 Rehoboth' },
   { year: 1776, label: '1776 Rev. War' },
-  { year: 1795, label: '1795 Donegal→WV' },
+  { year: 1795, label: '1795 Donegal' },
   { year: 1849, label: '1849 Cavan & Mo.' },
   { year: 1863, label: '1863 Union' },
   { year: 1944, label: '1944 WWII' },
@@ -66,21 +67,25 @@ const CENTURY_TICKS: readonly number[] = [1600, 1700, 1800, 1900, 2000]
 const CLARITY_LENS_OPTIONS: readonly {
   id: TimelapseClarityLens
   label: string
+  shortLabel: string
   hint: string
 }[] = [
   {
     id: 'smart',
     label: '✦ Smart Clusters',
+    shortLabel: '✦ Smart',
     hint: 'Group co-travelers into expedition convoys and merge nearby settlements with zero overlapping labels',
   },
   {
     id: 'movers',
     label: '⛵ Movers & Wars',
+    shortLabel: '⛵ Movers',
     hint: 'Spotlight active Atlantic voyages, frontier migrations, and wartime deployments while quieting settled towns',
   },
   {
     id: 'photos',
     label: '📸 Real Photos',
+    shortLabel: '📸 Photos',
     hint: 'Prioritize relatives with verified historical & modern photographs',
   },
 ]
@@ -110,8 +115,113 @@ function getInitials(name: string): string {
   return `${parts[0][0] ?? ''}${parts[parts.length - 1][0] ?? ''}`.toUpperCase()
 }
 
+export function PlacesLiveChronicleList({
+  surface,
+  playYear,
+  feedEvents,
+  maxItems = 8,
+  onSelectPerson,
+}: {
+  surface: 'paper' | 'dark'
+  playYear: number
+  feedEvents: FeedEventItem[]
+  maxItems?: number
+  onSelectPerson: (personId: string) => void
+}) {
+  const [brokenPortraits, setBrokenPortraits] = useState<Record<string, boolean>>({})
+  const displayYearInt = Math.round(clampYear(playYear))
+  const visibleFeed = useMemo(
+    () => feedEvents.slice(0, maxItems),
+    [feedEvents, maxItems]
+  )
+
+  return (
+    <section className={`ptp-sb-feed is-${surface}`} aria-label="Live Family Chronicle">
+      <div className="ptp-sb-feed-head">
+        <span className="ptp-feed-live-dot" aria-hidden="true" />
+        <span className="ptp-sb-feed-kicker">Live Family Chronicle</span>
+        <span className="ptp-sb-feed-yr">{displayYearInt}</span>
+      </div>
+
+      {visibleFeed.length === 0 ? (
+        <div className="ptp-sb-feed-empty">
+          Quiet homestead years around <strong>{displayYearInt}</strong> — generations tending
+          farms, workshops, and parish life.
+        </div>
+      ) : (
+        <div className="ptp-sb-feed-list">
+          {visibleFeed.map((ev) => {
+            const badge = EVENT_BADGE_META[ev.kind]
+            const showImg = Boolean(ev.portraitUrl) && !brokenPortraits[ev.id]
+            const descriptionLine =
+              ev.headline && ev.subline
+                ? `${ev.headline} · ${ev.subline}`
+                : ev.headline || ev.subline
+
+            return (
+              <button
+                key={ev.id}
+                type="button"
+                className="ptp-sb-feed-row"
+                onClick={() => onSelectPerson(ev.personId)}
+                title={`${ev.personName} (${ev.year}) — ${descriptionLine}${
+                  ev.isAiArt ? ' · Illustrated portrait' : ''
+                }`}
+              >
+                <span
+                  className="ptp-feed-avatar"
+                  style={{ borderColor: ev.color || '#8E5B3A' }}
+                >
+                  {showImg ? (
+                    <img
+                      src={ev.portraitUrl}
+                      alt=""
+                      loading="lazy"
+                      onError={() =>
+                        setBrokenPortraits((prev) => ({ ...prev, [ev.id]: true }))
+                      }
+                    />
+                  ) : (
+                    <span
+                      className="ptp-feed-initials"
+                      style={{ background: ev.color || '#8E5B3A' }}
+                    >
+                      {getInitials(ev.personName)}
+                    </span>
+                  )}
+                </span>
+
+                <span className="ptp-feed-main">
+                  <span className="ptp-feed-top">
+                    <span className={`ptp-event-badge ${badge.className}`}>
+                      {badge.icon} {badge.label}
+                    </span>
+                    <span className="ptp-feed-yr">{ev.year}</span>
+                    {ev.isAiArt && (
+                      <span
+                        className="ptp-ai-micro"
+                        title="Period-accurate archival portrait illustration"
+                      >
+                        AI
+                      </span>
+                    )}
+                  </span>
+
+                  <span className="ptp-feed-name">{ev.personName}</span>
+                  <span className="ptp-feed-desc">{descriptionLine}</span>
+                </span>
+              </button>
+            )
+          })}
+        </div>
+      )}
+    </section>
+  )
+}
+
 export function PlacesTimelapsePlayer({
   surface,
+  variant = 'sidebar',
   isTimeMode,
   isPlaying,
   playYear,
@@ -120,13 +230,11 @@ export function PlacesTimelapsePlayer({
   followCamera,
   showHistoricalCartography = true,
   clarityLens,
-  milestoneHeadline,
   aliveCount,
   bornCount,
   travelCount,
   diedCount,
   waveSeries,
-  feedEvents,
   onStartTimeLapse,
   onExitTimeLapse,
   onTogglePlay,
@@ -138,19 +246,11 @@ export function PlacesTimelapsePlayer({
   onToggleFollowCamera,
   onToggleHistoricalCartography,
   onChangeClarityLens,
-  onSelectPerson,
 }: PlacesTimelapsePlayerProps) {
   const trackRef = useRef<HTMLDivElement | null>(null)
   const isDraggingRef = useRef(false)
   const [hoverYear, setHoverYear] = useState<number | null>(null)
   const [isScrubbing, setIsScrubbing] = useState(false)
-  const [brokenPortraits, setBrokenPortraits] = useState<Record<string, boolean>>({})
-  const [feedCollapsed, setFeedCollapsed] = useState<boolean>(() => {
-    if (typeof window !== 'undefined') {
-      return window.innerWidth <= 860
-    }
-    return false
-  })
 
   // Keyboard shortcuts when time-lapse is active
   useEffect(() => {
@@ -170,7 +270,6 @@ export function PlacesTimelapsePlayer({
         ) {
           return
         }
-        // Let focused buttons handle Space natively without double-triggering play/pause
         if ((e.code === 'Space' || e.key === ' ') && tag === 'BUTTON') {
           return
         }
@@ -192,10 +291,10 @@ export function PlacesTimelapsePlayer({
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [isTimeMode, onTogglePlay, onStepYears])
 
-  // Build normalized SVG paths for the 38px-tall population & migration wave sparkline
+  // Build normalized SVG paths for the 40px-tall population & migration wave sparkline
   const sparklineGeometry = useMemo(() => {
     const W = YEAR_SPAN
-    const H = 38
+    const H = 40
     const TOP_PAD = 3.5
     const USABLE_H = H - TOP_PAD - 1.5
 
@@ -232,7 +331,6 @@ export function PlacesTimelapsePlayer({
     const toAliveY = (val: number) =>
       H - 1 - (Math.max(0, val) / maxAlive) * USABLE_H
 
-    // Scale migration spikes up to 84% of chart height so oceanic & frontier waves pop crisply
     const movingDenominator = Math.max(4, maxMoving)
     const toMovingY = (val: number) =>
       H - 1 - (Math.max(0, val) / movingDenominator) * (USABLE_H * 0.84)
@@ -267,7 +365,6 @@ export function PlacesTimelapsePlayer({
     const rect = el.getBoundingClientRect()
     if (rect.width <= 0) return MIN_YEAR
     const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width))
-    // Quarter-year precision for ultra-smooth 60fps portrait glide during scrubbing
     const rawYear = MIN_YEAR + ratio * YEAR_SPAN
     return clampYear(Math.round(rawYear * 4) / 4)
   }, [])
@@ -342,46 +439,46 @@ export function PlacesTimelapsePlayer({
     return best
   }, [hoverYear, sparklineGeometry.pts])
 
-  const visibleFeed = useMemo(() => feedEvents.slice(0, 5), [feedEvents])
   const displayYearInt = Math.round(clampedYear)
 
   return (
     <>
-      <style>{PTP_PLAYER_CSS}</style>
+      <style>{PTP_SIDEBAR_CSS}</style>
 
-      {/* ================================================================= */}
-      {/* TOP-CENTER NYT CINEMA CONTROLLER DOCK (COLLAPSED OR EXPANDED)     */}
-      {/* ================================================================= */}
       <div
-        className={`ptp-dock-wrap is-${surface} ${isTimeMode ? 'is-expanded' : 'is-collapsed'}`}
-        onClick={(e) => e.stopPropagation()}
-        onDoubleClick={(e) => e.stopPropagation()}
+        className={`ptp-sb-deck is-${surface} is-${variant}`}
+        role="region"
+        aria-label="Living Portrait Time-Lapse Controls"
       >
         {!isTimeMode ? (
-          <div className="ptp-collapsed-stack">
-            <button
-              type="button"
-              className="ptp-launch-pill"
-              onClick={onStartTimeLapse}
-              aria-label="Play Living Portrait Time-Lapse from 1555 to 2026"
-            >
-              <span className="ptp-mini-stack" aria-hidden="true">
-                <span className="ptp-mini-ring is-r1">✦</span>
-                <span className="ptp-mini-ring is-r2">⛵</span>
-                <span className="ptp-mini-ring is-play">▶</span>
+          <button
+            type="button"
+            className="ptp-sb-launch-btn"
+            onClick={onStartTimeLapse}
+            aria-label="Play Living Portrait Time-Lapse from 1555 to 2026"
+          >
+            <span className="ptp-mini-stack" aria-hidden="true">
+              <span className="ptp-mini-ring is-r1">✦</span>
+              <span className="ptp-mini-ring is-r2">⛵</span>
+              <span className="ptp-mini-ring is-play">▶</span>
+            </span>
+            <span className="ptp-sb-launch-copy">
+              <span className="ptp-sb-launch-title">Play Living Portrait Time-Lapse</span>
+              <span className="ptp-sb-launch-sub">
+                1555 → 2026 · Cross-fading borders, wars, towns &amp; portraits
               </span>
-              <span className="ptp-launch-label">Play Living Portrait Time-Lapse</span>
-              <span className="ptp-launch-years">1555 → 2026</span>
-            </button>
-          </div>
+            </span>
+          </button>
         ) : (
-          <div className="ptp-hud-card" role="region" aria-label="Living Portrait Time-Lapse Controls">
-            {/* ROW 1: Precision Transport, Big Newsreader Year, Milestone, Speed & Mode Toggles */}
-            <div className="ptp-row-1">
+          <div className="ptp-sb-active">
+            {/* Row A: Big Newsreader Year, Transport Cluster & Exit */}
+            <div className="ptp-sb-top-row">
+              <span className="ptp-big-year">{displayYearInt}</span>
+
               <div className="ptp-transport-cluster">
                 <button
                   type="button"
-                  className="ptp-tbtn is-restart"
+                  className="ptp-tbtn"
                   onClick={onRestart}
                   title="Restart from 1555"
                   aria-label="Restart time-lapse from 1555"
@@ -390,7 +487,7 @@ export function PlacesTimelapsePlayer({
                 </button>
                 <button
                   type="button"
-                  className="ptp-tbtn is-step"
+                  className="ptp-tbtn"
                   onClick={() => onStepYears(-10)}
                   title="Back 10 years (Shift + ←)"
                   aria-label="Step back 10 years"
@@ -399,7 +496,7 @@ export function PlacesTimelapsePlayer({
                 </button>
                 <button
                   type="button"
-                  className="ptp-tbtn is-step"
+                  className="ptp-tbtn"
                   onClick={() => onStepYears(-1)}
                   title="Back 1 year (←)"
                   aria-label="Step back 1 year"
@@ -417,7 +514,7 @@ export function PlacesTimelapsePlayer({
                 </button>
                 <button
                   type="button"
-                  className="ptp-tbtn is-step"
+                  className="ptp-tbtn"
                   onClick={() => onStepYears(1)}
                   title="Forward 1 year (→)"
                   aria-label="Step forward 1 year"
@@ -426,7 +523,7 @@ export function PlacesTimelapsePlayer({
                 </button>
                 <button
                   type="button"
-                  className="ptp-tbtn is-step"
+                  className="ptp-tbtn"
                   onClick={() => onStepYears(10)}
                   title="Forward 10 years (Shift + →)"
                   aria-label="Step forward 10 years"
@@ -435,72 +532,17 @@ export function PlacesTimelapsePlayer({
                 </button>
               </div>
 
-              <div className="ptp-year-banner">
-                <span className="ptp-big-year">{displayYearInt}</span>
-                <span className="ptp-milestone-text" title={milestoneHeadline}>
-                  {milestoneHeadline}
-                </span>
-              </div>
-
-              <div className="ptp-modes-cluster">
-                <div className="ptp-speed-seg" role="group" aria-label="Playback speed">
-                  {SPEED_OPTIONS.map((spd) => (
-                    <button
-                      key={spd}
-                      type="button"
-                      className={`ptp-speed-opt ${playSpeed === spd ? 'is-active' : ''}`}
-                      onClick={() => onChangeSpeed(spd)}
-                      title={
-                        spd === 1
-                          ? '1× Cinematic pace (recommended)'
-                          : `${spd}× playback speed`
-                      }
-                      aria-pressed={playSpeed === spd}
-                    >
-                      {spd}×
-                    </button>
-                  ))}
-                </div>
-
-                <button
-                  type="button"
-                  className={`ptp-toggle-pill ${followCamera ? 'is-copper' : ''}`}
-                  onClick={onToggleFollowCamera}
-                  aria-pressed={followCamera}
-                  title="Automatically and gently expand & contract map zoom around all living ancestors"
-                >
-                  <span aria-hidden="true">🎥</span>
-                  <span>Auto-Zoom</span>
-                </button>
-
-                <button
-                  type="button"
-                  className={`ptp-toggle-pill ${autoSlowCrossings ? 'is-amber' : ''}`}
-                  onClick={onToggleAutoSlow}
-                  aria-pressed={autoSlowCrossings}
-                  title="Automatically slow pace during peak Atlantic voyages and Civil War / WWII deployments"
-                >
-                  <span aria-hidden="true">⏳</span>
-                  <span>Auto-Slow</span>
-                </button>
-
-                <button
-                  type="button"
-                  className="ptp-exit-btn"
-                  onClick={onExitTimeLapse}
-                  title="Exit time-lapse and show all-years gazetteer"
-                >
-                  All years ✕
-                </button>
-              </div>
+              <button
+                type="button"
+                className="ptp-exit-btn"
+                onClick={onExitTimeLapse}
+                title="Exit time-lapse and return to All-Years Gazetteer"
+              >
+                All years ✕
+              </button>
             </div>
 
-            {/* Mobile-only headline strip so phone screens still read the active milestone */}
-            <div className="ptp-mobile-headline" title={milestoneHeadline}>
-              {milestoneHeadline}
-            </div>
-
-            {/* ROW 2: Interactive 38px SVG Population & Migration Wave Sparkline Scrubber */}
+            {/* Row B: Interactive 40px SVG Population & Migration Wave Sparkline Scrubber */}
             <div
               ref={trackRef}
               className={`ptp-spark-scrubber ${isScrubbing ? 'is-scrubbing' : ''}`}
@@ -545,7 +587,6 @@ export function PlacesTimelapsePlayer({
                   </clipPath>
                 </defs>
 
-                {/* Century vertical guide hairlines */}
                 {CENTURY_TICKS.map((yr) => {
                   const x = (((yr - MIN_YEAR) / YEAR_SPAN) * sparklineGeometry.W).toFixed(2)
                   return (
@@ -560,7 +601,6 @@ export function PlacesTimelapsePlayer({
                   )
                 })}
 
-                {/* Base full-span alive population area & stroke */}
                 <path
                   d={sparklineGeometry.aliveArea}
                   fill={
@@ -579,7 +619,6 @@ export function PlacesTimelapsePlayer({
                   opacity={0.55}
                 />
 
-                {/* Migration & deployment wave spikes */}
                 <path d={sparklineGeometry.movingArea} fill="url(#ptpMoveGrad)" />
                 <path
                   d={sparklineGeometry.movingLine}
@@ -590,7 +629,6 @@ export function PlacesTimelapsePlayer({
                   opacity={0.88}
                 />
 
-                {/* Crisp brightened played-history overlay up to current playYear */}
                 <g clipPath="url(#ptpPlayedClip)">
                   <path
                     d={sparklineGeometry.aliveArea}
@@ -610,12 +648,11 @@ export function PlacesTimelapsePlayer({
                 </g>
               </svg>
 
-              {/* Century micro-labels inside track */}
               <div className="ptp-century-labels" aria-hidden="true">
                 <span style={{ left: '0%' }} className="is-edge-start">
                   1555
                 </span>
-                {CENTURY_TICKS.map((yr) => (
+                {[1700, 1800, 1900].map((yr) => (
                   <span
                     key={yr}
                     style={{ left: `${((yr - MIN_YEAR) / YEAR_SPAN) * 100}%` }}
@@ -628,7 +665,6 @@ export function PlacesTimelapsePlayer({
                 </span>
               </div>
 
-              {/* Hover guide & preview year badge */}
               {hoverPct !== null && hoverYear !== null && (
                 <div
                   className="ptp-hover-cursor"
@@ -637,7 +673,7 @@ export function PlacesTimelapsePlayer({
                 >
                   <div
                     className={`ptp-hover-badge ${
-                      hoverPct < 10 ? 'is-clamp-left' : hoverPct > 90 ? 'is-clamp-right' : ''
+                      hoverPct < 14 ? 'is-clamp-left' : hoverPct > 86 ? 'is-clamp-right' : ''
                     }`}
                   >
                     <strong>{Math.round(hoverYear)}</strong>
@@ -651,7 +687,6 @@ export function PlacesTimelapsePlayer({
                 </div>
               )}
 
-              {/* Synced vertical playhead line + glowing circular playhead dot */}
               <div
                 className="ptp-playhead"
                 style={{ left: `${playPct.toFixed(3)}%` }}
@@ -662,48 +697,42 @@ export function PlacesTimelapsePlayer({
               </div>
             </div>
 
-            {/* ROW 3: Live Status Counters & 10 Quick-Jump Era Bookmark Chips */}
-            <div className="ptp-row-3">
-              <div className="ptp-counters">
-                <span className="ptp-counter is-alive" title="Living ancestors in this year">
-                  <i aria-hidden="true">●</i> {aliveCount} Living
-                </span>
-                <span className="ptp-counter is-born" title="Recent births within 3 years">
-                  <i aria-hidden="true">✦</i> {bornCount} Born
-                </span>
-                <span
-                  className="ptp-counter is-moving"
-                  title="Ancestors actively migrating or deployed"
-                >
-                  <i aria-hidden="true">⛵</i> {travelCount} Moving
-                </span>
-                <span className="ptp-counter is-died" title="Ancestors passing away">
-                  <i aria-hidden="true">✝</i> {diedCount} Passing
-                </span>
-              </div>
-
-              <div className="ptp-bookmarks" role="navigation" aria-label="Historical era bookmarks">
-                {ERA_BOOKMARKS.map((bm) => {
-                  const isNear = Math.abs(clampedYear - bm.year) <= 4.5
-                  return (
-                    <button
-                      key={bm.year}
-                      type="button"
-                      className={`ptp-bookmark-chip ${isNear ? 'is-near' : ''}`}
-                      onClick={() => onChangeYear(bm.year)}
-                      title={`Jump to ${bm.label}`}
-                    >
-                      {bm.label}
-                    </button>
-                  )
-                })}
-              </div>
+            {/* Row C: Quick-Jump Era Bookmark Chips */}
+            <div className="ptp-bookmarks" role="navigation" aria-label="Historical era bookmarks">
+              {ERA_BOOKMARKS.map((bm) => {
+                const isNear = Math.abs(clampedYear - bm.year) <= 4.5
+                return (
+                  <button
+                    key={bm.year}
+                    type="button"
+                    className={`ptp-bookmark-chip ${isNear ? 'is-near' : ''}`}
+                    onClick={() => onChangeYear(bm.year)}
+                    title={`Jump to ${bm.label}`}
+                  >
+                    {bm.label}
+                  </button>
+                )
+              })}
             </div>
 
-            {/* ROW 4: Declutter Clarity Lens Switcher + Gentle Auto-Zoom Status */}
-            <div className="ptp-row-4">
+            {/* Row D: Speed & Clarity Lens */}
+            <div className="ptp-sb-controls-row">
+              <div className="ptp-speed-seg" role="group" aria-label="Playback speed">
+                {SPEED_OPTIONS.map((spd) => (
+                  <button
+                    key={spd}
+                    type="button"
+                    className={`ptp-speed-opt ${playSpeed === spd ? 'is-active' : ''}`}
+                    onClick={() => onChangeSpeed(spd)}
+                    title={spd === 1 ? '1× Cinematic pace' : `${spd}× playback speed`}
+                    aria-pressed={playSpeed === spd}
+                  >
+                    {spd}×
+                  </button>
+                ))}
+              </div>
+
               <div className="ptp-lens-seg" role="group" aria-label="Map clarity lens">
-                <span className="ptp-row4-kicker">View:</span>
                 {CLARITY_LENS_OPTIONS.map((opt) => (
                   <button
                     key={opt.id}
@@ -713,271 +742,141 @@ export function PlacesTimelapsePlayer({
                     aria-pressed={clarityLens === opt.id}
                     title={opt.hint}
                   >
-                    {opt.label}
+                    {opt.shortLabel}
                   </button>
                 ))}
               </div>
+            </div>
 
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                {onToggleHistoricalCartography && (
-                  <button
-                    type="button"
-                    className={`ptp-toggle-pill ${showHistoricalCartography ? 'is-copper' : ''}`}
-                    onClick={onToggleHistoricalCartography}
-                    aria-pressed={showHistoricalCartography}
-                    title="Fade historical borders & territorial ownership, family conflicts, and family towns onto the map as they are founded"
-                  >
-                    <span aria-hidden="true">🗺️</span>
-                    <span>Borders, Wars &amp; Towns</span>
-                  </button>
-                )}
+            {/* Row E: Smart Camera & Historical Cartography Toggles */}
+            <div className="ptp-sb-toggles-row">
+              <button
+                type="button"
+                className={`ptp-toggle-pill ${followCamera ? 'is-copper' : ''}`}
+                onClick={onToggleFollowCamera}
+                aria-pressed={followCamera}
+                title="Automatically and gently expand & contract map zoom around all living ancestors"
+              >
+                <span aria-hidden="true">🎥</span>
+                <span>Auto-Zoom</span>
+              </button>
 
-                {followCamera ? (
-                  <span
-                    className="ptp-row4-kicker"
-                    style={{ opacity: 0.78, fontStyle: 'italic', whiteSpace: 'nowrap' }}
-                  >
-                    🎥 Auto-framing
-                  </span>
-                ) : (
-                  <button
-                    type="button"
-                    className="ptp-theater-chip"
-                    onClick={onToggleFollowCamera}
-                    title="Resume gentle automatic zoom framing all living ancestors"
-                  >
-                    🎥 Resume Auto-Zoom
-                  </button>
-                )}
-              </div>
+              <button
+                type="button"
+                className={`ptp-toggle-pill ${autoSlowCrossings ? 'is-amber' : ''}`}
+                onClick={onToggleAutoSlow}
+                aria-pressed={autoSlowCrossings}
+                title="Automatically slow pace during peak Atlantic voyages and Civil War / WWII deployments"
+              >
+                <span aria-hidden="true">⏳</span>
+                <span>Auto-Slow</span>
+              </button>
+
+              {onToggleHistoricalCartography && (
+                <button
+                  type="button"
+                  className={`ptp-toggle-pill ${showHistoricalCartography ? 'is-copper' : ''}`}
+                  onClick={onToggleHistoricalCartography}
+                  aria-pressed={showHistoricalCartography}
+                  title="Fade historical borders & territorial ownership, family conflicts, and family towns onto the map as they are founded"
+                >
+                  <span aria-hidden="true">🗺️</span>
+                  <span>Borders, Wars &amp; Towns</span>
+                </button>
+              )}
+            </div>
+
+            {/* Row F: Live Counters Strip */}
+            <div className="ptp-counters">
+              <span className="ptp-counter is-alive" title="Living ancestors in this year">
+                <i aria-hidden="true">●</i> {aliveCount} Living
+              </span>
+              <span className="ptp-counter is-born" title="Recent births within 3 years">
+                <i aria-hidden="true">✦</i> {bornCount} Born
+              </span>
+              <span className="ptp-counter is-moving" title="Ancestors actively migrating or deployed">
+                <i aria-hidden="true">⛵</i> {travelCount} Moving
+              </span>
+              <span className="ptp-counter is-died" title="Ancestors passing away">
+                <i aria-hidden="true">✝</i> {diedCount} Passing
+              </span>
             </div>
           </div>
         )}
       </div>
-
-      {/* ================================================================= */}
-      {/* FLOATING LEFT-SIDE "LIVE FAMILY CHRONICLE" PORTRAIT FEED          */}
-      {/* ================================================================= */}
-      {isTimeMode && (
-        <aside
-          className={`ptp-feed-wrap is-${surface} ${feedCollapsed ? 'is-collapsed' : 'is-open'}`}
-          aria-label="Live Family Chronicle"
-          onClick={(e) => e.stopPropagation()}
-          onDoubleClick={(e) => e.stopPropagation()}
-        >
-          {feedCollapsed ? (
-            <button
-              type="button"
-              className="ptp-feed-pill"
-              onClick={() => setFeedCollapsed(false)}
-              title="Expand Live Family Chronicle portrait feed"
-            >
-              <span aria-hidden="true">📜</span>
-              <span>Live Feed ({feedEvents.length})</span>
-            </button>
-          ) : (
-            <div className="ptp-feed-card">
-              <div className="ptp-feed-header">
-                <div className="ptp-feed-title-group">
-                  <span className="ptp-feed-live-dot" aria-hidden="true" />
-                  <span className="ptp-feed-kicker">Live Family Chronicle</span>
-                  <span className="ptp-feed-year-tag">{displayYearInt}</span>
-                </div>
-                <button
-                  type="button"
-                  className="ptp-feed-collapse-btn"
-                  onClick={() => setFeedCollapsed(true)}
-                  title="Collapse Live Feed"
-                  aria-label="Collapse Live Family Chronicle"
-                >
-                  −
-                </button>
-              </div>
-
-              {visibleFeed.length === 0 ? (
-                <div className="ptp-feed-empty">
-                  Quiet homestead years around <strong>{displayYearInt}</strong> — generations
-                  tending farms, workshops, and parish life.
-                </div>
-              ) : (
-                <div className="ptp-feed-list">
-                  {visibleFeed.map((ev) => {
-                    const badge = EVENT_BADGE_META[ev.kind]
-                    const showImg = Boolean(ev.portraitUrl) && !brokenPortraits[ev.id]
-                    const descriptionLine =
-                      ev.headline && ev.subline
-                        ? `${ev.headline} · ${ev.subline}`
-                        : ev.headline || ev.subline
-
-                    return (
-                      <button
-                        key={ev.id}
-                        type="button"
-                        className="ptp-feed-row"
-                        onClick={() => onSelectPerson(ev.personId)}
-                        title={`${ev.personName} (${ev.year}) — ${descriptionLine}${
-                          ev.isAiArt ? ' · Illustrated portrait' : ''
-                        }`}
-                      >
-                        <span
-                          className="ptp-feed-avatar"
-                          style={{ borderColor: ev.color || '#8E5B3A' }}
-                        >
-                          {showImg ? (
-                            <img
-                              src={ev.portraitUrl}
-                              alt=""
-                              loading="lazy"
-                              onError={() =>
-                                setBrokenPortraits((prev) => ({ ...prev, [ev.id]: true }))
-                              }
-                            />
-                          ) : (
-                            <span
-                              className="ptp-feed-initials"
-                              style={{ background: ev.color || '#8E5B3A' }}
-                            >
-                              {getInitials(ev.personName)}
-                            </span>
-                          )}
-                        </span>
-
-                        <span className="ptp-feed-main">
-                          <span className="ptp-feed-top">
-                            <span className={`ptp-event-badge ${badge.className}`}>
-                              {badge.icon} {badge.label}
-                            </span>
-                            <span className="ptp-feed-yr">{ev.year}</span>
-                            {ev.isAiArt && (
-                              <span
-                                className="ptp-ai-micro"
-                                title="Period-accurate archival portrait illustration"
-                              >
-                                <i aria-hidden="true" />
-                                AI
-                              </span>
-                            )}
-                          </span>
-
-                          <span className="ptp-feed-name">{ev.personName}</span>
-                          <span className="ptp-feed-desc">{descriptionLine}</span>
-                        </span>
-                      </button>
-                    )
-                  })}
-                </div>
-              )}
-            </div>
-          )}
-        </aside>
-      )}
     </>
   )
 }
 
-const PTP_PLAYER_CSS = `
+const PTP_SIDEBAR_CSS = `
 /* ========================================================================= */
-/* PLACES WORLD ATLAS — NYT CINEMA CONTROLLER & LIVE CHRONICLE TICKER        */
-/* Scoped strictly to .ptp-* prefixes for paper & dark surfaces              */
+/* CONSOLIDATED PLACES SIDEBAR — TIME-LAPSE DECK & LIVE FAMILY CHRONICLE     */
 /* ========================================================================= */
 
-.ptp-dock-wrap {
-  --ptp-bg: rgba(250, 248, 243, 0.95);
+.ptp-sb-deck,
+.ptp-sb-feed {
+  --ptp-bg: #FAF8F3;
   --ptp-bg-elev: rgba(124, 112, 96, 0.08);
   --ptp-bg-hover: rgba(142, 91, 58, 0.13);
-  --ptp-border: rgba(120, 110, 95, 0.26);
-  --ptp-border-strong: rgba(142, 91, 58, 0.42);
+  --ptp-border: rgba(120, 110, 95, 0.22);
+  --ptp-border-strong: rgba(142, 91, 58, 0.44);
   --ptp-ink: #1F1D1A;
-  --ptp-muted: rgba(45, 41, 36, 0.68);
+  --ptp-muted: rgba(45, 41, 36, 0.66);
   --ptp-copper: #8E5B3A;
   --ptp-copper-bright: #A96B43;
   --ptp-amber: #B97B2F;
   --ptp-sage: #3D756A;
   --ptp-terracotta: #C9553B;
-  --ptp-shadow: 0 14px 36px rgba(20, 18, 15, 0.18), 0 2px 8px rgba(20, 18, 15, 0.08);
 
-  position: absolute;
-  top: 14px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 525;
-  pointer-events: auto;
-  font-family: 'Libre Franklin', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-family: 'Libre Franklin', -apple-system, BlinkMacSystemFont, sans-serif;
   color: var(--ptp-ink);
 }
 
-.ptp-dock-wrap.is-dark,
-.ptp-feed-wrap.is-dark {
-  --ptp-bg: rgba(21, 19, 17, 0.94);
+.ptp-sb-deck.is-dark,
+.ptp-sb-feed.is-dark {
+  --ptp-bg: #181614;
   --ptp-bg-elev: rgba(255, 255, 255, 0.07);
-  --ptp-bg-hover: rgba(226, 171, 128, 0.17);
-  --ptp-border: rgba(255, 255, 255, 0.15);
-  --ptp-border-strong: rgba(226, 171, 128, 0.48);
+  --ptp-bg-hover: rgba(226, 171, 128, 0.16);
+  --ptp-border: rgba(255, 255, 255, 0.14);
+  --ptp-border-strong: rgba(226, 171, 128, 0.46);
   --ptp-ink: #F3EFE6;
-  --ptp-muted: rgba(235, 229, 217, 0.66);
+  --ptp-muted: rgba(235, 229, 217, 0.64);
   --ptp-copper: #C88355;
   --ptp-copper-bright: #E2AB80;
   --ptp-amber: #E0A34E;
   --ptp-sage: #73BAA9;
   --ptp-terracotta: #EA7B60;
-  --ptp-shadow: 0 16px 40px rgba(0, 0, 0, 0.48), 0 2px 10px rgba(0, 0, 0, 0.28);
 }
 
-/* ---------------- A. COLLAPSED LAUNCH PILL ---------------- */
-
-.ptp-collapsed-stack {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
-
-.ptp-theater-bar {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 3px 5px;
-  border-radius: 999px;
-  border: 1px solid var(--ptp-border);
-  background: var(--ptp-bg);
-  box-shadow: 0 6px 18px rgba(20, 18, 15, 0.12);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-.ptp-launch-pill {
+.ptp-sb-launch-btn {
   appearance: none;
-  display: inline-flex;
+  width: 100%;
+  display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 6px 16px 6px 8px;
-  border-radius: 999px;
-  border: 1px solid var(--ptp-border-strong);
-  background: var(--ptp-bg);
+  gap: 11px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  border: 1.5px solid var(--ptp-border-strong);
+  background: linear-gradient(
+    135deg,
+    rgba(142, 91, 58, 0.12) 0%,
+    rgba(75, 131, 120, 0.08) 100%
+  );
   color: var(--ptp-ink);
-  font-family: inherit;
-  font-size: 12.5px;
-  font-weight: 700;
-  letter-spacing: 0.005em;
-  box-shadow: var(--ptp-shadow);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  text-align: left;
   cursor: pointer;
-  white-space: nowrap;
-  transition: transform 0.16s cubic-bezier(0.2, 0.85, 0.3, 1),
-              box-shadow 0.16s ease,
-              border-color 0.16s ease;
+  transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
 }
 
-.ptp-launch-pill:hover {
-  transform: translateY(-1.5px);
+.ptp-sb-launch-btn:hover {
+  transform: translateY(-1px);
   border-color: var(--ptp-copper);
-  box-shadow: 0 16px 36px rgba(24, 20, 16, 0.24);
 }
 
 .ptp-mini-stack {
   display: inline-flex;
   align-items: center;
+  flex-shrink: 0;
 }
 
 .ptp-mini-ring {
@@ -1005,70 +904,73 @@ const PTP_PLAYER_CSS = `
 }
 
 .ptp-mini-ring.is-play {
-  width: 26px;
-  height: 26px;
+  width: 27px;
+  height: 27px;
   margin-left: -6px;
   padding-left: 1.5px;
   background: #8E5B3A;
   color: #FAF8F3;
-  font-size: 10.5px;
-  box-shadow: 0 0 0 2px rgba(142, 91, 58, 0.22);
-}
-
-.ptp-dock-wrap.is-dark .ptp-mini-ring.is-play {
-  background: #C47C4D;
-  box-shadow: 0 0 12px rgba(226, 171, 128, 0.36);
-}
-
-.ptp-launch-label {
-  color: var(--ptp-ink);
-}
-
-.ptp-launch-years {
   font-size: 11px;
-  font-weight: 600;
-  color: var(--ptp-muted);
-  padding-left: 2px;
-  font-variant-numeric: tabular-nums;
 }
 
-/* ---------------- B. EXPANDED CINEMA HUD DOCK ---------------- */
+.ptp-sb-deck.is-dark .ptp-mini-ring.is-play {
+  background: #C47C4D;
+}
 
-.ptp-hud-card {
-  width: min(790px, calc(100vw - 370px));
-  padding: 9px 13px 8px;
-  border-radius: 15px;
-  border: 1px solid var(--ptp-border);
-  background: var(--ptp-bg);
-  color: var(--ptp-ink);
-  box-shadow: var(--ptp-shadow);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+.ptp-sb-launch-copy {
   display: flex;
   flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ptp-sb-launch-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.ptp-sb-launch-sub {
+  font-size: 10.5px;
+  color: var(--ptp-muted);
+  line-height: 1.25;
+}
+
+/* Active Time-Lapse Deck */
+.ptp-sb-active {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ptp-sb-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 6px;
 }
 
-/* Row 1: Precision Transport + Big Serif Year + Milestone + Speed + Toggles */
-.ptp-row-1 {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  min-width: 0;
+.ptp-big-year {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 29px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  color: var(--ptp-copper);
+  font-variant-numeric: tabular-nums;
+  min-width: 64px;
 }
 
 .ptp-transport-cluster {
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  flex-shrink: 0;
 }
 
 .ptp-tbtn {
   appearance: none;
-  width: 26px;
-  height: 26px;
-  padding: 0;
+  width: 27px;
+  height: 27px;
   border-radius: 50%;
   border: 1px solid var(--ptp-border);
   background: var(--ptp-bg-elev);
@@ -1081,7 +983,7 @@ const PTP_PLAYER_CSS = `
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
 }
 
 .ptp-tbtn:hover {
@@ -1089,218 +991,64 @@ const PTP_PLAYER_CSS = `
   border-color: var(--ptp-border-strong);
 }
 
-.ptp-tbtn:active {
-  transform: scale(0.95);
-}
-
 .ptp-tbtn.is-play {
-  width: 31px;
-  height: 31px;
-  margin: 0 2px;
-  background: #8E5B3A;
-  border-color: #8E5B3A;
+  width: 32px;
+  height: 32px;
+  background: var(--ptp-copper);
+  border-color: var(--ptp-copper);
   color: #FAF8F3;
   font-size: 12px;
-  box-shadow: 0 3px 10px rgba(142, 91, 58, 0.32);
 }
 
-.ptp-dock-wrap.is-dark .ptp-tbtn.is-play {
-  background: #C47C4D;
-  border-color: #D99668;
-  color: #161412;
-}
-
-.ptp-tbtn.is-play:hover {
-  filter: brightness(1.07);
-}
-
-.ptp-year-banner {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  flex: 1;
-  min-width: 0;
-}
-
-.ptp-big-year {
-  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
-  font-size: 25px;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  color: #8E5B3A;
-  min-width: 55px;
-  flex-shrink: 0;
-}
-
-.ptp-dock-wrap.is-dark .ptp-big-year {
-  color: #E5AF85;
-}
-
-.ptp-milestone-text {
-  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
-  font-style: italic;
-  font-size: 13.5px;
-  line-height: 1.25;
-  color: var(--ptp-ink);
-  opacity: 0.88;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  min-width: 0;
-}
-
-.ptp-mobile-headline {
-  display: none;
-  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
-  font-style: italic;
-  font-size: 12.5px;
-  line-height: 1.25;
-  color: var(--ptp-ink);
-  opacity: 0.86;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  padding: 0 2px;
-}
-
-.ptp-modes-cluster {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  flex-shrink: 0;
-}
-
-.ptp-speed-seg {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px;
-  border-radius: 999px;
-  border: 1px solid var(--ptp-border);
-  background: var(--ptp-bg-elev);
-}
-
-.ptp-speed-opt {
-  appearance: none;
-  border: none;
-  background: transparent;
-  color: var(--ptp-muted);
-  padding: 2.5px 6px;
-  border-radius: 999px;
-  font-family: inherit;
-  font-size: 10.5px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  cursor: pointer;
-  transition: background-color 0.14s ease, color 0.14s ease;
-}
-
-.ptp-speed-opt:hover {
-  color: var(--ptp-ink);
-}
-
-.ptp-speed-opt.is-active {
-  background: #8E5B3A;
-  color: #FAF8F3;
-}
-
-.ptp-dock-wrap.is-dark .ptp-speed-opt.is-active {
-  background: #C88355;
-  color: #171513;
-}
-
-.ptp-toggle-pill,
 .ptp-exit-btn {
   appearance: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  height: 25px;
-  padding: 0 8.5px;
+  padding: 4px 8.5px;
   border-radius: 999px;
   border: 1px solid var(--ptp-border);
   background: transparent;
-  color: var(--ptp-ink);
+  color: var(--ptp-muted);
   font-family: inherit;
   font-size: 10.5px;
   font-weight: 700;
-  white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  white-space: nowrap;
 }
 
-.ptp-toggle-pill:hover,
 .ptp-exit-btn:hover {
-  background: var(--ptp-bg-hover);
+  color: var(--ptp-ink);
   border-color: var(--ptp-border-strong);
 }
 
-.ptp-toggle-pill.is-copper {
-  background: rgba(142, 91, 58, 0.18);
-  border-color: #8E5B3A;
-  color: #7A4A2B;
-}
-
-.ptp-dock-wrap.is-dark .ptp-toggle-pill.is-copper {
-  background: rgba(200, 131, 85, 0.24);
-  border-color: #D89668;
-  color: #F4C9A8;
-}
-
-.ptp-toggle-pill.is-amber {
-  background: rgba(185, 123, 47, 0.17);
-  border-color: rgba(185, 123, 47, 0.65);
-  color: #845418;
-}
-
-.ptp-dock-wrap.is-dark .ptp-toggle-pill.is-amber {
-  background: rgba(224, 163, 78, 0.22);
-  border-color: rgba(224, 163, 78, 0.62);
-  color: #F2CA8B;
-}
-
-/* Row 2: 38px Interactive SVG Population & Migration Wave Sparkline Scrubber */
+/* Interactive 40px SVG Sparkline Scrubber */
 .ptp-spark-scrubber {
   position: relative;
-  height: 38px;
-  border-radius: 8px;
+  height: 40px;
+  border-radius: 9px;
   border: 1px solid var(--ptp-border);
-  background: rgba(125, 114, 98, 0.06);
+  background: var(--ptp-bg-elev);
   cursor: ew-resize;
   touch-action: none;
   user-select: none;
-  -webkit-user-select: none;
   overflow: visible;
-}
-
-.ptp-dock-wrap.is-dark .ptp-spark-scrubber {
-  background: rgba(255, 255, 255, 0.04);
-}
-
-.ptp-spark-scrubber:focus-visible {
-  outline: 2px solid var(--ptp-copper);
-  outline-offset: 1px;
 }
 
 .ptp-spark-svg {
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: 7px;
+  border-radius: 8px;
   overflow: hidden;
-  pointer-events: none;
 }
 
 .ptp-century-line {
-  stroke: rgba(120, 110, 95, 0.2);
+  stroke: rgba(120, 110, 95, 0.24);
   stroke-width: 1;
   stroke-dasharray: 2 2;
   vector-effect: non-scaling-stroke;
 }
 
-.ptp-dock-wrap.is-dark .ptp-century-line {
-  stroke: rgba(255, 255, 255, 0.13);
+.ptp-sb-deck.is-dark .ptp-century-line {
+  stroke: rgba(255, 255, 255, 0.16);
 }
 
 .ptp-century-labels {
@@ -1315,10 +1063,9 @@ const PTP_PLAYER_CSS = `
   transform: translateX(-50%);
   font-size: 8.5px;
   font-weight: 700;
-  font-variant-numeric: tabular-nums;
   color: var(--ptp-muted);
-  opacity: 0.72;
-  letter-spacing: 0.01em;
+  opacity: 0.78;
+  font-variant-numeric: tabular-nums;
 }
 
 .ptp-century-labels span.is-edge-start {
@@ -1331,58 +1078,10 @@ const PTP_PLAYER_CSS = `
   margin-left: -4px;
 }
 
-.ptp-hover-cursor {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: rgba(142, 91, 58, 0.55);
-  pointer-events: none;
-  z-index: 3;
-}
-
-.ptp-dock-wrap.is-dark .ptp-hover-cursor {
-  background: rgba(226, 171, 128, 0.6);
-}
-
-.ptp-hover-badge {
-  position: absolute;
-  bottom: calc(100% + 5px);
-  left: 0;
-  transform: translateX(-50%);
-  display: inline-flex;
-  align-items: baseline;
-  gap: 5px;
-  padding: 2.5px 8px;
-  border-radius: 6px;
-  background: #23201C;
-  color: #FAF8F3;
-  font-size: 10px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
-}
-
-.ptp-hover-badge.is-clamp-left {
-  transform: translateX(-10%);
-}
-
-.ptp-hover-badge.is-clamp-right {
-  transform: translateX(-90%);
-}
-
-.ptp-hover-badge strong {
-  font-family: 'Newsreader', Georgia, serif;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: #F0BE95;
-}
-
 .ptp-playhead {
   position: absolute;
-  top: -1px;
-  bottom: -1px;
+  top: -2px;
+  bottom: -2px;
   width: 0;
   pointer-events: none;
   z-index: 4;
@@ -1395,56 +1094,175 @@ const PTP_PLAYER_CSS = `
   left: -1px;
   width: 2px;
   border-radius: 2px;
-  background: #8E5B3A;
-  box-shadow: 0 0 8px rgba(142, 91, 58, 0.55);
-}
-
-.ptp-dock-wrap.is-dark .ptp-playhead-line {
-  background: #E8B184;
-  box-shadow: 0 0 10px rgba(232, 177, 132, 0.65);
+  background: var(--ptp-copper);
 }
 
 .ptp-playhead-dot {
   position: absolute;
   top: 50%;
   left: 0;
-  width: 12px;
-  height: 12px;
-  margin-top: -6px;
-  margin-left: -6px;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
-  background: #8E5B3A;
+  transform: translate(-50%, -50%);
+  background: var(--ptp-copper);
   border: 2px solid #FAF8F3;
-  box-shadow: 0 0 0 3px rgba(142, 91, 58, 0.25), 0 2px 6px rgba(0, 0, 0, 0.3);
-  transition: transform 0.12s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
 }
 
-.ptp-dock-wrap.is-dark .ptp-playhead-dot {
-  background: #E8B184;
-  border-color: #1A1815;
-  box-shadow: 0 0 0 3.5px rgba(232, 177, 132, 0.3), 0 2px 8px rgba(0, 0, 0, 0.5);
+.ptp-hover-cursor {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(142, 91, 58, 0.55);
+  pointer-events: none;
+  z-index: 5;
 }
 
-.ptp-spark-scrubber:hover .ptp-playhead-dot,
-.ptp-spark-scrubber.is-scrubbing .ptp-playhead-dot {
-  transform: scale(1.2);
+.ptp-hover-badge {
+  position: absolute;
+  bottom: calc(100% + 5px);
+  left: 0;
+  transform: translateX(-50%);
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: #1F1D1A;
+  color: #FAF8F3;
+  font-size: 9.5px;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
 }
 
-/* Row 3: Live Status Counters & 10 Quick-Jump Era Bookmark Chips */
-.ptp-row-3 {
+.ptp-hover-badge.is-clamp-left {
+  transform: translateX(-10%);
+}
+
+.ptp-hover-badge.is-clamp-right {
+  transform: translateX(-90%);
+}
+
+/* Quick-Jump Era Bookmark Chips */
+.ptp-bookmarks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3.5px;
+}
+
+.ptp-bookmark-chip {
+  appearance: none;
+  padding: 2.5px 6.5px;
+  border-radius: 999px;
+  border: 1px solid var(--ptp-border);
+  background: transparent;
+  color: var(--ptp-muted);
+  font-family: inherit;
+  font-size: 9.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ptp-bookmark-chip:hover,
+.ptp-bookmark-chip.is-near {
+  color: var(--ptp-ink);
+  background: var(--ptp-bg-hover);
+  border-color: var(--ptp-border-strong);
+}
+
+.ptp-bookmark-chip.is-near {
+  color: var(--ptp-copper);
+}
+
+/* Speed + Clarity Lens Row */
+.ptp-sb-controls-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  min-width: 0;
+  gap: 5px;
+  flex-wrap: wrap;
 }
 
-.ptp-counters {
+.ptp-speed-seg,
+.ptp-lens-seg {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-  font-size: 10.5px;
+  padding: 2px;
+  border-radius: 999px;
+  border: 1px solid var(--ptp-border);
+  background: var(--ptp-bg-elev);
+}
+
+.ptp-speed-opt,
+.ptp-lens-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--ptp-muted);
+  padding: 3px 6px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 9.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ptp-speed-opt.is-active,
+.ptp-lens-btn.is-active {
+  background: var(--ptp-copper);
+  color: #FAF8F3;
+}
+
+/* Smart Toggles Row */
+.ptp-sb-toggles-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ptp-toggle-pill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3.5px 7.5px;
+  border-radius: 999px;
+  border: 1px solid var(--ptp-border);
+  background: transparent;
+  color: var(--ptp-muted);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ptp-toggle-pill.is-copper {
+  background: rgba(142, 91, 58, 0.15);
+  border-color: var(--ptp-border-strong);
+  color: var(--ptp-copper);
+}
+
+.ptp-toggle-pill.is-amber {
+  background: rgba(185, 123, 47, 0.15);
+  border-color: rgba(185, 123, 47, 0.45);
+  color: var(--ptp-amber);
+}
+
+/* Live Counters Strip */
+.ptp-counters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: var(--ptp-bg-elev);
+  font-size: 10px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -1458,318 +1276,93 @@ const PTP_PLAYER_CSS = `
 
 .ptp-counter i {
   font-style: normal;
-  font-size: 10px;
 }
 
 .ptp-counter.is-alive i {
   color: var(--ptp-sage);
 }
-
 .ptp-counter.is-born i {
   color: var(--ptp-amber);
 }
-
 .ptp-counter.is-moving i {
   color: var(--ptp-terracotta);
 }
-
-.ptp-counter.is-died {
-  opacity: 0.78;
+.ptp-counter.is-died i {
+  opacity: 0.65;
 }
 
-.ptp-bookmarks {
+/* Sidebar Live Family Chronicle Feed */
+.ptp-sb-feed {
   display: flex;
-  align-items: center;
-  gap: 3.5px;
-  min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  padding: 1px 0;
-}
-
-.ptp-bookmarks::-webkit-scrollbar {
-  display: none;
-}
-
-.ptp-bookmark-chip {
-  appearance: none;
-  padding: 2px 6.5px;
-  border-radius: 999px;
-  border: 1px solid var(--ptp-border);
-  background: transparent;
-  color: var(--ptp-ink);
-  font-family: inherit;
-  font-size: 9.8px;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-  opacity: 0.76;
-  flex-shrink: 0;
-  transition: opacity 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
-}
-
-.ptp-bookmark-chip:hover,
-.ptp-bookmark-chip.is-near {
-  opacity: 1;
-  background: var(--ptp-bg-hover);
-  border-color: var(--ptp-border-strong);
-}
-
-/* Row 4: Declutter Clarity Lens + Bounded Theater Focus Strip */
-.ptp-row-4 {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
   gap: 8px;
-  padding-top: 5px;
-  border-top: 1px solid var(--ptp-border);
-  min-width: 0;
-  flex-wrap: wrap;
 }
 
-.ptp-row4-kicker {
-  font-size: 9.5px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ptp-muted);
-  margin-right: 2px;
-  white-space: nowrap;
-}
-
-.ptp-lens-seg {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  flex-wrap: wrap;
-}
-
-.ptp-lens-btn {
-  appearance: none;
-  padding: 2.5px 8px;
-  border-radius: 999px;
-  border: 1px solid var(--ptp-border);
-  background: var(--ptp-bg-elev);
-  color: var(--ptp-ink);
-  font-family: inherit;
-  font-size: 10px;
-  font-weight: 700;
-  white-space: nowrap;
-  cursor: pointer;
-  opacity: 0.84;
-  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, opacity 0.14s ease;
-}
-
-.ptp-lens-btn:hover {
-  opacity: 1;
-  border-color: var(--ptp-border-strong);
-}
-
-.ptp-lens-btn.is-active {
-  opacity: 1;
-  background: #8E5B3A;
-  border-color: #8E5B3A;
-  color: #FAF8F3;
-}
-
-.ptp-dock-wrap.is-dark .ptp-lens-btn.is-active {
-  background: #C88355;
-  border-color: #D99668;
-  color: #161412;
-}
-
-.ptp-theater-pills {
-  display: inline-flex;
-  align-items: center;
-  gap: 3.5px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.ptp-theater-pills::-webkit-scrollbar {
-  display: none;
-}
-
-.ptp-theater-chip {
-  appearance: none;
-  padding: 2.5px 7.5px;
-  border-radius: 999px;
-  border: 1px solid var(--ptp-border);
-  background: transparent;
-  color: var(--ptp-ink);
-  font-family: inherit;
-  font-size: 10px;
-  font-weight: 650;
-  white-space: nowrap;
-  cursor: pointer;
-  opacity: 0.82;
-  transition: opacity 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
-}
-
-.ptp-theater-chip.is-floating {
-  border-color: transparent;
-  font-weight: 700;
-}
-
-.ptp-theater-chip:hover {
-  opacity: 1;
-  background: var(--ptp-bg-hover);
-  border-color: var(--ptp-border-strong);
-}
-
-/* ---------------- C. FLOATING LEFT-SIDE LIVE CHRONICLE FEED ---------------- */
-
-.ptp-feed-wrap {
-  --ptp-bg: rgba(250, 248, 243, 0.94);
-  --ptp-bg-elev: rgba(124, 112, 96, 0.08);
-  --ptp-bg-hover: rgba(142, 91, 58, 0.11);
-  --ptp-border: rgba(120, 110, 95, 0.25);
-  --ptp-border-strong: rgba(142, 91, 58, 0.42);
-  --ptp-ink: #1F1D1A;
-  --ptp-muted: rgba(45, 41, 36, 0.66);
-  --ptp-shadow: 0 12px 30px rgba(20, 18, 15, 0.16), 0 2px 6px rgba(20, 18, 15, 0.07);
-
-  position: absolute;
-  top: 74px;
-  left: 16px;
-  width: 276px;
-  z-index: 518;
-  pointer-events: auto;
-  font-family: 'Libre Franklin', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  color: var(--ptp-ink);
-}
-
-.ptp-feed-wrap.is-collapsed {
-  width: auto;
-}
-
-.ptp-feed-pill {
-  appearance: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 32px;
-  padding: 0 12px;
-  border-radius: 999px;
-  border: 1px solid var(--ptp-border-strong);
-  background: var(--ptp-bg);
-  color: var(--ptp-ink);
-  font-family: inherit;
-  font-size: 11.5px;
-  font-weight: 700;
-  box-shadow: var(--ptp-shadow);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  cursor: pointer;
-}
-
-.ptp-feed-card {
-  width: 276px;
-  border-radius: 14px;
-  border: 1px solid var(--ptp-border);
-  background: var(--ptp-bg);
-  color: var(--ptp-ink);
-  box-shadow: var(--ptp-shadow);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  overflow: hidden;
-}
-
-.ptp-feed-header {
+.ptp-sb-feed-head {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 8px 10px 7px 12px;
-  border-bottom: 1px solid var(--ptp-border);
-}
-
-.ptp-feed-title-group {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
+  gap: 7px;
 }
 
 .ptp-feed-live-dot {
-  width: 6.5px;
-  height: 6.5px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: #C9553B;
-  box-shadow: 0 0 0 2.5px rgba(201, 85, 59, 0.22);
-  flex-shrink: 0;
+  box-shadow: 0 0 0 3px rgba(201, 85, 59, 0.2);
 }
 
-.ptp-feed-kicker {
-  font-size: 10px;
+.ptp-sb-feed-kicker {
+  font-size: 10.5px;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: var(--ptp-ink);
+  opacity: 0.78;
 }
 
-.ptp-feed-year-tag {
-  font-family: 'Newsreader', Georgia, serif;
-  font-size: 12px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  color: var(--ptp-muted);
-}
-
-.ptp-feed-collapse-btn {
-  appearance: none;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  border: 1px solid var(--ptp-border);
+.ptp-sb-feed-yr {
+  margin-left: auto;
+  padding: 1.5px 7px;
+  border-radius: 999px;
   background: var(--ptp-bg-elev);
-  color: var(--ptp-ink);
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--ptp-copper);
 }
 
-.ptp-feed-collapse-btn:hover {
-  background: var(--ptp-bg-hover);
-}
-
-.ptp-feed-empty {
-  padding: 12px 13px;
-  font-family: 'Newsreader', Georgia, serif;
-  font-style: italic;
-  font-size: 12.8px;
-  line-height: 1.42;
+.ptp-sb-feed-empty {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px dashed var(--ptp-border);
+  font-size: 12px;
+  line-height: 1.45;
   color: var(--ptp-muted);
 }
 
-.ptp-feed-list {
+.ptp-sb-feed-list {
   display: flex;
   flex-direction: column;
-  padding: 4px;
-  gap: 2px;
+  gap: 6px;
 }
 
-.ptp-feed-row {
+.ptp-sb-feed-row {
   appearance: none;
   width: 100%;
-  border: none;
-  background: transparent;
-  color: inherit;
-  text-align: left;
-  padding: 6px 8px;
-  border-radius: 10px;
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
+  padding: 8px 9px;
+  border-radius: 10px;
+  border: 1px solid var(--ptp-border);
+  background: var(--ptp-bg-elev);
+  color: inherit;
+  text-align: left;
   cursor: pointer;
-  transition: background-color 0.13s ease;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
 }
 
-.ptp-feed-row:hover {
+.ptp-sb-feed-row:hover {
+  border-color: var(--ptp-border-strong);
   background: var(--ptp-bg-hover);
 }
 
@@ -1780,38 +1373,35 @@ const PTP_PLAYER_CSS = `
   border: 2px solid #8E5B3A;
   overflow: hidden;
   flex-shrink: 0;
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--ptp-bg-elev);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
 }
 
 .ptp-feed-avatar img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
+  object-position: center 20%;
 }
 
 .ptp-feed-initials {
   width: 100%;
   height: 100%;
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
   color: #FAF8F3;
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.03em;
 }
 
 .ptp-feed-main {
-  flex: 1;
-  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 1.5px;
+  min-width: 0;
+  flex: 1;
 }
 
 .ptp-feed-top {
@@ -1821,202 +1411,56 @@ const PTP_PLAYER_CSS = `
 }
 
 .ptp-event-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  padding: 1px 5.5px;
-  border-radius: 999px;
-  font-size: 8.8px;
+  font-size: 9px;
   font-weight: 800;
   letter-spacing: 0.05em;
-  text-transform: uppercase;
+  padding: 1px 5.5px;
+  border-radius: 4px;
 }
 
 .ptp-event-badge.is-born {
-  background: rgba(185, 123, 47, 0.16);
-  color: #8E5A17;
+  background: rgba(185, 123, 47, 0.18);
+  color: var(--ptp-amber);
 }
-
-.ptp-feed-wrap.is-dark .ptp-event-badge.is-born {
-  background: rgba(232, 176, 75, 0.2);
-  color: #F2C97D;
-}
-
 .ptp-event-badge.is-voyage {
-  background: rgba(201, 85, 59, 0.15);
-  color: #A43D26;
+  background: rgba(201, 85, 59, 0.16);
+  color: var(--ptp-terracotta);
 }
-
-.ptp-feed-wrap.is-dark .ptp-event-badge.is-voyage {
-  background: rgba(234, 123, 96, 0.22);
-  color: #F5A38E;
-}
-
 .ptp-event-badge.is-war {
-  background: rgba(38, 76, 122, 0.15);
-  color: #214875;
+  background: rgba(176, 48, 38, 0.16);
+  color: #C73E32;
 }
-
-.ptp-feed-wrap.is-dark .ptp-event-badge.is-war {
-  background: rgba(94, 156, 230, 0.22);
-  color: #9BC5F7;
-}
-
 .ptp-event-badge.is-died {
-  background: rgba(120, 112, 100, 0.16);
-  color: #5C554B;
-}
-
-.ptp-feed-wrap.is-dark .ptp-event-badge.is-died {
-  background: rgba(180, 172, 160, 0.18);
-  color: #C7C0B5;
+  background: rgba(120, 110, 95, 0.18);
+  color: var(--ptp-muted);
 }
 
 .ptp-feed-yr {
   font-size: 10px;
   font-weight: 700;
-  font-variant-numeric: tabular-nums;
   color: var(--ptp-muted);
 }
 
 .ptp-ai-micro {
   margin-left: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
   font-size: 8.5px;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--ptp-muted);
-  opacity: 0.52;
-  transition: opacity 0.14s ease;
-}
-
-.ptp-feed-row:hover .ptp-ai-micro {
-  opacity: 0.9;
-}
-
-.ptp-ai-micro i {
-  width: 4.5px;
-  height: 4.5px;
-  border-radius: 50%;
-  background: #8E5B3A;
-  display: inline-block;
-}
-
-.ptp-feed-wrap.is-dark .ptp-ai-micro i {
-  background: #E2AB80;
+  opacity: 0.55;
 }
 
 .ptp-feed-name {
-  font-family: 'Newsreader', Georgia, serif;
-  font-size: 13.5px;
-  font-weight: 600;
-  line-height: 1.18;
-  color: var(--ptp-ink);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.22;
 }
 
 .ptp-feed-desc {
-  font-size: 10.5px;
-  line-height: 1.28;
+  font-size: 10.8px;
   color: var(--ptp-muted);
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* ---------------- RESPONSIVE BREAKPOINTS ---------------- */
-
-/* Medium desktop / laptop: dock sits cleanly below top-left & top-right pills */
-@media (max-width: 1220px) {
-  .ptp-dock-wrap.is-expanded {
-    top: 58px;
-  }
-  .ptp-hud-card {
-    width: min(760px, calc(100vw - 24px));
-  }
-  .ptp-feed-wrap {
-    top: 236px;
-  }
-}
-
-@media (max-width: 860px) {
-  .ptp-dock-wrap {
-    top: 56px;
-  }
-  .ptp-row-1 {
-    flex-wrap: wrap;
-    row-gap: 6px;
-  }
-  .ptp-milestone-text {
-    display: none;
-  }
-  .ptp-mobile-headline {
-    display: block;
-  }
-  .ptp-modes-cluster {
-    margin-left: auto;
-  }
-  .ptp-row-3 {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 5px;
-  }
-  .ptp-counters {
-    justify-content: space-between;
-  }
-  .ptp-feed-wrap {
-    top: auto;
-    left: 10px;
-    bottom: calc(96px + env(safe-area-inset-bottom, 0px));
-    max-width: calc(100vw - 20px);
-  }
-  .ptp-feed-card {
-    width: min(286px, calc(100vw - 20px));
-    max-height: 44dvh;
-    overflow-y: auto;
-  }
-}
-
-@media (max-width: 560px) {
-  .ptp-hud-card {
-    width: calc(100vw - 16px);
-    padding: 8px 10px 7px;
-    gap: 5px;
-  }
-  .ptp-launch-pill {
-    padding: 5px 12px 5px 6px;
-    font-size: 11.5px;
-    gap: 7px;
-  }
-  .ptp-tbtn.is-step {
-    width: 24px;
-    height: 24px;
-    font-size: 11.5px;
-  }
-  .ptp-big-year {
-    font-size: 22px;
-    min-width: 48px;
-  }
-  .ptp-modes-cluster {
-    width: 100%;
-    justify-content: space-between;
-    gap: 4px;
-  }
-  .ptp-speed-opt {
-    padding: 2px 4.5px;
-    font-size: 9.8px;
-  }
-  .ptp-toggle-pill,
-  .ptp-exit-btn {
-    padding: 0 7px;
-    font-size: 10px;
-    height: 24px;
-  }
 }
 `
-
-export default PlacesTimelapsePlayer

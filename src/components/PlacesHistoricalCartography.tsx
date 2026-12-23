@@ -6,6 +6,7 @@ import {
   HISTORICAL_FRONTIER_LINES,
   HISTORICAL_TERRITORIES,
   HISTORICAL_TOWN_FOUNDINGS,
+  resolveHistoricalTownName,
   type HistoricalConflictKind,
   type HistoricalConflictSpec,
   type HistoricalTownFoundingSpec,
@@ -234,6 +235,7 @@ export function PlacesHistoricalCartography({
     // 4. Family Towns & Universities Blooming Onto the Map as They Are Founded
     const towns: {
       spec: HistoricalTownFoundingSpec
+      displayName: string
       alpha: number
       isNewlyFounded: boolean
       bloomProgress: number
@@ -256,6 +258,7 @@ export function PlacesHistoricalCartography({
       const pt = map.latLngToContainerPoint([town.lat, town.lng])
       if (pt.x < -20 || pt.x > vw + 20 || pt.y < -20 || pt.y > vh + 20) continue
 
+      const displayName = resolveHistoricalTownName(town, playYear)
       const ageSinceFounding = playYear - town.foundedYear
       const isNewlyFounded = town.foundedYear >= 1555 && ageSinceFounding >= -0.4 && ageSinceFounding <= FOUNDING_CELEBRATION_YRS
       const bloomProgress = isNewlyFounded
@@ -271,26 +274,26 @@ export function PlacesHistoricalCartography({
       let showEngravedLabel = false
 
       if (isNewlyFounded) {
-        const halfW = Math.min(118, (town.name.length + town.foundedTag.length) * 2.9 + 18)
+        const halfW = Math.min(118, (displayName.length + town.foundedTag.length) * 2.9 + 18)
         const rect: ScreenRect = {
           x0: pt.x - halfW,
           y0: pt.y + 8,
           x1: pt.x + halfW,
           y1: pt.y + 28,
         }
-        if (pt.y > 92 && pt.y < vh - 58 && !occupied.some((r) => rectsOverlap(rect, r, 3))) {
+        if (pt.y > 68 && pt.y < vh - 58 && !occupied.some((r) => rectsOverlap(rect, r, 3))) {
           showRibbon = true
           occupied.push(rect)
         }
       } else if (!nearActiveHub && (town.tier === 1 || zoomLevel >= 5.25)) {
-        const halfW = Math.min(78, town.name.length * 3.0 + 8)
+        const halfW = Math.min(78, displayName.length * 3.0 + 8)
         const rect: ScreenRect = {
           x0: pt.x + 6,
           y0: pt.y - 8,
           x1: pt.x + 6 + halfW * 2,
           y1: pt.y + 8,
         }
-        if (pt.y > 86 && pt.y < vh - 52 && !occupied.some((r) => rectsOverlap(rect, r, 3))) {
+        if (pt.y > 64 && pt.y < vh - 52 && !occupied.some((r) => rectsOverlap(rect, r, 3))) {
           showEngravedLabel = true
           occupied.push(rect)
         }
@@ -298,6 +301,7 @@ export function PlacesHistoricalCartography({
 
       towns.push({
         spec: town,
+        displayName,
         alpha: fadeInAlpha,
         isNewlyFounded,
         bloomProgress,
@@ -330,15 +334,23 @@ export function PlacesHistoricalCartography({
         width={layout.vw}
         height={layout.vh}
       >
-        {/* 1. Cross-Fading Sovereign Borders & Territorial Ownership Polygons */}
+        {/* 1. Cross-Fading Sovereign Borders & Hand-Tinted Copperplate Boundary Wash */}
         {layout.territories.map((t) => (
           <g key={t.id}>
             <path
               d={t.pathD}
               fill={t.fillHex}
-              fillOpacity={Number(t.fillOp.toFixed(3))}
+              fillOpacity={Number((t.fillOp * 0.72).toFixed(3))}
+              stroke={t.fillHex}
+              strokeOpacity={Number((t.alpha * (t.isIndigenous ? 0.16 : 0.28)).toFixed(3))}
+              strokeWidth={t.isIndigenous ? 3.5 : 5.2}
+              strokeLinejoin="round"
+            />
+            <path
+              d={t.pathD}
+              fill="none"
               stroke={t.strokeHex}
-              strokeOpacity={Number((t.alpha * (surface === 'dark' ? 0.72 : 0.62)).toFixed(3))}
+              strokeOpacity={Number((t.alpha * (surface === 'dark' ? 0.76 : 0.68)).toFixed(3))}
               strokeWidth={t.strokeWidth}
               strokeDasharray={t.strokeDash}
               strokeLinejoin="round"
@@ -350,7 +362,7 @@ export function PlacesHistoricalCartography({
                 textAnchor="middle"
                 className={`phc-terr-label ${t.isIndigenous ? 'is-indig' : ''}`}
                 fill={surface === 'dark' ? '#EAE2D2' : t.strokeHex}
-                opacity={Number((t.alpha * (t.isIndigenous ? 0.68 : 0.82)).toFixed(3))}
+                opacity={Number((t.alpha * (t.isIndigenous ? 0.68 : 0.84)).toFixed(3))}
               >
                 {t.name}
               </text>
@@ -439,7 +451,7 @@ export function PlacesHistoricalCartography({
                 className={`phc-town-engraved ${tw.spec.tier === 1 ? 'is-tier1' : ''}`}
                 fill={surface === 'dark' ? '#E9E0CF' : '#3C2E20'}
               >
-                {tw.spec.name}
+                {tw.displayName}
               </text>
             )}
           </g>
@@ -511,7 +523,7 @@ export function PlacesHistoricalCartography({
             title={`${tw.spec.name} (${tw.spec.foundedTag}) — ${tw.spec.familySignificance}`}
           >
             <span className="phc-founding-star">✦</span>
-            <strong>{tw.spec.name}</strong>
+            <strong>{tw.displayName}</strong>
             <span className="phc-founding-yr">· {tw.spec.foundedTag}</span>
           </button>
         ))}
@@ -533,7 +545,7 @@ export function PlacesHistoricalCartography({
               <div className="phc-toast-kicker" style={{ color: '#B4721E' }}>
                 ✦ Family Town Founded · {hoveredTown.foundedTag}
               </div>
-              <div className="phc-toast-title">{hoveredTown.name}</div>
+              <div className="phc-toast-title">{resolveHistoricalTownName(hoveredTown, playYear)}</div>
               <div className="phc-toast-body">{hoveredTown.familySignificance}</div>
               <div className="phc-toast-cta">Click ribbon to open pioneer ancestor’s story →</div>
             </>
