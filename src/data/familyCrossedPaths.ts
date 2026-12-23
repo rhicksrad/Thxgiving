@@ -25,8 +25,8 @@ export const CROSSED_PATHS_ENCOUNTERS: CrossedPathEncounter[] = [
     interactionType: 'Three Separate Family Quadrants on the Same 5-Mile Winter Road',
     yearsBeforeUnionBadge: '142 yrs before Hicks–Teeple · 193 yrs before Hicks–Kimbrell',
     headline: 'Pvt. Levi Bliss Marches With Washington Straight Through the Teeple, Montanye & Miller Farmsteads',
-    imageUrl: './docs/tree/washington-delaware-1776.jpg',
-    docId: 'doc-art-washington-delaware',
+    imageUrl: './docs/tree/summary-art/cp-1777-pluckemin-artillery.jpg',
+    docId: 'doc-art-cp-1777-pluckemin',
     branchesInvolved: [
       {
         branchLabel: 'Dad’s Paternal Bliss Line (Marching from R.I./Mass.)',
@@ -53,8 +53,8 @@ export const CROSSED_PATHS_ENCOUNTERS: CrossedPathEncounter[] = [
     interactionType: 'Same Colonial Country Parish Across Dad’s & Mom’s Sides',
     yearsBeforeUnionBadge: '241 years before Bob Hicks married Sarah Kimbrell (1970)',
     headline: 'Dad’s Teeple–Montanye Ancestors and Mom’s Miller Ancestors Worshiped in the Same Somerset County Valley',
-    imageUrl: './docs/tree/washington-delaware-1776.jpg',
-    docId: 'doc-rec-capt-garrett-miller',
+    imageUrl: './docs/tree/summary-art/cp-1729-raritan-dutch-church.jpg',
+    docId: 'doc-art-cp-1729-raritan',
     branchesInvolved: [
       {
         branchLabel: 'Dad’s Paternal Teeple & Montanye Line',
@@ -149,8 +149,8 @@ export const CROSSED_PATHS_ENCOUNTERS: CrossedPathEncounter[] = [
     interactionType: 'Minister Recording Another Branch Ancestor’s Burial in His Personal Diary',
     yearsBeforeUnionBadge: '196 years before John H. Buell married Susan Sarepta Bosworth (1844)',
     headline: 'Rev. Peter Hobart Personally Recorded Widow Mary Bosworth’s Death in His Hingham Diary',
-    imageUrl: './docs/tree/pilgrims-going-to-church.jpg',
-    docId: 'doc-art-pilgrims-church',
+    imageUrl: './docs/tree/summary-art/cp-1648-hingham-ship-church.jpg',
+    docId: 'doc-art-cp-1648-hingham',
     branchesInvolved: [
       {
         branchLabel: 'Buell–Blodgett–Robinson–Bingham–Ripley–Hobart Sub-Branch',
@@ -245,8 +245,8 @@ export const CROSSED_PATHS_ENCOUNTERS: CrossedPathEncounter[] = [
     interactionType: 'Manning Parallel Union Siege Lines From Two Different States',
     yearsBeforeUnionBadge: '106 years before Bob Hicks married Sarah Kimbrell (1970)',
     headline: 'Cavan Immigrant Pvt. James B. Hicks (16th N.Y.) and Hoosier Pioneer Pvt. John Andrew Pittser (60th Ohio) Fought Side by Side at Petersburg',
-    imageUrl: './docs/tree/civil-war-16th-ny-artillery.jpg',
-    docId: 'doc-civil-war-16th-ny',
+    imageUrl: './docs/tree/summary-art/cp-1864-petersburg-trenches.jpg',
+    docId: 'doc-art-cp-1864-petersburg',
     branchesInvolved: [
       {
         branchLabel: 'Dad’s Paternal County Cavan Hicks Line (16th N.Y. Heavy Artillery)',

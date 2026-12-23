@@ -1,4 +1,5 @@
 import { EXPANDED_ARCHIVAL_DOCS } from './familyTreeExpandedDocs'
+import { BESPOKE_PORTRAITS, BESPOKE_PORTRAIT_DOCS } from './familyBespokePortraits'
 
 export type BranchKey =
   | 'hicks'
@@ -1209,6 +1210,128 @@ export const ARCHIVAL_DOCS: ArchivalDoc[] = [
       'Accompanies Chapter 6 ("Two workshops on the Wabash, and the road forward"), celebrating Bob & Sarah (Kimbrell) Hicks, Mike & Linda (Woody) Gerding, Kevin & Cindy Hicks, Ryan & Kelly (Hicks) Gerding, Ryan Hicks, and the seventeenth generation.',
     relatedPersonIds: ['bob-hicks', 'sarah-kimbrell', 'ryan-hicks', 'kelly-gerding', 'ryan-gerding', 'kevin-hicks', 'mike-gerding', 'linda-gerding'],
   },
+  // --- BESPOKE EDITORIAL PLATES FOR TIMELINE MASTHEADS, CROSSED PATHS & ARCHIVAL COLOPHON ---
+  {
+    id: 'doc-art-timeline-wars',
+    title: 'Roll of Honor Frieze: Seven Wars From King Philip’s War to World War II (1675–1945)',
+    year: '1675–1945 · Military Frieze',
+    era: 'colonial',
+    mediaKind: 'artwork',
+    repository: 'Hicks & Gerding Family Archive · Commissioned Timeline Folio',
+    citation: 'Timeline Roll of Honor Masthead Plate — Copperplate Ink & Watercolor Study',
+    imageUrl: './docs/tree/summary-art/timeline-banner-wars.jpg',
+    summary:
+      'Panoramic military frieze tracing four centuries of family service from New England frontier garrisons (1675) and the Lexington alarm drum (1775) to ten Union Civil War banners (1861–1865) and World War II Navy destroyers (1941–1945).',
+    abstractNotes:
+      'Created for the Timeline Roll of Honor view highlighting every conflict in which verified Hicks, Bliss, Buell, Kimbrell, Pittser, Holt, Gerding, Biesemeyer, and Woody ancestors served.',
+    relatedPersonIds: ['william-bradford-jr', 'abial-dunham-sr', 'levi-bliss', 'james-b-hicks', 'john-b-kimbrell', 'christian-gerding', 'leroy-gerding', 'les-kimbrell'],
+  },
+  {
+    id: 'doc-art-timeline-crossed',
+    title: 'Paths That Crossed Early: Converging Roads & Country Parishes Across Centuries (1597–1953)',
+    year: '1597–1953 · Crossed Paths Frieze',
+    era: 'colonial',
+    mediaKind: 'artwork',
+    repository: 'Hicks & Gerding Family Archive · Commissioned Timeline Folio',
+    citation: 'Crossed Paths Masthead Plate — Copperplate Ink & Watercolor Study',
+    imageUrl: './docs/tree/summary-art/timeline-banner-crossed-paths.jpg',
+    summary:
+      'Editorial panorama evoking twelve verified historical moments when ancestors from separate branches shared the same market ridge, country parish, town clerk’s ledger, or Union siege line generations before their descendants married.',
+    abstractNotes:
+      'Accompanies the Crossed Paths historical review spanning Daventry (1597), Leiden (1615), Hingham (1648), Killingworth (1667), Windham (1698), Raritan (1729), Pluckemin (1777), Missouri (1848), Petersburg (1864), and Purdue (1953).',
+    relatedPersonIds: ['thomas-rogers-mayflower', 'thomas-bliss-rehoboth', 'rev-peter-hobart', 'joshua-ripley', 'capt-garrett-miller', 'james-b-hicks', 'john-andrew-pittser'],
+  },
+  {
+    id: 'doc-art-timeline-crises',
+    title: 'Great Crossings, Volcanic Winters & Heartland Rivers (1588–2026)',
+    year: '1588–2026 · World History Frieze',
+    era: 'herkimer',
+    mediaKind: 'artwork',
+    repository: 'Hicks & Gerding Family Archive · Commissioned Timeline Folio',
+    citation: 'World Events & Crossings Masthead Plate — Copperplate Ink & Watercolor Study',
+    imageUrl: './docs/tree/summary-art/timeline-banner-world-crises.jpg',
+    summary:
+      'Panoramic historical frieze depicting European emigrant packet ships departing rainy stone quays, New England hill farms during the 1816 Tambora "Year Without a Summer," and pioneer steamboats and wagons entering the American heartland.',
+    abstractNotes:
+      'Accompanies the Chronological World Events, Famines & Crossings timeline.',
+    relatedPersonIds: ['robert-hicks-sr', 'mary-cassidy', 'christian-gerding', 'jacob-bliss', 'gov-william-bradford'],
+  },
+  {
+    id: 'doc-art-summary-colophon',
+    title: 'Master Genealogical Desk: Parish Registers, Ship Manifests & Evidentiary Compass',
+    year: '1530–2026 · Archival Colophon',
+    era: 'modern',
+    mediaKind: 'artwork',
+    repository: 'Hicks & Gerding Family Archive · Commissioned Summary Chronicle Folio',
+    citation: 'Summary Colophon Vignette — Copperplate Ink & Watercolor Study',
+    imageUrl: './docs/tree/summary-art/summary-colophon-archive-desk.jpg',
+    summary:
+      'Sunlit oak archival table holding a leather-bound 17th-century parish register, ribbon-tied ship passenger manifest, brass magnifying glass, pocket compass over a coastal chart, and quill inkwell.',
+    abstractNotes:
+      'Illustrates the Methodology & Master Archive colophon summarizing the five evidentiary rules and primary-source repositories backing the 466-person master GEDCOM.',
+    relatedPersonIds: ['ryan-hicks', 'charles-hicks'],
+  },
+  {
+    id: 'doc-art-cp-1777-pluckemin',
+    title: 'Pluckemin Winter Encampment & Forge, Somerset County, New Jersey (January 4–5, 1777)',
+    year: 'January 1777 · Somerset Co., N.J.',
+    era: 'colonial',
+    mediaKind: 'artwork',
+    repository: 'Hicks & Gerding Family Archive · Crossed Paths Historical Plate',
+    citation: 'Crossed Paths Plate #1 — Washington’s Column Passing Teeple, Montanye & Miller Farmsteads',
+    imageUrl: './docs/tree/summary-art/cp-1777-pluckemin-artillery.jpg',
+    summary:
+      'Continental Army winter artillery park and glowing stone village smithy at Pluckemin, New Jersey, where Pvt. Levi Bliss marched directly past the Somerset County farmsteads of the Dippel/Teeple, Montanye, and Capt. Garrett Miller families in January 1777.',
+    abstractNotes:
+      'Three distinct quadrants of the tree converged along five miles of frozen Watchung ridge road between Pluckemin and Basking Ridge 193 years before Bob Hicks married Sarah Kimbrell.',
+    relatedPersonIds: ['levi-bliss', 'johann-georg-dippel', 'george-teeple-sloansville', 'edward-montanye', 'capt-garrett-miller', 'pvt-peter-miller'],
+  },
+  {
+    id: 'doc-art-cp-1729-raritan',
+    title: 'First Reformed Dutch Church of the Raritan Valley, Somerset County, New Jersey (1729)',
+    year: 'May 25, 1729 · Raritan Valley, N.J.',
+    era: 'colonial',
+    mediaKind: 'artwork',
+    repository: 'Hicks & Gerding Family Archive · Crossed Paths Historical Plate',
+    citation: 'Crossed Paths Plate #2 — Shared Colonial Dutch Reformed Parish Across Paternal & Maternal Lines',
+    imageUrl: './docs/tree/summary-art/cp-1729-raritan-dutch-church.jpg',
+    summary:
+      'Octagonal hipped-roof colonial Dutch Reformed timber church amid blossoming Raritan Valley orchards in Somerset County, New Jersey, where both Dad’s Montanye/Teeple ancestors and Mom’s Miller ancestors baptized their children.',
+    abstractNotes:
+      'Illustrates the shared 1729–1776 Somerset County Dutch Reformed parish community 241 years before the branches united in Lafayette, Indiana.',
+    relatedPersonIds: ['william-miller-basking-ridge', 'capt-garrett-miller', 'ide-montanye', 'edward-montanye', 'johann-georg-dippel'],
+  },
+  {
+    id: 'doc-art-cp-1648-hingham',
+    title: 'Old Ship Parish Meetinghouse & Rev. Peter Hobart’s Diary at Hingham (May 18, 1648)',
+    year: 'May 18, 1648 · Hingham, Mass.',
+    era: 'mayflower',
+    mediaKind: 'artwork',
+    repository: 'Hicks & Gerding Family Archive · Crossed Paths Historical Plate',
+    citation: 'Crossed Paths Plate #6 — Diary of Rev. Peter Hobart (NEHGR 121:19)',
+    imageUrl: './docs/tree/summary-art/cp-1648-hingham-ship-church.jpg',
+    summary:
+      'Hingham’s 17th-century timber meetinghouse with ship-carpenter oak rafters overlooking Massachusetts Bay and Rev. Peter Hobart’s open parish diary recording the May 18, 1648 death of widow Mary Bosworth.',
+    abstractNotes:
+      'Connects founding Hingham pastor Rev. Peter Hobart (ancestor via Ripley–Bingham–Robinson–Blodgett–Buell) with parishioner Mary Bosworth 196 years before their descendants married in Truxton, New York.',
+    relatedPersonIds: ['rev-peter-hobart', 'william-ripley', 'mary-bosworth', 'jonathan-bosworth-sr'],
+  },
+  {
+    id: 'doc-art-cp-1864-petersburg',
+    title: 'Union Siege Mortars & Parallel Trenches Before Petersburg, Virginia (1864)',
+    year: 'June–Dec. 1864 · Petersburg, Va.',
+    era: 'herkimer',
+    mediaKind: 'artwork',
+    repository: 'Hicks & Gerding Family Archive · Crossed Paths Historical Plate',
+    citation: 'Crossed Paths Plate #10 — 16th N.Y. Heavy Artillery & 60th Ohio Volunteer Infantry',
+    imageUrl: './docs/tree/summary-art/cp-1864-petersburg-trenches.jpg',
+    summary:
+      'Dusk along the Union siege earthworks and mortar batteries at Petersburg, Virginia, manned simultaneously in 1864 by Cavan immigrant Pvt. James B. Hicks (16th N.Y. Heavy Artillery) and Hoosier pioneer Pvt. John Andrew Pittser (Co. E, 60th Ohio Infantry).',
+    abstractNotes:
+      'Illustrates paternal and maternal Union ancestors fighting along the same Virginia siege front 106 years before Bob Hicks and Sarah Kimbrell married.',
+    relatedPersonIds: ['james-b-hicks', 'john-andrew-pittser'],
+  },
+  ...BESPOKE_PORTRAIT_DOCS,
   ...EXPANDED_ARCHIVAL_DOCS,
 ]
 
@@ -2033,20 +2156,47 @@ export const PERSON_VISUALS: Record<string, PersonVisual> = {
   },
 }
 
-/** Resolve a rich historical photograph, portrait, landmark, or scan for every ancestor in the 14-generation tree. */
+/** Resolve a rich historical photograph, portrait, landmark, or scan for every ancestor in the 17-generation tree. */
 export function getPersonVisual(personId: string, branch: BranchKey, gen: number): PersonVisual {
+  const bespoke = BESPOKE_PORTRAITS[personId]
+  if (bespoke) return bespoke
+
   const direct = PERSON_VISUALS[personId]
   if (direct) return direct
 
-  const linkedDoc = ARCHIVAL_DOCS.find(
-    (d) => Boolean(d.imageUrl) && d.relatedPersonIds.includes(personId)
+  const realPhotoDoc = ARCHIVAL_DOCS.find(
+    (d) =>
+      Boolean(d.imageUrl) &&
+      !d.imageUrl!.endsWith('.svg') &&
+      !d.id.startsWith('doc-ia-') &&
+      d.relatedPersonIds.includes(personId)
   )
-  if (linkedDoc && linkedDoc.imageUrl) {
+  if (realPhotoDoc && realPhotoDoc.imageUrl) {
     return {
-      imageUrl: linkedDoc.imageUrl,
-      caption: linkedDoc.summary,
-      docId: linkedDoc.id,
-      kindLabel: linkedDoc.mediaKind === 'scan' ? 'Primary Scan' : 'Archival Visual',
+      imageUrl: realPhotoDoc.imageUrl,
+      caption: realPhotoDoc.summary,
+      docId: realPhotoDoc.id,
+      kindLabel:
+        realPhotoDoc.mediaKind === 'artwork'
+          ? 'Historical Plate'
+          : realPhotoDoc.mediaKind === 'landmark'
+            ? 'Ancestral Landmark'
+            : 'Archival Photograph',
+    }
+  }
+
+  const anyRealImgDoc = ARCHIVAL_DOCS.find(
+    (d) =>
+      Boolean(d.imageUrl) &&
+      !d.imageUrl!.endsWith('.svg') &&
+      d.relatedPersonIds.includes(personId)
+  )
+  if (anyRealImgDoc && anyRealImgDoc.imageUrl) {
+    return {
+      imageUrl: anyRealImgDoc.imageUrl,
+      caption: anyRealImgDoc.summary,
+      docId: anyRealImgDoc.id,
+      kindLabel: 'Digitized Volume Plate',
     }
   }
 

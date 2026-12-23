@@ -1200,8 +1200,17 @@ export function FanChartExplorer({
                     onClick={() => onOpenPersonCard(person.id)}
                   >
                     <span className="tb-life-name">
-                      {getPersonFirstName(person)}{' '}
-                      <span style={{ opacity: 0.65, fontWeight: 500 }}>{surname}</span>
+                      <img
+                        src={resolveAvatar(person)}
+                        alt=""
+                        className="tb-life-avatar"
+                        style={{ borderColor: color }}
+                        loading="lazy"
+                      />
+                      <span>
+                        {getPersonFirstName(person)}{' '}
+                        <span style={{ opacity: 0.65, fontWeight: 500 }}>{surname}</span>
+                      </span>
                     </span>
                     <div className="tb-life-track">
                       <span
@@ -1238,8 +1247,25 @@ export function FanChartExplorer({
             </div>
 
             <div className="tb-path-header">
-              <h3>{activePath.title}</h3>
-              <p>{activePath.summary}</p>
+              <div className="tb-path-header-art">
+                <img
+                  src={
+                    activePath.id.includes('hicks') || activePath.id.includes('cavan')
+                      ? './docs/tree/summary-art/ch3-drumbullion-salisbury.jpg'
+                      : activePath.id.includes('mayflower') || activePath.id.includes('bradford')
+                        ? './docs/tree/summary-art/ch1-mayflower-1620.jpg'
+                        : activePath.id.includes('gerding') || activePath.id.includes('missouri')
+                          ? './docs/tree/summary-art/ch4-missouri-union.jpg'
+                          : './docs/tree/summary-art/frontispiece-convergence.jpg'
+                  }
+                  alt={activePath.title}
+                  loading="lazy"
+                />
+              </div>
+              <div className="tb-path-header-copy">
+                <h3>{activePath.title}</h3>
+                <p>{activePath.summary}</p>
+              </div>
             </div>
 
             <div className="tb-path-steps">
@@ -1582,41 +1608,48 @@ export function CommandSearchModal({
           <div className="tb-cmd-section-label">
             Relatives ({results.matchedPeople.length}) · Click to open Life Story
           </div>
-          {results.matchedPeople.map((p) => (
-            <div key={p.id} className="tb-cmd-row">
-              <button
-                type="button"
-                className="tb-cmd-main"
-                onClick={() => {
-                  onSelectPerson(p.id)
-                  onClose()
-                }}
-              >
-                <span
-                  className="tb-branch-dot"
-                  style={{ background: getSurnameHex(getPersonSurname(p)) }}
-                />
-                <div style={{ minWidth: 0, textAlign: 'left' }}>
-                  <div style={{ fontWeight: 600, color: '#F3F0E8', fontSize: 13.5 }}>
-                    {p.name} <span style={{ opacity: 0.65, fontWeight: 400 }}>({p.years})</span>
+          {results.matchedPeople.map((p) => {
+            const pCol = getSurnameHex(getPersonSurname(p))
+            const pImg = getPersonVisual(p.id, p.branch, p.gen).imageUrl
+            return (
+              <div key={p.id} className="tb-cmd-row">
+                <button
+                  type="button"
+                  className="tb-cmd-main"
+                  onClick={() => {
+                    onSelectPerson(p.id)
+                    onClose()
+                  }}
+                >
+                  <img
+                    src={pImg}
+                    alt=""
+                    className="tb-cmd-avatar"
+                    style={{ borderColor: pCol }}
+                    loading="lazy"
+                  />
+                  <div style={{ minWidth: 0, textAlign: 'left' }}>
+                    <div style={{ fontWeight: 600, color: '#F3F0E8', fontSize: 13.5 }}>
+                      {p.name} <span style={{ opacity: 0.65, fontWeight: 400 }}>({p.years})</span>
+                    </div>
+                    <div style={{ fontSize: 11.5, color: '#A59F95' }}>
+                      {getRelationshipToEgo(egoPersonId, p.id)} · {p.places}
+                    </div>
                   </div>
-                  <div style={{ fontSize: 11.5, color: '#A59F95' }}>
-                    {getRelationshipToEgo(egoPersonId, p.id)} · {p.places}
-                  </div>
-                </div>
-              </button>
-              <button
-                type="button"
-                className="tb-cmd-center-btn"
-                onClick={() => {
-                  onCenterEgo(p.id)
-                  onClose()
-                }}
-              >
-                Center tree
-              </button>
-            </div>
-          ))}
+                </button>
+                <button
+                  type="button"
+                  className="tb-cmd-center-btn"
+                  onClick={() => {
+                    onCenterEgo(p.id)
+                    onClose()
+                  }}
+                >
+                  Center tree
+                </button>
+              </div>
+            )
+          })}
 
           {results.matchedDocs.length > 0 && (
             <>
@@ -1633,7 +1666,11 @@ export function CommandSearchModal({
                       onClose()
                     }}
                   >
-                    <span style={{ fontSize: 13 }}>📄</span>
+                    {d.imageUrl ? (
+                      <img src={d.imageUrl} alt="" className="tb-cmd-doc-thumb" loading="lazy" />
+                    ) : (
+                      <span style={{ fontSize: 13 }}>📄</span>
+                    )}
                     <div style={{ minWidth: 0, textAlign: 'left' }}>
                       <div style={{ fontWeight: 600, color: '#F3F0E8', fontSize: 13 }}>
                         {d.title}

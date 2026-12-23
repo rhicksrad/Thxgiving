@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { NavLink, useLocation } from 'react-router'
-import { BookOpen, CalendarDays, Gift, House, Images, LockKeyhole, Menu, MessagesSquare, Trophy, Users, X } from 'lucide-react'
+import { BookOpen, CalendarDays, Gift, House, Images, LockKeyhole, LogOut, Menu, MessagesSquare, Trophy, Users, X } from 'lucide-react'
 import { useAuth } from '../auth'
 import Logo from './Logo'
 import { Avatar, badgeFor, DEFAULT_BADGE } from './Avatar'
@@ -26,7 +26,7 @@ const NAV = [
 ]
 
 export default function Layout({ children }: { children: ReactNode }) {
-  const { me } = useAuth()
+  const { me, signedIn, signOut } = useAuth()
   const theme = useTheme()
   // A new page starts at the top, like an app, instead of keeping the last page's scroll.
   const { pathname } = useLocation()
@@ -63,6 +63,18 @@ export default function Layout({ children }: { children: ReactNode }) {
             <span className="me-name">{me.display_name}</span>
           </NavLink>
         )}
+        {signedIn && (
+          <button
+            type="button"
+            className="topbar-logout"
+            onClick={signOut}
+            title="Log out of hicksfamily.app"
+            aria-label="Log out"
+          >
+            <LogOut size={16} strokeWidth={2} aria-hidden="true" />
+            <span className="topbar-logout-label">Log out</span>
+          </button>
+        )}
         <SiteMenu />
       </header>
       <div className="app-scroll">
@@ -76,6 +88,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
 /** Every page of the site, behind one button. Closes when you pick one, tap outside, or press Escape. */
 function SiteMenu() {
+  const { signedIn, signOut } = useAuth()
   const [open, setOpen] = useState(false)
   const wrap = useRef<HTMLDivElement>(null)
   const { pathname } = useLocation()
@@ -100,6 +113,22 @@ function SiteMenu() {
               <n.Icon size={19} strokeWidth={1.9} aria-hidden="true" />{n.label}
             </NavLink>
           ))}
+          {signedIn && (
+            <>
+              <div className="menu-divider" role="separator" />
+              <button
+                type="button"
+                className="menu-logout"
+                onClick={() => {
+                  setOpen(false)
+                  signOut()
+                }}
+              >
+                <LogOut size={19} strokeWidth={1.9} aria-hidden="true" />
+                Log out
+              </button>
+            </>
+          )}
         </nav>
       )}
     </div>

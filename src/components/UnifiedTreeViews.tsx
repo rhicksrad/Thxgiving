@@ -341,7 +341,9 @@ export function PersonSlideOverDrawer({
 
   const surname = getPersonSurname(person)
   const surnameColor = getSurnameHex(surname)
+  const personVisual = getPersonVisual(person.id, person.branch, person.gen)
   const avatarUrl = resolveAvatarUrl(person, liveAvatarByPersonId)
+  const heroImageUrl = liveAvatarByPersonId?.[person.id] ?? personVisual.imageUrl
   const relLabel = getRelationshipToEgo(egoPersonId, person.id)
   const grade = inferPersonGrade(person)
   const confPct = inferConfidenceScore(person, personDocs.length)
@@ -452,6 +454,22 @@ export function PersonSlideOverDrawer({
       <div ref={scrollRef} className="utv-drawer-body">
         {tab === 'story' && (
           <div className="utv-story-flow">
+            {/* Lead Editorial Portrait / Historical Illustration Card */}
+            <figure className="utv-lead-hero">
+              <button
+                type="button"
+                className="utv-lead-hero-btn"
+                onClick={() => personVisual.docId && onOpenDoc(personVisual.docId)}
+                title="Inspect full-resolution image in archive viewer"
+              >
+                <img src={heroImageUrl} alt={person.name} loading="eager" />
+                <span className="utv-lead-hero-badge">{personVisual.kindLabel}</span>
+              </button>
+              <figcaption className="utv-lead-hero-cap">
+                {personVisual.caption}
+              </figcaption>
+            </figure>
+
             {/* Lead Editorial Profile Summary */}
             <div className="utv-lead-story">
               <div className="utv-lead-headline">{nytArticle.headline}</div>
@@ -934,6 +952,7 @@ export function WarmArtifactsView({
             <thead>
               <tr>
                 <th>#</th>
+                <th>Plate</th>
                 <th>Year</th>
                 <th>Document / Photograph</th>
                 <th>Repository</th>
@@ -944,6 +963,16 @@ export function WarmArtifactsView({
               {shownDocs.map((doc, idx) => (
                 <tr key={doc.id}>
                   <td className="utv-mono-num">{String(idx + 1).padStart(4, '0')}</td>
+                  <td style={{ width: 58 }}>
+                    <button
+                      type="button"
+                      className="utv-index-thumb-btn"
+                      onClick={() => onOpenDoc(doc.id)}
+                      title={`Inspect ${doc.title}`}
+                    >
+                      <img src={doc.imageUrl} alt="" loading="lazy" />
+                    </button>
+                  </td>
                   <td style={{ whiteSpace: 'nowrap', fontWeight: 600 }}>{doc.year}</td>
                   <td>
                     <button
@@ -1235,6 +1264,34 @@ export function WarmTimelineView({
               ? 'Twelve verified moments when distant ancestors from completely separate branches worshiped in the same church, served as each other’s Town Clerk, marched past each other’s farms, or fought in adjacent trenches 17 to 330+ years before their descendants wed.'
               : 'Click any soldier or ancestor below to open their Life Story card immediately.'}
           </p>
+          <figure className="utv-tl-banner-fig">
+            <button
+              type="button"
+              className="utv-book-img-btn"
+              onClick={() =>
+                onOpenDoc(
+                  lens === 'crossed'
+                    ? 'doc-art-timeline-crossed'
+                    : lens === 'crises'
+                      ? 'doc-art-timeline-crises'
+                      : 'doc-art-timeline-wars'
+                )
+              }
+              title="Open full-resolution frieze in archive viewer"
+            >
+              <img
+                src={
+                  lens === 'crossed'
+                    ? './docs/tree/summary-art/timeline-banner-crossed-paths.jpg'
+                    : lens === 'crises'
+                      ? './docs/tree/summary-art/timeline-banner-world-crises.jpg'
+                      : './docs/tree/summary-art/timeline-banner-wars.jpg'
+                }
+                alt="Historical timeline editorial frieze"
+                className="utv-tl-banner-img"
+              />
+            </button>
+          </figure>
         </header>
 
         {(lens === 'wars' || lens === 'all') && (
@@ -1298,6 +1355,7 @@ export function WarmTimelineView({
                       const p = PEOPLE_MAP[sol.personId]
                       const surname = p ? getPersonSurname(p) : 'Hicks'
                       const col = getSurnameHex(surname)
+                      const solThumb = p ? resolveAvatarUrl(p) : war.heroImageUrl
                       return (
                         <button
                           key={`${war.id}-${sol.personId}`}
@@ -1307,9 +1365,18 @@ export function WarmTimelineView({
                           onClick={() => onSelectPerson(sol.personId)}
                         >
                           <div className="utv-soldier-head">
-                            <span style={{ fontWeight: 700 }}>
-                              {sol.rankAndName}
-                            </span>
+                            <div className="utv-soldier-id-row">
+                              <img
+                                src={solThumb}
+                                alt=""
+                                className="utv-soldier-avatar"
+                                style={{ borderColor: col }}
+                                loading="lazy"
+                              />
+                              <span style={{ fontWeight: 700 }}>
+                                {sol.rankAndName}
+                              </span>
+                            </div>
                             <span
                               className="utv-surname-pill"
                               style={{ background: `${col}22`, color: col }}
@@ -1869,11 +1936,18 @@ export function WarmPlacesAtlasView({
                     className="utv-rel-card"
                     onClick={() => onSelectPerson(p.id)}
                   >
-                    <span className="tb-branch-dot" style={{ background: col }} />
+                    <img
+                      src={resolveAvatarUrl(p)}
+                      alt=""
+                      className="utv-rel-avatar"
+                      style={{ borderColor: col }}
+                      loading="lazy"
+                    />
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div className="utv-rel-name">{p.name}</div>
                       <div className="utv-rel-meta">
-                        {p.years} · {p.places}
+                        <span className="tb-branch-dot" style={{ background: col }} />
+                        <span>{p.years} · {p.places}</span>
                       </div>
                     </div>
                     <span className="utv-rel-arrow">→</span>
@@ -1885,22 +1959,27 @@ export function WarmPlacesAtlasView({
             {selectedHub.docs.length > 0 && (
               <>
                 <div className="utv-section-kicker" style={{ marginTop: 16 }}>
-                  Regional Records &amp; Plates ({selectedHub.docs.length})
+                  Regional Photographs, Records &amp; Plates ({selectedHub.docs.length})
                 </div>
-                <div className="utv-episode-sources">
-                  {selectedHub.docs.slice(0, 10).map((d) => (
-                    <button
-                      key={d.id}
-                      type="button"
-                      className="utv-source-row-btn"
-                      onClick={() => onOpenDoc(d.id)}
-                    >
-                      <span>📄</span>
-                      <span>
-                        {d.year} · {d.title}
-                      </span>
-                    </button>
-                  ))}
+                <div className="utv-place-doc-grid">
+                  {selectedHub.docs
+                    .slice()
+                    .sort((a, b) => Number(a.imageUrl?.endsWith('.svg')) - Number(b.imageUrl?.endsWith('.svg')))
+                    .slice(0, 12)
+                    .map((d) => (
+                      <button
+                        key={d.id}
+                        type="button"
+                        className="utv-place-doc-tile"
+                        onClick={() => onOpenDoc(d.id)}
+                      >
+                        {d.imageUrl && <img src={d.imageUrl} alt={d.title} loading="lazy" />}
+                        <div className="utv-place-doc-meta">
+                          <span className="utv-place-doc-yr">{d.year}</span>
+                          <span className="utv-place-doc-ttl">{d.title}</span>
+                        </div>
+                      </button>
+                    ))}
                 </div>
               </>
             )}
@@ -2078,6 +2157,21 @@ export function CohesiveSummaryView({
         {/* Quiet Archival Colophon: Evidentiary Rules, Free Repositories & Master GEDCOM */}
         <footer className="utv-book-colophon">
           <div className="utv-book-chapter-rule" />
+          <figure className="utv-book-figure" style={{ marginTop: 10, marginBottom: 26 }}>
+            <button
+              type="button"
+              className="utv-book-img-btn"
+              onClick={() => onOpenDoc?.('doc-art-summary-colophon')}
+              title="Open Master Archive vignette in viewer"
+            >
+              <img
+                src="./docs/tree/summary-art/summary-colophon-archive-desk.jpg"
+                alt="Sunlit oak genealogical table with leather parish register, ship manifest scroll, magnifying glass, and compass over a coastal chart"
+                className="utv-book-img"
+                loading="lazy"
+              />
+            </button>
+          </figure>
           <div className="utv-book-kicker">Methodology &amp; Master Archive</div>
           <h3 className="utv-book-chapter-title" style={{ fontSize: 24 }}>
             Evidentiary Rules &amp; Primary Sources
