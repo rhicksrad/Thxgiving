@@ -39,6 +39,7 @@ export interface PersonNode {
   spouseNames?: string[]
   loginAliases?: string[]
   confidenceScore?: number
+  isProvisionalExtension?: boolean
   evidenceGrade?: EvidenceGrade
   primarySource?: string
   researchClaims?: PersonResearchClaim[]
@@ -2515,7 +2516,8 @@ export const PEOPLE: PersonNode[] = [
         "citation": "Warren County Marriage Register (1866–1881) & Missouri State Archives Death Certificates Queue."
       }
     ],
-    "fatherId": "henry-gerding-warren"
+    "fatherId": "henry-gerding-warren",
+    "motherId": "emma-niemann-gerding"
   },
   {
     "id": "emma-dickmann",
@@ -2759,7 +2761,8 @@ export const PEOPLE: PersonNode[] = [
         "citation": "St. James Evangelical Records (Big Spring, Montgomery Co.) & Pinckney/New Franklin Immanuel UCC Registers."
       }
     ],
-    "fatherId": "william-heinrich-schroer"
+    "fatherId": "william-heinrich-schroer",
+    "motherId": "charlotte-dothage-schroer"
   },
   {
     "id": "robert-h-hicks",
@@ -8324,7 +8327,8 @@ export const PEOPLE: PersonNode[] = [
         "claim": "Identified as the sole William Cassidy occupier in Killashandra Parish on the 1857 Griffith’s Valuation, farming Drumconlester townland (Sheet 19) directly across the boundary from Richard & John Hicks in Drumbullion.",
         "citation": "Griffith’s Primary Valuation, Co. Cavan, Killashandra Parish (1857), Sheet 19."
       }
-    ]
+    ],
+    "fatherId": "john-cassidy-killashandra-1796"
   },
   {
     "id": "john-hicks-sr-drumbullion",
@@ -8382,12 +8386,13 @@ export const PEOPLE: PersonNode[] = [
       "doc-vault-cbt-1841-killashandra-houses-22-23-25",
       "doc-vault-cbt-1707-betham-kilkannan-will"
     ],
-    "confidenceScore": 96
+    "confidenceScore": 96,
+    "fatherId": "richard-hickes-killashandra"
   },
   {
     "id": "john-hickes-kilkannan",
     "name": "John Hickes of Kilkannan, Gentleman (Erne Corridor Clan Anchor)",
-    "gen": 10,
+    "gen": 11,
     "genTitle": "Generation 10 · Early County Cavan Surname Anchor · 1707 Prerogative Will",
     "years": "c. 1645–1707",
     "birth": "c. 1645 · Restoration / Ulster Plantation Era",
@@ -8395,7 +8400,7 @@ export const PEOPLE: PersonNode[] = [
     "places": "Kilkannan (Upper River Erne Corridor near Belturbet / Killashandra), County Cavan, Ireland",
     "role": "Earliest Documented County Cavan Hickes/Hicks Estate Testator (Betham Will Abstracts)",
     "branch": "hicks",
-    "evidenceGrade": "Established",
+    "evidenceGrade": "Provisional",
     "primarySource": "Sir William Betham Genealogical Will Abstracts (Genealogical Office, Dublin / NAI); Sir Arthur Vicars, Index to the Prerogative Wills of Ireland, 1536–1810 (1897), p. 228.",
     "bio": "Earliest recorded bearer of the Hickes/Hicks surname in County Cavan’s Upper Erne river corridor, seated just eight miles north of Drumbullion and Killeshandra. Though his original 1707 Prerogative Court will burned in the 1922 Four Courts fire, Ulster King of Arms Sir William Betham’s 19th-century Genealogical Abstracts (and Sir Arthur Vicars’ 1897 Index) preserved his 1707 County Cavan estate and family roster — already carrying the signature Cavan given names John Hickes, Richard Hickes, and Thomas Hickes — bridged across the pre-register gap toward Drumbullion by registered Protestant freeholder William Hicks on the May 1761 County Cavan Parliamentary Poll Book. (Shown as the documented early Cavan regional surname anchor prior to Killeshandra’s surviving 18th-century leases.)",
     "docIds": [
@@ -8411,7 +8416,7 @@ export const PEOPLE: PersonNode[] = [
       "doc-wm-belturbet-river-erne-cavan",
       "doc-vault-cbt-1707-betham-kilkannan-will"
     ],
-    "confidenceScore": 93,
+    "confidenceScore": 80,
     "researchClaims": [
       {
         "grade": "Established",
@@ -8423,7 +8428,8 @@ export const PEOPLE: PersonNode[] = [
         "claim": "Serves as the documented Restoration-era Erne Valley clan anchor eight miles from Drumbullion (sharing signature given names John, Richard, and Thomas), with exact generational link to c. 1760 John Hicks Sr. left unwired per >= 90% rule.",
         "citation": "Betham Genealogical Abstracts & 1761 County Cavan Poll Book."
       }
-    ]
+    ],
+    "isProvisionalExtension": true
   },
   {
     "id": "william-bradford-sr",
@@ -8524,7 +8530,8 @@ export const PEOPLE: PersonNode[] = [
       "doc-rec-william-bradford-austerfield",
       "doc-rec-william-bradford-sr"
     ],
-    "confidenceScore": 96
+    "confidenceScore": 96,
+    "fatherId": "robert-bradford-wellingley"
   },
   {
     "id": "john-hanson",
@@ -8564,7 +8571,8 @@ export const PEOPLE: PersonNode[] = [
         "claim": "Probable kinship to the Hanson yeomen of neighboring Bawtry and Doncaster is indicated by West Riding subsidy rolls, though pre-1559 Austerfield parish registers do not survive.",
         "citation": "William Bradford Browne, NEHGR 83 (1929): 53–56."
       }
-    ]
+    ],
+    "fatherId": "thomas-hanson-austerfield"
   },
   {
     "id": "margaret-gresham",
@@ -8767,7 +8775,8 @@ export const PEOPLE: PersonNode[] = [
         "claim": "Older passenger reconstructions placed Thomas Richards aboard the March 1630 Mary and John, whereas April 1632 Pitminster ecclesiastical court presentments of wife Welthian prove the household emigrated in 1632/3.",
         "citation": "Anderson, The Great Migration Begins, 3:1580, 1583."
       }
-    ]
+    ],
+    "fatherId": "thomas-richards-sr-pitminster"
   },
   {
     "id": "welthian-loring",
@@ -9335,7 +9344,8 @@ export const PEOPLE: PersonNode[] = [
         "claim": "Son of John Rogers of Watford (d. 1558/9) and Joan, documented in earlier Tudor Watford subsidy and probate rolls.",
         "citation": "Clifford L. Stott, The Genealogist 10 (1989): 139–41."
       }
-    ]
+    ],
+    "fatherId": "william-rogers-elder-watford"
   },
   {
     "id": "eleanor-rogers-watford",
@@ -9795,7 +9805,8 @@ export const PEOPLE: PersonNode[] = [
       "doc-ia-mass-rev-v2-bosworth-plymouth",
       "doc-vault-s3-bosworth-revwar-1776"
     ],
-    "confidenceScore": 98
+    "confidenceScore": 98,
+    "fatherId": "john-goodspeed-rochester"
   },
   {
     "id": "silence-maxham",
@@ -10240,7 +10251,9 @@ export const PEOPLE: PersonNode[] = [
       "doc-rec-rebecca-wood-cobb",
       "doc-vault-s3-plymouth-plympton-totman-cobb"
     ],
-    "confidenceScore": 96
+    "confidenceScore": 96,
+    "fatherId": "nathaniel-cobb-sr-plympton",
+    "motherId": "mary-waterman-cobb"
   },
   {
     "id": "rebecca-wood-cobb",
@@ -10370,7 +10383,8 @@ export const PEOPLE: PersonNode[] = [
       "doc-ia-colton-1912-quartermaster-george",
       "doc-vault-s3-longmeadow-colton-somers-buell"
     ],
-    "confidenceScore": 98
+    "confidenceScore": 98,
+    "motherId": "sarah-griswold-colton"
   },
   {
     "id": "joanna-warriner",
@@ -10398,7 +10412,9 @@ export const PEOPLE: PersonNode[] = [
       "doc-ia-colton-1912-quartermaster-george",
       "doc-vault-s3-longmeadow-colton-somers-buell"
     ],
-    "confidenceScore": 98
+    "confidenceScore": 98,
+    "fatherId": "joseph-warriner",
+    "motherId": "mary-montague-warriner"
   },
   {
     "id": "capt-thomas-colton",
@@ -10421,7 +10437,8 @@ export const PEOPLE: PersonNode[] = [
       "doc-ia-colton-1912-quartermaster-george",
       "doc-vault-s3-longmeadow-colton-somers-buell"
     ],
-    "confidenceScore": 98
+    "confidenceScore": 98,
+    "motherId": "deborah-gardner-colton"
   },
   {
     "id": "qm-george-colton",
@@ -10546,7 +10563,8 @@ export const PEOPLE: PersonNode[] = [
       "doc-wm-killingworth-clinton-colonial-conn",
       "doc-vault-s3-killingworth-1732-capt-samuel-buell"
     ],
-    "confidenceScore": 98
+    "confidenceScore": 98,
+    "fatherId": "john-stevens-guilford"
   },
   {
     "id": "mary-meigs",
@@ -10574,7 +10592,9 @@ export const PEOPLE: PersonNode[] = [
       "doc-wm-killingworth-clinton-colonial-conn",
       "doc-vault-s3-killingworth-1732-capt-samuel-buell"
     ],
-    "confidenceScore": 98
+    "confidenceScore": 98,
+    "fatherId": "john-meigs-guilford",
+    "motherId": "tamazin-fry-meigs"
   },
   {
     "id": "samuel-buell-windsor",
@@ -10765,7 +10785,9 @@ export const PEOPLE: PersonNode[] = [
         "claim": "Served twenty-five sessions as Deputy to the Connecticut General Court (for Windsor 1656–62 and Killingworth 1667–89), Justice of the Peace, and first Deacon of Killingworth until his death in 1691.",
         "citation": "Public Records of the Colony of Connecticut, Vols. 1–3."
       }
-    ]
+    ],
+    "fatherId": "george-griswold-kenilworth",
+    "motherId": "dousabel-griswold-kenilworth"
   },
   {
     "id": "margaret-griswold",
@@ -11079,7 +11101,9 @@ export const PEOPLE: PersonNode[] = [
       "doc-rec-samuel-blodgett-jr",
       "doc-vault-s3-woburn-increase-1635-blodgett"
     ],
-    "confidenceScore": 98
+    "confidenceScore": 98,
+    "fatherId": "william-simonds-woburn",
+    "motherId": "judith-phippen-simonds"
   },
   {
     "id": "samuel-blodgett-sr",
@@ -11166,7 +11190,8 @@ export const PEOPLE: PersonNode[] = [
       "doc-ia-spalding-1897-edward-braintree-chelmsford",
       "doc-vault-s3-woburn-increase-1635-blodgett"
     ],
-    "confidenceScore": 98
+    "confidenceScore": 98,
+    "fatherId": "robert-blodgett-stowmarket"
   },
   {
     "id": "susanna-blodgett",
@@ -11467,7 +11492,9 @@ export const PEOPLE: PersonNode[] = [
       "doc-wm-barnstable-cape-cod-great-marshes",
       "doc-vault-s3-barnstable-tisbury-windham-robinson"
     ],
-    "confidenceScore": 98
+    "confidenceScore": 98,
+    "fatherId": "daniel-wing-sandwich",
+    "motherId": "hannah-swift-wing"
   },
   {
     "id": "thomas-lombard",
@@ -11533,7 +11560,9 @@ export const PEOPLE: PersonNode[] = [
         "claim": "Removed to Windham, Conn. in 1693, serving thirty-five years as Selectman and Deacon of the First Church of Windham before dying Jan. 16, 1729/30 aged 87.",
         "citation": "Windham Town & Church Records; Old Windham Cemetery Gravestone."
       }
-    ]
+    ],
+    "fatherId": "thomas-bingham-cutler-sheffield",
+    "motherId": "anne-fenton-bingham"
   },
   {
     "id": "mary-rudd",
@@ -12027,7 +12056,9 @@ export const PEOPLE: PersonNode[] = [
         "claim": "Married Daniel Bullock in Swansea on Feb. 17, 1709/10 and bore John Bullock on March 19, 1711.",
         "citation": "Swansea Vital Records, Book A."
       }
-    ]
+    ],
+    "fatherId": "william-salisbury-jr-swansea",
+    "motherId": "anna-cole-salisbury"
   },
   {
     "id": "samuel-bullock",
@@ -12114,7 +12145,9 @@ export const PEOPLE: PersonNode[] = [
         "claim": "Survived husband Deacon Samuel Bullock’s March 1717/8 death in Rehoboth.",
         "citation": "Bristol County Probate Records 3:404 (1718)."
       }
-    ]
+    ],
+    "fatherId": "john-rouse-marshfield",
+    "motherId": "annis-pabodie-rouse"
   },
   {
     "id": "richard-bullock",
@@ -12325,7 +12358,8 @@ export const PEOPLE: PersonNode[] = [
         "claim": "Documented in the original 1692 Essex County court files both as a Salem Village witness against Sarah Good and as compassionate foster guardian taking in accused neighbors’ orphaned children.",
         "citation": "Salem Witchcraft Papers (1692); Paul Boyer & Stephen Nissenbaum, Salem Possessed (1974)."
       }
-    ]
+    ],
+    "fatherId": "john-abbe-wenham"
   },
   {
     "id": "mary-knowlton",
@@ -12363,7 +12397,8 @@ export const PEOPLE: PersonNode[] = [
         "claim": "Co-deponent with husband Samuel Abbe in the March 1692 Salem Village magistrate examinations.",
         "citation": "Salem Witchcraft Papers, Vol. 2 (Sarah Good File, March 1692)."
       }
-    ]
+    ],
+    "fatherId": "william-knowlton-ipswich"
   },
   {
     "id": "john-ormsbee",
@@ -13004,7 +13039,8 @@ export const PEOPLE: PersonNode[] = [
         "claim": "Because Peter Teeple died seven years before the 1850 individual-name census, his wife’s given and maiden name remain an active Montgomery County deed-dower research target.",
         "citation": "Montgomery County Deeds (Fonda) & 1840 Charleston Census."
       }
-    ]
+    ],
+    "motherId": "hannah-montanye"
   },
   {
     "id": "george-teeple-sloansville",
@@ -13255,7 +13291,9 @@ export const PEOPLE: PersonNode[] = [
         "claim": "Probable daughter of German-Jersey Palatine settler Harmon Shipman (Hermann Schipmann) of Tewksbury/Bedminster; held as Lead pending Hunterdon probate cross-check.",
         "citation": "Chambers, Early Germans of New Jersey (1895)."
       }
-    ]
+    ],
+    "fatherId": "jacob-shipman-tewksbury",
+    "motherId": "maria-rosina-hinnescheit"
   },
   {
     "id": "johann-georg-dippel",
@@ -13379,7 +13417,9 @@ export const PEOPLE: PersonNode[] = [
       "doc-vault-cbt-1870-1880-fonda-teeple-wood",
       "doc-vault-cbt-1887-1914-caughnawaga-wood"
     ],
-    "confidenceScore": 98
+    "confidenceScore": 98,
+    "fatherId": "robert-wood-fonda",
+    "motherId": "mary-ann-wood-fonda"
   },
   {
     "id": "abigail-wilson-wood",
@@ -13631,7 +13671,9 @@ export const PEOPLE: PersonNode[] = [
         "claim": "Earlier 17th/18th-century Feldon Warwickshire Spencer yeomen in Brailes and Honington held as Lead pending Archdeaconry of Worcester probate cross-verification.",
         "citation": "Worcester Consistory Court Probate Index & Brailes Parish Registers."
       }
-    ]
+    ],
+    "fatherId": "william-spencer-brailes",
+    "motherId": "mary-love-spencer"
   },
   {
     "id": "mary-padbury",
@@ -13992,7 +14034,9 @@ export const PEOPLE: PersonNode[] = [
       "doc-vault-cbt-1850-us-stratford-salisbury-bliss-doxtader",
       "doc-vault-cbt-1814-german-flatts-doxtader-marriage"
     ],
-    "confidenceScore": 97
+    "confidenceScore": 97,
+    "fatherId": "john-nicholas-dockstader",
+    "motherId": "catharina-van-der-werken"
   },
   {
     "id": "maria-casselman",
@@ -14036,7 +14080,9 @@ export const PEOPLE: PersonNode[] = [
         "claim": "Descends from 1710 Palatine emigrant Dietrich Kasselmann (Casselman) of Stone Arabia / German Flatts; exact filial generation held as Lead pending Stone Arabia / German Flatts baptismal cross-check.",
         "citation": "Henry Z. Jones Jr., The Palatine Families of New York (1710), Casselman Entry."
       }
-    ]
+    ],
+    "fatherId": "johann-wilhelm-casselman-jr",
+    "motherId": "catharina-heppel-casselman"
   },
   {
     "id": "capt-najah-bennett",
@@ -14244,7 +14290,8 @@ export const PEOPLE: PersonNode[] = [
         "claim": "Maternal grandson of New Haven colonist Major/Sergeant Edward Nash via mother Hannah Nash.",
         "citation": "Jacobus, Families of Old Fairfield, 1:635."
       }
-    ]
+    ],
+    "fatherId": "jacob-wakelee-stratfield"
   },
   {
     "id": "mary-beardsley",
@@ -14281,7 +14328,9 @@ export const PEOPLE: PersonNode[] = [
         "claim": "Living widow at the 1743 Fairfield probate settlement of husband Jonathan Wakelee.",
         "citation": "Fairfield Probate District Records (1743); Jacobus, 1:636."
       }
-    ]
+    ],
+    "fatherId": "samuel-beardsley-stratfield",
+    "motherId": "abigail-clark-beardsley"
   },
   {
     "id": "elnathan-stevens",
@@ -14359,7 +14408,9 @@ export const PEOPLE: PersonNode[] = [
         "claim": "Married Elnathan Stevens Feb. 15, 1727/8, bore Mary (Stevens) Bennett June 9, 1743, and lived to 1787 in Killingworth.",
         "citation": "Barbour Collection, Killingworth Vital Records."
       }
-    ]
+    ],
+    "fatherId": "thomas-hull-killingworth",
+    "motherId": "hannah-sheather-hull"
   },
   {
     "id": "harvey-c-willard",
@@ -14521,7 +14572,9 @@ export const PEOPLE: PersonNode[] = [
         "claim": "Mother of Colrain-to-Truxton pioneer Deacon Joel Call Sr. (b. Feb. 21, 1785).",
         "citation": "Vital Records of Colrain, Mass."
       }
-    ]
+    ],
+    "fatherId": "joel-chaffee-woodstock",
+    "motherId": "elizabeth-bicknell-chaffee"
   },
   {
     "id": "samuel-call-charlestown",
@@ -14604,7 +14657,9 @@ export const PEOPLE: PersonNode[] = [
         "claim": "Survived twenty-one years of widowhood after husband Samuel Call's 1747 probate, dying Dec. 31, 1768.",
         "citation": "Oxford & Montague Vital Records; Worcester Co. Probate."
       }
-    ]
+    ],
+    "fatherId": "samuel-sprague-jr-malden",
+    "motherId": "sarah-green-sprague"
   },
   {
     "id": "john-call-jr-charlestown",
@@ -14964,7 +15019,9 @@ export const PEOPLE: PersonNode[] = [
       "doc-vault-kimbrell-42",
       "doc-vault-kimbrell-47"
     ],
-    "confidenceScore": 91
+    "confidenceScore": 91,
+    "fatherId": "james-jimmie-kimbrell",
+    "motherId": "sarah-brown-kimbrell"
   },
   {
     "id": "tempa-kimbrell",
@@ -15824,7 +15881,9 @@ export const PEOPLE: PersonNode[] = [
         "claim": "Joined the historic 1804 Quaker exodus out of slaveholding North Carolina over the Appalachians into free-soil Highland County, Ohio (settling along Turtle Creek / Clear Creek near Samantha and Leesburg), where he farmed until his death on Oct. 9, 1823 (FG #82727365).",
         "citation": "Hinshaw, Vol. V (Miami & Clear Creek Monthly Meetings, Ohio); Highland Co., Ohio Probate Court (1823; FG #82727365)."
       }
-    ]
+    ],
+    "fatherId": "john-ratcliff-jr-nc",
+    "motherId": "ann-farmer-ratcliff"
   },
   {
     "id": "rachel-cashatt",
@@ -15866,7 +15925,9 @@ export const PEOPLE: PersonNode[] = [
         "claim": "Widowed in 1823, she made a second frontier wagon journey in her late seventies with son Edom Ratcliff Jr. into Honey Creek Township (Russiaville), Howard County, Indiana, dying on Aug. 7, 1851 at age eighty-four (FG #46575253).",
         "citation": "Russiaville Cemetery Monument, Howard Co., Ind. (FG #46575253)."
       }
-    ]
+    ],
+    "fatherId": "john-jacob-cashatt-nc",
+    "motherId": "margaret-wells-cashatt"
   },
   {
     "id": "william-david-coy",
@@ -15915,7 +15976,9 @@ export const PEOPLE: PersonNode[] = [
         "claim": "Led his growing family of fifteen children over the Appalachian frontier into Garrard and Madison Counties, Kentucky, before crossing the Ohio River into Switzerland County, Indiana, where he died July 10, 1833 at age seventy-seven and was buried on Hominy Ridge (Ted Carver Farm Cemetery, Florence, Ind.; FG #6902427).",
         "citation": "1810 & 1820 Garrard/Madison Co., Ky. & 1830 Switzerland Co., Ind. Censuses; Hominy Ridge Burial Record (FG #6902427)."
       }
-    ]
+    ],
+    "fatherId": "john-coy-maryland",
+    "motherId": "sarah-woodbury-coy"
   },
   {
     "id": "mary-ann-dennis",
@@ -16237,7 +16300,9 @@ export const PEOPLE: PersonNode[] = [
         "claim": "Named for New York Erie Canal governor DeWitt Clinton; 1850 Bartholomew County, Indiana parental Jones household held as Lead pending probate and marriage-license parent verification.",
         "citation": "1850 U.S. Federal Census, Bartholomew Co., Ind. (NARA M432)."
       }
-    ]
+    ],
+    "fatherId": "daniel-jones-bartholomew",
+    "motherId": "susanna-persons-jones"
   },
   {
     "id": "margaret-rebecca-randall",
@@ -16420,7 +16485,9 @@ export const PEOPLE: PersonNode[] = [
         "claim": "Distinctive middle name 'Writer' points directly to the Writer (Reiter) family of Mount Hope / Otisville, Orange Co., N.Y. (descendants of Jasper Writer, 1749–1842); exact Randall-Writer parental marriage in Orange County held as Lead pending Orange Co. probate check.",
         "citation": "Orange County, N.Y. Deeds & Genealogical Society Register (Jasper Writer of Otisville)."
       }
-    ]
+    ],
+    "fatherId": "ziba-rundle-pickaway",
+    "motherId": "margaret-writer-rundle"
   },
   {
     "id": "sarah-stutler",
@@ -16691,7 +16758,9 @@ export const PEOPLE: PersonNode[] = [
         "claim": "Married Margaret Turner on Feb. 10, 1780 in New Jersey (recorded in Burlington/Monmouth Co. colonial marriage bonds) before pioneering the Cheat River uplands of Monongalia/Preston Co., Va., where he lived to age ninety-two in 1849.",
         "citation": "New Jersey Colonial Marriage Records (Feb. 10, 1780); 1810–1840 Monongalia/Preston Co. Censuses; Morton (1914), p. 451."
       }
-    ]
+    ],
+    "fatherId": "thomas-mcgee-cumberland-nj",
+    "motherId": "mary-davis-mcgee-nj"
   },
   {
     "id": "margaret-turner-mcgee",
@@ -17380,7 +17449,8 @@ export const PEOPLE: PersonNode[] = [
         "claim": "Descendant reconstructions and Donegal Leeper pedigrees place his father as John Leeper (b. c. 1740, County Donegal, Ulster, Ireland) within the broader Ulster Scots Leeper clan whose earlier kinsman James Leeper swore a 1739 Importation Oath from Ireland in Orange/Augusta County, Virginia — held as a Lead pending an extant pre-1770 Donegal parish baptismal entry.",
         "citation": "WVU Harry T. Leeper & Thomas M. Leeper Diaries; Orange/Augusta Co., Va. Order Book Importation Oaths (1739); Donegal Ulster Reconstructions."
       }
-    ]
+    ],
+    "fatherId": "john-leeper-donegal"
   },
   {
     "id": "mary-polly-meyers",
@@ -17566,7 +17636,9 @@ export const PEOPLE: PersonNode[] = [
         "claim": "Returned home to western Virginia after nearly five years in Shawnee and British captivity, married Elizabeth Ford at Mercersburg, Franklin Co., Pa. on Feb. 10, 1789, commanded a Monongalia County militia company as Captain, and died April 19, 1808 (honored by a dedicated DAR stone monument in Marion Co., W.Va.).",
         "citation": "NARA Pension File W.6733; Upper West Conococheague Presbyterian Register, Mercersburg, Pa. (Feb. 10, 1789); FG #64735157."
       }
-    ]
+    ],
+    "fatherId": "william-james-cochran",
+    "motherId": "hannah-mitchell-cochran"
   },
   {
     "id": "elizabeth-ford-cochran",
@@ -19150,7 +19222,9 @@ export const PEOPLE: PersonNode[] = [
       "doc-rec-william-heinrich-schroer",
       "doc-rec-johann-heinrich-wilhelm-schroer",
       "doc-rec-maria-elsabein-kuck"
-    ]
+    ],
+    "fatherId": "johann-hermann-schroer-1768",
+    "motherId": "anna-elisabeth-wallmann"
   },
   {
     "id": "maria-elsabein-kuck",
@@ -19199,7 +19273,9 @@ export const PEOPLE: PersonNode[] = [
       "doc-rec-william-heinrich-schroer",
       "doc-rec-johann-heinrich-wilhelm-schroer",
       "doc-rec-maria-elsabein-kuck"
-    ]
+    ],
+    "fatherId": "johann-wilhelm-kuck",
+    "motherId": "catharina-elisabeth-dauve"
   },
   {
     "id": "johannes-dippel-altenkirchen",
@@ -20011,7 +20087,9 @@ export const PEOPLE: PersonNode[] = [
       "doc-vault-cbt-1744-1778-bristol-deeds-eddy-bullock",
       "doc-rec-samuel-eddy-swansea",
       "doc-rec-sarah-estabrook-eddy"
-    ]
+    ],
+    "fatherId": "thomas-estabrook-swansea",
+    "motherId": "sarah-woodcock-estabrook"
   },
   {
     "id": "caleb-eddy-swansea",
@@ -20341,7 +20419,9 @@ export const PEOPLE: PersonNode[] = [
       "doc-vault-cbt-1781-waterbury-brigade-najah-bennett",
       "doc-rec-isaac-bennett-stratfield",
       "doc-rec-lt-james-bennett-fairfield"
-    ]
+    ],
+    "fatherId": "james-bennett-concord",
+    "motherId": "hannah-wheeler-bennett"
   },
   {
     "id": "polly-bishop-dunham",
@@ -20417,7 +20497,8 @@ export const PEOPLE: PersonNode[] = [
     "docIds": [
       "doc-vault-s3-attleborough-dunham-vrs",
       "doc-rec-ruth-cobb-dunham"
-    ]
+    ],
+    "fatherId": "nathaniel-cobb-attleborough"
   },
   {
     "id": "nathaniel-dunham-ii",
@@ -20922,7 +21003,8 @@ export const PEOPLE: PersonNode[] = [
       "doc-vault-tilley-1612-robert-will",
       "doc-rec-william-tilley-henlow",
       "doc-rec-agnes-tilley-henlow"
-    ]
+    ],
+    "motherId": "margaret-tilley-henlow"
   },
   {
     "id": "agnes-tilley-henlow",
@@ -20997,7 +21079,9 @@ export const PEOPLE: PersonNode[] = [
       "doc-vault-tilley-1578-william-will",
       "doc-rec-william-tilley-henlow",
       "doc-rec-thomas-tilley-henlow"
-    ]
+    ],
+    "fatherId": "henry-tilley-henlow",
+    "motherId": "johan-tilley-henlow"
   },
   {
     "id": "edmund-hobart",
@@ -21236,7 +21320,9 @@ export const PEOPLE: PersonNode[] = [
       "doc-vault-kimbrell-20",
       "doc-rec-john-c-pitzer",
       "doc-rec-elizabeth-piper-pitzer"
-    ]
+    ],
+    "fatherId": "matthias-pitzer-berkeley",
+    "motherId": "margaret-pitzer-berkeley"
   },
   {
     "id": "elizabeth-piper-pitzer",
@@ -21504,7 +21590,9 @@ export const PEOPLE: PersonNode[] = [
       "doc-rec-edward-hartley",
       "doc-rec-joseph-hartley-sr",
       "doc-rec-elizabeth-wasson"
-    ]
+    ],
+    "fatherId": "thomas-hartley-solebury",
+    "motherId": "elizabeth-paxson-hartley"
   },
   {
     "id": "elizabeth-wasson",
@@ -21588,7 +21676,9 @@ export const PEOPLE: PersonNode[] = [
       "doc-vault-holt-26",
       "doc-rec-john-adam-stutler",
       "doc-rec-sarah-abigail-hughes"
-    ]
+    ],
+    "fatherId": "johann-adam-stutler-sr",
+    "motherId": "mary-newberger-stutler"
   },
   {
     "id": "sarah-abigail-hughes",
@@ -21626,7 +21716,9 @@ export const PEOPLE: PersonNode[] = [
       "doc-vault-holt-52",
       "doc-rec-john-adam-stutler",
       "doc-rec-sarah-abigail-hughes"
-    ]
+    ],
+    "fatherId": "ellis-hughes-west-fork",
+    "motherId": "susannah-anderson-hughes"
   },
   {
     "id": "samuel-upton",
@@ -21665,7 +21757,9 @@ export const PEOPLE: PersonNode[] = [
       "doc-vault-holt-26",
       "doc-rec-samuel-upton",
       "doc-rec-mary-ann-lanham"
-    ]
+    ],
+    "fatherId": "thomas-upton-piscataway",
+    "motherId": "martha-bax-upton"
   },
   {
     "id": "mary-ann-lanham",
@@ -21703,7 +21797,9 @@ export const PEOPLE: PersonNode[] = [
       "doc-vault-holt-53",
       "doc-rec-samuel-upton",
       "doc-rec-mary-ann-lanham"
-    ]
+    ],
+    "fatherId": "stephen-lanham-sr",
+    "motherId": "leah-lanham-piscataway"
   },
   {
     "id": "henry-gerding-warren",
@@ -21852,7 +21948,7444 @@ export const PEOPLE: PersonNode[] = [
     "bio": "Daughter of Connecticut colonist Sgt. Richard Hubbell; married Deacon Josiah Stevens in Killingworth on June 25, 1699 and raised Elnathan Stevens alongside his Buell first cousins in Killingworth.",
     "docIds": [
       "doc-buell-1956-bradford"
-    ]
+    ],
+    "fatherId": "sgt-richard-hubbell",
+    "motherId": "elizabeth-gaylord-hubbell"
+  },
+  {
+    "id": "richard-hickes-killashandra",
+    "name": "Richard Hickes of Killashandra & Castlecraig",
+    "gen": 9,
+    "genTitle": "Generation 9 · 6th-Great-Grandfather (Provisional)",
+    "years": "c. 1725–bef. 1800",
+    "birth": "c. 1725 · Upper Erne Corridor / Killashandra Parish, County Cavan, Ireland",
+    "death": "bef. 1800 · Manor of Castlecraig / Killashandra, County Cavan, Ireland",
+    "places": "Kilkannan / Belturbet Corridor -> Manor of Castlecraig (Farnham Estate), Killashandra, Co. Cavan, Ireland",
+    "role": "18th-Century Manor of Castlecraig Protestant Leaseholder (Upper Erne Bridge)",
+    "branch": "hicks",
+    "fatherId": "john-hickes-jr-kilkannan",
+    "confidenceScore": 78,
+    "evidenceGrade": "Provisional",
+    "primarySource": "NLI Farnham Estate Papers (Manor of Castlecraig Lease Continuity, MS 41,131/11 Context); May 1761 County Cavan Parliamentary Poll Book (Protestant Freeholder Hicks Cluster); Sir William Betham Will Abstracts (1707 Kilkannan Will).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Reconstructed father of John Hicks Sr. ('John Hix Snr.', c. 1760–1840) on the Manor of Castlecraig / Farnham Estate in Killashandra Parish, where John Hicks Sr. passed the signature given name Richard to his eldest documented son Richard Hicks (b. c. 1791) and maintained multi-life leasehold tenure in Drumbullion. Graded 78% Provisional because Killashandra Church of Ireland baptismal registers prior to 1788 do not survive to supply a direct christening entry.",
+        "citation": "NLI Farnham Papers MS 41,131/11; 1841 Killashandra Census (Drumbullion Houses 22–25); May 1761 Co. Cavan Poll Book."
+      }
+    ],
+    "bio": "Mid-eighteenth-century Ulster Protestant tenant farmer in the Manor of Castlecraig on the Maxwell (Baron Farnham) estate at Killashandra, bridging the Upper Erne Hickes gentry-yeoman cluster into Drumbullion townland. His placement immediately above c. 1760 leaseholder John Hicks Sr. reflects multi-life Farnham leasehold continuity, tight eight-mile Upper Erne geography, and strict Irish eldest-son onomastic transmission to cartmaker and £10 freeholder Richard Hicks (b. c. 1791), while remaining graded Provisional owing to the loss of pre-1788 Killashandra Church of Ireland baptismal books.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "john-hickes-jr-kilkannan",
+    "name": "John Hickes Jr. of Kilkannan & Upper Erne",
+    "gen": 10,
+    "genTitle": "Generation 10 · 7th-Great-Grandfather (Provisional)",
+    "years": "c. 1685–aft. 1736",
+    "birth": "c. 1685 · Kilkannan (Upper River Erne Corridor), County Cavan, Ireland",
+    "death": "aft. 1736 · Upper Erne Valley / Killashandra Corridor, County Cavan, Ireland",
+    "places": "Kilkannan (Belturbet / Upper Erne) -> Killashandra Corridor, County Cavan, Ireland",
+    "role": "Early Georgian County Cavan Leaseholder & Son of 1707 Testator John Hickes",
+    "branch": "hicks",
+    "fatherId": "john-hickes-kilkannan",
+    "confidenceScore": 77,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Sir William Betham Genealogical Will Abstracts (1707 Prerogative Will of John Hickes of Kilkannan, Co. Cavan, Gent.); Sir Arthur Vicars, Index to the Prerogative Wills of Ireland, 1536–1810 (1897), p. 228.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Attested in Sir William Betham's pre-1922 Genealogical Office abstract of the 1707 Armagh Prerogative Will of 'John Hickes of Kilkannan, Co. Cavan, gentleman' (preserving the County Cavan family given-name cluster John, Richard, Thomas, and Peter Hickes eight miles north of Drumbullion). Graded 77% Provisional because the original 1707 will perished in the 1922 Four Courts fire and early Georgian Killashandra vestry/baptismal rolls before 1780 are lost.",
+        "citation": "Betham Will Abstracts (GO/NAI Dublin); Vicars, Index to the Prerogative Wills of Ireland (1897), p. 228."
+      }
+    ],
+    "bio": "Queen Anne and early Georgian-era heir of the Kilkannan Hickes household along County Cavan's Upper Erne waterway, eight miles downriver from Killashandra and Drumbullion. Preserved in Ulster King of Arms Sir William Betham's nineteenth-century abstracts of his father's 1707 Prerogative Court of Armagh will before the 1922 Four Courts destruction, his generation anchors the scarce Cavan Protestant surname across the early eighteenth-century parish-register gap.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "john-cassidy-killashandra-1796",
+    "name": "John Cassidy of Killashandra",
+    "gen": 8,
+    "genTitle": "Generation 8 · 5th-Great-Grandfather (Provisional)",
+    "years": "c. 1762–aft. 1796",
+    "birth": "c. 1762 · Killashandra Parish, Barony of Tullyhunco, County Cavan, Ireland",
+    "death": "aft. 1796 · Killashandra Parish, County Cavan, Ireland",
+    "places": "Killashandra Parish (Drumconlester / Tullyhunco Linen District), Co. Cavan, Ireland",
+    "role": "1796 Irish Linen Board Spinning-Wheel Bounty Recipient (Killashandra Parish)",
+    "branch": "hicks",
+    "confidenceScore": 76,
+    "evidenceGrade": "Provisional",
+    "primarySource": "1796 Spinning Wheel Premium Entitlement List (Irish Linen Board Flax Growers Bounty Roll), Killashandra Parish, County Cavan ('John Cassidy, Killashandra'); 1857 Griffith's Valuation Context, Drumconlester (OS Sheet 19).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Documented as the sole registered Cassidy flax-bounty householder in Killashandra Civil Parish on the 1796 Irish Linen Board Spinning-Wheel Entitlement Roll ('John Cassidy, Killashandra'), two years before William Cassidy (c. 1798–aft. 1857) of Drumconlester was born in the same parish (where the Drumconlester Cassidy holding subsequently passed to farmer John Cassidy by 1862). Graded 76% Provisional pending lost late-18th-century Killashandra baptismal registers.",
+        "citation": "1796 Irish Flax Growers List, Co. Cavan, Killashandra Parish; Griffith's Primary Valuation (1857), Drumconlester, OS Sheet 19."
+      }
+    ],
+    "bio": "Late eighteenth-century Ulster flax grower recorded in Killashandra Parish on the 1796 Irish Linen Board Spinning-Wheel Premium Roll at the height of County Cavan's cottage linen boom. As the sole attested Cassidy premium recipient in Killashandra two years prior to William Cassidy's c. 1798 birth in Drumconlester — where the family farmstead likewise carried forward the given name John Cassidy in the next generation — he stands as the strongest archival parent candidate across Cavan's pre-register frontier.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "john-nicholas-dockstader",
+    "name": "Pvt. John Nicholas Dockstader (Dachstätter)",
+    "gen": 8,
+    "genTitle": "Generation 8 · 5th-Great-Grandfather (Provisional)",
+    "years": "c. 1743–c. 1830",
+    "birth": "c. 1743 · Stone Arabia, Albany (later Montgomery) Co., N.Y.",
+    "death": "c. 1830 · Mohawk Valley (Montgomery / Herkimer Co.), N.Y.",
+    "places": "Stone Arabia & German Flatts, Mohawk Valley, N.Y.",
+    "role": "Tryon County Revolutionary Militia Private & Mohawk Valley Farmer",
+    "branch": "bliss",
+    "fatherId": "george-adam-dockstader",
+    "motherId": "anna-catharina-stahring",
+    "spouseIds": [
+      "catharina-van-der-werken"
+    ],
+    "spouseNames": [
+      "Catharina Van der Werken (m. Oct. 17, 1765, Stone Arabia Reformed Church)"
+    ],
+    "confidenceScore": 82,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Stone Arabia Reformed Dutch Church Marriage Register (Oct. 17, 1765); Doris Dockstader Rooney, The Dockstader Family: Descendants of Georg Dachstätter (1983), Vol. 1; Paul W. Prindle, The Van Derwerken–Van Derwerker Family (1966).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Son of George Adam Dockstader and Anna Catharina Stahring; married Catharina Van der Werken at Stone Arabia on Oct. 17, 1765, served in the Tryon County Militia, and is documented by Prindle and Rooney with a son Henrich/Henry Dockstader born in the 1780s Mohawk Valley window matching Heinrich Doxtader (b. March 1, 1786, German Flatts). Graded 82% Provisional because multiple first-cousin Mohawk Valley Dockstader households baptized sons named Henrich in the 1780s.",
+        "citation": "Stone Arabia Reformed Register (1765); Prindle, Van Derwerken Family (1966); Rooney, The Dockstader Family (1983)."
+      }
+    ],
+    "bio": "Born in the Palatine settlement of Stone Arabia around 1743 to George Adam Dockstader and Anna Catharina Stahring, he married Dutch-Mohawk neighbor Catharina Van der Werken in October 1765 and mustered with the Tryon County Militia through the devastating frontier raids of the American Revolution. Family reconstructions by Paul Wesley Prindle and Doris Dockstader Rooney place a son Henrich/Henry in their post-war Mohawk Valley household matching the 1786 German Flatts groom of Maria Casselman.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "catharina-van-der-werken",
+    "name": "Catharina (Van der Werken) Dockstader",
+    "gen": 8,
+    "genTitle": "Generation 8 · 5th-Great-Grandmother (Provisional)",
+    "years": "c. 1746–aft. 1793",
+    "birth": "c. 1746 · Albany / Mohawk Valley, Province of New York",
+    "death": "aft. 1793 · Mohawk Valley (Montgomery / Herkimer Co.), N.Y.",
+    "places": "Albany Co. -> Stone Arabia & German Flatts, Mohawk Valley, N.Y.",
+    "role": "Mohawk Valley Revolutionary Frontier Matriarch",
+    "branch": "bliss",
+    "spouseIds": [
+      "john-nicholas-dockstader"
+    ],
+    "spouseNames": [
+      "Pvt. John Nicholas Dockstader (m. Oct. 17, 1765, Stone Arabia, N.Y.)"
+    ],
+    "confidenceScore": 82,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Stone Arabia Reformed Dutch Church Marriage Register (Oct. 17, 1765); Paul Wesley Prindle, FASG, The Van Derwerken–Van Derwerker Family (Johnstown, N.Y., 1966).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Married John Nicholas Dockstader at Stone Arabia on Oct. 17, 1765 and baptized children across Mohawk Valley Reformed congregations from 1766 through 1793, including son Henrich/Henry. Graded 82% Provisional in tandem with her husband's filial link to Heinrich Doxtader (1786–1865).",
+        "citation": "Paul W. Prindle, FASG, The Van Derwerken–Van Derwerker Family (1966); Stone Arabia Reformed Register."
+      }
+    ],
+    "bio": "Descendant of seventeenth-century Upper Hudson Dutch colonists who wed Palatine farmer John Nicholas Dockstader at Stone Arabia in October 1765, uniting the Mohawk Valley's Dutch and German Reformed communities. Enduring the burning of the Mohawk settlements during the Revolutionary War, she raised six children documented in regional church registers through the early 1790s.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "george-adam-dockstader",
+    "name": "George Adam \"Jurgh\" Dockstader (Dachstätter)",
+    "gen": 9,
+    "genTitle": "Generation 9 · 6th-Great-Grandfather (Provisional)",
+    "years": "c. 1709–1791",
+    "birth": "c. 1709 · Palatine Migration / Hudson Valley Camp, N.Y.",
+    "death": "1791 · Stone Arabia, Palatine District, Montgomery Co., N.Y.",
+    "places": "Queensbury Palatine Camp -> Burnetsfield (German Flatts) & Stone Arabia, N.Y.",
+    "role": "Colonial Stone Arabia Palatine Landholder",
+    "branch": "bliss",
+    "fatherId": "georg-friedrich-dachstatter",
+    "spouseIds": [
+      "anna-catharina-stahring"
+    ],
+    "spouseNames": [
+      "Anna Catharina Stahring (m. c. 1732, Mohawk Valley, N.Y.)"
+    ],
+    "confidenceScore": 89,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Henry Z Jones Jr., FASG, The Palatine Families of New York 1710 (1985), pp. 131–135; Doris Dockstader Rooney, The Dockstader Family (1983), 1:1–18.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Documented eldest surviving son of 1709/1710 Palatine immigrant Georg Friedrich Dachstätter and Anna Elisabetha; married Anna Catharina Stahring c. 1732 and fathered John Nicholas Dockstader at Stone Arabia. Graded 89% Provisional on the composite chain because the downstream 1786 generation carries an 82% Provisional link.",
+        "citation": "Henry Z Jones Jr., Palatine Families of New York 1710, pp. 131–135; Rooney, The Dockstader Family, Vol. 1."
+      }
+    ],
+    "bio": "Born at the outset of the 1709–1710 Palatine exodus and raised in the Hudson River tar camps before trekking west into the Mohawk Valley with his father Georg Friedrich Dachstätter. Known in colonial Dutch and German records as 'Jurgh' or 'Jury Adam,' he farmed Stone Arabia for nearly sixty years with wife Anna Catharina Stahring and lived to see the new American republic in 1791.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "anna-catharina-stahring",
+    "name": "Anna Catharina (Stahring) Dockstader",
+    "gen": 9,
+    "genTitle": "Generation 9 · 6th-Great-Grandmother (Provisional)",
+    "years": "c. 1712–aft. 1765",
+    "birth": "c. 1712 · West Camp / Schoharie Palatine Settlements, N.Y.",
+    "death": "aft. 1765 · Stone Arabia, Albany (later Montgomery) Co., N.Y.",
+    "places": "Hudson / Schoharie Camps -> German Flatts & Stone Arabia, Mohawk Valley, N.Y.",
+    "role": "Daughter of German Flatts Palatine Pioneer Capt. Nicholas Stahring",
+    "branch": "bliss",
+    "spouseIds": [
+      "george-adam-dockstader"
+    ],
+    "spouseNames": [
+      "George Adam \"Jurgh\" Dockstader (m. c. 1732)"
+    ],
+    "confidenceScore": 89,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Henry Z Jones Jr., FASG, The Palatine Families of New York 1710 (1985), pp. 131–135, 987–990 (Staring/Stahring); Doris Dockstader Rooney, The Dockstader Family (1983), Vol. 1.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Daughter of 1710 Palatine patentee Capt. Johann Adam / Nicholas Stahring (Staring) of Burnetsfield (German Flatts); married George Adam Dockstader c. 1732 and raised a large Stone Arabia family including John Nicholas Dockstader. Graded 89% Provisional on the composite Mohawk Valley lineage.",
+        "citation": "Henry Z Jones Jr., Palatine Families of New York 1710, pp. 131–135, 987–990."
+      }
+    ],
+    "bio": "Born among the first generation of New York Palatine children and raised on the Burnetsfield Patent at German Flatts in the prominent Stahring (Staring) pioneer clan. Around 1732 she married George Adam Dockstader, anchoring one of Stone Arabia's largest colonial German Reformed households across the French and Indian Wars.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "georg-friedrich-dachstatter",
+    "name": "Georg Friedrich Dachstätter",
+    "gen": 10,
+    "genTitle": "Generation 10 · 7th-Great-Grandfather (Provisional)",
+    "years": "c. 1679–1751",
+    "birth": "c. 1679 · German Palatinate / Rhine Valley, Holy Roman Empire",
+    "death": "1751 · Stone Arabia / German Flatts, Albany Co., Province of New York",
+    "places": "German Palatinate -> London & 1710 N.Y. Palatine Fleet -> Queensbury Camp -> German Flatts & Stone Arabia, N.Y.",
+    "role": "1709/1710 New York Palatine Fleet Emigrant & Mohawk Valley Patriarch",
+    "branch": "bliss",
+    "spouseNames": [
+      "Anna Elisabetha — (c. 1682–aft. 1726, 1710 Palatine Emigrant & 1725 Burnetsfield Patentee)"
+    ],
+    "confidenceScore": 92,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Governor Robert Hunter's Palatine Subsistence Lists (1710–1712); Simmendinger Register (1717, Queensbury); Burnetsfield Patent (April 30, 1725); Henry Z Jones Jr., FASG, The Palatine Families of New York 1710 (1985), pp. 131–135.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Founding American progenitor of the entire Mohawk Valley Dockstader/Doxtader family; documented with wife Anna Elisabetha on Gov. Hunter's 1710–1712 Palatine ration rolls, Ulrich Simmendinger's 1717 Queensbury census, and the 1725 Burnetsfield Patent at German Flatts. Graded 92% Provisional as Heinrich Doxtader's ancestor because every Mohawk Valley Doxtader descends from Georg Friedrich Dachstätter while the 1786 intermediate generation awaits a surviving baptismal folio.",
+        "citation": "Henry Z Jones Jr., Palatine Families of New York 1710, pp. 131–135; Doris Dockstader Rooney, The Dockstader Family (1983), 1:1–8."
+      }
+    ],
+    "bio": "Progenitor of the Mohawk Valley Dockstader and Doxtader clan who sailed in the great 1710 Palatine fleet to New York with wife Anna Elisabetha, laboring in Governor Robert Hunter's Hudson River pine-tar camps at Queensbury before winning frontier acreage in the 1725 Burnetsfield Patent at German Flatts and neighboring Stone Arabia. Because every documented eighteenth-century Dachstätter in Herkimer and Fulton Counties springs from his household, his ancestral position behind German Flatts native Heinrich Doxtader stands near certainty.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "johann-wilhelm-casselman-jr",
+    "name": "Johann Wilhelm Casselman Jr.",
+    "gen": 8,
+    "genTitle": "Generation 8 · 5th-Great-Grandfather (Provisional)",
+    "years": "1748–1816",
+    "birth": "1748 · Stone Arabia, Albany (later Montgomery) Co., N.Y.",
+    "death": "1816 · Palatine / Oppenheim Corridor, Montgomery Co., N.Y.",
+    "places": "Stone Arabia -> Palatine, Manheim & Oppenheim Corridor, Mohawk Valley, N.Y.",
+    "role": "Mohawk Valley Palatine Farmer (Stone Arabia–Oppenheim Cluster)",
+    "branch": "bliss",
+    "fatherId": "johann-wilhelm-casselman-sr",
+    "motherId": "anna-margaretha-dygert",
+    "spouseIds": [
+      "catharina-heppel-casselman"
+    ],
+    "spouseNames": [
+      "Catharina Heppel (m. 1767, Stone Arabia, N.Y.)"
+    ],
+    "confidenceScore": 79,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Stone Arabia Lutheran & Reformed Church Registers; Henry Z Jones Jr., FASG, The Palatine Families of New York 1710 (1985), pp. 118–122 (Casselmann Descendants).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Remain-in-New-York son of Johann Wilhelm Casselman Sr. (b. 1711) and Anna Margaretha Dygert — contrasting with Loyalist brothers Cephrenus and Warner who relocated to Dundas County, Ontario after the Revolution — farming the Stone Arabia / Manheim / Oppenheim corridor where Maria Casselman (1791–1851) married Heinrich Doxtader on June 26, 1814. Graded 79% Provisional pending recovery of Maria's 1791 Snell's Bush / German Flatts christening entry.",
+        "citation": "Henry Z Jones Jr., Palatine Families of New York 1710, pp. 118–122; 1790 & 1800 U.S. Censuses, Montgomery/Herkimer Co., N.Y."
+      }
+    ],
+    "bio": "Born at Stone Arabia in 1748 to second-generation Palatines Johann Wilhelm Casselman Sr. and Anna Margaretha Dygert, he married Catharina Heppel in 1767 and remained on the north bank of the Mohawk River when several Loyalist brothers departed for Upper Canada after the Revolutionary War. Seated directly adjacent to Manheim, Oppenheim, and German Flatts, his household anchors the surviving Mohawk Valley Casselman cluster from which Maria (Casselman) Doxtader emerged in 1791.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "catharina-heppel-casselman",
+    "name": "Catharina (Heppel) Casselman",
+    "gen": 8,
+    "genTitle": "Generation 8 · 5th-Great-Grandmother (Provisional)",
+    "years": "c. 1749–aft. 1792",
+    "birth": "c. 1749 · Mohawk Valley, Albany (later Montgomery) Co., N.Y.",
+    "death": "aft. 1792 · Palatine / Oppenheim Corridor, Montgomery Co., N.Y.",
+    "places": "Stone Arabia & Oppenheim Corridor, Mohawk Valley, N.Y.",
+    "role": "Mohawk Valley German Reformed Matriarch",
+    "branch": "bliss",
+    "spouseIds": [
+      "johann-wilhelm-casselman-jr"
+    ],
+    "spouseNames": [
+      "Johann Wilhelm Casselman Jr. (m. 1767, Stone Arabia)"
+    ],
+    "confidenceScore": 78,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Stone Arabia Church Registers (m. 1767); Henry Z Jones Jr., The Palatine Families of New York 1710 (1985), p. 121.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Married Johann Wilhelm Casselman Jr. in 1767 in the Stone Arabia Palatine community and remained in Montgomery/Herkimer County after the Revolution. Graded 78% Provisional alongside her husband pending explicit 1791 baptismal confirmation for Maria Casselman.",
+        "citation": "Stone Arabia Church Records; Jones, Palatine Families of New York 1710, pp. 118–122."
+      }
+    ],
+    "bio": "Married Stone Arabia farmer Johann Wilhelm Casselman Jr. in 1767 on the eve of the Revolutionary crisis that split Mohawk Valley Palatine families between Patriot militia and Crown Loyalists. Remaining in the central Mohawk uplands north of German Flatts after the war, she presided over one of the few Casselman households still rooted along the Oppenheim–Manheim frontier in the 1790s.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "johann-wilhelm-casselman-sr",
+    "name": "Johann Wilhelm Casselman Sr.",
+    "gen": 9,
+    "genTitle": "Generation 9 · 6th-Great-Grandfather (Provisional)",
+    "years": "1711–aft. 1760",
+    "birth": "July 19, 1711 · West Camp, Ulster Co., Province of New York",
+    "death": "aft. 1760 · Stone Arabia, Albany (later Montgomery) Co., N.Y.",
+    "places": "West Camp, Hudson Valley -> Stone Arabia, Mohawk Valley, N.Y.",
+    "role": "Colonial Stone Arabia Pioneer (Baptized by Rev. Joshua Kocherthal)",
+    "branch": "bliss",
+    "fatherId": "hans-dietrich-casselmann",
+    "motherId": "anna-elisabetha-rinder",
+    "spouseIds": [
+      "anna-margaretha-dygert"
+    ],
+    "spouseNames": [
+      "Anna Margaretha Dygert (m. c. 1732, Stone Arabia, N.Y.)"
+    ],
+    "confidenceScore": 88,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Rev. Joshua Kocherthal's West Camp Lutheran Baptismal Register (b. July 19, 1711, bapt. July 22, 1711); Henry Z Jones Jr., FASG, The Palatine Families of New York 1710 (1985), pp. 118–121.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Christened July 22, 1711 at West Camp by Palatine pastor Rev. Joshua Kocherthal as son of Dietrich and Anna Elisabetha Casselmann; moved to Stone Arabia with his father's 1723 patent group and fathered the Mohawk Valley Casselman branches. Graded 88% Provisional due to the 79% Provisional link at the 1791 German Flatts generation.",
+        "citation": "Kocherthal West Camp Lutheran Register (1711); Henry Z Jones Jr., Palatine Families of New York 1710, pp. 118–121."
+      }
+    ],
+    "bio": "Born at the West Camp Palatine settlement on the Hudson River on July 19, 1711 — scarcely a year after his parents stepped ashore from the 1710 immigrant fleet — and baptized three days later by the celebrated Lutheran pastor Rev. Joshua Kocherthal. Accompanying his father north to the 1723 Stone Arabia Patent in the Mohawk Valley, he married fellow Palatine pioneer Anna Margaretha Dygert and became the trunk ancestor of the valley's eighteenth-century Casselman families.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "anna-margaretha-dygert",
+    "name": "Anna Margaretha (Dygert) Casselman",
+    "gen": 9,
+    "genTitle": "Generation 9 · 6th-Great-Grandmother (Provisional)",
+    "years": "c. 1712–c. 1752",
+    "birth": "c. 1712 · West Camp / Schoharie Palatine Settlements, N.Y.",
+    "death": "c. 1752 · Stone Arabia, Albany (later Montgomery) Co., N.Y.",
+    "places": "Hudson / Schoharie Camps -> Stone Arabia, Mohawk Valley, N.Y.",
+    "role": "Stone Arabia Colonial Palatine Pioneer",
+    "branch": "bliss",
+    "spouseIds": [
+      "johann-wilhelm-casselman-sr"
+    ],
+    "spouseNames": [
+      "Johann Wilhelm Casselman Sr. (m. c. 1732, Stone Arabia)"
+    ],
+    "confidenceScore": 86,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Henry Z Jones Jr., FASG, The Palatine Families of New York 1710 (1985), pp. 118–121 (Casselmann), 152–156 (Deichert/Dygert).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Member of the 1710 Palatine Deichert (Dygert) settler clan of Stone Arabia and German Flatts; wed Johann Wilhelm Casselman Sr. c. 1732 and bore eight documented children at Stone Arabia between 1732 and 1751. Graded 86% Provisional on the composite Casselman lineage.",
+        "citation": "Henry Z Jones Jr., Palatine Families of New York 1710, pp. 120–121, 152–156."
+      }
+    ],
+    "bio": "Raised in the tight-knit Deichert (Dygert) Palatine pioneer network that settled Stone Arabia and German Flatts, she wed Johann Wilhelm Casselman Sr. around 1732 and bore eight children documented across Mohawk Valley Lutheran and Reformed registers prior to her early death around 1752.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "hans-dietrich-casselmann",
+    "name": "Hans (Johann) Dietrich Casselmann",
+    "gen": 10,
+    "genTitle": "Generation 10 · 7th-Great-Grandfather (Provisional)",
+    "years": "1662–c. 1744",
+    "birth": "Bapt. Nov. 13, 1662 · Adelshofen (near Eppingen), Kraichgau, Baden-Württemberg, Germany",
+    "death": "c. 1744 · Stone Arabia, Albany (later Montgomery) Co., Province of New York",
+    "places": "Adelshofen, Kraichgau, Germany -> 1709 London & 1710 N.Y. Palatine Fleet -> West Camp -> 1723 Stone Arabia Patent, N.Y.",
+    "role": "1710 Palatine Fleet Emigrant & Original Oct. 19, 1723 Stone Arabia Patentee",
+    "branch": "bliss",
+    "spouseIds": [
+      "anna-elisabetha-rinder"
+    ],
+    "spouseNames": [
+      "Anna Elisabetha Rinder (m. Adelshofen, Kraichgau, Germany)"
+    ],
+    "confidenceScore": 90,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Adelshofen Evangelical Parish Register (bapt. Nov. 13, 1662); Gov. Hunter Palatine Subsistence Lists (1710–1712, #106); Stone Arabia Royal Land Patent (Oct. 19, 1723); Henry Z Jones Jr., FASG, The Palatine Families of New York 1710 (1985), pp. 118–122.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Verified in the Lutheran parish registers of Adelshofen in the Kraichgau by Henry Z Jones Jr., FASG; emigrated to New York in 1710 with wife Anna Elisabetha Rinder (Hunter List #106) and co-founded Stone Arabia under the Oct. 19, 1723 royal patent. Graded 90% Provisional as the sole colonial Mohawk Valley Casselman patriarch behind 1791 bride Maria Casselman.",
+        "citation": "Henry Z Jones Jr., FASG, The Palatine Families of New York 1710 (1985), pp. 118–122."
+      }
+    ],
+    "bio": "Christened on November 13, 1662 in the Kraichgau village of Adelshofen in southwestern Germany, he led his family out of the war-ravaged Rhineland in 1709–1710 aboard Governor Robert Hunter's New York Palatine fleet. After a decade at West Camp on the Hudson, the sixty-year-old patriarch joined twenty-six fellow Germans on October 19, 1723 as an original royal patentee of Stone Arabia, founding the Mohawk Valley Casselman clan.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "anna-elisabetha-rinder",
+    "name": "Anna Elisabetha (Rinder) Casselmann",
+    "gen": 10,
+    "genTitle": "Generation 10 · 7th-Great-Grandmother (Provisional)",
+    "years": "c. 1672–aft. 1723",
+    "birth": "c. 1672 · Adelshofen, Kraichgau, Baden-Württemberg, Germany",
+    "death": "aft. 1723 · Stone Arabia, Albany (later Montgomery) Co., Province of New York",
+    "places": "Adelshofen, Kraichgau, Germany -> 1710 N.Y. Palatine Fleet -> West Camp -> Stone Arabia, N.Y.",
+    "role": "1710 Palatine Fleet Emigrant & West Camp / Stone Arabia Pioneer Matriarch",
+    "branch": "bliss",
+    "spouseIds": [
+      "hans-dietrich-casselmann"
+    ],
+    "spouseNames": [
+      "Hans Dietrich Casselmann (m. Adelshofen, Germany)"
+    ],
+    "confidenceScore": 89,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Adelshofen Evangelical Parish Registers; Rev. Joshua Kocherthal West Camp Baptismal Entry (July 22, 1711); Henry Z Jones Jr., FASG, The Palatine Families of New York 1710 (1985), pp. 118–120.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Identified in the Adelshofen parish registers in Germany as Anna Elisabetha Rinder, wife of Hans Dietrich Casselmann, and recorded by Rev. Joshua Kocherthal at West Camp, N.Y., at son Johann Wilhelm's July 1711 baptism. Graded 89% Provisional in parallel with her husband as founding Mohawk Valley Casselman matriarch.",
+        "citation": "Henry Z Jones Jr., The Palatine Families of New York 1710 (1985), pp. 118–120."
+      }
+    ],
+    "bio": "Native of Adelshofen in the German Kraichgau who survived the grueling 1709–1710 Atlantic crossing to colonial New York alongside husband Hans Dietrich Casselmann and their German-born children. Recorded by Pastor Joshua Kocherthal at West Camp in July 1711 when christening her youngest son Johann Wilhelm, she accompanied the family's pioneer push into the Mohawk wilderness at Stone Arabia.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "jacob-shipman-tewksbury",
+    "name": "Jacob Shipman (Schuppman / Schiffmann)",
+    "gen": 10,
+    "genTitle": "Generation 10 · 7th-Great-Grandfather (Provisional)",
+    "years": "c. 1694–1761",
+    "birth": "c. 1694 · German Palatinate / Rhine Valley, Holy Roman Empire",
+    "death": "1761 · Tewksbury Township, Hunterdon Co., Province of New Jersey (Will Proved Oct. 1761)",
+    "places": "German Palatinate -> Raritan Valley & Tewksbury Twp. (New Germantown / Oldwick), Hunterdon Co., N.J.",
+    "role": "Colonial New Jersey German Lutheran Yeoman & Zion Church Founder",
+    "branch": "teeple",
+    "spouseIds": [
+      "maria-rosina-hinnescheit"
+    ],
+    "spouseNames": [
+      "Maria Rosina Catharina Hinnescheit (m. c. 1716–1720, Raritan Valley, N.J.)"
+    ],
+    "confidenceScore": 84,
+    "evidenceGrade": "Provisional",
+    "primarySource": "New Jersey Colonial Wills, Hunterdon County (1761 Will of Jacob Shipman of Tewksbury); Zion Evangelical Lutheran Church Records, New Germantown (Oldwick), N.J.; Somerset County Historical Quarterly 6:266; T. F. Chambers, The Early Germans of New Jersey (1895), pp. 490–491.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "German-Jersey Lutheran patriarch of Tewksbury Township (immediately bordering Bedminster/Pluckemin, Somerset Co.) whose household included elder son Harmon Shipman (b. c. 1717) and daughter Mary Margaret Shipman (b. June 14, 1734, wife of George 'Jurey' Teeple), both families worshipping together at Zion Evangelical Lutheran Church in New Germantown (Oldwick). Graded 84% Provisional pending explicit married-surname cross-verification in Hunterdon probate vouchers.",
+        "citation": "N.J. Archives, Calendar of Wills (1761, Hunterdon Co.); Zion Lutheran Register, Oldwick; Chambers, Early Germans of New Jersey, pp. 490–491."
+      }
+    ],
+    "bio": "Early eighteenth-century German Palatine yeoman who settled along the Hunterdon–Somerset county ridge in Tewksbury Township and helped sustain the landmark Zion Evangelical Lutheran congregation at New Germantown (modern Oldwick). Father of Tewksbury freeholder Harmon Shipman and 1734 daughter Mary Margaret Shipman, his household sat immediately across Lamington River from Johann Georg Dippel (Teeple) of Pluckemin, uniting two founding German-Jersey Lutheran families.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "maria-rosina-hinnescheit",
+    "name": "Maria Rosina Catharina (Hinnescheit) Shipman",
+    "gen": 10,
+    "genTitle": "Generation 10 · 7th-Great-Grandmother (Provisional)",
+    "years": "c. 1704–c. 1744",
+    "birth": "c. 1704 · German Palatinate -> Raritan Valley, N.J.",
+    "death": "c. 1744 · Tewksbury Township, Hunterdon Co., Province of New Jersey",
+    "places": "German Palatinate -> Raritan & Tewksbury Twp. (Oldwick), Hunterdon Co., N.J.",
+    "role": "Colonial Raritan & New Germantown Lutheran Pioneer",
+    "branch": "teeple",
+    "spouseIds": [
+      "jacob-shipman-tewksbury"
+    ],
+    "spouseNames": [
+      "Jacob Shipman (Schuppman)"
+    ],
+    "confidenceScore": 83,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Raritan / Janeway Store Account Books & Zion Evangelical Lutheran Church Context, New Germantown (Oldwick), Hunterdon Co., N.J.; Chambers, Early Germans of New Jersey (1895), p. 490.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Documented in early Raritan Valley and Hunterdon County German Lutheran family reconstructions as the first wife of Jacob Shipman of Tewksbury and mother of his pre-1744 children including Harmon (c. 1717) and Mary Margaret Shipman (1734). Graded 83% Provisional alongside Jacob Shipman's 1761 Tewksbury probate cluster.",
+        "citation": "Zion Lutheran Parish Context, Oldwick, N.J.; Chambers, Early Germans of New Jersey (1895), pp. 490–491."
+      }
+    ],
+    "bio": "Early German-Jersey Lutheran settler of the upper Raritan watershed who married Tewksbury yeoman Jacob Shipman and raised their colonial Hunterdon County household within the New Germantown (Oldwick) Lutheran parish circuit before her death around 1744.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "james-bennett-concord",
+    "name": "James Bennett of Concord & Fairfield",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandfather (Provisional)",
+    "years": "c. 1618–1659",
+    "birth": "c. 1618 · England",
+    "death": "Aug. 1659 · Fairfield, Connecticut Colony (Inventory Taken Aug. 1659)",
+    "places": "England -> Concord, Massachusetts Bay (1639) -> Fairfield, Connecticut Colony (1644)",
+    "role": "1639 Massachusetts Bay Freeman & 1644 Pioneer Proprietor of Fairfield",
+    "branch": "bliss",
+    "spouseIds": [
+      "hannah-wheeler-bennett"
+    ],
+    "spouseNames": [
+      "Hannah Wheeler (m. March 13, 1638/39, Concord, Mass.)"
+    ],
+    "confidenceScore": 93,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Records of the Governor and Company of the Massachusetts Bay (May 22, 1639 Freeman Oath); Fairfield Probate Records, Vol. 1 (Aug. 1659 Estate Inventory of James Bennett); Donald Lines Jacobus, FASG, History and Genealogy of the Families of Old Fairfield (1930), 1:65–66.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Admitted Freeman of Massachusetts Bay at Concord on May 22, 1639, married Lt. Thomas Wheeler's daughter Hannah Wheeler, removed with the Wheeler–Jones migration to Fairfield, Conn. in 1644, and left an Aug. 1659 Fairfield estate naming widow Hannah and children including Lt. James Bennett (c. 1645–1736). Graded 93% Provisional under the expansion band for previously omitted pre-1660 Fairfield colonial parents.",
+        "citation": "Jacobus, Families of Old Fairfield (1930), 1:65–66; Fairfield Probate District 1:47 (1659)."
+      }
+    ],
+    "bio": "Great Migration Puritan colonist who swore the Massachusetts Bay Freeman's Oath at Concord in May 1639 after marrying seventeen-year-old Bedfordshire emigrant Hannah Wheeler. Joining his father-in-law Lt. Thomas Wheeler and Rev. John Jones in the 1644 trek southwest to Fairfield on Long Island Sound, he established the four-generation Fairfield and Stratfield Bennett dynasty before dying in August 1659.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "hannah-wheeler-bennett",
+    "name": "Hannah (Wheeler) Bennett",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandmother (Provisional)",
+    "years": "1618–aft. 1659",
+    "birth": "Bapt. Feb. 20, 1617/18 · St. Peter & St. Paul Church, Cranfield, Bedfordshire, England",
+    "death": "aft. Oct. 1659 · Fairfield, Connecticut Colony",
+    "places": "Cranfield, Bedfordshire, England -> Concord, Mass. (c. 1637) -> Fairfield, Conn. (1644)",
+    "role": "Great Migration Colonist of Concord & Fairfield",
+    "branch": "bliss",
+    "fatherId": "lt-thomas-wheeler-fairfield",
+    "motherId": "ann-halsey-wheeler",
+    "spouseIds": [
+      "james-bennett-concord"
+    ],
+    "spouseNames": [
+      "James Bennett (m. March 13, 1638/39, Concord, Mass.)"
+    ],
+    "confidenceScore": 93,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Cranfield, Bedfordshire Parish Register (bapt. Feb. 20, 1617/18); Wills of Lt. Thomas Wheeler (proved Aug. 23, 1654) & Ann Wheeler (proved Oct. 20, 1659), Fairfield Probate 1:9–10, 48; Donald Lines Jacobus, Families of Old Fairfield, 1:65–66, 662–664.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Baptized Feb. 20, 1617/18 at Cranfield, Bedfordshire as daughter of Thomas Wheeler and Ann Halsey, explicitly bequeathed legacies as daughter Hannah Bennett in both her father's 1654 Fairfield will and her mother Ann Wheeler's Aug. 21, 1659 will, and documented as mother of Deputy Lt. James Bennett. Graded 93% Provisional as a newly wired colonial ring extension.",
+        "citation": "Cranfield Parish Register; Fairfield Probate Records 1:9–10, 47–48; Jacobus, Families of Old Fairfield, 1:65, 662–664."
+      }
+    ],
+    "bio": "Christened on February 20, 1617/18 in the Bedfordshire parish church of Cranfield, she crossed the Atlantic in her late teens with parents Thomas and Ann (Halsey) Wheeler to Concord, Massachusetts, where she wed James Bennett in March 1638/39. Named as daughter Hannah Bennett in both her father's 1654 will and her mother's August 1659 will at Fairfield, she steered seven children through her husband's untimely death that same summer.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "lt-thomas-wheeler-fairfield",
+    "name": "Lt. Thomas Wheeler Sr. of Cranfield & Fairfield",
+    "gen": 13,
+    "genTitle": "Generation 13 · 10th-Great-Grandfather (Provisional)",
+    "years": "c. 1591–1654",
+    "birth": "c. 1591 · Cranfield, Bedfordshire, England",
+    "death": "Aug. 1654 · Black Rock, Fairfield, Connecticut Colony (Will Proved Aug. 23, 1654)",
+    "places": "Cranfield, Bedfordshire, England -> Concord, Mass. (c. 1637) -> Black Rock, Fairfield, Conn. (1644)",
+    "role": "Colonial Militia Lieutenant & Black Rock Fortification Pioneer of Fairfield",
+    "branch": "bliss",
+    "spouseIds": [
+      "ann-halsey-wheeler"
+    ],
+    "spouseNames": [
+      "Ann Halsey (m. May 5, 1613, Cranfield, Bedfordshire, England)"
+    ],
+    "confidenceScore": 93,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Cranfield, Bedfordshire Parish Register (m. May 5, 1613); Fairfield Probate District 1:9–10 (Will dated May 5, 1654, proved Aug. 23, 1654); Donald Lines Jacobus, FASG, Families of Old Fairfield, 1:662–664; TAG 12:4–17, 14:1–4.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Proven by Cranfield, Bedfordshire parish entries and his May 5, 1654 Fairfield will naming wife Ann, sons Thomas and John, daughter Hannah Bennett, and Concord grandchildren; distinguished by Donald Lines Jacobus in TAG from his younger kinsmen in Cranfield and Milford. Graded 93% Provisional within the pre-1655 English-to-Fairfield extension ring.",
+        "citation": "Jacobus, Families of Old Fairfield, 1:662–664; Donald Lines Jacobus, 'The Wheelers of Cranfield,' TAG 12:4–17, 14:1–4."
+      }
+    ],
+    "bio": "Bedfordshire yeoman from Cranfield — home to a remarkable cluster of families who emigrated together to Concord, Massachusetts, in 1637 — who led the 1644 southward migration with Rev. John Jones to Fairfield, Connecticut. Settling on the coastal headland at Black Rock Harbor, where he built a stone-walled homestead mounting small cannon against Dutch and frontier raids, Lieutenant Wheeler left a May 1654 will dividing lands in both Concord and Fairfield among his heirs including daughter Hannah Bennett.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "ann-halsey-wheeler",
+    "name": "Ann (Halsey) Wheeler",
+    "gen": 13,
+    "genTitle": "Generation 13 · 10th-Great-Grandmother (Provisional)",
+    "years": "c. 1591–1659",
+    "birth": "c. 1591 · Kempston / Cranfield Border (or Flamstead, Herts.), England",
+    "death": "Oct. 1659 · Fairfield, Connecticut Colony (Will Dated Aug. 21, Proved Oct. 20, 1659)",
+    "places": "Cranfield, Bedfordshire, England -> Concord, Mass. (c. 1637) -> Fairfield, Conn. (1644)",
+    "role": "Great Migration Matriarch of Concord & Fairfield",
+    "branch": "bliss",
+    "spouseIds": [
+      "lt-thomas-wheeler-fairfield"
+    ],
+    "spouseNames": [
+      "Lt. Thomas Wheeler Sr. (m. May 5, 1613, Cranfield, Bedfordshire)"
+    ],
+    "confidenceScore": 92,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Cranfield, Bedfordshire Marriage Register (May 5, 1613: 'Thomas Wheler and Anne Halsey'); Fairfield Probate District 1:48 (Will of Ann Wheeler dated Aug. 21, 1659, proved Oct. 20, 1659); Jacobus, Families of Old Fairfield, 1:662–664.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Recorded on the May 5, 1613 Cranfield parish marriage register as Anne Halsey, bride of Thomas Wheeler, and left her own Aug. 21, 1659 Fairfield will explicitly naming eldest daughter Hannah Bennett and the Bennett grandchildren. Graded 92% Provisional (her exact English Halsey parentage between Bedfordshire and Flamstead, Herts. remains left open rather than overstated).",
+        "citation": "Cranfield Parish Register (1613); Fairfield Probate 1:48; Jacobus, Families of Old Fairfield, 1:662–664."
+      }
+    ],
+    "bio": "Married Thomas Wheeler at Cranfield, Bedfordshire on May 5, 1613 and crossed the Atlantic nearly a quarter-century later with six surviving children to pioneer Concord and Fairfield. Her August 21, 1659 Fairfield will — drafted the very month her son-in-law James Bennett died — explicitly remembered eldest daughter Hannah Bennett and her grandchildren on the Connecticut coast.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "sgt-richard-hubbell",
+    "name": "Sgt. Richard Hubbell of Guilford & Stratfield",
+    "gen": 11,
+    "genTitle": "Generation 11 · 8th-Great-Grandfather (Provisional)",
+    "years": "1626–1699",
+    "birth": "Bapt. Jan. 22, 1625/26 · St. Leonard's Church, Ribbesford (Bewdley), Worcestershire, England",
+    "death": "Oct. 23, 1699 · Stratfield (Bridgeport), Fairfield Co., Conn. (Aged 73; Stratfield Burying Ground)",
+    "places": "Ribbesford, Worcestershire, England -> New Haven (1647) -> Guilford (1654) -> Fairfield & Stratfield, Conn. (1664)",
+    "role": "Sergeant of Fairfield Trainband & 1695 Charter Co-Founder of Stratfield Parish",
+    "branch": "bliss",
+    "fatherId": "richard-hubbell-ribbesford",
+    "motherId": "sarah-wakeman-hubbell",
+    "spouseIds": [
+      "elizabeth-gaylord-hubbell"
+    ],
+    "spouseNames": [
+      "1st: Elizabeth Meigs (c. 1635–1664/65, m. c. 1650)",
+      "2nd: Elizabeth Gaylord (1647–1688, m. c. 1669)",
+      "3rd: Abigail (Prudden) Walker (m. 1688)"
+    ],
+    "confidenceScore": 93,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Ribbesford, Worcestershire Parish Register (bapt. Jan. 22, 1625/26); New Haven Colony Oath of Fidelity (March 7, 1647/48); Fairfield Probate Records (Will of Sgt. Richard Hubbell dated April 5, 1699, proved Nov. 20, 1699, naming 'daughter Sarah Stevens'); Donald Lines Jacobus, Families of Old Fairfield, 1:301–303.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Baptized Jan. 22, 1625/26 at Ribbesford, Worcestershire (nephew of New Haven Colony Treasurer John Wakeman), swore the Oath of Fidelity at New Haven March 7, 1647/48, served as Sergeant of the Fairfield Trainband, and explicitly named 'my daughter Sarah Stevens' (who wed Josiah Stevens on June 25, 1699) in his 1699 Stratfield estate. Graded 93% Provisional in the newly wired colonial tier.",
+        "citation": "Jacobus, Families of Old Fairfield, 1:301–303; Fairfield Probate 4:198 (1699); Hubbell Family Historical Society (1980)."
+      }
+    ],
+    "bio": "Christened at Ribbesford near Bewdley in Worcestershire in January 1625/26, young Richard Hubbell emigrated to New Haven Colony alongside his maternal uncle, New Haven Treasurer John Wakeman, swearing fidelity in March 1647/48. Later settling at Pequonnock (Stratfield, modern Bridgeport), where he served as Sergeant of the Fairfield Trainband, survived three marriages, and helped charter Stratfield Congregational Church alongside Lt. James Bennett and Samuel Beardsley, he died on October 23, 1699 beneath one of Old Stratfield Burying Ground's oldest surviving headstones ('R.H. 1699').",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "elizabeth-gaylord-hubbell",
+    "name": "Elizabeth (Gaylord) Hubbell",
+    "gen": 11,
+    "genTitle": "Generation 11 · 8th-Great-Grandmother (Provisional)",
+    "years": "1647–1688",
+    "birth": "Oct. 4, 1647 · Windsor, Hartford Co., Connecticut Colony",
+    "death": "bef. April 16, 1688 · Pequonnock / Stratfield, Fairfield Co., Connecticut Colony",
+    "places": "Windsor -> Fairfield & Pequonnock (Stratfield), Connecticut Colony",
+    "role": "Second Wife of Sgt. Richard Hubbell & Double George Hull Bridge",
+    "branch": "bliss",
+    "fatherId": "samuel-gaylord-windsor",
+    "motherId": "elizabeth-hull-gaylord",
+    "spouseIds": [
+      "sgt-richard-hubbell"
+    ],
+    "spouseNames": [
+      "Sgt. Richard Hubbell (m. c. 1669, Fairfield / Windsor, Conn.)"
+    ],
+    "confidenceScore": 92,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Windsor, Conn. Vital Records (b. Oct. 4, 1647 to Samuel Gaylord & Elizabeth Hull); Will of Samuel Gaylord of Windsor (1689, naming Hubbell grandchildren); Donald Lines Jacobus, Families of Old Fairfield, 1:301–303.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born Oct. 4, 1647 at Windsor, Conn. to Samuel Gaylord and Elizabeth Hull; married Sgt. Richard Hubbell c. 1669 as his second wife (five years after first wife Elizabeth Meigs died in 1664/65) and bore Samuel, Abigail, Sarah (c. 1676–1726, wife of Deacon Josiah Stevens), James, and John Hubbell prior to Richard's April 1688 third marriage contract with Abigail Walker. Graded 92% Provisional because Sarah's exact birth day c. 1676 is unrecorded in Fairfield VRs, though chronology places her squarely within Elizabeth Gaylord's 1669–1688 marriage and her father's 1689 Windsor estate names the Hubbell heirs.",
+        "citation": "Windsor VRs; Jacobus, Families of Old Fairfield, 1:301–303; Anderson, GMB 2:739 (Gaylord), 2:1041 (Hull)."
+      }
+    ],
+    "bio": "Born in Windsor on October 4, 1647 as the eldest child of Samuel Gaylord and Elizabeth Hull — and thus granddaughter of both Windsor Deacon William Gaylord and Fairfield Magistrate George Hull — she wed widower Sgt. Richard Hubbell around 1669. Through her daughter Sarah (Hubbell) Stevens, she forged a hidden cousinship in Killingworth: Sarah's son Elnathan Stevens married his own second cousin once removed, Mary Hull, uniting two lines of Magistrate George Hull's descendants.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "richard-hubbell-ribbesford",
+    "name": "Richard Hubbell (Hubball) Sr. of Ribbesford",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandfather (Provisional)",
+    "years": "c. 1595–aft. 1635",
+    "birth": "c. 1595 · Worcestershire / Shropshire Severn Valley, England",
+    "death": "aft. 1635 · Ribbesford (Bewdley), Worcestershire, England",
+    "places": "Bewdley & Ribbesford Parish, Worcestershire, England",
+    "role": "Jacobean Severn Valley Yeoman of Ribbesford",
+    "branch": "bliss",
+    "spouseIds": [
+      "sarah-wakeman-hubbell"
+    ],
+    "spouseNames": [
+      "Sarah Wakeman (m. April 30, 1621, St. Leonard's Church, Ribbesford, Worcestershire)"
+    ],
+    "confidenceScore": 90,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Parish Register of St. Leonard's, Ribbesford, Worcestershire (m. April 30, 1621: 'Richard Hubball & Sarah Wakeman'; bapt. Jan. 22, 1625/26: 'Richard, son of Richard Hubball'); Donald Lines Jacobus, Families of Old Fairfield, 1:301, 631.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Recorded in the original parish register of St. Leonard's, Ribbesford, Worcestershire on April 30, 1621 marrying Sarah Wakeman and christening son Richard Hubball on Jan. 22, 1625/26 — corroborated in New England by young Richard Hubbell's immediate settlement beside maternal uncles John and Samuel Wakeman in New Haven Colony. Graded 90% Provisional for transatlantic identification corroborated by Wakeman kinship.",
+        "citation": "Ribbesford Parish Register, Worcestershire; Jacobus, Families of Old Fairfield, 1:301, 631."
+      }
+    ],
+    "bio": "Severn Valley Englishman who married Sarah Wakeman on April 30, 1621 in St. Leonard's Parish Church at Ribbesford overlooking the river port of Bewdley, Worcestershire. Five years later he christened his namesake son Richard Hubbell, who crossed the ocean in the 1640s to join his Puritan Wakeman uncles in New Haven Colony.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "sarah-wakeman-hubbell",
+    "name": "Sarah (Wakeman) Hubbell",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandmother (Provisional)",
+    "years": "1593–bef. 1662",
+    "birth": "Bapt. April 23, 1593 · St. Leonard's Church, Ribbesford (Bewdley), Worcestershire, England",
+    "death": "bef. 1662 · Ribbesford (Bewdley), Worcestershire, England",
+    "places": "Bewdley & Ribbesford Parish, Worcestershire, England",
+    "role": "Sister of New Haven Colony Treasurer John Wakeman",
+    "branch": "bliss",
+    "spouseIds": [
+      "richard-hubbell-ribbesford"
+    ],
+    "spouseNames": [
+      "Richard Hubbell (Hubball) Sr. (m. April 30, 1621, Ribbesford, Worcestershire)"
+    ],
+    "confidenceScore": 91,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Ribbesford Parish Register, Worcestershire (bapt. April 23, 1593 to Francis Wakeman & Anne Goode; m. April 30, 1621); Will of Francis Wakeman of Bewdley (1626, PCC Hele 123, naming daughter Sarah Hubball); Jacobus, Families of Old Fairfield, 1:301, 631.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Baptized April 23, 1593 at Ribbesford to Bewdley clothier/yeoman Francis Wakeman (1565–1626) and Anne Goode (1568–1621), married Richard Hubball April 30, 1621, and explicitly received a bequest as 'my daughter Sarah Hubball' in her father Francis Wakeman's 1626 Prerogative Court of Canterbury will alongside emigrant brothers John Wakeman (Treasurer of New Haven Colony) and Samuel Wakeman. Graded 91% Provisional.",
+        "citation": "PCC Will of Francis Wakeman (1626, 123 Hele); Ribbesford Parish Register; Jacobus, Families of Old Fairfield, 1:301, 631."
+      }
+    ],
+    "bio": "Baptized at Ribbesford overlooking Bewdley on April 23, 1593 into the devout Puritan family of Francis Wakeman and Anne Goode, three of whose children — John Wakeman, Samuel Wakeman, and Martha (Wakeman) Davis — emigrated to New England. Explicitly named as 'my daughter Sarah Hubball' in her father's 1626 Prerogative Court of Canterbury will, she remained in Worcestershire while sending her son Richard Hubbell across the Atlantic to her brothers' protection in New Haven.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "samuel-gaylord-windsor",
+    "name": "Samuel Gaylord of Windsor",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandfather (Provisional)",
+    "years": "1619–1689",
+    "birth": "Bapt. Dec. 19, 1619 · St. Bartholomew's Church, Crewkerne, Somerset, England",
+    "death": "Aug. 19, 1689 · Windsor, Hartford Co., Connecticut Colony",
+    "places": "Crewkerne, Somerset, England -> 1630 Ship Mary and John (Dorchester, Mass.) -> Windsor, Conn. (1638)",
+    "role": "1630 Ship Mary and John Emigrant & Windsor Landholder",
+    "branch": "bliss",
+    "spouseIds": [
+      "elizabeth-hull-gaylord"
+    ],
+    "spouseNames": [
+      "Elizabeth Hull (m. Dec. 4, 1646, Windsor, Conn.)"
+    ],
+    "confidenceScore": 93,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Crewkerne, Somerset Parish Register (bapt. Dec. 19, 1619, son of William Gaylord); Windsor, Conn. Vital Records (m. Dec. 4, 1646; d. Aug. 19, 1689); Hartford Probate District (1689 Estate Distribution naming Richard Hubbell heirs); Robert Charles Anderson, Great Migration Begins (1995), 2:735–740.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Baptized Dec. 19, 1619 at Crewkerne, Somerset as son of forty-session Windsor Deputy and Dorchester Deacon William Gaylord (c. 1585–1673); emigrated aboard the Mary and John in 1630, married shipmate George Hull's daughter Elizabeth Hull at Windsor on Dec. 4, 1646, and left a 1689 Hartford probate settlement naming his deceased daughter Elizabeth Hubbell's children with Sgt. Richard Hubbell. Graded 93% Provisional in the outer colonial ring.",
+        "citation": "Anderson, Great Migration Begins, 2:735–740; Hartford Probate Records, Vol. 5 (1689–1690)."
+      }
+    ],
+    "bio": "Christened in Crewkerne, Somerset in December 1619, ten-year-old Samuel Gaylord sailed to Massachusetts Bay in the spring of 1630 with his father, Deacon William Gaylord, aboard the West Country Puritan ship Mary and John. Growing up alongside fellow Crewkerne passenger Elizabeth Hull during the founding of Dorchester and Windsor, Connecticut, he married her on December 4, 1646 and left a 1689 Windsor estate explicitly providing for the children of his late daughter Elizabeth Hubbell.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "elizabeth-hull-gaylord",
+    "name": "Elizabeth (Hull) Gaylord",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandmother (Provisional)",
+    "years": "1625–1680",
+    "birth": "Bapt. Oct. 16, 1625 · St. Bartholomew's Church, Crewkerne, Somerset, England",
+    "death": "May 2, 1680 · Windsor, Hartford Co., Connecticut Colony",
+    "places": "Crewkerne, Somerset, England -> 1630 Ship Mary and John (Dorchester, Mass.) -> Windsor, Conn.",
+    "role": "1630 Ship Mary and John Emigrant & Sister of Lt. Josiah Hull",
+    "branch": "bliss",
+    "fatherId": "george-hull-fairfield",
+    "motherId": "thamzen-michell",
+    "spouseIds": [
+      "samuel-gaylord-windsor"
+    ],
+    "spouseNames": [
+      "Samuel Gaylord (m. Dec. 4, 1646, Windsor, Conn.)"
+    ],
+    "confidenceScore": 93,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Crewkerne, Somerset Parish Register (bapt. Oct. 16, 1625 to George Hull & Thamzen Michell); Will of George Hull of Fairfield (proved Oct. 20, 1659, naming daughter Elizabeth Gaylord); Windsor VRs (m. Dec. 4, 1646; d. May 2, 1680); Anderson, GMB 2:1038–1042.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Baptized Oct. 16, 1625 at Crewkerne, Somerset to George Hull and Thamzen Michell, crossed on the 1630 Mary and John, married Samuel Gaylord at Windsor Dec. 4, 1646, and was explicitly bequeathed a share as daughter Elizabeth Gaylord in Magistrate George Hull's 1659 Fairfield will. Graded 93% Provisional as sister of Lt. Josiah Hull, creating a verified double descent from George Hull.",
+        "citation": "Crewkerne Parish Register; Fairfield Probate 1:49 (1659 Will of George Hull); Anderson, GMB 2:1038–1042."
+      }
+    ],
+    "bio": "Four-year-old passenger aboard the 1630 Puritan ship Mary and John from Crewkerne, Somerset with her parents George and Thamzen (Michell) Hull and older brother Josiah Hull. Marrying fellow Crewkerne shipmate Samuel Gaylord at Windsor in December 1646 and remembered in her father's 1659 Fairfield will, she links the Hubbell–Stevens branch back to the identical Somerset Hull hearth as her brother Josiah's Killingworth descendants.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "jacob-wakelee-stratfield",
+    "name": "Jacob Wakelee of Stratford & Stratfield",
+    "gen": 11,
+    "genTitle": "Generation 11 · 8th-Great-Grandfather (Provisional)",
+    "years": "c. 1655–c. 1726",
+    "birth": "c. 1655 · Hartford / Stratford, Connecticut Colony",
+    "death": "c. 1726 · Stratfield, Fairfield Co., Connecticut Colony",
+    "places": "Hartford -> Stratford & Stratfield (Bridgeport), Fairfield Co., Conn.",
+    "role": "Colonial Stratford Doctor & Stratfield Proprietor",
+    "branch": "bliss",
+    "fatherId": "henry-wakelee-stratford",
+    "motherId": "sarah-burt-wakelee",
+    "spouseNames": [
+      "1st: Widow of Richard Wallis of Norwich (m. c. 1676, mother of Jonathan Wakelee)",
+      "2nd: Hannah Peet (b. 1667)"
+    ],
+    "confidenceScore": 90,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Will of Henry Wakelee of Stratford (dated July 11, 1689, proved Nov. 5, 1690); Stratford Vital Records (b. Feb. 9, 1678/9 of son Jonathan Wakelee); Donald Lines Jacobus, FASG, Families of Old Fairfield (1930), 1:629–630, 635–636.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Established by Donald Lines Jacobus in Families of Old Fairfield (1:629–630, 635) as the father of Jonathan Wakelee (born Feb. 9, 1678/9 at Stratford, who named his own second son Jacob Wakelee in 1710), correcting older local histories while proving chronologically that Jacob's elder sons Jacob Jr. (c. 1677) and Jonathan (1678/9) were born to Jacob's unnamed first wife (widow of Richard Wallis) rather than second wife Hannah Peet (born Dec. 1667). Graded 90% Provisional.",
+        "citation": "Jacobus, Families of Old Fairfield, 1:629–630, 635–636; Stratford Vital Records (Barbour Collection)."
+      }
+    ],
+    "bio": "Son of Hartford and Stratford colonist Henry Wakelee and Sarah Burt, practicing physic and farming along the Pequonnock–Stratfield border between Stratford and Fairfield. As Donald Lines Jacobus demonstrated in Families of Old Fairfield, his first marriage around 1676 to the widow of Richard Wallis produced son Jonathan Wakelee in February 1678/9 — who carried Jacob's name forward to his own son in Stratfield.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "henry-wakelee-stratford",
+    "name": "Henry Wakelee of Hartford & Stratford",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandfather (Provisional)",
+    "years": "c. 1620–1690",
+    "birth": "c. 1620 · England",
+    "death": "1690 · Stratford, Fairfield Co., Connecticut Colony (Will Proved Nov. 5, 1690)",
+    "places": "England -> Hartford, Conn. -> Springfield, Mass. (1649) -> Stratford, Conn.",
+    "role": "Early Hartford Landholder & Stratford Colonial Proprietor",
+    "branch": "bliss",
+    "spouseIds": [
+      "sarah-burt-wakelee"
+    ],
+    "spouseNames": [
+      "Sarah (Burt) Gregory (m. Sept. 4, 1649, Springfield, Mass.)"
+    ],
+    "confidenceScore": 92,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Springfield, Mass. Vital Records (m. Sept. 4, 1649: 'Henry Wakley & Sarah Gregory'); Fairfield Probate District 4:41 (Will of Henry Wakelee dated July 11, 1689, proved Nov. 5, 1690); Donald Lines Jacobus, Families of Old Fairfield, 1:628–629.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Married widow Sarah (Burt) Gregory at Springfield, Mass. on Sept. 4, 1649, received Connecticut General Court land grants for early service, and executed his July 11, 1689 Stratford will naming wife Sarah and surviving sons Deliverance, James, and Jacob Wakelee. Graded 92% Provisional in the outer colonial tier.",
+        "citation": "Springfield VRs; Fairfield Probate 4:41; Jacobus, Families of Old Fairfield, 1:628–629."
+      }
+    ],
+    "bio": "Early Connecticut River colonist at Hartford who traveled upriver to Springfield, Massachusetts on September 4, 1649 to marry young Devonshire-born widow Sarah (Burt) Gregory. Settling permanently in coastal Stratford, where the Connecticut General Court awarded him land in recognition of early colonial service, he left a July 1689 will providing for wife Sarah and sons Deliverance, James, and Jacob.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "sarah-burt-wakelee",
+    "name": "Sarah (Burt) Gregory Wakelee",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandmother (Provisional)",
+    "years": "1621–aft. 1711",
+    "birth": "Bapt. Jan. 14, 1620/21 · St. Andrew's Church, Harberton, Devonshire, England",
+    "death": "aft. 1711 · Stratfield, Fairfield Co., Connecticut Colony (Living Past Age 90)",
+    "places": "Harberton, Devon, England -> Roxbury & Springfield, Mass. -> Stratford & Stratfield, Conn.",
+    "role": "1638 Devonshire Great Migration Emigrant & Nonagenarian Stratfield Matriarch",
+    "branch": "bliss",
+    "fatherId": "henry-burt-springfield",
+    "motherId": "eulalia-marche-burt",
+    "spouseIds": [
+      "henry-wakelee-stratford"
+    ],
+    "spouseNames": [
+      "1st: Judah Gregory (m. June 20, 1643, Springfield, Mass.)",
+      "2nd: Henry Wakelee (m. Sept. 4, 1649, Springfield, Mass.)"
+    ],
+    "confidenceScore": 93,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Harberton, Devonshire Parish Register (bapt. Jan. 14, 1620/21 to Henry Burt & Eulalia Marche); Springfield Mass. VRs (m. Sept. 4, 1649); Will of Eulalia Burt of Springfield (1684/1690, naming daughter Sarah Wakelee); Jacobus, Families of Old Fairfield, 1:628–629; Anderson, GM 1:493.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Baptized Jan. 14, 1620/21 at Harberton, Devon, emigrated to New England with parents Henry and Eulalia (Marche) Burt by 1638, married Henry Wakelee at Springfield Sept. 4, 1649, was explicitly bequeathed clothing and goods as daughter Sarah Wakelee in mother Eulalia Burt's May 29, 1684 Springfield will, and survived past age ninety in Stratfield deeds. Graded 93% Provisional.",
+        "citation": "NEHGR 86:219–220; Anderson, Great Migration, 1:490–495; Jacobus, Families of Old Fairfield, 1:628–629."
+      }
+    ],
+    "bio": "Baptized on January 14, 1620/21 in the South Hams Devonshire village of Harberton — just weeks after the Mayflower anchored across Cape Cod Bay — she crossed the Atlantic at seventeen with her clothier father Henry Burt and mother Eulalia Marche to Roxbury and frontier Springfield. After first husband Judah Gregory died, she wed Henry Wakelee at Springfield in September 1649, received bequests in her mother's 1684 Springfield will, and lived past her ninetieth birthday in Stratfield, Connecticut.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "henry-burt-springfield",
+    "name": "Henry Burt, Clerk of the Writs of Springfield",
+    "gen": 13,
+    "genTitle": "Generation 13 · 10th-Great-Grandfather (Provisional)",
+    "years": "c. 1595–1662",
+    "birth": "c. 1595 · Harberton, Devonshire, England",
+    "death": "April 30, 1662 · Springfield, Hampshire (now Hampden) Co., Massachusetts Bay Colony",
+    "places": "Harberton, Devonshire, England -> Roxbury, Mass. (1638) -> Springfield, Mass. (1640)",
+    "role": "1638 Great Migration Clothier, Springfield Selectman, Lay Preacher & Clerk of the Writs",
+    "branch": "bliss",
+    "spouseIds": [
+      "eulalia-marche-burt"
+    ],
+    "spouseNames": [
+      "Eulalia Marche (m. Dec. 28, 1619, Dean Prior, Devonshire; license Dec. 23, 1619, Exeter)"
+    ],
+    "confidenceScore": 94,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Exeter Bishop's Marriage Licenses (Dec. 23, 1619) & Dean Prior Parish Register (Dec. 28, 1619); Harberton Parish Register & Clothier Stock Inventory (1617–1635); Springfield Town & Vital Records (d. April 30, 1662); Robert Charles Anderson, FASG, The Great Migration, 1634–1635 / 1:490–496; NEHGR 86:77–84, 216–220.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Wealthy Devonshire clothier (son of Henry and Isett Burt of Harberton) whose Dec. 1619 marriage to Eulalia Marche at Dean Prior and children's baptisms at Harberton match verbatim his Roxbury and Springfield household documented by Robert Charles Anderson, FASG. Served for a decade on Springfield's Board of Selectmen, conducted Sabbath services when Springfield lacked an ordained minister, and served as Clerk of the Writs until his April 30, 1662 death. Graded 94% Provisional in the outer English-origin ring.",
+        "citation": "NEHGR 86:77–84, 216–220 (1932); Robert Charles Anderson, The Great Migration, Vol. I (1999), pp. 490–496."
+      }
+    ],
+    "bio": "Prosperous Devonshire clothier from Harberton who wed Huguenot-named bride Eulalia Marche at neighboring Dean Prior during Christmas week of 1619 and emigrated with his large family to Roxbury, Massachusetts in 1638 — where the General Court voted £8 relief after his new house burned. Removing west in 1640 to William Pynchon's Connecticut River outpost at Springfield, he served ten terms as Selectman, kept the town's vital records as Clerk of the Writs, and was chosen to lead Sabbath worship whenever the frontier pulpit stood vacant.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "eulalia-marche-burt",
+    "name": "Eulalia (Marche) Burt",
+    "gen": 13,
+    "genTitle": "Generation 13 · 10th-Great-Grandmother (Provisional)",
+    "years": "c. 1600–1690",
+    "birth": "c. 1600 · Sherford / Dean Prior, Devonshire, England (dau. of Richard Marche & Joane Martyn)",
+    "death": "Aug. 19, 1690 · Springfield, Hampshire (now Hampden) Co., Massachusetts Bay Colony",
+    "places": "Sherford & Harberton, Devonshire, England -> Roxbury (1638) -> Springfield, Mass. (1640)",
+    "role": "Great Migration Pioneer Matriarch of Springfield",
+    "branch": "bliss",
+    "spouseIds": [
+      "henry-burt-springfield"
+    ],
+    "spouseNames": [
+      "Henry Burt (m. Dec. 28, 1619, St. George the Martyr Church, Dean Prior, Devonshire)"
+    ],
+    "confidenceScore": 94,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Will of Joane (Martyn) Marche of Sherford, Devon (proved June 21, 1616, naming eldest daughter Ulalia Marche); Dean Prior Marriage Register (Dec. 28, 1619); Hampshire Co. Probate (Will of Ulalia Burt dated May 29, 1684, proved Nov. 4, 1690, naming daughter Sarah Wakelee); NEHGR 86:77–84, 216–220.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Daughter of Richard Marche and Joane Martyn of Sherford, Devon (proven by Joane Marche's May 21, 1616 Archdeaconry of Totnes will naming daughter 'Ulalia'); married Henry Burt at Dean Prior Dec. 28, 1619, survived the Oct. 1675 burning of Springfield in King Philip's War, and left a famous May 29, 1684 will naming eight surviving children including 'Sarah Wakelee' before dying Aug. 19, 1690 aged c. 90. Graded 94% Provisional.",
+        "citation": "NEHGR 86:77–84, 216–220, 247–252; Hampshire County Probate Records 2:53 (1690)."
+      }
+    ],
+    "bio": "Born around 1600 in the South Hams of Devonshire to Richard Marche and Joane Martyn of Sherford and married at Dean Prior — later the vicarage of poet Robert Herrick — to Harberton clothier Henry Burt in December 1619. Surviving nearly thirty years of widowhood in frontier Springfield, including the October 1675 attack during King Philip's War that burned much of the town, 'Widow Ulalia Burt' died on August 19, 1690 around age ninety as ancestor to thousands of New England families.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "samuel-beardsley-stratfield",
+    "name": "Samuel Beardsley of Stratfield",
+    "gen": 11,
+    "genTitle": "Generation 11 · 8th-Great-Grandfather (Provisional)",
+    "years": "1638–1706",
+    "birth": "c. 1638 · Concord / Stratford, Connecticut Colony",
+    "death": "Dec. 24, 1706 · Stratfield (Bridgeport), Fairfield Co., Connecticut Colony",
+    "places": "Stratford -> Pequonnock / Stratfield (Bridgeport), Fairfield Co., Conn.",
+    "role": "1695 Charter Co-Founder of Stratfield Congregational Parish",
+    "branch": "bliss",
+    "fatherId": "william-beardsley-stratford",
+    "motherId": "mary-harvey-beardsley",
+    "spouseIds": [
+      "abigail-clark-beardsley"
+    ],
+    "spouseNames": [
+      "Abigail Clark (m. c. 1663, Stratford / New Haven, Conn.)"
+    ],
+    "confidenceScore": 93,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Will of William Beardsley of Stratford (dated Sept. 28, 1660, proved July 6, 1661, naming son Samuel); Fairfield Probate District 5:124 (Will of Samuel Beardsley dated May 2, 1705, proved Jan. 8, 1706/7, naming daughter Mary Wakelee); Donald Lines Jacobus, Families of Old Fairfield, 1:45–47.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Named in his father William Beardsley's Sept. 28, 1660 Stratford will, co-founded Pequonnock/Stratfield Parish in 1695 alongside neighbors Lt. James Bennett and Sgt. Richard Hubbell, and executed his own May 2, 1705 Stratfield will explicitly bequeathing a legacy to 'my daughter Mary Wakelee' (born May 1, 1680, wife of Jonathan Wakelee). Graded 93% Provisional.",
+        "citation": "Jacobus, Families of Old Fairfield, 1:45–47, 635–636; Fairfield Probate 5:124 (1707)."
+      }
+    ],
+    "bio": "Born around 1638 at the founding of Stratford to 1635 ship Planter emigrant William Beardsley and Mary Harvey, he pioneered the northern Pequonnock frontier and joined neighbors Lt. James Bennett and Sgt. Richard Hubbell in petitioning the General Court to charter Stratfield Parish in 1695. His May 2, 1705 will — proved two weeks after his Christmas Eve 1706 death — explicitly named wife Abigail and newlywed daughter Mary Wakelee.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "abigail-clark-beardsley",
+    "name": "Abigail (Clark) Beardsley",
+    "gen": 11,
+    "genTitle": "Generation 11 · 8th-Great-Grandmother (Provisional)",
+    "years": "c. 1644–bef. 1727",
+    "birth": "c. 1644 · New Haven, New Haven Colony",
+    "death": "bef. May 2, 1727 · Stratfield (Bridgeport), Fairfield Co., Connecticut Colony",
+    "places": "New Haven -> Stratford & Stratfield, Fairfield Co., Conn.",
+    "role": "Daughter of New Haven Colony Clerk & Sergeant John Clark",
+    "branch": "bliss",
+    "spouseIds": [
+      "samuel-beardsley-stratfield"
+    ],
+    "spouseNames": [
+      "Samuel Beardsley (m. c. 1663)"
+    ],
+    "confidenceScore": 90,
+    "evidenceGrade": "Provisional",
+    "primarySource": "New Haven Colony Court Records (1648/1664 Estate & Guardianship of Sgt. John Clark's Orphan Daughters); Will of Samuel Beardsley (1705/1707); Donald Lines Jacobus, Families of Ancient New Haven, 2:407 & Families of Old Fairfield, 1:46–47.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Identified by Donald Lines Jacobus in Families of Ancient New Haven (2:407) and Families of Old Fairfield (1:46–47) as daughter of New Haven Sergeant and Court Clerk John Clark (d. 1648), marrying Samuel Beardsley c. 1663, bearing eleven children including Mary (Beardsley) Wakelee (b. May 1, 1680), and surviving until the May 1727 division of her widow's dower at Stratfield. Graded 90% Provisional.",
+        "citation": "Jacobus, Families of Ancient New Haven, 2:407; Jacobus, Families of Old Fairfield, 1:46–47."
+      }
+    ],
+    "bio": "Orphaned in childhood at New Haven by the 1648 death of her father, New Haven Colony military sergeant and clerk John Clark, she wed Stratford settler Samuel Beardsley around 1663. Together they raised eleven children on the Pequonnock–Stratfield frontier, where she outlived her husband by two decades until her widow's dower estate was divided among their heirs in May 1727.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "william-beardsley-stratford",
+    "name": "Deputy William Beardsley of Stratford",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandfather (Provisional)",
+    "years": "c. 1605–1661",
+    "birth": "c. 1605 · Derbyshire (Ilkeston Parish Context), England",
+    "death": "1661 · Stratford, Fairfield Co., Connecticut Colony (Will Proved July 6, 1661)",
+    "places": "Ilkeston, Derbyshire, England -> April 2, 1635 Ship Planter -> Concord, Mass. -> 1639 Co-Founder of Stratford, Conn.",
+    "role": "1635 Ship Planter Mason, 1639 Co-Founder of Stratford & Eight-Term Connecticut Deputy",
+    "branch": "bliss",
+    "spouseIds": [
+      "mary-harvey-beardsley"
+    ],
+    "spouseNames": [
+      "Mary Harvey (m. Jan. 26, 1631/32, St. Mary's Church, Ilkeston, Derbyshire)"
+    ],
+    "confidenceScore": 94,
+    "evidenceGrade": "Provisional",
+    "primarySource": "London Port Passenger Roll of the Ship Planter (April 2, 1635: 'Wm. Beardsley, mason, aged 30, Marie Beardsley 26, Marie 4, John 2, Joseph 6 mos.'); Ilkeston, Derbyshire Parish Register (m. Jan. 26, 1631/32); Fairfield Probate 1:73 (Will proved July 6, 1661); Robert Charles Anderson, FASG, The Great Migration, 1634–1635, 1:221–225.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Enrolled at the Port of London on April 2, 1635 aboard the Planter ('Wm. Beardsley, a mason, aged 30') with wife Marie (26) and three Derbyshire-baptized infants matching the St. Mary's, Ilkeston parish register discovered in TAG 37:77–79; admitted Massachusetts Freeman Dec. 7, 1636, co-founded Stratford in 1639, sat for eight sessions as Deputy to the Connecticut General Court (1645–1658), and named son Samuel in his Sept. 28, 1660 will. Graded 94% Provisional in the outer Great Migration ring.",
+        "citation": "Hotten, Original Lists, p. 45; TAG 37:77–79 (1961); Anderson, The Great Migration, 1634–1635, 1:221–225."
+      }
+    ],
+    "bio": "Thirty-year-old Derbyshire stonemason from Ilkeston who boarded the ship Planter at London on April 2, 1635 with twenty-six-year-old wife Mary Harvey and their three toddlers, carrying certificates of conformity from St. Albans. After a brief sojourn at Concord, he helped plant the coastal town of Cupheag (Stratford), Connecticut in 1639 and represented it across eight sessions as Deputy in the Connecticut General Court between 1645 and 1658.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "mary-harvey-beardsley",
+    "name": "Mary (Harvey) Beardsley",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandmother (Provisional)",
+    "years": "1605–aft. 1661",
+    "birth": "Bapt. June 5, 1605 · St. Mary's Church, Ilkeston, Derbyshire, England (dau. of Richard Harvey & Ellen Elliott)",
+    "death": "aft. July 6, 1661 · Stratford, Fairfield Co., Connecticut Colony",
+    "places": "Ilkeston, Derbyshire, England -> 1635 Ship Planter -> Concord, Mass. -> Stratford, Conn. (1639)",
+    "role": "1635 Ship Planter Great Migration Emigrant & Founding Matriarch of Stratford",
+    "branch": "bliss",
+    "spouseIds": [
+      "william-beardsley-stratford"
+    ],
+    "spouseNames": [
+      "Deputy William Beardsley (m. Jan. 26, 1631/32, Ilkeston, Derbyshire)"
+    ],
+    "confidenceScore": 93,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Ilkeston, Derbyshire Parish Register (bapt. June 5, 1605; m. Jan. 26, 1631/32); Ship Planter Passenger Roll (April 2, 1635: 'Marie Beardsley, 26'); Will of Richard Harvey of Ilkeston (Dec. 19, 1616); TAG 37:77–79; Anderson, GM 1:221–225.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Baptized June 5, 1605 at Ilkeston, Derbyshire to Richard Harvey and Ellen Elliott, married William Beardsley there Jan. 26, 1631/32, christened Mary, John, and Joseph at Ilkeston matching the April 2, 1635 Planter manifest, and served as executrix of William Beardsley's July 1661 Stratford estate. Graded 93% Provisional.",
+        "citation": "Paul W. Prindle, FASG, 'The English Home of William Beardsley,' TAG 37:77–79 (1961); Anderson, GM 1:221–225."
+      }
+    ],
+    "bio": "Baptized at St. Mary's Church in Ilkeston, Derbyshire on June 5, 1605 to Richard Harvey and Ellen Elliott, she married stonemason William Beardsley there in January 1631/32 and nursed six-month-old infant Joseph across the North Atlantic aboard the Planter in the spring of 1635. Co-pioneering Stratford on the Housatonic River mouth in 1639, she survived her husband to prove his July 1661 estate.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "thomas-hull-killingworth",
+    "name": "Thomas Hull Sr. of Killingworth",
+    "gen": 10,
+    "genTitle": "Generation 10 · 7th-Great-Grandfather (Provisional)",
+    "years": "1665–1718",
+    "birth": "May 29, 1665 · Windsor / Killingworth, Connecticut Colony",
+    "death": "Aug. 30, 1718 · Killingworth (Clinton), Middlesex Co., Connecticut Colony",
+    "places": "Windsor -> Killingworth (Clinton), Connecticut Colony",
+    "role": "Colonial Killingworth Proprietor",
+    "branch": "bliss",
+    "fatherId": "lt-josiah-hull",
+    "motherId": "elizabeth-loomis-hull",
+    "spouseIds": [
+      "hannah-sheather-hull"
+    ],
+    "spouseNames": [
+      "Hannah Sheather (m. Dec. 10, 1685, Killingworth, Conn.)"
+    ],
+    "confidenceScore": 93,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Killingworth Vital Records, Barbour Collection (m. Dec. 10, 1685; b. Oct. 8, 1709 of daughter Mary Hull; d. Aug. 30, 1718); Windsor VRs (b. May 29, 1665); New London Probate District (1718 Estate of Thomas Hull of Killingworth); Weygant, The Hull Family in America, p. 22.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born May 29, 1665 to Lt. Josiah Hull and Elizabeth Loomis just as they removed from Windsor to plant Hammonasset (Killingworth); married Hannah Sheather Dec. 10, 1685 in Killingworth, recorded the birth of eleven children including Mary Hull (Oct. 8, 1709), and died Aug. 30, 1718 in Killingworth (distinguished from his eldest son Thomas Hull Jr., 1686–1753). Graded 93% Provisional.",
+        "citation": "Killingworth & Windsor VRs (Barbour Collection); Anderson, GMB 2:1041; Weygant, Hull Family in America, pp. 19–23."
+      }
+    ],
+    "bio": "Youngest son of Killingworth town founder Lt. Josiah Hull and Elizabeth Loomis, born May 29, 1665 during the family's pioneer removal from Windsor down to Hammonasset (Killingworth) on Long Island Sound. Marrying Guilford neighbor Hannah Sheather in December 1685, he raised eleven children in Killingworth — including daughter Mary Hull, who married her second cousin once removed Elnathan Stevens.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "hannah-sheather-hull",
+    "name": "Hannah (Sheather) Hull",
+    "gen": 10,
+    "genTitle": "Generation 10 · 7th-Great-Grandmother (Provisional)",
+    "years": "c. 1667–1714",
+    "birth": "c. 1667 · Guilford, New Haven Co., Connecticut Colony",
+    "death": "1714 · Killingworth (Clinton), Middlesex Co., Connecticut Colony",
+    "places": "Guilford -> Killingworth (Clinton), Connecticut Colony",
+    "role": "Daughter of Early Guilford Planter John Sheather",
+    "branch": "bliss",
+    "spouseIds": [
+      "thomas-hull-killingworth"
+    ],
+    "spouseNames": [
+      "Thomas Hull Sr. (m. Dec. 10, 1685, Killingworth, Conn.)"
+    ],
+    "confidenceScore": 91,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Killingworth Vital Records, Barbour Collection (m. Dec. 10, 1685: 'Thomas Hull & Hannah Shether'; d. 1714); New Haven Probate Records (1670 Estate of John Sheather Sr. of Guilford); Bernard C. Steiner, History of Guilford and Madison, Conn. (1897), p. 131.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Youngest daughter of early Guilford planter John Sheather Sr. (d. June 1, 1670) and wife Susanna, who subsequently settled in neighboring Killingworth; married Thomas Hull on Dec. 10, 1685 in Killingworth and bore eleven children including Mary (Hull) Stevens (b. Oct. 8, 1709) before dying in 1714. Graded 91% Provisional.",
+        "citation": "Killingworth VRs (Barbour Collection); Alvan Talcott, Families of Early Guilford, Connecticut (1984), p. 1084."
+      }
+    ],
+    "bio": "Born in coastal Guilford around 1667 to early planter John Sheather and his wife Susanna, she grew up across the Hammonasset River in newly founded Killingworth after her father's 1670 death. Wedding Thomas Hull on December 10, 1685, she bore eleven children on the Killingworth shore before her death in 1714.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "lt-josiah-hull",
+    "name": "Lt. Josiah Hull of Windsor & Killingworth",
+    "gen": 11,
+    "genTitle": "Generation 11 · 8th-Great-Grandfather (Provisional)",
+    "years": "1616–1675",
+    "birth": "Bapt. Nov. 10, 1616 · St. Bartholomew's Church, Crewkerne, Somerset, England",
+    "death": "Nov. 16, 1675 · Killingworth (Clinton), Connecticut Colony",
+    "places": "Crewkerne, Somerset, England -> 1630 Ship Mary and John (Dorchester, Mass.) -> Windsor (1637) -> Killingworth, Conn. (1663)",
+    "role": "1630 Mary and John Emigrant, First Town Recorder, Trainband Lieutenant & 15-Term Connecticut Deputy",
+    "branch": "bliss",
+    "fatherId": "george-hull-fairfield",
+    "motherId": "thamzen-michell",
+    "spouseIds": [
+      "elizabeth-loomis-hull"
+    ],
+    "spouseNames": [
+      "Elizabeth Loomis (m. May 20, 1641, Windsor, Conn.)"
+    ],
+    "confidenceScore": 94,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Crewkerne, Somerset Parish Register (bapt. Nov. 10, 1616); Windsor VRs (m. May 20, 1641); Killingworth VRs (d. Nov. 16, 1675); Colonial Records of Connecticut (Deputy for Windsor 1659–62 & Killingworth 1667–74; Lt. of Killingworth Trainband 1666); Anderson, GMB 2:1040–1041.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Baptized Nov. 10, 1616 at Crewkerne, Somerset to George Hull and Thamzen Michell, crossed on the 1630 Mary and John, married Joseph Loomis's daughter Elizabeth Loomis at Windsor May 20, 1641, co-founded Killingworth in 1663 as its first Town Recorder and Trainband Lieutenant, and sat fifteen sessions as Deputy in the Connecticut General Court before dying Nov. 16, 1675. Graded 94% Provisional.",
+        "citation": "Crewkerne Parish Register; Colonial Records of Connecticut, Vols. 1–2; Anderson, GMB 2:1038–1042."
+      }
+    ],
+    "bio": "Thirteen-year-old West Country boy from Crewkerne, Somerset when he sailed aboard the 1630 Puritan ship Mary and John to Dorchester, he followed his surveyor father George Hull to the Connecticut River at Windsor and married woolen-draper Joseph Loomis's daughter Elizabeth in May 1641. Leading twelve families south in 1663 to plant Hammonasset — renamed Killingworth — he served as the town's first Town Recorder, Lieutenant of its trainband, and fifteen-session Deputy to the Connecticut General Court, dying during King Philip's War in November 1675.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "elizabeth-loomis-hull",
+    "name": "Elizabeth (Loomis) Hull",
+    "gen": 11,
+    "genTitle": "Generation 11 · 8th-Great-Grandmother (Provisional)",
+    "years": "c. 1619–aft. 1665",
+    "birth": "c. 1619 · Braintree, Essex, England",
+    "death": "aft. May 29, 1665 · Killingworth (Clinton), Connecticut Colony",
+    "places": "Braintree, Essex, England -> 1638 Ship Susan and Ellen -> Windsor (1639) -> Killingworth, Conn. (1663)",
+    "role": "1638 Ship Susan and Ellen Emigrant & Founding Matriarch of Killingworth",
+    "branch": "bliss",
+    "fatherId": "joseph-loomis-windsor",
+    "motherId": "mary-white-loomis",
+    "spouseIds": [
+      "lt-josiah-hull"
+    ],
+    "spouseNames": [
+      "Lt. Josiah Hull (m. May 20, 1641, Windsor, Conn.)"
+    ],
+    "confidenceScore": 93,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Windsor, Conn. Vital Records & Matthew Grant Record (m. May 20, 1641: 'Josias Hull & Elizabeth Loomis'; 11 children recorded 1642–1665); Hartford Probate Records (Dec. 2, 1658 Estate Agreement of Joseph Loomis Heirs signed by Josiah Hull); Elisha S. Loomis, Descendants of Joseph Loomis in America (1908), p. 129.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Emigrated from Braintree, Essex in 1638 aboard the Susan and Ellen with parents Joseph Loomis and Mary White, wed Josiah Hull at Windsor May 20, 1641, shared in her father Joseph Loomis's Dec. 2, 1658 Windsor estate division, and bore eleven documented children through Thomas Hull (May 29, 1665). Graded 93% Provisional.",
+        "citation": "Matthew Grant Windsor Church Record; Hartford Probate 2:123 (1658); Anderson, GMB 2:1041."
+      }
+    ],
+    "bio": "Grew up in the market square of Braintree, Essex, where her father Joseph Loomis kept a woolen-draper's shop, and sailed for New England in the spring of 1638 aboard the Susan and Ellen. Two years after her family settled at the confluence of the Farmington and Connecticut Rivers in Windsor, she wed Josiah Hull on May 20, 1641 and raised eleven children across Windsor and coastal Killingworth.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "george-hull-fairfield",
+    "name": "Magistrate George Hull of Dorchester, Windsor & Fairfield",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandfather (Provisional)",
+    "years": "c. 1590–1659",
+    "birth": "c. 1590 · Crewkerne, Somerset, England (son of Thomas Hull & Joane Peson)",
+    "death": "Aug. 1659 · Fairfield, Connecticut Colony (Inventory Aug. 25, 1659; Will Proved Oct. 20, 1659)",
+    "places": "Crewkerne, Somerset, England -> 1630 Ship Mary and John (Dorchester) -> Windsor (1636) -> Fairfield, Conn. (1647)",
+    "role": "1630 Mary and John Emigrant, Official Surveyor of Windsor, 22-Term Connecticut Deputy & Fairfield Magistrate",
+    "branch": "bliss",
+    "spouseIds": [
+      "thamzen-michell"
+    ],
+    "spouseNames": [
+      "1st: Thamzen Michell (m. Aug. 27, 1614, Crewkerne, Somerset)",
+      "2nd: Sarah (—) Phippen (m. aft. 1654)"
+    ],
+    "confidenceScore": 94,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Crewkerne, Somerset Parish Register (m. Aug. 27, 1614; baptisms of Josiah 1616 & Elizabeth 1625); Colonial Records of Connecticut, Vol. 1 (22 sessions as Deputy 1637–1656; Assistant Magistrate for Fairfield 1651–54); Fairfield Probate 1:49 (Will proved Oct. 20, 1659); Robert Charles Anderson, FASG, The Great Migration Begins (1995), 2:1038–1042.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Sailed from Plymouth, England March 20, 1630 on the Mary and John (brother of Rev. Joseph Hull), served on Dorchester's first Board of Selectmen, surveyed both Windsor and Wethersfield in 1636, sat twenty-two terms as Deputy in the Connecticut General Court (including the May 1637 session declaring the Pequot War), served as Fairfield Magistrate, and named both son Josiah Hull and daughter Elizabeth Gaylord in his 1659 will — making him a double ancestor of Mary (Stevens) Bennett. Graded 94% Provisional.",
+        "citation": "Robert Charles Anderson, FASG, The Great Migration Begins (1995), 2:1038–1042; Jacobus, Families of Old Fairfield, 1:307–308."
+      }
+    ],
+    "bio": "Somerset surveyor and statesman from Crewkerne who sailed on the 1630 West Country flagship Mary and John to co-found Dorchester, laid out the riverfront lots of Windsor, Connecticut in 1636, and sat in twenty-two sessions of the Connecticut General Court before becoming coastal Magistrate at Fairfield alongside Roger Ludlow. Because his 1659 Fairfield will left shares to both eldest son Josiah Hull and daughter Elizabeth (Hull) Gaylord, his bloodlines reconverged three generations later when Elnathan Stevens wed Mary Hull in Killingworth.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "thamzen-michell",
+    "name": "Thamzen (Michell) Hull",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandmother (Provisional)",
+    "years": "c. 1592–bef. 1654",
+    "birth": "c. 1592 · Stockland, Dorset (then Devon enclave near Crewkerne), England (dau. of Robert Michell)",
+    "death": "bef. 1654 · Windsor / Fairfield, Connecticut Colony",
+    "places": "Stockland, Dorset & Crewkerne, Somerset -> 1630 Ship Mary and John (Dorchester) -> Windsor & Fairfield, Conn.",
+    "role": "1630 Ship Mary and John Great Migration Matriarch & Double Ancestor",
+    "branch": "bliss",
+    "spouseIds": [
+      "george-hull-fairfield"
+    ],
+    "spouseNames": [
+      "Magistrate George Hull (m. Aug. 27, 1614, St. Bartholomew's Church, Crewkerne, Somerset)"
+    ],
+    "confidenceScore": 94,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Crewkerne, Somerset Parish Register (m. Aug. 27, 1614: 'George Hull & Thamzen Michell'); Stockland, Dorset Michell Estate Records; Robert Charles Anderson, FASG, The Great Migration Begins (1995), 2:1040–1041.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Recorded on the Aug. 27, 1614 Crewkerne marriage register as Thamzen (Thomasine) Michell of neighboring Stockland (daughter of prosperous yeoman Robert Michell), christened seven children at Crewkerne between 1616 and 1630 including Josiah and Elizabeth Hull, and accompanied George Hull across Massachusetts Bay and Connecticut until her death prior to 1654. Graded 94% Provisional.",
+        "citation": "Crewkerne Parish Register; Anderson, The Great Migration Begins, 2:1040–1041."
+      }
+    ],
+    "bio": "Daughter of Robert Michell of Stockland on the Dorset–Somerset border, she married Crewkerne surveyor George Hull at St. Bartholomew's Church on August 27, 1614 and embarked aboard the Mary and John in March 1630 just weeks after christening her seventh child. Accompanying her husband from Dorchester through the 1636 wilderness trek to Windsor and onward to Fairfield, she stands as a double ninth- and tenth-great-grandmother across the Stevens–Hull marriage.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "joseph-loomis-windsor",
+    "name": "Joseph Loomis of Braintree & Windsor",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandfather (Provisional)",
+    "years": "c. 1590–1658",
+    "birth": "c. 1590 · Braintree, Essex, England (son of John Loomis & Agnes Lingwood)",
+    "death": "Nov. 25, 1658 · Windsor, Hartford Co., Connecticut Colony",
+    "places": "Braintree, Essex, England -> April–July 1638 Ship Susan and Ellen -> Windsor, Conn. (1639)",
+    "role": "Braintree Woolen-Draper & 1639 Pioneer Proprietor of Windsor (Loomis Homestead)",
+    "branch": "bliss",
+    "spouseIds": [
+      "mary-white-loomis"
+    ],
+    "spouseNames": [
+      "Mary White (m. June 30, 1614, St. Andrew's Church, Shalford, Essex, England)"
+    ],
+    "confidenceScore": 94,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Will of John Lummys of Braintree, Essex (proved May 29, 1619, naming eldest son Joseph); Shalford, Essex Marriage Register (June 30, 1614); Ship Susan and Ellen Customs/Baggage Roll (April 11, 1638); Windsor Land & Vital Records (d. Nov. 25, 1658); Hartford Probate 2:123 (Dec. 2, 1658 Agreement of Heirs).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Documented Braintree, Essex woolen-draper and merchant who married Robert White's daughter Mary White at Shalford on June 30, 1614, shipped aboard the Susan and Ellen from London in April 1638 (arriving Boston July 17, 1638), built his surviving 1640 timber-framed homestead on 'The Island' in Windsor, Conn., and left a Dec. 2, 1658 estate division signed by son-in-law Josiah Hull on behalf of daughter Elizabeth (Loomis) Hull. Graded 94% Provisional.",
+        "citation": "Shalford Parish Register; Hartford Probate 2:123 (1658); E. S. Loomis, Descendants of Joseph Loomis (1908), pp. 47–68, 121–128."
+      }
+    ],
+    "bio": "Substantial woolen-draper and merchant of Braintree, Essex — neighbor and brother-in-law to several of Rev. Thomas Hooker's Puritan followers — who sailed from London in April 1638 aboard the Susan and Ellen with wife Mary White and eight children. Purchasing riverfront meadowland at the Farmington–Connecticut confluence in Windsor in February 1639/40, he built the landmark timber-framed Loomis Homestead, still standing today on the campus of the Loomis Chaffee School as one of America's oldest wooden dwellings.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "mary-white-loomis",
+    "name": "Mary (White) Loomis",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandmother (Provisional)",
+    "years": "1590–1652",
+    "birth": "Bapt. Aug. 24, 1590 · St. Andrew's Church, Shalford, Essex, England (dau. of Robert White & Bridget Allgar)",
+    "death": "Aug. 23, 1652 · Windsor, Hartford Co., Connecticut Colony",
+    "places": "Shalford & Braintree, Essex, England -> 1638 Ship Susan and Ellen -> Windsor, Conn. (1639)",
+    "role": "1638 Ship Susan and Ellen Emigrant & Sister of Founders of Hartford and Hadley",
+    "branch": "bliss",
+    "spouseIds": [
+      "joseph-loomis-windsor"
+    ],
+    "spouseNames": [
+      "Joseph Loomis (m. June 30, 1614, St. Andrew's Church, Shalford, Essex)"
+    ],
+    "confidenceScore": 94,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Shalford, Essex Parish Register (bapt. Aug. 24, 1590; m. June 30, 1614); Will of Robert White of Messing, Essex (dated May 27, 1617, proved June 20, 1617, naming daughter Mary Lummis and husband Joseph Lummis of Braintree); Windsor VRs (d. Aug. 23, 1652); NEHGR 55:22–31.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Proven by one of colonial New England's most celebrated English wills — the May 27, 1617 Commissary Court will of wealthy yeoman Robert White of Messing and Shalford, Essex (NEHGR 55:22–31), which simultaneously names three daughters and a son who all emigrated to Connecticut: Mary Loomis, Elizabeth (White) Goodwin, Anna (White) Porter, and Elder John White of Hartford. Died at Windsor Aug. 23, 1652. Graded 94% Provisional.",
+        "citation": "NEHGR 55:22–31 (1901, 'The Children of Robert White of Messing, Co. Essex, England'); Windsor Vital Records."
+      }
+    ],
+    "bio": "Christened at Shalford, Essex on August 24, 1590 to prosperous yeoman Robert White and Bridget Allgar — a single Essex hearth that sent four siblings (Mary Loomis, Elder John White, Elizabeth Goodwin, and Anna Porter) across the ocean to found Hartford and Windsor, Connecticut. Named with her woolen-draper husband 'Joseph Lummis of Braintree' in her father's celebrated 1617 Messing will, she presided over the Windsor Island homestead until her death on August 23, 1652.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "john-abbe-wenham",
+    "name": "John Abbe of Salem & Wenham",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandfather (Provisional)",
+    "years": "c. 1613–c. 1689",
+    "birth": "c. 1613 · England",
+    "death": "c. 1689/90 · Wenham, Essex Co., Massachusetts Bay Colony",
+    "places": "England -> Salem, Mass. (Jan. 2, 1636/37 Grant) -> Wenham, Essex Co., Mass.",
+    "role": "1636 Salem Land Grantee & Founding Proprietor of Wenham",
+    "branch": "bliss",
+    "spouseNames": [
+      "1st: Mary — (c. 1615–Sept. 9, 1672, Wenham, Mass.; mother of Samuel Abbe)",
+      "2nd: Mary (—) Goldsmith (m. Nov. 25, 1674, Wenham)"
+    ],
+    "confidenceScore": 91,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Salem Town Records (Jan. 2, 1636/37 Land Grant to John Aby); Wenham Vital Records (d. Sept. 9, 1672 of first wife Mary); Essex County Deeds 6:96, 7:15 (1683 Lifetime Estate Distributions of John Abbe Sr. to sons including Samuel Abbe); Robert Charles Anderson, FASG, The Great Migration, 1634–1635, 1:1–4.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Granted land at Salem on Jan. 2, 1636/37 and settled at Enon (Wenham), conveying lifetime estate deeds in 1683 to his children including Salem Village farmer Samuel Abbe (c. 1646–1698). Graded 91% Provisional (explicitly omitting the unverified Victorian claim that first wife Mary's maiden surname was Loring, which Robert Charles Anderson rejected as unsupported).",
+        "citation": "Robert Charles Anderson, FASG, The Great Migration, 1634–1635 (1999), 1:1–4; Cleveland Abbe & J. G. Nichols, Abbe-Abbey Genealogy (1916), pp. 1–6."
+      }
+    ],
+    "bio": "First appears in New England records on January 2, 1636/37 when Salem granted him one acre for a house lot alongside Enon meadow — the inland parish soon incorporated as Wenham, Massachusetts. Farming Wenham for half a century with first wife Mary (who died in September 1672), he distributed his homestead and livestock by inter vivos deeds to his sons, including Salem Village yeoman Samuel Abbe, shortly before dying around 1689.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "william-knowlton-ipswich",
+    "name": "William Knowlton of Ipswich",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandfather (Provisional)",
+    "years": "c. 1615–1655",
+    "birth": "c. 1615 · England",
+    "death": "July 1655 · Ipswich, Essex Co., Massachusetts Bay Colony (Admin. Sept. 25, 1655)",
+    "places": "England -> Ipswich, Essex Co., Massachusetts Bay Colony (by 1641)",
+    "role": "Colonial Ipswich Master Bricklayer & Commoner",
+    "branch": "bliss",
+    "spouseNames": [
+      "Elizabeth — (c. 1618–aft. 1678; co-administratrix of 1655 estate)"
+    ],
+    "confidenceScore": 91,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Ipswich Town Records (1641 Commoner Roll; Dec. 12, 1643 Pasture Vote); Records & Files of the Quarterly Courts of Essex County 1:398 (Sept. 25, 1655 Estate Administration of William Knowlton granted to brother Thomas Knowlton); Essex Co. Deeds 4:190 (1678 Heirs' Release including Samuel & Mary Abbe).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Documented Ipswich bricklayer admitted a town commoner in 1641 whose intestate estate was administered at Ipswich Quarterly Court on Sept. 25, 1655 by his shoemaker brother Deacon Thomas Knowlton for widow Elizabeth and seven minor children — corroborated by Essex County quitclaim deeds of the heirs including daughter Mary and son-in-law Samuel Abbe. Graded 91% Provisional (explicitly halting here rather than attaching C. H. W. Stocking's 1897 'Capt. William Knowlton died at sea off Nova Scotia in 1632' legend, which modern Great Migration scholarship discredited).",
+        "citation": "Essex County Quarterly Court Files 1:398 (1655); Essex Deeds 4:190; George H. Knowlton, Errata and Addenda to Dr. Stocking's History of the Knowltons (1903)."
+      }
+    ],
+    "bio": "Master bricklayer who was admitted a commoner and freeman-resident of Ipswich, Massachusetts by 1641 alongside his brothers Deacon Thomas and John Knowlton, trading commonage rights for bricks laid in early Essex County chimneys. Dying intestate in the summer of 1655 around age forty, he left widow Elizabeth and seven young children — youngest among them toddler Mary Knowlton — under the faithful guardianship of his shoemaker brother Thomas.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "john-rouse-marshfield",
+    "name": "John Rouse of Duxbury & Marshfield",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandfather (Provisional)",
+    "years": "c. 1614–1684",
+    "birth": "c. 1614 · England",
+    "death": "Dec. 16, 1684 · Marshfield, Plymouth Colony (Will Proved March 3, 1684/85)",
+    "places": "England -> Duxbury (1638) -> Marshfield, Plymouth Colony (1640)",
+    "role": "Plymouth Colony Highway Surveyor, Juror & Marshfield Proprietor",
+    "branch": "bliss",
+    "spouseIds": [
+      "annis-pabodie-rouse"
+    ],
+    "spouseNames": [
+      "Annis Pabodie (m. c. 1639, Duxbury, Plymouth Colony)"
+    ],
+    "confidenceScore": 92,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Marshfield Vital Records, ed. R. M. Sherman & V. W. Sherman (bapt. Aug. 29, 1652 of daughter Thankful; d. Dec. 16, 1684); Plymouth Colony Wills 4:2:91 (Will of John Rouse dated Feb. 27, 1681/82, proved March 3, 1684/85, naming wife Annis and daughter Thankful Bullock); Plymouth Colony Records 1:96 (1638).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Appeared in Duxbury by Aug. 1638, married John Pabodie's daughter Annis Pabodie c. 1639, settled adjacent to Gov. Edward Winslow's Careswell estate in Marshfield, and executed his Feb. 27, 1681/82 Plymouth Colony will naming wife Annis and daughters Mary Price, Anna Holmes, Elizabeth Bourne, and Thankful Bullock (wife of Rehoboth Deacon Samuel Bullock). Graded 92% Provisional.",
+        "citation": "Plymouth Colony Wills 4:2:91 (1685); Marshfield Vital Records, pp. 4, 15; TAG 60:235."
+      }
+    ],
+    "bio": "Settled in Duxbury within Plymouth Colony by the summer of 1638 and soon wed neighbor John Pabodie's daughter Annis, removing across Green Harbor River to help establish coastal Marshfield alongside Governor Edward Winslow. Serving Plymouth Colony repeatedly on grand juries and highway commissions, he weathered scrutiny during the 1650s Quaker controversies before leaving a February 1681/82 will naming wife Annis and daughter Thankful Bullock of Rehoboth.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "annis-pabodie-rouse",
+    "name": "Annis (Pabodie) Rouse",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandmother (Provisional)",
+    "years": "c. 1619–c. 1688",
+    "birth": "c. 1619 · Hertfordshire / Leicestershire, England",
+    "death": "c. 1688 · Marshfield, Plymouth Colony",
+    "places": "England -> Duxbury (by 1637) -> Marshfield, Plymouth Colony",
+    "role": "Sister of Duxbury Town Clerk & Deputy William Pabodie",
+    "branch": "bliss",
+    "fatherId": "john-pabodie-duxbury",
+    "spouseIds": [
+      "john-rouse-marshfield"
+    ],
+    "spouseNames": [
+      "John Rouse (m. c. 1639, Duxbury, Plymouth Colony)"
+    ],
+    "confidenceScore": 92,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Will of John Pabodie of Duxbury (dated July 16, 1649, proved April 27, 1667, Plymouth Colony Wills 2:2:37, naming 'Annis Rouse my daughter' and son-in-law John Rouse); Will of John Rouse (1682/1685); Robert Charles Anderson, FASG, The Great Migration Begins (1995), 3:1429–1431.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Explicitly bequeathed legacies as 'Annis Rouse my daughter' alongside her children in her father John Pabodie's July 16, 1649 Duxbury will and named sole executrix of husband John Rouse's March 1684/85 Marshfield estate. Sister of Duxbury Deputy William Pabodie (husband of Mayflower passenger John Alden's eldest daughter Elizabeth Alden). Graded 92% Provisional.",
+        "citation": "Plymouth Colony Wills 2:2:37 (1667) & 4:2:91 (1685); Anderson, GMB 3:1429–1431."
+      }
+    ],
+    "bio": "Emigrated from England to Plymouth Colony in the mid-1630s with her parents John and Isabel Pabodie and brothers Lt. Francis Peabody of Topsfield and William Pabodie of Duxbury — making her sister-in-law to John and Priscilla Alden's daughter Elizabeth Alden. Named with her children in her father's 1649 Duxbury will, she served as executrix of husband John Rouse's Marshfield estate in March 1685.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "john-pabodie-duxbury",
+    "name": "John Pabodie (Paybody) of Plymouth & Duxbury",
+    "gen": 13,
+    "genTitle": "Generation 13 · 10th-Great-Grandfather (Provisional)",
+    "years": "c. 1590–1667",
+    "birth": "c. 1590 · England",
+    "death": "c. 1667 · Bridgewater / Duxbury, Plymouth Colony (Will Proved April 27, 1667)",
+    "places": "England -> Plymouth & Duxbury, Plymouth Colony (Jan. 2, 1637/38 Freeman) -> Bridgewater Prop.",
+    "role": "1637 Plymouth Colony Freeman & Original 1645 Proprietor of Bridgewater",
+    "branch": "bliss",
+    "spouseNames": [
+      "Isabel — (c. 1594–aft. April 1667; named executrix of 1649/1667 will)"
+    ],
+    "confidenceScore": 91,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Records of the Colony of New Plymouth 1:48, 74 (Jan. 2, 1636/37 Land Grant; Jan. 2, 1637/38 Freeman Admission); Plymouth Colony Wills 2:2:37 (Will of John Paybody of Duxbrook dated July 16, 1649, proved April 27, 1667); Robert Charles Anderson, FASG, The Great Migration Begins (1995), 3:1429–1431.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Granted ten acres on the Duxbury side by Plymouth Court Jan. 2, 1636/37, admitted Freeman Jan. 2, 1637/38, listed among the original 1645 proprietors of Bridgewater alongside Myles Standish and John Alden, and proved his July 16, 1649 will on April 27, 1667 naming wife Isabel, sons Thomas, Francis, and William, and daughter Annis Rouse. Graded 91% Provisional (noting per Anderson GMB 3:1430 that wife Isabel's often-cited maiden name 'Harper' lacks a proven English parish marriage entry).",
+        "citation": "Plymouth Colony Wills 2:2:37; Robert Charles Anderson, FASG, The Great Migration Begins (1995), 3:1429–1431."
+      }
+    ],
+    "bio": "Admitted a Freeman of Plymouth Colony on January 2, 1637/38 after receiving ten acres along Bluefish River in Duxbury, he farmed next to John Alden and Capt. Myles Standish and joined them among the original fifty-four proprietors of inland Bridgewater in 1645. His July 16, 1649 will, proved in April 1667 by his widow Isabel, anchors both the northern Massachusetts Peabody lines and the Marshfield–Rehoboth Rouse–Bullock lineage.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "thomas-estabrook-swansea",
+    "name": "Trooper Thomas Estabrook of Concord & Swansea",
+    "gen": 11,
+    "genTitle": "Generation 11 · 8th-Great-Grandfather (Provisional)",
+    "years": "c. 1643–1713",
+    "birth": "c. 1643 · Enfield, Middlesex, England",
+    "death": "April 11, 1713 · Swansea, Bristol Co., Massachusetts",
+    "places": "Enfield, Middlesex, England -> Concord, Mass. (c. 1660) -> Rehoboth & Swansea, Plymouth Colony (1668)",
+    "role": "King Philip's War Cavalry Trooper & Original 1669 Swansea Covenanter",
+    "branch": "bliss",
+    "spouseIds": [
+      "sarah-woodcock-estabrook"
+    ],
+    "spouseNames": [
+      "1st: Sarah Woodcock (m. May 11, 1665, Concord / Rehoboth; mother of Sarah [Estabrook] Eddy)",
+      "2nd: Mary (Luther?) Mason (m. aft. 1683)"
+    ],
+    "confidenceScore": 91,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Swansea Vital Records, Book A, ed. H. L. Peter Rounds (b. Sept. 19, 1676 of daughter Sarah Estabrook; d. April 11, 1713); Bristol County Probate Records 3:141 (1713 Administration of Thomas Estabrook of Swansea); H. L. Peter Rounds, CG, 'John Woodcock of Rehoboth,' NEHGR 143 (1989); William B. Estabrook, Genealogy of the Estabrook Family (1891), pp. 18–20.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Emigrated from Enfield, Middlesex c. 1660 with his brother Rev. Joseph Estabrook (Harvard 1664, minister of Concord), served as apprentice to Capt. Thomas Brooks at Concord, signed the Feb. 1668/69 Founding Covenant of Swansea, served as a dragoon/trooper in King Philip's War (1675–76), and recorded daughter Sarah's birth in Swansea on Sept. 19, 1676. Graded 91% Provisional.",
+        "citation": "Swansea VRs, Book A, pp. 19, 218; Bristol Co. Probate 3:141 (1713); Estabrook Genealogy (1891), pp. 13, 18–20."
+      }
+    ],
+    "bio": "Born in Enfield north of London during the English Civil War, he crossed to Massachusetts Bay around 1660 alongside his older brother, Concord minister Rev. Joseph Estabrook (Harvard Class of 1664). Removing south to sign the 1669 founding town covenant of frontier Swansea, he rode as a colonial trooper when King Philip's War erupted across his doorstep in June 1675 — welcoming daughter Sarah Estabrook in September 1676 just weeks after peace returned to Narragansett Bay.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "sarah-woodcock-estabrook",
+    "name": "Sarah (Woodcock) Estabrook",
+    "gen": 11,
+    "genTitle": "Generation 11 · 8th-Great-Grandmother (Provisional)",
+    "years": "c. 1646–c. 1680",
+    "birth": "c. 1646 · Roxbury / Rehoboth, Massachusetts (dau. of John Woodcock of Woodcock's Garrison)",
+    "death": "c. 1680 · Swansea, Plymouth Colony",
+    "places": "Rehoboth (Ten Mile River / Attleboro) -> Swansea, Plymouth Colony",
+    "role": "Daughter of Rehoboth Frontier Outpost Keeper John Woodcock",
+    "branch": "bliss",
+    "spouseIds": [
+      "thomas-estabrook-swansea"
+    ],
+    "spouseNames": [
+      "Trooper Thomas Estabrook (m. c. 1665–1668, Rehoboth / Concord)"
+    ],
+    "confidenceScore": 90,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Bristol County Deeds 3:389 & Probate 2:42 (1701 Estate Settlement of John Woodcock Sr. of Rehoboth naming Estabrook grandchildren); Swansea Vital Records, Book A (b. Sept. 19, 1676 of daughter Sarah to Thomas & Sarah Estabrook).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Daughter of famed Rehoboth/Attleboro tavern-keeper and garrison commander John Woodcock Sr. (c. 1615–1701, builder of Woodcock's Garrison on the Bay Road) and first wife Sarah, proven by John Woodcock's Oct. 1701 Bristol County estate settlement distributing her maternal share to Thomas Estabrook's children (John, Thomas, Elizabeth, and Sarah Estabrook). Graded 90% Provisional.",
+        "citation": "Bristol County Probate Records 2:42 (1701, Estate of John Woodcock of Rehoboth); Swansea VRs, Book A."
+      }
+    ],
+    "bio": "Raised at Woodcock's Garrison — her father John Woodcock's fortified tavern and trading post along the Bay Path between Boston and Rhode Island that withstood May 1676 siege in King Philip's War. Marrying Swansea covenanter Thomas Estabrook, she bore four surviving children including Sarah (Estabrook) Eddy before dying young around 1680, her parentage cemented twenty-one years later when her father's 1701 Bristol County probate distributed her share directly to her Estabrook children.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "william-salisbury-jr-swansea",
+    "name": "William Salisbury Jr. of Swansea",
+    "gen": 11,
+    "genTitle": "Generation 11 · 8th-Great-Grandfather (Provisional)",
+    "years": "1659–1726",
+    "birth": "Aug. 14, 1659 · Dorchester (Milton), Massachusetts Bay Colony",
+    "death": "April 3, 1726 · Swansea, Bristol Co., Massachusetts",
+    "places": "Milton / Dorchester, Mass. -> Swansea, Plymouth Colony (1671) & Rehoboth, Bristol Co., Mass.",
+    "role": "King Philip's War Orphan Survivor & Swansea Yeoman",
+    "branch": "bliss",
+    "spouseIds": [
+      "anna-cole-salisbury"
+    ],
+    "spouseNames": [
+      "Anna Cole (m. July 30, 1684, Swansea, Plymouth Colony)"
+    ],
+    "confidenceScore": 93,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Dorchester Vital Records (b. Aug. 14, 1659 to William & Susanna Salisbury); Swansea Vital Records, Book A (m. July 30, 1684 to Anna Cole; b. Oct. 15, 1689 of daughter Mary; d. April 3, 1726); Bristol County Probate 5:266 (1726 Will of William Salisbury of Swansea).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born Aug. 14, 1659 in Dorchester (Milton) to Welsh herdsman William Salisbury Sr. (c. 1622–June 24, 1675) and Susanna —; survived the June 24, 1675 opening attack of King Philip's War in Swansea that killed his father William Sr. and elder brother John Salisbury, married Sgt. Hugh Cole's daughter Anna Cole on July 30, 1684, and named daughter Mary Bullock in his 1726 Swansea will. Graded 93% Provisional.",
+        "citation": "Dorchester VRs; Swansea VRs, Book A, pp. 14, 24, 222; Bristol Co. Probate 5:266 (1726)."
+      }
+    ],
+    "bio": "Born in Dorchester (modern Milton) on August 14, 1659, fifteen-year-old William Salisbury Jr. survived the fateful Fast Day morning of June 24, 1675 in Swansea when Pokanoket warriors struck the settlement in the opening bloodshed of King Philip's War, killing both his father William Salisbury Sr. and older brother John. Returning to rebuild the burned Swansea homestead after the war, he wed selectman Hugh Cole's daughter Anna Cole on July 30, 1684 and farmed Swansea for over forty years until April 1726.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "anna-cole-salisbury",
+    "name": "Anna (Cole) Salisbury",
+    "gen": 11,
+    "genTitle": "Generation 11 · 8th-Great-Grandmother (Provisional)",
+    "years": "1664–1704",
+    "birth": "Oct. 14, 1664 · Plymouth, Plymouth Colony",
+    "death": "June 23, 1704 · Swansea, Bristol Co., Massachusetts",
+    "places": "Plymouth -> Mattapoisett River (Cole's River), Swansea, Plymouth Colony",
+    "role": "Daughter of Swansea Founder & Deputy Sgt. Hugh Cole",
+    "branch": "bliss",
+    "fatherId": "sgt-hugh-cole-swansea",
+    "motherId": "mary-foxwell-cole",
+    "spouseIds": [
+      "william-salisbury-jr-swansea"
+    ],
+    "spouseNames": [
+      "William Salisbury Jr. (m. July 30, 1684, Swansea, Plymouth Colony)"
+    ],
+    "confidenceScore": 93,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Plymouth Vital Records (b. Dec. 14 / Oct. 14, 1664 to Hugh Cole & Mary Foxwell); Swansea Vital Records, Book A (m. July 30, 1684; b. Oct. 15, 1689 of daughter Mary Salisbury; d. June 23, 1704); Robert Charles Anderson, FASG, The Great Migration Begins (1995), 1:438–440.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Recorded in Plymouth Colony vital records in late 1664 as daughter of Hugh Cole and Mary Foxwell, evacuated across Mount Hope Bay with her parents when King Philip personally warned Hugh Cole to flee Swansea in June 1675, married survivor William Salisbury Jr. July 30, 1684, and bore Mary (Salisbury) Bullock on Oct. 15, 1689 prior to her June 23, 1704 death. Graded 93% Provisional.",
+        "citation": "Plymouth Colony Records 8:25; Swansea VRs, Book A; Anderson, GMB 1:439."
+      }
+    ],
+    "bio": "Born in Plymouth in autumn 1664 to shipwright Hugh Cole and Mary Foxwell and raised beside Cole's River in Swansea. Ten years old in June 1675 when Wampanoag Sachem Metacom (King Philip) — remembering years of friendship with her father — released two captured Cole brothers and warned Hugh Cole to evacuate his children to Rhode Island hours before Swansea burned, she later married war survivor William Salisbury Jr. in July 1684.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "sgt-hugh-cole-swansea",
+    "name": "Sgt. Hugh Cole of Plymouth & Swansea",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandfather (Provisional)",
+    "years": "c. 1627–1699",
+    "birth": "Bapt. June 29, 1628 · St. Peter's Church, Barnstaple, Devonshire, England",
+    "death": "Jan. 22, 1699/1700 · Swansea, Bristol Co., Massachusetts",
+    "places": "Barnstaple, Devon, England -> Saco, Maine (1633) -> Plymouth (1633) -> Cole's River, Swansea, Mass. (1667)",
+    "role": "Plymouth Freeman, Shipwright, Surveyor, Selectman & Eight-Term Swansea Deputy to Plymouth General Court",
+    "branch": "bliss",
+    "fatherId": "james-cole-plymouth",
+    "spouseIds": [
+      "mary-foxwell-cole"
+    ],
+    "spouseNames": [
+      "1st: Mary Foxwell (m. Jan. 8, 1654/55, Plymouth; mother of Anna [Cole] Salisbury)",
+      "2nd: Elizabeth (Lettice) Shurtleff Cook (m. Jan. 1, 1688/89)",
+      "3rd: Mary (Shelley) Harlow Morton (m. Jan. 30, 1693/94)"
+    ],
+    "confidenceScore": 94,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Barnstaple, Devon Parish Register (bapt. June 29, 1628 to James & Mary Cole); Plymouth Colony Records 8:17 (m. Jan. 8, 1654/55 to Mary Foxwell; Freeman 1657; Swansea Deputy 1673–1689); Swansea VRs, Book A (d. Jan. 22, 1699); Robert Charles Anderson, FASG, The Great Migration Begins (1995), 1:436–440.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Baptized June 29, 1628 at Barnstaple, Devon to James Cole and Mary Tibbes, arrived at Plymouth with his parents in 1633, married Richard Foxwell's daughter Mary Foxwell Jan. 8, 1654/55, co-purchased Mattapoisett/Swansea from Wampanoag leaders, served eight terms as Swansea's Deputy to the Plymouth General Court (1673–1689), and was famously spared by King Philip at the outbreak of the 1675 war out of personal friendship. Graded 94% Provisional.",
+        "citation": "Barnstaple Parish Register (TAG 67:243); Plymouth Colony Records, Vols. 3–6, 8; Anderson, GMB 1:436–440."
+      }
+    ],
+    "bio": "Brought from Barnstaple, Devonshire to Plymouth Rock as a five-year-old boy in 1633, he grew up into a respected shipwright, civil engineer, and eight-term Swansea Deputy to the Plymouth General Court along the waterway still named Cole's River. Long trusted as an honest neighbor by Pokanoket Sachem Metacom (King Philip), Hugh Cole saw two of his sons briefly seized at Mount Hope in June 1675 only for Philip himself to set them free with word that he wished no harm to Hugh Cole — giving Cole just enough time to row his family across to Portsmouth, Rhode Island before flames engulfed his Swansea farm.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "mary-foxwell-cole",
+    "name": "Mary (Foxwell) Cole",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandmother (Provisional)",
+    "years": "1635–c. 1688",
+    "birth": "Aug. 17, 1635 · Scituate, Plymouth Colony",
+    "death": "c. 1688 · Swansea, Bristol Co., Plymouth Colony",
+    "places": "Scituate & Barnstable -> Plymouth (1655) -> Cole's River, Swansea, Plymouth Colony",
+    "role": "First-Generation Scituate Native & Daughter of 1630/1632 Great Migration Pioneers",
+    "branch": "bliss",
+    "spouseIds": [
+      "sgt-hugh-cole-swansea"
+    ],
+    "spouseNames": [
+      "Sgt. Hugh Cole (m. Jan. 8, 1654/55, Plymouth / Barnstable, Plymouth Colony)"
+    ],
+    "confidenceScore": 93,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Rev. John Lothrop's Scituate & Barnstable Church Records (b. Aug. 17, 1635 to Richard Foxwell & Ann Shelley); Plymouth Colony Records 8:17 (m. Jan. 8, 1654/55); Will of Richard Foxwell of Barnstable (1668, Plymouth Wills 2:2:50, naming daughter Mary Cole); Anderson, GMB 1:696–698.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Recorded in Rev. John Lothrop's Barnstable church register as born Aug. 17, 1635 at Scituate to 1630 colonist Richard Foxwell (d. 1668) and 1632 ship Lyon emigrant Ann Shelley, explicitly bequeathed a share in her father's 1668 Barnstable estate as wife of Hugh Cole, and bore ten documented children across Plymouth and Swansea before 1688. Graded 93% Provisional.",
+        "citation": "NEHGR 9:279 (Lothrop Church Records); Plymouth Colony Wills 2:2:50; Anderson, GMB 1:439, 696–698."
+      }
+    ],
+    "bio": "Born at Scituate on August 17, 1635 to 1630 Massachusetts Bay freeman Richard Foxwell and 1632 ship Lyon passenger Ann Shelley, and recorded by Pilgrim-era pastor Rev. John Lothrop at Barnstable on Cape Cod. Marrying Plymouth shipwright Hugh Cole on January 8, 1654/55, she raised ten children from Plymouth Harbor to frontier Swansea, enduring the family's dramatic 1675 wartime evacuation to Aquidneck Island before returning to rebuild on Cole's River.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "james-cole-plymouth",
+    "name": "James Cole of Cole's Hill, Plymouth",
+    "gen": 13,
+    "genTitle": "Generation 13 · 10th-Great-Grandfather (Provisional)",
+    "years": "c. 1600–c. 1692",
+    "birth": "c. 1600 · Devonshire / Highgate (London), England",
+    "death": "c. 1692 · Cole's Hill, Plymouth, Massachusetts (Living Past Age 90)",
+    "places": "Barnstaple, Devon & Highgate, Middlesex -> Saco, Maine (1633) -> Cole's Hill, Plymouth, Mass. (1633)",
+    "role": "1633 Plymouth Colony Freeman, Cordwainer & Keeper of Plymouth's Historic Ordinary on Cole's Hill",
+    "branch": "bliss",
+    "spouseNames": [
+      "Mary Tibbes (m. May 1, 1625, St. Peter's Church, Barnstaple, Devonshire, England; fl. 1602–1660)"
+    ],
+    "confidenceScore": 93,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Barnstaple, Devon Parish Register (m. May 1, 1625: 'James Cole & Mary Tibbes'; bapt. June 29, 1628 of son Hugh); Records of the Colony of New Plymouth 1:4, 21 (1633 Plymouth Tax & Freeman Roll; 1637 Pequot War Volunteer; Ordinary Licenses 1638–1668); TAG 67:242–245 (1992); Robert Charles Anderson, FASG, The Great Migration Begins (1995), 1:436–440.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Verified in the St. Peter's, Barnstaple, Devon parish register (TAG 67:242–245) marrying Mary Tibbes on May 1, 1625 and baptizing eldest sons James and Hugh before residing briefly at Highgate outside London and arriving at Saco and Plymouth in 1633; admitted Plymouth Freeman Jan. 1, 1633/34, volunteered for the 1637 Pequot War, and operated Plymouth's landmark ordinary (tavern) atop Cole's Hill directly above Plymouth Rock for three decades. Graded 93% Provisional.",
+        "citation": "Robert S. Wakefield, FASG, 'The English Origin of James¹ Cole of Plymouth,' TAG 67:242–245 (1992); Anderson, GMB 1:436–440."
+      }
+    ],
+    "bio": "Devonshire cordwainer who married Mary Tibbes at Barnstaple on May Day 1625, dwelt briefly at Highgate overlooking London, and arrived in Plymouth Colony in 1633 to become a Freeman on New Year's Day 1633/34. Settling atop the bluff directly overlooking Plymouth Rock — ever since known as Cole's Hill, sacred burial ground of the 1620–21 Mayflower winter dead — he kept Plymouth's principal colonial tavern for thirty years, welcoming governors, magistrates, and mariners well into his nineties.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "margaret-tilley-henlow",
+    "name": "Margaret (—) Tilley",
+    "gen": 17,
+    "genTitle": "Generation 17 · 14th-Great-Grandmother · Tudor Henlow Matriarch",
+    "years": "c. 1493–aft. 1556",
+    "birth": "c. 1493 · Bedfordshire, England",
+    "death": "aft. Oct. 6, 1556 · Henlow, Bedfordshire, England",
+    "places": "Henlow, Bedfordshire, England",
+    "role": "Henlow Yeoman Matriarch & 1556 Executrix",
+    "branch": "mayflower",
+    "spouseIds": [
+      "thomas-tilley-henlow"
+    ],
+    "spouseNames": [
+      "Thomas Tilley of Henlow (will dated Aug. 21, 1556, proved Oct. 6, 1556)"
+    ],
+    "confidenceScore": 86,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Archdeaconry of Bedford Probate Register 13:f.104 (Will of Thomas Tylle of Henlow, Aug. 21, 1556); Robert Leigh Ward, TAG 52 (1976): 198–202.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Named as surviving wife and co-legatee in the Aug. 21, 1556 Archdeaconry of Bedford will of Thomas Tilley of Henlow alongside sons William Tilley (grandfather of Mayflower signers John and Edward Tilley) and Agnes.",
+        "citation": "Bedfordshire Archives, ABP/R 13:f.104; Robert Leigh Ward, TAG 52 (1976): 201–02."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Chronology and sole testamentary provision place her with high probability as mother of Thomas Tilley's children William and Agnes, though pre-1558 Henlow baptismal registers do not survive.",
+        "citation": "Robert Leigh Ward, 'English Ancestry of Seven Mayflower Passengers: Tilley, Sampson and Cooper,' TAG 52 (1976): 198–202."
+      }
+    ],
+    "bio": "Surviving wife of early Tudor yeoman Thomas Tilley of Henlow, Bedfordshire. Named in his August 21, 1556 Archdeaconry of Bedford testament (proved October 6, 1556) during Queen Mary’s reign, anchoring the Henlow Tilley household three generations upstream of the 1620 Mayflower voyage.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "henry-tilley-henlow",
+    "name": "Henry Tilley of Henlow",
+    "gen": 18,
+    "genTitle": "Generation 18 · 15th-Great-Grandfather · 15th-Century Henlow Patriarch",
+    "years": "c. 1465–1520",
+    "birth": "c. 1465 · Henlow, Bedfordshire, England",
+    "death": "Will Proved Dec. 4, 1520 · St. Mary the Virgin, Henlow, Bedfordshire, England",
+    "places": "Henlow, Bedfordshire, England",
+    "role": "Late Plantagenet / Early Tudor Bedfordshire Yeoman & Testator (1520)",
+    "branch": "mayflower",
+    "spouseIds": [
+      "johan-tilley-henlow"
+    ],
+    "spouseNames": [
+      "Johan (Johane) — (named in Sept. 1, 1520 Henlow will)"
+    ],
+    "confidenceScore": 91,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Archdeaconry of Bedford Probate Register 2:f.161 (Will of Henry Tilly of Henlow, dated Sept. 1, 1520, proved Dec. 4, 1520); Robert Leigh Ward, TAG 52 (1976): 198–201.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Executed his will at Henlow on Sept. 1, 1520 (proved Dec. 4, 1520), requesting burial in the churchyard of St. Mary of Henlow, leaving barley to the high altar and bells, and naming wife Johan, son William Tilly, and son Thomas Tilly (with bequests to 'the children of Thomas Tilly my sonne').",
+        "citation": "Bedfordshire Archives, Archdeaconry of Bedford Probate Register 2:f.161; Ward, TAG 52 (1976): 200–01."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Directed that if wife Johan and younger son William ever sold his Henlow messuage ('my place'), elder son Thomas Tilly should have first right of purchase — linking Henry directly to Thomas Tilley (d. 1556) and great-great-grandsons John and Edward Tilley of the Mayflower.",
+        "citation": "Robert Leigh Ward, TAG 52 (1976): 198–205."
+      }
+    ],
+    "bio": "Born in Bedfordshire during the Wars of the Roses around 1465, Henry Tilley farmed at Henlow across the reigns of Edward IV, Richard III, Henry VII, and young Henry VIII. His pre-Reformation will of September 1, 1520 (proved December 4, 1520) bequeathed barley to the high altar and church bells of St. Mary of Henlow, endowed the guild priest of Our Lady, and gave elder son Thomas Tilley first right to buy the ancestral Henlow homestead.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "johan-tilley-henlow",
+    "name": "Johan (—) Tilley",
+    "gen": 18,
+    "genTitle": "Generation 18 · 15th-Great-Grandmother · 15th-Century Henlow Matriarch",
+    "years": "c. 1468–aft. 1520",
+    "birth": "c. 1468 · Bedfordshire, England",
+    "death": "aft. Dec. 4, 1520 · Henlow, Bedfordshire, England",
+    "places": "Henlow, Bedfordshire, England",
+    "role": "Henlow Life-Tenant & Co-Executrix (1520)",
+    "branch": "mayflower",
+    "spouseIds": [
+      "henry-tilley-henlow"
+    ],
+    "spouseNames": [
+      "Henry Tilley of Henlow (d. 1520)"
+    ],
+    "confidenceScore": 90,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Archdeaconry of Bedford Probate Register 2:f.161 (Will of Henry Tilly of Henlow, Sept. 1, 1520); Robert Leigh Ward, TAG 52 (1976): 200–01.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Granted life tenancy in the Henlow family messuage ('my place to Johan my wiff term of her liff') and appointed co-executrix with son William under supervisor son Thomas Tilly in Henry Tilly's Sept. 1, 1520 will.",
+        "citation": "Bedfordshire Archives, ABP/R 2:f.161; Robert Leigh Ward, TAG 52 (1976): 200–01."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Earliest documented female ancestor on the Henlow Tilley stem leading to Mayflower passengers John Tilley and Elizabeth (Tilley) Howland.",
+        "citation": "Robert Leigh Ward, TAG 52 (1976): 198–205."
+      }
+    ],
+    "bio": "Late-medieval Bedfordshire matriarch who received a life estate in the Henlow Tilley farmstead and co-executrix authority under her husband Henry Tilley’s September 1, 1520 testament, standing four generations upstream of 1620 Mayflower Compact signer John Tilley.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "robert-bradford-wellingley",
+    "name": "Robert Bradford of Wellingley",
+    "gen": 17,
+    "genTitle": "Generation 17 · 14th-Great-Grandfather · Tudor Yorkshire Yeoman",
+    "years": "c. 1488–1553",
+    "birth": "c. 1488 · Wellingley, Parish of Tickhill, West Riding of Yorkshire, England",
+    "death": "Will Proved Oct. 5, 1553 · Tickhill, West Riding of Yorkshire, England",
+    "places": "Wellingley (Tickhill), West Riding of Yorkshire, England",
+    "role": "Tudor Landholder of Wellingley & Testator (1552/3)",
+    "branch": "mayflower",
+    "confidenceScore": 80,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Exchequer & Prerogative Court of York Probate Register 13:f.1035 (Will of Robert Bradfourth of Wellingley, dated Nov. 28, 1552, proved Oct. 5, 1553); William Bradford Browne, NEHGR 84 (1930): 5–17.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Yeoman of Wellingley in the parish of Tickhill (three miles northwest of Austerfield) whose Nov. 28, 1552 York will (proved Oct. 5, 1553) bequeaths lands and chattels to son William Bradford and granddaughter Alice, matching William Bradford who settled at neighboring Austerfield by 1557.",
+        "citation": "York Probate Register 13:f.1035; Joseph Hunter, Founders of New Plymouth (1854), pp. 102–06; William Bradford Browne, NEHGR 84 (1930): 5–17."
+      },
+      {
+        "grade": "Lead",
+        "claim": "First wife of his son William Bradford of Austerfield (mother of William Bradford Sr., d. 1591) died prior to Oct. 1567 unrecorded in surviving registers; older secondary confusion with 'Alice Briggs' reflects daughter-in-law Alice (Hanson) Bradford's 1593 remarriage to Robert Briggs.",
+        "citation": "William Bradford Browne, 'Ancestry of the Bradfords of Austerfield,' NEHGR 84 (1930): 10–14; GSMD Mayflower Families Vol. 22."
+      }
+    ],
+    "bio": "Tudor Yorkshire yeoman of Wellingley in the parish of Tickhill, just three miles from Austerfield across the Bawtry fenlands. His November 28, 1552 will (proved at York on October 5, 1553) bequeathed holdings to his son William Bradford — the prosperous Austerfield subsidy taxpayer who later sheltered orphaned grandson and future Plymouth Governor William Bradford.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "thomas-hanson-austerfield",
+    "name": "Thomas Hanson the Elder of Austerfield",
+    "gen": 17,
+    "genTitle": "Generation 17 · 14th-Great-Grandfather",
+    "years": "c. 1508–aft. 1558",
+    "birth": "c. 1508 · Bawtry / Austerfield, West Riding of Yorkshire, England",
+    "death": "aft. 1558 · Austerfield, West Riding of Yorkshire, England",
+    "places": "Austerfield & Bawtry, West Riding of Yorkshire, England",
+    "role": "Tudor Austerfield Yeoman",
+    "branch": "mayflower",
+    "confidenceScore": 77,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Joseph Hunter, Collections Concerning the Church or Congregation of Protestant Separatists Formed at Scrooby (1854), pp. 105–08; Austerfield Chapel Registers & Subsidy Rolls; NEHGR 83–84 (1929–30).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Documented in mid-16th-century Austerfield and Bawtry subsidy and parish records as senior patriarch of the local Hanson family immediately preceding 1575 Austerfield royal subsidy taxpayer John Hanson (m. Margaret Gresham July 23, 1560).",
+        "citation": "Hunter, Founders of New Plymouth (1854), pp. 105–08; Browne, NEHGR 84 (1930)."
+      },
+      {
+        "grade": "Lead",
+        "claim": "Parentage of daughter-in-law Margaret Gresham (m. John Hanson July 23, 1560; bur. July 31, 1563 at St. Helena's, Austerfield) among local Bawtry/Tickhill Gresham families remains unverified by direct probate.",
+        "citation": "St. Helena's Parish Register, Austerfield (1559–1602); GSMD Vol. 22."
+      }
+    ],
+    "bio": "Tudor-era head of the Hanson family in the chapelry of Austerfield near Bawtry in southern Yorkshire, preceding Austerfield shopkeeper and lay-subsidy taxpayer John Hanson — maternal grandfather of Mayflower Governor William Bradford.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "william-rogers-elder-watford",
+    "name": "William Rogers Sr. of Watford",
+    "gen": 16,
+    "genTitle": "Generation 16 · 13th-Great-Grandfather · Tudor Northamptonshire Husbandman",
+    "years": "c. 1510–1553",
+    "birth": "c. 1510 · Watford, Northamptonshire, England",
+    "death": "Will Proved May 19, 1553 · St. Peter & St. Paul, Watford, Northamptonshire, England",
+    "places": "Watford, Northamptonshire, England",
+    "role": "Tudor Watford Husbandman & Testator (1553)",
+    "branch": "mayflower",
+    "spouseNames": [
+      "Joan — (sole executrix of April 20, 1553 Watford will)"
+    ],
+    "confidenceScore": 84,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Archdeaconry of Northampton Will of William Rogers of Watford (dated April 20, 1553, proved May 19, 1553); Clifford L. Stott, 'The English Ancestry of the Pilgrim Thomas Rogers and His Wife Alice (Cosford) Rogers,' The Genealogist 10 (1989): 138–49.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Executed his will on April 20, 1553 (proved May 19, 1553), requesting burial in Watford churchyard, appointing wife Joan sole executrix, and naming his children including son William Rogers (d. 1585), father of Mayflower Compact signer Thomas Rogers.",
+        "citation": "Northamptonshire Record Office, Archdeaconry of Northampton Wills; Clifford L. Stott, The Genealogist 10 (1989): 138–44."
+      },
+      {
+        "grade": "Rejected",
+        "claim": "Stott's 1989 Watford probate and parish study conclusively refuted Victorian claims deriving Pilgrim Thomas Rogers from Marian martyr Rev. John Rogers (burned at Smithfield in 1555).",
+        "citation": "Clifford L. Stott, FASG, The Genealogist 10 (1989): 138–49; GSMD Mayflower Families Vol. 19 (2nd ed., 2013)."
+      }
+    ],
+    "bio": "Tudor Northamptonshire husbandman of Watford whose April 20, 1553 will (proved May 19, 1553) requested burial in the churchyard of St. Peter and St. Paul and named wife Joan executrix. Uncovered by FASG scholar Clifford L. Stott in 1989, his probate record anchors the authentic rural Midland ancestry of his grandson, 1620 Mayflower Compact signer Thomas Rogers.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "thomas-richards-sr-pitminster",
+    "name": "Thomas Richards Sr. of Pitminster",
+    "gen": 15,
+    "genTitle": "Generation 15 · 12th-Great-Grandfather",
+    "years": "c. 1572–bef. 1630",
+    "birth": "c. 1572 · Pitminster, Somerset, England",
+    "death": "bef. 1630 · Pitminster, Somerset, England",
+    "places": "Pitminster, Somerset, England",
+    "role": "Elizabethan & Jacobean Somerset Yeoman",
+    "branch": "mayflower",
+    "fatherId": "james-richards-pitminster",
+    "motherId": "alice-blake-richards",
+    "confidenceScore": 89,
+    "evidenceGrade": "Provisional",
+    "primarySource": "St. Andrew & St. Mary Parish Register, Pitminster, Somerset (bapt. of son Thomas Richards April 15, 1596); Abner Morse, Genealogical Register of the Descendants of Several Ancient Puritans: Richards (1861); Anderson, Great Migration Begins 3:1580–84.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Son of James Richards and Alice Blake of Pitminster; recorded in the Pitminster parish register at the April 15, 1596 baptism of his son Thomas Richards (the 1630 Dorchester and Weymouth merchant whose daughter Alice married Maj. William Bradford Jr.).",
+        "citation": "Pitminster Parish Register, Somerset Heritage Centre; Anderson, Great Migration Begins 3:1580–84."
+      },
+      {
+        "grade": "Lead",
+        "claim": "Daughter-in-law Welthian (Loring) Richards was sister of Hingham Deacon Thomas Loring of Axminster, Devon (per Donald Lines Jacobus, Granberry Family, p. 270), though their Axminster father's given name awaits direct probate proof.",
+        "citation": "Donald Lines Jacobus, The Granberry Family and Allied Families (1945), pp. 270, 303."
+      }
+    ],
+    "bio": "Somerset yeoman of Pitminster in the Vale of Taunton Deane, born early in Queen Elizabeth I’s reign to James Richards and Alice Blake. On April 15, 1596 he baptized his son Mr. Thomas Richards at St. Andrew and St. Mary’s, Pitminster — grandfather of Plymouth Colony’s Alice (Richards) Bradford.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "james-richards-pitminster",
+    "name": "James Richards of Pitminster",
+    "gen": 16,
+    "genTitle": "Generation 16 · 13th-Great-Grandfather",
+    "years": "c. 1545–1608",
+    "birth": "c. 1545 · Pitminster, Somerset, England",
+    "death": "Buried Jan. 19, 1607/8 · St. Andrew & St. Mary, Pitminster, Somerset, England",
+    "places": "Pitminster & Over Stowey, Somerset, England",
+    "role": "Elizabethan Somerset Landholder",
+    "branch": "mayflower",
+    "fatherId": "william-richards-pitminster",
+    "spouseIds": [
+      "alice-blake-richards"
+    ],
+    "spouseNames": [
+      "Alice Blake (m. Oct. 2, 1569, Over Stowey, Somerset)"
+    ],
+    "confidenceScore": 88,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Over Stowey Parish Register (m. Oct. 2, 1569); Pitminster Parish Register (bur. Jan. 19, 1607/8); Archdeaconry of Taunton Wills (1565 Will of William Richards & 1576 Will of John Blake).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Son of William Richards of Pitminster (d. 1565); married Alice Blake on Oct. 2, 1569 at Over Stowey, Somerset, and was buried at Pitminster on Jan. 19, 1607/8.",
+        "citation": "Over Stowey & Pitminster Parish Registers, Somerset Heritage Centre (Taunton)."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Corroborated by the Nov. 26, 1576 Over Stowey will of father-in-law John Blake the Elder of Plainsfield, bequeathing explicitly to daughter Alice Richards.",
+        "citation": "Taunton Probate Registry (Will of John Blake, proved Jan. 25, 1576/7); F.E. Blake, Increase Blake of Boston (1898), pp. 9–12."
+      }
+    ],
+    "bio": "Elizabethan yeoman of Pitminster below the Blackdown Hills of Somerset. Four years after his father William Richards’s 1565 death, he rode north across the Quantock foothills to Over Stowey on October 2, 1569 to marry clothier’s daughter Alice Blake, uniting two documented Tudor Somerset families.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "alice-blake-richards",
+    "name": "Alice (Blake) Richards",
+    "gen": 16,
+    "genTitle": "Generation 16 · 13th-Great-Grandmother",
+    "years": "c. 1548–1585",
+    "birth": "c. 1548 · Plainsfield Manor, Over Stowey, Somerset, England",
+    "death": "c. 1585 · Pitminster, Somerset, England",
+    "places": "Plainsfield (Over Stowey) -> Pitminster, Somerset, England",
+    "role": "Quantock Hills Clothier Heiress",
+    "branch": "mayflower",
+    "fatherId": "john-blake-over-stowey",
+    "spouseIds": [
+      "james-richards-pitminster"
+    ],
+    "spouseNames": [
+      "James Richards of Pitminster (m. Oct. 2, 1569, Over Stowey)"
+    ],
+    "confidenceScore": 89,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Over Stowey Parish Register (m. Oct. 2, 1569); Archdeaconry of Taunton Will of John Blake the Elder of Over Stowey (dated Nov. 26, 1576, proved Jan. 25, 1576/7).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Daughter of John Blake the Elder of Plainsfield Manor, Over Stowey; married James Richards at Over Stowey on Oct. 2, 1569 and received a direct bequest as 'Alice Richards my daughter' in her father's Nov. 26, 1576 will.",
+        "citation": "Over Stowey Parish Register; Francis E. Blake, Increase Blake of Boston, His Ancestors and Descendants (1898), pp. 9–13."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "First cousin once removed of English Commonwealth General-at-Sea Admiral Robert Blake (1598–1657) of Bridgwater, grandson of her grandfather Humphrey Blake of Plainsfield.",
+        "citation": "Visitation of Somerset (Blake of Plainsfield & Bridgwater); NEHGR 45 (1891): 35–38."
+      }
+    ],
+    "bio": "Raised at Plainsfield Manor on the eastern slope of the Quantock Hills in Over Stowey, Somerset, daughter of clothier John Blake the Elder. Married James Richards of Pitminster on October 2, 1569 and was named as 'Alice Richards' in her father’s 1576 will — sharing grandfather Humphrey Blake with famous English naval commander Admiral Robert Blake.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "william-richards-pitminster",
+    "name": "William Richards of Pitminster",
+    "gen": 17,
+    "genTitle": "Generation 17 · 14th-Great-Grandfather",
+    "years": "c. 1515–1565",
+    "birth": "c. 1515 · Pitminster, Somerset, England",
+    "death": "Will Proved Sept. 21, 1565 · Pitminster (Taunton Archdeaconry), Somerset, England",
+    "places": "Pitminster, Somerset, England",
+    "role": "Tudor Pitminster Yeoman & Testator (1565)",
+    "branch": "mayflower",
+    "confidenceScore": 86,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Archdeaconry of Taunton Probate Calendars (Will of William Richards of Pitminster, proved Sept. 21, 1565); Pitminster Manor Rolls (Taunton Deane).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Held copyhold lands in the Hundred of Poundisford / Pitminster within the Bishop of Winchester's Manor of Taunton Deane and left an Archdeaconry of Taunton will proved Sept. 21, 1565 naming son James Richards.",
+        "citation": "Calendars of Wills and Administrations in the Court of the Archdeacon of Taunton (British Record Society, Vol. 45); Manor of Taunton Deane Rolls."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Earliest probate-verified patriarch of the Pitminster Richards line ancestral to 1630 Massachusetts Bay merchant Mr. Thomas Richards and Plymouth Colony's Bradford descendants.",
+        "citation": "Somerset Heritage Centre, Taunton Deane Manorial & Parish Archives."
+      }
+    ],
+    "bio": "Tudor tenant of the Bishop of Winchester’s rich Manor of Taunton Deane at Pitminster, Somerset, born under Henry VIII around 1515. His Archdeaconry of Taunton will, proved September 21, 1565 early in Elizabeth I’s reign, anchors the Pitminster Richards lineage four generations upstream of Plymouth’s Alice (Richards) Bradford.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "john-blake-over-stowey",
+    "name": "John Blake the Elder of Plainsfield",
+    "gen": 17,
+    "genTitle": "Generation 17 · 14th-Great-Grandfather · Lord of Plainsfield Manor",
+    "years": "1521–1576",
+    "birth": "1521 · Over Stowey, Somerset, England",
+    "death": "Buried Dec. 10, 1576 · St. Peter & St. Paul, Over Stowey, Somerset, England",
+    "places": "Plainsfield Manor, Over Stowey, Somerset, England",
+    "role": "Somerset Clothier & Lord of Plainsfield Manor",
+    "branch": "mayflower",
+    "fatherId": "humphrey-blake-over-stowey",
+    "spouseNames": [
+      "Joan (Johan) — (bur. Dec. 27, 1595, Over Stowey)"
+    ],
+    "confidenceScore": 90,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Archdeaconry of Taunton Will of John Blake of Over Stowey (dated Nov. 26, 1576, proved Jan. 25, 1576/7); Over Stowey Parish Register (bur. Dec. 10, 1576); F.E. Blake, Increase Blake of Boston (1898), pp. 9–12.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Eldest son and £100 legatee in the Nov. 19, 1558 will of Humphrey Blake of Over Stowey; acquired Plainsfield Manor in fee, was buried at Over Stowey on Dec. 10, 1576, and left a Nov. 26, 1576 will naming wife Johan and daughter Alice Richards.",
+        "citation": "Archdeaconry of Taunton Wills (1559 & 1576/7); Over Stowey Parish Register; Blake (1898), pp. 8–12."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Great-uncle of Admiral Robert Blake (1598–1657) via younger brother Robert Blake of Bridgwater, Mayor and M.P. for Bridgwater.",
+        "citation": "NEHGR 45 (1891): 35–38; Oxford Dictionary of National Biography ('Robert Blake')."
+      }
+    ],
+    "bio": "Tudor Somerset woolen clothier and lord of Plainsfield Manor beneath the Quantock Hills in Over Stowey. Inheriting his father Humphrey Blake’s Over Stowey holdings in 1559, he purchased Plainsfield Manor outright, was buried at St. Peter and St. Paul’s on December 10, 1576, and left a detailed will naming wife Johan and daughter Alice Richards.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "humphrey-blake-over-stowey",
+    "name": "Humphrey Blake of Over Stowey",
+    "gen": 18,
+    "genTitle": "Generation 18 · 15th-Great-Grandfather · Tudor Founder of Plainsfield Manor",
+    "years": "c. 1494–1558",
+    "birth": "c. 1494 · Somerset, England",
+    "death": "Buried Dec. 28, 1558 · St. Peter & St. Paul, Over Stowey, Somerset, England",
+    "places": "Plainsfield & Tuxwell Manors, Over Stowey & Bishop’s Lydeard, Somerset, England",
+    "role": "Early Tudor Somerset Clothier & Manor Proprietor",
+    "branch": "mayflower",
+    "spouseNames": [
+      "Agnes — (bur. June 24, 1585, Over Stowey)"
+    ],
+    "confidenceScore": 88,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Archdeaconry of Taunton Will of Humphrey Blake of Over Stowey (dated Nov. 19, 1558, proved May 11, 1559); Over Stowey Parish Register (bur. Dec. 28, 1558); Blake (1898), pp. 7–10.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Established the Blake seat at Plainsfield in Over Stowey and purchased neighboring Tuxwell Manor in 1555; buried Dec. 28, 1558, leaving a Nov. 19, 1558 Taunton will (proved May 11, 1559) bequeathing £100 apiece and manor lands to eldest son John Blake the Elder and son Robert Blake (grandfather of Admiral Robert Blake).",
+        "citation": "Taunton Probate Registry Book III:f.38 (1559); Over Stowey Parish Register; F.E. Blake (1898), pp. 7–10."
+      },
+      {
+        "grade": "Rejected",
+        "claim": "Older 19th-century pedigrees attaching Humphrey Blake to the medieval Wiltshire Blakes of Calne lack contemporary Tudor deed or probate evidence and were set aside by modern Somerset researchers.",
+        "citation": "NEHGR 45 (1891): 35–38; TAG 67 (1992)."
+      }
+    ],
+    "bio": "Born in Somerset shortly after Christopher Columbus’s first voyage, Humphrey Blake rose through the Tudor West Country broadcloth trade to acquire Tuxwell Manor and establish the family seat at Plainsfield in Over Stowey. Buried at Over Stowey on December 28, 1558 — six weeks after Queen Elizabeth I’s accession — he stands as 15th-great-grandfather on the Bradford–Richards stem.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "thomas-bingham-cutler-sheffield",
+    "name": "Master Cutler Thomas Bingham",
+    "gen": 13,
+    "genTitle": "Generation 13 · 10th-Great-Grandfather · Master Cutler of Sheffield",
+    "years": "1588–1650",
+    "birth": "Bapt. Aug. 4, 1588 · Cathedral Church of St. Peter & St. Paul, Sheffield, Yorkshire, England",
+    "death": "Buried Feb. 1649/50 · Sheffield Cathedral, West Riding of Yorkshire, England",
+    "places": "Sheffield, West Riding of Yorkshire, England",
+    "role": "Master Cutler of the Company of Cutlers in Hallamshire (Trademark 'TB')",
+    "branch": "mayflower",
+    "fatherId": "thomas-bingham-elder-sheffield",
+    "spouseIds": [
+      "anne-fenton-bingham"
+    ],
+    "spouseNames": [
+      "1st: Mary Parkin (m. May 6, 1618, Sheffield; bur. April 18, 1630)",
+      "2nd: Anne Fenton (m. July 6, 1631, Sheffield Cathedral)"
+    ],
+    "confidenceScore": 93,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Sheffield Cathedral Parish Registers (bapt. Aug. 4, 1588; m. July 6, 1631; bapt. of son Thomas June 5, 1642); Cutlers' Company of Hallamshire Roll (1614 Mark 'TB'); Donna Bingham Munger, The Bingham Family in the United States (1996), pp. 1–6.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Baptized Aug. 4, 1588 at Sheffield Parish Church (now Sheffield Cathedral), son of Thomas Bingham and Maria Longley; admitted Master Cutler on Dec. 21, 1614 and assigned the conjoined 'TB' steelmaker's mark by the Company of Cutlers in Hallamshire.",
+        "citation": "Records of the Company of Cutlers in Hallamshire; Donna Bingham Munger, The Bingham Family in the United States (1996), pp. 1–5."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Married second Anne Fenton ('ffenton') at Sheffield on July 6, 1631 and baptized seventh child Thomas Bingham (future Norwich and Windham, Conn. Deacon) there on June 5, 1642.",
+        "citation": "Parish Register of Sheffield (Yorkshire Parish Register Society); Munger (1996), pp. 3–6."
+      }
+    ],
+    "bio": "Baptized at Sheffield in the Spanish Armada summer of August 1588, Thomas Bingham became a charter-era Master Cutler of Hallamshire, stamping Sheffield blades with his registered 1614 conjoined 'TB' mark. Married Anne Fenton at Sheffield Cathedral in July 1631 and baptized future Connecticut colonist Deacon Thomas Bingham there in June 1642 as the English Civil War broke out.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "anne-fenton-bingham",
+    "name": "Anne (Fenton) Bingham Backus",
+    "gen": 13,
+    "genTitle": "Generation 13 · 10th-Great-Grandmother · 1659 Norwich Pioneer Matriarch",
+    "years": "1615–1670",
+    "birth": "Bapt. Feb. 5, 1614/5 · Bridgehouses, Sheffield Cathedral, Yorkshire, England",
+    "death": "May 1670 · Norwich, New London Co., Conn.",
+    "places": "Sheffield, Yorkshire -> Saybrook (c. 1659) -> Norwich, Conn. (1660)",
+    "role": "Atlantic Emigrant Widow & Founding Matriarch of Norwich, Conn.",
+    "branch": "mayflower",
+    "spouseIds": [
+      "thomas-bingham-cutler-sheffield"
+    ],
+    "spouseNames": [
+      "1st: Master Cutler Thomas Bingham (m. July 6, 1631, Sheffield)",
+      "2nd: William Backus Sr. of Sheffield, Saybrook & Norwich (m. bef. 1660; d. June 1661)"
+    ],
+    "confidenceScore": 93,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Sheffield Cathedral Parish Register (bapt. Feb. 5, 1614/5 as dau. of Robert ffenton; m. July 6, 1631); Norwich Town Records (d. May 1670); Donna Bingham Munger, The Bingham Family in the United States (1996), pp. 3–8.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Modern palaeographic study of the original July 6, 1631 Sheffield marriage register proved her maiden name was 'ffenton' (Anne Fenton, bapt. Feb. 5, 1614/5, daughter of Robert and Alice Fenton of Bridgehouses, Sheffield), correcting the 1927 genealogy's Secretary-hand misreading 'Anna Stenton'.",
+        "citation": "Donna Bingham Munger, The Bingham Family in the United States (1996), pp. 3–6; Sheffield Archives PR-138."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Widowed in Sheffield, she crossed the Atlantic to Saybrook, Conn. with seventeen-year-old son Thomas Bingham and married fellow former Sheffield cutler William Backus Sr., co-founding Norwich in 1660 where she died in May 1670.",
+        "citation": "Norwich Vital & Town Records, 1:5; Frances Manwaring Caulkins, History of Norwich (1866), pp. 157, 165."
+      }
+    ],
+    "bio": "Daughter of Robert Fenton of Bridgehouses in Sheffield (long recorded as 'Anna Stenton' from a 19th-century misreading of double-f 'ffenton' in Secretary script). Widowed after her cutler husband’s death, she bravely crossed the Atlantic with teenager Thomas Bingham, married fellow Sheffield cutler William Backus Sr. at Saybrook, and helped found Norwich, Connecticut, in 1660.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "thomas-bingham-elder-sheffield",
+    "name": "Thomas Bingham Sr. of Sheffield",
+    "gen": 14,
+    "genTitle": "Generation 14 · 11th-Great-Grandfather",
+    "years": "c. 1555–1597",
+    "birth": "c. 1555 · Sheffield, West Riding of Yorkshire, England",
+    "death": "Buried Dec. 28, 1597 · Cathedral Church of St. Peter & St. Paul, Sheffield, Yorkshire, England",
+    "places": "Sheffield, West Riding of Yorkshire, England",
+    "role": "Elizabethan Sheffield Craftsman",
+    "branch": "mayflower",
+    "spouseNames": [
+      "Maria (Mary) Longley (m. Jan. 26, 1577/8, Sheffield Cathedral)"
+    ],
+    "confidenceScore": 89,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Parish Register of Sheffield, Vol. 1 (m. Jan. 26, 1577/8 'Thomas Byngham & Maria Longley'; bapt. Aug. 4, 1588; bur. Dec. 28, 1597); Munger, Bingham Family (1996), pp. 1–3.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Married Maria Longley on Jan. 26, 1577/8 at the Parish Church of St. Peter and St. Paul, Sheffield, baptized son Thomas Bingham there on Aug. 4, 1588, and was buried there Dec. 28, 1597.",
+        "citation": "Parish Register of Sheffield (Yorkshire Parish Register Society, Vol. 58); Munger (1996), pp. 1–3."
+      },
+      {
+        "grade": "Rejected",
+        "claim": "Victorian claims linking the Sheffield cutler Binghams to Sir Richard Bingham of Melcombe Bingham, Dorset (Governor of Connaught) were refuted by primary Sheffield parish and guild records.",
+        "citation": "Donna Bingham Munger, The Bingham Family in the United States (1996), Preface & pp. 1–3."
+      }
+    ],
+    "bio": "Elizabethan Hallamshire metalworker and townsman of Sheffield in the West Riding of Yorkshire. Married Maria Longley at Sheffield Parish Church (now Sheffield Cathedral) on January 26, 1577/8, baptized Master Cutler Thomas Bingham there in 1588, and was buried in Sheffield churchyard on December 28, 1597.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "deborah-gardner-colton",
+    "name": "Deborah (Gardner) Colton",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandmother · Founding Matriarch of Longmeadow",
+    "years": "c. 1624–1689",
+    "birth": "c. 1624 · England",
+    "death": "Sept. 5, 1689 · Longmeadow (Springfield), Hampshire (now Hampden) Co., Mass.",
+    "places": "England -> Hartford, Conn. -> Longmeadow (Springfield), Mass. (c. 1644)",
+    "role": "Connecticut River Frontier Matriarch",
+    "branch": "mayflower",
+    "spouseIds": [
+      "qm-george-colton"
+    ],
+    "spouseNames": [
+      "Quartermaster George Colton (m. c. 1644, Hartford / Springfield)"
+    ],
+    "confidenceScore": 93,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Springfield Vital Records (b. of son Thomas May 1, 1651; d. Sept. 5, 1689 'Deborah wife of Quartermaster George Colton'); George W. Colton, Quartermaster George Colton and His Descendants (1912), pp. 1–5.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Married Quartermaster George Colton about 1644 (traditionally at Hartford before settling Masacksick / Longmeadow), bore nine children including Capt. Thomas Colton (b. May 1, 1651), and died at Springfield/Longmeadow on Sept. 5, 1689.",
+        "citation": "Springfield Town Vital Records; George Woolworth Colton, A Genealogical Record of the Descendants of Quartermaster George Colton (1912), pp. 1–5."
+      },
+      {
+        "grade": "Lead",
+        "claim": "Recorded as 'Deborah Gardner of Hartford' in colonial tradition, though her specific English immigrant parents in Hartford remain unconfirmed by surviving probate.",
+        "citation": "Colton (1912), p. 2; Torrey, New England Marriages Prior to 1700."
+      }
+    ],
+    "bio": "First wife of Quartermaster George Colton, sharing forty-five years with him on the 'Masacksick' bottomlands of Longmeadow below Springfield. Endured the October 1675 King Philip’s War burning of Springfield while raising nine children, including frontier militia commander Capt. Thomas Colton, before her death on September 5, 1689.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "sarah-griswold-colton",
+    "name": "Sarah (Griswold) Colton",
+    "gen": 11,
+    "genTitle": "Generation 11 · 8th-Great-Grandmother",
+    "years": "c. 1655–1690",
+    "birth": "c. 1655 · Saybrook / Black Hall (Lyme), New London Co., Conn.",
+    "death": "Sept. 12, 1690 · Longmeadow (Springfield), Mass.",
+    "places": "Saybrook & Lyme, Conn. -> Longmeadow (Springfield), Mass.",
+    "role": "Unites the Lyme Griswold & Windsor Wolcott Lines with Longmeadow",
+    "branch": "mayflower",
+    "fatherId": "matthew-griswold-lyme",
+    "motherId": "anna-wolcott-griswold",
+    "spouseIds": [
+      "capt-thomas-colton"
+    ],
+    "spouseNames": [
+      "Capt. Thomas Colton (m. Sept. 11, 1677, Springfield / Lyme)"
+    ],
+    "confidenceScore": 94,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Springfield Vital Records (m. Sept. 11, 1677; b. of son Thomas March 27, 1683; d. Sept. 12, 1690); Colton Genealogy (1912), pp. 8–9; Glenn E. Griswold, The Griswold Family: England–America (1935), 2:21–23.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Daughter of Lyme magistrate Matthew Griswold and Anna Wolcott; married Capt. Thomas Colton on Sept. 11, 1677, bore Ensign Thomas Colton on March 27, 1683, and died Sept. 12, 1690 at Longmeadow (the year before Capt. Colton's second marriage to Hannah Bliss).",
+        "citation": "Springfield Vital Records; Colton (1912), pp. 8–9; Griswold Family (1935), 2:21–23."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Creates a double Warwickshire Griswold cousin marriage two generations later when her granddaughter Anna Submit Colton married Joseph Buell (great-grandson of Matthew Griswold's elder brother Deputy Edward Griswold).",
+        "citation": "Harlow Dunham Curtis, Descendants of Thomas (5) Buell (1956), pp. 25, 31, 41."
+      }
+    ],
+    "bio": "Daughter of Lyme magistrate Matthew Griswold and Anna Wolcott of Black Hall at the mouth of the Connecticut River. Married Longmeadow militia officer Capt. Thomas Colton upriver on September 11, 1677 and bore Ensign Thomas Colton in March 1683 before dying in September 1690 — creating a remarkable double Warwickshire Griswold descent alongside her uncle Deputy Edward Griswold.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "matthew-griswold-lyme",
+    "name": "Magistrate Matthew Griswold of Lyme",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandfather · Founder of Black Hall, Lyme",
+    "years": "c. 1620–1698",
+    "birth": "c. 1620 · Kenilworth, Warwickshire, England",
+    "death": "Sept. 27, 1698 · Lyme (buried at Saybrook), New London Co., Conn.",
+    "places": "Kenilworth, Warwickshire -> Windsor (1639) -> Saybrook Fort -> Black Hall, Lyme, Conn.",
+    "role": "Saybrook Fort Agent, Deputy to the General Court & Black Hall Proprietor",
+    "branch": "mayflower",
+    "fatherId": "george-griswold-kenilworth",
+    "spouseIds": [
+      "anna-wolcott-griswold"
+    ],
+    "spouseNames": [
+      "Anna Wolcott (m. Oct. 16, 1646, Windsor, Conn.)"
+    ],
+    "confidenceScore": 94,
+    "evidenceGrade": "Provisional",
+    "primarySource": "1684 Deposition of Matthew Griswold (aged ~64, naming father George Griswold of Kenilworth, Warwickshire); New London Co. Probate (1698); Glenn E. Griswold, The Griswold Family (1935), 2:18–23; TAG 39 (1963): 176–80.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Emigrated from Kenilworth, Warwickshire in 1639 with elder brother Edward Griswold and Rev. Ephraim Huit, served as agent to Gov. George Fenwick at Saybrook Fort (carving Lady Alice Fenwick's famous 1648 sandstone tomb), founded Black Hall in Lyme, and served repeatedly as Deputy and Commissioner.",
+        "citation": "Public Records of the Colony of Connecticut; Griswold Family (1935), 2:18–23."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Swore an affidavit in 1684 recounting his family's origin in Kenilworth, Warwickshire as sons of George Griswold; married Windsor magistrate Henry Wolcott's daughter Anna on Oct. 16, 1646.",
+        "citation": "TAG 39 (1963): 176–80; Windsor Vital Records."
+      }
+    ],
+    "bio": "Crossed from Kenilworth, Warwickshire to Windsor in 1639 at nineteen alongside his elder brother Edward Griswold. Served Major George Fenwick at Saybrook Fort (carving the oldest surviving stone table-tomb in Connecticut for Lady Fenwick in 1648), married Henry Wolcott’s daughter Anna, established the famed Black Hall estate in Lyme, and founded a dynasty of Connecticut governors and jurists.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "anna-wolcott-griswold",
+    "name": "Anna (Wolcott) Griswold",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandmother",
+    "years": "c. 1620–bef. 1701",
+    "birth": "c. 1620 · Tolland, Somerset, England",
+    "death": "bef. May 1701 · Black Hall, Lyme, New London Co., Conn.",
+    "places": "Galdon Manor, Tolland, Somerset -> Dorchester & Windsor (c. 1633) -> Saybrook & Lyme, Conn.",
+    "role": "Black Hall Matriarch & Tolland Somerset Heiress",
+    "branch": "mayflower",
+    "fatherId": "henry-wolcott-windsor",
+    "motherId": "elizabeth-saunders-wolcott",
+    "spouseIds": [
+      "matthew-griswold-lyme"
+    ],
+    "spouseNames": [
+      "Magistrate Matthew Griswold (m. Oct. 16, 1646, Windsor, Conn.)"
+    ],
+    "confidenceScore": 94,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Robert Charles Anderson, The Great Migration Begins (1995), 3:2046–50 (Henry Wolcott sketch); Windsor Vital Records (m. Oct. 16, 1646); Lyme Land Records (1700/1).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Daughter of Windsor magistrate Henry Wolcott and Elizabeth Saunders of Tolland, Somerset; left behind in Somerset with younger siblings during the 1630 initial crossing until her parents settled permanently, then joined them and married Matthew Griswold at Windsor on Oct. 16, 1646.",
+        "citation": "Anderson, The Great Migration Begins (1995), 3:2047–49; Samuel Wolcott, Memorial of Henry Wolcott (1881), pp. 30–34."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Managed extensive Black Hall lands at Lyme into widowhood after Sept. 1698, executing deeds in Sept. 1700 shortly before her death prior to May 1701.",
+        "citation": "Lyme Town & Land Records; Griswold Family (1935), 2:19–22."
+      }
+    ],
+    "bio": "Born at Tolland in the Quantock Hills of Somerset to Puritan squire Henry Wolcott and Elizabeth Saunders. Left safely with Somerset kinsfolk while her parents braved the 1630 Mary and John crossing, she sailed to join them in New England as a teenager, married Matthew Griswold at Windsor in October 1646, and presided for half a century over Black Hall at Lyme.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "george-griswold-kenilworth",
+    "name": "George Griswold of Wootton Wawen & Kenilworth",
+    "gen": 13,
+    "genTitle": "Generation 13 · 10th-Great-Grandfather · Double Ancestor via Edward & Matthew Griswold",
+    "years": "1574–aft. 1639",
+    "birth": "Bapt. Nov. 6, 1574 · St. Peter’s Church, Wootton Wawen, Warwickshire, England",
+    "death": "aft. 1639 · Kenilworth, Warwickshire, England",
+    "places": "Wootton Wawen & Kenilworth, Warwickshire, England",
+    "role": "Jacobean Warwickshire Yeoman · Double Ancestor",
+    "branch": "mayflower",
+    "fatherId": "roger-griswold-warwickshire",
+    "spouseIds": [
+      "dousabel-griswold-kenilworth"
+    ],
+    "spouseNames": [
+      "1st: Dousabel — (bur. Aug. 28, 1615, Wootton Wawen)",
+      "2nd: Wife at Kenilworth (mother of Matthew Griswold)"
+    ],
+    "confidenceScore": 91,
+    "evidenceGrade": "Provisional",
+    "primarySource": "St. Peter's Parish Register, Wootton Wawen, Warwickshire (bapt. Nov. 6, 1574; bapt. of son Edward July 26, 1607; bur. of wife Dousabel Aug. 28, 1615); 1684 Connecticut Affidavits of George & Matthew Griswold; TAG 39 (1963): 176–80.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Baptized Nov. 6, 1574 at St. Peter's, Wootton Wawen, Warwickshire, son of Roger Griswold; baptized son Edward there July 26, 1607 before residing at Kenilworth, Warwickshire — proven by sworn 1684 Connecticut depositions of son Matthew and grandson George identifying their Warwickshire home and kinsman Thomas Griswold residing near Kenilworth Castle.",
+        "citation": "Wootton Wawen Parish Register; TAG 39 (1963): 176–80; Glenn E. Griswold, The Griswold Family (1935), 2:3–17."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Double ancestor of the Hicks–Muller–Buell line through both immigrant sons: Killingworth founder Deputy Edward Griswold (1607–1691) and Lyme magistrate Matthew Griswold (c. 1620–1698).",
+        "citation": "Curtis, Descendants of Thomas (5) Buell (1956), pp. 25, 41."
+      }
+    ],
+    "bio": "Baptized on November 6, 1574 at Saxon-towered St. Peter’s Church in Wootton Wawen, Warwickshire (six miles north of Shakespeare’s Stratford-upon-Avon), and later resided beside Kenilworth Castle. Double ancestor of this tree through both of his 1639 Connecticut immigrant sons — Deputy Edward Griswold (who named Killingworth after Kenilworth) and Magistrate Matthew Griswold of Lyme.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "dousabel-griswold-kenilworth",
+    "name": "Dousabel (—) Griswold",
+    "gen": 13,
+    "genTitle": "Generation 13 · 10th-Great-Grandmother",
+    "years": "c. 1576–1615",
+    "birth": "c. 1576 · Warwickshire, England",
+    "death": "Buried Aug. 28, 1615 · St. Peter’s Church, Wootton Wawen, Warwickshire, England",
+    "places": "Wootton Wawen, Warwickshire, England",
+    "role": "Warwickshire Mother of Deputy Edward Griswold",
+    "branch": "mayflower",
+    "spouseIds": [
+      "george-griswold-kenilworth"
+    ],
+    "spouseNames": [
+      "George Griswold of Wootton Wawen & Kenilworth"
+    ],
+    "confidenceScore": 84,
+    "evidenceGrade": "Provisional",
+    "primarySource": "St. Peter's Parish Register, Wootton Wawen, Warwickshire (bur. Aug. 28, 1615 'Dousabell wife of George Griswold'); TAG 39 (1963): 176–80; TAG 40 (1964): 43–45.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Recorded in the parish register of St. Peter's, Wootton Wawen, Warwickshire, at her burial on Aug. 28, 1615 as wife of George Griswold, placing her as mother of elder sons Thomas and Deputy Edward Griswold (bapt. July 26, 1607 at Wootton Wawen).",
+        "citation": "Wootton Wawen Parish Register, Warwickshire CRO; Genevieve Tylee Kiepura, TAG 39 (1963): 176–80; John G. Hunt, TAG 40 (1964): 43–45."
+      },
+      {
+        "grade": "Lead",
+        "claim": "Often given surname 'Leigh' in secondary compilations without primary marriage entry; younger half-brother Matthew Griswold (b. c. 1620) was born to George Griswold's subsequent marriage at Kenilworth after her 1615 burial.",
+        "citation": "TAG 39 (1963): 176–80."
+      }
+    ],
+    "bio": "First wife of George Griswold in Shakespeare’s Forest of Arden parish of Wootton Wawen, Warwickshire. Bore future Windsor and Killingworth founder Edward Griswold in July 1607 and was laid to rest at St. Peter’s, Wootton Wawen, on August 28, 1615 when young Edward was eight years old.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "roger-griswold-warwickshire",
+    "name": "Roger Griswold of Rowington & Wootton Wawen",
+    "gen": 14,
+    "genTitle": "Generation 14 · 11th-Great-Grandfather",
+    "years": "c. 1545–1607",
+    "birth": "c. 1545 · Solihull / Rowington, Warwickshire, England",
+    "death": "Admin. Granted May 1607 · Rowington / Wootton Wawen, Warwickshire, England",
+    "places": "Solihull, Rowington & Wootton Wawen, Warwickshire, England",
+    "role": "Elizabethan Forest of Arden Yeoman",
+    "branch": "mayflower",
+    "fatherId": "richard-griswold-solihull",
+    "confidenceScore": 86,
+    "evidenceGrade": "Provisional",
+    "primarySource": "St. Peter's Parish Register, Wootton Wawen (1574 baptism of son George Griswold); Consistory Court of Worcester & Lichfield Probate Records (1607); Glenn E. Griswold, The Griswold Family: England–America (1935), 2:6–12.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Son of Richard Griswold of Solihull; recorded in Wootton Wawen and Rowington parish and manorial records in central Warwickshire as father of William, Thomas, and George Griswold (bapt. Nov. 6, 1574).",
+        "citation": "Wootton Wawen & Rowington Parish Registers; Griswold Family (1935), 2:6–12; TAG 39 (1963): 176–80."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Estate administered in 1607 within the Forest of Arden cluster uniting Solihull, Rowington, Kenilworth, and Wootton Wawen.",
+        "citation": "Griswold Family (1935), 2:6–12."
+      }
+    ],
+    "bio": "Elizabethan Warwickshire yeoman of the Forest of Arden parishes of Rowington and Wootton Wawen, between Solihull and Kenilworth Castle. Baptized son George Griswold at Wootton Wawen in November 1574, standing as paternal grandfather to both Connecticut pioneers Edward and Matthew Griswold.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "richard-griswold-solihull",
+    "name": "Richard Griswold of Solihull",
+    "gen": 15,
+    "genTitle": "Generation 15 · 12th-Great-Grandfather · Tudor Warwickshire Patriarch",
+    "years": "c. 1512–1577",
+    "birth": "c. 1512 · Solihull, Warwickshire, England",
+    "death": "Buried Sept. 17, 1577 · St. Alphege’s Church, Solihull, Warwickshire, England",
+    "places": "Solihull & Rowington, Warwickshire, England",
+    "role": "Tudor Solihull Freeholder",
+    "branch": "mayflower",
+    "confidenceScore": 83,
+    "evidenceGrade": "Provisional",
+    "primarySource": "St. Alphege Parish Register, Solihull, Warwickshire; Visitation of Warwickshire (1619, Greswold of Solihull); Glenn E. Griswold, The Griswold Family: England–America (1935), 2:3–9.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Documented in 16th-century Solihull parish registers, subsidy rolls, and Greswold family settlements at St. Alphege's, Solihull, Warwickshire, dying in 1577 as father of Thomas and Roger Griswold.",
+        "citation": "Solihull Parish Register (Parish Register Society Vol. 53); Griswold Family (1935), 2:3–9."
+      },
+      {
+        "grade": "Lead",
+        "claim": "Earlier 15th-century Greswold of Solihull and Greet (Yardley) generations recorded in the 1619 Heraldic Visitation of Warwickshire require additional manorial proof to link exact cadet branches prior to 1512.",
+        "citation": "Harleian Society Vol. 12 (Visitation of Warwickshire, 1619), pp. 62–63."
+      }
+    ],
+    "bio": "Tudor Warwickshire freeholder of Solihull in the Arden woodlands southeast of Birmingham, born early in Henry VIII’s reign. Buried at St. Alphege’s Church, Solihull, in September 1577, he anchors the Warwickshire Griswold stem three generations upstream of Connecticut founders Edward and Matthew Griswold.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "henry-wolcott-windsor",
+    "name": "Magistrate Henry Wolcott of Tolland & Windsor",
+    "gen": 13,
+    "genTitle": "Generation 13 · 10th-Great-Grandfather · 1630 Mary and John Magistrate of Windsor",
+    "years": "1578–1655",
+    "birth": "Bapt. Dec. 6, 1578 · St. Lawrence, Lydeard St. Lawrence, Somerset, England",
+    "death": "May 30, 1655 · Windsor, Hartford Co., Conn. (Palisado Cemetery Table Tomb)",
+    "places": "Galdon Manor, Tolland, Somerset -> Dorchester (1630 Mary and John) -> Windsor, Conn. (1636)",
+    "role": "1630 Mary and John Squire · Founding Magistrate of Connecticut (1643–55)",
+    "branch": "mayflower",
+    "fatherId": "john-wolcott-tolland",
+    "spouseIds": [
+      "elizabeth-saunders-wolcott"
+    ],
+    "spouseNames": [
+      "Elizabeth Saunders (m. Jan. 19, 1606/7, Lydeard St. Lawrence, Somerset)"
+    ],
+    "confidenceScore": 94,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Lydeard St. Lawrence Parish Register (bapt. Dec. 6, 1578; m. Jan. 19, 1606/7); Wolcott Family Letters & Galdon Manor Deeds (1631–40); Robert Charles Anderson, The Great Migration Begins (1995), 3:2046–50.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Baptized Dec. 6, 1578 at Lydeard St. Lawrence, Somerset, son of John Wolcott of Tolland; sailed from Plymouth, England on March 20, 1630 aboard the Mary and John to Dorchester, Mass., co-founded Windsor, Conn. in 1635/6, and served in the Connecticut House of Magistrates from 1643 until his death on May 30, 1655.",
+        "citation": "Anderson, The Great Migration Begins (1995), 3:2046–50; Public Records of the Colony of Connecticut, Vol. 1."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Inherited Galdon Manor and Tolland Mill in Somerset upon his elder brother Christopher Wolcott's 1639 intestate death, preserved in rare surviving transatlantic family letters between Somerset and Windsor.",
+        "citation": "Samuel Wolcott, Memorial of Henry Wolcott (1881), pp. 1–36; Great Migration Begins 3:2048."
+      }
+    ],
+    "bio": "Somerset Puritan squire of Galdon Manor in Tolland who sold lands at fifty-one to sail aboard the 1630 Mary and John with Rev. John Warham’s West Country company. Co-founded Dorchester and Windsor, Connecticut, served twelve consecutive terms on Connecticut’s high Court of Magistrates, and rests beneath Windsor’s oldest surviving 1655 carved sandstone table monument.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "elizabeth-saunders-wolcott",
+    "name": "Elizabeth (Saunders) Wolcott",
+    "gen": 13,
+    "genTitle": "Generation 13 · 10th-Great-Grandmother · 1630 Mary and John Matriarch",
+    "years": "1584–1655",
+    "birth": "Bapt. Dec. 20, 1584 · St. Lawrence, Lydeard St. Lawrence, Somerset, England",
+    "death": "July 7, 1655 · Windsor, Hartford Co., Conn. (Palisado Cemetery Table Tomb)",
+    "places": "Lydeard St. Lawrence & Tolland, Somerset -> Dorchester (1630) -> Windsor, Conn.",
+    "role": "1630 Mary and John Colonist & Windsor Matriarch",
+    "branch": "mayflower",
+    "spouseIds": [
+      "henry-wolcott-windsor"
+    ],
+    "spouseNames": [
+      "Magistrate Henry Wolcott (m. Jan. 19, 1606/7, Lydeard St. Lawrence)"
+    ],
+    "confidenceScore": 94,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Lydeard St. Lawrence Parish Register (bapt. Dec. 20, 1584; m. Jan. 19, 1606/7); Will of Thomas Saunders of Lydeard St. Lawrence (1609); Anderson, Great Migration Begins (1995), 3:2046–50.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Baptized Dec. 20, 1584 at Lydeard St. Lawrence, Somerset, daughter of Thomas Saunders and Anne Blake; married Henry Wolcott there Jan. 19, 1606/7 and crossed aboard the Mary and John in spring 1630.",
+        "citation": "Lydeard St. Lawrence Parish Register; Anderson, Great Migration Begins 3:2047."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Survived husband Henry Wolcott by five weeks, making her nuncupative will at Windsor on July 5, 1655 naming daughter Anna Griswold and dying July 7, 1655.",
+        "citation": "Manwaring, Early Connecticut Probate Records, 1:161–62; Great Migration Begins 3:2047–48."
+      }
+    ],
+    "bio": "Daughter of Thomas Saunders of Lydeard St. Lawrence beside the Quantock Hills of Somerset. Married Henry Wolcott in January 1606/7, crossed the Atlantic aboard the 1630 Mary and John to Dorchester, pioneered Windsor on the Connecticut River, and died July 7, 1655 just thirty-eight days after her husband — sharing his famed arched sandstone monument at Palisado Green.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "john-wolcott-tolland",
+    "name": "John Wolcott of Galdon Manor, Tolland",
+    "gen": 14,
+    "genTitle": "Generation 14 · 11th-Great-Grandfather",
+    "years": "c. 1545–1623",
+    "birth": "c. 1545 · Tolland, Somerset, England",
+    "death": "Will Dated Nov. 10, 1623 (Buried Dec. 10, 1623) · St. John the Baptist, Tolland, Somerset, England",
+    "places": "Galdon Manor & Tolland Mill, Tolland, Somerset, England",
+    "role": "Elizabethan & Jacobean Somerset Manor Millowner",
+    "branch": "mayflower",
+    "spouseNames": [
+      "Agnes (Joan) Crosse (m. Feb. 9, 1578/9, Lydeard St. Lawrence, Somerset)"
+    ],
+    "confidenceScore": 91,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Taunton / Wells Probate Will of John Wolcott of Tolland (dated Nov. 10, 1623, proved Jan. 16, 1623/4); Tolland & Lydeard St. Lawrence Parish Registers; Samuel Wolcott, Memorial of Henry Wolcott (1881), pp. 1–18.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Proprietor of Galdon Manor (whose carved Tudor plaster hall still stands in Tolland, Somerset) and Tolland watermill; married Agnes Crosse on Feb. 9, 1578/9 at neighboring Lydeard St. Lawrence and executed his Nov. 10, 1623 will naming sons Christopher, Henry (future Windsor magistrate), and John.",
+        "citation": "Memorial of Henry Wolcott (1881), pp. 4–18; Lydeard St. Lawrence Parish Register."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Transatlantic deeds and letters preserved by son Henry Wolcott in Windsor directly trace title of Galdon Manor and Tolland Mill back to John Wolcott's 1623 Somerset estate.",
+        "citation": "Connecticut Historical Society Wolcott MSS; Anderson, Great Migration Begins 3:2048."
+      }
+    ],
+    "bio": "Somerset yeoman-gentry proprietor of Galdon Manor and Tolland Mill in a sheltered valley of the Quantock Hills — where his carved Elizabethan plasterwork hall still stands today. His November 10, 1623 will named second son Henry Wolcott, whose preserved transatlantic Somerset deeds verify the family’s English estate.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "john-meigs-guilford",
+    "name": "John Meigs of Guilford & Killingworth",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandfather · 1661 Midnight Rider for the Regicides · Double Ancestor",
+    "years": "1613–1672",
+    "birth": "Bapt. Jan. 29, 1612/3 · St. Andrew’s, Chardstock, Dorset (now Devon), England",
+    "death": "Jan. 4, 1671/2 · Killingworth, Middlesex Co., Conn.",
+    "places": "Chardstock, Dorset & Axminster, Devon -> Weymouth (c. 1639) -> New Haven & Guilford -> Killingworth, Conn.",
+    "role": "Colonial Tanner, Bookbinder & Classical Library Collector · Double Ancestor",
+    "branch": "mayflower",
+    "fatherId": "vincent-meigs",
+    "motherId": "emma-stronge-meigs",
+    "spouseIds": [
+      "tamazin-fry-meigs"
+    ],
+    "spouseNames": [
+      "Tamazin (Thomasine) Fry (m. c. 1632, Dorset / Devon)"
+    ],
+    "confidenceScore": 94,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Chardstock Bishop's Transcripts (bapt. Jan. 29, 1612/3, son of Vincent Meggs); Will of John Meigs Sr. of Killingworth (dated Aug. 28, 1671, Naming dau. Mary Stevens); NEHGR 134 (1980): 305.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Baptized Jan. 29, 1612/3 at Chardstock, Dorset, son of Vincent Meggs and Emma Stronge; married Tamazin Fry c. 1632, settled in Weymouth, New Haven (1644), Guilford, and Killingworth, leaving an Aug. 28, 1671 will bequeathing Latin and Greek volumes and naming daughter Mary Stevens.",
+        "citation": "Chardstock Bishop's Transcripts (Wiltshire & Swindon History Centre); New London / Hartford Probate (1672); Henry B. Meigs, Record of the Descendants of Vincent Meigs (1901), pp. 9–13."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Rode on horseback overnight through the wilderness from Guilford to New Haven on Sunday, May 12, 1661 ahead of King Charles II's royal agents Kellond and Kirk to warn fugitive regicide judges Edward Whalley and William Goffe into hiding at West Rock.",
+        "citation": "Gov. Thomas Hutchinson, History of the Colony of Massachusetts-Bay (1764), 1:215–17; Ezra Stiles, A History of Three of the Judges of King Charles I (1794)."
+      }
+    ],
+    "bio": "Tanner, currier, shoemaker, and scholar whose 1671 Killingworth estate inventory included Latin and Greek lexicons. In May 1661, defying royal arrest warrants, he galloped overnight through the Connecticut woods from Guilford to New Haven ahead of King Charles II’s pursuers to save Parliamentarian regicide judges Whalley and Goffe — double ancestor of this tree via both the Buell and Bliss–Bennett lines.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "tamazin-fry-meigs",
+    "name": "Tamazin (Fry) Meigs",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandmother · Double Ancestor via Buell & Bliss",
+    "years": "c. 1612–aft. 1672",
+    "birth": "c. 1612 · Dorset / Devon border (Axminster vicinity), England",
+    "death": "aft. Jan. 4, 1671/2 · Killingworth, Middlesex Co., Conn.",
+    "places": "Axminster, Devon -> Weymouth, Mass. -> New Haven, Guilford & Killingworth, Conn.",
+    "role": "Colonial Connecticut Pioneer Matriarch · Double Ancestor",
+    "branch": "mayflower",
+    "spouseIds": [
+      "john-meigs-guilford"
+    ],
+    "spouseNames": [
+      "John Meigs (m. c. 1632, Dorset / Devon)"
+    ],
+    "confidenceScore": 93,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Suffolk Co. Probate (1642 Will of brother William Fry of Weymouth naming sister Thomasine Meigs); New London Probate (1655 Will of sister Mary [Fry] Harris); Aug. 28, 1671 Will of John Meigs.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Maiden surname proven by the Oct. 1642 Weymouth will of her brother William Fry and the Jan. 19, 1655/6 New London will of her sister Mary (Fry) Harris bequeathing to kinsfolk in the Meigs household.",
+        "citation": "Suffolk County Probate Records 1:25 (NEHGR 2:385 & 8:226); Walter Goodwin Davis, The Ancestry of Bethia Harris (1934), pp. 5–7."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Survived husband John Meigs at Killingworth in Jan. 1671/2; double ancestor through daughter Mary (Meigs) Stevens via granddaughter Judith (Stevens) Buell and grandson Deacon Josiah Stevens.",
+        "citation": "Aug. 28, 1671 Will of John Meigs Sr. of Killingworth."
+      }
+    ],
+    "bio": "West Country English sister of Weymouth colonist William Fry and New London’s Mary (Fry) Harris. Married John Meigs around 1632 in the Axminster–Chardstock borderlands, crossed to Weymouth with young daughter Mary, and pioneered New Haven, Guilford, and Killingworth — standing as a double 9th-great-grandmother across both the Buell and Bliss branches.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "vincent-meigs",
+    "name": "Vincent Meigs (Meggs) of Chardstock & Killingworth",
+    "gen": 13,
+    "genTitle": "Generation 13 · 10th-Great-Grandfather · Double Ancestor · Patriarch of the American Meigs Family",
+    "years": "c. 1583–1658",
+    "birth": "c. 1583 · Dorset / Devon border (Chardstock / Axminster), England",
+    "death": "Dec. 1, 1658 · Hammonasset (Killingworth), New Haven Colony (Conn.)",
+    "places": "Chardstock, Dorset & Axminster, Devon -> Weymouth (c. 1639) -> New Haven & Guilford -> Hammonasset (Killingworth), Conn.",
+    "role": "Great Migration Patriarch · First Recorded Burial at Hammonasset (1658)",
+    "branch": "mayflower",
+    "spouseIds": [
+      "emma-stronge-meigs"
+    ],
+    "spouseNames": [
+      "Emma Stronge (m. Feb. 1, 1608/9, Chardstock, Dorset)"
+    ],
+    "confidenceScore": 92,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Chardstock Bishop's Transcripts (m. Feb. 1, 1608/9 'Vincent Meggs & Emme Stronge'); New Haven Colony Probate Will of Vincent Meigs (dated Sept. 2, 1658, proved Dec. 2, 1658); NEHGR 134 (1980): 305.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Married Emma Stronge at Chardstock, Dorset on Feb. 1, 1608/9, emigrated as a widower with sons Vincent, John, and Mark to Weymouth by 1639, New Haven by 1644, and Hammonasset (later Killingworth), where he died Dec. 1, 1658 leaving a Sept. 2, 1658 will naming son John Meigs and daughter-in-law Tamazin.",
+        "citation": "Chardstock Bishop's Transcripts; New Haven Probate Records; NEHGR 134 (1980): 305."
+      },
+      {
+        "grade": "Rejected",
+        "claim": "Discovery of the 1608/9 Chardstock marriage and baptismal transcripts disproved 1901 genealogy claims that Vincent married a 'Miss Churchill' and belonged to the landed Meggs gentry of Bradford Peverell, Dorset.",
+        "citation": "NEHGR 134 (1980): 305; TAG peer-reviewed corrections to Meigs (1901)."
+      }
+    ],
+    "bio": "West Country patriarch who married Emma Stronge at Chardstock on the Dorset–Devon border in February 1608/9 and crossed the Atlantic as a fifty-six-year-old widower with his grown sons by 1639. Moving from Weymouth to New Haven and eastward to Hammonasset, he became the very first colonist buried in what is now Killingworth upon his death on December 1, 1658.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "emma-stronge-meigs",
+    "name": "Emma (Stronge) Meigs",
+    "gen": 13,
+    "genTitle": "Generation 13 · 10th-Great-Grandmother · Double Ancestor",
+    "years": "c. 1585–bef. 1639",
+    "birth": "c. 1585 · Chardstock, Dorset (now Devon), England",
+    "death": "bef. 1639 · Chardstock / Axminster, Dorset-Devon border, England",
+    "places": "Chardstock, Dorset & Axminster, Devon, England",
+    "role": "West Country Mother of Immigrant John Meigs",
+    "branch": "mayflower",
+    "spouseIds": [
+      "vincent-meigs"
+    ],
+    "spouseNames": [
+      "Vincent Meigs (m. Feb. 1, 1608/9, St. Andrew’s, Chardstock, Dorset)"
+    ],
+    "confidenceScore": 90,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Bishop's Transcripts of St. Andrew's, Chardstock, Dorset (Sarum Deanery Peculiar: m. Feb. 1, 1608/9 'Vincent Meggs & Emme Stronge'; bapt. of children 1609–19); NEHGR 134 (1980): 305.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Recorded in the surviving Sarum Peculiar Bishop's Transcripts of Chardstock, Dorset marrying Vincent Meggs on Feb. 1, 1608/9 and baptizing children including John Meggs (Jan. 29, 1612/3); deceased in England prior to Vincent's c. 1639 emigration.",
+        "citation": "Chardstock Bishop's Transcripts, Wiltshire & Swindon History Centre; NEHGR 134 (1980): 305."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Replaces the unverified 'Churchill' wife printed in 19th-century Meigs pedigrees prior to examination of the Chardstock transcripts.",
+        "citation": "NEHGR 134 (1980): 305."
+      }
+    ],
+    "bio": "West Country English bride recorded in the Bishop’s Transcripts of St. Andrew’s, Chardstock, marrying Vincent Meggs on February 1, 1608/9 and baptizing son John Meigs in January 1612/3. Though she died in England before her husband and children sailed for Massachusetts Bay, her bloodline runs doubly through both the Buell and Bliss branches.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "john-stevens-guilford",
+    "name": "John Stevens (Steevens) of Guilford",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandfather · 1650 Guilford Planter · Double Ancestor",
+    "years": "c. 1603–1670",
+    "birth": "c. 1603 · England",
+    "death": "Buried Sept. 2, 1670 · Guilford, New Haven Co., Conn.",
+    "places": "England -> Guilford, New Haven Colony (by 1645–70)",
+    "role": "Early Guilford Proprietor & Judge · Double Ancestor via Buell & Bliss",
+    "branch": "mayflower",
+    "spouseNames": [
+      "Mary — (d. bef. 1670, England or Guilford)"
+    ],
+    "confidenceScore": 92,
+    "evidenceGrade": "Provisional",
+    "primarySource": "New Haven Probate Records (Will of John Steevens of Guilford, dated Aug. 27, 1670, naming sons Thomas and William Steevens of Killingworth); Claude Willis Barlow, John Steevens of Guilford, Connecticut (1976), pp. 1–11.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Settled at Guilford, New Haven Colony by 1645 with sons Thomas, William, and John; buried there Sept. 2, 1670 leaving an Aug. 27, 1670 will naming son William Stevens of Killingworth.",
+        "citation": "Guilford Town & Land Records; New Haven Probate Records; Claude W. Barlow, FASG, John Steevens of Guilford, Connecticut (1976), pp. 1–11."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Double ancestor of the Hicks family through son William Stevens via both Judith (Stevens) Buell (Mayflower/Muller side) and Deacon Josiah Stevens -> Elnathan Stevens -> Mary (Stevens) Bennett (Bliss/Hicks side).",
+        "citation": "Barlow (1976), pp. 12–28; Curtis, Descendants of Thomas (5) Buell (1956), p. 31."
+      }
+    ],
+    "bio": "Early Puritan proprietor of Guilford on Long Island Sound by 1645 and member of the Guilford plantation court. His August 27, 1670 will bequeathed holdings to son William Stevens of Killingworth — making John Stevens a rare cross-parental double ancestor uniting Ryan Hicks’s paternal Bliss–Bennett line with his maternal Muller–Buell line.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "samuel-sprague-jr-malden",
+    "name": "Samuel Sprague Jr. of Malden",
+    "gen": 10,
+    "genTitle": "Generation 10 · 7th-Great-Grandfather",
+    "years": "1662–1739",
+    "birth": "May 1662 · Malden, Middlesex Co., Mass.",
+    "death": "Dec. 27, 1739 · Malden, Middlesex Co., Mass. (Bell Rock Cemetery, Aged 77)",
+    "places": "Malden, Middlesex Co., Mass.",
+    "role": "Malden Yeoman & Town Officer",
+    "branch": "mayflower",
+    "fatherId": "lt-samuel-sprague-sr",
+    "motherId": "rebecca-crawford-sprague",
+    "spouseIds": [
+      "sarah-green-sprague"
+    ],
+    "spouseNames": [
+      "1st: Lois Burrill",
+      "2nd: Sarah Green (m. c. 1693, Malden; d. Feb. 2, 1743/4)"
+    ],
+    "confidenceScore": 93,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Births, Marriages, and Deaths in the Town of Malden, Mass., 1649–1850 (b. of dau. Abigail Nov. 15, 1702; d. Dec. 27, 1739); Warren Vincent Sprague, Sprague Families in America (1913), pp. 131–32.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born May 1662 in Malden to Lt. Samuel Sprague and Rebecca Crawford; married second Sarah Green and recorded daughter Abigail Sprague (future wife of Samuel Call) in Malden in 1702; buried at Bell Rock Cemetery Dec. 1739.",
+        "citation": "Deloraine P. Corey, Births, Marriages, and Deaths in the Town of Malden (1903); Sprague Families in America (1913), pp. 131–32."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Middlesex County probate settlement confirms surviving widow Sarah (Green) Sprague and married daughter Abigail Call.",
+        "citation": "Middlesex County Probate Files (Samuel Sprague of Malden, 1739/40); Wyman, Genealogies and Estates of Charlestown 1:174."
+      }
+    ],
+    "bio": "Third-generation Malden landowner born in May 1662 to Lt. Samuel Sprague Sr. and Rebecca Crawford. With his wife Sarah Green he raised daughter Abigail (Sprague) Call in Malden and rests beneath a carved 1739 slate stone in Malden’s historic Bell Rock (Sandy Bank) Cemetery.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "sarah-green-sprague",
+    "name": "Sarah (Green) Sprague",
+    "gen": 10,
+    "genTitle": "Generation 10 · 7th-Great-Grandmother",
+    "years": "1677–1744",
+    "birth": "Jan. 1676/7 · Malden, Middlesex Co., Mass.",
+    "death": "Feb. 2, 1743/4 · Malden, Middlesex Co., Mass. (Bell Rock Cemetery)",
+    "places": "Malden, Middlesex Co., Mass.",
+    "role": "Malden Colonial Matriarch",
+    "branch": "mayflower",
+    "spouseIds": [
+      "samuel-sprague-jr-malden"
+    ],
+    "spouseNames": [
+      "Samuel Sprague Jr. (m. c. 1693, Malden)"
+    ],
+    "confidenceScore": 92,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Malden Vital Records (d. Feb. 2, 1743/4 in 67th yr); Bell Rock Cemetery Gravestone; Samuel S. Greene, Genealogical Sketch of the Descendants of Thomas Green(e) of Malden, Mass. (1858), pp. 10–14.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Daughter of Capt. and Deacon John Green of Malden and Sarah Wheeler (and granddaughter of immigrants Thomas Green and Isaac Wheeler); married Samuel Sprague Jr. about 1693 and bore Abigail Sprague in 1702.",
+        "citation": "Greene (1858), pp. 10–14; Sprague Families in America (1913), pp. 131–32."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Gravestone at Bell Rock Cemetery in Malden records her death on Feb. 2, 1743/4 in her 67th year beside husband Samuel Sprague.",
+        "citation": "Corey, Births, Marriages, and Deaths in the Town of Malden (1903), Gravestone Inscriptions."
+      }
+    ],
+    "bio": "Daughter of Malden militia captain and deacon John Green and Sarah Wheeler. Married Samuel Sprague Jr. in Malden around 1693, raised Abigail (Sprague) Call, and was buried beside her husband at Malden’s Bell Rock Cemetery in February 1743/4.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "lt-samuel-sprague-sr",
+    "name": "Lt. Samuel Sprague Sr. of Malden",
+    "gen": 11,
+    "genTitle": "Generation 11 · 8th-Great-Grandfather",
+    "years": "1632–1696",
+    "birth": "Bapt. June 3, 1632 · First Church, Boston, Massachusetts Bay",
+    "death": "Oct. 3, 1696 · Malden, Middlesex Co., Mass.",
+    "places": "Charlestown -> Malden, Middlesex Co., Mass.",
+    "role": "Malden Militia Lieutenant, Town Clerk, Selectman & Deputy to the General Court",
+    "branch": "mayflower",
+    "fatherId": "lt-ralph-sprague",
+    "motherId": "joan-warren-sprague",
+    "spouseIds": [
+      "rebecca-crawford-sprague"
+    ],
+    "spouseNames": [
+      "Rebecca Crawford (m. Aug. 23, 1655, Boston, Mass.)"
+    ],
+    "confidenceScore": 93,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Records of the First Church in Boston (bapt. June 3, 1632, son of Ralph & Joan Sprague); Boston Vital Records (m. Aug. 23, 1655 by Gov. Richard Bellingham); Anderson, Great Migration Begins 3:1734; Sprague (1913), pp. 124–26.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Baptized June 3, 1632 at First Church, Boston (while Charlestown worshipped jointly with Boston before forming its own church in Nov. 1632), youngest son of Lt. Ralph Sprague and Joan Warren; married Rebecca Crawford in Boston on Aug. 23, 1655 before Gov. Richard Bellingham.",
+        "citation": "Boston Church & Town Records; Anderson, Great Migration Begins 3:1734."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Served Malden across three decades as Selectman, Town Clerk, Lieutenant of the Malden foot company, and Representative to the Massachusetts General Court until his death on Oct. 3, 1696.",
+        "citation": "Deloraine P. Corey, The History of Malden, Massachusetts, 1633–1785 (1899); Sprague (1913), pp. 124–26."
+      }
+    ],
+    "bio": "Born in Charlestown just two summers after Governor John Winthrop’s fleet landed and baptized at First Church, Boston on June 3, 1632. Married Rebecca Crawford before Gov. Richard Bellingham in 1655 and served Malden for decades as Town Clerk, Selectman, Militia Lieutenant, and Deputy to the Massachusetts General Court.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "rebecca-crawford-sprague",
+    "name": "Rebecca (Crawford) Sprague",
+    "gen": 11,
+    "genTitle": "Generation 11 · 8th-Great-Grandmother",
+    "years": "c. 1633–1710",
+    "birth": "c. 1633 · England or Watertown, Massachusetts Bay",
+    "death": "July 8, 1710 · Reading (Wakefield), Middlesex Co., Mass. (Aged 77)",
+    "places": "Watertown -> Malden -> Reading (Wakefield), Middlesex Co., Mass.",
+    "role": "Colonial Massachusetts Matriarch",
+    "branch": "mayflower",
+    "spouseIds": [
+      "lt-samuel-sprague-sr"
+    ],
+    "spouseNames": [
+      "1st: Lt. Samuel Sprague Sr. (m. Aug. 23, 1655, Boston)",
+      "2nd: Capt. John Brown of Reading (m. June 24, 1697)"
+    ],
+    "confidenceScore": 92,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Boston Vital Records (m. Aug. 23, 1655); Middlesex Co. Probate (1634 Estate of John Crawford of Watertown & widow Winifred [—] Crawford Wolcott); Reading Vital Records (d. July 8, 1710); Great Migration Begins 1:491.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Only surviving child of 1634 Watertown settler John Crawford (who drowned in the Charles River Aug. 12, 1634 as recorded in Winthrop's Journal) and Winifred —; married Lt. Samuel Sprague on Aug. 23, 1655 in Boston.",
+        "citation": "Anderson, The Great Migration Begins (1995), 1:491 (John Crawford) & 3:1734; Boston Vital Records."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Married second Capt. John Brown Esq. of Reading on June 24, 1697 and died at Reading (now Wakefield) on July 8, 1710 aged 77.",
+        "citation": "Vital Records of Reading, Mass.; Sprague Families in America (1913), p. 125."
+      }
+    ],
+    "bio": "Infant daughter of 1634 Watertown colonist John Crawford (whose sudden drowning in the Charles River in August 1634 was recorded by Governor John Winthrop). Married Lt. Samuel Sprague at Boston in 1655, raised a prominent Malden family, and lived to age seventy-seven at Reading.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "lt-ralph-sprague",
+    "name": "Lt. Ralph Sprague of Upway & Charlestown",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandfather · 1629 Co-Founder of Charlestown",
+    "years": "c. 1599–1650",
+    "birth": "c. 1599 · Upway, Dorset, England",
+    "death": "Nov. 1650 · Malden (Mystic Side, Charlestown), Middlesex Co., Mass.",
+    "places": "Upway, Dorset -> Salem (1628 Abigail) -> Charlestown (1629 Co-Founder) & Malden, Mass.",
+    "role": "1628 Abigail Pioneer · Co-Founder of Charlestown · Ancient & Honorable Artillery Co. · General Court Deputy",
+    "branch": "mayflower",
+    "fatherId": "edward-sprague-upway",
+    "spouseIds": [
+      "joan-warren-sprague"
+    ],
+    "spouseNames": [
+      "Joan Warren (m. Aug. 15, 1623, St. George’s, Fordington, Dorset)"
+    ],
+    "confidenceScore": 94,
+    "evidenceGrade": "Provisional",
+    "primarySource": "PCC Will of Edward Sprague of Upway (1614); Fordington St. George Parish Register (m. Aug. 15, 1623); Charlestown First Book of Possessions (1629); Robert Charles Anderson, The Great Migration Begins (1995), 3:1731–36.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Eldest son named in the 1614 PCC will of Edward Sprague, fuller of Upway, Dorset; married Joan Warren at Fordington St. George on Aug. 15, 1623 and crossed to Salem in Sept. 1628 with Gov. John Endecott aboard the Abigail.",
+        "citation": "PCC 104 Lawe (1614); Fordington Parish Register; Anderson, Great Migration Begins 3:1731–35."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "In summer 1629 walked overland through trackless woods with brothers Richard and William Sprague to explore Mishawum and co-found Charlestown (greeting Winthrop's 1630 fleet), later serving as Charlestown Constable (1630), Lieutenant, charter member of the Artillery Company (1639), and nine-term Deputy to the General Court.",
+        "citation": "Charlestown Town Records (1664 Retrospective); Records of the Governor and Company of the Massachusetts Bay; Great Migration Begins 3:1731–36."
+      }
+    ],
+    "bio": "Eldest son of Dorset cloth-fuller Edward Sprague of Upway. Sailed to Salem in 1628 with John Endecott aboard the Abigail — two years ahead of Winthrop’s fleet — and in summer 1629 hiked overland with brothers Richard and William through uncharted woods to the Mystic River to co-found Charlestown, later serving nine terms as Deputy to the Massachusetts General Court.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "joan-warren-sprague",
+    "name": "Joan (Warren) Sprague",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandmother · 1628 Abigail & 1629 Charlestown Founding Matriarch",
+    "years": "c. 1604–1680",
+    "birth": "c. 1604 · Fordington St. George (Dorchester), Dorset, England",
+    "death": "Feb. 24, 1679/80 · Charlestown, Middlesex Co., Mass.",
+    "places": "Fordington (Dorchester), Dorset -> Salem (1628) -> Charlestown & Malden, Mass.",
+    "role": "Charter Member of First Church of Boston (1631) & First Church of Charlestown (1632)",
+    "branch": "mayflower",
+    "spouseIds": [
+      "lt-ralph-sprague"
+    ],
+    "spouseNames": [
+      "1st: Lt. Ralph Sprague (m. Aug. 15, 1623, Fordington, Dorset)",
+      "2nd: Deacon Edward Converse of Woburn (m. Sept. 9, 1662)"
+    ],
+    "confidenceScore": 94,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Fordington St. George Parish Register (m. Aug. 15, 1623 'Rafe Sprage & Joane Warren'); PCC Will of Richard Warren of Fordington (dated Dec. 6, 1636, proved May 3, 1638); Anderson, Great Migration Begins 3:1734–35.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Daughter of yeoman Richard Warren of Fordington, Dorset (whose Dec. 6, 1636 PCC will explicitly bequeaths to daughter Joan Sprague and her husband Ralph Sprague); married Ralph Sprague at St. George's, Fordington on Aug. 15, 1623.",
+        "citation": "PCC 54 Lee (1638 Will of Richard Warren of Fordington); Fordington Parish Register; Great Migration Begins 3:1734."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Crossed to Salem in 1628 with two toddlers, co-founded First Church of Charlestown on Nov. 2, 1632, and died at Charlestown on Feb. 24, 1679/80 leaving a will naming son Samuel Sprague.",
+        "citation": "Middlesex Co. Probate 5:289; Charlestown Church Records; Great Migration Begins 3:1734–35."
+      }
+    ],
+    "bio": "Daughter of Dorset yeoman Richard Warren of Fordington beside Dorchester, England (distinct from Mayflower passenger Richard Warren). Married Ralph Sprague at St. George’s Church in August 1623, crossed the Atlantic in 1628 with two small sons to pioneer Salem and Charlestown before Boston existed, and signed the November 1632 founding covenant of First Church, Charlestown.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "edward-sprague-upway",
+    "name": "Edward Sprague, Fuller of Upway",
+    "gen": 13,
+    "genTitle": "Generation 13 · 10th-Great-Grandfather · Jacobean Dorset Fulling-Mill Proprietor",
+    "years": "c. 1576–1614",
+    "birth": "c. 1576 · Upway, Dorset, England",
+    "death": "Buried June 1614 (Will Proved Oct. 13, 1614) · St. Laurence’s, Upway, Dorset, England",
+    "places": "Upway (4 miles north of Weymouth), Dorset, England",
+    "role": "Dorset Cloth Fuller & Fulling-Mill Proprietor",
+    "branch": "mayflower",
+    "spouseNames": [
+      "Christian — (m. c. 1597, Dorset; m. 2nd John Corbin of Upway)"
+    ],
+    "confidenceScore": 93,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Prerogative Court of Canterbury Will of Edward Sprague of Upway, Fuller (dated June 6, 1614, proved Oct. 13, 1614, PCC 104 Lawe); Sprague Families in America (1913), pp. 3–7; Great Migration Begins 3:1734.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Operated the stone fulling mill on the River Wey at Upway, Dorset; his June 6, 1614 PCC will (proved Oct. 13, 1614 in London with extant illustrated inventory of his fulling mill and shears) names wife Christian and sons Ralph, Edward, Richard, Christopher, and William — three of whom co-founded Charlestown, Mass. in 1629.",
+        "citation": "The National Archives (Kew), PROB 11/124 (PCC 104 Lawe); Sprague (1913), pp. 3–7."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Transatlantic correspondence from Upway stepfather John Corbin to youngest brother William Sprague in Massachusetts further sealed the identity of Edward Sprague's New England sons.",
+        "citation": "Lechford's Note-Book (1638–41), pp. 266–67; Anderson, Great Migration Begins 3:1734."
+      }
+    ],
+    "bio": "Jacobean clothier and master fuller who operated the stone water-powered fulling mill at the wishing-well springs of the River Wey in Upway, four miles above Weymouth harbor in Dorset. His famous June 6, 1614 Prerogative Court of Canterbury will provided for eldest son Ralph and younger brothers Richard and William — the three Sprague brothers who founded Charlestown, Massachusetts, in 1629.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "joseph-warriner",
+    "name": "Joseph Warriner of Hadley & Enfield",
+    "gen": 11,
+    "genTitle": "Generation 11 · 8th-Great-Grandfather",
+    "years": "1645–1697",
+    "birth": "Feb. 6, 1644/5 · Springfield, Massachusetts Bay",
+    "death": "Aug. 21, 1697 · Enfield, Hampshire Co., Mass. (now Hartford Co., Conn.)",
+    "places": "Springfield -> Hadley (1668) -> Northfield -> Enfield, Mass. (Conn.)",
+    "role": "King Philip’s War Falls Fight Veteran & Enfield Frontier Settler",
+    "branch": "mayflower",
+    "fatherId": "william-warriner-springfield",
+    "motherId": "joanna-scant-warriner",
+    "spouseIds": [
+      "mary-montague-warriner"
+    ],
+    "spouseNames": [
+      "1st: Mary Montague (m. Nov. 25, 1668, Hadley; d. July 22, 1689)",
+      "2nd: Sarah (Tibbetts) Collins (m. July 15, 1691)"
+    ],
+    "confidenceScore": 93,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Springfield Vital Records (b. Feb. 6, 1644/5); Hadley & Enfield Vital Records (m. Nov. 25, 1668; b. of Joanna Nov. 8, 1682; d. Aug. 21, 1697); Edwin Warriner, The Warriner Family of New England Origin (1899), pp. 20–24.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born Feb. 6, 1644/5 in Springfield to William Warriner and Joanna Scant; married Mary Montague at Hadley on Nov. 25, 1668, fought in Capt. William Turner's May 19, 1676 Falls Fight during King Philip's War, and recorded daughter Joanna Warriner on Nov. 8, 1682.",
+        "citation": "Springfield & Hadley Town Records; Edwin Warriner, The Warriner Family (1899), pp. 20–24; Bodge, Soldiers in King Philip's War."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Removed to the new frontier plantation of Enfield in 1687, where first wife Mary died July 22, 1689 and Joseph died Aug. 21, 1697.",
+        "citation": "Francis Olcott Allen, The History of Enfield, Connecticut (1900); Warriner (1899), pp. 22–24."
+      }
+    ],
+    "bio": "Born on the Springfield frontier in February 1644/5, Joseph Warriner married Mary Montague at Hadley in 1668, survived the evacuation of Northfield and fought in Capt. William Turner’s May 1676 Falls Fight in King Philip’s War, and pioneered Enfield on the Connecticut River where daughter Joanna (Warriner) Colton grew up.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "mary-montague-warriner",
+    "name": "Mary (Montague) Warriner",
+    "gen": 11,
+    "genTitle": "Generation 11 · 8th-Great-Grandmother",
+    "years": "c. 1642–1689",
+    "birth": "c. 1642 · Wells, Maine / Boston, Massachusetts Bay",
+    "death": "July 22, 1689 · Enfield, Hampshire Co., Mass. (now Hartford Co., Conn.)",
+    "places": "Wells, Maine & Boston -> Wethersfield, Conn. -> Hadley & Enfield, Mass.",
+    "role": "Connecticut Valley Frontier Matriarch",
+    "branch": "mayflower",
+    "fatherId": "richard-montague-hadley",
+    "spouseIds": [
+      "joseph-warriner"
+    ],
+    "spouseNames": [
+      "Joseph Warriner (m. Nov. 25, 1668, Hadley, Mass.)"
+    ],
+    "confidenceScore": 92,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Hadley Vital Records (m. Nov. 25, 1668); Hampshire Co. Probate (1681 Will of Richard Montague of Hadley naming dau. Mary Warriner); George W. Montague, History and Genealogy of the Montague Family of America (1886), pp. 47–55.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Eldest daughter of Hadley founder Richard Montague and Abigail Downing; named directly as 'my daughter Mary Warriner' in her father Richard Montague's July 8, 1681 Hadley will.",
+        "citation": "Hampshire County Probate Records (Northampton); Montague Genealogy (1886), pp. 47–55."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Married Joseph Warriner at Hadley on Nov. 25, 1668, bore nine children including Joanna (Warriner) Colton (b. Nov. 8, 1682), and died at Enfield on July 22, 1689.",
+        "citation": "Hadley & Enfield Vital Records; Warriner (1899), pp. 20–24."
+      }
+    ],
+    "bio": "Eldest daughter of Buckinghamshire immigrant baker Richard Montague and Abigail Downing. Raised in Boston, Wethersfield, and pioneer Hadley on the upper Connecticut River, she married Joseph Warriner in November 1668, bore nine children through the perils of King Philip’s War, and was remembered in her father’s 1681 Hadley will.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "william-warriner-springfield",
+    "name": "William Warriner of Springfield",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandfather · 1638 Pioneer of Springfield",
+    "years": "c. 1608–1676",
+    "birth": "c. 1608 · England",
+    "death": "June 2, 1676 · Springfield, Hampshire (now Hampden) Co., Mass.",
+    "places": "England -> Springfield, Massachusetts Bay (1638–76)",
+    "role": "1638 Massachusetts Freeman & Early Springfield Town Proprietor",
+    "branch": "mayflower",
+    "spouseIds": [
+      "joanna-scant-warriner"
+    ],
+    "spouseNames": [
+      "1st: Joanna Scant (m. July 31, 1639, Springfield; d. Feb. 7, 1660/1)",
+      "2nd: Elizabeth (—) Hitchcock (m. Oct. 2, 1661)"
+    ],
+    "confidenceScore": 93,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Massachusetts Bay Colony Records (Freeman May 2, 1638); Springfield Town & Vital Records (m. July 31, 1639; d. June 2, 1676); Edwin Warriner, The Warriner Family (1899), pp. 7–15.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Admitted Freeman of Massachusetts Bay on May 2, 1638, joined William Pynchon's nascent trading plantation at Springfield by 1638/9, and contracted the second marriage ever recorded in Springfield (to Joanna Scant on July 31, 1639).",
+        "citation": "Records of the Governor and Company of the Massachusetts Bay 1:374; Springfield Town Records; Warriner (1899), pp. 7–15."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Survived the Oct. 1675 destruction of Springfield in King Philip's War and died there June 2, 1676, his estate distributed to sons James and Joseph and daughter Hannah.",
+        "citation": "Hampshire County Probate Records; Henry M. Burt, The First Century of the History of Springfield (1899), 2:650–51."
+      }
+    ],
+    "bio": "Sworn a Freeman of Massachusetts Bay in May 1638 and joined fur-trader William Pynchon’s remote Connecticut River outpost at Springfield within two years of its founding. His July 31, 1639 wedding to Joanna Scant stands among the earliest entries in Springfield’s town register, where he farmed for thirty-seven years until June 1676.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "joanna-scant-warriner",
+    "name": "Joanna (Scant) Warriner",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandmother",
+    "years": "c. 1615–1661",
+    "birth": "c. 1615 · England",
+    "death": "Feb. 7, 1660/1 · Springfield, Hampshire (now Hampden) Co., Mass.",
+    "places": "England -> Massachusetts Bay -> Springfield, Mass. (1639–61)",
+    "role": "1639 Springfield Founding Bride",
+    "branch": "mayflower",
+    "spouseIds": [
+      "william-warriner-springfield"
+    ],
+    "spouseNames": [
+      "William Warriner (m. July 31, 1639, Springfield)"
+    ],
+    "confidenceScore": 93,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Springfield Vital Records (m. July 31, 1639 'William Warrener & Joanna Scant'; d. Feb. 7, 1660/1); Burt, First Century of Springfield (1899), 2:650.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Explicitly recorded as 'Joanna Scant' in William Pynchon's Springfield register at her July 31, 1639 marriage to William Warriner (occasionally misread as 'Searle' in secondary extracts, though Scant matches contemporary Braintree settler William Scant).",
+        "citation": "Springfield Vital Records, Book 1; Torrey, New England Marriages Prior to 1700; Warriner (1899), p. 9."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Mother of all three Warriner children (James, Hannah, and Joseph Warriner) prior to her death at Springfield on Feb. 7, 1660/1.",
+        "citation": "Springfield Vital Records; Burt (1899), 2:650."
+      }
+    ],
+    "bio": "Pioneer bride recorded as Joanna Scant when magistrate William Pynchon united her in marriage to William Warriner on July 31, 1639 at newly founded Springfield on the Connecticut River. Mother of James, Hannah, and Joseph Warriner before her death in February 1660/1.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "richard-montague-hadley",
+    "name": "Richard Montague of Boveney & Hadley",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandfather · 1659 Co-Founder of Hadley",
+    "years": "c. 1614–1681",
+    "birth": "c. 1614 · Boveney (Parish of Burnham), Buckinghamshire, England",
+    "death": "Dec. 14, 1681 · Hadley, Hampshire Co., Mass.",
+    "places": "Boveney, Buckinghamshire -> Wells, Maine & Boston (1646) -> Wethersfield, Conn. (1651) -> Hadley, Mass. (1659)",
+    "role": "Colonial Baker, Town Clerk & 1659 Founding Engagement Signer of Hadley",
+    "branch": "mayflower",
+    "spouseNames": [
+      "Abigail Downing (bapt. Oct. 5, 1617, St. Lawrence, Ipswich, Suffolk – d. Nov. 8, 1694, Hadley; dau. of Rev. Joseph Downing)"
+    ],
+    "confidenceScore": 91,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Hampshire Co. Probate (Will of Richard Montague of Hadley, dated July 8, 1681, proved March 28, 1682, naming wife Abigail and dau. Mary Warriner); Burnham / Boveney Parish Registers; Montague Genealogy (1886), pp. 31–51.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born at Boveney on the Thames near Windsor in Burnham parish, Buckinghamshire (son of Peter Montague and Eleanor Allen); married Suffolk minister's daughter Abigail Downing, joined First Church of Boston with her in May 1646, removed to Wethersfield (1651), and signed the April 18, 1659 compact founding Hadley, Mass.",
+        "citation": "Records of First Church in Boston; Sylvester Judd, History of Hadley (1905), Gen. p. 94; Montague (1886), pp. 31–51."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Served as Hadley Town Clerk and baked emergency bread rations for colonial troops quartered at Hadley during King Philip's War; died Dec. 14, 1681 leaving a July 8, 1681 will naming daughter Mary Warriner.",
+        "citation": "Hampshire Co. Probate Records; Judd, History of Hadley (1905)."
+      }
+    ],
+    "bio": "Born beside the Thames opposite Windsor Castle at Boveney in Burnham parish, Buckinghamshire. Married Suffolk clergyman’s daughter Abigail Downing, settled in Boston by 1646 and Wethersfield in 1651, and in April 1659 co-founded Hadley, Massachusetts — where he served as Town Clerk and baked soldiers’ rations during King Philip’s War.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "john-goodspeed-rochester",
+    "name": "John Goodspeed of Rochester",
+    "gen": 10,
+    "genTitle": "Generation 10 · 7th-Great-Grandfather",
+    "years": "1713–bef. 1777",
+    "birth": "Aug. 12, 1713 · Rochester, Plymouth Co., Mass.",
+    "death": "bef. 1777 · Rochester, Plymouth Co., Mass.",
+    "places": "Rochester, Plymouth Co., Mass.",
+    "role": "Plymouth County Yeoman",
+    "branch": "mayflower",
+    "fatherId": "nathaniel-goodspeed-ii",
+    "spouseNames": [
+      "Anne (Anna) Holmes (m. c. 1733, Plymouth Co., Mass.)"
+    ],
+    "confidenceScore": 91,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Vital Records of Rochester, Mass. to 1850, 1:139 (b. Aug. 12, 1713); Plymouth County Deeds Vol. 60, p. 156 & Vol. 96, p. 84 (heirs of John Goodspeed of Rochester including Nehemiah & Sarah Bosworth); Weston A. Goodspeed, History of the Goodspeed Family (1907), pp. 139, 175.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born Aug. 12, 1713 in Rochester, Mass. to Nathaniel Goodspeed II and Sarah King; married Anne (Anna) Holmes and resided in Rochester.",
+        "citation": "Vital Records of Rochester, Mass., 1:139; Goodspeed (1907), pp. 139, 175."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Plymouth County Land Deeds (60:156 and 96:84) partitioning the Rochester real estate of John Goodspeed explicitly name son-in-law Nehemiah Bosworth Jr. and daughter Sarah (Goodspeed) Bosworth among his heirs-at-law.",
+        "citation": "Plymouth County Registry of Deeds, 60:156 & 96:84; Clarke, Bosworth Genealogy, Part 5."
+      }
+    ],
+    "bio": "Born in Rochester on Buzzards Bay on August 12, 1713 to Nathaniel Goodspeed II and Sarah King. With his wife Anne Holmes he farmed in Rochester, where Plymouth County real-estate partition deeds (60:156 and 96:84) explicitly prove daughter Sarah and her husband Nehemiah Bosworth Jr. as his heirs.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "nathaniel-goodspeed-ii",
+    "name": "Nathaniel Goodspeed II of Barnstable & Rochester",
+    "gen": 11,
+    "genTitle": "Generation 11 · 8th-Great-Grandfather",
+    "years": "c. 1669–aft. 1733",
+    "birth": "c. 1669 · Barnstable, Cape Cod, Plymouth Colony",
+    "death": "aft. April 1733 · Rochester, Plymouth Co., Mass.",
+    "places": "Barnstable, Cape Cod -> Rochester, Plymouth Co., Mass. (1706)",
+    "role": "Cape Cod & Buzzards Bay Pioneer",
+    "branch": "mayflower",
+    "fatherId": "nathaniel-goodspeed-sr",
+    "motherId": "elizabeth-bursley-goodspeed",
+    "spouseNames": [
+      "Sarah King (m. Dec. 21, 1705, Scituate, Mass.)"
+    ],
+    "confidenceScore": 91,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Plymouth Colony Probate (1670 Inventory of Nathaniel Goodspeed Sr. & 1685 Will of grandfather Roger Goodspeed naming grandson Nathaniel); Scituate VRs (m. Dec. 21, 1705); Rochester VRs; Goodspeed (1907), pp. 129, 138–39.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Only son of Nathaniel Goodspeed I and Elizabeth Bursley (left fatherless as an infant in May 1670 and bequeathed lands in grandfather Roger Goodspeed's April 1685 Barnstable will); married Sarah King at Scituate on Dec. 21, 1705 and settled in Rochester, Mass.",
+        "citation": "Barnstable / Plymouth Colony Wills; Vital Records of Scituate & Rochester, Mass.; Goodspeed (1907), pp. 129, 138–39."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Recorded the birth of son John Goodspeed in Rochester town books on Aug. 12, 1713 and executed Rochester deeds into April 1733.",
+        "citation": "Vital Records of Rochester, Mass., 1:139; Plymouth County Deeds."
+      }
+    ],
+    "bio": "Left fatherless in his cradle at Barnstable in May 1670 and raised on Cape Cod under the guardianship of his mother Elizabeth Bursley and grandfather Roger Goodspeed (who endowed him with Barnstable lands in his 1685 will). Married Sarah King at Scituate in December 1705 and established the Rochester branch of the Goodspeed family.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "nathaniel-goodspeed-sr",
+    "name": "Nathaniel Goodspeed I of Barnstable",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandfather",
+    "years": "1642–1670",
+    "birth": "Oct. 6, 1642 · Barnstable, Cape Cod, Plymouth Colony",
+    "death": "May 1670 · Barnstable, Cape Cod, Plymouth Colony (Aged 27)",
+    "places": "Barnstable, Cape Cod, Plymouth Colony",
+    "role": "Barnstable Yeoman",
+    "branch": "mayflower",
+    "fatherId": "roger-goodspeed-barnstable",
+    "spouseIds": [
+      "elizabeth-bursley-goodspeed"
+    ],
+    "spouseNames": [
+      "Elizabeth Bursley (m. Nov. 1666, Barnstable, Plymouth Colony)"
+    ],
+    "confidenceScore": 92,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Barnstable Town Records (MD 5:72: b. Oct. 6, 1642; m. Nov. 1666); Plymouth Colony Wills 3:1:20 (Estate Inventory of Nathaniel Goodspeed, June 23, 1670); Goodspeed (1907), pp. 128–29.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Eldest child of immigrant Roger Goodspeed and Alice Layton, recorded in Rev. John Lothrop's Barnstable register as born Oct. 6, 1642; married Elizabeth Bursley in Nov. 1666 and died intestate at twenty-seven in May 1670 leaving widow Elizabeth, daughter Mary, and infant son Nathaniel II.",
+        "citation": "Mayflower Descendant 5:72; Plymouth Colony Probate 3:1:20; Goodspeed (1907), pp. 128–29."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Plymouth Colony Court appointed widow Elizabeth and father Roger Goodspeed to safeguard the inheritance of young Nathaniel II.",
+        "citation": "Plymouth Colony Court Orders (June 1670); Otis, Genealogical Notes of Barnstable Families (1888), 1:393–96."
+      }
+    ],
+    "bio": "Firstborn American child of Buckinghamshire immigrant Roger Goodspeed and Alice Layton, born at Barnstable on Cape Cod on October 6, 1642. Married neighbor Elizabeth Bursley in November 1666 before dying prematurely at twenty-seven in May 1670, leaving toddler son Nathaniel II to carry forward his line.",
+    "badges": [
+      "PLYMOUTH COLONY"
+    ],
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "elizabeth-bursley-goodspeed",
+    "name": "Elizabeth (Bursley) Goodspeed Sharp",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandmother",
+    "years": "1649–aft. 1685",
+    "birth": "Bapt. March 25, 1649 · Barnstable, Cape Cod, Plymouth Colony",
+    "death": "aft. 1685 · Brookline (Muddy River) / Barnstable, Mass.",
+    "places": "Barnstable, Cape Cod -> Muddy River (Brookline), Mass.",
+    "role": "Daughter of 1623 Wessagusset Pioneer Mr. John Bursley & Granddaughter of Rev. Joseph Hull",
+    "branch": "mayflower",
+    "spouseIds": [
+      "nathaniel-goodspeed-sr"
+    ],
+    "spouseNames": [
+      "1st: Nathaniel Goodspeed I (m. Nov. 1666, Barnstable; d. May 1670)",
+      "2nd: John Sharp of Muddy River / Brookline (m. Oct. 1675; slain April 21, 1676 at Sudbury Fight)"
+    ],
+    "confidenceScore": 92,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Rev. John Lothrop's Barnstable Church Diary (bapt. March 25, 1649); Anderson, The Great Migration Begins (1995), 1:278–81 (John Bursley); Otis, Barnstable Families 1:132–35, 396.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Baptized March 25, 1649 at Barnstable by Rev. John Lothrop, daughter of 1623 Gorges expedition ('Old Planter' of Wessagusset/Weymouth) Mr. John Bursley and Joanna Hull (daughter of Oxford-educated minister Rev. Joseph Hull).",
+        "citation": "NEHGR 9:284 (Lothrop Church Records); Anderson, The Great Migration Begins (1995), 1:278–81."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Widowed at twenty-one upon Nathaniel Goodspeed's May 1670 death and widowed a second time when second husband John Sharp fell with Capt. Samuel Wadsworth in the April 21, 1676 Sudbury Fight during King Philip's War.",
+        "citation": "Otis, Barnstable Families 1:134, 396; Goodspeed (1907), p. 129."
+      }
+    ],
+    "bio": "Baptized at Barnstable by Rev. John Lothrop in March 1649, daughter of 1623 Weymouth 'Old Planter' Mr. John Bursley and Joanna Hull (and granddaughter of Oxford cleric Rev. Joseph Hull). Twice widowed before twenty-eight — losing Nathaniel Goodspeed in 1670 and second husband John Sharp in the 1676 Sudbury Fight — she successfully raised young Nathaniel Goodspeed II.",
+    "badges": [
+      "PLYMOUTH COLONY"
+    ],
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "roger-goodspeed-barnstable",
+    "name": "Roger Goodspeed of Wingrave & Barnstable",
+    "gen": 13,
+    "genTitle": "Generation 13 · 10th-Great-Grandfather · 1639 Cape Cod Pioneer",
+    "years": "c. 1615–1685",
+    "birth": "c. 1615 · Wingrave, Buckinghamshire, England",
+    "death": "April 1685 · Barnstable, Cape Cod, Plymouth Colony",
+    "places": "Wingrave, Buckinghamshire -> Barnstable (Mistic / Marston’s Mills), Cape Cod, Plymouth Colony (1639–85)",
+    "role": "1639 Barnstable Founding Planter",
+    "branch": "mayflower",
+    "fatherId": "robert-goodspeed-jr-wingrave",
+    "spouseNames": [
+      "Alice Layton (m. Dec. 1, 1641, Barnstable; will dated Jan. 10, 1688/9)"
+    ],
+    "confidenceScore": 93,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Archdeaconry of Buckingham Will of Robert Goodspeed of Wingrave (Sept. 15, 1658, naming son Roger 'beyond the seas'); Barnstable Church & Town Records (joined church July 28, 1644; m. Dec. 1, 1641; will April 6, 1685); G. Andrews Moriarty, NEHGR 82 (1928): 443–53.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Settled at Barnstable on Cape Cod in 1639, married Alice Layton there Dec. 1, 1641 (officiating alongside Rev. John Lothrop's congregation, which both joined in 1643–44), farmed at Mistic (Marston's Mills), and executed his April 6, 1685 will naming grandson Nathaniel Goodspeed.",
+        "citation": "Otis, Barnstable Families 1:391–95; Plymouth Colony Wills 4:2:106; Goodspeed (1907), pp. 120–27."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Identified in G. Andrews Moriarty's landmark 1928 study via the Sept. 15, 1658 Wingrave, Buckinghamshire will of Robert Goodspeed bequeathing conditionally to his absent sons Roger, Bennett, and Thomas 'beyond the seas'.",
+        "citation": "G. Andrews Moriarty Jr., 'Genealogical Research in England: Goodspeed,' NEHGR 82 (1928): 443–53."
+      }
+    ],
+    "bio": "Buckinghamshire yeoman’s son from Wingrave who arrived on Cape Cod in 1639 among the earliest planters of Barnstable, married Alice Layton on December 1, 1641, and cleared his homestead beside the Mistic Lakes (Marston’s Mills). Named as living 'beyond the seas' in his father Robert Goodspeed’s 1658 English will.",
+    "badges": [
+      "PLYMOUTH COLONY"
+    ],
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "robert-goodspeed-jr-wingrave",
+    "name": "Robert Goodspeed Jr. of Wingrave",
+    "gen": 14,
+    "genTitle": "Generation 14 · 11th-Great-Grandfather",
+    "years": "1578–1661",
+    "birth": "Bapt. Aug. 3, 1578 · St. Peter & St. Paul, Wingrave, Buckinghamshire, England",
+    "death": "Will Proved Feb. 1660/1 · Wingrave, Buckinghamshire, England",
+    "places": "Wingrave & Soulbury, Buckinghamshire, England",
+    "role": "Vale of Aylesbury Yeoman & Testator (1658)",
+    "branch": "mayflower",
+    "fatherId": "robert-goodspeed-sr-wingrave",
+    "spouseNames": [
+      "Alice Harris (m. Nov. 6, 1609, All Saints, Soulbury, Buckinghamshire)"
+    ],
+    "confidenceScore": 92,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Wingrave Parish Register (bapt. Aug. 3, 1578); Soulbury Parish Register (m. Nov. 6, 1609); Archdeaconry of Buckingham Will of Robert Goodspeed of Wingrave (dated Sept. 15, 1658, proved Feb. 1660/1); Moriarty, NEHGR 82 (1928): 443–53.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Baptized Aug. 3, 1578 at Wingrave, Buckinghamshire, son of Robert Goodspeed Sr. and Isabel Allyn; married Alice Harris at nearby Soulbury on Nov. 6, 1609.",
+        "citation": "G. Andrews Moriarty Jr., NEHGR 82 (1928): 448–52."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Drafted his Wingrave will at age eighty on Sept. 15, 1658 during Oliver Cromwell's final days (proved Feb. 1660/1), explicitly providing for wife Alice and son Roger Goodspeed if he ever returned from 'beyond the seas'.",
+        "citation": "Archdeaconry of Buckingham Wills; Moriarty, NEHGR 82 (1928): 446–47, 452."
+      }
+    ],
+    "bio": "Baptized at Wingrave in the Vale of Aylesbury, Buckinghamshire, in August 1578 and lived eighty-two years through the Armada, the English Civil War, and the Restoration. His September 15, 1658 will affectionately remembered his emigrant son Roger Goodspeed 'beyond the seas' on Cape Cod.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "robert-goodspeed-sr-wingrave",
+    "name": "Robert Goodspeed Sr. of Wingrave",
+    "gen": 15,
+    "genTitle": "Generation 15 · 12th-Great-Grandfather",
+    "years": "c. 1528–1600",
+    "birth": "c. 1528 · Wingrave, Buckinghamshire, England",
+    "death": "Buried Nov. 8, 1600 · St. Peter & St. Paul, Wingrave, Buckinghamshire, England",
+    "places": "Wingrave, Buckinghamshire, England",
+    "role": "Elizabethan Wingrave Manor Copyholder",
+    "branch": "mayflower",
+    "fatherId": "nicholas-goodspeed-wingrave",
+    "spouseNames": [
+      "1st: Isabel Allyn (m. Oct. 30, 1552, Wingrave; bur. March 1583/4, mother of Robert Jr.)",
+      "2nd: Cicely —"
+    ],
+    "confidenceScore": 90,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Wingrave Manor Court Roll (Sept. 24, 1558 succession to father Nicholas Goodspeed); Wingrave Parish Register (m. Oct. 30, 1552; bapt. Aug. 3, 1578; bur. Nov. 8, 1600); Moriarty, NEHGR 82 (1928): 443–51.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Admitted on the Wingrave Manor Court Roll of Sept. 24, 1558 as son and heir succeeding to the copyhold tenements of his deceased father Nicholas Goodspeed.",
+        "citation": "G. Andrews Moriarty Jr., NEHGR 82 (1928): 444, 449–50."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Married first Isabel Allyn at Wingrave on Oct. 30, 1552 (baptizing youngest son Robert Goodspeed Jr. on Aug. 3, 1578) and was buried at St. Peter & St. Paul, Wingrave on Nov. 8, 1600.",
+        "citation": "Wingrave Parish Register; Moriarty, NEHGR 82 (1928): 447–51."
+      }
+    ],
+    "bio": "Tudor husbandman of Wingrave, Buckinghamshire, who married Isabel Allyn there in October 1552 and succeeded his father Nicholas Goodspeed on the Wingrave Manor Court Roll of September 24, 1558 — seven weeks before Elizabeth I ascended the throne — farming his Vale of Aylesbury tenements until November 1600.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "nicholas-goodspeed-wingrave",
+    "name": "Nicholas Goodspeed of Wingrave",
+    "gen": 16,
+    "genTitle": "Generation 16 · 13th-Great-Grandfather · Henry VIII Lay-Subsidy Yeoman",
+    "years": "c. 1500–bef. 1558",
+    "birth": "c. 1500 · Wingrave, Buckinghamshire, England",
+    "death": "bef. Sept. 24, 1558 · Wingrave, Buckinghamshire, England",
+    "places": "Wingrave, Buckinghamshire, England",
+    "role": "1524 Royal Subsidy Taxpayer & Wingrave Manor Juror (1538–57)",
+    "branch": "mayflower",
+    "confidenceScore": 88,
+    "evidenceGrade": "Provisional",
+    "primarySource": "1524–25 Buckinghamshire Lay Subsidy Roll (15–16 Henry VIII); Wingrave Manor Court Rolls (1538–58); G. Andrews Moriarty Jr., NEHGR 82 (1928): 443–50.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Assessed at Wingrave in King Henry VIII's Great Subsidy of 1524–25, served repeatedly on the homage jury of Wingrave Manor Court between 1538 and 1557, and died shortly before the Sept. 24, 1558 court where son Robert succeeded to his holdings.",
+        "citation": "Public Record Office Lay Subsidies & Wingrave Court Rolls; Moriarty, NEHGR 82 (1928): 443–50."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Earliest manor-roll-proven English patriarch on the Wingrave -> Barnstable -> Rochester Goodspeed line.",
+        "citation": "Moriarty, NEHGR 82 (1928): 449–50."
+      }
+    ],
+    "bio": "Early Tudor Buckinghamshire yeoman assessed at Wingrave in King Henry VIII’s 1524–25 Royal Lay Subsidy and sworn onto the Wingrave Manor Court homage jury across two decades (1538–57). His September 1558 manorial succession roll anchors the Goodspeed lineage three centuries above Plymouth County.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "nathaniel-cobb-sr-plympton",
+    "name": "Nathaniel Cobb Sr. of Plymouth & Plympton",
+    "gen": 10,
+    "genTitle": "Generation 10 · 7th-Great-Grandfather",
+    "years": "1698–c. 1765",
+    "birth": "Feb. 20, 1697/8 · Plymouth, Plymouth Co., Mass.",
+    "death": "c. 1765 · Plympton, Plymouth Co., Mass.",
+    "places": "Plymouth -> Plympton, Plymouth Co., Mass.",
+    "role": "Plympton Yeoman & Iron-Forge District Settler",
+    "branch": "mayflower",
+    "fatherId": "ebenezer-cobb-plymouth",
+    "motherId": "mercy-holmes-cobb",
+    "spouseIds": [
+      "mary-waterman-cobb"
+    ],
+    "spouseNames": [
+      "Mary Waterman (m. July 14, 1720, Plympton, Mass.)"
+    ],
+    "confidenceScore": 93,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Plymouth Vital Records (b. Feb. 20, 1698); Plympton Vital Records (m. July 14, 1720; b. of son Nathaniel Jr. Sept./Oct. 19, 1724); Plymouth Co. Probate (1727 Samuel Waterman estate receipt); Philip L. Cobb, A History of the Cobb Family (1907), Part 1, pp. 74, 118–19.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born Feb. 20, 1697/8 at Plymouth to Ebenezer Cobb and Mercy Holmes; married Mary Waterman on July 14, 1720 and recorded son Lt. Nathaniel Cobb Jr. in 1724.",
+        "citation": "Vital Records of Plymouth & Plympton, Mass.; Philip L. Cobb, A History of the Cobb Family (1907), pp. 74, 118–19."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Signed a 1727 Plymouth County Probate receipt jointly with wife Mary Cobb for her distributive share of her deceased father Samuel Waterman's estate.",
+        "citation": "Plymouth County Probate Records; Donald Lines Jacobus & Edgar F. Waterman, The Waterman Family (1939), 1:47–49."
+      }
+    ],
+    "bio": "Born at Plymouth in February 1697/8 to long-lived Ebenezer Cobb and Mercy Holmes. Married Mary Waterman at inland Plympton on July 14, 1720, signed the 1727 probate receipt for her Waterman inheritance, and raised militia officer Lt. Nathaniel Cobb Jr.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "mary-waterman-cobb",
+    "name": "Mary (Waterman) Cobb",
+    "gen": 10,
+    "genTitle": "Generation 10 · 7th-Great-Grandmother",
+    "years": "c. 1700–aft. 1735",
+    "birth": "c. 1700 · Plymouth / Plympton, Plymouth Co., Mass.",
+    "death": "aft. 1735 · Plympton, Plymouth Co., Mass.",
+    "places": "Plympton & Plymouth, Plymouth Co., Mass.",
+    "role": "Plympton Colonial Matriarch",
+    "branch": "mayflower",
+    "spouseIds": [
+      "nathaniel-cobb-sr-plympton"
+    ],
+    "spouseNames": [
+      "Nathaniel Cobb Sr. (m. July 14, 1720, Plympton, Mass.)"
+    ],
+    "confidenceScore": 92,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Plympton Vital Records (m. July 14, 1720); Plymouth Co. Probate (1727 Estate of Samuel Waterman); Donald Lines Jacobus, The Waterman Family (1939), 1:47–49.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Daughter of Samuel Waterman and Mercy Ransom (and great-granddaughter of 1638 Marshfield settler Robert Waterman and Elizabeth Bourne); married Nathaniel Cobb Sr. on July 14, 1720 and acknowledged her inheritance receipt in 1727.",
+        "citation": "Donald Lines Jacobus & Edgar Francis Waterman, The Waterman Family (1939), 1:47–49."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Mother of Lt. Nathaniel Cobb Jr. (1724), connecting the Marshfield Bourne–Waterman and Plymouth Ransom families into the Colrain Totman–Buell line.",
+        "citation": "Vital Records of Plympton, Mass.; Cobb Family (1907), pp. 118–19."
+      }
+    ],
+    "bio": "Great-granddaughter of early Marshfield founders Robert Waterman and Thomas Bourne (through daughter Samuel Waterman and Mercy Ransom). Married Nathaniel Cobb Sr. at Plympton in July 1720, proven directly by their joint 1727 Plymouth County probate receipt.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "ebenezer-cobb-plymouth",
+    "name": "Ebenezer Cobb of Plymouth",
+    "gen": 11,
+    "genTitle": "Generation 11 · 8th-Great-Grandfather",
+    "years": "1671–1752",
+    "birth": "Aug. 9, 1671 · Plymouth, Plymouth Colony",
+    "death": "July 29, 1752 · Kingston (Rocky Nook, Plymouth), Plymouth Co., Mass. (Aged 80)",
+    "places": "Plymouth & Rocky Nook (Kingston), Mass.",
+    "role": "Rocky Nook Yeoman (Neighbour of the Howland Homestead)",
+    "branch": "mayflower",
+    "fatherId": "john-cobb-plymouth",
+    "motherId": "martha-nelson-cobb",
+    "spouseIds": [
+      "mercy-holmes-cobb"
+    ],
+    "spouseNames": [
+      "1st: Mercy Holmes (m. June 1, 1693, Plymouth; d. March 2, 1725/6)",
+      "2nd: Mary Thomas (m. Dec. 14, 1727)"
+    ],
+    "confidenceScore": 93,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Plymouth Vital Records (b. Aug. 9, 1671; m. June 1, 1693; b. of Nathaniel Feb. 20, 1698); Kingston Death Records (d. July 29, 1752); Philip L. Cobb, A History of the Cobb Family (1907), pp. 38–40, 72–75.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born Aug. 9, 1671 at Plymouth to John Cobb and Martha Nelson; married Mercy Holmes at Plymouth on June 1, 1693 and lived eighty years at Rocky Nook (Kingston) until July 29, 1752. (His son Ebenezer Cobb Jr., 1694–1801, famously lived across three centuries to age 107!)",
+        "citation": "Plymouth & Kingston Vital Records; Philip L. Cobb, History of the Cobb Family (1907), pp. 38–40, 72–75."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Plymouth County deeds and probate verify his children with first wife Mercy Holmes including elder brother Ebenezer Jr. (1694) and third son Nathaniel Cobb Sr. (1698).",
+        "citation": "Cobb Family (1907), pp. 72–75."
+      }
+    ],
+    "bio": "Born at Plymouth in August 1671 — while Mayflower survivor John Howland still lived beside Rocky Nook — Ebenezer Cobb married Mercy Holmes in 1693 and farmed to age eighty in Kingston. Remarkable longevity ran in his household: his eldest son Ebenezer Cobb Jr. (brother of our ancestor Nathaniel Cobb Sr.) lived from 1694 to 1801, spanning three centuries to age 107.",
+    "badges": [
+      "PLYMOUTH COLONY"
+    ],
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "mercy-holmes-cobb",
+    "name": "Mercy (Holmes) Cobb",
+    "gen": 11,
+    "genTitle": "Generation 11 · 8th-Great-Grandmother",
+    "years": "1673–1726",
+    "birth": "Sept. 10, 1673 · Plymouth, Plymouth Colony",
+    "death": "March 2, 1725/6 · Plymouth (Rocky Nook), Plymouth Co., Mass. (Burial Hill)",
+    "places": "Plymouth, Plymouth Colony",
+    "role": "Granddaughter of 1623 Ship Anne Pioneers John Faunce & Patience Morton",
+    "branch": "mayflower",
+    "spouseIds": [
+      "ebenezer-cobb-plymouth"
+    ],
+    "spouseNames": [
+      "Ebenezer Cobb (m. June 1, 1693, Plymouth)"
+    ],
+    "confidenceScore": 93,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Plymouth Vital Records (b. Sept. 10, 1673; m. June 1, 1693; d. March 2, 1725/6); Burial Hill Inscription, Plymouth; TAG 36 (1960): 77 (Holmes–Faunce); Cobb (1907), pp. 38–40.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born Sept. 10, 1673 at Plymouth, daughter of Nathaniel Holmes and Mercy Faunce (who was sister of celebrated Plymouth Ruling Elder Thomas Faunce — the elder who identified Plymouth Rock in 1741 — and daughter of 1623 ship Anne passengers John Faunce and Patience Morton, niece of Juliana Carpenter's husband George Morton!).",
+        "citation": "Plymouth Colony Records; Anderson, Great Migration Begins 1:654–56 (John Faunce) & 2:1299 (George Morton)."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Married Ebenezer Cobb at Plymouth on June 1, 1693, bore eleven children including Nathaniel Cobb Sr. (1698), and was buried on Plymouth's Burial Hill in March 1725/6.",
+        "citation": "Plymouth Burial Hill Epitaphs; Cobb Family (1907), pp. 38–40."
+      }
+    ],
+    "bio": "Born at Plymouth in September 1673 to Nathaniel Holmes and Mercy Faunce — niece of 95-year-old Ruling Elder Thomas Faunce (who famously identified Plymouth Rock from the original Pilgrims’ testimony) and granddaughter of 1623 ship Anne passengers John Faunce and Patience Morton. Buried atop Plymouth’s historic Burial Hill in March 1725/6.",
+    "badges": [
+      "PLYMOUTH COLONY"
+    ],
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "john-cobb-plymouth",
+    "name": "John Cobb of Barnstable & Plymouth",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandfather",
+    "years": "1632–1715",
+    "birth": "June 7, 1632 · Plymouth, Plymouth Colony",
+    "death": "Feb. 22, 1714/5 · Plymouth, Plymouth Co., Mass. (Aged 82)",
+    "places": "Plymouth -> Scituate & Barnstable -> Plymouth, Plymouth Colony",
+    "role": "Firstborn American Son of Ruling Elder Henry Cobb",
+    "branch": "mayflower",
+    "fatherId": "elder-henry-cobb",
+    "spouseIds": [
+      "martha-nelson-cobb"
+    ],
+    "spouseNames": [
+      "Martha Nelson (m. April 28, 1658, Plymouth, Plymouth Colony)"
+    ],
+    "confidenceScore": 94,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Rev. John Lothrop's Church Records (NEHGR 9:281: 'John born at Plymouth June 7, 1632'); Plymouth Colony Records (m. April 28, 1658); Plymouth Co. Probate (1715); Anderson, Great Migration Begins 1:395; Cobb (1907), pp. 19–22.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Recorded by Pastor John Lothrop as born at Plymouth on June 7, 1632, eldest child of Elder Henry Cobb and Patience Hurst; returned from Barnstable to Plymouth where he married Martha Nelson on April 28, 1658.",
+        "citation": "NEHGR 9:281; Plymouth Colony Court & Vital Records; Anderson, Great Migration Begins 1:395."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Resided sixty-five years at Plymouth as householder and surveyor until his death at age eighty-two on Feb. 22, 1714/5, naming son Ebenezer Cobb in his estate settlement.",
+        "citation": "Plymouth County Probate Records; Cobb Family (1907), pp. 19–22."
+      }
+    ],
+    "bio": "Born at Plymouth on June 7, 1632 — barely eleven years after the first Thanksgiving — as eldest son of Ruling Elder Henry Cobb and Patience Hurst. Raised in Rev. John Lothrop’s Scituate and Barnstable congregations before returning to Plymouth to marry Martha Nelson in April 1658 and live past eighty-two.",
+    "badges": [
+      "PLYMOUTH COLONY"
+    ],
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "martha-nelson-cobb",
+    "name": "Martha (Nelson) Cobb",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandmother · Granddaughter of 1621 Ship Fortune 'Widow Ford'",
+    "years": "c. 1641–aft. 1715",
+    "birth": "c. 1641 · Plymouth, Plymouth Colony",
+    "death": "aft. Feb. 1714/5 · Plymouth, Plymouth Co., Mass.",
+    "places": "Plymouth, Plymouth Colony",
+    "role": "Granddaughter of 1621 Fortune Pilgrim Martha Ford",
+    "branch": "mayflower",
+    "spouseIds": [
+      "john-cobb-plymouth"
+    ],
+    "spouseNames": [
+      "John Cobb (m. April 28, 1658, Plymouth, Plymouth Colony)"
+    ],
+    "confidenceScore": 94,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Plymouth Colony Records (m. Oct. 29, 1640 of parents William Nelson & Martha Ford; m. April 28, 1658 of John Cobb & Martha Nelson); Anderson, Great Migration Begins 1:688–90 ('Widow Ford') & 2:1326–28 (William Nelson).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Eldest daughter of Plymouth colonist William Nelson and Martha Ford (m. Oct. 29, 1640 at Plymouth) — who was born at Plymouth in Nov. 1621 the very night her widowed mother ('Widow Ford', later wife of Mayflower Compact signer Peter Browne) landed off the second Pilgrim ship Fortune!",
+        "citation": "Robert Charles Anderson, The Great Migration Begins (1995), 1:688–90 (Martha Ford) & 2:1326–28 (William Nelson)."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Married John Cobb at Plymouth on April 28, 1658 and bore John, Samuel, Elizabeth, Israel, Patience, Ebenezer (1671), and Elisha Cobb.",
+        "citation": "Plymouth Vital Records; Cobb Family (1907), pp. 19–22."
+      }
+    ],
+    "bio": "Born at Plymouth in 1641 to William Nelson and Martha Ford — whose own grandmother, the famous 'Widow Ford' of Leiden and Southwark, stepped ashore from the second Pilgrim ship Fortune in November 1621 and delivered baby Martha that very first night in Plymouth! Married John Cobb in April 1658 and lived over fifty-six years with him at Plymouth.",
+    "badges": [
+      "PLYMOUTH COLONY"
+    ],
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "elder-henry-cobb",
+    "name": "Ruling Elder Henry Cobb of Barnstable",
+    "gen": 13,
+    "genTitle": "Generation 13 · 10th-Great-Grandfather · Ruling Elder of Scituate & Barnstable",
+    "years": "c. 1605–1679",
+    "birth": "c. 1605 · Kent (or Southwark, London), England",
+    "death": "bef. June 3, 1679 · Barnstable, Cape Cod, Plymouth Colony",
+    "places": "Kent / London -> Plymouth (by 1631) -> Scituate (1634) -> Barnstable, Cape Cod, Plymouth Colony (1639–79)",
+    "role": "Deacon & Ruling Elder of Rev. John Lothrop’s Church · Nine-Term Deputy to Plymouth General Court",
+    "branch": "mayflower",
+    "spouseNames": [
+      "1st: Patience Hurst (m. c. April 1631, Plymouth; bur. May 4, 1648, Barnstable, dau. of Deacon James Hurst; mother of John Cobb)",
+      "2nd: Sarah Hinckley (m. Dec. 12, 1649, Barnstable, sister of Gov. Thomas Hinckley)"
+    ],
+    "confidenceScore": 94,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Rev. John Lothrop's Scituate & Barnstable Church Records (NEHGR 9–10); Plymouth Colony Wills 4:1:22 (Will dated April 4, 1678, codicil Feb. 22, 1678/9, proved June 3, 1679, naming eldest son John Cobb of Plymouth); Anderson, Great Migration Begins 1:393–97.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Arrived at Plymouth by 1631 (marrying Deacon James Hurst's daughter Patience that spring), co-founded the First Church of Scituate under London Separatist martyr-pastor Rev. John Lothrop on Jan. 8, 1634/5, and removed with Lothrop to co-found Barnstable in Oct. 1639.",
+        "citation": "Anderson, The Great Migration Begins (1995), 1:393–97; NEHGR 9:279–87."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Served thirty-five years as Senior Deacon (1635–70) and nine years as Ruling Elder (1670–79) of Barnstable Church alongside nine terms as Deputy to the Plymouth General Court; his April 4, 1678 will bequeaths his great lot in Barnstable to eldest son John Cobb.",
+        "citation": "Plymouth Colony Wills 4:1:22; Otis, Barnstable Families 1:166–72."
+      }
+    ],
+    "bio": "Arrived at Plymouth by spring 1631, married Deacon James Hurst’s daughter Patience, and became the right hand of famed Separatist pastor Rev. John Lothrop — co-founding Scituate Church in January 1634/5, leading the 1639 migration onto Cape Cod to found Barnstable, representing Barnstable nine terms in the Plymouth General Court, and serving forty-four years as Senior Deacon and Ruling Elder.",
+    "badges": [
+      "PLYMOUTH COLONY"
+    ],
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "nathaniel-cobb-attleborough",
+    "name": "Nathaniel Cobb of Attleborough",
+    "gen": 10,
+    "genTitle": "Generation 10 · 7th-Great-Grandfather",
+    "years": "c. 1707–aft. 1782",
+    "birth": "c. 1707 · Taunton / Attleborough, Bristol Co., Mass.",
+    "death": "aft. 1782 · Attleborough, Bristol Co., Mass.",
+    "places": "Rehoboth & Attleborough, Bristol Co., Mass.",
+    "role": "Bristol County Yeoman",
+    "branch": "mayflower",
+    "spouseNames": [
+      "Elizabeth Hill of Rehoboth (b. Feb. 21, 1709/10; m. Feb. 12, 1729/30, Rehoboth, Mass.)"
+    ],
+    "confidenceScore": 81,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Vital Records of Rehoboth, Mass. (m. Feb. 12, 1729/30 'Nathaniel Cobb of Attleborough & Elizabeth Hill of Rehoboth'); Vital Records of Attleborough, Mass. (m. int. May 31, 1729; m. int. of Ruth Cobb & Abial Dunham June 13, 1761); Bristol County Deeds.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Resident of Attleborough, Bristol County, Mass., who published intentions May 31, 1729 and married Elizabeth Hill at neighboring Rehoboth on Feb. 12, 1729/30, raising the Attleborough Cobb household from which Ruth Cobb married Abial Dunham Sr. in June 1761.",
+        "citation": "James N. Arnold, Vital Record of Rehoboth, 1642–1896 (1897), p. 95; Vital Records of Attleborough, Mass. to 1849."
+      },
+      {
+        "grade": "Lead",
+        "claim": "Belongs to the Bristol County (Taunton / Norton / Attleborough) Cobb cluster descending from Taunton settlers Augustine or Morgan Cobb; exact deed tie upstream held as Lead pending Bristol County Registry of Deeds grantor review.",
+        "citation": "Bristol County Land & Probate Records (Taunton)."
+      }
+    ],
+    "bio": "Bristol County yeoman of Attleborough who married Elizabeth Hill at neighboring Rehoboth on February 12, 1729/30 and farmed in Attleborough through the Revolutionary era, heading the local Cobb household from which daughter Ruth Cobb married Lexington Alarm drummer Abial Dunham Sr. in 1761.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "joel-chaffee-woodstock",
+    "name": "Joel Chaffee of Rehoboth & Woodstock",
+    "gen": 9,
+    "genTitle": "Generation 9 · 6th-Great-Grandfather",
+    "years": "1702–1745",
+    "birth": "c. 1702 · Swansea, Bristol Co., Mass.",
+    "death": "June 20, 1745 · Woodstock, Windham Co., Conn.",
+    "places": "Swansea, Barrington & Rehoboth, Mass. -> Woodstock, Windham Co., Conn.",
+    "role": "Colonial Cordwainer & Woodstock Settler",
+    "branch": "mayflower",
+    "fatherId": "john-chaffee-swansea",
+    "spouseIds": [
+      "elizabeth-bicknell-chaffee"
+    ],
+    "spouseNames": [
+      "Elizabeth Bicknell (m. Oct. 17, 1727, Barrington / Rehoboth)"
+    ],
+    "confidenceScore": 93,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Vital Records of Woodstock, Conn. (b. of dau. Lucy May 8, 1742; d. June 20, 1745); Worcester / Windham Probate (1745); William H. Chaffee, The Chaffee Genealogy, 1635–1909 (1909), pp. 42, 72–73.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Son of John Chaffee and Sarah Hills of Swansea; practiced as a cordwainer in Barrington and Rehoboth, married Elizabeth Bicknell on Oct. 17, 1727, and moved to Woodstock, Conn., where daughter Lucy Chaffee was born May 8, 1742 before Joel's death on June 20, 1745.",
+        "citation": "Vital Records of Woodstock, 1686–1854, pp. 77, 87; William H. Chaffee, The Chaffee Genealogy (1909), pp. 72–73."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Estate administered by widow Elizabeth (Bicknell) Chaffee and guardian bonds filed at Woodstock for young children including three-year-old Lucy Chaffee.",
+        "citation": "Chaffee Genealogy (1909), pp. 72–73; Clarence Winthrop Bowen, History of Woodstock, Connecticut, Vol. 3 (Chaffee)."
+      }
+    ],
+    "bio": "Born at Swansea around 1702 to John Chaffee and Sarah Hills. Worked as a cordwainer in Barrington and Rehoboth, married Middleborough blacksmith’s daughter Elizabeth Bicknell in 1727, and followed his father into the northeast Connecticut hills of Woodstock, where daughter Lucy (Chaffee) Call was born in May 1742.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "elizabeth-bicknell-chaffee",
+    "name": "Elizabeth (Bicknell) Chaffee",
+    "gen": 9,
+    "genTitle": "Generation 9 · 6th-Great-Grandmother",
+    "years": "c. 1712–1757",
+    "birth": "c. 1712 · Middleborough, Plymouth Co., Mass.",
+    "death": "Aug. 27, 1757 · Woodstock, Windham Co., Conn.",
+    "places": "Middleborough & Barrington, Mass. -> Woodstock, Windham Co., Conn.",
+    "role": "Great-Granddaughter of 1635 Weymouth Colonist Zachary Bicknell",
+    "branch": "mayflower",
+    "spouseIds": [
+      "joel-chaffee-woodstock"
+    ],
+    "spouseNames": [
+      "Joel Chaffee (m. Oct. 17, 1727, Barrington / Rehoboth)"
+    ],
+    "confidenceScore": 92,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Plymouth Co. Probate (1718 Estate of Thomas Bicknell of Middleborough); Woodstock Vital Records (d. Aug. 27, 1757); Thomas W. Bicknell, History and Genealogy of the Bicknell Family (1913), pp. 13–19; Chaffee Genealogy (1909), pp. 72–73.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Daughter of Middleborough blacksmith Thomas Bicknell (1670–1718) and Ann Turner, granddaughter of Weymouth Deputy John Bicknell (1624–1679), and great-granddaughter of 1635 Barrington, Somerset immigrant Zachary Bicknell and Agnes Lovell.",
+        "citation": "Thomas Williams Bicknell, History and Genealogy of the Bicknell Family (1913), pp. 1–19; Anderson, Great Migration 1634–1635, 1:282–85."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Widowed at Woodstock in June 1745 with seven young children including toddler Lucy Chaffee, managing the Woodstock farmstead for twelve years until her own death on Aug. 27, 1757.",
+        "citation": "Woodstock Vital Records; Chaffee Genealogy (1909), pp. 72–73."
+      }
+    ],
+    "bio": "Daughter of Middleborough blacksmith Thomas Bicknell and Ann Turner, and great-granddaughter of 1635 Barrington, Somerset colonist Zachary Bicknell (who sailed with Rev. Joseph Hull’s Weymouth company). Left a young widow at Woodstock in 1745, she raised daughter Lucy (Chaffee) Call through twelve years of frontier widowhood.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "john-chaffee-swansea",
+    "name": "John Chaffee of Swansea & Woodstock",
+    "gen": 10,
+    "genTitle": "Generation 10 · 7th-Great-Grandfather",
+    "years": "1673–1757",
+    "birth": "Dec. 16, 1673 · Swansea, Plymouth Colony (Bristol Co., Mass.)",
+    "death": "Dec. 2, 1757 · Woodstock, Windham Co., Conn. (Aged 83)",
+    "places": "Swansea & Rehoboth, Mass. -> Woodstock, Windham Co., Conn. (1729)",
+    "role": "Swansea Weaver & 1729 Woodstock Land Proprietor",
+    "branch": "mayflower",
+    "fatherId": "joseph-chaffee-swansea",
+    "spouseNames": [
+      "1st: Sarah Hills (m. July 17, 1700, Swansea; d. April 7, 1735, Woodstock, dau. of Gershom Hills & Elizabeth Chadwick; mother of Joel Chaffee)",
+      "2nd: Elizabeth Hayward (m. Nov. 4, 1735)"
+    ],
+    "confidenceScore": 93,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Swansea Vital Records Book A (b. Dec. 16, 1673; m. July 17, 1700); Woodstock Vital Records (d. Dec. 2, 1757); William H. Chaffee, The Chaffee Genealogy (1909), pp. 23, 41–44.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born Dec. 16, 1673 at Swansea just eighteen months before King Philip's War erupted in Swansea itself; married Malden native Sarah Hills (granddaughter of 1638 Susan and Ellen passenger Joseph Hills, compiler of the 1648 Laws and Liberties of Massachusetts!) at Swansea on July 17, 1700.",
+        "citation": "Swansea Vital Records; Chaffee Genealogy (1909), pp. 41–44; William S. Hills, The Hills Family in America (1906), pp. 7–11."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Purchased 150 acres in South Woodstock, Conn. on March 18, 1728/9 and led his family inland from Bristol County to Windham County, dying at Woodstock Dec. 2, 1757.",
+        "citation": "Woodstock Land & Vital Records; Chaffee Genealogy (1909), pp. 42–43."
+      }
+    ],
+    "bio": "Born at Swansea in December 1673 — just eighteen months before King Philip’s War opened with the June 1675 burning of Swansea — John Chaffee survived infancy in a garrison house, married Sarah Hills (granddaughter of Massachusetts law-code compiler Joseph Hills) in 1700, and led the Chaffee migration to Woodstock, Connecticut, in 1729.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "joseph-chaffee-swansea",
+    "name": "Joseph Chaffee of Hull & Swansea",
+    "gen": 11,
+    "genTitle": "Generation 11 · 8th-Great-Grandfather",
+    "years": "c. 1639–1694",
+    "birth": "c. 1639 · Hingham / Nantasket (Hull), Massachusetts Bay",
+    "death": "Oct. 28, 1694 · Swansea, Bristol Co., Mass.",
+    "places": "Nantasket (Hull) -> Rehoboth & Swansea (Barrington), Plymouth Colony",
+    "role": "King Philip’s War Financier & Founding Proprietor of Swansea",
+    "branch": "mayflower",
+    "fatherId": "thomas-chaffee-swansea",
+    "spouseNames": [
+      "Annis (Anne) Martin (bapt. Feb. 4, 1648/9, Ottery St. Mary, Devon – d. March 1729/30, Barrington; m. Dec. 8, 1670, Swansea; dau. of Richard Martin)"
+    ],
+    "confidenceScore": 93,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Swansea Vital Records (m. Dec. 8, 1670; b. of John Dec. 16, 1673; d. Oct. 28, 1694); Bristol Co. Probate 1:107 (Will of Joseph Chaffe, dated Sept. 12, 1694, proved Nov. 13, 1694, naming eldest son John); Chaffee Genealogy (1909), pp. 13–24.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Son of immigrant Thomas Chaffee; removed from Nantasket (Hull) to Rehoboth/Swansea by 1660, married Richard Martin's Devon-born daughter Annis Martin on Dec. 8, 1670, and advanced £12 6s. 6d. to help fund Swansea's defense when King Philip's War broke out round his Wannamoisett farm in June 1675.",
+        "citation": "Swansea Town Records; William H. Chaffee, The Chaffee Genealogy (1909), pp. 16–24."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Executed his Swansea will on Sept. 12, 1694 (proved at Bristol Co. Probate Nov. 13, 1694) naming wife Annis and sons John, Joseph, Jonathan, and Thomas.",
+        "citation": "Bristol County Probate Records 1:107–08; Chaffee Genealogy (1909), pp. 20–23."
+      }
+    ],
+    "bio": "Raised beside Boston Harbor on the Nantasket peninsula (Hull) before pioneering Wannamoisett (Swansea/Barrington) with his father Thomas Chaffee. Married Devon-born Annis Martin in December 1670, sheltered his young family through the June 1675 outbreak of King Philip’s War in Swansea while helping fund the town’s defense, and left a detailed 1694 Bristol County will.",
+    "badges": [
+      "PLYMOUTH COLONY"
+    ],
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "thomas-chaffee-swansea",
+    "name": "Thomas Chaffee of Hingham, Hull & Swansea",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandfather · 1635 Hingham & Nantasket Pioneer",
+    "years": "c. 1612–1683",
+    "birth": "c. 1612 · Somerset / Dorset (West Country), England",
+    "death": "bef. March 6, 1682/3 · Swansea (Wannamoisett), Plymouth Colony",
+    "places": "West Country, England -> Hingham (1635) -> Nantasket / Hull (1642) -> Rehoboth & Swansea, Plymouth Colony (1660–83)",
+    "role": "1635 Hingham Proprietor, Nantasket Fisherman-Planter & Swansea Founder",
+    "branch": "mayflower",
+    "confidenceScore": 93,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Hingham Land Grants (1635–37); Plymouth Colony Wills 4:2:31 (Will of Thomas Chaffe of Swansea, dated July 25, 1680, proved March 6, 1682/3, naming sons Nathaniel and Joseph); William H. Chaffee, The Chaffee Genealogy (1909), pp. 1–13.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Granted planting land at Hingham, Massachusetts Bay in 1635 (recorded July 1637 alongside Rev. Peter Hobart's congregation), admitted proprietor of coastal Nantasket (named Hull in 1644) by April 1642, and sold his Hull orchards in May 1660 to purchase Wannamoisett Neck in Rehoboth (incorporated as Swansea in 1667/8).",
+        "citation": "Hingham & Hull Town Records; Plymouth Colony Deeds; Chaffee Genealogy (1909), pp. 1–9."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Drafted his will at Swansea on July 25, 1680 (proved before Plymouth Colony Court on March 6, 1682/3), dividing his Wannamoisett meadows between his two sons Nathaniel and Joseph Chaffee.",
+        "citation": "Plymouth Colony Wills & Inventories 4:2:31; Chaffee Genealogy (1909), pp. 9–12."
+      }
+    ],
+    "bio": "West Country Englishman who received a 1635 land grant at Hingham, became an original maritime planter and orchardist out on the windswept Nantasket peninsula (Hull) guarding Boston Harbor in 1642, and moved south into Plymouth Colony in 1660 to pioneer Swansea, where his July 1680 will anchored the American Chaffee family.",
+    "badges": [
+      "PLYMOUTH COLONY"
+    ],
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "robert-blodgett-stowmarket",
+    "name": "Robert Blodgett (Bloggett) of Stowmarket",
+    "gen": 15,
+    "genTitle": "Generation 15 · 12th-Great-Grandfather",
+    "years": "c. 1575–aft. 1620",
+    "birth": "c. 1575 · Haughley / Stowmarket, Suffolk, England",
+    "death": "aft. 1620 · Stowmarket, Suffolk, England",
+    "places": "Winston, Haughley & Stowmarket, Suffolk, England",
+    "role": "Elizabethan & Jacobean Suffolk Townsman",
+    "branch": "mayflower",
+    "spouseNames": [
+      "Mary Whitlock (m. Sept. 17, 1598, St. Andrew’s, Winston, Suffolk)"
+    ],
+    "confidenceScore": 88,
+    "evidenceGrade": "Provisional",
+    "primarySource": "St. Peter & St. Mary Parish Register, Stowmarket, Suffolk (bapt. Nov. 18, 1604 'Thomas son of Robert Blogget'); Winston Parish Register, Suffolk (m. Sept. 17, 1598 'Robert Bloggatt & Marie Whitlock'); Bradley D. Thompson & Franklin C. Thompson, Blodget–Blodgett Descendants of Thomas of Cambridge (1955), Vol. 1.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Married Mary Whitlock at Winston, Suffolk on Sept. 17, 1598 and baptized sons Robert, John, Thomas (Nov. 18, 1604 — matching age 30 on the April 18, 1635 London ship Increase passenger roll!), and Phebe at nearby market town Stowmarket, Suffolk.",
+        "citation": "Stowmarket & Winston Parish Registers, Suffolk Record Office (Ipswich); V.B. Redstone Suffolk Research Notes; Blodget–Blodgett Descendants (1955)."
+      },
+      {
+        "grade": "Lead",
+        "claim": "Earlier 16th-century Suffolk Bloggatt/Blowgate wills at Haughley and Wingfield (such as Thomas Bloggatt of Haughley) strongly place the family in central Suffolk within four miles of Stowmarket.",
+        "citation": "Archdeaconry of Sudbury Wills (Suffolk Record Office)."
+      }
+    ],
+    "bio": "East Anglian townsman of the Gipping Valley market town of Stowmarket in central Suffolk. Married Mary Whitlock at neighboring Winston on September 17, 1598 and baptized future 1635 ship Increase glover and Cambridge, Massachusetts pioneer Thomas Blodgett at St. Peter and St. Mary’s, Stowmarket, on November 18, 1604.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "william-simonds-woburn",
+    "name": "William Simonds of Woburn",
+    "gen": 13,
+    "genTitle": "Generation 13 · 10th-Great-Grandfather · 1644 Pioneer of Woburn",
+    "years": "c. 1611–1672",
+    "birth": "c. 1611 · England",
+    "death": "June 7, 1672 · Woburn, Middlesex Co., Mass.",
+    "places": "England -> Concord & Charlestown Village -> Woburn ('Birchen Meadows'), Middlesex Co., Mass. (1644–72)",
+    "role": "Pioneer Planter & Garrison Proprietor of Woburn",
+    "branch": "mayflower",
+    "spouseIds": [
+      "judith-phippen-simonds"
+    ],
+    "spouseNames": [
+      "1st: Sarah — (d. April 3, 1641, Concord, Mass.)",
+      "2nd: Judith (Phippen) Hayward (m. Jan. 18, 1643/4, Woburn, Mass.)"
+    ],
+    "confidenceScore": 93,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Woburn Vital Records (m. Jan. 18, 1643/4; b. of dau. Huldah Nov. 20, 1660; d. June 7, 1672); Middlesex Co. Probate (1672 Inventory & Settlement of William Simonds); Samuel Sewall, The History of Woburn, Middlesex County, Mass. (1868), pp. 638–39.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Settled first at Concord (burying first wife Sarah there April 3, 1641), married young widow Judith (Phippen) Hayward at Woburn on Jan. 18, 1643/4, built his timbered garrison homestead near Birchen Meadows (still standing into the 19th century), and raised twelve children including Huldah (Simonds) Blodgett (b. Nov. 20, 1660).",
+        "citation": "Edward F. Johnson, Woburn Records of Births, Deaths, and Marriages, 1640–1873; Sewall, History of Woburn (1868), pp. 638–39."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Died at Woburn on June 7, 1672, his Middlesex County estate inventory confirming widow Judith and youngest surviving daughters including eleven-year-old Huldah.",
+        "citation": "Middlesex County Probate Files #20,499 (1672)."
+      }
+    ],
+    "bio": "Early Middlesex County pioneer who married Planter survivor Judith (Phippen) Hayward at newly incorporated Woburn on January 18, 1643/4 and erected a stout timber homestead overlooking Birchen Meadows that served as a neighborhood garrison house. Father of twelve Woburn children, including Huldah (Simonds) Blodgett.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "judith-phippen-simonds",
+    "name": "Judith (Phippen) Hayward Simonds",
+    "gen": 13,
+    "genTitle": "Generation 13 · 10th-Great-Grandmother · 1635 Ship Planter Colonist",
+    "years": "c. 1619–1690",
+    "birth": "c. 1619 · Wedmore, Somerset, England",
+    "death": "Jan. 3, 1689/90 · Woburn, Middlesex Co., Mass. (Aged ~71)",
+    "places": "Wedmore, Somerset -> London (April 1635 Planter) -> Charlestown & Woburn, Middlesex Co., Mass.",
+    "role": "1635 Ship Planter Passenger & Woburn Pioneer Matriarch",
+    "branch": "mayflower",
+    "fatherId": "william-phippen-wedmore",
+    "spouseIds": [
+      "william-simonds-woburn"
+    ],
+    "spouseNames": [
+      "1st: James Hayward (sailed together on 1635 Planter; d. Nov. 20, 1642, Woburn)",
+      "2nd: William Simonds (m. Jan. 18, 1643/4, Woburn)"
+    ],
+    "confidenceScore": 93,
+    "evidenceGrade": "Provisional",
+    "primarySource": "London Port Book Roll of the Planter (March 22, 1634/5: 'Judith Phippen 16'); Woburn Vital Records (m. Jan. 18, 1643/4; d. Jan. 3, 1689/90); Robert Charles Anderson, The Great Migration: Immigrants to New England, 1634–1635, Vol. V (M–P) (2007), pp. 453–55.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Enrolled at London on March 22, 1634/5 aged 16 aboard the ship Planter ('Judith Phippen 16', directly beside fellow servant 'James Haiward 22' in the party of Nicholas Davies); fulfilled her indenture, married fellow passenger James Hayward (d. Nov. 1642), and married second William Simonds at Woburn on Jan. 18, 1643/4.",
+        "citation": "Hotten, Original Lists of Persons of Quality, p. 45; Robert Charles Anderson, Great Migration 1634–1635, Vol. V (2007), pp. 453–55."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Daughter of Wedmore, Somerset baker William Phippen and Judith —; lived fifty-five years in Massachusetts until her death at Woburn on Jan. 3, 1689/90.",
+        "citation": "Wedmore Parish Registers, Somerset; Anderson, Great Migration Vol. V (2007), pp. 453–55."
+      }
+    ],
+    "bio": "Boarded the ship Planter at London in March 1635 as a courageous sixteen-year-old Somerset baker’s daughter from Wedmore — listed on the customs roll right beside twenty-two-year-old fellow passenger James Hayward, whom she married after completing her service. Widowed at twenty-three in Woburn, she married William Simonds in January 1643/4 and bore twelve more children.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "william-phippen-wedmore",
+    "name": "William Phippen (Phipping) of Wedmore",
+    "gen": 14,
+    "genTitle": "Generation 14 · 11th-Great-Grandfather",
+    "years": "c. 1590–1647",
+    "birth": "c. 1590 · Wedmore, Somerset, England",
+    "death": "Buried Oct. 6, 1647 · St. Mary’s Church, Wedmore, Somerset, England",
+    "places": "Wedmore (Somerset Levels near Wells & Cheddar), Somerset, England",
+    "role": "Jacobean Somerset Village Baker",
+    "branch": "mayflower",
+    "spouseNames": [
+      "Judith — (bur. Dec. 1637, St. Mary’s, Wedmore, Somerset)"
+    ],
+    "confidenceScore": 88,
+    "evidenceGrade": "Provisional",
+    "primarySource": "St. Mary's Parish Register, Wedmore, Somerset (bur. of wife Judith Dec. 1637; bur. of William Phipping Oct. 6, 1647); Anderson, Great Migration 1634–1635, Vol. V (2007), pp. 453–55.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Documented baker of Wedmore on the Somerset Levels (between Cheddar Gorge and Glastonbury), husband of Judith (bur. Dec. 1637) and father of 1635 Planter immigrant Judith (Phippen) Hayward Simonds; buried at St. Mary's, Wedmore in Oct. 1647.",
+        "citation": "Wedmore Parish Registers (1561–1812), ed. S.H.A. Hervey (1890); Anderson, Great Migration Vol. V (2007), pp. 453–55."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Distinct from the Melcombe Regis / Weymouth Dorset Fitzpen (Phippen) family of Boston colonist David Phippen.",
+        "citation": "Anderson, Great Migration 1634–1635, Vol. V (2007), pp. 453–55."
+      }
+    ],
+    "bio": "Village baker of ancient Saxon Wedmore on the Isle of Wedmore across the Somerset Levels between Cheddar Gorge and Glastonbury Tor. With his wife Judith he raised daughter Judith Phippen, who sailed from London for Massachusetts Bay at age sixteen in spring 1635.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "daniel-wing-sandwich",
+    "name": "Daniel Wing of Sandwich",
+    "gen": 13,
+    "genTitle": "Generation 13 · 10th-Great-Grandfather · 1632 William and Francis Passenger · Sandwich Quaker Leader",
+    "years": "c. 1617–1698",
+    "birth": "c. 1617 · Vlissingen (Flushing), Zeeland, Netherlands (or England)",
+    "death": "March 10, 1697/8 · Sandwich, Barnstable Co., Mass.",
+    "places": "Vlissingen & The Hague, Holland -> London -> Lynn (1632 William and Francis) -> Sandwich, Cape Cod (1637–98)",
+    "role": "1637 Founding Settler of Sandwich & Charter Member of America’s Oldest Quaker Meeting (1657)",
+    "branch": "mayflower",
+    "fatherId": "rev-john-wing",
+    "motherId": "deborah-bachiler-wing",
+    "spouseIds": [
+      "hannah-swift-wing"
+    ],
+    "spouseNames": [
+      "1st: Hannah Swift (m. Nov. 5, 1641, Sandwich; d. Jan. 1, 1664/5)",
+      "2nd: Anna Ewer (m. June 2, 1666, Sandwich)"
+    ],
+    "confidenceScore": 94,
+    "evidenceGrade": "Provisional",
+    "primarySource": "PCC Will of Rev. John Wing (1630); Sandwich Town & Quaker Monthly Meeting Records (m. Nov. 5, 1641; b. of dau. Hannah July 28, 1642; will May 3, 1695, d. March 10, 1697/8); Conway P. Wing, A Historical and Genealogical Register of John Wing of Sandwich (1888), pp. 47–57.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Second son of Oxford Puritan preacher Rev. John Wing and Deborah Bachiler; crossed to Boston on June 5, 1632 aboard the William and Francis with his widowed mother, brothers, and grandfather Rev. Stephen Bachiler, co-founded Sandwich on Cape Cod in 1637, and married Hannah Swift on Nov. 5, 1641 (recording daughter Hannah on July 28, 1642).",
+        "citation": "Sandwich Vital Records (MD 14:166–70); Anderson, Great Migration Begins 1:61–69; Wing (1888), pp. 47–57."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Joined the Society of Friends in 1657 at Christopher Holder's preaching — helping found the Sandwich Monthly Meeting (oldest continuous Quaker meeting in North America) — and endured repeated Plymouth Colony court fines, distraint of cattle, and disenfranchisement in 1658–60 rather than violate liberty of conscience.",
+        "citation": "Plymouth Colony Court Orders 3:130–98; Sandwich Monthly Meeting Records; Rufus M. Jones, The Quakers in the American Colonies (1911), pp. 66–71."
+      }
+    ],
+    "bio": "Born while his Oxford-educated father Rev. John Wing ministered to English exiles in the Dutch Republic, Daniel Wing crossed the Atlantic at fifteen in June 1632 aboard the William and Francis and helped settle Sandwich on Cape Cod in 1637. Converting to Quakerism in 1657, he co-founded North America’s oldest continuous Friends Meeting — enduring heavy Plymouth court fines and cattle seizures for religious liberty.",
+    "badges": [
+      "PLYMOUTH COLONY"
+    ],
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "hannah-swift-wing",
+    "name": "Hannah (Swift) Wing",
+    "gen": 13,
+    "genTitle": "Generation 13 · 10th-Great-Grandmother",
+    "years": "c. 1620–1665",
+    "birth": "c. 1620 · Bermondsey, Surrey (Southwark, London), England",
+    "death": "Jan. 1, 1664/5 · Sandwich, Cape Cod, Plymouth Colony",
+    "places": "Bermondsey, Surrey -> Watertown (1634) -> Sandwich, Cape Cod, Plymouth Colony (1637–65)",
+    "role": "Early Sandwich Quaker Matriarch",
+    "branch": "mayflower",
+    "fatherId": "william-swift-sandwich",
+    "spouseIds": [
+      "daniel-wing-sandwich"
+    ],
+    "spouseNames": [
+      "Daniel Wing (m. Nov. 5, 1641, Sandwich, Plymouth Colony)"
+    ],
+    "confidenceScore": 93,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Sandwich Vital & Friends Records (m. Nov. 5, 1641; b. of eldest child Hannah July 28, 1642; d. '1st of 11th mo. 1664' [Jan. 1, 1664/5]); Plymouth Colony Court Orders 2:53 (March 7, 1642/3 bond of son-in-law Daniel Wing on William Swift's estate); Anderson, Great Migration 1634–1635, Vol. VI (R–S) (2009), pp. 624–28.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Daughter of London leather-seller and Sandwich pioneer William Swift; married Daniel Wing at Sandwich on Nov. 5, 1641 — confirmed four months later on March 7, 1642/3 when Daniel Wing stood surety in Plymouth Court for stepmother Joan Swift's administration of William Swift's estate (and again in Joan Swift's Oct. 12, 1662 will bequeathing to Hannah Wing's children).",
+        "citation": "Plymouth Colony Court Orders 2:53; Plymouth Colony Wills 2:2:105; Anderson, Great Migration 1634–1635, Vol. VI (2009), pp. 624–28."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Bore nine children at Sandwich beginning with Hannah (Wing) Lumbert on July 28, 1642 and stood beside her husband in the persecuted Sandwich Quaker meeting until her death on Jan. 1, 1664/5.",
+        "citation": "Sandwich Monthly Meeting Records; Wing (1888), pp. 50–56."
+      }
+    ],
+    "bio": "Brought from Southwark/Bermondsey across the Atlantic to Watertown in 1634 and onto Cape Cod at Sandwich in 1637 by her leather-seller father William Swift. Married Daniel Wing on November 5, 1641, bore nine children beginning with daughter Hannah (Wing) Lumbert, and shared the early trials of the Sandwich Friends Meeting until New Year’s Day 1664/5.",
+    "badges": [
+      "PLYMOUTH COLONY"
+    ],
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "william-swift-sandwich",
+    "name": "William Swift of Bermondsey & Sandwich",
+    "gen": 14,
+    "genTitle": "Generation 14 · 11th-Great-Grandfather · 1637 Pioneer of Sandwich, Cape Cod",
+    "years": "c. 1592–1643",
+    "birth": "c. 1592 · Bocking, Essex / Bermondsey, Surrey, England",
+    "death": "bef. Jan. 29, 1642/3 · Sandwich, Cape Cod, Plymouth Colony",
+    "places": "Bocking, Essex & St. Mary Magdalene, Bermondsey (Southwark) -> Watertown (1634) -> Sandwich, Cape Cod (1637–43)",
+    "role": "London Leatherseller & Founding Planter of Sandwich",
+    "branch": "mayflower",
+    "spouseNames": [
+      "1st: Sara — (bur. Aug. 24, 1626, St. Mary Magdalene, Bermondsey; mother of Hannah Swift)",
+      "2nd: Joan (—) Dimbleby (m. Oct. 3, 1626, Bermondsey; d. Nov. 26, 1663, Sandwich)"
+    ],
+    "confidenceScore": 92,
+    "evidenceGrade": "Provisional",
+    "primarySource": "St. Mary Magdalene Parish Register, Bermondsey, Surrey (1620s entries); Watertown Land Grants & Middlesex Deeds (1634–37); Plymouth Colony Wills 1:50 (Inventory Jan. 29, 1642/3); Robert Charles Anderson, The Great Migration 1634–1635, Vol. VI (R–S) (2009), pp. 624–28.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Citizen and Leatherseller of London residing in St. Mary Magdalene, Bermondsey, Surrey (burying first wife Sara there Aug. 24, 1626 and marrying widow Joan Dimbleby Oct. 3, 1626); emigrated to Watertown, Mass. by 1634, mortgaged his Watertown house in 1637 to join the first ten families settling Sandwich on Cape Cod, and died there shortly before his Jan. 29, 1642/3 inventory.",
+        "citation": "Bermondsey Parish Registers; Robert Charles Anderson, Great Migration 1634–1635, Vol. VI (2009), pp. 624–28; TAG 35 (1959): 40–43."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Son-in-law Daniel Wing cosigned the March 7, 1642/3 Plymouth Court administration bond for widow Joan Swift.",
+        "citation": "Plymouth Colony Court Orders 2:53; Great Migration Vol. VI, pp. 625–26."
+      }
+    ],
+    "bio": "London leatherseller of St. Mary Magdalene, Bermondsey (across the Thames from the Tower of London) who emigrated to Watertown in 1634 and joined the founding migration onto Cape Cod to settle Sandwich in 1637. When he died in January 1642/3, his new twenty-five-year-old son-in-law Daniel Wing posted bond before the Plymouth Court to settle his Watertown and Sandwich estates.",
+    "badges": [
+      "PLYMOUTH COLONY"
+    ],
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "rev-john-wing",
+    "name": "Rev. John Wing of Oxford, Vlissingen & The Hague",
+    "gen": 14,
+    "genTitle": "Generation 14 · 11th-Great-Grandfather · Oxford Puritan Author & Dutch Merchant-Adventurers Pastor",
+    "years": "1585–1630",
+    "birth": "Bapt. Jan. 12, 1584/5 · St. Mary’s Church, Banbury, Oxfordshire, England",
+    "death": "Summer 1630 (Will Proved Aug. 4, 1630) · St. Mary Aldermary, London, England",
+    "places": "Banbury & Queen’s College / St. Alban Hall, Oxford -> Sandwich, Kent -> Hamburg -> Vlissingen (Flushing) & The Hague, Holland -> London",
+    "role": "Oxford B.A. (1604) · First Chaplain of the English Royal & Merchant Congregation at The Hague",
+    "branch": "mayflower",
+    "fatherId": "matthew-wing-banbury",
+    "spouseIds": [
+      "deborah-bachiler-wing"
+    ],
+    "spouseNames": [
+      "Deborah Bachiler (m. c. 1609/10, Hampshire / Oxfordshire)"
+    ],
+    "confidenceScore": 92,
+    "evidenceGrade": "Provisional",
+    "primarySource": "St. Mary's Parish Register, Banbury, Oxfordshire (bapt. Jan. 12, 1584/5); Oxford University Register (Queen's College 1599, St. Alban Hall B.A. Feb. 12, 1603/4); PCC Will of John Wing, Clerk (dated Nov. 2, 1629, proved Aug. 4, 1630, PCC 70 Scroope); Wing (1888), pp. 21–40.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Baptized Jan. 12, 1584/5 at Banbury, Oxfordshire, son of tailor Matthew Wing; graduated B.A. from St. Alban Hall, Oxford on Feb. 12, 1603/4, published famous Puritan treatises ('The Crowne Conjugall', Middleburg 1620; 'Jacobs Staffe', Flushing 1621), and pastored the English Merchant Adventurers in Hamburg, Vlissingen (Flushing), and The Hague (under States-General stipend before Queen Elizabeth of Bohemia).",
+        "citation": "Foster, Alumni Oxonienses 1500–1714, 4:1659; Short-Title Catalogue #25844–48; Wing (1888), pp. 21–40."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Returned to St. Mary Aldermary, London late in 1629 preparing to join his father-in-law Rev. Stephen Bachiler's New England Company, but died there in summer 1630; his Nov. 2, 1629 PCC will (proved Aug. 4, 1630 by widow Deborah) provided for his wife and children.",
+        "citation": "The National Archives (Kew), PROB 11/158 (PCC 70 Scroope); Waters, Genealogical Gleanings in England (1901), 2:1022."
+      }
+    ],
+    "bio": "Baptized at Banbury, Oxfordshire in January 1584/5 and educated at Queen’s College and St. Alban Hall, Oxford (B.A. 1604). Celebrated Puritan preacher and published author ('The Crowne Conjugall', 1620), he ministered for a decade to exiled English congregations at Hamburg, Flushing (Vlissingen), and the royal court of The Hague before dying in London in summer 1630 on the eve of sailing for New England.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "deborah-bachiler-wing",
+    "name": "Deborah (Bachiler) Wing",
+    "gen": 14,
+    "genTitle": "Generation 14 · 11th-Great-Grandmother · 1632 Ship William and Francis Matriarch",
+    "years": "c. 1592–1692",
+    "birth": "c. 1592 · Wherwell, Hampshire, England",
+    "death": "Jan. 31, 1691/2 · Sandwich / Yarmouth, Barnstable Co., Mass. (Aged ~99)",
+    "places": "Wherwell, Hampshire -> Vlissingen & The Hague, Holland -> London -> Lynn (1632 William and Francis) -> Sandwich & Yarmouth, Cape Cod",
+    "role": "Transatlantic Widow Matriarch of the American Wing Family",
+    "branch": "mayflower",
+    "fatherId": "rev-stephen-bachiler",
+    "spouseIds": [
+      "rev-john-wing"
+    ],
+    "spouseNames": [
+      "Rev. John Wing (m. c. 1609/10; d. 1630, London)"
+    ],
+    "confidenceScore": 90,
+    "evidenceGrade": "Provisional",
+    "primarySource": "London Port Licence (June 22, 1624: 'Deborah Wing, 32, wife of Mr. John Wing, preacher resident in Flushing, with her two children Stephen 3 and Debora 13'); PCC 70 Scroope (Aug. 4, 1630 probate); Anderson, Great Migration Begins 1:61–69.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born c. 1592 at Wherwell, Hampshire, daughter of Vicar Stephen Bachiler and first wife Anne Bate (verified by her June 22, 1624 London travel pass giving age 32 alongside her father's June 23, 1631 pass to visit his sons and daughters in Flushing); proved husband Rev. John Wing's London PCC will on Aug. 4, 1630.",
+        "citation": "Public Record Office Licenses to Pass Beyond the Seas (1624 & 1631); Waters, Genealogical Gleanings 2:1022; Anderson, Great Migration Begins 1:65–66."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Sailed from London on March 9, 1631/2 aboard the William and Francis (landing at Boston June 5, 1632) with her father Rev. Stephen Bachiler and her four sons John, Daniel, Stephen, and Matthew Wing, settling at Lynn and in 1637 founding the Wing homestead on Cape Cod.",
+        "citation": "Winthrop's Journal (June 5, 1632); Great Migration Begins 1:61–69; Wing (1888), pp. 38–46."
+      }
+    ],
+    "bio": "Born in the Hampshire vicarage of Wherwell around 1592 to fiery Oxford nonconformist Rev. Stephen Bachiler. Accompanied her husband Rev. John Wing across Germany and the Netherlands — inspiring his 1620 marriage treatise 'The Crowne Conjugall' — and when widowed in London in 1630, boldly sailed across the Atlantic in 1632 with her four sons and seventy-one-year-old father to plant the Wing family on Cape Cod.",
+    "badges": [
+      "PLYMOUTH COLONY"
+    ],
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "matthew-wing-banbury",
+    "name": "Matthew Wing of Banbury",
+    "gen": 15,
+    "genTitle": "Generation 15 · 12th-Great-Grandfather",
+    "years": "c. 1548–1614",
+    "birth": "c. 1548 · Banbury, Oxfordshire, England",
+    "death": "Buried Oct. 19, 1614 · St. Mary’s Church, Banbury, Oxfordshire, England",
+    "places": "Banbury, Oxfordshire, England",
+    "role": "Elizabethan Puritan Merchant-Tailor of Banbury",
+    "branch": "mayflower",
+    "spouseNames": [
+      "Mary — (bur. July 24, 1613, St. Mary’s, Banbury, Oxfordshire)"
+    ],
+    "confidenceScore": 91,
+    "evidenceGrade": "Provisional",
+    "primarySource": "St. Mary's Parish Register, Banbury, Oxfordshire (bapt. of son John Jan. 12, 1584/5; bur. of wife Mary July 24, 1613; bur. of Matthew Oct. 19, 1614); PCC Will of Matthew Wing of Banbury, Tailor (dated Aug. 9, 1614, proved Nov. 15, 1614, PCC 111 Lawe).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Merchant-tailor of famously Puritan Banbury, Oxfordshire; buried wife Mary at St. Mary's, Banbury on July 24, 1613 and was buried beside her in the churchyard on Oct. 19, 1614.",
+        "citation": "Banbury Historical Society Parish Register Transcripts; Waters, Genealogical Gleanings in England (1901), 2:1021–22."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Executed his Prerogative Court of Canterbury will on Aug. 9, 1614 (proved Nov. 15, 1614, PCC 111 Lawe), explicitly bequeathing to his second son John Wing (Rev. John Wing) and John's eldest son.",
+        "citation": "The National Archives (Kew), PROB 11/124 (PCC 111 Lawe); Waters, Gleanings 2:1021–22."
+      }
+    ],
+    "bio": "Prosperous Elizabethan merchant-tailor in Banbury, Oxfordshire — already renowned across Shakespeare’s England as a stronghold of ardent Puritan learning — who sent his second son John Wing down the road to Queen’s College, Oxford in 1599. His August 9, 1614 London PCC will explicitly names Rev. John Wing and his young grandchildren.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "rev-stephen-bachiler",
+    "name": "Rev. Stephen Bachiler of Oxford, Wherwell & Hampton",
+    "gen": 15,
+    "genTitle": "Generation 15 · 12th-Great-Grandfather · 1586 Oxford Scholar & Founder of Hampton, N.H.",
+    "years": "c. 1561–1656",
+    "birth": "c. 1561 · Hampshire / Wiltshire, England",
+    "death": "Buried Oct. 31, 1656 · All Hallows Staining, London (Residence at Hackney, Aged ~95)",
+    "places": "St. John’s College, Oxford (B.A. 1586) -> Wherwell & Newton Stacey, Hampshire -> Lynn, Ipswich, Yarmouth (Cape Cod) & Hampton, N.H. (1632–53) -> Hackney, London",
+    "role": "Vicar of Wherwell (1587–1605) · 1632 William and Francis Patriarch · Founder of Hampton, N.H. (1638)",
+    "branch": "mayflower",
+    "spouseNames": [
+      "1st: Anne Bate (m. c. 1587, Hampshire; mother of Deborah Bachiler)",
+      "2nd: Christian (—) Weare (m. March 2, 1623/4, Abbots Ann)",
+      "3rd: Helena Mason (m. March 26, 1627, Abbots Ann; d. 1647, Hampton, N.H.)",
+      "4th: Mary (—) Beedle"
+    ],
+    "confidenceScore": 90,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Oxford University Matriculation Register (St. John's College Nov. 17, 1581, B.A. Feb. 3, 1585/6); Bishop of Winchester Institution Book (Vicar of Wherwell July 17, 1587 – deprived Aug. 9, 1605); All Hallows Staining Burial Register (Oct. 31, 1656); Robert Charles Anderson, The Great Migration Begins (1995), 1:61–69.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Matriculated at St. John's College, Oxford on Nov. 17, 1581 (B.A. Feb. 3, 1585/6), presented by Lord De La Warr as Vicar of Holy Cross and St. Peter, Wherwell, Hampshire in July 1587, and deprived for Puritan nonconformity under King James I in Aug. 1605.",
+        "citation": "Anderson, The Great Migration Begins (1995), 1:61–69; V.C. Sanborn, Stephen Bachiler, An Unforgiven Puritan (1917)."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Sailed to Boston at age seventy-one in June 1632 aboard the William and Francis with widowed daughter Deborah Wing and her four sons, walked 100 miles on foot in midwinter 1637/8 at age seventy-six to attempt a settlement at Yarmouth on Cape Cod, founded Winnacunnet (named Hampton at his request) in New Hampshire in Oct. 1638, and returned to England past ninety, being buried at All Hallows Staining, London on Oct. 31, 1656 (not 1660 as older legends stated).",
+        "citation": "Anderson, The Great Migration Begins (1995), 1:61–69; TAG 73 (1998): 190 (1656 All Hallows Staining burial discovery)."
+      }
+    ],
+    "bio": "One of the most extraordinary and indomitable figures of Puritan England and early New England: matriculated at St. John’s College, Oxford in 1581 (B.A. 1586), preached eighteen years as Vicar of Wherwell in Hampshire until ejected by King James I’s bishops in 1605, crossed the Atlantic at seventy-one in 1632 with widowed daughter Deborah Wing, hiked to Cape Cod in midwinter at seventy-six, founded Hampton, New Hampshire at seventy-seven, and sailed back to Oliver Cromwell’s London in his nineties, living to ninety-five (1656) — ancestor as well of poet John Greenleaf Whittier and statesman Daniel Webster.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "james-jimmie-kimbrell",
+    "name": "James \"Jimmie\" Kimbrell",
+    "gen": 7,
+    "genTitle": "Generation 7 · 4th-Great-Grandfather · Clark & Powell County Pioneer",
+    "years": "1805–1880",
+    "birth": "Dec. 24, 1805 · Clark Co., Ky.",
+    "death": "Aug. 26, 1880 · Clark Co., Ky.",
+    "places": "Clark, Estill & Powell Cos., Ky.",
+    "role": "Red River Valley & Clark County Kentucky Farmer",
+    "branch": "kimbrell",
+    "fatherId": "jackson-kimbrell-clark",
+    "motherId": "elizabeth-molly-loyd-kimbrell",
+    "spouseIds": [
+      "sarah-brown-kimbrell"
+    ],
+    "spouseNames": [
+      "Sarah Brown (m. Oct. 25, 1826, Clark Co., Ky.)"
+    ],
+    "confidenceScore": 81,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Clark Co., Ky. Marriage Register (Oct. 25, 1826); 1850 U.S. Federal Census, Clark Co., Ky. & 1860–1880 Clark/Powell Co., Ky. Censuses.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born Dec. 24, 1805 in Clark County, Kentucky, married Sarah Brown on Oct. 25, 1826 in Clark County, and headed the Clark–Powell–Estill corridor household enumerating son John B. Kimbrell (born c. 1828 in Clark County); held at Provisional (81%) pending NARA Civil War pension file cross-confirmation of John B. Kimbrell’s postwar marriage to Tempa.",
+        "citation": "Clark Co., Ky. Marriage Bonds (Oct. 25, 1826); 1850 U.S. Federal Census, Clark Co., Ky."
+      }
+    ],
+    "bio": "Early nineteenth-century Kentucky farmer born along the Clark–Estill ridge line on Christmas Eve 1805. Married Sarah Brown in Clark County on Oct. 25, 1826, and raised a large Bluegrass-foothills household spanning the territory that became Powell County in 1852.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "sarah-brown-kimbrell",
+    "name": "Sarah (Brown) Kimbrell",
+    "gen": 7,
+    "genTitle": "Generation 7 · 4th-Great-Grandmother",
+    "years": "c. 1809–1876",
+    "birth": "c. 1809 · Clark Co., Ky.",
+    "death": "1876 · Clark / Powell Co., Ky.",
+    "places": "Clark, Estill & Powell Cos., Ky.",
+    "branch": "kimbrell",
+    "spouseIds": [
+      "james-jimmie-kimbrell"
+    ],
+    "spouseNames": [
+      "James \"Jimmie\" Kimbrell (m. Oct. 25, 1826, Clark Co., Ky.)"
+    ],
+    "confidenceScore": 81,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Clark Co., Ky. Marriage Register (Oct. 25, 1826); 1850–1870 U.S. Federal Censuses, Clark & Powell Cos., Ky.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Married James 'Jimmie' Kimbrell in Clark County, Kentucky, on Oct. 25, 1826, and appears as mother of the Clark/Powell County Kimbrell household including eldest son John B. Kimbrell (b. c. 1828).",
+        "citation": "Clark Co., Ky. Marriage Register (Oct. 25, 1826); 1850 U.S. Census, Clark Co., Ky."
+      }
+    ],
+    "bio": "Clark County, Kentucky matriarch who married James 'Jimmie' Kimbrell in October 1826 and raised their family along the Red River iron-furnace foothills of Clark, Estill, and Powell Counties through the Civil War era.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "jackson-kimbrell-clark",
+    "name": "Jackson Kimbrell",
+    "gen": 8,
+    "genTitle": "Generation 8 · 5th-Great-Grandfather · Early Kentucky Kimbrell Settler",
+    "years": "c. 1773–aft. 1830",
+    "birth": "c. 1773 · Virginia / North Carolina",
+    "death": "aft. 1830 · Clark / Estill Co., Ky.",
+    "places": "Virginia / North Carolina -> Clark & Estill Cos., Ky.",
+    "role": "Trans-Appalachian Kentucky Frontier Farmer",
+    "branch": "kimbrell",
+    "spouseIds": [
+      "elizabeth-molly-loyd-kimbrell"
+    ],
+    "spouseNames": [
+      "Elizabeth \"Molly\" Loyd"
+    ],
+    "confidenceScore": 78,
+    "evidenceGrade": "Provisional",
+    "primarySource": "1810–1830 U.S. Federal Censuses & Tax Lists, Clark & Estill Cos., Ky.; Clark/Powell Co. Kimbrell Family Reconstructions.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Documented in early Clark and Estill County, Kentucky tax and census rolls alongside wife Elizabeth 'Molly' Loyd as the pioneer patriarch of the Clark–Powell Kimbrell cluster and father of James 'Jimmie' Kimbrell (1805–1880).",
+        "citation": "Clark & Estill Co., Ky. Tax Books & 1810–1830 Federal Censuses."
+      }
+    ],
+    "bio": "Born on the eve of the American Revolution, he crossed into central Kentucky during its early statehood decades, farming along the Clark and Estill County boundary with wife Elizabeth 'Molly' Loyd and establishing the Red River valley Kimbrell clan.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "elizabeth-molly-loyd-kimbrell",
+    "name": "Elizabeth \"Molly\" (Loyd) Kimbrell",
+    "gen": 8,
+    "genTitle": "Generation 8 · 5th-Great-Grandmother",
+    "years": "c. 1776–aft. 1830",
+    "birth": "c. 1776 · Virginia / North Carolina",
+    "death": "aft. 1830 · Clark / Estill Co., Ky.",
+    "places": "Virginia -> Clark & Estill Cos., Ky.",
+    "branch": "kimbrell",
+    "spouseIds": [
+      "jackson-kimbrell-clark"
+    ],
+    "spouseNames": [
+      "Jackson Kimbrell"
+    ],
+    "confidenceScore": 78,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Clark & Estill Co., Ky. Pioneer Family & Census Reconstructions (1810–1830).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Recorded in central Kentucky Kimbrell family reconstructions as wife of pioneer Jackson Kimbrell and mother of James 'Jimmie' Kimbrell (b. Dec. 24, 1805, Clark Co., Ky.).",
+        "citation": "Clark & Estill Co., Ky. Census & Family Group Compilations."
+      }
+    ],
+    "bio": "Frontier Kentucky wife of Jackson Kimbrell and mother of Clark County farmer James 'Jimmie' Kimbrell during the early settlement of the Clark–Estill hill country.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "matthias-pitzer-berkeley",
+    "name": "Matthias Pitzer (Johannes Matthias Bitzer)",
+    "gen": 9,
+    "genTitle": "Generation 9 · 6th-Great-Grandfather · Württemberg Immigrant to Berkeley Co., Va.",
+    "years": "1731–1816",
+    "birth": "Feb. 24, 1731 · Tailfingen, Duchy of Württemberg, Germany",
+    "death": "June 10, 1816 · Martinsburg area, Berkeley Co., Va. (now W.Va.)",
+    "places": "Tailfingen, Württemberg -> Pennsylvania -> Berkeley Co., Va. (now W.Va.)",
+    "role": "German Immigrant Yeoman & Shenandoah Valley Landowner",
+    "branch": "kimbrell",
+    "spouseIds": [
+      "margaret-pitzer-berkeley"
+    ],
+    "spouseNames": [
+      "Margaret — (d. c. 1827, Berkeley Co., Va.)"
+    ],
+    "confidenceScore": 89,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Berkeley Co., Va. Will & Estate Records (June 1816, Martinsburg); Tailfingen Evangelische Parish Registers, Württemberg; Bishir / Pitzer Family Archive.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born Johannes Matthias Bitzer on Feb. 24, 1731 in Tailfingen, Württemberg, emigrated through Pennsylvania into Berkeley County, Virginia, and died June 10, 1816 leaving Berkeley County estate records naming his sons including John C. Pitzer (1777–1857).",
+        "citation": "Berkeley Co., Va. Will Books (1816); Bishir/Pitzer Family Genealogical Archive."
+      }
+    ],
+    "bio": "Born in the Swabian Jura town of Tailfingen in Württemberg in February 1731, he crossed the Atlantic as a German-speaking settler, tarried in colonial Pennsylvania, and established a multi-hundred-acre farmstead in Berkeley County, Virginia — where son John C. Pitzer was born in December 1777 before leading the Pitzer wagon train into free-soil Highland County, Ohio.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "margaret-pitzer-berkeley",
+    "name": "Margaret Pitzer",
+    "gen": 9,
+    "genTitle": "Generation 9 · 6th-Great-Grandmother",
+    "years": "c. 1748–c. 1827",
+    "birth": "c. 1748 · Colonial Pennsylvania / Virginia",
+    "death": "c. 1827 · Berkeley Co., Va. (now W.Va.)",
+    "places": "Pennsylvania / Berkeley Co., Va. (now W.Va.)",
+    "branch": "kimbrell",
+    "spouseIds": [
+      "matthias-pitzer-berkeley"
+    ],
+    "spouseNames": [
+      "Matthias Pitzer (1731–1816)"
+    ],
+    "confidenceScore": 87,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Berkeley Co., Va. Will & Probate Settlements of Matthias Pitzer (1816–1827); Bishir / Pitzer Family Archive.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Named as surviving wife Margaret in Matthias Pitzer’s 1816 Berkeley County, Virginia estate papers and mother of his Berkeley County children born 1775–1792 (including John C. Pitzer, b. Dec. 27, 1777); secondary conjectures assigning maiden name Schmidt/Van Metre remain unverified.",
+        "citation": "Berkeley Co., Va. Will & Estate Records (1816–1827); Bishir/Pitzer Archive."
+      }
+    ],
+    "bio": "Shenandoah Valley pioneer matriarch of Berkeley County, Virginia, who raised nine sons with German immigrant husband Matthias Pitzer during and after the American Revolution and survived him by roughly a decade until about 1827.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "john-coy-maryland",
+    "name": "John Coy Sr.",
+    "gen": 10,
+    "genTitle": "Generation 10 · 7th-Great-Grandfather · Colonial Maryland Settler",
+    "years": "c. 1725–bef. 1790",
+    "birth": "c. 1725 · Colonial Maryland",
+    "death": "bef. 1790 · Frederick / Montgomery Co., Md.",
+    "places": "Somerset & Frederick (now Montgomery) Cos., Md.",
+    "role": "Colonial Maryland Planter",
+    "branch": "kimbrell",
+    "spouseIds": [
+      "sarah-woodbury-coy"
+    ],
+    "spouseNames": [
+      "Sarah Woodbury"
+    ],
+    "confidenceScore": 78,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Colonial Frederick / Montgomery Co., Md. Tax & Militia Context; Coy Family & DAR Lineage Compilations for Pvt. William David Coy (Pension #S.31614).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Placed in Maryland Coy and DAR lineage reconstructions as the colonial Maryland father of Revolutionary militia soldier Pvt. William David Coy (born March 10, 1756 in Frederick, later Montgomery County, Maryland).",
+        "citation": "DAR Patriot Lineage Files (William Coy, #S.31614); Colonial Maryland Coy Genealogies."
+      }
+    ],
+    "bio": "Colonial Maryland farmer in the Potomac hinterland of Frederick County (carved into Montgomery County in 1776) and father of Revolutionary War soldier Pvt. William David Coy.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "sarah-woodbury-coy",
+    "name": "Sarah (Woodbury) Coy",
+    "gen": 10,
+    "genTitle": "Generation 10 · 7th-Great-Grandmother",
+    "years": "c. 1728–bef. 1790",
+    "birth": "c. 1728 · Colonial America",
+    "death": "bef. 1790 · Montgomery Co., Md.",
+    "places": "Colonial Maryland (Frederick / Montgomery Co., Md.)",
+    "branch": "kimbrell",
+    "spouseIds": [
+      "john-coy-maryland"
+    ],
+    "spouseNames": [
+      "John Coy Sr."
+    ],
+    "confidenceScore": 76,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Coy Family Genealogical Compilations & DAR Lineage Files (Pvt. William David Coy, 1756–1833).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Recorded in traditional Coy family and DAR genealogical files as Sarah Woodbury, wife of John Coy Sr. and mother of Pvt. William David Coy (b. March 10, 1756, Maryland); held at 76% pending discovery of an extant colonial Maryland parish marriage entry.",
+        "citation": "Coy Family Genealogical Compilations (Switzerland & Decatur Cos., Ind. / Maryland)."
+      }
+    ],
+    "bio": "Wife of colonial Maryland settler John Coy Sr. and mother of Revolutionary War militiaman Pvt. William David Coy.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "john-ratcliff-jr-nc",
+    "name": "John Ratcliff Jr.",
+    "gen": 10,
+    "genTitle": "Generation 10 · 7th-Great-Grandfather · Maryland-to-Carolina Quaker Pioneer",
+    "years": "1725–1803",
+    "birth": "Dec. 26, 1725 · Third Haven MM, Talbot Co., Md.",
+    "death": "March 12, 1803 · Love’s Creek / Cane Creek MM, Chatham Co., N.C.",
+    "places": "Talbot Co., Md. -> Falling Creek (Dobbs Co.) & Cane Creek MM, Chatham Co., N.C.",
+    "role": "Colonial North Carolina Quaker Planter",
+    "branch": "kimbrell",
+    "fatherId": "john-ratcliff-sr-talbot",
+    "motherId": "sarah-fellows-ratcliff",
+    "spouseIds": [
+      "ann-farmer-ratcliff"
+    ],
+    "spouseNames": [
+      "Ann Farmer (m. Aug. 7, 1748, North Carolina)"
+    ],
+    "confidenceScore": 91,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Third Haven Monthly Meeting Birth Register, Talbot Co., Md. (Dec. 26, 1725); Hinshaw, Encyclopedia of American Quaker Genealogy, Vol. I (Core Sound, Contentnea & Cane Creek MM, N.C.); Chatham Co., N.C. Estate Records (1803).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born Dec. 26, 1725 in Talbot County, Maryland (son of John Ratcliff Sr. & Sarah Fellows), migrated with his Quaker parents to North Carolina in the 1730s, married Ann Farmer on Aug. 7, 1748, and is documented in Hinshaw Vol. I (Cane Creek MM) as father of Edom Ratcliff Sr. (b. Oct. 24, 1761).",
+        "citation": "Third Haven MM Minutes (Maryland State Archives); Hinshaw, Vol. I (Cane Creek MM, N.C.)."
+      }
+    ],
+    "bio": "Born on Maryland’s Eastern Shore the day after Christmas 1725 into the Third Haven Quaker community, he moved south as a boy to the Neuse River settlements of colonial North Carolina, married Ann Farmer in August 1748, and farmed along Love’s Creek and Blood Run within Cane Creek Monthly Meeting in Chatham County until March 1803 — the year before his son Edom Ratcliff Sr. led the family to free-soil Ohio.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "ann-farmer-ratcliff",
+    "name": "Ann (Farmer) Ratcliff",
+    "gen": 10,
+    "genTitle": "Generation 10 · 7th-Great-Grandmother · Cane Creek Quaker Matriarch",
+    "years": "c. 1728–1822",
+    "birth": "c. 1728 · Colonial North Carolina",
+    "death": "Nov. 11, 1822 · Chatham / Stokes Co., N.C. (Aged ~94)",
+    "places": "Craven / Dobbs Co., N.C. -> Cane Creek MM, Chatham Co., N.C.",
+    "branch": "kimbrell",
+    "fatherId": "thomas-farmer-nc",
+    "spouseIds": [
+      "john-ratcliff-jr-nc"
+    ],
+    "spouseNames": [
+      "John Ratcliff Jr. (m. Aug. 7, 1748, North Carolina)"
+    ],
+    "confidenceScore": 90,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Hinshaw, Encyclopedia of American Quaker Genealogy, Vol. I (Contentnea & Cane Creek Monthly Meetings, N.C.).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Married John Ratcliff Jr. on Aug. 7, 1748 in colonial North Carolina and recorded across Contentnea and Cane Creek Monthly Meeting registers as mother of nine Quaker children including Edom Ratcliff Sr. (b. Oct. 24, 1761).",
+        "citation": "Hinshaw, Encyclopedia of American Quaker Genealogy, Vol. I (Cane Creek MM, Chatham Co., N.C.)."
+      }
+    ],
+    "bio": "North Carolina Quaker matriarch who wed John Ratcliff Jr. in August 1748, raised nine children in the Falling Creek and Cane Creek Friends communities, and lived past ninety into November 1822.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "thomas-farmer-nc",
+    "name": "Thomas Farmer",
+    "gen": 11,
+    "genTitle": "Generation 11 · 8th-Great-Grandfather · Neuse River Colonial Settler",
+    "years": "c. 1698–aft. 1755",
+    "birth": "c. 1698 · Colonial Virginia",
+    "death": "aft. 1755 · Johnston / Dobbs Co., N.C.",
+    "places": "Colonial Virginia -> Falling Creek / Neuse River, Craven & Johnston (Dobbs) Cos., N.C.",
+    "role": "Colonial Carolina Planter",
+    "branch": "kimbrell",
+    "confidenceScore": 78,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Colonial Craven & Johnston (Dobbs) Co., N.C. Land Grants & Falling Creek Quaker Community Reconstructions.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Early Virginia-to-Neuse River settler in the Lower Falling Creek Quaker neighborhood of Craven/Johnston (later Dobbs) County, North Carolina, identified in Ratcliff–Farmer genealogical studies as father of Ann (Farmer) Ratcliff (c. 1728–1822).",
+        "citation": "Colonial North Carolina Land Patents (Craven/Johnston Cos.); Ratcliff-Farmer Quaker Compilations."
+      }
+    ],
+    "bio": "Colonial Virginia migrant who patented land along the Neuse River and Falling Creek in eastern North Carolina, where his daughter Ann Farmer married Maryland Quaker newcomer John Ratcliff Jr. in 1748.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "john-ratcliff-sr-talbot",
+    "name": "John Ratcliff Sr.",
+    "gen": 11,
+    "genTitle": "Generation 11 · 8th-Great-Grandfather · Third Haven & Falling Creek Quaker",
+    "years": "1694–c. 1771",
+    "birth": "Sept. 15, 1694 · St. Michaels / Third Haven MM, Talbot Co., Md.",
+    "death": "c. 1771 · Dobbs (Lenoir) Co., N.C.",
+    "places": "Third Haven MM, Talbot Co., Md. -> Craven / Johnston / Dobbs Co., N.C. (c. 1736)",
+    "role": "Eastern Shore Maryland & North Carolina Quaker Founder",
+    "branch": "kimbrell",
+    "fatherId": "richard-ratcliff-talbot",
+    "motherId": "mary-caterne-ratcliff",
+    "spouseIds": [
+      "sarah-fellows-ratcliff"
+    ],
+    "spouseNames": [
+      "Sarah Fellows (m. Nov. 26, 1719, Third Haven MM, Talbot Co., Md.)"
+    ],
+    "confidenceScore": 91,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Third Haven Monthly Meeting Minutes & Birth/Marriage Registers, Talbot Co., Md. (b. Sept. 15, 1694; m. Nov. 26, 1719, Maryland State Archives); Colonial Craven/Dobbs Co., N.C. Deeds & Falling Creek MM Records.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Birth on Sept. 15, 1694 and double-wedding Quaker marriage to Sarah Fellows on Nov. 26, 1719 (at the Dividing Creek house of John Stevens) are preserved verbatim in Third Haven Monthly Meeting minutes, Talbot County, Maryland, prior to his c. 1736 removal to Falling Creek, North Carolina.",
+        "citation": "Third Haven Monthly Meeting Register, Talbot Co., Md. (1694, 1719); Hinshaw, Vol. I (Falling Creek / Contentnea MM)."
+      }
+    ],
+    "bio": "Born Sept. 15, 1694 on Maryland’s Chesapeake Eastern Shore and married 'in good order' to Sarah Fellows at Third Haven Monthly Meeting on Nov. 26, 1719 (the exact day his brother William married Sarah’s sister Mary Fellows). Around 1736 he led his Quaker household southward to help plant the Lower Falling Creek Friends meeting near Kinston in colonial North Carolina.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "sarah-fellows-ratcliff",
+    "name": "Sarah (Fellows) Ratcliff",
+    "gen": 11,
+    "genTitle": "Generation 11 · 8th-Great-Grandmother",
+    "years": "c. 1698–c. 1759",
+    "birth": "c. 1698 · Talbot Co., Md.",
+    "death": "c. 1759 · Johnston / Dobbs Co., N.C.",
+    "places": "Choptank River / Third Haven MM, Talbot Co., Md. -> Falling Creek, Dobbs Co., N.C.",
+    "branch": "kimbrell",
+    "fatherId": "robert-fellows-talbot",
+    "motherId": "sarah-littleboy-fellows",
+    "spouseIds": [
+      "john-ratcliff-sr-talbot"
+    ],
+    "spouseNames": [
+      "John Ratcliff Sr. (m. Nov. 26, 1719, Third Haven MM, Talbot Co., Md.)"
+    ],
+    "confidenceScore": 91,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Third Haven Monthly Meeting Marriage Minutes (Nov. 26, 1719, Talbot Co., Md.); Talbot Co., Md. Land Records (1720 conveyance of tract 'Goughton' from brothers Robert & John Fellows).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Proved as daughter of Robert Fellows and wife of John Ratcliff Sr. by both the Nov. 26, 1719 Third Haven Monthly Meeting marriage certificate and 1720 Talbot County, Maryland deeds in which brothers Robert and John Fellows conveyed part of their late father’s tract 'Goughton' to sister Sarah Ratcliff out of brotherly love.",
+        "citation": "Third Haven MM Minutes (Nov. 26, 1719); Talbot Co., Md. Land Deeds (1720)."
+      }
+    ],
+    "bio": "Daughter of Buckinghamshire-born Maryland joiner Robert Fellows; married John Ratcliff Sr. in a celebrated double Quaker wedding on Dividing Creek in Talbot County on Nov. 26, 1719, received Choptank River acreage from her brothers in 1720, and pioneered colonial North Carolina’s Falling Creek Quaker settlement in the 1730s.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "richard-ratcliff-talbot",
+    "name": "Richard Ratcliff II",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandfather · 1680s Lancashire Quaker Immigrant to Maryland",
+    "years": "1661–1721",
+    "birth": "1661 · Chapel Hill, Rossendale, Lancashire, England",
+    "death": "1721 · St. Michaels / Third Haven MM, Talbot Co., Md.",
+    "places": "Chapel Hill, Rossendale, Lancashire, England -> Third Haven MM, Talbot Co., Md.",
+    "role": "Lancashire Quaker Emigrant & Eastern Shore Planter",
+    "branch": "kimbrell",
+    "fatherId": "richard-ratcliff-rossendale",
+    "motherId": "alice-rawsthorne-ratcliff",
+    "spouseIds": [
+      "mary-caterne-ratcliff"
+    ],
+    "spouseNames": [
+      "Mary Caterne (m. May 13, 1691, Third Haven MM, Talbot Co., Md.)"
+    ],
+    "confidenceScore": 90,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Marsden Monthly Meeting Quaker Births, Lancashire (1661); Third Haven Monthly Meeting Minutes, Talbot Co., Md. (m. May 13, 1691); Talbot Co., Md. Probate Records (1721).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born 1661 at Chapel Hill in Rossendale, Lancashire (Marsden Monthly Meeting), emigrated to the Delaware/Chesapeake Quaker settlements in the 1680s, and after clearing a prior Pennsylvania engagement before Friends, married Mary Caterne on May 13, 1691 at Third Haven Monthly Meeting, Talbot County, Maryland.",
+        "citation": "Marsden MM Registers (Lancashire); Third Haven MM Minutes, Vol. I (May 13, 1691, Talbot Co., Md.)."
+      }
+    ],
+    "bio": "Born in 1661 during the Restoration persecution of Lancashire Friends at Chapel Hill in the Forest of Rossendale, he sailed to colonial America in the 1680s and settled at St. Michaels on Maryland’s Eastern Shore, marrying Mary Caterne on May 13, 1691 at historic Third Haven Friends Meeting House — today the oldest surviving frame house of worship in Maryland (built 1682–1684).",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "mary-caterne-ratcliff",
+    "name": "Mary (Caterne) Ratcliff",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandmother",
+    "years": "c. 1668–aft. 1732",
+    "birth": "c. 1668 · England / Colonial Maryland",
+    "death": "aft. 1732 · Talbot Co., Md.",
+    "places": "Third Haven MM, St. Michaels, Talbot Co., Md.",
+    "branch": "kimbrell",
+    "spouseIds": [
+      "richard-ratcliff-talbot"
+    ],
+    "spouseNames": [
+      "Richard Ratcliff II (m. May 13, 1691, Third Haven MM, Talbot Co., Md.)"
+    ],
+    "confidenceScore": 89,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Third Haven Monthly Meeting Marriage & Birth Registers, Talbot Co., Md. (May 13, 1691).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Recorded in Third Haven Monthly Meeting minutes on May 13, 1691 as Mary Caterne (daughter of Edward Caterne & Mary Fleetwood) at her Quaker marriage to Richard Ratcliff in Talbot County, Maryland, and mother of John Ratcliff Sr. (b. Sept. 15, 1694).",
+        "citation": "Third Haven Monthly Meeting Minutes & Registers, Talbot Co., Md. (Maryland State Archives)."
+      }
+    ],
+    "bio": "Early Chesapeake Quaker woman who married Lancashire emigrant Richard Ratcliff at Third Haven Meeting House in Talbot County, Maryland, on May 13, 1691.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "robert-fellows-talbot",
+    "name": "Robert Fellows",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandfather · Buckinghamshire Joiner to Talbot Co., Md.",
+    "years": "c. 1665–1719",
+    "birth": "c. 1665 · Buckinghamshire, England",
+    "death": "1719 · Talbot Co., Md.",
+    "places": "High Wycombe, Buckinghamshire, England -> Choptank River, Talbot Co., Md.",
+    "role": "Colonial Maryland Joiner, Carpenter & Landholder",
+    "branch": "kimbrell",
+    "spouseIds": [
+      "sarah-littleboy-fellows"
+    ],
+    "spouseNames": [
+      "Sarah Littleboy (m. Oct. 19, 1690, High Wycombe, Buckinghamshire, England)"
+    ],
+    "confidenceScore": 88,
+    "evidenceGrade": "Provisional",
+    "primarySource": "High Wycombe Parish / Quaker Marriage Register, Buckinghamshire (Oct. 19, 1690); Talbot Co., Md. Land & Estate Deeds (1696–1720, tracts 'Burshley', 'Thief Keep Out', and 'Goughton').",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "English joiner who married Sarah Littleboy at High Wycombe, Buckinghamshire, on Oct. 19, 1690, emigrated to Talbot County, Maryland, in the 1690s, and left Choptank River tracts ('Goughton', 'Burshley') partitioned to his children including Sarah (Fellows) Ratcliff after his death in early 1719.",
+        "citation": "Buckinghamshire Marriage Registers (1690); Talbot Co., Md. Deeds & Probate (1719–1720)."
+      }
+    ],
+    "bio": "Master carpenter and joiner who wed Sarah Littleboy in High Wycombe, Buckinghamshire, in October 1690 before sailing for the Chesapeake Bay and acquiring curiously named tracts ('Thief Keep Out', 'Burshley', 'Goughton') along the Choptank River in Talbot County, Maryland.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "sarah-littleboy-fellows",
+    "name": "Sarah (Littleboy) Fellows",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandmother",
+    "years": "1668–1719",
+    "birth": "1668 · Buckinghamshire, England",
+    "death": "1719 · Talbot Co., Md.",
+    "places": "High Wycombe, Buckinghamshire, England -> Talbot Co., Md.",
+    "branch": "kimbrell",
+    "spouseIds": [
+      "robert-fellows-talbot"
+    ],
+    "spouseNames": [
+      "Robert Fellows (m. Oct. 19, 1690, High Wycombe, Buckinghamshire)"
+    ],
+    "confidenceScore": 88,
+    "evidenceGrade": "Provisional",
+    "primarySource": "High Wycombe Marriage Register, Buckinghamshire, England (Oct. 19, 1690); Talbot Co., Md. Land & Probate Records (1719).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Married joiner Robert Fellows on Oct. 19, 1690 in High Wycombe, Buckinghamshire, England, and accompanied him to Talbot County, Maryland, where daughters Sarah and Mary Fellows married brothers John and William Ratcliff at Third Haven MM in November 1719.",
+        "citation": "High Wycombe Parish Registers (1690); Third Haven MM Minutes (Nov. 26, 1719)."
+      }
+    ],
+    "bio": "Buckinghamshire emigrant from High Wycombe who crossed the Atlantic to Maryland’s Eastern Shore in the 1690s with husband Robert Fellows and passed away in 1719 shortly before her daughters’ double Quaker wedding at Third Haven.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "richard-ratcliff-rossendale",
+    "name": "Richard Ratcliff Sr.",
+    "gen": 13,
+    "genTitle": "Generation 13 · 10th-Great-Grandfather · Chapel Hill Rossendale Quaker",
+    "years": "1614–1675",
+    "birth": "1614 · Whalley Parish / Rossendale, Lancashire, England",
+    "death": "1675 · Chapel Hill, Rossendale, Lancashire, England",
+    "places": "Whalley Parish & Chapel Hill, Rossendale, Lancashire, England",
+    "role": "17th-Century Lancashire Quaker Yeoman",
+    "branch": "kimbrell",
+    "spouseIds": [
+      "alice-rawsthorne-ratcliff"
+    ],
+    "spouseNames": [
+      "Alice Rawsthorne"
+    ],
+    "confidenceScore": 86,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Marsden Monthly Meeting Quaker Registers, Lancashire, England (Chapel Hill, Rossendale burials & births, 1650s–1675); Whalley Parish Registers, Lancashire.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Early seventeenth-century Lancashire yeoman of Chapel Hill in Rossendale who joined the first generation of George Fox’s Society of Friends within Marsden Monthly Meeting and fathered 1680s Maryland Quaker immigrant Richard Ratcliff II (1661–1721).",
+        "citation": "Marsden Monthly Meeting Registers, Lancashire (PRO RG 6); Rossendale Ratcliff Pedigrees."
+      }
+    ],
+    "bio": "Born during the reign of King James I in the Pennine uplands of Whalley Parish, Lancashire, he lived at Chapel Hill near Rawtenstall in the Forest of Rossendale and embraced the early Quaker movement under Marsden Monthly Meeting despite Cromwellian and Restoration fines.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "alice-rawsthorne-ratcliff",
+    "name": "Alice (Rawsthorne) Ratcliff",
+    "gen": 13,
+    "genTitle": "Generation 13 · 10th-Great-Grandmother",
+    "years": "c. 1618–1670",
+    "birth": "c. 1618 · Rossendale, Lancashire, England",
+    "death": "1670 · Chapel Hill, Rossendale, Lancashire, England",
+    "places": "Chapel Hill, Rossendale, Lancashire, England",
+    "branch": "kimbrell",
+    "spouseIds": [
+      "richard-ratcliff-rossendale"
+    ],
+    "spouseNames": [
+      "Richard Ratcliff Sr."
+    ],
+    "confidenceScore": 85,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Marsden Monthly Meeting Quaker Registers, Rossendale, Lancashire, England (d. 1670).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Recorded in Lancashire Quaker and Rossendale parish reconstructions as Alice Rawsthorne, wife of Richard Ratcliff Sr. of Chapel Hill (d. 1670) and mother of Maryland immigrant Richard Ratcliff II (b. 1661).",
+        "citation": "Marsden Monthly Meeting Quaker Registers, Lancashire."
+      }
+    ],
+    "bio": "Seventeenth-century Lancashire Quaker matriarch of Chapel Hill, Rossendale, whose younger son Richard Ratcliff II carried the family’s Friends faith across the Atlantic to Talbot County, Maryland.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "john-jacob-cashatt-nc",
+    "name": "John Jacob Cashatt",
+    "gen": 10,
+    "genTitle": "Generation 10 · 7th-Great-Grandfather · Chatham County North Carolina Planter",
+    "years": "c. 1744–bef. 1829",
+    "birth": "c. 1744 · Colonial Virginia / Orange Co., N.C.",
+    "death": "bef. June 1829 · Chatham Co., N.C. (Will dated Nov. 27, 1810)",
+    "places": "Colonial Virginia -> Cane Creek, Orange (now Chatham) Co., N.C.",
+    "role": "Chatham County Piedmont Landholder",
+    "branch": "kimbrell",
+    "fatherId": "jean-john-cashatt-sr",
+    "motherId": "mary-eleanor-broyles-cashatt",
+    "spouseIds": [
+      "margaret-wells-cashatt"
+    ],
+    "spouseNames": [
+      "Margaret Wells (m. c. 1765, North Carolina)"
+    ],
+    "confidenceScore": 87,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Hinshaw, Encyclopedia of American Quaker Genealogy, Vol. I (Cane Creek MM, March 15, 1786 marriage of daughter Rachel Cashatt to Edom Ratcliff); Chatham Co., N.C. Will of John Cashatt (dated Nov. 27, 1810; probated 1829).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Named with wife Margaret as parents of Rachel Cashatt in the March 15, 1786 Cane Creek Monthly Meeting marriage certificate uniting Rachel with Edom Ratcliff Sr., and left a Chatham County, North Carolina will dated Nov. 27, 1810 (settled c. 1829).",
+        "citation": "Hinshaw, Vol. I (Cane Creek MM, Chatham Co., N.C.); Chatham Co., N.C. Will Books (1810/1829)."
+      }
+    ],
+    "bio": "Piedmont North Carolina farmer of French Huguenot Cashatt (Cochet) and Germanna-Virginia Broyles heritage who settled near Cane Creek in Chatham County, saw daughter Rachel marry Quaker Edom Ratcliff Sr. in March 1786, and executed his Chatham County will in November 1810.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "margaret-wells-cashatt",
+    "name": "Margaret (Wells) Cashatt",
+    "gen": 10,
+    "genTitle": "Generation 10 · 7th-Great-Grandmother",
+    "years": "c. 1745–c. 1843",
+    "birth": "c. 1745 · Colonial North Carolina / Virginia",
+    "death": "c. 1843 · Fountain Co., Ind.",
+    "places": "Orange & Chatham Cos., N.C. -> Fountain Co., Ind.",
+    "branch": "kimbrell",
+    "spouseIds": [
+      "john-jacob-cashatt-nc"
+    ],
+    "spouseNames": [
+      "John Jacob Cashatt (m. c. 1765, North Carolina)"
+    ],
+    "confidenceScore": 86,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Cane Creek Monthly Meeting Marriage Certificate of Edom Ratcliff & Rachel Cashatt (March 15, 1786, Chatham Co., N.C.); Chatham Co., N.C. & Fountain Co., Ind. Cashatt Family Records.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Documented as Margaret, wife of John Cashatt and mother of Rachel (Cashatt) Ratcliff, in Cane Creek Quaker records (1786) and Chatham County estate files, before migrating northwest in extreme old age with Cashatt children to Fountain County, Indiana.",
+        "citation": "Hinshaw, Vol. I (Cane Creek MM, 1786); Cashatt-Wells Genealogical Records."
+      }
+    ],
+    "bio": "Wife of Chatham County planter John Jacob Cashatt and mother of ten children — including Rachel (Cashatt) Ratcliff — who after her husband’s death joined the family’s westward trek across the Ohio Valley into Fountain County, Indiana, living nearly to the century mark.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "jean-john-cashatt-sr",
+    "name": "Jean \"John\" Cashatt (Cochet)",
+    "gen": 11,
+    "genTitle": "Generation 11 · 8th-Great-Grandfather · Huguenot Immigrant to Colonial Virginia",
+    "years": "c. 1697–1748",
+    "birth": "c. 1697 · Bristol, England (French Huguenot Refugee Family)",
+    "death": "1748 · Fairfax Co., Va.",
+    "places": "Bristol, England -> Colonial Virginia (Fairfax / Orange Region)",
+    "role": "French Huguenot Colonial Settler",
+    "branch": "kimbrell",
+    "spouseIds": [
+      "mary-eleanor-broyles-cashatt"
+    ],
+    "spouseNames": [
+      "Mary Eleanor Broyles"
+    ],
+    "confidenceScore": 79,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Fairfax Co., Va. Estate & Court Records (1748); Virginia-to-Chatham Co., N.C. Cashatt (Cochet) & Broyles Lineage Compilations.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born c. 1697 to French Huguenot refugees André Cochet and Jeanne Hermant in Bristol, England; settled in northern Virginia (anglicized as John Cashatt/Cashet), married Mary Eleanor Broyles, and died in Fairfax County, Virginia, in 1748 leaving sons who migrated to Cane Creek, North Carolina.",
+        "citation": "Fairfax Co., Va. Probate/Inventories (1748); Cochet/Cashatt Huguenot Reconstructions."
+      }
+    ],
+    "bio": "Son of French Huguenot exiles who fled after the Revocation of the Edict of Nantes via Bristol, England; settled in colonial northern Virginia where his surname Cochet became 'Cashatt', married Mary Eleanor Broyles, and founded the Carolina–Ohio–Indiana Cashatt family.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "mary-eleanor-broyles-cashatt",
+    "name": "Mary Eleanor (Broyles) Cashatt",
+    "gen": 11,
+    "genTitle": "Generation 11 · 8th-Great-Grandmother",
+    "years": "c. 1718–c. 1788",
+    "birth": "c. 1718 · Colonial Virginia",
+    "death": "c. 1788 · Chatham / Randolph Co., N.C.",
+    "places": "Colonial Virginia -> Cane Creek, Orange / Chatham Co., N.C.",
+    "branch": "kimbrell",
+    "spouseIds": [
+      "jean-john-cashatt-sr"
+    ],
+    "spouseNames": [
+      "Jean \"John\" Cashatt (Cochet)"
+    ],
+    "confidenceScore": 79,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Colonial Virginia & Chatham/Randolph Co., N.C. Cashatt–Broyles Family Reconstructions.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Identified in Virginia and North Carolina Cashatt genealogies as Mary Eleanor Broyles (c. 1718–1788), wife of Jean 'John' Cashatt (d. 1748 Fairfax Co., Va.), who accompanied her sons John Jacob, Joseph, and John Cashatt into the Cane Creek district of colonial North Carolina.",
+        "citation": "Chatham & Orange Co., N.C. Cashatt Land & Family Records."
+      }
+    ],
+    "bio": "Colonial Virginia native who survived husband Jean 'John' Cashatt’s 1748 death in Fairfax County and accompanied her adult Cashatt sons south along the Great Wagon Road into the Cane Creek settlement of Piedmont North Carolina.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "john-leeper-donegal",
+    "name": "John Leeper",
+    "gen": 9,
+    "genTitle": "Generation 9 · 6th-Great-Grandfather · County Donegal Ulster Patriarch",
+    "years": "c. 1740–aft. 1790",
+    "birth": "c. 1740 · County Donegal, Province of Ulster, Ireland",
+    "death": "aft. 1790 · County Donegal, Ulster, Ireland",
+    "places": "County Donegal (River Erne / Laggan Corridor), Province of Ulster, Ireland",
+    "role": "Ulster Scots Tenant Farmer of County Donegal",
+    "branch": "holt",
+    "confidenceScore": 77,
+    "evidenceGrade": "Provisional",
+    "primarySource": "WVU West Virginia & Regional History Center, Harry T. Leeper & Thomas M. Leeper Family Papers & Diaries; Donegal Ulster Scots Leeper Pedigree Reconstructions.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Placed in Marion County Leeper family manuscripts (WVU Harry T. Leeper Papers) and County Donegal Ulster Scots pedigree reconstructions as John Leeper (b. c. 1740, County Donegal), father of 1795 Monongah tomahawk-right settler Henry P. Leeper (c. 1770–1822); graded Provisional (77%) pending survival check of pre-1770 Donegal Presbyterian baptismal session books.",
+        "citation": "WVU Harry T. Leeper & Thomas M. Leeper Family Diaries; Donegal Ulster Reconstructions."
+      }
+    ],
+    "bio": "Eighteenth-century Ulster Scots patriarch in wave-lashed County Donegal in northwestern Ireland — just down the River Erne basin from the paternal Hicks and Cassidy parish of Killashandra in County Cavan — whose son Henry P. Leeper (b. c. 1770) crossed the North Atlantic to New Jersey and blazed 1795 tomahawk rights at Yellow Rock Ford (Monongah) on the West Fork of the Monongahela.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "thomas-hartley-solebury",
+    "name": "Thomas Hartley",
+    "gen": 10,
+    "genTitle": "Generation 10 · 7th-Great-Grandfather · Buckingham Quaker & Solebury Yeoman",
+    "years": "1700–1787",
+    "birth": "Dec. 29, 1700 · Solebury Twp., Bucks Co., Pa.",
+    "death": "1787 · Lahaska / Solebury Twp., Bucks Co., Pa.",
+    "places": "Solebury & Buckingham MM (Lahaska), Bucks Co., Pa.",
+    "role": "Colonial Bucks County Quaker Landowner",
+    "branch": "holt",
+    "fatherId": "edward-hartley-solebury",
+    "motherId": "sarah-midgley-hartley",
+    "spouseIds": [
+      "elizabeth-paxson-hartley"
+    ],
+    "spouseNames": [
+      "Elizabeth Paxson (m. March 1, 1725/26, Buckingham MM, Bucks Co., Pa.)"
+    ],
+    "confidenceScore": 93,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Buckingham Monthly Meeting Minutes & Birth/Marriage Registers, Bucks Co., Pa. (admitted Oct. 1724; m. March 1, 1725/26); Bucks Co., Pa. Deeds (1727) & Will/Estate Records (1787); Butcher, Upper Monongahela Valley (1912).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born Dec. 29, 1700 (son of Solebury pioneer Edward Hartley), joined Buckingham Monthly Meeting in Oct. 1724, married Elizabeth Paxson on March 1, 1725/26 under Buckingham MM, and is recorded in Buckingham Friends birth registers as father of twelve children including Joseph Hartley Sr. (born Oct. 18, 1742).",
+        "citation": "Buckingham Monthly Meeting Minutes & Births, Bucks Co., Pa. (Swarthmore Friends Historical Library)."
+      }
+    ],
+    "bio": "Born Dec. 29, 1700 as William Penn’s province entered a new century, he received part of his father Edward Hartley’s 1702 Solebury Township homestead near Lahaska in 1727, married prominent Quaker daughter Elizabeth Paxson at Buckingham Monthly Meeting in March 1725/26, and farmed in Bucks County to age eighty-six.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "elizabeth-paxson-hartley",
+    "name": "Elizabeth (Paxson) Hartley",
+    "gen": 10,
+    "genTitle": "Generation 10 · 7th-Great-Grandmother · Buckingham Friends Matriarch",
+    "years": "1709–1786",
+    "birth": "June 11, 1709 · Solebury Twp., Bucks Co., Pa.",
+    "death": "Dec. 1786 · Solebury Twp., Bucks Co., Pa. (Buckingham Friends Burying Ground)",
+    "places": "Solebury & Buckingham MM (Lahaska), Bucks Co., Pa.",
+    "branch": "holt",
+    "fatherId": "henry-paxson-solebury",
+    "motherId": "ann-plumley-paxson",
+    "spouseIds": [
+      "thomas-hartley-solebury"
+    ],
+    "spouseNames": [
+      "Thomas Hartley (m. March 1, 1725/26, Buckingham MM, Bucks Co., Pa.)"
+    ],
+    "confidenceScore": 93,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Middletown & Buckingham Monthly Meeting Quaker Registers, Bucks Co., Pa. (b. June 11, 1709; m. March 1, 1725/26; d. Dec. 1786).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Recorded verbatim in Bucks County Quaker Monthly Meeting registers as eldest daughter of Henry Paxson and Ann Plumley (born June 11, 1709), wife of Thomas Hartley (married March 1, 1725/26 at Buckingham MM), and mother of Monongalia pioneer Joseph Hartley Sr. (born Oct. 18, 1742).",
+        "citation": "Middletown & Buckingham Monthly Meeting Registers, Bucks Co., Pa."
+      }
+    ],
+    "bio": "Granddaughter of 1682 *Amity* Quaker immigrant James Paxson and 1682 Neshaminy Creek pioneer Charles Plumley; married Thomas Hartley at sixteen in Buckingham Monthly Meeting and raised twelve children near Lahaska in Solebury Township, passing away in December 1786 after sixty years of marriage.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "edward-hartley-solebury",
+    "name": "Edward Hartley",
+    "gen": 11,
+    "genTitle": "Generation 11 · 8th-Great-Grandfather · 1702 Solebury Pioneer of Bucks County",
+    "years": "c. 1666–1745",
+    "birth": "c. 1666 · Lancashire, England",
+    "death": "June 1745 · Solebury Twp., Bucks Co., Pa. (Will proved June 14, 1745)",
+    "places": "Lancashire & Heptonstall, Yorkshire, England -> Solebury Twp., Bucks Co., Pa. (1702)",
+    "role": "Colonial Pennsylvania Pioneer Landowner",
+    "branch": "holt",
+    "fatherId": "roger-hartley-lancashire",
+    "motherId": "alice-vipont-hartley",
+    "spouseIds": [
+      "sarah-midgley-hartley"
+    ],
+    "spouseNames": [
+      "Sarah Midgley (m. Nov. 4, 1693, Heptonstall, Yorkshire, England)"
+    ],
+    "confidenceScore": 91,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Bucks Co., Pa. Will Book 2, p. 52 (Doylestown: dated June 13, 1744, proved June 14, 1745, naming sons Thomas and John executors); Bucks Co. Deed Books (300 acres in Solebury, May 1702 & 1727 conveyance to son Thomas).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Purchased 300 acres in Solebury Township, Bucks County, Pennsylvania in May 1702, conveyed part of his homestead to son Thomas Hartley in 1727, and left a Solebury will dated June 13, 1744 (probated June 14, 1745, Will Book 2, p. 52) appointing sons Thomas and John executors.",
+        "citation": "Bucks Co., Pa. Will Book 2, p. 52 (1745) & Bucks Co. Deeds (1702, 1727)."
+      }
+    ],
+    "bio": "Northern English emigrant from the Lancashire–Yorkshire Pennine border who acquired 300 virgin acres in Solebury Township, Bucks County, Pennsylvania, in May 1702 — founding an American Hartley family that spread from Buckingham Friends Meeting to the Monongahela Valley of West Virginia and Indiana.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "sarah-midgley-hartley",
+    "name": "Sarah (Midgley) Hartley",
+    "gen": 11,
+    "genTitle": "Generation 11 · 8th-Great-Grandmother",
+    "years": "c. 1670–c. 1743",
+    "birth": "c. 1670 · West Riding of Yorkshire, England",
+    "death": "c. 1743 · Solebury Twp., Bucks Co., Pa.",
+    "places": "Heptonstall, Yorkshire, England -> Solebury Twp., Bucks Co., Pa.",
+    "branch": "holt",
+    "spouseIds": [
+      "edward-hartley-solebury"
+    ],
+    "spouseNames": [
+      "Edward Hartley (m. Nov. 4, 1693, Heptonstall, Yorkshire, England)"
+    ],
+    "confidenceScore": 86,
+    "evidenceGrade": "Provisional",
+    "primarySource": "St. Thomas Parish Register, Heptonstall, West Riding of Yorkshire, England (m. Nov. 4, 1693); Solebury Hartley Family Compilations.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Married Edward Hartley on Nov. 4, 1693 at Heptonstall on the Yorkshire–Lancashire border prior to their emigration to Bucks County, Pennsylvania, and predeceased Edward shortly before his June 1744 Solebury will.",
+        "citation": "Heptonstall Parish Marriage Register (Nov. 4, 1693); Hartley Family UK / Bucks Co. Archives."
+      }
+    ],
+    "bio": "Yorkshire native who wed Edward Hartley at cliff-top Heptonstall in November 1693, crossed the Atlantic to William Penn’s Bucks County around the turn of the eighteenth century, and helped clear their 300-acre Solebury homestead.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "roger-hartley-lancashire",
+    "name": "Roger Hartley",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandfather · Lancashire Yeoman",
+    "years": "c. 1628–aft. 1680",
+    "birth": "c. 1628 · Colne / Marsden area, Lancashire, England",
+    "death": "aft. 1680 · Lancashire, England",
+    "places": "Colne / Pendle Forest, Lancashire, England",
+    "role": "17th-Century Lancashire Yeoman",
+    "branch": "holt",
+    "spouseIds": [
+      "alice-vipont-hartley"
+    ],
+    "spouseNames": [
+      "Alice Vipont"
+    ],
+    "confidenceScore": 82,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Lancashire Parish & Marsden Monthly Meeting Quaker Records; Hartley Family Historical Compilations (Solebury Branch).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Identified in Lancashire parish and Quaker reconstructions of the Solebury, Bucks County Hartley family as Roger Hartley (c. 1628), husband of Alice Vipont and father of 1702 Pennsylvania pioneer Edward Hartley (c. 1666–1745).",
+        "citation": "Lancashire Parish & Marsden Quaker Registers; Hartley Genealogical Studies."
+      }
+    ],
+    "bio": "Seventeenth-century yeoman of eastern Lancashire near Pendle Hill and the Yorkshire border whose son Edward Hartley joined the Quaker migration to Bucks County, Pennsylvania.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "alice-vipont-hartley",
+    "name": "Alice (Vipont) Hartley",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandmother",
+    "years": "c. 1633–aft. 1680",
+    "birth": "c. 1633 · Lancashire, England",
+    "death": "aft. 1680 · Lancashire, England",
+    "places": "Lancashire, England",
+    "branch": "holt",
+    "spouseIds": [
+      "roger-hartley-lancashire"
+    ],
+    "spouseNames": [
+      "Roger Hartley"
+    ],
+    "confidenceScore": 82,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Lancashire Parish & Marsden Quaker Reconstructions (Vipont / Hartley Family).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Recorded in Lancashire Hartley–Vipont reconstructions as wife of Roger Hartley and mother of Solebury, Pennsylvania immigrant Edward Hartley (c. 1666–1745).",
+        "citation": "Lancashire Parish & Marsden Monthly Meeting Compilations."
+      }
+    ],
+    "bio": "Seventeenth-century Lancashire mother of Bucks County pioneer Edward Hartley, bearing the old Anglo-Norman border surname Vipont (Vieuxpont) long established among northern English Friends.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "henry-paxson-solebury",
+    "name": "Henry Paxson",
+    "gen": 11,
+    "genTitle": "Generation 11 · 8th-Great-Grandfather · Pennsylvania Colonial Assemblyman & Solebury Quaker",
+    "years": "1683–1756",
+    "birth": "Sept. 20, 1683 · Middletown Twp., Bucks Co., Pa.",
+    "death": "1756 · Solebury Twp., Bucks Co., Pa.",
+    "places": "Middletown Twp. -> Solebury Twp. (Buckingham MM), Bucks Co., Pa.",
+    "role": "Bucks County Quaker Leader & Provincial Assemblyman",
+    "branch": "holt",
+    "fatherId": "james-paxson-amity-1682",
+    "motherId": "jane-gurden-paxson",
+    "spouseIds": [
+      "ann-plumley-paxson"
+    ],
+    "spouseNames": [
+      "Ann Plumley (m. March 1706/07, Middletown MM, Bucks Co., Pa.)"
+    ],
+    "confidenceScore": 93,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Middletown Monthly Meeting Birth & Marriage Registers, Bucks Co., Pa. (b. Sept. 20, 1683; m. 1706/07); Buckingham Monthly Meeting Minutes & Bucks Co. Wills (1756).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "First American-born child of 1682 Amity passengers James Paxson and Jane Gurden (born Sept. 20, 1683 in Middletown MM, Bucks County); married Ann Plumley in March 1706/07, settled in Solebury Township, and fathered twelve children recorded in Buckingham MM registers including Elizabeth (Paxson) Hartley (b. June 11, 1709).",
+        "citation": "Middletown & Buckingham Monthly Meeting Registers, Bucks Co., Pa."
+      }
+    ],
+    "bio": "Born Sept. 20, 1683 in Bucks County just thirteen months after his parents stepped off the Quaker ship *Amity* — named in memory of two infant brothers named Henry who had died in England and at sea. Married Ann Plumley in 1707 and became a pillar of Buckingham Monthly Meeting and colonial Solebury Township.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "ann-plumley-paxson",
+    "name": "Ann (Plumley) Paxson",
+    "gen": 11,
+    "genTitle": "Generation 11 · 8th-Great-Grandmother",
+    "years": "1688–1728",
+    "birth": "Nov. 1688 · Bucks Co., Pa.",
+    "death": "Feb. 10, 1728 · Solebury Twp., Bucks Co., Pa. (Buckingham Friends Burying Ground)",
+    "places": "Middletown & Solebury Twps. (Buckingham MM), Bucks Co., Pa.",
+    "branch": "holt",
+    "fatherId": "william-plumley-bucks",
+    "motherId": "elizabeth-thompson-plumley",
+    "spouseIds": [
+      "henry-paxson-solebury"
+    ],
+    "spouseNames": [
+      "Henry Paxson (m. March 1706/07, Middletown MM, Bucks Co., Pa.)"
+    ],
+    "confidenceScore": 93,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Middletown & Buckingham Monthly Meeting Quaker Registers, Bucks Co., Pa. (b. Nov. 1688; m. 1706/07; d. Feb. 10, 1728).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born Nov. 1688 in Bucks County to William Plumley and Elizabeth Thompson (and step-granddaughter of elder Henry Paxson Sr., who had married her grandmother Margery Page Plumley in 1684); married younger cousin-by-marriage Henry Paxson in 1706/07 and bore twelve children before dying Feb. 10, 1728.",
+        "citation": "Middletown & Buckingham Monthly Meeting Registers; Bucks Co. Deed & Orphan Court Records."
+      }
+    ],
+    "bio": "First-generation Pennsylvania Quaker born along Neshaminy Creek in November 1688; married Henry Paxson at eighteen in Middletown Monthly Meeting and raised twelve children at Solebury before passing away in February 1728 at thirty-nine.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "james-paxson-amity-1682",
+    "name": "James Paxson Jr.",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandfather · 1682 Ship 'Amity' Quaker Immigrant",
+    "years": "1643–1722",
+    "birth": "bp. April 14, 1643 · St. Mary’s, Marsh Gibbon, Buckinghamshire, England",
+    "death": "July 29, 1722 · Middletown Twp., Bucks Co., Pa.",
+    "places": "Marsh Gibbon, Buckinghamshire, England -> Ship Amity (1682) -> Middletown Twp., Bucks Co., Pa.",
+    "role": "1682 William Penn Fleet Quaker Settler",
+    "branch": "holt",
+    "fatherId": "james-paxson-sr-marsh-gibbon",
+    "motherId": "jane-clerk-paxson",
+    "spouseIds": [
+      "jane-gurden-paxson"
+    ],
+    "spouseNames": [
+      "Jane Gurden (m. Aug./Oct. 1670, Upperside MM, Buckinghamshire, England)"
+    ],
+    "confidenceScore": 92,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Upperside (Coleshill) Monthly Meeting Quaker Certificates, Buckinghamshire (1670, 1682); Middletown Monthly Meeting Minutes & Burials, Bucks Co., Pa. (d. July 29, 1722); Philadelphia Arrival Rolls (Ship Amity, 1682).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Baptized April 14, 1643 at Marsh Gibbon, Buckinghamshire; joined the Society of Friends, married Jane Gurden in 1670 under Upperside Monthly Meeting, sailed from London aboard the Amity in 1682 in William Penn’s founding migration wave, and died July 29, 1722 in Middletown Township, Bucks County, Pennsylvania.",
+        "citation": "St. Mary’s Marsh Gibbon Register; Upperside MM (Buckinghamshire) & Middletown MM (Bucks Co., Pa.) Records."
+      }
+    ],
+    "bio": "Baptized at Marsh Gibbon, Buckinghamshire, during the opening year of the English Civil War (April 1643), he became a convinced Friend and in 1682 sailed with wife Jane and brothers aboard the *Amity* to join William Penn’s 'Holy Experiment' — enduring heartbreak at sea before prospering for forty years as a founding Quaker freeholder of Middletown Township, Bucks County.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "jane-gurden-paxson",
+    "name": "Jane (Gurden) Paxson",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandmother · 1682 Ship 'Amity' Passenger",
+    "years": "c. 1645–1710",
+    "birth": "c. 1645 · Buckinghamshire / Oxfordshire, England",
+    "death": "April 1, 1710 · Middletown Twp., Bucks Co., Pa.",
+    "places": "Buckinghamshire, England -> Ship Amity (1682) -> Middletown Twp., Bucks Co., Pa.",
+    "branch": "holt",
+    "spouseIds": [
+      "james-paxson-amity-1682"
+    ],
+    "spouseNames": [
+      "James Paxson Jr. (m. 1670, Upperside MM, Buckinghamshire)"
+    ],
+    "confidenceScore": 92,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Upperside Monthly Meeting Marriage Register, Buckinghamshire (1670); Middletown Monthly Meeting Register, Bucks Co., Pa. (d. April 1, 1710).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Married James Paxson Jr. in 1670 under Upperside Monthly Meeting, Buckinghamshire, crossed the Atlantic aboard the Amity in 1682, bore son Henry Paxson in Middletown Township on Sept. 20, 1683, and died there April 1, 1710.",
+        "citation": "Upperside MM (Buckinghamshire) & Middletown MM (Bucks Co., Pa.) Quaker Registers."
+      }
+    ],
+    "bio": "Buckinghamshire Quaker woman who endured the harrowing 1682 Atlantic crossing of the *Amity* — losing young children during the voyage — yet helped establish Middletown Monthly Meeting in Bucks County and welcomed American-born son Henry Paxson the following autumn.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "james-paxson-sr-marsh-gibbon",
+    "name": "James Paxson Sr.",
+    "gen": 13,
+    "genTitle": "Generation 13 · 10th-Great-Grandfather · Marsh Gibbon Patriarch",
+    "years": "c. 1616–1662",
+    "birth": "c. 1616 · Marsh Gibbon, Buckinghamshire, England",
+    "death": "1662 · Marsh Gibbon, Buckinghamshire, England",
+    "places": "Marsh Gibbon, Buckinghamshire, England",
+    "role": "17th-Century Buckinghamshire Husbandman",
+    "branch": "holt",
+    "spouseIds": [
+      "jane-clerk-paxson"
+    ],
+    "spouseNames": [
+      "Jane Clerk (m. Aug. 16, 1640, St. Mary’s, Marsh Gibbon, Buckinghamshire)"
+    ],
+    "confidenceScore": 89,
+    "evidenceGrade": "Provisional",
+    "primarySource": "St. Mary’s Parish Church Registers, Marsh Gibbon, Buckinghamshire, England (m. Aug. 16, 1640; baptisms of sons Henry, James, William & Thomas, 1641–1651).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Married Jane Clerk on Aug. 16, 1640 at St. Mary’s Church, Marsh Gibbon, Buckinghamshire, where parish baptismal entries establish him as father of the four Paxson brothers (James, William, Henry, and Thomas) who embarked for Pennsylvania in 1682.",
+        "citation": "St. Mary’s Parish Register, Marsh Gibbon, Buckinghamshire; Bryan J. Roberts / Paxson Genealogical Studies."
+      }
+    ],
+    "bio": "Husbandman of the Vale of Aylesbury village of Marsh Gibbon in Buckinghamshire, married to Jane Clerk in August 1640 on the eve of the English Civil War; four of their sons joined the Society of Friends and sailed together for Pennsylvania in 1682.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "jane-clerk-paxson",
+    "name": "Jane (Clerk) Paxson",
+    "gen": 13,
+    "genTitle": "Generation 13 · 10th-Great-Grandmother",
+    "years": "c. 1618–aft. 1662",
+    "birth": "c. 1618 · Buckinghamshire, England",
+    "death": "aft. 1662 · Marsh Gibbon, Buckinghamshire, England",
+    "places": "Marsh Gibbon, Buckinghamshire, England",
+    "branch": "holt",
+    "spouseIds": [
+      "james-paxson-sr-marsh-gibbon"
+    ],
+    "spouseNames": [
+      "James Paxson Sr. (m. Aug. 16, 1640, Marsh Gibbon, Buckinghamshire)"
+    ],
+    "confidenceScore": 89,
+    "evidenceGrade": "Provisional",
+    "primarySource": "St. Mary’s Parish Register, Marsh Gibbon, Buckinghamshire, England (m. Aug. 16, 1640).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Recorded as Jane Clerk (Clerke) at her Aug. 16, 1640 marriage to James Paxson Sr. in St. Mary’s Parish Register, Marsh Gibbon, Buckinghamshire, and mother of 1682 Amity immigrant James Paxson Jr.",
+        "citation": "St. Mary’s Parish Register, Marsh Gibbon, Buckinghamshire."
+      }
+    ],
+    "bio": "Seventeenth-century Buckinghamshire mother of the four Quaker Paxson brothers who helped settle colonial Bucks County, Pennsylvania, in 1682.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "william-plumley-bucks",
+    "name": "William Plumley",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandfather · Early Bucks & Philadelphia Quaker",
+    "years": "1666–1699",
+    "birth": "1666 · Wells / Priddy area, Somerset, England",
+    "death": "1699 · Philadelphia / Bucks Co., Pa.",
+    "places": "Somerset, England -> Neshaminy Creek, Bucks Co. & Philadelphia, Pa. (1682)",
+    "role": "Colonial Pennsylvania Merchant & Landholder",
+    "branch": "holt",
+    "fatherId": "charles-plumley-neshaminy",
+    "motherId": "margery-page-plumley",
+    "spouseIds": [
+      "elizabeth-thompson-plumley"
+    ],
+    "spouseNames": [
+      "Elizabeth Thompson (m. 1688, Bucks / Philadelphia Co., Pa.)"
+    ],
+    "confidenceScore": 90,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Bucks Co., Pa. Deed Book 1 (1688 land confirmation from stepfather Henry Paxson Sr. to William Plumley, eldest son & heir of Charles Plumley); Middletown & Philadelphia Monthly Meeting Quaker Records.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Proved as eldest son and heir of 1682 Somerset immigrant Charles Plumley by 1688 Bucks County Deed Book 1 conveyances from his stepfather Henry Paxson Sr. upon William’s reaching age twenty-two; married Elizabeth Thompson in 1688 and fathered Ann (Plumley) Paxson (b. Nov. 1688).",
+        "citation": "Bucks Co., Pa. Deed Book 1 (1688); Middletown & Philadelphia MM Quaker Registers."
+      }
+    ],
+    "bio": "Crossed from Somerset, England, to Neshaminy Creek in Bucks County as a sixteen-year-old in 1682, received title to his late father Charles Plumley’s 100-acre Penn grant upon coming of age in 1688, and married Elizabeth Thompson that same year before dying young in 1699.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "elizabeth-thompson-plumley",
+    "name": "Elizabeth (Thompson) Plumley",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandmother",
+    "years": "c. 1668–aft. 1699",
+    "birth": "c. 1668 · England",
+    "death": "aft. 1699 · Philadelphia / Bucks Co., Pa.",
+    "places": "England -> Bucks & Philadelphia Cos., Pa.",
+    "branch": "holt",
+    "spouseIds": [
+      "william-plumley-bucks"
+    ],
+    "spouseNames": [
+      "William Plumley (m. 1688, Pennsylvania)"
+    ],
+    "confidenceScore": 89,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Middletown & Philadelphia Monthly Meeting Quaker Records (m. 1688; birth of daughter Ann Plumley, Nov. 1688).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Married William Plumley in 1688 in colonial Pennsylvania Quaker records and gave birth to daughter Ann (Plumley) Paxson in November 1688.",
+        "citation": "Middletown & Philadelphia Monthly Meeting Registers, Pa."
+      }
+    ],
+    "bio": "Early Pennsylvania Quaker settler who married William Plumley in 1688 during the first decade of William Penn’s colony and was mother of Solebury matriarch Ann (Plumley) Paxson.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "charles-plumley-neshaminy",
+    "name": "Charles Plumley",
+    "gen": 13,
+    "genTitle": "Generation 13 · 10th-Great-Grandfather · 1682 Neshaminy Creek Pioneer",
+    "years": "c. 1624–1683",
+    "birth": "c. 1624 · Somerset, England",
+    "death": "1683 · Neshaminy Creek, Middletown Twp., Bucks Co., Pa.",
+    "places": "Somerset, England -> Neshaminy Creek, Bucks Co., Pa. (Oct. 1682)",
+    "role": "1682 Founding Settler of Bucks County, Pennsylvania",
+    "branch": "holt",
+    "spouseIds": [
+      "margery-page-plumley"
+    ],
+    "spouseNames": [
+      "Margery Page (m. Feb. 15, 1665/66, Somersetshire MM, England)"
+    ],
+    "confidenceScore": 89,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Somersetshire Monthly Meeting Quaker Registers, England (m. 1665/66); Bucks Co., Pa. Deed Book 1 (Oct. 1682 purchase of 100 acres on Neshaminy Creek from Samuel Allen; 1688 heirship confirmation).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Somersetshire Quaker who arrived in Pennsylvania in 1682, purchased 100 acres along Neshaminy Creek in Bucks County from Samuel Allen in October 1682, and died within a year of landing (1683), leaving widow Margery and eldest son William Plumley.",
+        "citation": "Somersetshire MM Registers (England); Bucks Co., Pa. Deed Book 1 (1682, 1688)."
+      }
+    ],
+    "bio": "Somerset Quaker who sailed with wife Margery and their sons in 1682 to establish a 100-acre homestead on Neshaminy Creek in Bucks County during the very month William Penn first stepped ashore in Pennsylvania, passing away during the pioneer settlement’s first year in 1683.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "margery-page-plumley",
+    "name": "Margery (Page) Plumley",
+    "gen": 13,
+    "genTitle": "Generation 13 · 10th-Great-Grandmother · 1682 Bucks County Quaker Matriarch",
+    "years": "c. 1638–aft. 1702",
+    "birth": "c. 1638 · Somerset, England",
+    "death": "aft. 1702 · Middletown Twp., Bucks Co., Pa.",
+    "places": "Somerset, England -> Neshaminy Creek, Middletown Twp., Bucks Co., Pa.",
+    "branch": "holt",
+    "spouseIds": [
+      "charles-plumley-neshaminy"
+    ],
+    "spouseNames": [
+      "1st: Charles Plumley (m. 1665/66, Somerset, England; d. 1683)",
+      "2nd: Henry Paxson Sr. (m. Aug. 13, 1684, Middletown MM, Bucks Co., Pa.)"
+    ],
+    "confidenceScore": 89,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Somersetshire Monthly Meeting Quaker Registers (1665/66); Middletown Monthly Meeting Minutes, Bucks Co., Pa. (m. Aug. 13, 1684 to Henry Paxson Sr.); Bucks Co. Deed Book 1.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Widowed on Neshaminy Creek in 1683 after immigrating from Somerset with Charles Plumley, she married widowed Amity immigrant Henry Paxson Sr. (uncle of her granddaughter Ann Plumley’s future husband!) on Aug. 13, 1684 at Middletown Monthly Meeting, Bucks County.",
+        "citation": "Middletown Monthly Meeting Minutes (Aug. 13, 1684); Bucks Co., Pa. Deed Book 1."
+      }
+    ],
+    "bio": "Resilient Somerset Quaker pioneer who survived husband Charles Plumley’s 1683 death on the Neshaminy Creek wilderness frontier, remarried elder *Amity* passenger Henry Paxson Sr. at Middletown Monthly Meeting in August 1684, and saw her Plumley and Paxson grandchildren unite the two founding Bucks County families.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "stephen-lanham-sr",
+    "name": "Stephen Lanham Sr.",
+    "gen": 10,
+    "genTitle": "Generation 10 · 7th-Great-Grandfather · Maryland Oath of Fidelity Patriot",
+    "years": "1726–1806",
+    "birth": "May 28, 1726 · St. John’s (King George’s / Piscataway) Parish, Prince George’s Co., Md.",
+    "death": "bef. Sept. 9, 1806 · \"Mizpah\", Montgomery / Prince George’s Co., Md.",
+    "places": "Piscataway, Prince George’s Co. -> \"Mizpah\", Montgomery Co., Md.",
+    "role": "Colonial Maryland Planter & 1778 Oath of Fidelity Patriot",
+    "branch": "holt",
+    "badges": [
+      "REV. WAR PATRIOT"
+    ],
+    "fatherId": "thomas-lanham-piscataway",
+    "motherId": "sarah-lanham-piscataway",
+    "spouseIds": [
+      "leah-lanham-piscataway"
+    ],
+    "spouseNames": [
+      "1st: Leah —",
+      "2nd: Susannah —"
+    ],
+    "confidenceScore": 87,
+    "evidenceGrade": "Provisional",
+    "primarySource": "King George’s (St. John’s Piscataway) Parish Register, Prince George’s Co., Md. (b. May 28, 1726); Montgomery Co., Md. 1778 Oath of Fidelity (Edward Burgess’s Return #335); Will of Stephen Lanham Sr. (dated June 25, 1806; probated Sept. 9, 1806).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born May 28, 1726 in King George’s (Piscataway) Parish, Prince George’s County, Maryland (son of Thomas & Sarah Lanham), served in Capt. Samuel Magruder’s colonial militia company, subscribed the 1778 Maryland Patriot Oath of Fidelity in Montgomery County (Burgess’s List #335), and is documented in Piscataway records and his 1806 will as father of Mary Ann (Lanham) Upton.",
+        "citation": "King George’s Parish Register (Maryland State Archives); 1778 Montgomery Co. Oath of Fidelity; 1806 Will."
+      }
+    ],
+    "bio": "Tidewater Maryland planter born at Piscataway in May 1726 who served in Capt. Samuel Magruder’s colonial militia, swore the 1778 Patriot Oath of Fidelity during the American Revolution, and farmed his estate 'Mizpah' on the Prince George’s–Montgomery County border until age eighty in 1806.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "leah-lanham-piscataway",
+    "name": "Leah Lanham",
+    "gen": 10,
+    "genTitle": "Generation 10 · 7th-Great-Grandmother",
+    "years": "c. 1730–bef. 1795",
+    "birth": "c. 1730 · Prince George’s Co., Md.",
+    "death": "bef. 1795 · Prince George’s / Montgomery Co., Md.",
+    "places": "Piscataway / King George’s Parish, Prince George’s Co., Md.",
+    "branch": "holt",
+    "spouseIds": [
+      "stephen-lanham-sr"
+    ],
+    "spouseNames": [
+      "Stephen Lanham Sr."
+    ],
+    "confidenceScore": 85,
+    "evidenceGrade": "Provisional",
+    "primarySource": "King George’s (St. John’s Piscataway) Parish Birth Registers, Prince George’s Co., Md. (1750s–1760s children of Stephen & Leah Lanham).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Recorded across King George’s / Piscataway Parish birth entries in Prince George’s County, Maryland, as Leah, first wife of Stephen Lanham Sr. and mother of his children born in the 1750s and 1760s including Mary Ann (Lanham) Upton (b. 1763).",
+        "citation": "King George’s (Piscataway) Parish Register, Prince George’s Co., Md. (Maryland State Archives)."
+      }
+    ],
+    "bio": "Colonial Tidewater Maryland wife of Stephen Lanham Sr. in Piscataway Parish along the Potomac River across from Mount Vernon, and mother of trans-Allegheny pioneer Mary Ann (Lanham) Upton.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "thomas-lanham-piscataway",
+    "name": "Thomas Lanham",
+    "gen": 11,
+    "genTitle": "Generation 11 · 8th-Great-Grandfather · Piscataway Parish Planter",
+    "years": "c. 1701–aft. 1754",
+    "birth": "c. 1701 · Piscataway, Prince George’s Co., Md.",
+    "death": "aft. 1754 · Prince George’s Co., Md.",
+    "places": "St. John’s / Piscataway Parish, Prince George’s Co., Md.",
+    "role": "Colonial Prince George’s County Tobacco Planter",
+    "branch": "holt",
+    "fatherId": "john-lanham-immigrant",
+    "motherId": "dorothy-shaw-lanham",
+    "spouseIds": [
+      "sarah-lanham-piscataway"
+    ],
+    "spouseNames": [
+      "Sarah —"
+    ],
+    "confidenceScore": 85,
+    "evidenceGrade": "Provisional",
+    "primarySource": "King George’s (St. John’s Piscataway) Parish Register, Prince George’s Co., Md. (May 28, 1726 birth of son Stephen Lanham to Thomas & Sarah Lanham); Paul M. Lanham, The Lanhams of Maryland.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Younger son of immigrant planter John Lanham of Piscataway; recorded verbatim with wife Sarah in St. John’s / King George’s Parish registers as father of Stephen Lanham Sr. (born May 28, 1726).",
+        "citation": "King George’s Parish Register, Prince George’s Co., Md.; The Lanhams of Maryland."
+      }
+    ],
+    "bio": "Born around 1701 in newly erected Prince George’s County, Maryland, he cultivated tobacco along Piscataway Creek on the Potomac tidewater and appears with wife Sarah in St. John’s Parish registers at the May 1726 birth of son Stephen Lanham.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "sarah-lanham-piscataway",
+    "name": "Sarah Lanham",
+    "gen": 11,
+    "genTitle": "Generation 11 · 8th-Great-Grandmother",
+    "years": "c. 1704–aft. 1740",
+    "birth": "c. 1704 · Colonial Maryland",
+    "death": "aft. 1740 · Prince George’s Co., Md.",
+    "places": "St. John’s / Piscataway Parish, Prince George’s Co., Md.",
+    "branch": "holt",
+    "spouseIds": [
+      "thomas-lanham-piscataway"
+    ],
+    "spouseNames": [
+      "Thomas Lanham"
+    ],
+    "confidenceScore": 84,
+    "evidenceGrade": "Provisional",
+    "primarySource": "King George’s (St. John’s Piscataway) Parish Register, Prince George’s Co., Md. (1726).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Named verbatim as Sarah, wife of Thomas Lanham, in the May 28, 1726 St. John’s / King George’s Parish birth entry for son Stephen Lanham Sr. in Prince George’s County, Maryland.",
+        "citation": "King George’s Parish Register, Prince George’s Co., Md. (Maryland State Archives)."
+      }
+    ],
+    "bio": "Colonial Prince George’s County wife of Thomas Lanham and mother of Patriot planter Stephen Lanham Sr. in Piscataway Parish.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "john-lanham-immigrant",
+    "name": "John Lanham",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandfather · 17th-Century Maryland Immigrant Founder",
+    "years": "c. 1661–1745",
+    "birth": "c. 1661 · England",
+    "death": "1745 · Piscataway, Prince George’s Co., Md.",
+    "places": "England -> \"Oxmantown\", Piscataway, Charles (after 1696 Prince George’s) Co., Md.",
+    "role": "17th-Century English Immigrant & Potomac Planter",
+    "branch": "holt",
+    "spouseIds": [
+      "dorothy-shaw-lanham"
+    ],
+    "spouseNames": [
+      "Dorothy Shaw"
+    ],
+    "confidenceScore": 83,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Charles & Prince George’s Co., Md. Land & Court Records (tract 'Oxmantown', Piscataway); Maryland Prerogative Court Probate Records (1745); The Lanhams of Maryland.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Arrived in late-seventeenth-century Maryland as a young English indentured servant, completed his term to acquire freedom dues and tracts including 'Oxmantown' near Piscataway in Charles (after 1696 Prince George’s) County, married Dorothy Shaw, and lived into the 1740s as founder of the Maryland Lanham family.",
+        "citation": "Charles & Prince George’s Co., Md. Deeds & Court Proceedings; The Lanhams of Maryland."
+      }
+    ],
+    "bio": "Sailed from England to Lord Baltimore’s Maryland in the late seventeenth century as an indentured servant, earned his freedom and freehold plantation (*Oxmantown*) along Piscataway Creek on the Potomac, and lived past eighty to found the widespread Maryland–Virginia–Kentucky Lanham family.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "dorothy-shaw-lanham",
+    "name": "Dorothy (Shaw) Lanham",
+    "gen": 12,
+    "genTitle": "Generation 12 · 9th-Great-Grandmother",
+    "years": "c. 1668–bef. 1745",
+    "birth": "c. 1668 · Charles Co., Md.",
+    "death": "bef. 1745 · Prince George’s Co., Md.",
+    "places": "Piscataway, Charles (later Prince George’s) Co., Md.",
+    "branch": "holt",
+    "spouseIds": [
+      "john-lanham-immigrant"
+    ],
+    "spouseNames": [
+      "John Lanham"
+    ],
+    "confidenceScore": 80,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Charles & Prince George’s Co., Md. Deeds (Ralph Shaw Sr. & John Lanham conveyances); The Lanhams of Maryland.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Documented in Charles and Prince George’s County land and estate records as Dorothy (daughter of colonial planter Ralph Shaw Sr.), wife of immigrant John Lanham and mother of his Piscataway sons including Thomas Lanham.",
+        "citation": "Charles & Prince George’s Co., Md. Land Records; The Lanhams of Maryland."
+      }
+    ],
+    "bio": "Colonial Potomac Tidewater matriarch who married English immigrant planter John Lanham in old Charles County before Prince George’s County was erected in 1696.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "thomas-upton-piscataway",
+    "name": "Thomas Upton",
+    "gen": 10,
+    "genTitle": "Generation 10 · 7th-Great-Grandfather · Piscataway Parish Planter",
+    "years": "c. 1731–aft. 1776",
+    "birth": "c. 1731 · Prince George’s Co., Md.",
+    "death": "aft. 1776 · Prince George’s Co., Md.",
+    "places": "Piscataway / St. John’s (King George’s) Parish, Prince George’s Co., Md.",
+    "role": "Colonial Prince George’s County Yeoman",
+    "branch": "holt",
+    "spouseIds": [
+      "martha-bax-upton"
+    ],
+    "spouseNames": [
+      "Martha Bax"
+    ],
+    "confidenceScore": 84,
+    "evidenceGrade": "Provisional",
+    "primarySource": "King George’s (St. John’s Piscataway) Parish Register, Prince George’s Co., Md. (April 10, 1768 birth of son Samuel Upton); 1776 St. John’s & Prince George’s Parish Colonial Census.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Recorded in King George’s (Piscataway) Parish register, Prince George’s County, Maryland, at the April 10, 1768 birth and christening of son Samuel Upton — matching the Piscataway parish neighborhood where Samuel wed Mary Ann Lanham on April 4, 1790.",
+        "citation": "King George’s (St. John’s Piscataway) Parish Register, Prince George’s Co., Md. (1768)."
+      }
+    ],
+    "bio": "Eighteenth-century Tidewater Maryland yeoman in St. John’s (Piscataway) Parish, Prince George’s County, whose son Samuel Upton (born April 10, 1768) married neighbor Stephen Lanham’s daughter Mary Ann and crossed the Alleghenies to western Virginia.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "martha-bax-upton",
+    "name": "Martha (Bax) Upton",
+    "gen": 10,
+    "genTitle": "Generation 10 · 7th-Great-Grandmother",
+    "years": "c. 1732–aft. 1776",
+    "birth": "c. 1732 · Prince George’s Co., Md.",
+    "death": "aft. 1776 · Prince George’s Co., Md.",
+    "places": "Piscataway / King George’s Parish, Prince George’s Co., Md.",
+    "branch": "holt",
+    "spouseIds": [
+      "thomas-upton-piscataway"
+    ],
+    "spouseNames": [
+      "Thomas Upton"
+    ],
+    "confidenceScore": 82,
+    "evidenceGrade": "Provisional",
+    "primarySource": "King George’s (St. John’s Piscataway) Parish Register, Prince George’s Co., Md. (April 10, 1768 birth of son Samuel Upton).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Named as Martha (recorded in Prince George’s County parish reconstructions as Martha Bax), wife of Thomas Upton, at the April 10, 1768 Piscataway Parish birth entry of son Samuel Upton.",
+        "citation": "King George’s Parish Register, Prince George’s Co., Md. (Maryland State Archives)."
+      }
+    ],
+    "bio": "Wife of Thomas Upton in colonial Piscataway Parish, Prince George’s County, Maryland, and mother of Monongalia pioneer Samuel Upton.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "johann-adam-stutler-sr",
+    "name": "Johann \"John\" Adam Stutler Sr.",
+    "gen": 10,
+    "genTitle": "Generation 10 · 7th-Great-Grandfather · German-Swiss Pioneer of Western Virginia",
+    "years": "c. 1725–c. 1790",
+    "birth": "c. 1725 · German Palatinate / Swiss Frontier",
+    "death": "c. 1790 · Monongalia / Harrison Co., Va. (now W.Va.)",
+    "places": "Germany -> Shenandoah / Monongalia Frontier, Va. (now W.Va.)",
+    "role": "German-Speaking Frontier Settler",
+    "branch": "holt",
+    "spouseIds": [
+      "mary-newberger-stutler"
+    ],
+    "spouseNames": [
+      "Mary Newberger"
+    ],
+    "confidenceScore": 80,
+    "evidenceGrade": "Provisional",
+    "primarySource": "NSDAR Patriot Lineage Files (#A134129, Pvt. John Adam Stutler Jr.); Russell Stutler & Harrison/Monongalia Co., W.Va. Pioneer Compilations.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "German-born immigrant patriarch (Statler / Stutler) distinguished in western Virginia and DAR #A134129 lineage files as father of Revolutionary War soldier Pvt. John Adam Stutler Jr. (c. 1757–1829).",
+        "citation": "NSDAR Lineage Files (#A134129); Harrison & Monongalia Co., W.Va. Stutler Archives."
+      }
+    ],
+    "bio": "German-speaking immigrant pioneer whose family pushed into the trans-Allegheny valleys of Augusta and Monongalia Counties, Virginia, and whose namesake son Pvt. John Adam Stutler Jr. defended the West Fork frontier during the American Revolution.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "mary-newberger-stutler",
+    "name": "Mary (Newberger) Stutler",
+    "gen": 10,
+    "genTitle": "Generation 10 · 7th-Great-Grandmother",
+    "years": "c. 1730–bef. 1800",
+    "birth": "c. 1730 · Germany",
+    "death": "bef. 1800 · Western Virginia Frontier",
+    "places": "Germany -> Augusta / Monongalia Frontier, Va.",
+    "branch": "holt",
+    "spouseIds": [
+      "johann-adam-stutler-sr"
+    ],
+    "spouseNames": [
+      "Johann \"John\" Adam Stutler Sr."
+    ],
+    "confidenceScore": 77,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Harrison & Monongalia Co., W.Va. Stutler Genealogical Compilations & DAR #A134129 Lineage Notes.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Recorded in western Virginia Stutler family genealogies as Mary Newberger (Neuberger), German-born wife of Johann Adam Stutler Sr. and mother of Revolutionary soldier Pvt. John Adam Stutler Jr. (c. 1757–1829).",
+        "citation": "Russell Stutler Archival Compilation & Western Virginia Stutler Genealogies."
+      }
+    ],
+    "bio": "German-born pioneer mother of Revolutionary War frontier soldier Pvt. John Adam Stutler Jr. on the eighteenth-century Virginia border.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "ellis-hughes-west-fork",
+    "name": "Ellis Hughes",
+    "gen": 10,
+    "genTitle": "Generation 10 · 7th-Great-Grandfather · West Fork & South Branch Frontier Settler",
+    "years": "c. 1729–aft. 1785",
+    "birth": "c. 1729 · Colonial Virginia / South Branch Potomac",
+    "death": "aft. 1785 · Harrison Co., Va. (now W.Va.)",
+    "places": "South Branch Potomac (Hampshire / Hardy Co.) -> West Fork River, Harrison Co., Va. (W.Va.)",
+    "role": "Appalachian Border Pioneer of the Hughes Clan",
+    "branch": "holt",
+    "spouseIds": [
+      "susannah-anderson-hughes"
+    ],
+    "spouseNames": [
+      "Susannah Anderson"
+    ],
+    "confidenceScore": 82,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Harrison County, W.Va. Pioneer Genealogies; Lucullus V. McWhorter, The Border Settlers of Northwestern Virginia (1915) Context; Russell Stutler Archival Compilation.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Member of the celebrated South Branch Potomac and West Fork River Hughes frontier clan (kin to Capt. Thomas Hughes and border scouts Jesse and Elias Hughes), cited in Harrison County Stutler–Hughes lineages as father of Sarah Abigail (Hughes) Stutler (c. 1760–aft. 1829).",
+        "citation": "Harrison County Pioneer Genealogies; Russell Stutler Archival Compilation."
+      }
+    ],
+    "bio": "Eighteenth-century Virginia borderlands pioneer of the famed Hughes scout clan along the South Branch of the Potomac and the West Fork River forts of Harrison County, whose daughter Sarah Abigail Hughes wed Revolutionary soldier Pvt. John Adam Stutler Jr. around the close of the war.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "susannah-anderson-hughes",
+    "name": "Susannah (Anderson) Hughes",
+    "gen": 10,
+    "genTitle": "Generation 10 · 7th-Great-Grandmother",
+    "years": "c. 1733–aft. 1785",
+    "birth": "c. 1733 · Colonial Virginia",
+    "death": "aft. 1785 · Harrison Co., Va. (now W.Va.)",
+    "places": "South Branch Potomac -> West Fork River, Harrison Co., Va. (W.Va.)",
+    "branch": "holt",
+    "spouseIds": [
+      "ellis-hughes-west-fork"
+    ],
+    "spouseNames": [
+      "Ellis Hughes"
+    ],
+    "confidenceScore": 80,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Harrison County Pioneer Genealogies & Russell Stutler Archival Compilation.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Identified in Harrison County, West Virginia Stutler–Hughes genealogical records as Susannah Anderson, wife of frontier settler Ellis Hughes and mother of Sarah Abigail (Hughes) Stutler.",
+        "citation": "Harrison County Pioneer Genealogies & Stutler-Hughes Lineage Papers."
+      }
+    ],
+    "bio": "Frontier Virginia wife of Ellis Hughes who weathered the Revolutionary border wars along the South Branch and West Fork River settlements.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "william-james-cochran",
+    "name": "William James Cochran",
+    "gen": 9,
+    "genTitle": "Generation 9 · 6th-Great-Grandfather · Scottish Immigrant Father of Capt. Nathaniel Cochran",
+    "years": "1720–1795",
+    "birth": "May 10, 1720 · Dundee, Forfarshire (Angus), Scotland",
+    "death": "Nov. 1795 · Pennsylvania / Virginia Frontier",
+    "places": "Dundee, Scotland -> Eastern Pennsylvania & Conococheague / Virginia Frontier",
+    "role": "Scottish-Born Colonial Frontier Settler",
+    "branch": "holt",
+    "spouseIds": [
+      "hannah-mitchell-cochran"
+    ],
+    "spouseNames": [
+      "Hannah Mitchell"
+    ],
+    "confidenceScore": 79,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Marion County, W.Va. Cochran Family Chronicles; Upper Monongahela Valley Biographical Sketches of Capt. Nathaniel Cochran (1757–1808).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Recorded in Marion County Cochran family traditions and DAR/SAR supplemental lineages as Scottish-born William James Cochran (1720–1795), husband of Ulster-born Hannah Mitchell and father of Revolutionary ranger and Quebec POW escapee Capt. Nathaniel Cochran (b. Feb. 27, 1757).",
+        "citation": "Marion Co., W.Va. Cochran Family Genealogies; Upper Monongahela Valley Pioneer Rolls."
+      }
+    ],
+    "bio": "Scottish emigrant born at Dundee in May 1720 who crossed to colonial Pennsylvania, married Ulster-born Hannah Mitchell, and settled along the Pennsylvania–Virginia frontier where son Capt. Nathaniel Cochran grew into one of the Monongahela Valley’s most celebrated Revolutionary scouts.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "hannah-mitchell-cochran",
+    "name": "Hannah (Mitchell) Cochran",
+    "gen": 9,
+    "genTitle": "Generation 9 · 6th-Great-Grandmother · County Londonderry Ulster Immigrant",
+    "years": "c. 1720–aft. 1795",
+    "birth": "c. 1720 · County Londonderry, Province of Ulster, Ireland",
+    "death": "aft. 1795 · Pennsylvania / Virginia Frontier",
+    "places": "County Londonderry, Ulster, Ireland -> Pennsylvania & Virginia Frontier",
+    "branch": "holt",
+    "spouseIds": [
+      "william-james-cochran"
+    ],
+    "spouseNames": [
+      "William James Cochran"
+    ],
+    "confidenceScore": 78,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Marion County, W.Va. Cochran Family Genealogies & Upper Monongahela Valley Pioneer Accounts.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Ulster Scots immigrant from County Londonderry documented in Cochran family records as wife of William James Cochran and mother of Capt. Nathaniel Cochran (b. Feb. 27, 1757); traditional family accounts credit her with a centenarian lifespan (1713–1813), bounded conservatively here at c. 1720–aft. 1795.",
+        "citation": "Marion Co., W.Va. Cochran Family Chronicles."
+      }
+    ],
+    "bio": "Ulster Scots emigrant from County Londonderry who married Scottish-born William James Cochran in colonial Pennsylvania — adding a second northwest Ulster root alongside County Donegal’s Leeper line on the maternal Holt quadrant.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "thomas-mcgee-cumberland-nj",
+    "name": "Thomas MaGee (McGee)",
+    "gen": 10,
+    "genTitle": "Generation 10 · 7th-Great-Grandfather · Colonial Cumberland County N.J. Settler",
+    "years": "c. 1728–aft. 1785",
+    "birth": "c. 1728 · Colonial New Jersey / Ulster-Scots Settlement",
+    "death": "aft. 1785 · Deerfield / Cumberland Co., N.J.",
+    "places": "Deerfield / Cumberland Co., N.J.",
+    "role": "Colonial South Jersey Yeoman",
+    "branch": "holt",
+    "spouseIds": [
+      "mary-davis-mcgee-nj"
+    ],
+    "spouseNames": [
+      "Mary Davis"
+    ],
+    "confidenceScore": 77,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Cumberland Co., N.J. Colonial Tax & Church Context; Western Virginia / New Jersey McGee Lineage Reconstructions (for Rev. War Pensioner Pvt. Thomas McGee Sr., b. March 11, 1757, Cumberland Co., N.J.).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Identified in Cumberland County, New Jersey and Preston County, West Virginia McGee reconstructions as Thomas MaGee (c. 1728–aft. 1785), husband of Mary Davis and father of Revolutionary War pensioner Pvt. Thomas McGee Sr. (born March 11, 1757 in Cumberland Co., N.J.).",
+        "citation": "Cumberland Co., N.J. & Preston Co., W.Va. McGee Genealogical Compilations."
+      }
+    ],
+    "bio": "Eighteenth-century yeoman in Cumberland County, southern New Jersey — roughly forty-five miles south of Philadelphia — whose namesake son Pvt. Thomas McGee Sr. (born March 11, 1757) fought in the New Jersey Revolutionary militia before pioneering Preston County, West Virginia.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "mary-davis-mcgee-nj",
+    "name": "Mary (Davis) MaGee",
+    "gen": 10,
+    "genTitle": "Generation 10 · 7th-Great-Grandmother",
+    "years": "c. 1732–aft. 1780",
+    "birth": "c. 1732 · Colonial New Jersey",
+    "death": "aft. 1780 · Cumberland Co., N.J.",
+    "places": "Cumberland Co., N.J.",
+    "branch": "holt",
+    "spouseIds": [
+      "thomas-mcgee-cumberland-nj"
+    ],
+    "spouseNames": [
+      "Thomas MaGee (McGee)"
+    ],
+    "confidenceScore": 76,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Cumberland Co., N.J. & Preston Co., W.Va. McGee Family Reconstructions.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Recorded in South Jersey and western Virginia McGee family group reconstructions as Mary Davis, wife of Thomas MaGee of Cumberland County, New Jersey, and mother of Revolutionary pensioner Pvt. Thomas McGee Sr. (b. 1757).",
+        "citation": "Cumberland Co., N.J. & Western Virginia McGee Genealogical Files."
+      }
+    ],
+    "bio": "Colonial Cumberland County, New Jersey wife of Thomas MaGee and mother of Revolutionary War soldier Pvt. Thomas McGee Sr.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "ziba-rundle-pickaway",
+    "name": "Ziba Rundle (Randall)",
+    "gen": 8,
+    "genTitle": "Generation 8 · 5th-Great-Grandfather · Orange Co. N.Y. to Pickaway Co. Ohio Pioneer",
+    "years": "1771–1815",
+    "birth": "April 15, 1771 · Westchester / Orange Co., N.Y.",
+    "death": "May 27, 1815 · Pickaway Co., Ohio",
+    "places": "Westchester & Orange Cos., N.Y. -> Tioga Co., N.Y. -> Pickaway Co., Ohio (c. 1810)",
+    "role": "New York-to-Ohio Early Frontier Farmer",
+    "branch": "holt",
+    "fatherId": "abraham-rundle-jr-minisink",
+    "motherId": "lydia-newman-rundle",
+    "spouseIds": [
+      "margaret-writer-rundle"
+    ],
+    "spouseNames": [
+      "Margaret Writer (m. c. 1794, Orange Co., N.Y.)"
+    ],
+    "confidenceScore": 89,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Pickaway Co., Ohio Probate & Estate Records (May 1815); Orange Co., N.Y. Writer–Rundle Family Records; OHGenWeb Pickaway County Pioneer Register.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born April 15, 1771 in New York (son of Abraham Rundle Jr. & Lydia Newman), married Margaret Writer (daughter of Jasper Writer) c. 1794 in Orange County, New York, migrated c. 1810 to Pickaway County, Ohio, and died there May 27, 1815 leaving son Jasper Writer Randall/Rundle (born June 25, 1800 in Orange Co., N.Y.).",
+        "citation": "Pickaway Co., Ohio Estate & Marriage Records; Orange Co., N.Y. Writer-Rundle Genealogies."
+      }
+    ],
+    "bio": "Resolves the long-standing Orange County 'Writer' middle-name clue! Born April 15, 1771 into a Connecticut-to-New York Rundle (Randall) family, he married Mount Hope pioneer Jasper Writer’s daughter Margaret around 1794, named their son Jasper Writer Randall in June 1800, and pioneered Pickaway County, Ohio, around 1810 before dying in May 1815.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "margaret-writer-rundle",
+    "name": "Margaret (Writer) Rundle",
+    "gen": 8,
+    "genTitle": "Generation 8 · 5th-Great-Grandmother",
+    "years": "1774–1846",
+    "birth": "March 1, 1774 · Mount Hope / Goshen area, Orange Co., N.Y.",
+    "death": "1846 · Pickaway Co., Ohio",
+    "places": "Mount Hope, Orange Co., N.Y. -> Tioga Co., N.Y. -> Pickaway Co., Ohio",
+    "branch": "holt",
+    "fatherId": "jasper-writer-mount-hope",
+    "motherId": "eve-kortright-writer",
+    "spouseIds": [
+      "ziba-rundle-pickaway"
+    ],
+    "spouseNames": [
+      "1st: Ziba Rundle (m. c. 1794, Orange Co., N.Y.; d. 1815)",
+      "2nd: Cornelius Van Wagoner (m. 1824, Pickaway Co., Ohio)"
+    ],
+    "confidenceScore": 90,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Ruttenber & Clark, History of Orange County, New York (1881, Jasper Writer family of Mount Hope); Pickaway Co., Ohio Marriage & Estate Records (1815, 1824, 1846).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born March 1, 1774 in Orange County, New York to German-born pioneer Jasper Writer and Harlem-born Eve Kortright; married Ziba Rundle c. 1794, bestowed her father’s exact name upon son Jasper Writer Randall (1800–1879), and lived in Pickaway County, Ohio until 1846.",
+        "citation": "Orange Co., N.Y. Writer Family Records; Pickaway Co., Ohio Marriage Register (1824) & Probate (1846)."
+      }
+    ],
+    "bio": "Eldest daughter of Orange County centenarian Jasper Writer and Harlem Dutch-Huguenot descendant Eve Kortright. Carried her New York heritage west to Pickaway County, Ohio, around 1810, managed her Ohio household after Ziba Rundle’s 1815 death, and passed her father’s full name to son Jasper Writer Randall.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "abraham-rundle-jr-minisink",
+    "name": "Abraham Rundle Jr.",
+    "gen": 9,
+    "genTitle": "Generation 9 · 6th-Great-Grandfather · Greenwich-to-Minisink Settler",
+    "years": "1733–aft. 1790",
+    "birth": "1733 · Greenwich, Fairfield Co., Conn.",
+    "death": "aft. 1790 · Minisink / Orange Co., N.Y.",
+    "places": "Greenwich, Fairfield Co., Conn. -> Westchester & Minisink, Orange Co., N.Y.",
+    "role": "Colonial Connecticut & Hudson Highlands Yeoman",
+    "branch": "holt",
+    "fatherId": "abraham-rundle-sr-greenwich",
+    "motherId": "rebecca-mead-rundle",
+    "spouseIds": [
+      "lydia-newman-rundle"
+    ],
+    "spouseNames": [
+      "Lydia Newman"
+    ],
+    "confidenceScore": 86,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Spencer P. Mead, Ye Historie of Ye Town of Greenwich, County of Fairfield and State of Connecticut (1911, Rundle & Mead Genealogies); Westchester & Orange Co., N.Y. Rolls.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born 1733 in Greenwich, Fairfield County, Connecticut (son of Abraham Rundle Sr. & Rebecca Mead); married Lydia Newman and moved across the New York line through Westchester County into Minisink, Orange County, where son Ziba Rundle married Margaret Writer.",
+        "citation": "Mead, Ye Historie of Ye Town of Greenwich (1911); Orange Co., N.Y. Rundle Records."
+      }
+    ],
+    "bio": "New England yeoman born at Greenwich on Long Island Sound in 1733 who joined the colonial Connecticut migration across Westchester into the Minisink valley of Orange County, New York.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "lydia-newman-rundle",
+    "name": "Lydia (Newman) Rundle",
+    "gen": 9,
+    "genTitle": "Generation 9 · 6th-Great-Grandmother",
+    "years": "c. 1740–aft. 1790",
+    "birth": "c. 1740 · Greenwich, Fairfield Co., Conn. / Westchester Co., N.Y.",
+    "death": "aft. 1790 · Orange Co., N.Y.",
+    "places": "Greenwich, Conn. / Westchester Co., N.Y. -> Minisink, Orange Co., N.Y.",
+    "branch": "holt",
+    "spouseIds": [
+      "abraham-rundle-jr-minisink"
+    ],
+    "spouseNames": [
+      "Abraham Rundle Jr."
+    ],
+    "confidenceScore": 85,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Greenwich, Conn. & Westchester/Orange Co., N.Y. Rundle–Newman Family Records.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Documented in Greenwich, Connecticut and Westchester/Orange County, New York Rundle lineages as Lydia Newman, wife of Abraham Rundle Jr. and mother of Ziba Rundle (b. April 15, 1771).",
+        "citation": "Fairfield Co., Conn. & Westchester/Orange Co., N.Y. Rundle Genealogies."
+      }
+    ],
+    "bio": "Wife of Greenwich-born Abraham Rundle Jr. who accompanied him from the Connecticut–Westchester borderlands into Orange County, New York.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "abraham-rundle-sr-greenwich",
+    "name": "Abraham Rundle Sr.",
+    "gen": 10,
+    "genTitle": "Generation 10 · 7th-Great-Grandfather · Colonial Greenwich Freeholder",
+    "years": "c. 1691–1750",
+    "birth": "c. 1691 · Greenwich, Fairfield Co., Conn.",
+    "death": "1750 · Greenwich, Fairfield Co., Conn.",
+    "places": "Greenwich, Fairfield Co., Conn.",
+    "role": "Colonial Connecticut Landowner",
+    "branch": "holt",
+    "spouseIds": [
+      "rebecca-mead-rundle"
+    ],
+    "spouseNames": [
+      "Rebecca Mead (m. 1721, Greenwich, Fairfield Co., Conn.)"
+    ],
+    "confidenceScore": 86,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Spencer P. Mead, Ye Historie of Ye Town of Greenwich, Conn. (1911); Stamford / Greenwich Probate District Estate of Abraham Rundle (1750).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Son of 1672 Greenwich proprietor William Rundle; married Rebecca Mead in 1721 at Greenwich, Fairfield County, Connecticut, and died there in 1750 leaving son Abraham Rundle Jr. (b. 1733).",
+        "citation": "Spencer P. Mead, Ye Historie of Ye Town of Greenwich (1911, Rundle Family, pp. 640–643)."
+      }
+    ],
+    "bio": "Son of Greenwich, Connecticut’s 1672 town proprietor William Rundle; married into the founding colonial Greenwich Mead family in 1721 and farmed along Long Island Sound until his death in 1750.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "rebecca-mead-rundle",
+    "name": "Rebecca (Mead) Rundle",
+    "gen": 10,
+    "genTitle": "Generation 10 · 7th-Great-Grandmother",
+    "years": "c. 1698–aft. 1750",
+    "birth": "c. 1698 · Greenwich, Fairfield Co., Conn.",
+    "death": "aft. 1750 · Greenwich, Fairfield Co., Conn.",
+    "places": "Greenwich, Fairfield Co., Conn.",
+    "branch": "holt",
+    "spouseIds": [
+      "abraham-rundle-sr-greenwich"
+    ],
+    "spouseNames": [
+      "Abraham Rundle Sr. (m. 1721, Greenwich, Conn.)"
+    ],
+    "confidenceScore": 86,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Spencer P. Mead, History and Genealogy of the Mead Family of Fairfield County, Connecticut (1901) & Ye Historie of Ye Town of Greenwich (1911).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Member of the founding colonial Mead family of Greenwich, Fairfield County, Connecticut, documented in Spencer P. Mead’s published Greenwich histories as marrying Abraham Rundle Sr. in 1721.",
+        "citation": "Mead, History and Genealogy of the Mead Family (1901) & Ye Historie of Ye Town of Greenwich (1911)."
+      }
+    ],
+    "bio": "Daughter of the early Puritan Mead family of Greenwich, Connecticut, who married Abraham Rundle Sr. in 1721 — giving the maternal Holt branch a colonial New England root complementing the paternal Plymouth and Massachusetts Bay lines.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "jasper-writer-mount-hope",
+    "name": "Jasper Writer (Caspar Reiter)",
+    "gen": 9,
+    "genTitle": "Generation 9 · 6th-Great-Grandfather · Centenarian Pioneer of Mount Hope, Orange Co., N.Y.",
+    "years": "c. 1740–1842",
+    "birth": "c. 1740 · Germany",
+    "death": "Nov. 15, 1842 · Mount Hope / Otisville, Orange Co., N.Y. (Aged ~102)",
+    "places": "Germany -> Little Britain, Lancaster Co., Pa. -> Mount Hope / Deerpark, Orange Co., N.Y. (bef. 1763)",
+    "role": "German Immigrant Pioneer of Mount Hope, Orange County, N.Y.",
+    "branch": "holt",
+    "spouseIds": [
+      "eve-kortright-writer"
+    ],
+    "spouseNames": [
+      "Eve Kortright (m. Sept. 8, 1772, Phillipsburgh / Goshen, Orange Co., N.Y.)"
+    ],
+    "confidenceScore": 91,
+    "evidenceGrade": "Provisional",
+    "primarySource": "E. M. Ruttenber & L. H. Clark, History of Orange County, New York (1881, Town of Mount Hope pioneer sketch of Jasper Writer); Orange Co., N.Y. Marriage & Probate Records (m. Sept. 8, 1772; d. Nov. 15, 1842).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "German immigrant celebrated in Ruttenber & Clark’s History of Orange County, New York (1881) as one of the earliest settlers of Mount Hope (prior to 1763) who lived past one hundred until Nov. 15, 1842; married Eve Kortright on Sept. 8, 1772, and became the direct namesake of grandson Jasper Writer Randall (1800–1879).",
+        "citation": "Ruttenber & Clark, History of Orange County, New York (1881); Orange Co. Writer Probate & Newspaper Obituaries (Nov. 1842)."
+      }
+    ],
+    "bio": "Celebrated centenarian pioneer of Orange County, New York! Emigrated as a young man from Germany via Pennsylvania to clear wilderness land in Mount Hope before 1763, wed Harlem-born Eve Kortright on Sept. 8, 1772, weathered the Revolutionary border raids of the Hudson Highlands, and lived to Nov. 15, 1842 — passing his full name directly to grandson Jasper Writer Randall.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "eve-kortright-writer",
+    "name": "Eve (Kortright) Writer",
+    "gen": 9,
+    "genTitle": "Generation 9 · 6th-Great-Grandmother · Harlem Dutch-Huguenot Descendant",
+    "years": "1752–1830",
+    "birth": "July 21, 1752 · Harlem, New York City, N.Y.",
+    "death": "Dec. 21, 1830 · Mount Hope, Orange Co., N.Y.",
+    "places": "Harlem, Manhattan, N.Y. -> Mount Hope / Otisville, Orange Co., N.Y.",
+    "branch": "holt",
+    "fatherId": "aaron-cornelissen-kortright",
+    "motherId": "margaret-delamater-kortright",
+    "spouseIds": [
+      "jasper-writer-mount-hope"
+    ],
+    "spouseNames": [
+      "Jasper Writer (m. Sept. 8, 1772, Orange Co., N.Y.)"
+    ],
+    "confidenceScore": 90,
+    "evidenceGrade": "Provisional",
+    "primarySource": "James Riker, Revised History of Harlem (City of New York): Its Origin and Early Annals (1904, Kortright & Delamater Genealogies); Ruttenber & Clark, History of Orange County, New York (1881).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born July 21, 1752 in colonial Harlem on Manhattan Island (daughter of Aaron Cornelissen Kortright & Margaret Delamater), moved with her father’s family to Orange County, New York, married Jasper Writer on Sept. 8, 1772, and died at Mount Hope on Dec. 21, 1830.",
+        "citation": "Riker, Revised History of Harlem (1904); Orange Co., N.Y. Writer Family Records."
+      }
+    ],
+    "bio": "Born on Manhattan Island in colonial Harlem in July 1752 — uniting the New Amsterdam Dutch Kortright, Bussing, and Waldron lines with French Huguenot Harlem founder Claude Le Maistre (Delamater) — she moved up the Hudson to Orange County and married Mount Hope pioneer Jasper Writer in September 1772.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "aaron-cornelissen-kortright",
+    "name": "Aaron (Arent) Cornelissen Kortright",
+    "gen": 10,
+    "genTitle": "Generation 10 · 7th-Great-Grandfather · Colonial Harlem & Orange County Freeholder",
+    "years": "1710–1789",
+    "birth": "1710 · Harlem, New York City, N.Y.",
+    "death": "1789 · Orange Co., N.Y.",
+    "places": "Harlem, Manhattan, N.Y. -> Goshen / Minisink region, Orange Co., N.Y.",
+    "role": "Colonial Harlem Dutch Patroonship Freeholder",
+    "branch": "holt",
+    "spouseIds": [
+      "margaret-delamater-kortright"
+    ],
+    "spouseNames": [
+      "Margaret Delamater"
+    ],
+    "confidenceScore": 89,
+    "evidenceGrade": "Provisional",
+    "primarySource": "James Riker, Revised History of Harlem (City of New York): Its Origin and Early Annals (1904, Kortright Family, grandson of 1663 'Spotted Cow' New Amsterdam immigrant Cornelis Jansen van Kortryk).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Documented in James Riker’s Revised History of Harlem (1904) as son of Laurens Cornelissen Kortright and Grietie Bussing (and grandson of 1663 De Bonte Koe New Amsterdam immigrant Cornelis Jansen van Kortryk); married fellow Harlem descendant Margaret Delamater and exchanged his Harlem lands for acreage in Orange County, New York.",
+        "citation": "James Riker, Revised History of Harlem (1904, Kortright & Bussing Registers)."
+      }
+    ],
+    "bio": "Grandson of 1663 *Spotted Cow* (*De Bonte Koe*) New Amsterdam passenger Cornelis Jansen van Kortryk and Harlem magistrate Arent Harmensz Bussing. Farmed ancestral Dutch lands in upper Manhattan at Harlem before trading his holdings for frontier farms in Orange County, New York.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "margaret-delamater-kortright",
+    "name": "Margaret (Delamater) Kortright",
+    "gen": 10,
+    "genTitle": "Generation 10 · 7th-Great-Grandmother · Harlem Huguenot Descendant",
+    "years": "c. 1718–1789",
+    "birth": "c. 1718 · Harlem, New York City, N.Y.",
+    "death": "1789 · Orange Co., N.Y.",
+    "places": "Harlem, Manhattan, N.Y. -> Orange Co., N.Y.",
+    "branch": "holt",
+    "fatherId": "johannes-delamater-harlem",
+    "motherId": "annetje-waldron-delamater",
+    "spouseIds": [
+      "aaron-cornelissen-kortright"
+    ],
+    "spouseNames": [
+      "Aaron (Arent) Cornelissen Kortright"
+    ],
+    "confidenceScore": 89,
+    "evidenceGrade": "Provisional",
+    "primarySource": "New York Colonial Wills (1736 Will of Johannes Delamater of Harlem, probated 1743, naming daughter 'Margreta'); James Riker, Revised History of Harlem (1904, Delamater Genealogy).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Explicitly named ('Margreta') among the children of Johannes Delamater and Annetje Waldron in Johannes Delamater’s 1736 Harlem will (probated 1743) and traced in Riker’s Revised History of Harlem as wife of Aaron Cornelissen Kortright and mother of Eve (Kortright) Writer.",
+        "citation": "New York Surrogate’s Wills (Johannes Delamater, 1736/1743); Riker, Revised History of Harlem (1904)."
+      }
+    ],
+    "bio": "Great-granddaughter of French Huguenot Harlem founder Claude Le Maistre (1611–1683, from Richebourg in Artois via Amsterdam to Flatbush and Harlem in 1652) and New Amsterdam schout Resolved Waldron; named in her father Johannes Delamater’s 1736 Harlem will before migrating with husband Aaron Kortright to Orange County.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "johannes-delamater-harlem",
+    "name": "Johannes Delamater",
+    "gen": 11,
+    "genTitle": "Generation 11 · 8th-Great-Grandfather · Colonial Harlem Freeholder",
+    "years": "1687–1743",
+    "birth": "1687 · Harlem, New York City, N.Y.",
+    "death": "1743 · Harlem, New York City, N.Y. (Will dated 1736, proved 1743)",
+    "places": "Harlem, Manhattan Island, Province of New York",
+    "role": "Colonial Manhattan Dutch-Huguenot Freeholder",
+    "branch": "holt",
+    "spouseIds": [
+      "annetje-waldron-delamater"
+    ],
+    "spouseNames": [
+      "Annetje Waldron (m. June 11, 1714, Reformed Dutch Church of New York / Harlem)"
+    ],
+    "confidenceScore": 90,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Reformed Dutch Church of New York Marriage Register (June 11, 1714); Collections of the New-York Historical Society, Abstracts of Wills (Will of Johannes Delamater, 1736/1743); Riker, Revised History of Harlem (1904).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Son of Harlem magistrate Isaac Delamater (1658–1726) and Cornelia Everts, and grandson of 1652 New Netherland Huguenot pioneer Claude Le Maistre and Hester DuBois; married Annetje Waldron on June 11, 1714 and left a 1736 Harlem will (probated 1743) naming daughter Margreta.",
+        "citation": "NY Reformed Dutch Church Marriages (June 11, 1714); NY Historical Society Abstracts of Wills (1743); Riker (1904)."
+      }
+    ],
+    "bio": "Born on Manhattan Island in 1687 as grandson of French Huguenot Harlem patentee Claude Le Maistre and Hester DuBois. Married Annetje Waldron in the Dutch Reformed Church in June 1714 and farmed in colonial Harlem until 1743.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "annetje-waldron-delamater",
+    "name": "Annetje (Waldron) Delamater",
+    "gen": 11,
+    "genTitle": "Generation 11 · 8th-Great-Grandmother · Colonial Harlem Matriarch",
+    "years": "1692–aft. 1743",
+    "birth": "1692 · Harlem, New York City, N.Y.",
+    "death": "aft. 1743 · Harlem, New York City, N.Y.",
+    "places": "Harlem, Manhattan Island, Province of New York",
+    "branch": "holt",
+    "spouseIds": [
+      "johannes-delamater-harlem"
+    ],
+    "spouseNames": [
+      "Johannes Delamater (m. June 11, 1714, Harlem / New York Dutch Reformed Church)"
+    ],
+    "confidenceScore": 90,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Reformed Dutch Church of New York Baptisms & Marriages (m. June 11, 1714); Will of Johannes Delamater (1736/1743); James Riker, Revised History of Harlem (1904, Waldron Genealogy).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Granddaughter of Peter Stuyvesant’s deputy schout-fiscaal and Harlem patentee Resolved Waldron (1616–1690); married Johannes Delamater on June 11, 1714 in the New York / Harlem Dutch Reformed Church and survived his 1743 Harlem will.",
+        "citation": "Reformed Dutch Church of New York Registers (1714); Riker, Revised History of Harlem (1904)."
+      }
+    ],
+    "bio": "Colonial Manhattan daughter of the prominent Harlem Waldron family (granddaughter of New Amsterdam official Resolved Waldron, who had arrived under Director-General Peter Stuyvesant in 1654); wed Johannes Delamater in June 1714.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "emma-niemann-gerding",
+    "name": "Emma (Niemann) Gerding",
+    "gen": 5,
+    "genTitle": "Generation 5 · Gerding 2nd-Great-Grandmother · Missouri Rhineland",
+    "years": "c. 1854–aft. 1900",
+    "birth": "c. 1854 · Warren Co., Mo.",
+    "death": "aft. 1900 · East-Central Missouri",
+    "places": "Warren County -> Missouri River German Belt, Mo.",
+    "role": "Missouri Rhineland Evangelical Farm Matriarch",
+    "branch": "gerding",
+    "badges": [
+      "MISSOURI PIONEER"
+    ],
+    "spouseIds": [
+      "henry-gerding-warren"
+    ],
+    "spouseNames": [
+      "Henry Gerding (m. March 11, 1875, Warren Co., Mo.)"
+    ],
+    "confidenceScore": 80,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Warren County, Missouri Civil Marriage Register (March 11, 1875: Henry Gerding to Emma Niemann); 1880 & 1900 East-Central Missouri Census Schedules.",
+    "researchClaims": [
+      {
+        "grade": "Established",
+        "claim": "Documented in the Warren County, Missouri civil marriage register marrying Henry Gerding on March 11, 1875.",
+        "citation": "Warren County, Missouri Marriage Register (March 11, 1875), MOGenWeb / Missouri State Archives."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Linked provisionally with husband Henry Gerding (c. 1848–1915) as mother of New Franklin farmer John Rudolph Gerding Sr. (b. c. 1885) along the MKT Railroad German Evangelical settlement corridor pending retrieval of John Rudolph Gerding Sr.’s Missouri Death Certificate.",
+        "citation": "Warren County Marriage Register (1875) & MKT Railroad German Evangelical Migration Audit."
+      }
+    ],
+    "bio": "Raised in the German-speaking farm settlements of Warren County, Missouri, Emma Niemann married Henry Gerding on March 11, 1875, uniting two Westphalian-Missouri pioneer families along the northern bluffs of the Missouri River. Her household sits at the generational bridge connecting the 1848 Franklin and Warren County Gerding pioneers to the early twentieth-century German Evangelical community of New Franklin in southern Howard County.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "charlotte-dothage-schroer",
+    "name": "Catherine Caroline Charlotte (Dothage) Meyer Schroer",
+    "gen": 5,
+    "genTitle": "Generation 5 · Gerding 2nd-Great-Grandmother · Warren & Montgomery Co. Matriarch",
+    "years": "1839–1933",
+    "birth": "1839 · Tecklenburg District, Westphalia / Warren Co., Mo.",
+    "death": "1933 · Big Spring / Rhineland District, Montgomery & Warren Cos., Mo.",
+    "places": "Pinckney & Holstein, Warren Co., Mo. -> Big Spring, Montgomery Co., Mo.",
+    "role": "Missouri Rhineland Pioneer Matriarch of the Meyer & Schroer Households",
+    "branch": "gerding",
+    "badges": [
+      "MISSOURI PIONEER"
+    ],
+    "spouseIds": [
+      "william-heinrich-schroer"
+    ],
+    "spouseNames": [
+      "Mr. Meyer / Meier (first marriage, Pinckney, Warren Co., Mo.; children incl. Gustave Rudolph Meyer, b. 1862)",
+      "William Heinrich Schroer (m. Jan. 31, 1878, Warren Co., Mo.; d. May 1, 1911)"
+    ],
+    "confidenceScore": 82,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Warren County, Missouri Marriage Register (Jan. 31, 1878: William Heinrich Schroer to widow Charlotte [Dothage] Meier); St. James Evangelical Church Records, Big Spring, Montgomery Co., Mo. (WikiTree Schroer-320).",
+    "researchClaims": [
+      {
+        "grade": "Established",
+        "claim": "Born in 1839 into the Westphalian Dothage pioneer network of southern Warren County, Missouri; widowed from her first marriage to a Meyer in Pinckney, she married widower William Heinrich Schroer (1834–1911) on Jan. 31, 1878 in Warren County and lived to age ninety-four in 1933.",
+        "citation": "Warren Co. Marriage Register (Jan. 31, 1878); WikiTree Schroer-320 & St. James Evangelical Parish Register, Big Spring, Mo."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Provisionally identified as mother of Ottilie (Schroer) Biesemeyer (b. c. 1888) within the second-marriage children of William Heinrich Schroer along the Pinckney–Big Spring–New Franklin MKT Railroad Evangelical corridor pending Ottilie’s Missouri Death Certificate check.",
+        "citation": "Pinckney, Big Spring & Immanuel UCC New Franklin Kinship Audit."
+      }
+    ],
+    "bio": "Born in 1839 into the tight-knit Tecklenburg-Westphalian Dothage community along the Missouri River bluffs of southern Warren County, Catherine Caroline Charlotte Dothage first married into the Pinckney Meyer family before wedding widower William Heinrich Schroer on January 31, 1878. Presiding over a large blended Evangelical farm household bridging Holstein, Pinckney, and Big Spring in Montgomery County, she survived until 1933 — witnessing her family’s expansion up the Katy Railroad corridor to New Franklin and Boonville.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "johann-hermann-schroer-1768",
+    "name": "Johann Hermann Schroer",
+    "gen": 7,
+    "genTitle": "Generation 7 · Westphalian Father of 1837 Pioneer Johann Heinrich Wilhelm Schroer",
+    "years": "1768–1833",
+    "birth": "June 19, 1768 · Ladbergen (Kreis Tecklenburg), Westphalia",
+    "death": "1833 · Ladbergen (Kreis Tecklenburg), Westphalia, Prussia",
+    "places": "Ladbergen, County of Tecklenburg, Westphalia, Germany",
+    "role": "Evangelical-Reformed Parish Farmer of Ladbergen",
+    "branch": "gerding",
+    "fatherId": "johan-gerdt-schroer",
+    "motherId": "anna-elisabeth-struewe",
+    "spouseIds": [
+      "anna-elisabeth-wallmann"
+    ],
+    "spouseNames": [
+      "Anna Elisabeth Wallmann (1761–1829)"
+    ],
+    "confidenceScore": 89,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Evangelische Kirchengemeinde Ladbergen Parish Registers (Baptism June 19, 1768; Family Sheet F2005, Ladbergen-Lengerich Genealogical Archive).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born June 19, 1768 in Ladbergen, County of Tecklenburg, son of Johan Gerdt Schroer (1725–1791) and Anna Elisabeth Strüwe (1726–1797); married Anna Elisabeth Wallmann (1761–1829) and fathered 1837 Missouri emigrant Johann Heinrich Wilhelm Schroer (b. Oct. 19, 1800, Ladbergen); graded Provisional solely via the downstream Schroer–Biesemeyer generation bridge.",
+        "citation": "Evangelische Kirchenbücher Ladbergen & Menno de Lange Ladbergen-Lengerich Register (Family F2005)."
+      }
+    ],
+    "bio": "Born June 19, 1768, in the Evangelical-Reformed farming parish of Ladbergen in the Prussian County of Tecklenburg, Johann Hermann Schroer worked the sandy heath and meadowlands of northern Westphalia through the Napoleonic occupation and Prussian restoration. With his wife Anna Elisabeth Wallmann he raised Johann Heinrich Wilhelm Schroer (1800–1854), who four years after Johann Hermann’s 1833 death led his young family across the Atlantic via Cincinnati to Warren County, Missouri.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "anna-elisabeth-wallmann",
+    "name": "Anna Elisabeth (Wallmann) Schroer",
+    "gen": 7,
+    "genTitle": "Generation 7 · Westphalian Mother of 1837 Pioneer Johann Heinrich Wilhelm Schroer",
+    "years": "1761–1829",
+    "birth": "1761 · Ladbergen (Kreis Tecklenburg), Westphalia",
+    "death": "1829 · Ladbergen (Kreis Tecklenburg), Westphalia, Prussia",
+    "places": "Ladbergen, County of Tecklenburg, Westphalia, Germany",
+    "branch": "gerding",
+    "fatherId": "johan-herman-hoelscher-wallmann",
+    "motherId": "christina-elisabeth-hasselman",
+    "spouseIds": [
+      "johann-hermann-schroer-1768"
+    ],
+    "spouseNames": [
+      "Johann Hermann Schroer (1768–1833)"
+    ],
+    "confidenceScore": 89,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Evangelische Kirchengemeinde Ladbergen Parish Registers (1761–1829; Family Sheet F2005, Ladbergen-Lengerich Archive).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born in 1761 in Ladbergen to Johan Herman Hölscher gen. Wallmann (1725–1785) and Christina Elisabeth Hasselman (c. 1738–1793); wife of Johann Hermann Schroer (1768–1833) and mother of Oct. 19, 1800 baptizand Johann Heinrich Wilhelm Schroer.",
+        "citation": "Evangelische Kirchenbücher Ladbergen (Menno de Lange Ladbergen-Lengerich Database, Family F2005)."
+      }
+    ],
+    "bio": "Born in 1761 during the closing campaigns of the Seven Years’ War in Westphalia, Anna Elisabeth Wallmann grew up on a traditional Tecklenburg farmstead where her father bore the Westphalian farm-surname alias ('genannt Wallmann'). Marrying Johann Hermann Schroer in Ladbergen, she raised the generation that joined the great 1830s Ladbergen chain migration to Ohio and the Missouri River valley.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "johann-wilhelm-kuck",
+    "name": "Johann Wilhelm Kuck",
+    "gen": 7,
+    "genTitle": "Generation 7 · Westphalian Father of 1837 Pioneer Maria Elsabein (Kuck) Schroer",
+    "years": "1777–1864",
+    "birth": "Aug. 2, 1777 · Ladbergen (Kreis Tecklenburg), Westphalia",
+    "death": "Oct. 24, 1864 · Ladbergen (Kreis Tecklenburg), Westphalia, Prussia",
+    "places": "Ladbergen, County of Tecklenburg, Westphalia, Germany",
+    "role": "87-Year Westphalian Smallholder of Ladbergen",
+    "branch": "gerding",
+    "fatherId": "johan-christian-kuck",
+    "motherId": "anna-elsabein-schoppenhorst",
+    "spouseIds": [
+      "catharina-elisabeth-dauve"
+    ],
+    "spouseNames": [
+      "Catharina Elisabeth Dauve (m. Sept. 14, 1800, Ladbergen; d. Aug. 8, 1834)",
+      "Anna Christina Elisabeth Kohnhorst (m. Dec. 5, 1834, Ladbergen)"
+    ],
+    "confidenceScore": 89,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Evangelische Kirchengemeinde Ladbergen Parish Registers (b. Aug. 2, 1777; m. Sept. 14, 1800; d. Oct. 24, 1864; Ladbergen-Lengerich Archive).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born Aug. 2, 1777 in Ladbergen to Johan Christian Kuck (1740–1826) and Anna Elsabein Schoppenhorst (1739–1811); married Catharina Elisabeth Dauve on Sept. 14, 1800 in Ladbergen, fathering Missouri pioneer Maria Elsabein (Kuck) Schroer (b. June 22, 1807), and died in Ladbergen on Oct. 24, 1864 at age 87.",
+        "citation": "Evangelische Kirchenbücher Ladbergen & Menno de Lange Ladbergen-Lengerich Register."
+      }
+    ],
+    "bio": "Born August 2, 1777, in Ladbergen, Westphalia, Johann Wilhelm Kuck married Catharina Elisabeth Dauve on September 14, 1800, and witnessed half of Ladbergen’s youth depart for America in the 1830s — including his daughter Maria Elsabein (Kuck) Schroer and her husband Johann Heinrich Wilhelm Schroer, who settled in Warren County, Missouri, in 1837. Remaining in his native Tecklenburg parish after remarrying late in 1834, he lived to eighty-seven, dying on October 24, 1864.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "catharina-elisabeth-dauve",
+    "name": "Catharina Elisabeth (Dauve) Kuck",
+    "gen": 7,
+    "genTitle": "Generation 7 · Westphalian Mother of 1837 Pioneer Maria Elsabein (Kuck) Schroer",
+    "years": "c. 1780–1834",
+    "birth": "c. 1780 · Ladbergen area (Kreis Tecklenburg), Westphalia",
+    "death": "Aug. 8, 1834 · Ladbergen (Kreis Tecklenburg), Westphalia, Prussia",
+    "places": "Ladbergen, County of Tecklenburg, Westphalia, Germany",
+    "branch": "gerding",
+    "spouseIds": [
+      "johann-wilhelm-kuck"
+    ],
+    "spouseNames": [
+      "Johann Wilhelm Kuck (m. Sept. 14, 1800, Ladbergen)"
+    ],
+    "confidenceScore": 88,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Evangelische Kirchengemeinde Ladbergen Marriage & Burial Registers (m. Sept. 14, 1800; d. Aug. 8, 1834; Ladbergen-Lengerich Archive).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Married Johann Wilhelm Kuck (1777–1864) on Sept. 14, 1800 in the Evangelical Church of Ladbergen; mother of Maria Elsabein Kuck (b. June 22, 1807; m. July 24, 1831 Johann Heinrich Wilhelm Schroer) and died in Ladbergen on Aug. 8, 1834.",
+        "citation": "Evangelische Kirchenbücher Ladbergen (Marriage 1800, Baptism 1807, Burial Aug. 8, 1834)."
+      },
+      {
+        "grade": "Lead",
+        "claim": "Earlier Dauve baptismal parentage in the Tecklenburg/Münsterland border parishes is recorded as unlinked ('Onbekend') in current Ladbergen parish reconstructions.",
+        "citation": "Ladbergen-Lengerich Genealogical Database."
+      }
+    ],
+    "bio": "Wed to Johann Wilhelm Kuck in the Evangelical parish church of Ladbergen on September 14, 1800, Catharina Elisabeth Dauve raised her family through the turbulent years when Tecklenburg passed briefly into Napoleon’s Grand Duchy of Berg and French Empire before returning to Prussia. She saw her daughter Maria Elsabein marry Johann Heinrich Wilhelm Schroer in July 1831 and died in Ladbergen on August 8, 1834, three months before the birth of her Missouri-bound grandson William Heinrich Schroer.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "johan-gerdt-schroer",
+    "name": "Johan Gerdt (Gerhard) Schroer",
+    "gen": 8,
+    "genTitle": "Generation 8 · 18th-Century Ladbergen Schroer Patriarch",
+    "years": "1725–1791",
+    "birth": "1725 · Ladbergen (Kreis Tecklenburg), Westphalia",
+    "death": "1791 · Ladbergen (Kreis Tecklenburg), Westphalia, Prussia",
+    "places": "Ladbergen, County of Tecklenburg, Kingdom of Prussia",
+    "role": "18th-Century Prussian Yeoman of Ladbergen",
+    "branch": "gerding",
+    "fatherId": "christian-schroer-1694",
+    "motherId": "elsabein-elshove",
+    "spouseIds": [
+      "anna-elisabeth-struewe"
+    ],
+    "spouseNames": [
+      "Anna Elisabeth Strüwe (1726–1797)"
+    ],
+    "confidenceScore": 87,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Evangelische Kirchengemeinde Ladbergen Parish Registers (1725–1791; Ladbergen-Lengerich Archive).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born in 1725 in Ladbergen, son of Christian Schroer (c. 1694–1736) and Elsabein Elshove (b. c. 1695); married Anna Elisabeth Strüwe (1726–1797) and fathered Johann Hermann Schroer (b. June 19, 1768) before dying in Ladbergen in 1791.",
+        "citation": "Evangelische Kirchenbücher Ladbergen (Menno de Lange Ladbergen-Lengerich Register)."
+      }
+    ],
+    "bio": "Born in Ladbergen in 1725 under King Frederick William I of Prussia — eighteen years after Prussia acquired the County of Tecklenburg — Johan Gerdt Schroer lost his father at age eleven and grew to steward the Schroer family holding alongside his wife Anna Elisabeth Strüwe throughout the reign of Frederick the Great, dying in 1791.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "anna-elisabeth-struewe",
+    "name": "Anna Elisabeth (Strüwe) Schroer",
+    "gen": 8,
+    "genTitle": "Generation 8 · 18th-Century Westphalian Ancestor in Ladbergen",
+    "years": "1726–1797",
+    "birth": "1726 · Ladbergen (Kreis Tecklenburg), Westphalia",
+    "death": "1797 · Ladbergen (Kreis Tecklenburg), Westphalia, Prussia",
+    "places": "Ladbergen, County of Tecklenburg, Kingdom of Prussia",
+    "branch": "gerding",
+    "fatherId": "everwin-struewe",
+    "motherId": "elsabein-struewe",
+    "spouseIds": [
+      "johan-gerdt-schroer"
+    ],
+    "spouseNames": [
+      "Johan Gerdt Schroer (1725–1791)"
+    ],
+    "confidenceScore": 87,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Evangelische Kirchengemeinde Ladbergen Parish Registers (1726–1797; Ladbergen-Lengerich Archive).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born in 1726 in Ladbergen, daughter of Everwin Strüwe (1670–1735) and Elsabein (1685–1731); married Johan Gerdt Schroer (1725–1791) and died in Ladbergen in 1797.",
+        "citation": "Evangelische Kirchenbücher Ladbergen (Menno de Lange Ladbergen-Lengerich Register)."
+      }
+    ],
+    "bio": "Orphaned in early childhood when her mother Elsabein died in 1731 and her father Everwin Strüwe followed in 1735, Anna Elisabeth Strüwe married fellow Ladbergen villager Johan Gerdt Schroer and anchored the Schroer farmstead for nearly half a century until her death in 1797.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "johan-herman-hoelscher-wallmann",
+    "name": "Johan Herman Hölscher gen. Wallmann",
+    "gen": 8,
+    "genTitle": "Generation 8 · Master of the Wallmann Farmstead in Ladbergen",
+    "years": "1725–1785",
+    "birth": "1725 · Ladbergen (Kreis Tecklenburg), Westphalia",
+    "death": "1785 · Ladbergen (Kreis Tecklenburg), Westphalia, Prussia",
+    "places": "Ladbergen, County of Tecklenburg, Kingdom of Prussia",
+    "role": "Westphalian Colonus Bearing the Hofname 'genannt Wallmann'",
+    "branch": "gerding",
+    "fatherId": "jacob-hoelscher-ladbergen",
+    "motherId": "anna-storck-hoelscher",
+    "spouseIds": [
+      "christina-elisabeth-hasselman"
+    ],
+    "spouseNames": [
+      "Christina Elisabeth Hasselman (m. March 26, 1760, Ladbergen)"
+    ],
+    "confidenceScore": 87,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Evangelische Kirchengemeinde Ladbergen Marriage & Baptism Registers (m. March 26, 1760; 1725–1785; Ladbergen-Lengerich Archive).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born in 1725 in Ladbergen to Jacob Hölscher (c. 1690–1758) and Anna Storck (b. c. 1695); assumed the Westphalian farmstead name 'genannt Wallmann', married Christina Elisabeth Hasselman on March 26, 1760 in Ladbergen, and died in 1785.",
+        "citation": "Evangelische Kirchenbücher Ladbergen (Menno de Lange Ladbergen-Lengerich Register)."
+      }
+    ],
+    "bio": "Born a Hölscher in Ladbergen in 1725, Johan Herman took on the traditional Westphalian farm-surname custom ('genannt Wallmann') upon assuming tenure of the Wallmann holding, where the ancient Hofname superseded a tenant’s birth surname in parish and manorial rolls. He married Christina Elisabeth Hasselman in Ladbergen on March 26, 1760, and farmed there until his death in 1785.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "christina-elisabeth-hasselman",
+    "name": "Christina Elisabeth (Hasselman) Wallmann",
+    "gen": 8,
+    "genTitle": "Generation 8 · 18th-Century Westphalian Ancestor in Ladbergen",
+    "years": "c. 1738–1793",
+    "birth": "c. 1738 · Ladbergen (Kreis Tecklenburg), Westphalia",
+    "death": "1793 · Ladbergen (Kreis Tecklenburg), Westphalia, Prussia",
+    "places": "Ladbergen, County of Tecklenburg, Kingdom of Prussia",
+    "branch": "gerding",
+    "spouseIds": [
+      "johan-herman-hoelscher-wallmann"
+    ],
+    "spouseNames": [
+      "Johan Herman Hölscher gen. Wallmann (m. March 26, 1760, Ladbergen)"
+    ],
+    "confidenceScore": 87,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Evangelische Kirchengemeinde Ladbergen Marriage & Burial Registers (m. March 26, 1760; d. 1793; Ladbergen-Lengerich Archive).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born c. 1738; married Johan Herman Hölscher gen. Wallmann on March 26, 1760 in the Evangelical Church of Ladbergen, bore daughter Anna Elisabeth Wallmann in 1761, and died in Ladbergen in 1793.",
+        "citation": "Evangelische Kirchenbücher Ladbergen (Marriage March 26, 1760; Burial 1793)."
+      }
+    ],
+    "bio": "Marrying Johan Herman Hölscher gen. Wallmann at Ladbergen’s Reformed parish church on March 26, 1760, Christina Elisabeth Hasselman managed the Wallmann household across three decades of eighteenth-century Westphalian village life until her death in 1793.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "johan-christian-kuck",
+    "name": "Johan Christian Kuck",
+    "gen": 8,
+    "genTitle": "Generation 8 · 18th-Century Ladbergen Kuck Patriarch",
+    "years": "1740–1826",
+    "birth": "1740 · Overbeck, Ladbergen (Kreis Tecklenburg), Westphalia",
+    "death": "Jan. 18, 1826 · Ladbergen (Kreis Tecklenburg), Westphalia, Prussia",
+    "places": "Overbeck & Ladbergen, County of Tecklenburg, Westphalia, Germany",
+    "role": "85-Year Westphalian Farmer of Ladbergen",
+    "branch": "gerding",
+    "fatherId": "herman-kuck-overbeck",
+    "motherId": "elsabein-storck-kuck",
+    "spouseIds": [
+      "anna-elsabein-schoppenhorst"
+    ],
+    "spouseNames": [
+      "Anna Elsabein Schoppenhorst (1739–1811)"
+    ],
+    "confidenceScore": 87,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Evangelische Kirchengemeinde Ladbergen Parish Registers (1740 – Jan. 18, 1826; Ladbergen-Lengerich Archive).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born in 1740 in Ladbergen to Overbeck colonus Herman Kuck (c. 1682–1760) and Elsabein Storck (c. 1696–1768); married Anna Elsabein Schoppenhorst (1739–1811), fathered Johann Wilhelm Kuck (1777–1864), and died in Ladbergen on Jan. 18, 1826.",
+        "citation": "Evangelische Kirchenbücher Ladbergen (Menno de Lange Ladbergen-Lengerich Register)."
+      }
+    ],
+    "bio": "Born in 1740 — the year Frederick the Great ascended the Prussian throne — on his father’s Overbeck colonate in Ladbergen, Johan Christian Kuck married Anna Elsabein Schoppenhorst and lived to eighty-five, dying in Ladbergen on January 18, 1826, only eleven years before his granddaughter Maria Elsabein (Kuck) Schroer sailed for America.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "anna-elsabein-schoppenhorst",
+    "name": "Anna Elsabein (Schoppenhorst) Kuck",
+    "gen": 8,
+    "genTitle": "Generation 8 · 18th-Century Westphalian Ancestor in Ladbergen",
+    "years": "1739–1811",
+    "birth": "1739 · Ladbergen (Kreis Tecklenburg), Westphalia",
+    "death": "May 22, 1811 · Ladbergen (Kreis Tecklenburg), French Empire (Dept. of Upper Ems)",
+    "places": "Ladbergen, County of Tecklenburg, Westphalia, Germany",
+    "branch": "gerding",
+    "fatherId": "herman-manuel-schoppenhorst",
+    "motherId": "catharina-elisabeth-kortluecke",
+    "spouseIds": [
+      "johan-christian-kuck"
+    ],
+    "spouseNames": [
+      "Johan Christian Kuck (1740–1826)"
+    ],
+    "confidenceScore": 87,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Evangelische Kirchengemeinde Ladbergen Parish Registers (b. 1739; d. May 22, 1811; Ladbergen-Lengerich Archive).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born in 1739 in Ladbergen, second child of Herman Manuel Schoppenhorst (1709–1789) and Catharina Elisabeth Kortlücke (1717–1772); married Johan Christian Kuck (1740–1826) and died in Ladbergen on May 22, 1811.",
+        "citation": "Evangelische Kirchenbücher Ladbergen (Menno de Lange Ladbergen-Lengerich Register)."
+      }
+    ],
+    "bio": "Born in 1739 into the old Schoppenhorst farming clan of Ladbergen, Anna Elsabein Schoppenhorst married Johan Christian Kuck and saw her parish annexed briefly into Napoleon’s French Department of the Upper Ems shortly before her death on May 22, 1811.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "christian-schroer-1694",
+    "name": "Christian Schroer",
+    "gen": 9,
+    "genTitle": "Generation 9 · Early 18th-Century Ladbergen Schroer Ancestor",
+    "years": "c. 1694–1736",
+    "birth": "c. 1694 · Ladbergen, County of Tecklenburg, Westphalia",
+    "death": "Nov. 26, 1736 · Ladbergen, County of Tecklenburg, Kingdom of Prussia",
+    "places": "Ladbergen, County of Tecklenburg, Westphalia, Germany",
+    "role": "Early Prussian-Tecklenburg Parish Farmer",
+    "branch": "gerding",
+    "spouseIds": [
+      "elsabein-elshove"
+    ],
+    "spouseNames": [
+      "Elsabein Elshove (m. Nov. 1, 1718, Ladbergen)"
+    ],
+    "confidenceScore": 86,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Evangelische Kirchengemeinde Ladbergen Marriage & Burial Registers (m. Nov. 1, 1718; d. Nov. 26, 1736; Ladbergen-Lengerich Archive).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born c. 1694 in Ladbergen; married Elsabein Elshove on Nov. 1, 1718 in the Evangelical Church of Ladbergen, fathered Johan Gerdt Schroer (1725–1791), and was buried in Ladbergen on Nov. 26, 1736.",
+        "citation": "Evangelische Kirchenbücher Ladbergen (Marriage Nov. 1, 1718; Burial Nov. 26, 1736)."
+      }
+    ],
+    "bio": "Born around 1694 while Tecklenburg was still contested between the Counts of Bentheim-Tecklenburg and Solms-Braunfels prior to its 1707 purchase by Prussia, Christian Schroer married Elsabein Elshove in Ladbergen on November 1, 1718, and founded the documented eighteenth-century Schroer line before his early death on November 26, 1736.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "elsabein-elshove",
+    "name": "Elsabein (Elshove) Schroer",
+    "gen": 9,
+    "genTitle": "Generation 9 · Early 18th-Century Ladbergen Matriarch",
+    "years": "c. 1695–aft. 1725",
+    "birth": "c. 1695 · Ladbergen, County of Tecklenburg, Westphalia",
+    "death": "aft. 1725 · Ladbergen, County of Tecklenburg, Kingdom of Prussia",
+    "places": "Ladbergen, County of Tecklenburg, Westphalia, Germany",
+    "branch": "gerding",
+    "spouseIds": [
+      "christian-schroer-1694"
+    ],
+    "spouseNames": [
+      "Christian Schroer (m. Nov. 1, 1718, Ladbergen)"
+    ],
+    "confidenceScore": 86,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Evangelische Kirchengemeinde Ladbergen Marriage & Baptism Registers (m. Nov. 1, 1718; Ladbergen-Lengerich Archive).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born c. 1695 in Ladbergen; married Christian Schroer on Nov. 1, 1718 in Ladbergen and bore Johan Gerdt Schroer in 1725.",
+        "citation": "Evangelische Kirchenbücher Ladbergen (Marriage Nov. 1, 1718)."
+      }
+    ],
+    "bio": "Carrying the old Westphalian topographic farm name Elshove ('alder farmstead'), Elsabein Elshove married Christian Schroer at Ladbergen on November 1, 1718, and sustained the Schroer household after her husband’s premature death in November 1736.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "everwin-struewe",
+    "name": "Everwin Strüwe",
+    "gen": 9,
+    "genTitle": "Generation 9 · 17th-Century Westphalian Patriarch in Ladbergen",
+    "years": "1670–1735",
+    "birth": "1670 · Ladbergen, County of Tecklenburg, Holy Roman Empire",
+    "death": "1735 · Ladbergen, County of Tecklenburg, Kingdom of Prussia",
+    "places": "Ladbergen, County of Tecklenburg, Westphalia, Germany",
+    "branch": "gerding",
+    "spouseIds": [
+      "elsabein-struewe"
+    ],
+    "spouseNames": [
+      "Elsabein (1685–1731)"
+    ],
+    "confidenceScore": 85,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Evangelische Kirchengemeinde Ladbergen Parish Registers (1670–1735; Ladbergen-Lengerich Archive).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Recorded in Ladbergen parish reconstructions with lifespan 1670–1735; husband of Elsabein (1685–1731) and father of Anna Elisabeth (Strüwe) Schroer (1726–1797).",
+        "citation": "Evangelische Kirchenbücher Ladbergen (Menno de Lange Ladbergen-Lengerich Register)."
+      }
+    ],
+    "bio": "Born in Ladbergen in 1670 — barely two decades after the Peace of Westphalia had been signed in neighboring Münster and Osnabrück — Everwin Strüwe lived sixty-five years across the transition from comital Bentheim-Tecklenburg rule to the Kingdom of Prussia, dying in 1735.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "elsabein-struewe",
+    "name": "Elsabein (—) Strüwe",
+    "gen": 9,
+    "genTitle": "Generation 9 · 17th-Century Westphalian Matriarch in Ladbergen",
+    "years": "1685–1731",
+    "birth": "1685 · County of Tecklenburg, Westphalia, Holy Roman Empire",
+    "death": "1731 · Ladbergen, County of Tecklenburg, Kingdom of Prussia",
+    "places": "Ladbergen, County of Tecklenburg, Westphalia, Germany",
+    "branch": "gerding",
+    "spouseIds": [
+      "everwin-struewe"
+    ],
+    "spouseNames": [
+      "Everwin Strüwe (1670–1735)"
+    ],
+    "confidenceScore": 85,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Evangelische Kirchengemeinde Ladbergen Parish Registers (1685–1731; Ladbergen-Lengerich Archive).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born in 1685 and died in 1731 in Ladbergen; wife of Everwin Strüwe (1670–1735) and mother of Anna Elisabeth (Strüwe) Schroer (b. 1726).",
+        "citation": "Evangelische Kirchenbücher Ladbergen (Menno de Lange Ladbergen-Lengerich Register)."
+      }
+    ],
+    "bio": "Born in 1685 in the Reformed Westphalian countryside of Tecklenburg, Elsabein married Everwin Strüwe of Ladbergen and died in 1731 when her daughter Anna Elisabeth was five years old.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "jacob-hoelscher-ladbergen",
+    "name": "Jacob Hölscher",
+    "gen": 9,
+    "genTitle": "Generation 9 · 17th-Century Ladbergen Hölscher Patriarch",
+    "years": "c. 1690–1758",
+    "birth": "c. 1690 · Ladbergen, County of Tecklenburg, Holy Roman Empire",
+    "death": "Feb. 21, 1758 · Ladbergen, County of Tecklenburg, Kingdom of Prussia",
+    "places": "Ladbergen, County of Tecklenburg, Westphalia, Germany",
+    "role": "Westphalian Parish Craftsman & Farmer (Hölscher = Wooden-Shoe Maker)",
+    "branch": "gerding",
+    "spouseIds": [
+      "anna-storck-hoelscher"
+    ],
+    "spouseNames": [
+      "Anna Storck (m. June 4, 1716, Ladbergen)"
+    ],
+    "confidenceScore": 86,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Evangelische Kirchengemeinde Ladbergen Marriage & Burial Registers (m. June 4, 1716; d. Feb. 21, 1758; Ladbergen-Lengerich Archive).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born c. 1690; married Anna Storck on June 4, 1716 in Ladbergen, fathered Johan Herman Hölscher gen. Wallmann (1725–1785), and died in Ladbergen on Feb. 21, 1758.",
+        "citation": "Evangelische Kirchenbücher Ladbergen (Marriage June 4, 1716; Burial Feb. 21, 1758)."
+      }
+    ],
+    "bio": "Bearing the classic Low German occupational surname Hölscher ('maker of wooden clogs'), Jacob Hölscher married Anna Storck at Ladbergen on June 4, 1716, and lived into the opening winters of the Seven Years’ War, dying on February 21, 1758.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "anna-storck-hoelscher",
+    "name": "Anna (Storck) Hölscher",
+    "gen": 9,
+    "genTitle": "Generation 9 · Early 18th-Century Ladbergen Ancestor",
+    "years": "c. 1695–aft. 1725",
+    "birth": "c. 1695 · Ladbergen, County of Tecklenburg, Holy Roman Empire",
+    "death": "aft. 1725 · Ladbergen, County of Tecklenburg, Kingdom of Prussia",
+    "places": "Ladbergen, County of Tecklenburg, Westphalia, Germany",
+    "branch": "gerding",
+    "spouseIds": [
+      "jacob-hoelscher-ladbergen"
+    ],
+    "spouseNames": [
+      "Jacob Hölscher (m. June 4, 1716, Ladbergen)"
+    ],
+    "confidenceScore": 86,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Evangelische Kirchengemeinde Ladbergen Marriage & Baptism Registers (m. June 4, 1716; Ladbergen-Lengerich Archive).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born c. 1695 in Ladbergen; married Jacob Hölscher on June 4, 1716 in Ladbergen and bore Johan Herman Hölscher gen. Wallmann in 1725.",
+        "citation": "Evangelische Kirchenbücher Ladbergen (Marriage June 4, 1716)."
+      }
+    ],
+    "bio": "A daughter of Ladbergen’s Storck farming family, Anna Storck wed Jacob Hölscher on June 4, 1716, in the Reformed church of Ladbergen and raised the son who united the Hölscher and Wallmann farm lines.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "herman-kuck-overbeck",
+    "name": "Herman Kuck",
+    "gen": 9,
+    "genTitle": "Generation 9 · Colon zu Overbeck (Haus Marck Estate, Ladbergen)",
+    "years": "c. 1682–1760",
+    "birth": "c. 1682 · Overbeck, Ladbergen, County of Tecklenburg, Holy Roman Empire",
+    "death": "March 9, 1760 · Overbeck, Ladbergen, County of Tecklenburg, Kingdom of Prussia",
+    "places": "Bauerschaft Overbeck, Ladbergen (Eigenbehörig to Haus Marck), Tecklenburg, Westphalia",
+    "role": "Colon zu Overbeck · Hereditary Tenant of Noble Manor Haus Marck",
+    "branch": "gerding",
+    "fatherId": "gerdt-kuck-ladbergen",
+    "motherId": "liesabeth-kuck-ladbergen",
+    "spouseIds": [
+      "elsabein-storck-kuck"
+    ],
+    "spouseNames": [
+      "Elsabein Storck (m. Nov. 2, 1715, Ladbergen)"
+    ],
+    "confidenceScore": 86,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Evangelische Kirchengemeinde Ladbergen & Haus Marck Manorial Rolls (m. Nov. 2, 1715; d. March 9, 1760; Ladbergen-Lengerich Archive).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born c. 1682 to Gerdt Kuck (c. 1655–1727) and Liesabeth (c. 1652–1727); documented as 'Colon zu Overbeck, eigen an Haus Marck', married Elsabein Storck on Nov. 2, 1715 in Ladbergen, fathered Johan Christian Kuck (1740–1826), and died March 9, 1760.",
+        "citation": "Evangelische Kirchenbücher Ladbergen & Haus Marck Estate Records (Menno de Lange Ladbergen-Lengerich Register)."
+      }
+    ],
+    "bio": "Born around 1682 in the Ladbergen hamlet of Overbeck, Herman Kuck is explicitly recorded in Westphalian parish and manorial registers as 'Colon zu Overbeck, eigen an Haus Marck' — hereditary tenant-farmer bound to the moated Tecklenburg noble seat of Haus Marck near Tecklenburg, where Major Friedrich von Romberg and the counts of Tecklenburg held feudal dues. Marrying Elsabein Storck on November 2, 1715, he stewarded the Overbeck colonate until his death at age seventy-eight on March 9, 1760.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "elsabein-storck-kuck",
+    "name": "Elsabein (Storck) Kuck",
+    "gen": 9,
+    "genTitle": "Generation 9 · Mistress of the Overbeck Kuck Colonate in Ladbergen",
+    "years": "c. 1696–1768",
+    "birth": "c. 1696 · Ladbergen, County of Tecklenburg, Holy Roman Empire",
+    "death": "Jan. 13, 1768 · Overbeck, Ladbergen, County of Tecklenburg, Kingdom of Prussia",
+    "places": "Overbeck & Ladbergen, County of Tecklenburg, Westphalia, Germany",
+    "branch": "gerding",
+    "spouseIds": [
+      "herman-kuck-overbeck"
+    ],
+    "spouseNames": [
+      "Herman Kuck (m. Nov. 2, 1715, Ladbergen)"
+    ],
+    "confidenceScore": 86,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Evangelische Kirchengemeinde Ladbergen Marriage & Burial Registers (m. Nov. 2, 1715; d. Jan. 13, 1768; Ladbergen-Lengerich Archive).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born c. 1696; married Overbeck colonus Herman Kuck on Nov. 2, 1715 in Ladbergen, bore son Johan Christian Kuck in 1740, and died in Ladbergen on Jan. 13, 1768.",
+        "citation": "Evangelische Kirchenbücher Ladbergen (Marriage Nov. 2, 1715; Burial Jan. 13, 1768)."
+      }
+    ],
+    "bio": "Marrying Overbeck tenant-farmer Herman Kuck in Ladbergen on November 2, 1715, Elsabein Storck presided over the Kuck farmstead for more than half a century, surviving the Seven Years’ War in Westphalia and dying on January 13, 1768.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "herman-manuel-schoppenhorst",
+    "name": "Herman Manuel Schoppenhorst",
+    "gen": 9,
+    "genTitle": "Generation 9 · 18th-Century Ladbergen Schoppenhorst Patriarch",
+    "years": "1709–1789",
+    "birth": "1709 · Ladbergen, County of Tecklenburg, Kingdom of Prussia",
+    "death": "Jan. 20, 1789 · Ladbergen, County of Tecklenburg, Kingdom of Prussia",
+    "places": "Ladbergen, County of Tecklenburg, Westphalia, Germany",
+    "role": "80-Year Master of the Schoppenhorst Holding in Ladbergen",
+    "branch": "gerding",
+    "spouseIds": [
+      "catharina-elisabeth-kortluecke"
+    ],
+    "spouseNames": [
+      "Catharina Elisabeth 'Liesabeth' Kortlücke (m. Sept. 16, 1736, Ladbergen)"
+    ],
+    "confidenceScore": 86,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Evangelische Kirchengemeinde Ladbergen Parish Registers (1709 – Jan. 20, 1789; m. Sept. 16, 1736; Ladbergen-Lengerich Archive).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born in 1709 in Ladbergen; married Catharina Elisabeth Kortlücke on Sept. 16, 1736 in Ladbergen, fathered six documented children including Anna Elsabein (Schoppenhorst) Kuck (1739–1811), and died Jan. 20, 1789.",
+        "citation": "Evangelische Kirchenbücher Ladbergen (Menno de Lange Ladbergen-Lengerich Register)."
+      }
+    ],
+    "bio": "Born in 1709 just two years after Tecklenburg entered the Kingdom of Prussia, Herman Manuel Schoppenhorst married Catharina Elisabeth Kortlücke on September 16, 1736, raised six children on the Schoppenhorst farmstead in Ladbergen, and died at eighty on January 20, 1789 — six months before the storming of the Bastille.",
+    "fatherId": "christian-schoppenhorst",
+    "motherId": "catharina-schoppenhorst",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "catharina-elisabeth-kortluecke",
+    "name": "Catharina Elisabeth \"Liesabeth\" (Kortlücke) Schoppenhorst",
+    "gen": 9,
+    "genTitle": "Generation 9 · 18th-Century Westphalian Ancestor in Ladbergen",
+    "years": "1717–1772",
+    "birth": "Bapt. Jan. 17, 1717 · Evangelische Kirche, Ladbergen, Tecklenburg, Prussia",
+    "death": "May 14, 1772 · Ladbergen, County of Tecklenburg, Kingdom of Prussia",
+    "places": "Ladbergen, County of Tecklenburg, Westphalia, Germany",
+    "branch": "gerding",
+    "spouseIds": [
+      "herman-manuel-schoppenhorst"
+    ],
+    "spouseNames": [
+      "Herman Manuel Schoppenhorst (m. Sept. 16, 1736, Ladbergen)"
+    ],
+    "confidenceScore": 86,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Evangelische Kirchengemeinde Ladbergen Baptism, Marriage & Burial Registers (bapt. Jan. 17, 1717; m. Sept. 16, 1736; d. May 14, 1772).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Baptized Jan. 17, 1717 in Ladbergen; married Herman Manuel Schoppenhorst on Sept. 16, 1736 in Ladbergen, bore six children between 1737 and 1756, and died May 14, 1772.",
+        "citation": "Evangelische Kirchenbücher Ladbergen (Baptism Jan. 17, 1717; Marriage Sept. 16, 1736; Burial May 14, 1772)."
+      }
+    ],
+    "bio": "Baptized at Ladbergen’s Reformed parish church on January 17, 1717, Catharina Elisabeth 'Liesabeth' Kortlücke wed Herman Manuel Schoppenhorst at nineteen in September 1736 and raised six surviving sons and daughters before her death on May 14, 1772.",
+    "fatherId": "johan-kortluecke",
+    "motherId": "catharina-moeller-kortluecke",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "gerdt-kuck-ladbergen",
+    "name": "Gerdt Kuck",
+    "gen": 10,
+    "genTitle": "Generation 10 · 17th-Century Post-Thirty Years’ War Patriarch of Overbeck",
+    "years": "c. 1655–1727",
+    "birth": "c. 1655 · Overbeck, Ladbergen, County of Tecklenburg, Holy Roman Empire",
+    "death": "1727 · Overbeck, Ladbergen, County of Tecklenburg, Kingdom of Prussia",
+    "places": "Bauerschaft Overbeck, Ladbergen, County of Tecklenburg, Westphalia",
+    "role": "17th-Century Westphalian Farmer Rebuilding Post-1648 Tecklenburg",
+    "branch": "gerding",
+    "spouseIds": [
+      "liesabeth-kuck-ladbergen"
+    ],
+    "spouseNames": [
+      "Liesabeth (c. 1652–1727)"
+    ],
+    "confidenceScore": 84,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Evangelische Kirchengemeinde Ladbergen Parish & Burial Registers (c. 1655–1727; Ladbergen-Lengerich Archive).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Documented at the head of the Overbeck Kuck lineage in Ladbergen (c. 1655–1727); husband of Liesabeth (c. 1652–1727) and father of Haus Marck colonus Herman Kuck (c. 1682–1760).",
+        "citation": "Evangelische Kirchenbücher Ladbergen (Menno de Lange Ladbergen-Lengerich Register)."
+      }
+    ],
+    "bio": "Born around 1655 just seven years after the 1648 Peace of Westphalia ended the devastation of the Thirty Years’ War across Münsterland and Tecklenburg, Gerdt Kuck worked the Overbeck farmstead in Ladbergen alongside his wife Liesabeth for more than four decades until both died in the year 1727.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "liesabeth-kuck-ladbergen",
+    "name": "Liesabeth (—) Kuck",
+    "gen": 10,
+    "genTitle": "Generation 10 · 17th-Century Westphalian Matriarch of Overbeck",
+    "years": "c. 1652–1727",
+    "birth": "c. 1652 · County of Tecklenburg, Westphalia, Holy Roman Empire",
+    "death": "1727 · Overbeck, Ladbergen, County of Tecklenburg, Kingdom of Prussia",
+    "places": "Bauerschaft Overbeck, Ladbergen, County of Tecklenburg, Westphalia",
+    "branch": "gerding",
+    "spouseIds": [
+      "gerdt-kuck-ladbergen"
+    ],
+    "spouseNames": [
+      "Gerdt Kuck (c. 1655–1727)"
+    ],
+    "confidenceScore": 84,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Evangelische Kirchengemeinde Ladbergen Burial & Family Reconstructions (c. 1652–1727; Ladbergen-Lengerich Archive).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born c. 1652 and died in 1727 in Ladbergen in the same year as her husband Gerdt Kuck (c. 1655–1727); mother of Overbeck colonus Herman Kuck (c. 1682–1760).",
+        "citation": "Evangelische Kirchenbücher Ladbergen (Menno de Lange Ladbergen-Lengerich Register)."
+      }
+    ],
+    "bio": "Born around 1652 in the wake of the Peace of Westphalia, Liesabeth shared a half-century marriage with Gerdt Kuck in the Overbeck hamlet of Ladbergen, where both passed away in 1727.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "robert-wood-fonda",
+    "name": "Robert Wood",
+    "gen": 7,
+    "genTitle": "Generation 7 · 4th-Great-Grandfather · English Immigrant to Fonda, N.Y.",
+    "years": "1800–1852",
+    "birth": "1800 · England",
+    "death": "1852 · Fonda, Town of Mohawk, Montgomery Co., N.Y. (Caughnawaga Cemetery; FG #183689539)",
+    "places": "England -> Fonda (Town of Mohawk), Montgomery Co., N.Y.",
+    "role": "English-Born Mohawk Valley Settler",
+    "branch": "teeple",
+    "badges": [
+      "MOHAWK PIONEER"
+    ],
+    "spouseIds": [
+      "mary-ann-wood-fonda"
+    ],
+    "spouseNames": [
+      "Mary Ann (c. 1805 – Jan. 14, 1849)"
+    ],
+    "confidenceScore": 82,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Caughnawaga Cemetery Monument & Lot Register, Old Johnstown Road, Fonda, Town of Mohawk, Montgomery Co., N.Y. (NYGenWeb Transcription; FG #183689539).",
+    "researchClaims": [
+      {
+        "grade": "Established",
+        "claim": "Monument at Caughnawaga Cemetery in Fonda, Town of Mohawk, Montgomery County, N.Y. records Robert Wood (1800–1852), native of England, beside his wife Mary Ann Wood (c. 1805 – Jan. 14, 1849).",
+        "citation": "Caughnawaga Cemetery Inscriptions, Town of Mohawk, Montgomery Co. NYGenWeb; FG #183689539."
+      },
+      {
+        "grade": "Provisional",
+        "claim": "Interred directly in the same Caughnawaga Cemetery Wood family plot as William Wood (1836–1887), Abigail E. 'Abbie' (Wilson) Wood (1839–1914), and their infant children Wilson Wood (d. 1861) and Birdinia Wood (d. 1876), establishing Robert and Mary Ann Wood as William’s probable parents (82% Provisional) pending retrieval of William Wood’s Oct. 18, 1887 New York State death certificate.",
+        "citation": "Caughnawaga Cemetery Plot Grouping (Fonda, N.Y.) & Verified NY Pedigree Audit."
+      }
+    ],
+    "bio": "Born in England in 1800, Robert Wood crossed the Atlantic with his wife Mary Ann during the Erie Canal and Utica-Schenectady Railroad boom to settle at Fonda (ancient Caughnawaga), the new Montgomery County seat along the Mohawk River. Buried in 1852 beside Mary Ann in the Wood family lot at Caughnawaga Cemetery on Old Johnstown Road, he rests directly alongside William and Abigail (Wilson) Wood.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "mary-ann-wood-fonda",
+    "name": "Mary Ann (—) Wood",
+    "gen": 7,
+    "genTitle": "Generation 7 · 4th-Great-Grandmother · Mohawk Valley Pioneer",
+    "years": "c. 1805–1849",
+    "birth": "c. 1805 · England",
+    "death": "Jan. 14, 1849 · Fonda, Town of Mohawk, Montgomery Co., N.Y. (Caughnawaga Cemetery)",
+    "places": "England -> Fonda (Town of Mohawk), Montgomery Co., N.Y.",
+    "branch": "teeple",
+    "badges": [
+      "MOHAWK PIONEER"
+    ],
+    "spouseIds": [
+      "robert-wood-fonda"
+    ],
+    "spouseNames": [
+      "Robert Wood (1800–1852)"
+    ],
+    "confidenceScore": 82,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Caughnawaga Cemetery Transcription, Fonda, Town of Mohawk, Montgomery Co., N.Y. ('Mary Ann, wife of Robert Wood, d. Jan. 14, 1849', NYGenWeb).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Documented on her gravestone in the Wood family plot at Caughnawaga Cemetery, Fonda, N.Y., dying Jan. 14, 1849 at about age 44 as wife of English-born Robert Wood (1800–1852) alongside William Wood (1836–1887).",
+        "citation": "Caughnawaga Cemetery Register, Town of Mohawk, Montgomery Co. NYGenWeb."
+      }
+    ],
+    "bio": "Accompanying her husband Robert Wood from England to the Mohawk River village of Fonda, Mary Ann Wood died on January 14, 1849 — eighteen months before the 1850 federal census first listed every household member by name — and was laid to rest in the Wood family plot at Caughnawaga Cemetery.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "daniel-jones-bartholomew",
+    "name": "Daniel Jones",
+    "gen": 7,
+    "genTitle": "Generation 7 · 4th-Great-Grandfather · Bartholomew Co., Ind. Pioneer",
+    "years": "1804–1849",
+    "birth": "1804 · United States",
+    "death": "Sept. 1849 · Columbus Twp., Bartholomew Co., Ind.",
+    "places": "Columbus Township, Bartholomew Co., Ind.",
+    "role": "Early Bartholomew County Farmer",
+    "branch": "holt",
+    "spouseIds": [
+      "susanna-persons-jones"
+    ],
+    "spouseNames": [
+      "Susanna Persons (b. c. 1813, N.Y.)"
+    ],
+    "confidenceScore": 86,
+    "evidenceGrade": "Provisional",
+    "primarySource": "1850 U.S. Federal Census & Mortality / Estate Context, Columbus Twp., Bartholomew Co., Ind.; Find a Grave #30193924 & WikiTree Memorial Dossier of Son Dewitt Clinton Jones (1844–1882).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Documented husband of New York–born Susanna Persons and father of Dewitt Clinton Jones (born July 8, 1844 in Columbus Township, Bartholomew Co., Ind.); died in September 1849 in Columbus Township on the eve of the 1850 census.",
+        "citation": "Bartholomew Co., Ind. Family & Mortality Records; FG #30193924 (Dewitt Clinton Jones) & WikiTree."
+      }
+    ],
+    "bio": "Settling in Columbus Township along the East Fork of the White River in Bartholomew County, Indiana, Daniel Jones married New York–born Susanna Persons — whose Empire State heritage inspired naming their July 1844 son Dewitt Clinton Jones after Erie Canal builder Governor DeWitt Clinton. Daniel died in Columbus Township in September 1849 when young Dewitt was five years old.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "susanna-persons-jones",
+    "name": "Susanna (Persons) Jones",
+    "gen": 7,
+    "genTitle": "Generation 7 · 4th-Great-Grandmother · New York to Indiana Pioneer",
+    "years": "c. 1813–aft. 1850",
+    "birth": "c. 1813 · New York",
+    "death": "aft. 1850 · Bartholomew Co., Ind.",
+    "places": "New York -> Jackson & Bartholomew Cos., Ind.",
+    "branch": "holt",
+    "fatherId": "joseph-persons-hudson",
+    "motherId": "sabrina-persons",
+    "spouseIds": [
+      "daniel-jones-bartholomew"
+    ],
+    "spouseNames": [
+      "Daniel Jones (1804 – Sept. 1849)"
+    ],
+    "confidenceScore": 86,
+    "evidenceGrade": "Provisional",
+    "primarySource": "1850 U.S. Federal Census, Columbus Twp., Bartholomew Co., Ind. (Susanna Jones household, b. c. 1813, N.Y.); FG #30193924 & WikiTree.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born c. 1813 in New York, daughter of Joseph Persons (c. 1789–1823) and Sabrina (c. 1794–1859); widowed in Sept. 1849 in Columbus Twp., Bartholomew Co., Indiana, where she raised son Dewitt Clinton Jones (1844–1882).",
+        "citation": "1850 U.S. Census, Bartholomew Co., Ind.; FG #30193924 & WikiTree Persons-Jones Register."
+      }
+    ],
+    "bio": "Born in New York around 1813 and brought west down the Ohio River valley to southern Indiana in childhood before her father Joseph Persons died in neighboring Jackson County in 1823, Susanna Persons married Daniel Jones in Bartholomew County and honored her native state by naming her 1844 son Dewitt Clinton Jones.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "joseph-persons-hudson",
+    "name": "Joseph Persons",
+    "gen": 8,
+    "genTitle": "Generation 8 · 5th-Great-Grandfather · Hudson, N.Y. to Jackson Co., Ind.",
+    "years": "c. 1789–1823",
+    "birth": "c. 1789 · Hudson, Columbia Co., N.Y.",
+    "death": "1823 · Jackson Co., Ind.",
+    "places": "Hudson, Columbia Co., N.Y. -> Jackson Co., Ind.",
+    "role": "Hudson River Native & Early Indiana Statehood Settler",
+    "branch": "holt",
+    "spouseIds": [
+      "sabrina-persons"
+    ],
+    "spouseNames": [
+      "Sabrina (c. 1794 – Aug. 1859)"
+    ],
+    "confidenceScore": 82,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Jackson Co., Ind. Early Settler & Probate Records (1823); WikiTree Columbia Co., N.Y. / Jackson Co., Ind. Persons Dossier.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born c. 1789 at Hudson, Columbia County, New York; married Sabrina (c. 1794–1859), migrated to frontier Jackson County, Indiana (immediately south of Bartholomew County) soon after Indiana’s 1816 statehood, and died there in 1823 leaving daughter Susanna Persons.",
+        "citation": "WikiTree Persons Register (Hudson, Columbia Co., N.Y. -> Jackson Co., Ind., d. 1823)."
+      }
+    ],
+    "bio": "Born around 1789 in the Hudson River whaling and river-port city of Hudson in Columbia County, New York, Joseph Persons joined the post-War of 1812 migration into newly admitted southern Indiana, settling in Jackson County just south of Columbus before dying young on the frontier in 1823.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "sabrina-persons",
+    "name": "Sabrina (—) Persons",
+    "gen": 8,
+    "genTitle": "Generation 8 · 5th-Great-Grandmother",
+    "years": "c. 1794–1859",
+    "birth": "c. 1794 · New York",
+    "death": "Aug. 1859 · New York",
+    "places": "New York -> Jackson Co., Ind. -> New York",
+    "branch": "holt",
+    "spouseIds": [
+      "joseph-persons-hudson"
+    ],
+    "spouseNames": [
+      "Joseph Persons (c. 1789–1823)"
+    ],
+    "confidenceScore": 81,
+    "evidenceGrade": "Provisional",
+    "primarySource": "1850 & 1860 U.S. Mortality Schedule / Persons Family Records (WikiTree Persons Dossier, c. 1794 – Aug. 1859).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Recorded as Sabrina, wife of Joseph Persons (c. 1789–1823) and mother of Susanna (Persons) Jones (b. c. 1813, N.Y.), born c. 1794 and dying in August 1859.",
+        "citation": "WikiTree Columbia Co., N.Y. & Jackson/Bartholomew Co., Ind. Persons Profile."
+      }
+    ],
+    "bio": "Born in New York around 1794, Sabrina married Columbia County native Joseph Persons, endured widowhood at twenty-nine when Joseph died in Jackson County, Indiana, in 1823, and lived until August 1859.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "christian-schoppenhorst",
+    "name": "Christian Schoppenhorst (\"Schoppen Kersten\")",
+    "gen": 10,
+    "genTitle": "Generation 10 · 17th-Century Colon zu Overbeck in Ladbergen",
+    "years": "c. 1650–1730",
+    "birth": "c. 1650 · Overbeck, Ladbergen, County of Tecklenburg, Holy Roman Empire",
+    "death": "April 27, 1730 · Overbeck, Ladbergen, County of Tecklenburg, Kingdom of Prussia",
+    "places": "Bauerschaft Overbeck, Ladbergen, County of Tecklenburg, Westphalia",
+    "role": "Colon zu Overbeck · Recorded in 1709 as 'Schoppen Kersten'",
+    "branch": "gerding",
+    "spouseIds": [
+      "catharina-schoppenhorst"
+    ],
+    "spouseNames": [
+      "Catharina (m. c. 1703, Ladbergen; d. Dec. 20, 1742)"
+    ],
+    "confidenceScore": 84,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Evangelische Kirchengemeinde Ladbergen Parish & Overbeck Farmstead Rolls (c. 1650 – April 27, 1730; Ladbergen-Lengerich Archive).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born c. 1650 and buried April 27, 1730 in Ladbergen at about age 80; documented as 'Colon zu Overbeck' and known in 1709 parish rolls by the Low German farm-patronym 'Schoppen Kersten'; married Catharina c. 1703 and fathered Herman Manuel Schoppenhorst (1709–1789).",
+        "citation": "Evangelische Kirchenbücher Ladbergen (Menno de Lange Ladbergen-Lengerich Register)."
+      }
+    ],
+    "bio": "Born around 1650 just two years after the Peace of Westphalia ended three decades of religious war across neighboring Münster and Osnabrück, Christian Schoppenhorst — known across Ladbergen in 1709 by the Low German farmstead moniker 'Schoppen Kersten' — worked his Overbeck colonate for eighty years until his death on April 27, 1730.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "catharina-schoppenhorst",
+    "name": "Catharina (—) Schoppenhorst",
+    "gen": 10,
+    "genTitle": "Generation 10 · Early 18th-Century Matriarch of Overbeck in Ladbergen",
+    "years": "c. 1681–1742",
+    "birth": "c. 1681 · County of Tecklenburg, Westphalia, Holy Roman Empire",
+    "death": "Dec. 20, 1742 · Overbeck, Ladbergen, County of Tecklenburg, Kingdom of Prussia",
+    "places": "Bauerschaft Overbeck, Ladbergen, County of Tecklenburg, Westphalia",
+    "branch": "gerding",
+    "spouseIds": [
+      "christian-schoppenhorst"
+    ],
+    "spouseNames": [
+      "Christian Schoppenhorst ('Schoppen Kersten', m. c. 1703)"
+    ],
+    "confidenceScore": 84,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Evangelische Kirchengemeinde Ladbergen Burial & Family Registers (c. 1681 – Dec. 20, 1742; Ladbergen-Lengerich Archive).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born c. 1681; married Overbeck colonus Christian Schoppenhorst c. 1703, bore son Herman Manuel Schoppenhorst in 1709, and died in Ladbergen on Dec. 20, 1742.",
+        "citation": "Evangelische Kirchenbücher Ladbergen (Burial Dec. 20, 1742; Ladbergen-Lengerich Register)."
+      }
+    ],
+    "bio": "Born around 1681 in Tecklenburg, Catharina married Overbeck colonus Christian 'Schoppen Kersten' Schoppenhorst around 1703, raised their son Herman Manuel on the Overbeck farmstead, and survived her husband by twelve years until December 20, 1742.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "johan-kortluecke",
+    "name": "Johan Kortlücke",
+    "gen": 10,
+    "genTitle": "Generation 10 · Early 18th-Century Ladbergen Kortlücke Patriarch",
+    "years": "c. 1690–aft. 1733",
+    "birth": "c. 1690 · Ladbergen, County of Tecklenburg, Holy Roman Empire",
+    "death": "aft. 1733 · Ladbergen, County of Tecklenburg, Kingdom of Prussia",
+    "places": "Ladbergen, County of Tecklenburg, Westphalia, Germany",
+    "branch": "gerding",
+    "spouseIds": [
+      "catharina-moeller-kortluecke"
+    ],
+    "spouseNames": [
+      "Catharina Möller (m. Sept. 3, 1716, Ladbergen)"
+    ],
+    "confidenceScore": 85,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Evangelische Kirchengemeinde Ladbergen Marriage & Baptism Registers (m. Sept. 3, 1716; Family Sheet F3837, Ladbergen-Lengerich Archive).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born c. 1690; married Catharina Möller on Sept. 3, 1716 in the Evangelical Church of Ladbergen (Family F3837) and fathered seven documented children between 1717 and 1733, beginning with Catharina Elisabeth Kortlücke (bapt. Jan. 17, 1717).",
+        "citation": "Evangelische Kirchenbücher Ladbergen (Marriage Sept. 3, 1716; Family F3837)."
+      }
+    ],
+    "bio": "Born around 1690 in Ladbergen, Johan Kortlücke married Catharina Möller at Ladbergen’s Reformed church on September 3, 1716, and fathered seven children baptized between 1717 and 1733 in the early decades of Prussian rule in Tecklenburg.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "catharina-moeller-kortluecke",
+    "name": "Catharina (Möller) Kortlücke",
+    "gen": 10,
+    "genTitle": "Generation 10 · Early 18th-Century Westphalian Ancestor in Ladbergen",
+    "years": "c. 1693–aft. 1733",
+    "birth": "c. 1693 · Ladbergen, County of Tecklenburg, Holy Roman Empire",
+    "death": "aft. 1733 · Ladbergen, County of Tecklenburg, Kingdom of Prussia",
+    "places": "Ladbergen, County of Tecklenburg, Westphalia, Germany",
+    "branch": "gerding",
+    "spouseIds": [
+      "johan-kortluecke"
+    ],
+    "spouseNames": [
+      "Johan Kortlücke (m. Sept. 3, 1716, Ladbergen)"
+    ],
+    "confidenceScore": 85,
+    "evidenceGrade": "Provisional",
+    "primarySource": "Evangelische Kirchengemeinde Ladbergen Marriage & Baptism Registers (m. Sept. 3, 1716; Family Sheet F3837, Ladbergen-Lengerich Archive).",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Born c. 1693 in Tecklenburg; married Johan Kortlücke on Sept. 3, 1716 in Ladbergen (Family F3837) and bore seven children in Ladbergen between Jan. 17, 1717 and 1733.",
+        "citation": "Evangelische Kirchenbücher Ladbergen (Marriage Sept. 3, 1716; Baptism Jan. 17, 1717)."
+      }
+    ],
+    "bio": "Carrying the Low German miller’s surname Möller, Catharina Möller wed Johan Kortlücke in Ladbergen on September 3, 1716, and raised their large eighteenth-century Westphalian farm family through the 1730s.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "william-spencer-brailes",
+    "name": "William Spencer of Brailes",
+    "gen": 9,
+    "genTitle": "Generation 9 · 6th-Great-Grandfather · Feldon Warwickshire Yeoman",
+    "years": "c. 1721–aft. 1751",
+    "birth": "c. 1721 · Brailes area, Warwickshire, England",
+    "death": "aft. 1751 · Brailes, Warwickshire, England",
+    "places": "Brailes (Feldon District), Southern Warwickshire, England",
+    "role": "18th-Century Warwickshire Parish Villager",
+    "branch": "mayflower",
+    "spouseIds": [
+      "mary-love-spencer"
+    ],
+    "spouseNames": [
+      "Mary Love / Loveton"
+    ],
+    "confidenceScore": 83,
+    "evidenceGrade": "Provisional",
+    "primarySource": "St. George’s Parish Register, Brailes, Warwickshire (Baptism of son Richard Spencer, Sept. 29, 1751, Warwickshire County Record Office); WikiTree Spencer-1810 Lineage.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Documented with wife Mary (Love / Loveton) in the St. George’s, Brailes, Warwickshire baptismal register as father of Richard Spencer of Brailes (bapt. Sept. 29, 1751 – bur. Oct. 1800), grandfather of 1850s Onondaga County, N.Y. immigrant Richard Spencer (1794–1867).",
+        "citation": "St. George’s Parish Baptismal Register, Brailes, Warwickshire (Sept. 29, 1751); WikiTree Spencer-1810."
+      }
+    ],
+    "bio": "Living in the limestone market village of Brailes in southern Warwickshire’s Feldon country beneath St. George’s fourteenth-century 'Cathedral of the Feldon' tower, William Spencer and his wife Mary brought their infant son Richard Spencer to the Brailes baptismal font on September 29, 1751 — founding the documented Warwickshire Spencer line that emigrated a century later to Syracuse and DeWitt, New York.",
+    "isProvisionalExtension": true
+  },
+  {
+    "id": "mary-love-spencer",
+    "name": "Mary (Love) Spencer",
+    "gen": 9,
+    "genTitle": "Generation 9 · 6th-Great-Grandmother · Brailes, Warwickshire",
+    "years": "c. 1724–aft. 1751",
+    "birth": "c. 1724 · Southern Warwickshire / Oxfordshire Border, England",
+    "death": "aft. 1751 · Brailes, Warwickshire, England",
+    "places": "Brailes, Southern Warwickshire, England",
+    "branch": "mayflower",
+    "spouseIds": [
+      "william-spencer-brailes"
+    ],
+    "spouseNames": [
+      "William Spencer of Brailes"
+    ],
+    "confidenceScore": 82,
+    "evidenceGrade": "Provisional",
+    "primarySource": "St. George’s Parish Register, Brailes, Warwickshire (Sept. 29, 1751 Baptism of Richard Spencer); WikiTree Brailes Spencer Register.",
+    "researchClaims": [
+      {
+        "grade": "Provisional",
+        "claim": "Recorded as Mary (surname preserved in Warwickshire Spencer reconstructions as Love / Loveton), wife of William Spencer (b. c. 1721) and mother of Richard Spencer (bapt. Sept. 29, 1751 at St. George’s, Brailes, Warwickshire).",
+        "citation": "St. George’s Parish Register, Brailes, Warwickshire; WikiTree Spencer-1810."
+      }
+    ],
+    "bio": "Wife of William Spencer in the southern Warwickshire parish of Brailes during the reign of King George II, Mary stood at the font of St. George’s Church on September 29, 1751, for the christening of her son Richard Spencer.",
+    "isProvisionalExtension": true
   }
 ]
 
@@ -22038,6 +29571,8 @@ export const LINEAGE_PATHWAYS: LineagePathway[] = [
     "summary": "Pushed back a full century behind 1849 using the surviving June 6, 1841 Killashandra Census (Drumbullion Houses 22, 23 & 25), the Dec. 1, 1838 Farnham Estate two-lives lease (NLI MS 41,131/11), the March 1847 £10 Freeholder Roll, and the 1707 Kilkannan Co. Cavan Prerogative Will: traces John Hicks Sr. (c. 1760–1840) -> master cartmaker Richard Hicks (c. 1791) & Ann (c. 1796) -> Robert Hicks Sr. & Mary Anne Cassidy -> Salisbury Center -> Syracuse -> Lafayette.",
     "chainIds": [
       "john-hickes-kilkannan",
+      "john-hickes-jr-kilkannan",
+      "richard-hickes-killashandra",
       "john-hicks-sr-drumbullion",
       "richard-hicks",
       "ann-hicks-cavan",
@@ -22153,6 +29688,7 @@ export const LINEAGE_PATHWAYS: LineagePathway[] = [
     "category": "colonial",
     "summary": "Parallel to Dad’s County Cavan Hicks & Cassidy line, Mom’s side carries its own 18th-century Ulster Irish descent: Henry P. Leeper (c. 1770–1822) sailed from County Donegal, Ulster, married Mary 'Polly' Meyers in New Jersey, blazed 1795 tomahawk boundary rights on the West Fork at Monongah, West Virginia, and descends through Jeff & Dorothea (Leeper) Holt of Selma, Indiana, to Sarah (Kimbrell) Hicks.",
     "chainIds": [
+      "john-leeper-donegal",
       "henry-p-leeper",
       "william-harrison-leeper",
       "lambert-myers-leeper",

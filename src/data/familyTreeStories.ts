@@ -49,7 +49,7 @@ export function getLifespanRange(person: PersonNode): { start: number; end: numb
     if (y.includes('aft.')) return { start: n - 55, end: n + 10, isLiving: false }
     return { start: n, end: Math.min(2026, n + 68), isLiving: n >= 1944 }
   }
-  const estStart = Math.max(1560, 1980 - (person.gen - 1) * 30)
+  const estStart = Math.max(1420, 1980 - (person.gen - 1) * 30)
   return { start: estStart, end: Math.min(2026, estStart + 68), isLiving: person.gen <= 1 }
 }
 

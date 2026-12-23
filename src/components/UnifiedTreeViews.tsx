@@ -71,11 +71,12 @@ import {
   PlacesTimelapsePlayer,
 } from './PlacesTimelapsePlayer'
 import {
+  PlacesPeriodAtmosphere,
+  PERIOD_MAP_ERAS,
   computePeriodEraWeights,
   computePeriodTileFilterCss,
-  PERIOD_MAP_ERAS,
-  PlacesPeriodAtmosphere,
 } from './PlacesPeriodAtmosphere'
+import { isProvisionalNode } from './FanChartExplorer'
 
 export type EvidenceGradeLabel =
   | 'Established'
@@ -404,9 +405,19 @@ export function PersonSlideOverDrawer({
         <div className="utv-drawer-id">
           <div
             className="utv-drawer-avatar-ring"
-            style={{ borderColor: surnameColor }}
+            style={{
+              borderColor: surnameColor,
+              borderStyle: isProvisionalNode(person) ? 'dotted' : 'solid',
+              borderWidth: isProvisionalNode(person) ? 3 : undefined,
+              position: 'relative',
+            }}
           >
             <img src={avatarUrl} alt={person.name} />
+            {isProvisionalNode(person) && (
+              <span className="utv-avatar-qbadge" title="75–94% Provisional Confidence">
+                ?
+              </span>
+            )}
           </div>
           <div style={{ minWidth: 0 }}>
             <h2 className="utv-drawer-name">{person.name}</h2>
@@ -485,6 +496,20 @@ export function PersonSlideOverDrawer({
       <div ref={scrollRef} className="utv-drawer-body">
         {tab === 'story' && (
           <div className="utv-story-flow">
+            {isProvisionalNode(person) && (
+              <div className="utv-provisional-callout">
+                <div className="utv-provisional-callout-head">
+                  <span className="utv-prov-qcircle">?</span>
+                  <strong>
+                    Provisional Ancestor · {confPct}% Confidence (75%–95% Dotted-Border Tier)
+                  </strong>
+                </div>
+                <p className="utv-provisional-callout-body">
+                  {person.researchClaims?.[0]?.claim ??
+                    `Included in the 75%–94% provisional outer-ring expansion based on ${inferPrimaryCitation(person, personDocs)}. Marked with a dotted border and "?" pending an explicit primary parish or probate bridge elevating certainty above 95%.`}
+                </p>
+              </div>
+            )}
             {/* Lead Editorial Portrait / Historical Illustration Card */}
             <figure className="utv-lead-hero">
               <button
@@ -1693,7 +1718,7 @@ const PLACE_HUBS: PlaceHub[] = [
     imageUrl: './docs/tree/jamestown-1607-church-tower.jpg',
     summary:
       'Potomac and Chesapeake settlements: Piscataway in Prince George’s & Montgomery Co., Maryland (Samuel Upton, Mary Ann Lanham, Pvt. William David Coy), Stephen Hopkins’s 1610–1614 Jamestown years, and the 1864 Petersburg Union siege lines.',
-    keywords: ['piscataway', "prince george's", 'prince george’s', 'montgomery co., md', 'baltimore', 'maryland', ', md.', 'jamestown, va', 'jamestown (1610', 'petersburg'],
+    keywords: ['piscataway', "prince george's", 'prince george’s', 'montgomery co., md', 'frederick co., md', 'talbot co', 'third haven', 'baltimore', 'maryland', ', md.', 'fairfax co', 'frederick co., va', 'jamestown, va', 'jamestown (1610', 'petersburg'],
   },
   {
     id: 'hub-north-carolina',
@@ -1704,7 +1729,7 @@ const PLACE_HUBS: PlaceHub[] = [
     imageUrl: './docs/tree/shenandoah-ridge-virginia.jpg',
     summary:
       'Chatham and Dobbs County Quaker clearings of Edom Ratcliff Sr. (1761–1823), Rachel Cashatt, and Edom Ratcliff Jr. prior to their 1804 anti-slavery Quaker migration north to free-state Highland County, Ohio.',
-    keywords: ['chatham co', 'dobbs co', 'north carolina', ', n.c.'],
+    keywords: ['chatham co', 'dobbs co', 'wayne co., n.c', 'cane creek', 'contentnea', 'orange co., n.c', 'north carolina', ', n.c.'],
   },
   {
     id: 'hub-pennsylvania',
@@ -1748,7 +1773,7 @@ const PLACE_HUBS: PlaceHub[] = [
     imageUrl: './docs/tree/ai-salisbury-center-1889.jpg',
     summary:
       'Adirondack foothill, Mohawk, and Hudson settlements of Salisbury Center, Stratford, Norway, Oppenheim, German Flatts, Fonda, Sloansville, and Fort Orange (Albany) — uniting Cavan Hicks immigrants with Bliss, Dockstader, Teeple, and de la Montagne pioneers.',
-    keywords: ['salisbury', 'herkimer', 'oppenheim', 'stratford, fulton', 'emmonsburg', 'norway, herkimer', 'town of norway', 'german flatts', 'fonda', 'sloansville', 'schoharie', 'little falls', 'fairfield, herkimer', 'fort orange', 'albany'],
+    keywords: ['salisbury', 'herkimer', 'oppenheim', 'stone arabia', 'west camp', 'hudson, columbia', 'columbia co., n.y', 'stratford, fulton', 'emmonsburg', 'norway, herkimer', 'town of norway', 'german flatts', 'fonda', 'st. johnsville', 'sloansville', 'schoharie', 'little falls', 'fairfield, herkimer', 'fort orange', 'albany'],
   },
   {
     id: 'hub-wanakena',
@@ -1825,7 +1850,7 @@ const PLACE_HUBS: PlaceHub[] = [
     imageUrl: './docs/tree/windsor-connecticut-colonial.jpg',
     summary:
       'Four corners of colonial Connecticut: Windsor & Killingworth (master joiner William Buell, Deputy Edward Griswold, and the William Stevens 7th-cousin bridge), Windham & Stafford (physician Hannah Bradford Ripley, Joshua Ripley, Deacon Thomas Bingham, Samuel Abbe, Capt. John Blodgett), and Fairfield/Weston (Capt. Najah Bennett).',
-    keywords: ['windsor', 'killingworth', 'kenilworth', 'windham', 'norwich', 'stafford', 'somers, conn', 'saybrook', 'guilford', 'new haven, conn', 'weston', 'easton', 'stratfield', 'stratford, conn', 'fairfield co'],
+    keywords: ['windsor', 'lyme', 'hadley', 'greenwich', 'stamford', 'killingworth', 'kenilworth', 'windham', 'norwich', 'stafford', 'somers, conn', 'saybrook', 'guilford', 'new haven, conn', 'weston', 'easton', 'stratfield', 'stratford, conn', 'fairfield co'],
   },
   {
     id: 'hub-mo-rhineland',
@@ -1880,7 +1905,7 @@ const PLACE_HUBS: PlaceHub[] = [
     imageUrl: './docs/tree/cavan-belturbet-erne.jpg',
     summary:
       'Mom’s Ulster Irish homeland thirty-five miles down the River Erne corridor from County Cavan: c. 1770 birthplace of 5th-great-grandfather Henry P. Leeper before his crossing to New Jersey and 1795 tomahawk-right settlement at Monongah, West Virginia.',
-    keywords: ['donegal'],
+    keywords: ['donegal', 'londonderry', 'derry, ulster'],
   },
   {
     id: 'hub-england',
@@ -1891,7 +1916,7 @@ const PLACE_HUBS: PlaceHub[] = [
     imageUrl: './docs/tree/austerfield-st-helena-church.jpg',
     summary:
       'English and Welsh ancestral parishes: Austerfield & Scrooby (Bradford & Robinson), Henlow & Fenstanton (Tilley, Hurst & Howland), Daventry & Watford (Bliss & Rogers), Honington (Spencer, Hyatt & Griswold), Wrington (Carpenter), Shipley (Jutton), East Anglia (Hobart, Ripley, Blodgett, Call), and Gower, Wales (Richard Bowen).',
-    keywords: ['england', 'yorkshire', 'austerfield', 'nottinghamshire', 'scrooby', 'sturton', 'northamptonshire', 'daventry', 'watford', 'preston parva', 'bedfordshire', 'henlow', 'huntingdonshire', 'fenstanton', 'chesterton', 'hampshire', 'hursley', 'clatford', 'warwickshire', 'honington', 'brailes', 'sussex', 'shipley', 'somerset, england', 'wrington', 'pitminster', 'leicestershire', 'earl shilton', 'suffolk', 'norfolk', 'kent', 'wales', 'glamorgan'],
+    keywords: ['england', 'yorkshire', 'sheffield', 'wellingley', 'tickhill', 'austerfield', 'nottinghamshire', 'scrooby', 'sturton', 'northamptonshire', 'daventry', 'watford', 'preston parva', 'bedfordshire', 'henlow', 'cranfield', 'huntingdonshire', 'fenstanton', 'chesterton', 'hampshire', 'hursley', 'clatford', 'wherwell', 'warwickshire', 'honington', 'brailes', 'solihull', 'kenilworth', 'sussex', 'shipley', 'somerset, england', 'over stowey', 'tolland', 'wedmore', 'taunton', 'wrington', 'pitminster', 'dorset', 'upway', 'fordington', 'chardstock', 'devon', 'harberton', 'buckinghamshire', 'wingrave', 'marsh gibbon', 'high wycombe', 'boveney', 'oxfordshire', 'banbury', 'oxford, england', 'lancashire', 'rossendale', 'derbyshire', 'worcestershire', 'ribbesford', 'essex, england', 'shalford', 'leicestershire', 'earl shilton', 'suffolk', 'stowmarket', 'norfolk', 'kent', 'bermondsey', 'london', 'scotland', 'dundee', 'wales', 'glamorgan'],
   },
   {
     id: 'hub-netherlands-france',
@@ -1913,7 +1938,7 @@ const PLACE_HUBS: PlaceHub[] = [
     imageUrl: './docs/tree/wm-hille-westphalia-windmill-farm.jpg',
     summary:
       'German ancestral homelands: Hille & Minden-Ravensberg (Gerding, Stelze, Dieckmann, Keisker, Schroer), Hummerbruch & Extertal in Lippe-Detmold (Biesemeier), Krefeld on the Rhine (Peter D. Muller Sr.), the Palatinate & Westerwald (Dippel/Teeple & Dockstader), and Tailfingen, Württemberg (Bitzer/Pitzer).',
-    keywords: ['westphalia', 'hille', 'minden', 'lippe', 'detmold', 'extertal', 'hummerbruch', 'kleekamp', 'ladbergen', 'prussia', 'germany', 'krefeld', 'crefelt', 'palatine', 'palatinate', 'westerwald', 'württemberg', 'wurttemberg', 'bremen'],
+    keywords: ['westphalia', 'hille', 'minden', 'lippe', 'detmold', 'extertal', 'hummerbruch', 'kleekamp', 'ladbergen', 'tecklenburg', 'overbeck', 'lengerich', 'kraichgau', 'adelshofen', 'hesse', 'altenkirchen', 'prussia', 'germany', 'berlin', 'heidelberg', 'krefeld', 'crefelt', 'palatine', 'palatinate', 'westerwald', 'württemberg', 'wurttemberg', 'tailfingen', 'bremen'],
   },
 ]
 

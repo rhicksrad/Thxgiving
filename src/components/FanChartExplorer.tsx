@@ -29,6 +29,14 @@ import {
 
 export type TreeChartStyle = 'fan' | 'generations' | 'lifespans' | 'paths'
 
+export function isProvisionalNode(person: PersonNode): boolean {
+  const ext = (person as PersonNode & { isProvisionalExtension?: boolean }).isProvisionalExtension
+  if (ext) return true
+  if (person.evidenceGrade === 'Lead' || person.evidenceGrade === 'Conflicted') return true
+  const sc = person.confidenceScore ?? 100
+  return sc >= 75 && sc < 90
+}
+
 interface FanWedge {
   key: string
   person: PersonNode
@@ -65,7 +73,7 @@ const EGO_SWITCHER_IDS = [
 ]
 
 function ringRadii(gen: number): [number, number] {
-  // Generous inner rings for 1st names, tapering smoothly for up to 17 generations
+  // Generous inner rings for 1st names, tapering smoothly for up to 20 generations (c. 1440s)
   const table: [number, number][] = [
     [0, 54],     // 0: ego center
     [62, 112],   // 1: parents (50)
@@ -85,10 +93,13 @@ function ringRadii(gen: number): [number, number] {
     [675, 704],  // 15: 13x-great (29)
     [704, 732],  // 16: 14x-great (28)
     [732, 759],  // 17: 15x-great (27)
+    [759, 785],  // 18: 16x-great (26)
+    [785, 810],  // 19: 17x-great (25)
+    [810, 834],  // 20: 18x-great (24)
   ]
   if (gen < table.length) return table[gen]
-  const start = 759 + (gen - 17) * 25
-  return [start, start + 25]
+  const start = 834 + (gen - 20) * 23
+  return [start, start + 23]
 }
 
 function polarToCartesian(r: number, deg: number): [number, number] {
@@ -97,11 +108,11 @@ function polarToCartesian(r: number, deg: number): [number, number] {
 }
 
 function describeAnnularWedge(r0: number, r1: number, a0: number, a1: number): string {
-  // Enforce a subtle minimum visual angle on deep generations so 15th-gen Mayflower spires stay crisp and clickable
+  // Enforce a subtle minimum visual angle on deep generations so 15th–20th gen spires stay crisp and clickable
   let start = a0
   let end = a1
   const span = end - start
-  const minSpan = r0 > 540 ? 0.55 : r0 > 430 ? 0.42 : 0
+  const minSpan = r0 > 670 ? 0.48 : r0 > 540 ? 0.55 : r0 > 430 ? 0.42 : 0
   if (minSpan > 0 && span < minSpan) {
     const mid = (start + end) / 2
     start = mid - minSpan / 2
@@ -119,6 +130,44 @@ function describeAnnularWedge(r0: number, r1: number, a0: number, a1: number): s
     `A ${r1} ${r1} 0 ${largeArc} 1 ${x1Out.toFixed(2)} ${y1Out.toFixed(2)}`,
     `L ${x1In.toFixed(2)} ${y1In.toFixed(2)}`,
     `A ${r0} ${r0} 0 ${largeArc} 0 ${x0In.toFixed(2)} ${y0In.toFixed(2)}`,
+    'Z',
+  ].join(' ')
+}
+
+function describeInsetDottedWedge(r0: number, r1: number, a0: number, a1: number): string {
+  let start = a0
+  let end = a1
+  const span = end - start
+  const minSpan = r0 > 670 ? 0.48 : r0 > 540 ? 0.55 : r0 > 430 ? 0.42 : 0
+  if (minSpan > 0 && span < minSpan) {
+    const mid = (start + end) / 2
+    start = mid - minSpan / 2
+    end = mid + minSpan / 2
+  }
+  const midR = (r0 + r1) / 2
+  const padR = Math.min(1.4, (r1 - r0) * 0.06)
+  const padLinear = Math.min(1.1, ((end - start) * Math.PI * midR) / 180 * 0.12)
+  const padDeg = (padLinear / Math.max(40, midR)) * (180 / Math.PI)
+
+  const ir0 = r0 + padR
+  const ir1 = r1 - padR
+  const ia0 = start + padDeg
+  const ia1 = end - padDeg
+  if (ir1 <= ir0 || ia1 <= ia0) {
+    return describeAnnularWedge(r0, r1, start, end)
+  }
+
+  const [x0Out, y0Out] = polarToCartesian(ir1, ia0)
+  const [x1Out, y1Out] = polarToCartesian(ir1, ia1)
+  const [x1In, y1In] = polarToCartesian(ir0, ia1)
+  const [x0In, y0In] = polarToCartesian(ir0, ia0)
+  const largeArc = ia1 - ia0 > 180 ? 1 : 0
+
+  return [
+    `M ${x0Out.toFixed(2)} ${y0Out.toFixed(2)}`,
+    `A ${ir1.toFixed(2)} ${ir1.toFixed(2)} 0 ${largeArc} 1 ${x1Out.toFixed(2)} ${y1Out.toFixed(2)}`,
+    `L ${x1In.toFixed(2)} ${y1In.toFixed(2)}`,
+    `A ${ir0.toFixed(2)} ${ir0.toFixed(2)} 0 ${largeArc} 0 ${x0In.toFixed(2)} ${y0In.toFixed(2)}`,
     'Z',
   ].join(' ')
 }
@@ -163,7 +212,8 @@ export function FanChartExplorer({
   onOpenSearch: () => void
 }) {
   const [chartStyle, setChartStyle] = useState<TreeChartStyle>('fan')
-  const [maxGen, setMaxGen] = useState<number>(16)
+  const [maxGen, setMaxGen] = useState<number>(19)
+  const [showProvisional, setShowProvisional] = useState<boolean>(true)
   const [zoom, setZoom] = useState<number>(1)
   const [pan, setPan] = useState<{ x: number; y: number }>({ x: 0, y: 0 })
   const [isDragging, setIsDragging] = useState(false)
@@ -211,10 +261,11 @@ export function FanChartExplorer({
     return spId ? PEOPLE_MAP[spId] : egoPerson
   }, [egoPerson])
 
-  // Build radial sunburst wedges up to maxGen
-  const { wedges } = useMemo(() => {
+  // Build radial sunburst wedges up to maxGen (filtering 75–94% provisional extensions when toggled)
+  const { wedges, provisionalInFanCount } = useMemo(() => {
     const list: FanWedge[] = []
     let deepest = 1
+    let provCount = 0
     const A_MIN = -191
     const A_MAX = 11
 
@@ -230,6 +281,11 @@ export function FanChartExplorer({
       if (!personId || gen > maxGen) return
       const p = PEOPLE_MAP[personId]
       if (!p) return
+      const isProv = isProvisionalNode(p)
+      if (isProv) {
+        provCount++
+        if (!showProvisional) return
+      }
       if (gen > deepest) deepest = gen
       const [r0, r1] = ringRadii(gen)
       const nextChain = [...chain, p.id]
@@ -256,10 +312,9 @@ export function FanChartExplorer({
     walk(fanRootPerson.fatherId, 1, A_MIN, midRoot, 0, [egoPerson.id], 'F')
     walk(fanRootPerson.motherId, 1, midRoot, A_MAX, 2, [egoPerson.id], 'M')
 
-    // Sort outer-to-inner or inner-to-outer (inner first, outer spires painted crisply)
     list.sort((a, b) => a.gen - b.gen)
-    return { wedges: list, actualMaxGen: deepest }
-  }, [fanRootPerson, egoPerson.id, maxGen])
+    return { wedges: list, actualMaxGen: deepest, provisionalInFanCount: provCount }
+  }, [fanRootPerson, egoPerson.id, maxGen, showProvisional])
 
   // Immediate family & younger generation below ego + allied marriage wing
   const belowAndAllied = useMemo(() => {
@@ -335,7 +390,7 @@ export function FanChartExplorer({
     viewStateRef.current = { zoom, x: pan.x, y: pan.y }
   }, [zoom, pan])
 
-  // Convert screen client coordinates into exact SVG root viewBox coordinates (-800..800, -788..180)
+  // Convert screen client coordinates into exact SVG root viewBox coordinates (-870..870, -856..190)
   const clientToSvgRoot = useCallback((clientX: number, clientY: number): [number, number] => {
     const svg = svgRef.current
     if (!svg) return [0, 0]
@@ -344,15 +399,15 @@ export function FanChartExplorer({
       return [(clientX - ctm.e) / ctm.a, (clientY - ctm.f) / ctm.d]
     }
     const r = svg.getBoundingClientRect()
-    const scale = Math.min(r.width / 1600, r.height / 968) || 1
+    const scale = Math.min(r.width / 1740, r.height / 1046) || 1
     const ox = r.left + r.width / 2
-    const oy = r.top + r.height / 2 + 304 * scale
+    const oy = r.top + r.height / 2 + 333 * scale
     return [(clientX - ox) / scale, (clientY - oy) / scale]
   }, [])
 
   const applyZoomAtSvgPoint = useCallback((targetZoomRaw: number, svgX: number, svgY: number) => {
     const cur = viewStateRef.current
-    const nextZoom = Math.min(6.5, Math.max(0.55, Number(targetZoomRaw.toFixed(4))))
+    const nextZoom = Math.min(7.5, Math.max(0.55, Number(targetZoomRaw.toFixed(4))))
     const worldX = (svgX - cur.x) / cur.zoom
     const worldY = (svgY - cur.y) / cur.zoom
     const nextX = svgX - nextZoom * worldX
@@ -879,13 +934,14 @@ export function FanChartExplorer({
           <svg
             ref={svgRef}
             className="tb-fan-svg"
-            viewBox="-800 -788 1600 968"
+            viewBox="-870 -856 1740 1046"
             preserveAspectRatio="xMidYMid meet"
           >
             <g transform={`translate(${pan.x.toFixed(2)}, ${pan.y.toFixed(2)}) scale(${zoom.toFixed(4)})`}>
-              {/* Radial Ancestor Wedges (Up to 17 Generations — Colored by Last Name, First Names Only) */}
+              {/* Radial Ancestor Wedges (Up to 20 Generations — 75–94% Provisional Nodes Rendered With Dotted Border + ?) */}
               {wedges.map((w) => {
                 const wSurname = getPersonSurname(w.person)
+                const isProv = isProvisionalNode(w.person)
                 const matchesSurnameFilter = !focusSurname || wSurname === focusSurname
                 const isHighlighted =
                   hoveredWedge?.key === w.key ||
@@ -905,19 +961,23 @@ export function FanChartExplorer({
                 const [tx, ty] = polarToCartesian(midR, midDeg)
                 const effectiveSpanDeg = Math.max(
                   w.a1 - w.a0,
-                  w.r0 > 540 ? 0.55 : w.r0 > 430 ? 0.42 : 0
+                  w.r0 > 670 ? 0.48 : w.r0 > 540 ? 0.55 : w.r0 > 430 ? 0.42 : 0
                 )
                 const arcSpanSvg = (effectiveSpanDeg * Math.PI * midR) / 180
                 const ringDepth = w.r1 - w.r0
 
-                // Strictly FIRST NAME ONLY inside every box
-                const labelText = getPersonFirstName(w.person)
+                // Strictly FIRST NAME ONLY inside every box, appending " ?" for 75–94% Provisional ancestors
+                const firstNameOnly = getPersonFirstName(w.person)
+                const labelText = isProv ? `${firstNameOnly} ?` : firstNameOnly
 
-                // Progressive disclosure: as you pinch-zoom deep (up to 650%), even 15th–17th gen first names appear cleanly
+                // Progressive disclosure: as you pinch-zoom deep, even 16th–20th gen first names appear cleanly
                 const showLabel =
                   w.gen <= 2 ||
                   (w.gen <= 4 && arcSpanSvg >= 13) ||
-                  arcSpanSvg * zoom >= 12.5
+                  arcSpanSvg * zoom >= (isProv ? 13.5 : 12.5)
+
+                // On narrow zoomed-out 75–94% outer wedges, show a crisp standalone "?" marker inside the dotted box
+                const showQuestionOnly = !showLabel && isProv && arcSpanSvg * zoom >= 3.4
 
                 const computedFontSize =
                   w.gen === 1
@@ -926,7 +986,7 @@ export function FanChartExplorer({
                       ? 12.5
                       : w.gen === 3
                         ? 11
-                        : Math.min(9.2, Math.max(2.1, Math.min(ringDepth * 0.34, arcSpanSvg * 0.72)))
+                        : Math.min(9.2, Math.max(2.0, Math.min(ringDepth * 0.34, arcSpanSvg * (isProv ? 0.64 : 0.72))))
 
                 const isTangential = w.gen <= 2
                 const textRot = isTangential
@@ -935,12 +995,16 @@ export function FanChartExplorer({
                     ? midDeg + 180
                     : midDeg
 
+                const dottedStroke = surface === 'paper' ? '#362415' : '#FFE8B8'
+                const dottedWidth = w.gen <= 8 ? 0.95 : w.gen <= 13 ? 0.72 : 0.52
+                const dottedDash = w.gen <= 8 ? '2.1 1.9' : w.gen <= 13 ? '1.6 1.5' : '1.15 1.15'
+
                 return (
                   <g
                     key={w.key}
-                    className="tb-wedge-group"
+                    className={`tb-wedge-group ${isProv ? 'is-provisional-wedge' : ''}`}
                     style={{
-                      opacity: isDimmed ? 0.42 : 1,
+                      opacity: isDimmed ? 0.38 : 1,
                       cursor: 'pointer',
                       transition: 'opacity 0.16s ease',
                     }}
@@ -959,9 +1023,22 @@ export function FanChartExplorer({
                     <path
                       d={describeAnnularWedge(w.r0, w.r1, w.a0, w.a1)}
                       fill={fill}
+                      fillOpacity={isProv ? 0.82 : 1}
                       stroke={strokeBg}
-                      strokeWidth={w.gen <= 4 ? 1.4 : w.gen <= 8 ? 0.85 : 0.45}
+                      strokeWidth={w.gen <= 4 ? 1.4 : w.gen <= 8 ? 0.85 : 0.42}
                     />
+                    {isProv && (
+                      <path
+                        d={describeInsetDottedWedge(w.r0, w.r1, w.a0, w.a1)}
+                        fill="none"
+                        stroke={dottedStroke}
+                        strokeOpacity={0.82}
+                        strokeWidth={dottedWidth}
+                        strokeDasharray={dottedDash}
+                        strokeLinecap="round"
+                        style={{ pointerEvents: 'none' }}
+                      />
+                    )}
                     {showLabel && (
                       <text
                         x={tx}
@@ -972,10 +1049,26 @@ export function FanChartExplorer({
                         className="tb-wedge-label"
                         fill={textPrimary}
                         fontSize={computedFontSize}
-                        fontWeight={w.gen <= 2 ? 600 : 500}
+                        fontWeight={w.gen <= 2 || isProv ? 600 : 500}
                         style={{ pointerEvents: 'none' }}
                       >
                         {labelText}
+                      </text>
+                    )}
+                    {showQuestionOnly && (
+                      <text
+                        x={tx}
+                        y={ty}
+                        transform={`rotate(${textRot.toFixed(2)}, ${tx.toFixed(2)}, ${ty.toFixed(2)})`}
+                        textAnchor="middle"
+                        dominantBaseline="central"
+                        className="tb-wedge-label"
+                        fill={dottedStroke}
+                        fontSize={Math.min(7.5, Math.max(2.3, Math.min(ringDepth * 0.36, arcSpanSvg * 0.78)))}
+                        fontWeight={800}
+                        style={{ pointerEvents: 'none' }}
+                      >
+                        ?
                       </text>
                     )}
                   </g>
@@ -1043,17 +1136,34 @@ export function FanChartExplorer({
           {/* Floating Cursor Hover Card on Any Fan Wedge */}
           {hoveredWedge && (
             <div
-              className="tb-hover-card"
+              className={`tb-hover-card ${isProvisionalNode(hoveredWedge.person) ? 'is-provisional' : ''}`}
               style={{
-                left: Math.min(window.innerWidth - 290, Math.max(16, hoverPos.x + 18)),
-                top: Math.min(window.innerHeight - 155, Math.max(72, hoverPos.y - 24)),
+                left: Math.min(window.innerWidth - 310, Math.max(16, hoverPos.x + 18)),
+                top: Math.min(window.innerHeight - 175, Math.max(72, hoverPos.y - 24)),
               }}
             >
+              {isProvisionalNode(hoveredWedge.person) && (
+                <div className="tb-hover-prov-banner">
+                  <span>?</span>
+                  <span>
+                    Provisional ({hoveredWedge.person.confidenceScore ?? 82}% Confidence · Dotted Border)
+                  </span>
+                </div>
+              )}
               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                 <img
                   src={resolveAvatar(hoveredWedge.person)}
                   alt=""
-                  style={{ width: 42, height: 42, borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }}
+                  style={{
+                    width: 42,
+                    height: 42,
+                    borderRadius: '50%',
+                    objectFit: 'cover',
+                    flexShrink: 0,
+                    border: isProvisionalNode(hoveredWedge.person)
+                      ? '2px dotted #D89B56'
+                      : undefined,
+                  }}
                 />
                 <div style={{ minWidth: 0 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -1066,7 +1176,10 @@ export function FanChartExplorer({
                       {getRelationshipToEgo(egoPerson.id, hoveredWedge.person.id)}
                     </span>
                   </div>
-                  <div className="tb-hover-name">{hoveredWedge.person.name}</div>
+                  <div className="tb-hover-name">
+                    {hoveredWedge.person.name}
+                    {isProvisionalNode(hoveredWedge.person) ? ' (?)' : ''}
+                  </div>
                   <div className="tb-hover-meta">
                     {hoveredWedge.person.years} · {hoveredWedge.person.places}
                   </div>
@@ -1120,11 +1233,12 @@ export function FanChartExplorer({
                   {people.map((p) => {
                     const surname = getPersonSurname(p)
                     const color = getSurnameHex(surname)
+                    const isProv = isProvisionalNode(p)
                     return (
                       <button
                         key={p.id}
                         type="button"
-                        className="tb-person-tile"
+                        className={`tb-person-tile ${isProv ? 'is-provisional-tile' : ''}`}
                         style={{ '--tile-accent': color } as React.CSSProperties}
                         onClick={() => onOpenPersonCard(p.id)}
                       >
@@ -1133,6 +1247,11 @@ export function FanChartExplorer({
                           <div className="tb-tile-name">
                             {getPersonFirstName(p)}{' '}
                             <span style={{ fontWeight: 500, color }}>{surname}</span>
+                            {isProv && (
+                              <span className="tb-prov-mini-pill">
+                                ? {p.confidenceScore ?? 82}%
+                              </span>
+                            )}
                           </div>
                           <div className="tb-tile-years">
                             {p.years} · {getRelationshipToEgo(egoPerson.id, p.id)}
@@ -1178,25 +1297,26 @@ export function FanChartExplorer({
 
             <div className="tb-lifespan-chart">
               <div className="tb-lifespan-years">
-                {[1560, 1620, 1675, 1776, 1849, 1865, 1920, 1945, 1981, 2026].map((yr) => (
+                {[1440, 1500, 1560, 1620, 1675, 1776, 1849, 1865, 1945, 2026].map((yr) => (
                   <span
                     key={yr}
-                    style={{ left: `${((yr - 1560) / (2026 - 1560)) * 100}%` }}
+                    style={{ left: `${((yr - 1440) / (2026 - 1440)) * 100}%` }}
                   >
                     {yr}
                   </span>
                 ))}
               </div>
               {lifespanPeople.map(({ person, start, end }) => {
-                const left = Math.max(0, ((start - 1560) / (2026 - 1560)) * 100)
-                const width = Math.max(1.8, ((end - start) / (2026 - 1560)) * 100)
+                const left = Math.max(0, ((start - 1440) / (2026 - 1440)) * 100)
+                const width = Math.max(1.5, ((end - start) / (2026 - 1440)) * 100)
                 const surname = getPersonSurname(person)
                 const color = getSurnameHex(surname)
+                const isProv = isProvisionalNode(person)
                 return (
                   <button
                     key={person.id}
                     type="button"
-                    className="tb-life-row"
+                    className={`tb-life-row ${isProv ? 'is-provisional-life' : ''}`}
                     onClick={() => onOpenPersonCard(person.id)}
                   >
                     <span className="tb-life-name">
@@ -1204,18 +1324,28 @@ export function FanChartExplorer({
                         src={resolveAvatar(person)}
                         alt=""
                         className="tb-life-avatar"
-                        style={{ borderColor: color }}
+                        style={{
+                          borderColor: color,
+                          borderStyle: isProv ? 'dotted' : 'solid',
+                        }}
                         loading="lazy"
                       />
                       <span>
                         {getPersonFirstName(person)}{' '}
                         <span style={{ opacity: 0.65, fontWeight: 500 }}>{surname}</span>
+                        {isProv ? ' ?' : ''}
                       </span>
                     </span>
                     <div className="tb-life-track">
                       <span
                         className="tb-life-fill"
-                        style={{ left: `${left}%`, width: `${width}%`, background: color }}
+                        style={{
+                          left: `${left}%`,
+                          width: `${width}%`,
+                          background: color,
+                          opacity: isProv ? 0.78 : 1,
+                          outline: isProv ? '1.5px dotted #8E5B3A' : undefined,
+                        }}
                       />
                     </div>
                     <span className="tb-life-dates">{person.years}</span>
@@ -1274,11 +1404,12 @@ export function FanChartExplorer({
                 const p = PEOPLE_MAP[pid]
                 if (!p) return null
                 const color = getSurnameHex(getPersonSurname(p))
+                const isProv = isProvisionalNode(p)
                 return (
                   <button
                     key={p.id}
                     type="button"
-                    className="tb-path-card"
+                    className={`tb-path-card ${isProv ? 'is-provisional-tile' : ''}`}
                     style={{ borderLeftColor: color }}
                     onClick={() => onOpenPersonCard(p.id)}
                   >
@@ -1286,6 +1417,11 @@ export function FanChartExplorer({
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div className="tb-tile-name">
                         {p.name} <span style={{ fontWeight: 400, opacity: 0.72 }}>({p.years})</span>
+                        {isProv && (
+                          <span className="tb-prov-mini-pill">
+                            ? {p.confidenceScore ?? 82}% Provisional
+                          </span>
+                        )}
                       </div>
                       <div className="tb-tile-years" style={{ color }}>
                         Gen {p.gen} · {getRelationshipToEgo(egoPerson.id, p.id)}
@@ -1302,9 +1438,30 @@ export function FanChartExplorer({
       )}
 
       {/* =================================================================== */}
-      {/* BOTTOM-RIGHT FLOATING CONTROLS (GENERATIONS, CHART MODE, ZOOM)      */}
+      {/* BOTTOM-RIGHT FLOATING CONTROLS (75-94% ?, GENERATIONS, CHART, ZOOM) */}
       {/* =================================================================== */}
       <div className="tb-float-br" onClick={(e) => e.stopPropagation()}>
+        {chartStyle === 'fan' && (
+          <button
+            type="button"
+            className={`tb-pill tb-prov-toggle-pill ${showProvisional ? 'is-active' : ''}`}
+            onClick={() => setShowProvisional((v) => !v)}
+            title="Toggle 75%–94% confidence provisional ancestors (shown with dotted borders and ?)"
+          >
+            <span className="tb-prov-qmark">?</span>
+            <span>
+              <span className="tb-hide-mobile">
+                {showProvisional
+                  ? `75–94% (+${provisionalInFanCount})`
+                  : '95%+ Only'}
+              </span>
+              <span className="tb-show-mobile-inline">
+                {showProvisional ? `75%+` : `95%+`}
+              </span>
+            </span>
+          </button>
+        )}
+
         {chartStyle === 'fan' && (
           <div style={{ position: 'relative' }}>
             <button
@@ -1385,7 +1542,7 @@ export function FanChartExplorer({
             </button>
             {genMenuOpen && (
               <div className="tb-popover tb-up-popover">
-                {[5, 9, 12, 16].map((g) => (
+                {[5, 9, 12, 16, 19].map((g) => (
                   <button
                     key={g}
                     type="button"
@@ -1395,7 +1552,14 @@ export function FanChartExplorer({
                       setGenMenuOpen(false)
                     }}
                   >
-                    {g + 1} generations {g === 16 ? '(all lines)' : g === 9 ? '(to 1760 Cavan)' : ''}
+                    {g + 1} generations{' '}
+                    {g === 19
+                      ? '(to 1440s · max fan)'
+                      : g === 16
+                        ? '(to 1500s)'
+                        : g === 9
+                          ? '(to 1760 Cavan)'
+                          : ''}
                   </button>
                 ))}
               </div>
@@ -1464,7 +1628,7 @@ export function FanChartExplorer({
                   setStyleMenuOpen(false)
                 }}
               >
-                ⊞ All 16 generations
+                ⊞ All generations
               </button>
               <button
                 type="button"
@@ -1474,7 +1638,7 @@ export function FanChartExplorer({
                   setStyleMenuOpen(false)
                 }}
               >
-                ▤ Lifespan bars (1560–2026)
+                ▤ Lifespan bars (1440–2026)
               </button>
             </div>
           )}
