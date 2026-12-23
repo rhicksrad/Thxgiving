@@ -592,7 +592,7 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
     stakesBadge: '1682 Ship Amity · Henry Paxson born 1683 in Middletown Twp., Bucks Co., Pa.',
     popupHook:
       'Fleeing English conventicle fines for William Penn’s new Pennsylvania, the Paxson family lost mother and brother at sea aboard the Amity before rooting in Bucks County.',
-    imageUrl: './docs/tree/shenandoah-ridge-virginia.jpg',
+    imageUrl: './docs/tree/colonial-blacksmith-forge.jpg',
     imageCaption:
       'Rolling Delaware and Piedmont valleys settled by William Penn’s 1682 Bucks County Quaker pioneers, launching our maternal Paxson–Hartley–Leeper–Holt chain.',
     imageDocId: 'doc-photo-shenandoah',
@@ -1036,7 +1036,7 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
     stakesBadge: 'Oct. 1825 Erie Canal · May 1825 Lafayette platted · 1837 Ladbergen → Missouri',
     popupHook:
       'Within one decade, three transportation revolutions created the exact three hubs — Syracuse, Lafayette, and the Missouri River bluffs — where our entire modern family would unite.',
-    imageUrl: './docs/tree/syracuse-clinton-square.jpg',
+    imageUrl: './docs/tree/syracuse-clinton-square-1900.jpg',
     imageCaption:
       'Clinton Square on the Erie Canal in downtown Syracuse — opened in October 1825, transforming Onondaga, Wayne, and Herkimer Counties just as Lafayette was platted on the Wabash.',
     imageDocId: 'doc-syracuse-clinton-square',
@@ -1476,7 +1476,7 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
     stakesBadge: 'Purdue Class of ’53 & Faculty ’53 · Aug. 1970 Wedding · Oct. 13, 1976 Sagamore of the Wabash',
     popupHook:
       'In the exact Korean War armistice year of 1953, GI Bill senior Les Kimbrell graduated Purdue Engineering just as Prof. Charles Hicks arrived from Syracuse to join Purdue’s faculty.',
-    imageUrl: './docs/tree/purdue-university-arch.jpg',
+    imageUrl: './docs/tree/purdue-university-hall.jpg',
     imageCaption:
       'Purdue University in West Lafayette — where WWII veteran Les Kimbrell earned his B.S.M.E. in 1953 in the exact year WWII statistician Dr. Charles R. Hicks joined the faculty.',
     imageDocId: 'doc-purdue-arch',

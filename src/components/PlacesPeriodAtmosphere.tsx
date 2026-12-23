@@ -1,9 +1,57 @@
 import React, { useMemo, useState } from 'react'
+import type L from 'leaflet'
 import {
   HISTORICAL_CONFLICTS,
   HISTORICAL_TOWN_FOUNDINGS,
   resolveHistoricalTownName,
 } from '../data/familyHistoricalMapData'
+
+interface RenaissanceSeaMonsterSpec {
+  id: string
+  label: string
+  src: string
+  lat: number
+  lng: number
+  baseSizePx: number
+  flipX?: boolean
+  rotateDeg?: number
+}
+
+const RENAISSANCE_SEA_MONSTERS: readonly RenaissanceSeaMonsterSpec[] = [
+  {
+    id: 'monster-leviathan-mid-atlantic',
+    label: 'Leviathan & Tudor Caravel (Mare Atlanticum)',
+    src: './docs/tree/plates/renaissance-sea-serpent-caravel.png',
+    lat: 45.8,
+    lng: -35.5,
+    baseSizePx: 196,
+  },
+  {
+    id: 'monster-physeter-north',
+    label: 'Physeter Spouting Sea-Monster (Oceanus Septentrionalis)',
+    src: './docs/tree/plates/renaissance-physeter-whale.png',
+    lat: 55.2,
+    lng: -38.5,
+    baseSizePx: 156,
+  },
+  {
+    id: 'monster-kraken-sargasso',
+    label: 'Kraken, Hippocampus & Mariner’s Rose (Sargasso & Bermuda Sea)',
+    src: './docs/tree/plates/renaissance-kraken-hippocampus.png',
+    lat: 33.2,
+    lng: -48.5,
+    baseSizePx: 184,
+  },
+  {
+    id: 'monster-physeter-biscay',
+    label: 'Sea Monster off Western Europe',
+    src: './docs/tree/plates/renaissance-physeter-whale.png',
+    lat: 44.2,
+    lng: -19.5,
+    baseSizePx: 124,
+    flipX: true,
+  },
+] as const
 
 export interface PeriodEraSpec {
   id: 'sail' | 'colonial' | 'steel' | 'midcentury' | 'modern'
@@ -154,14 +202,22 @@ export function computePeriodTileFilterCss(
 }
 
 export function PlacesPeriodAtmosphere({
+  map,
+  projTick = 0,
+  zoomLevel = 4,
   isTimeMode,
+  starterRenaissance = false,
   playYear,
   surface,
   hideFloatingCartouche = false,
   onOpenDoc,
   onSelectPerson,
 }: {
+  map?: L.Map | null
+  projTick?: number
+  zoomLevel?: number
   isTimeMode: boolean
+  starterRenaissance?: boolean
   playYear: number
   surface: 'paper' | 'dark'
   hideFloatingCartouche?: boolean
@@ -170,7 +226,41 @@ export function PlacesPeriodAtmosphere({
 }) {
   const [cartoucheMinimized, setCartoucheMinimized] = useState(false)
 
-  const weights = useMemo(() => computePeriodEraWeights(playYear), [playYear])
+  const effectiveYear = isTimeMode ? playYear : 1585
+  const weights = useMemo(() => computePeriodEraWeights(effectiveYear), [effectiveYear])
+
+  // Project georeferenced North Atlantic sea monsters onto live Leaflet screen coordinates
+  const projectedMonsters = useMemo(() => {
+    void projTick
+    const activeAlpha = isTimeMode ? weights.sail : starterRenaissance ? 1 : 0
+    if (!map || activeAlpha <= 0.015) return []
+    const sz = map.getSize()
+    const vw = sz.x || 1000
+    const vh = sz.y || 700
+    // Scale gently with map zoom so sea monsters feel painted onto the ocean chart
+    const zoomScale = Math.max(0.68, Math.min(1.65, Math.pow(1.22, zoomLevel - 4.25)))
+    // Fade out at very tight street/county zooms (>= 7.5) where you are inspecting land towns
+    const zoomFade =
+      zoomLevel <= 6.2 ? 1 : zoomLevel >= 7.6 ? 0 : 1 - (zoomLevel - 6.2) / 1.4
+    if (zoomFade <= 0.02) return []
+
+    return RENAISSANCE_SEA_MONSTERS.map((m) => {
+      const pt = map.latLngToContainerPoint([m.lat, m.lng])
+      const px = Math.round(m.baseSizePx * zoomScale)
+      const visible =
+        pt.x > -px && pt.x < vw + px && pt.y > -px && pt.y < vh + px
+      return {
+        spec: m,
+        x: pt.x,
+        y: pt.y,
+        px,
+        visible,
+        opacity: Number(
+          (activeAlpha * zoomFade * (surface === 'dark' ? 0.78 : 0.92)).toFixed(3)
+        ),
+      }
+    }).filter((item) => item.visible && item.opacity > 0.015)
+  }, [map, projTick, zoomLevel, isTimeMode, starterRenaissance, weights.sail, surface])
 
   const liveMapStatus = useMemo(() => {
     const activeConflict =
@@ -202,14 +292,14 @@ export function PlacesPeriodAtmosphere({
     return best
   }, [weights])
 
-  if (!isTimeMode) return null
+  if (!isTimeMode && !starterRenaissance) return null
 
-  const rhumbAngles = Array.from({ length: 16 }, (_, i) => (i * 360) / 16)
+  const renaissanceAlpha = isTimeMode ? weights.sail : 1
 
   return (
     <>
       {/* ===================================================================== */}
-      {/* CROSS-FADING HISTORICAL CARTOGRAPHIC PATINA, COMPASS ROSE & GRATICULE */}
+      {/* CROSS-FADING HISTORICAL CARTOGRAPHIC PATINA, SEA MONSTERS & GRATICULE */}
       {/* ===================================================================== */}
       <div
         className={`ppa-atmosphere-layer is-${surface}`}
@@ -224,93 +314,61 @@ export function PlacesPeriodAtmosphere({
               key={`wash-${era.id}`}
               className={`ppa-era-wash is-${era.id}`}
               style={{
-                opacity: Number((op * (surface === 'dark' ? 0.58 : 0.88)).toFixed(3)),
+                opacity: Number((op * (surface === 'dark' ? 0.54 : 0.86)).toFixed(3)),
                 background: era.tintCss,
               }}
             />
           )
         })}
 
-        {/* ERA I (1555–1645): 16-Point Mariner’s Compass Rose & Radiating Atlantic Rhumb Lines */}
+        {/* RENAISSANCE STARTER & ERA I (1555–1645): 1570 Ortelius Vellum Frame, Wind Cherubs & Georeferenced Sea Monsters */}
+        {renaissanceAlpha > 0.01 && (
+          <>
+            <img
+              src="./docs/tree/plates/renaissance-parchment-frame.jpg"
+              alt=""
+              className="ppa-renaissance-frame"
+              style={{
+                opacity: Number(
+                  (renaissanceAlpha * (surface === 'dark' ? 0.24 : 0.44)).toFixed(3)
+                ),
+              }}
+            />
+
+            {projectedMonsters.map((pm) => (
+              <img
+                key={pm.spec.id}
+                src={pm.spec.src}
+                alt=""
+                className="ppa-sea-monster"
+                style={{
+                  width: `${pm.px}px`,
+                  height: `${pm.px}px`,
+                  opacity: pm.opacity,
+                  transform: `translate3d(${pm.x.toFixed(1)}px, ${pm.y.toFixed(1)}px, 0) translate(-50%, -50%)${
+                    pm.spec.flipX ? ' scaleX(-1)' : ''
+                  }`,
+                }}
+              />
+            ))}
+
+            <span
+              className="ppa-renaissance-fineprint"
+              style={{ opacity: Number((renaissanceAlpha * 0.56).toFixed(3)) }}
+            >
+              AI-generated Renaissance cartographic illustrations
+            </span>
+          </>
+        )}
+
+        {/* ERA I (1555–1645): Subtle Deckled Double Parchment Neatline (compass rose & rhumb lines live in renaissance-parchment-frame.jpg!) */}
         {weights.sail > 0.01 && (
           <svg
             className="ppa-svg-overlay"
             viewBox="0 0 1600 900"
-            preserveAspectRatio="xMidYMid slice"
-            style={{ opacity: Number((weights.sail * (surface === 'dark' ? 0.52 : 0.68)).toFixed(3)) }}
+            preserveAspectRatio="none"
+            style={{ opacity: Number((weights.sail * (surface === 'dark' ? 0.42 : 0.55)).toFixed(3)) }}
           >
-            {/* Primary Atlantic Mariner's Compass Hub (centered over mid-North Atlantic) */}
-            <g transform="translate(830, 470)">
-              {rhumbAngles.map((deg, idx) => {
-                const rad = (deg * Math.PI) / 180
-                const x2 = Math.cos(rad) * 1150
-                const y2 = Math.sin(rad) * 1150
-                const isCardinal = idx % 4 === 0
-                return (
-                  <line
-                    key={`rh1-${deg}`}
-                    x1={0}
-                    y1={0}
-                    x2={x2}
-                    y2={y2}
-                    stroke="#7D522D"
-                    strokeWidth={isCardinal ? 0.95 : 0.55}
-                    strokeDasharray={idx % 2 === 0 ? undefined : '5 7'}
-                    opacity={isCardinal ? 0.42 : 0.26}
-                  />
-                )
-              })}
-              {/* Secondary Western Portolan Rose Intersection */}
-              <circle r={66} fill="none" stroke="#7D522D" strokeWidth={1.1} opacity={0.48} />
-              <circle r={58} fill="none" stroke="#7D522D" strokeWidth={0.6} strokeDasharray="3 3" opacity={0.42} />
-              {rhumbAngles.map((deg, idx) => {
-                const isMajor = idx % 2 === 0
-                const len = idx % 4 === 0 ? 64 : isMajor ? 46 : 30
-                return (
-                  <g key={`pt-${deg}`} transform={`rotate(${deg})`}>
-                    <polygon
-                      points={`0,-${len} 5,-10 0,0`}
-                      fill="#7D522D"
-                      opacity={0.48}
-                    />
-                    <polygon
-                      points={`0,-${len} -5,-10 0,0`}
-                      fill="#C69C6D"
-                      opacity={0.34}
-                    />
-                  </g>
-                )
-              })}
-              {/* Fleur-de-lis North Pointer */}
-              <text
-                x={0}
-                y={-74}
-                textAnchor="middle"
-                fill="#6E4423"
-                fontSize="13"
-                fontFamily="Georgia, serif"
-                fontWeight="700"
-                letterSpacing="2"
-                opacity={0.65}
-              >
-                ⚜ N
-              </text>
-              <text
-                x={0}
-                y={92}
-                textAnchor="middle"
-                fill="#6E4423"
-                fontSize="10.5"
-                fontFamily="Georgia, serif"
-                fontStyle="italic"
-                letterSpacing="3.5"
-                opacity={0.58}
-              >
-                MARE ATLANTICUM · SEPTENTRIO
-              </text>
-            </g>
-
-            {/* Deckled Double Parchment Neatline Frame */}
             <rect
               x={16}
               y={16}

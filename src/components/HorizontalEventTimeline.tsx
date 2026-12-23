@@ -48,7 +48,7 @@ function resolvePersonThumb(
 ): string {
   if (liveAvatarByPersonId?.[personId]) return liveAvatarByPersonId[personId]
   const p = PEOPLE_MAP[personId]
-  if (!p) return './docs/tree/purdue-university-arch.jpg'
+  if (!p) return './docs/tree/purdue-university-hall.jpg'
   return getPersonVisual(p.id, p.branch, p.gen).imageUrl
 }
 

@@ -1502,7 +1502,7 @@ const PLACE_HUBS: PlaceHub[] = [
     regionSub: 'Tippecanoe, Montgomery, Fountain & Clinton Co., Indiana',
     lat: 40.4167,
     lng: -86.8753,
-    imageUrl: './docs/tree/purdue-university-arch.jpg',
+    imageUrl: './docs/tree/purdue-university-hall.jpg',
     summary:
       'Heartland convergence of all four branches: Purdue University, 1016 S. 22nd St., Lafayette School Corporation, Tippecanoe School Corporation, and nearby Wingate, Hillsboro, Darlington, and Kirklin.',
     keywords: ['lafayette', 'purdue', 'tippecanoe', 'wingate', 'hillsboro', 'darlington', 'fountain co', 'montgomery co., ind', 'clinton co., ind', 'kirklin', 'frankfort, ind', 'russiaville', 'howard co., ind', 'delphi', 'indianapolis'],
@@ -1524,7 +1524,7 @@ const PLACE_HUBS: PlaceHub[] = [
     regionSub: 'Delaware, Decatur, Grant & Switzerland Co., Indiana',
     lat: 40.1934,
     lng: -85.2689,
-    imageUrl: './docs/tree/indiana-courthouse-square.jpg',
+    imageUrl: './docs/tree/muncie-delaware-courthouse.jpg',
     summary:
       'East-central and southeastern Hoosier farmsteads of the Holt, Leeper, Shrack, Ferrell, and Coy families across Selma, Muncie, Swayzee, Decatur County, Switzerland County, and the Wabash-Vermilion border.',
     keywords: ['selma', 'muncie', 'delaware co., ind', 'decatur', 'vicksburg', 'switzerland co', 'swayzee', 'grant co., ind', 'vermillion co', 'danville'],
@@ -1579,7 +1579,7 @@ const PLACE_HUBS: PlaceHub[] = [
     regionSub: 'North Carolina Quaker Piedmont',
     lat: 35.7212,
     lng: -79.2754,
-    imageUrl: './docs/tree/shenandoah-ridge-virginia.jpg',
+    imageUrl: './docs/tree/colonial-blacksmith-forge.jpg',
     summary:
       'Chatham and Dobbs County Quaker clearings of Edom Ratcliff Sr. (1761–1823), Rachel Cashatt, and Edom Ratcliff Jr. prior to their 1804 anti-slavery Quaker migration north to free-state Highland County, Ohio.',
     keywords: ['chatham co', 'dobbs co', 'wayne co., n.c', 'cane creek', 'contentnea', 'orange co., n.c', 'north carolina', ', n.c.'],
@@ -1590,7 +1590,7 @@ const PLACE_HUBS: PlaceHub[] = [
     regionSub: 'Buckingham Quaker MM, Middletown Twp., Solebury & Philadelphia, Pa.',
     lat: 40.3368,
     lng: -75.0596,
-    imageUrl: './docs/tree/shenandoah-ridge-virginia.jpg',
+    imageUrl: './docs/tree/colonial-blacksmith-forge.jpg',
     summary:
       'Pennsylvania Quaker and German pioneer corridor: 1682 Ship Amity settlers James Paxson Jr. & Jane Gurden in Middletown Twp., Solebury farmer Henry Paxson (1683–1756) & Ann Plumley at Buckingham Monthly Meeting, Joseph Hartley Sr. & Elizabeth Paxson/Wasson, and the Cumberland & Washington County wagon roads west.',
     keywords: ['solebury', 'middletown twp', 'neshaminy', 'lahaska', 'buckingham mm', 'bucks co', 'philadelphia', 'cumberland co., pa', 'washington co., pa', 'pennsylvania', ', pa.'],
@@ -1645,7 +1645,7 @@ const PLACE_HUBS: PlaceHub[] = [
     regionSub: 'Onondaga, Cortland, Wayne & Allegany Co., New York',
     lat: 43.0481,
     lng: -76.1474,
-    imageUrl: './docs/tree/syracuse-clinton-square.jpg',
+    imageUrl: './docs/tree/syracuse-clinton-square-1900.jpg',
     summary:
       'Salt City, Erie Canal, and central/western NY hills of Seward & Abbie (Teeple) Hicks, Dr. Charles R. & Ruth (Muller) Hicks (221 McLennan Ave. & Syracuse University), and the Call, Buell, Bosworth, Spencer, and Jutton lines in Truxton, Lyons, and Rushford.',
     keywords: ['syracuse', 'onondaga', 'truxton', 'cortland', 'dewitt', 'fabius', 'lyons', 'wayne co', 'rushford', 'allegany co'],
@@ -1856,6 +1856,7 @@ export function WarmPlacesAtlasView({
   })
 
   const [eraFilter, setEraFilter] = useState<'all' | 'pre1700' | '1700_1850' | 'post1850'>('all')
+  const [starterRenaissance, setStarterRenaissance] = useState<boolean>(true)
   const [hubQuery, setHubQuery] = useState<string>('')
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(false)
   const [selectedHubId, setSelectedHubId] = useState<string | null>(null)
@@ -2088,11 +2089,23 @@ export function WarmPlacesAtlasView({
 
     const tilePane = map.getPane('tilePane')
     if (!isTimeMode) {
-      ocean.setOpacity(0)
-      relief.setOpacity(0)
-      modBase.setOpacity(1)
-      modRef.setOpacity(0.75)
-      if (tilePane) tilePane.style.filter = 'none'
+      if (starterRenaissance) {
+        // Starter Renaissance Mariner's Chart: borderless physical relief & ocean tinted in warm 1585 Ortelius vellum!
+        const zoomReliefBlend = zoomLevel <= 5.5 ? 0.9 : zoomLevel <= 7 ? 0.62 : 0.34
+        ocean.setOpacity(1)
+        relief.setOpacity(zoomReliefBlend)
+        modBase.setOpacity(0)
+        modRef.setOpacity(0)
+        if (tilePane) {
+          tilePane.style.filter = computePeriodTileFilterCss(1585, surface, true)
+        }
+      } else {
+        ocean.setOpacity(0)
+        relief.setOpacity(0)
+        modBase.setOpacity(1)
+        modRef.setOpacity(0.75)
+        if (tilePane) tilePane.style.filter = 'none'
+      }
       return
     }
 
@@ -2113,7 +2126,7 @@ export function WarmPlacesAtlasView({
     if (tilePane) {
       tilePane.style.filter = computePeriodTileFilterCss(eraStyleBucketYear, surface, true)
     }
-  }, [isTimeMode, eraStyleBucketYear, zoomLevel, surface])
+  }, [isTimeMode, starterRenaissance, eraStyleBucketYear, zoomLevel, surface])
 
   // Helper: compute target center & quarter-step zoom for the Gaussian-smoothed living ancestor envelope
   const computeAutoCameraTarget = useCallback(
@@ -2286,7 +2299,11 @@ export function WarmPlacesAtlasView({
   }, [isTimeMode, playYear, portraitTracks])
 
   const activePeriodCredit = useMemo(() => {
-    if (!isTimeMode) return 'Esri World Light Gray · Hicks Family Gazetteer'
+    if (!isTimeMode) {
+      return starterRenaissance
+        ? 'Renaissance Mariner’s Chart · Hicks–Gerding Transatlantic Atlas'
+        : 'Esri World Light Gray · Hicks Family Gazetteer'
+    }
     const w = computePeriodEraWeights(playYear)
     let best = PERIOD_MAP_ERAS[0]
     let bestW = -1
@@ -2297,7 +2314,7 @@ export function WarmPlacesAtlasView({
       }
     }
     return `${best.eraTitle} · Hicks–Gerding Historical Cartography`
-  }, [isTimeMode, playYear])
+  }, [isTimeMode, starterRenaissance, playYear])
 
   const startTimeLapse = useCallback(() => {
     const targetYr = playYear >= 2025 ? 1555 : playYear
@@ -2451,7 +2468,11 @@ export function WarmPlacesAtlasView({
         />
 
         <PlacesPeriodAtmosphere
+          map={mapRef.current}
+          projTick={mapProjTick}
+          zoomLevel={zoomLevel}
           isTimeMode={isTimeMode}
+          starterRenaissance={starterRenaissance}
           playYear={playYear}
           surface={surface}
           hideFloatingCartouche
@@ -2596,18 +2617,39 @@ export function WarmPlacesAtlasView({
             />
 
             {!isTimeMode && (
-              <div className="utv-psb-era-filter" role="group" aria-label="Filter places by era">
-                {(['all', 'pre1700', '1700_1850', 'post1850'] as const).map((k) => (
+              <>
+                <div className="utv-psb-style-switch" role="group" aria-label="Starter map style">
                   <button
-                    key={k}
                     type="button"
-                    className={`utv-psb-era-tab ${eraFilter === k ? 'is-active' : ''}`}
-                    onClick={() => setEraFilter(k)}
+                    className={`utv-psb-style-btn ${starterRenaissance ? 'is-active' : ''}`}
+                    onClick={() => setStarterRenaissance(true)}
+                    title="16th-century Renaissance vellum chart with North Atlantic sea monsters & wind cherubs"
                   >
-                    {eraLabels[k]}
+                    🐉 Renaissance Chart
                   </button>
-                ))}
-              </div>
+                  <button
+                    type="button"
+                    className={`utv-psb-style-btn ${!starterRenaissance ? 'is-active' : ''}`}
+                    onClick={() => setStarterRenaissance(false)}
+                    title="Clean modern reference gazetteer"
+                  >
+                    🗺️ Modern Map
+                  </button>
+                </div>
+
+                <div className="utv-psb-era-filter" role="group" aria-label="Filter places by era">
+                  {(['all', 'pre1700', '1700_1850', 'post1850'] as const).map((k) => (
+                    <button
+                      key={k}
+                      type="button"
+                      className={`utv-psb-era-tab ${eraFilter === k ? 'is-active' : ''}`}
+                      onClick={() => setEraFilter(k)}
+                    >
+                      {eraLabels[k]}
+                    </button>
+                  ))}
+                </div>
+              </>
             )}
           </div>
 
