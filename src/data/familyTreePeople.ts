@@ -1527,10 +1527,12 @@ export const PEOPLE: PersonNode[] = [
       "Helen M. Scott (m. 1983; d. 2012)"
     ],
     "evidenceGrade": "Established",
-    "primarySource": "1942 Syracuse University Onondagan, pp. 276–77 (221 McLennan Ave.); 1956 Buell Genealogy, p. 145; 1973 Purdue Debris, p. 368; March 10, 2015 Purdue/Hippensteel Obituary.",
-    "bio": "Orphaned at twenty when both parents died in Syracuse in 1940, he lived at 221 McLennan Avenue while completing his 1942 Syracuse A.B., married Ruth Frances Muller, and spent WWII engineering statistical quality control on the top-secret Mark 53 VT Proximity Fuze for U.S. Naval Ordnance at Eastman Kodak. Co-founded the American Society for Quality Control (1946), earned his Syracuse Ph.D. (1953), and served decades at Purdue as Professor of Statistics, Head of the Department of Education, Phi Beta Kappa President, and Lafayette School Board trustee.",
+    "primarySource": "1938 Onondaga Valley Academy Yearbook, Syracuse, N.Y., p. 11 ('HICKS, CHARLES'); 1942 Syracuse University Onondagan, pp. 276–77 (221 McLennan Ave.); 1950 U.S. Census (221 McLennan Ave., Syracuse); 1956 Buell Genealogy, p. 145; 1973 Purdue Debris, p. 368; March 10, 2015 Purdue/Hippensteel Obituary.",
+    "bio": "Raised at 221 McLennan Avenue in Syracuse alongside parents Seward Bliss and Abbie (Teeple) Hicks and grandmother Jennie Wood Teeple, he graduated in 1938 from Syracuse’s Onondaga Valley Academy ('Contrary to his name he’s no \"hick.\" As an excellent scholar he knows every trick' — Orchestra ’35–’37, Ring Committee, and fellow member of the Dracova ’38 drama club with high school classmate and future wife Ruth Frances Muller). Earned his 1942 Syracuse A.B. in Mathematics, married Ruth on June 13, 1942, and spent WWII engineering statistical quality control on the top-secret Mark 53 VT Proximity Fuze for U.S. Naval Ordnance at Eastman Kodak. Co-founded the American Society for Quality Control (1946), earned his Syracuse Ph.D. (1953), and served decades at Purdue as Professor of Statistics, Head of the Department of Education, Phi Beta Kappa President, and Lafayette School Board trustee.",
     "docIds": [
       "doc-real-portrait-charles-hicks-2001-purdue",
+      "doc-real-portrait-charles-hicks-1938-ova",
+      "doc-real-yearbook-1938-ova-charles-hicks-p11",
       "doc-real-onondagan-1941-charles-hicks-spread",
       "doc-real-portrait-charles-hicks-1941-syracuse",
       "doc-real-portrait-charles-hicks-1978-school-board",
@@ -1628,6 +1630,7 @@ export const PEOPLE: PersonNode[] = [
     "docIds": [
       "doc-real-portrait-ruth-muller-1938-ova",
       "doc-real-yearbook-1938-ova-ruth-muller-p14",
+      "doc-real-yearbook-1938-ova-charles-hicks-p11",
       "doc-buell-1956-hicks",
       "doc-syracuse-1942-charles",
       "doc-photo-syracuse",
@@ -1714,8 +1717,8 @@ export const PEOPLE: PersonNode[] = [
       "Dorothy Kay (Collins) Dexter"
     ],
     "evidenceGrade": "Established",
-    "primarySource": "1930 & 1940 U.S. Federal Censuses (Montgomery & Tippecanoe Cos., Ind.); U.S. Army WWII Occupied Japan Discharge; Purdue University 1953 B.S.M.E. Roll; USAC Charter Scorer Roll (Jan. 8, 1956); Sept. 11, 2007 Soller-Baker Obituary (FG #66510523).",
-    "bio": "Graduated Lafayette Jefferson High School in 1945, served in the U.S. Army stationed in Japan at the close of World War II, and returned on the GI Bill to earn his B.S. in Mechanical Engineering from Purdue University in 1953. Owned Kimbrell’s Garage in Lafayette for 36 years (retiring 1984), became a charter member and the very first official scorer in USAC history (Jan. 8, 1956), worked Timing & Scoring for decades at the Indianapolis 500, and was inducted as Board Member Emeritus of the National Midget Auto Racing Hall of Fame.",
+    "primarySource": "1930, 1940 & April 1, 1950 U.S. Federal Censuses (414 N. 11th St., Lafayette, ED 79-12, Sheet 32); U.S. Army WWII Occupied Japan Discharge; Purdue University 1953 B.S.M.E. Roll; USAC Charter Scorer Roll (Jan. 8, 1956); Sept. 11, 2007 Soller-Baker Obituary (FG #66510523).",
+    "bio": "Graduated Lafayette Jefferson High School in 1945, served in the U.S. Army stationed in Japan at the close of World War II, and returned on the GI Bill — enumerated on April 1, 1950 at 414 N. 11th St. in Lafayette (age 25) with wife Jane (25), children Bud (4) and Susie (3), and widowed mother Florence Kimbrell (46) while completing his 1953 B.S. in Mechanical Engineering at Purdue University. Owned Kimbrell’s Garage in Lafayette for 36 years (retiring 1984), became a charter member and the very first official scorer in USAC history (Jan. 8, 1956), worked Timing & Scoring for decades at the Indianapolis 500, and was inducted as Board Member Emeritus of the National Midget Auto Racing Hall of Fame.",
     "docIds": [
       "doc-real-portrait-les-kimbrell-1945-jefferson",
       "doc-real-nautilus-1940-holt-kimbrell-spread",
