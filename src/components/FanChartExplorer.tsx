@@ -6,6 +6,7 @@ import {
   useState,
   type MouseEvent as ReactMouseEvent,
 } from 'react'
+import { createPortal } from 'react-dom'
 import {
   ARCHIVAL_DOCS,
   getPersonVisual,
@@ -234,14 +235,32 @@ export function FanChartExplorer({
   const isTouchInteractionRef = useRef<boolean>(false)
   const lastBgTapRef = useRef<{ time: number; x: number; y: number } | null>(null)
 
-  const [kinMenuOpen, setKinMenuOpen] = useState(false)
-  const [surnameMenuOpen, setSurnameMenuOpen] = useState(false)
-  const [slaveholderMenuOpen, setSlaveholderMenuOpen] = useState(false)
+  const [treeOptionsOpen, setTreeOptionsOpen] = useState(false)
+  const treeOptRef = useRef<HTMLDivElement | null>(null)
+  const [topSlotEl, setTopSlotEl] = useState<HTMLElement | null>(null)
   const [focusSlaveholders, setFocusSlaveholders] = useState<boolean>(false)
   const [focusSurname, setFocusSurname] = useState<string | null>(null)
-  const [genMenuOpen, setGenMenuOpen] = useState(false)
-  const [styleMenuOpen, setStyleMenuOpen] = useState(false)
   const [hoveredWedge, setHoveredWedge] = useState<FanWedge | null>(null)
+
+  useEffect(() => {
+    setTopSlotEl(document.getElementById('tree-topbar-options-slot'))
+  }, [])
+
+  useEffect(() => {
+    if (!treeOptionsOpen) return
+    const onAway = (e: PointerEvent) => {
+      if (!treeOptRef.current?.contains(e.target as Node)) setTreeOptionsOpen(false)
+    }
+    const onEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setTreeOptionsOpen(false)
+    }
+    document.addEventListener('pointerdown', onAway)
+    document.addEventListener('keydown', onEsc)
+    return () => {
+      document.removeEventListener('pointerdown', onAway)
+      document.removeEventListener('keydown', onEsc)
+    }
+  }, [treeOptionsOpen])
   const hoveredWedgeKeyRef = useRef<string | null>(null)
   const hoverCardRef = useRef<HTMLDivElement | null>(null)
   const hoverCoordsRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 })
@@ -791,108 +810,176 @@ export function FanChartExplorer({
     <div
       ref={shellRef}
       className={`tb-tree-shell is-${surface}`}
-      onClick={() => {
-        setKinMenuOpen(false)
-        setSurnameMenuOpen(false)
-        setGenMenuOpen(false)
-        setStyleMenuOpen(false)
-      }}
+      onClick={() => setTreeOptionsOpen(false)}
     >
       {/* =================================================================== */}
-      {/* TOP-LEFT COMPACT PILL: "Siblings, Kids & Gerding Kin ▾"             */}
-      {/* (Ego switcher, Search ⌘K & Theme Toggle now live in unified topbar) */}
+      {/* UNIFIED TOP-BAR "⚙ Options ▾" DROPDOWN (Zero Floating Chart Clutter) */}
       {/* =================================================================== */}
-      <div className="tb-float-tl" onClick={(e) => e.stopPropagation()}>
-        <div style={{ position: 'relative' }}>
-          <button
-            type="button"
-            className="tb-pill"
-            onClick={() => {
-              setKinMenuOpen((o) => !o)
-            }}
-            aria-expanded={kinMenuOpen}
-          >
-            <span>
-              <span className="tb-hide-mobile">Siblings, Kids &amp; Gerding </span>Kin
-            </span>
-            <span className="tb-caret">▾</span>
-          </button>
+      {topSlotEl &&
+        createPortal(
+          <div style={{ position: 'relative' }} ref={treeOptRef}>
+            <button
+              type="button"
+              className={`tb-pill tree-tb-pill ${treeOptionsOpen ? 'is-open' : ''}`}
+              onClick={(e) => {
+                e.stopPropagation()
+                setTreeOptionsOpen((o) => !o)
+              }}
+              aria-expanded={treeOptionsOpen}
+              title="Chart style, generations depth, zoom, surnames & kin options"
+            >
+              <span>⚙ Options</span>
+              <span className="tb-caret">▾</span>
+            </button>
 
-          {kinMenuOpen && (
-            <div className="tb-popover tb-kin-popover">
-              {belowAndAllied.immediate.length > 0 && (
-                <>
-                  <div className="tb-popover-kicker">Immediate Circle</div>
-                  <div className="tb-kin-pop-grid">
-                    {belowAndAllied.immediate.map((p) => (
-                      <button
-                        key={p.id}
-                        type="button"
-                        className="tb-pop-item"
-                        onClick={() => {
-                          setKinMenuOpen(false)
-                          onOpenPersonCard(p.id)
-                        }}
-                      >
-                        <img src={resolveAvatar(p)} alt="" className="tb-mini-avatar" />
-                        <span style={{ flex: 1 }}>{shortDisplayName(p, false)}</span>
-                      </button>
-                    ))}
-                  </div>
-                </>
-              )}
+            {treeOptionsOpen && (
+              <div
+                className="tb-popover"
+                style={{ width: 312, padding: 10, maxHeight: '78dvh', overflowY: 'auto' }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="tb-popover-kicker">Tree View</div>
+                <div className="utv-psb-style-switch" style={{ marginBottom: 8 }}>
+                  {[
+                    { id: 'fan' as const, label: '◐ Fan Chart' },
+                    { id: 'paths' as const, label: '⑃ Paths' },
+                    { id: 'generations' as const, label: '⊞ Generations' },
+                    { id: 'lifespans' as const, label: '▤ Lifespans' },
+                  ].map((st) => (
+                    <button
+                      key={st.id}
+                      type="button"
+                      className={`utv-psb-style-btn ${chartStyle === st.id ? 'is-active' : ''}`}
+                      onClick={() => setChartStyle(st.id)}
+                    >
+                      {st.label}
+                    </button>
+                  ))}
+                </div>
 
-              {belowAndAllied.younger.length > 0 && (
-                <>
-                  <div className="tb-popover-kicker" style={{ marginTop: 6 }}>
-                    Below You · Younger Generation
-                  </div>
-                  <div className="tb-kin-pop-grid">
-                    {belowAndAllied.younger.map((p) => (
+                {chartStyle === 'fan' && (
+                  <>
+                    <div className="tb-popover-kicker">Zoom &amp; Framing</div>
+                    <div className="utv-opt-zoom-row" style={{ marginBottom: 8 }}>
+                      <div className="utv-psb-zoom-seg">
+                        <button
+                          type="button"
+                          onClick={() => zoomAroundViewportCenter(0.8)}
+                          aria-label="Zoom out"
+                        >
+                          −
+                        </button>
+                        <span>{Math.round(zoom * 100)}%</span>
+                        <button
+                          type="button"
+                          onClick={() => zoomAroundViewportCenter(1.25)}
+                          aria-label="Zoom in"
+                        >
+                          +
+                        </button>
+                      </div>
                       <button
-                        key={p.id}
                         type="button"
-                        className="tb-pop-item"
-                        onClick={() => {
-                          setKinMenuOpen(false)
-                          onOpenPersonCard(p.id)
-                        }}
+                        className="utv-opt-reset-btn"
+                        onClick={resetView}
                       >
-                        <img src={resolveAvatar(p)} alt="" className="tb-mini-avatar" />
-                        <span style={{ flex: 1 }}>{shortDisplayName(p, false)}</span>
+                        Fit to Screen
                       </button>
-                    ))}
-                  </div>
-                </>
-              )}
+                    </div>
 
-              {belowAndAllied.allied.length > 0 && (
-                <>
-                  <div className="tb-popover-kicker" style={{ marginTop: 6 }}>
-                    {belowAndAllied.alliedTitle}
-                  </div>
-                  <div className="tb-kin-pop-grid">
-                    {belowAndAllied.allied.slice(0, 12).map((p) => (
+                    <div className="tb-popover-kicker">Generations Depth</div>
+                    <div className="utv-opt-speed-row" style={{ marginBottom: 8 }}>
+                      {[5, 9, 12, 16, 19].map((g) => (
+                        <button
+                          key={g}
+                          type="button"
+                          className={`utv-opt-chip ${maxGen === g ? 'is-active' : ''}`}
+                          onClick={() => setMaxGen(g)}
+                        >
+                          {g + 1}g
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="tb-popover-kicker">Filters &amp; Accountability</div>
+                    <div className="utv-opt-checks" style={{ marginBottom: 8 }}>
                       <button
-                        key={p.id}
                         type="button"
-                        className="tb-pop-item"
-                        onClick={() => {
-                          setKinMenuOpen(false)
-                          onOpenPersonCard(p.id)
-                        }}
+                        className={`utv-opt-check-row ${showProvisional ? 'is-on' : ''}`}
+                        onClick={() => setShowProvisional((v) => !v)}
                       >
-                        <img src={resolveAvatar(p)} alt="" className="tb-mini-avatar" />
-                        <span style={{ flex: 1 }}>{shortDisplayName(p, false)}</span>
+                        <span>? Show 75–94% Provisional (+{provisionalInFanCount})</span>
+                        <span>{showProvisional ? '✓' : ''}</span>
                       </button>
-                    ))}
-                  </div>
-                </>
-              )}
-            </div>
-          )}
-        </div>
-      </div>
+                      <button
+                        type="button"
+                        className={`utv-opt-check-row ${focusSlaveholders ? 'is-on' : ''}`}
+                        onClick={() => setFocusSlaveholders((v) => !v)}
+                      >
+                        <span>
+                          ● Spotlight Slaveholder Black Marks ({wedges.filter((w) => w.isSlaveholder).length})
+                        </span>
+                        <span>{focusSlaveholders ? '✓' : ''}</span>
+                      </button>
+                    </div>
+
+                    <div className="tb-popover-kicker">Highlight Surname ({fanSurnames.length})</div>
+                    <select
+                      value={focusSurname ?? ''}
+                      onChange={(e) => setFocusSurname(e.target.value || null)}
+                      style={{
+                        width: '100%',
+                        padding: '6px 9px',
+                        borderRadius: 8,
+                        border: '1px solid rgba(150,140,125,0.34)',
+                        background: 'rgba(128,118,104,0.12)',
+                        color: 'inherit',
+                        fontSize: 12,
+                        marginBottom: 8,
+                      }}
+                    >
+                      <option value="">All {fanSurnames.length} Surnames Colored (Default)</option>
+                      {fanSurnames.map((sn) => (
+                        <option key={sn.surname} value={sn.surname}>
+                          {sn.surname} ({sn.count})
+                        </option>
+                      ))}
+                    </select>
+                  </>
+                )}
+
+                {(belowAndAllied.immediate.length > 0 ||
+                  belowAndAllied.younger.length > 0 ||
+                  belowAndAllied.allied.length > 0) && (
+                  <>
+                    <div className="tb-popover-kicker">Siblings, Kids &amp; Gerding Kin</div>
+                    <div className="tb-kin-pop-grid">
+                      {[
+                        ...belowAndAllied.immediate,
+                        ...belowAndAllied.younger,
+                        ...belowAndAllied.allied.slice(0, 8),
+                      ].map((p) => (
+                        <button
+                          key={p.id}
+                          type="button"
+                          className="tb-pop-item"
+                          onClick={() => {
+                            setTreeOptionsOpen(false)
+                            onOpenPersonCard(p.id)
+                          }}
+                        >
+                          <img src={resolveAvatar(p)} alt="" className="tb-mini-avatar" />
+                          <span style={{ flex: 1 }}>{shortDisplayName(p, false)}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </>
+                )}
+              </div>
+            )}
+          </div>,
+          topSlotEl
+        )}
 
       {/* =================================================================== */}
       {/* MAIN STAGE: 16-GENERATION RADIAL SUNBURST FAN CHART                 */}
@@ -1419,316 +1506,7 @@ export function FanChartExplorer({
         </div>
       )}
 
-      {/* =================================================================== */}
-      {/* BOTTOM-RIGHT FLOATING CONTROLS (75-94% ?, GENERATIONS, CHART, ZOOM) */}
-      {/* =================================================================== */}
-      <div className="tb-float-br" onClick={(e) => e.stopPropagation()}>
-        {chartStyle === 'fan' && (
-          <button
-            type="button"
-            className={`tb-pill tb-prov-toggle-pill ${showProvisional ? 'is-active' : ''}`}
-            onClick={() => setShowProvisional((v) => !v)}
-            title="Toggle 75%–94% confidence provisional ancestors (shown with dotted borders and ?)"
-          >
-            <span className="tb-prov-qmark">?</span>
-            <span>
-              <span className="tb-hide-mobile">
-                {showProvisional
-                  ? `75–94% (+${provisionalInFanCount})`
-                  : '95%+ Only'}
-              </span>
-              <span className="tb-show-mobile-inline">
-                {showProvisional ? `75%+` : `95%+`}
-              </span>
-            </span>
-          </button>
-        )}
-
-        {chartStyle === 'fan' && (
-          <div style={{ position: 'relative' }}>
-            <button
-              type="button"
-              className={`tb-pill tb-blackmark-hud-pill ${focusSlaveholders ? 'is-active' : ''}`}
-              onClick={() => {
-                setSlaveholderMenuOpen((o) => !o)
-                setSurnameMenuOpen(false)
-                setGenMenuOpen(false)
-                setStyleMenuOpen(false)
-              }}
-              title="Inspect ancestors with verified primary-record slaveholding (marked with ● Black Mark)"
-            >
-              <span className="tb-blackmark-dot" />
-              <span>
-                <span className="tb-hide-mobile">
-                  {wedges.filter((w) => w.isSlaveholder).length} Black Marks
-                </span>
-                <span className="tb-show-mobile-inline">
-                  {wedges.filter((w) => w.isSlaveholder).length}
-                </span>
-              </span>
-              <span className="tb-caret">▾</span>
-            </button>
-            {slaveholderMenuOpen && (
-              <div className="tb-popover tb-up-popover" style={{ width: 292 }}>
-                <div className="tb-popover-kicker">
-                  ● Black Mark · Verified Slaveholders
-                </div>
-                <div className="tb-ego-list">
-                  <button
-                    type="button"
-                    className={`tb-pop-item ${focusSlaveholders ? 'is-active' : ''}`}
-                    onClick={() => {
-                      setFocusSlaveholders((v) => !v)
-                      setSlaveholderMenuOpen(false)
-                    }}
-                  >
-                    <span className="tb-blackmark-dot" />
-                    <span>
-                      {focusSlaveholders
-                        ? 'Clear Black Mark spotlight on fan'
-                        : 'Spotlight Black Marks on fan chart'}
-                    </span>
-                  </button>
-                  {PEOPLE.filter((p) => isDocumentedSlaveholder(p)).map((p) => (
-                    <button
-                      key={p.id}
-                      type="button"
-                      className="tb-pop-item"
-                      onClick={() => {
-                        setSlaveholderMenuOpen(false)
-                        onOpenPersonCard(p.id)
-                      }}
-                    >
-                      <span className="tb-blackmark-dot" />
-                      <div style={{ flex: 1, textAlign: 'left', minWidth: 0 }}>
-                        <div style={{ fontWeight: 700, fontSize: 12.5 }}>{p.name}</div>
-                        <div style={{ fontSize: 10.5, opacity: 0.72 }}>
-                          Gen {p.gen} · {p.years} · {p.places.split('->').pop()?.trim()}
-                        </div>
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-        )}
-
-        {chartStyle === 'fan' && (
-          <div style={{ position: 'relative' }}>
-            <button
-              type="button"
-              className="tb-pill"
-              onClick={() => {
-                setSurnameMenuOpen((o) => !o)
-                setSlaveholderMenuOpen(false)
-                setGenMenuOpen(false)
-                setStyleMenuOpen(false)
-              }}
-            >
-              {focusSurname ? (
-                <>
-                  <span
-                    className="tb-branch-dot"
-                    style={{ background: getSurnameHex(focusSurname) }}
-                  />
-                  <span>{focusSurname}</span>
-                </>
-              ) : (
-                <span>
-                  ● {fanSurnames.length}
-                  <span className="tb-hide-mobile"> surnames</span>
-                </span>
-              )}
-              <span className="tb-caret">▾</span>
-            </button>
-            {surnameMenuOpen && (
-              <div className="tb-popover tb-up-popover" style={{ width: 245 }}>
-                <div className="tb-popover-kicker">Color by Last Name</div>
-                <div className="tb-ego-list">
-                  <button
-                    type="button"
-                    className={`tb-pop-item ${!focusSurname ? 'is-active' : ''}`}
-                    onClick={() => {
-                      setFocusSurname(null)
-                      setSurnameMenuOpen(false)
-                    }}
-                  >
-                    <span>Show all {fanSurnames.length} surnames</span>
-                  </button>
-                  {fanSurnames.map((sn) => (
-                    <button
-                      key={sn.surname}
-                      type="button"
-                      className={`tb-pop-item ${focusSurname === sn.surname ? 'is-active' : ''}`}
-                      onClick={() => {
-                        setFocusSurname(focusSurname === sn.surname ? null : sn.surname)
-                        setSurnameMenuOpen(false)
-                      }}
-                    >
-                      <span className="tb-branch-dot" style={{ background: sn.color }} />
-                      <span style={{ flex: 1 }}>{sn.surname}</span>
-                      <span style={{ fontSize: 11, opacity: 0.6 }}>{sn.count}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-        )}
-
-        {chartStyle === 'fan' && (
-          <div style={{ position: 'relative' }}>
-            <button
-              type="button"
-              className="tb-pill"
-              onClick={() => {
-                setGenMenuOpen((o) => !o)
-                setStyleMenuOpen(false)
-              }}
-            >
-              <span>
-                <span className="tb-hide-mobile">◈ {maxGen + 1} generations</span>
-                <span className="tb-show-mobile-inline">{maxGen + 1}g</span>
-              </span>
-              <span className="tb-caret">▾</span>
-            </button>
-            {genMenuOpen && (
-              <div className="tb-popover tb-up-popover">
-                {[5, 9, 12, 16, 19].map((g) => (
-                  <button
-                    key={g}
-                    type="button"
-                    className={`tb-pop-item ${maxGen === g ? 'is-active' : ''}`}
-                    onClick={() => {
-                      setMaxGen(g)
-                      setGenMenuOpen(false)
-                    }}
-                  >
-                    {g + 1} generations{' '}
-                    {g === 19
-                      ? '(to 1440s · max fan)'
-                      : g === 16
-                        ? '(to 1500s)'
-                        : g === 9
-                          ? '(to 1760 Cavan)'
-                          : ''}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-        )}
-
-        <div style={{ position: 'relative' }}>
-          <button
-            type="button"
-            className="tb-pill"
-            onClick={() => {
-              setStyleMenuOpen((o) => !o)
-              setGenMenuOpen(false)
-            }}
-          >
-            <span>
-              <span className="tb-hide-mobile">
-                {chartStyle === 'fan'
-                  ? '◐ Fan chart'
-                  : chartStyle === 'generations'
-                    ? '⊞ Generations'
-                    : chartStyle === 'lifespans'
-                      ? '▤ Lifespans'
-                      : '⑃ Lineage paths'}
-              </span>
-              <span className="tb-show-mobile-inline">
-                {chartStyle === 'fan'
-                  ? 'Fan'
-                  : chartStyle === 'generations'
-                    ? 'Gens'
-                    : chartStyle === 'lifespans'
-                      ? 'Span'
-                      : 'Paths'}
-              </span>
-            </span>
-            <span className="tb-caret">▾</span>
-          </button>
-          {styleMenuOpen && (
-            <div className="tb-popover tb-up-popover">
-              <button
-                type="button"
-                className={`tb-pop-item ${chartStyle === 'fan' ? 'is-active' : ''}`}
-                onClick={() => {
-                  setChartStyle('fan')
-                  setStyleMenuOpen(false)
-                }}
-              >
-                ◐ Fan chart
-              </button>
-              <button
-                type="button"
-                className={`tb-pop-item ${chartStyle === 'paths' ? 'is-active' : ''}`}
-                onClick={() => {
-                  setChartStyle('paths')
-                  setStyleMenuOpen(false)
-                }}
-              >
-                ⑃ Lineage paths (Cavan &amp; 1620)
-              </button>
-              <button
-                type="button"
-                className={`tb-pop-item ${chartStyle === 'generations' ? 'is-active' : ''}`}
-                onClick={() => {
-                  setChartStyle('generations')
-                  setStyleMenuOpen(false)
-                }}
-              >
-                ⊞ All generations
-              </button>
-              <button
-                type="button"
-                className={`tb-pop-item ${chartStyle === 'lifespans' ? 'is-active' : ''}`}
-                onClick={() => {
-                  setChartStyle('lifespans')
-                  setStyleMenuOpen(false)
-                }}
-              >
-                ▤ Lifespan bars (1440–2026)
-              </button>
-            </div>
-          )}
-        </div>
-
-        {chartStyle === 'fan' && (
-          <>
-            <div className="tb-pill tb-zoom-pill">
-              <button
-                type="button"
-                onClick={() => zoomAroundViewportCenter(0.8)}
-                aria-label="Zoom out"
-              >
-                −
-              </button>
-              <span>{Math.round(zoom * 100)}%</span>
-              <button
-                type="button"
-                onClick={() => zoomAroundViewportCenter(1.25)}
-                aria-label="Zoom in"
-              >
-                +
-              </button>
-            </div>
-
-            <button
-              type="button"
-              className="tb-pill tb-icon-pill"
-              onClick={resetView}
-              title="Fit fan chart to screen"
-              aria-label="Reset zoom"
-            >
-              ⛶
-            </button>
-          </>
-        )}
-      </div>
+      {/* Zero bottom-right floating toolbar — all controls live inside unified top-bar ⚙ Options ▾! */}
     </div>
   )
 }

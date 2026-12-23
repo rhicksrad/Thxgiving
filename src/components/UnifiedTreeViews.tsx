@@ -933,19 +933,21 @@ export function PersonSlideOverDrawer({
 export function WarmArtifactsView({
   surface,
   mode,
+  catFilter = 'all',
+  query = '',
   onSelectPerson,
   onOpenDoc,
 }: {
   surface: 'paper' | 'dark'
   mode: 'gallery' | 'index'
+  catFilter?: string
+  query?: string
   onSelectPerson: (personId: string) => void
   onOpenDoc: (docId: string) => void
 }) {
   const isMobileViewport = () =>
     typeof window !== 'undefined' && window.innerWidth <= 760
 
-  const [catFilter, setCatFilter] = useState<string>('all')
-  const [query, setQuery] = useState<string>('')
   const [visibleCount, setVisibleCount] = useState<number>(() =>
     isMobileViewport() ? 28 : 84
   )
@@ -983,38 +985,6 @@ export function WarmArtifactsView({
 
   return (
     <div className={`utv-page-scroll is-${surface}`}>
-      <div className="utv-artifacts-toolbar">
-        <div className="utv-filter-pills">
-          {[
-            { id: 'all', label: `All Artifacts (${ARCHIVAL_DOCS.length})` },
-            { id: 'real-people', label: `Real Family Photos (${REAL_FAMILY_PHOTO_DOC_IDS.size})` },
-            { id: 'originals', label: 'Photographs, Scans & Maps' },
-            { id: 'scan', label: 'Census, Manifests & Plates' },
-            { id: 'mayflower', label: 'Mayflower & Plymouth' },
-            { id: 'colonial', label: 'Colonial & Revolution' },
-            { id: 'herkimer', label: 'Cavan, NY & Heartland' },
-            { id: 'modern', label: 'Purdue, Lafayette & Missouri' },
-          ].map((c) => (
-            <button
-              key={c.id}
-              type="button"
-              className={`utv-chip ${catFilter === c.id ? 'is-active' : ''}`}
-              onClick={() => setCatFilter(c.id)}
-            >
-              {c.label}
-            </button>
-          ))}
-        </div>
-
-        <input
-          type="search"
-          className="utv-inline-search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Filter manifests, yearbooks, parishes, censuses…"
-        />
-      </div>
-
       {mode === 'gallery' ? (
         <>
           <div className="utv-museum-table">
@@ -1930,7 +1900,12 @@ export function WarmPlacesAtlasView({
   const [clarityLens, setClarityLens] = useState<TimelapseClarityLens>('smart')
   const [optionsMenuOpen, setOptionsMenuOpen] = useState<boolean>(false)
   const optionsMenuRef = useRef<HTMLDivElement | null>(null)
+  const [placesTopSlotEl, setPlacesTopSlotEl] = useState<HTMLElement | null>(null)
   const [mapProjTick, setMapProjTick] = useState<number>(0)
+
+  useEffect(() => {
+    setPlacesTopSlotEl(document.getElementById('tree-topbar-options-slot'))
+  }, [])
 
   useEffect(() => {
     if (!optionsMenuOpen) return
@@ -2912,12 +2887,280 @@ export function WarmPlacesAtlasView({
       {/* =================================================================== */}
       {/* RIGHT COLUMN: ONE CONSOLIDATED NON-OVERLAPPING PLACES SIDEBAR       */}
       {/* =================================================================== */}
+      {/* Portal Places "⚙ Options ▾" into the exact same Unified Top Bar slot as Tree, Artifacts, Timeline & Summary! */}
+      {placesTopSlotEl &&
+        createPortal(
+          <div className="utv-psb-opt-wrap" ref={optionsMenuRef}>
+            <button
+              type="button"
+              className={`tb-pill tree-tb-pill ${optionsMenuOpen ? 'is-open' : ''}`}
+              onClick={(e) => {
+                e.stopPropagation()
+                setOptionsMenuOpen((o) => !o)
+              }}
+              aria-expanded={optionsMenuOpen}
+              title="Map style, playback speed, zoom & filter options"
+            >
+              <span>⚙ Options</span>
+              <span className="tb-caret">▾</span>
+            </button>
+
+            {optionsMenuOpen && (
+              <div
+                className="tb-popover"
+                style={{ width: 296, padding: 11 }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="utv-opt-label">Map View</div>
+                <div className="utv-psb-style-switch" role="group" aria-label="Atlas rendering engine">
+                  <button
+                    type="button"
+                    className={`utv-psb-style-btn ${atlasEngineMode === 'book' ? 'is-active' : ''}`}
+                    onClick={() => setAtlasEngineMode('book')}
+                  >
+                    📖 Illustrated Book
+                  </button>
+                  <button
+                    type="button"
+                    className={`utv-psb-style-btn ${atlasEngineMode === 'gis' ? 'is-active' : ''}`}
+                    onClick={() => {
+                      setAtlasEngineMode('gis')
+                      window.setTimeout(() => {
+                        mapRef.current?.invalidateSize({ animate: false })
+                        eastMapRef.current?.invalidateSize({ animate: false })
+                      }, 40)
+                    }}
+                  >
+                    🗺️ Street-Zoom GIS
+                  </button>
+                </div>
+
+                {atlasEngineMode === 'gis' && (
+                  <>
+                    <div className="utv-opt-label">Atlantic Split</div>
+                    <div className="utv-psb-split-switch" role="group">
+                      <button
+                        type="button"
+                        className={`utv-psb-style-btn ${splitAtlasMode === 'auto' ? 'is-active' : ''}`}
+                        onClick={() => {
+                          setSplitAtlasMode('auto')
+                          if (isTimeMode) setFollowCamera(true)
+                        }}
+                      >
+                        Auto Split
+                      </button>
+                      <button
+                        type="button"
+                        className={`utv-psb-style-btn ${splitAtlasMode === 'split' ? 'is-active' : ''}`}
+                        onClick={() => {
+                          setSplitAtlasMode('split')
+                          if (isTimeMode) setFollowCamera(true)
+                        }}
+                      >
+                        Always Split
+                      </button>
+                      <button
+                        type="button"
+                        className={`utv-psb-style-btn ${splitAtlasMode === 'single' ? 'is-active' : ''}`}
+                        onClick={() => {
+                          setSplitAtlasMode('single')
+                          if (isTimeMode) setFollowCamera(true)
+                        }}
+                      >
+                        Full Ocean
+                      </button>
+                    </div>
+                  </>
+                )}
+
+                <div className="utv-opt-label">Zoom</div>
+                <div className="utv-opt-zoom-row">
+                  <div className="utv-psb-zoom-seg" role="group" aria-label="Map zoom">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (atlasEngineMode === 'book') {
+                          setBookZoom((z) => Math.max(1, Number((z - 0.25).toFixed(2))))
+                        } else {
+                          setFollowCamera(false)
+                          mapRef.current?.zoomOut(0.6)
+                          if (isSplitActive) eastMapRef.current?.zoomOut(0.6)
+                        }
+                      }}
+                      aria-label="Zoom out"
+                    >
+                      −
+                    </button>
+                    <span>
+                      {atlasEngineMode === 'book' ? `${Math.round(bookZoom * 100)}%` : `${zoomPct}%`}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (atlasEngineMode === 'book') {
+                          setBookZoom((z) => Math.min(2.75, Number((z + 0.25).toFixed(2))))
+                        } else {
+                          setFollowCamera(false)
+                          mapRef.current?.zoomIn(0.6)
+                          if (isSplitActive) eastMapRef.current?.zoomIn(0.6)
+                        }
+                      }}
+                      aria-label="Zoom in"
+                    >
+                      +
+                    </button>
+                  </div>
+                  <button
+                    type="button"
+                    className="utv-opt-reset-btn"
+                    onClick={() => {
+                      if (atlasEngineMode === 'book') {
+                        setBookZoom(1)
+                        setSelectedHubId(null)
+                      } else {
+                        fitAll()
+                      }
+                    }}
+                  >
+                    Reset View
+                  </button>
+                </div>
+
+                {isTimeMode ? (
+                  <>
+                    <div className="utv-opt-label">Playback Speed</div>
+                    <div className="utv-opt-speed-row">
+                      {SPEED_OPTIONS.map((spd) => (
+                        <button
+                          key={spd}
+                          type="button"
+                          className={`utv-opt-chip ${playSpeed === spd ? 'is-active' : ''}`}
+                          onClick={() => setPlaySpeed(spd)}
+                        >
+                          {spd}×
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="utv-opt-label">Portrait Display</div>
+                    <div className="utv-opt-speed-row">
+                      {CLARITY_LENS_OPTIONS.map((opt) => (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          className={`utv-opt-chip ${clarityLens === opt.id ? 'is-active' : ''}`}
+                          onClick={() => setClarityLens(opt.id)}
+                          title={opt.hint}
+                        >
+                          {opt.shortLabel}
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="utv-opt-label">Pacing &amp; Map Markers</div>
+                    <div className="utv-opt-checks">
+                      <button
+                        type="button"
+                        className={`utv-opt-check-row ${autoSlowCrossings ? 'is-on' : ''}`}
+                        onClick={() => setAutoSlowCrossings((v) => !v)}
+                      >
+                        <span>⏳ Auto-Slow on Voyages &amp; Wars</span>
+                        <span>{autoSlowCrossings ? '✓' : ''}</span>
+                      </button>
+                      <button
+                        type="button"
+                        className={`utv-opt-check-row ${showHistoricalCartography ? 'is-on' : ''}`}
+                        onClick={() => setShowHistoricalCartography((v) => !v)}
+                      >
+                        <span>🗺️ Wars &amp; Newly Founded Towns</span>
+                        <span>{showHistoricalCartography ? '✓' : ''}</span>
+                      </button>
+                      {atlasEngineMode === 'gis' && (
+                        <button
+                          type="button"
+                          className={`utv-opt-check-row ${followCamera ? 'is-on' : ''}`}
+                          onClick={() => setFollowCamera((v) => !v)}
+                        >
+                          <span>🎥 Auto-Zoom GIS Camera</span>
+                          <span>{followCamera ? '✓' : ''}</span>
+                        </button>
+                      )}
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="utv-opt-label">Filter Family Hubs by Era</div>
+                    <div className="utv-psb-era-filter" role="group">
+                      {(['all', 'pre1700', '1700_1850', 'post1850'] as const).map((k) => (
+                        <button
+                          key={k}
+                          type="button"
+                          className={`utv-psb-era-tab ${eraFilter === k ? 'is-active' : ''}`}
+                          onClick={() => setEraFilter(k)}
+                        >
+                          {eraLabels[k]}
+                        </button>
+                      ))}
+                    </div>
+
+                    {atlasEngineMode === 'book' ? (
+                      <>
+                        <div className="utv-opt-label">Preview Book Era Artwork</div>
+                        <div className="utv-opt-era-chips">
+                          {[
+                            { yr: 1570, label: '1570 Renaissance' },
+                            { yr: 1675, label: '1675 Woodcut' },
+                            { yr: 1755, label: '1755 Colonial' },
+                            { yr: 1848, label: '1848 Colton' },
+                            { yr: 1863, label: '1863 Civil War' },
+                            { yr: 1944, label: '1944 Radar' },
+                            { yr: 2015, label: 'Modern' },
+                          ].map((chip) => (
+                            <button
+                              key={chip.yr}
+                              type="button"
+                              className={`utv-opt-chip ${starterSpreadYear === chip.yr ? 'is-active' : ''}`}
+                              onClick={() => setStarterSpreadYear(chip.yr)}
+                            >
+                              {chip.label}
+                            </button>
+                          ))}
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        <div className="utv-opt-label">Starter Map Backdrop</div>
+                        <div className="utv-psb-style-switch" role="group">
+                          <button
+                            type="button"
+                            className={`utv-psb-style-btn ${starterRenaissance ? 'is-active' : ''}`}
+                            onClick={() => setStarterRenaissance(true)}
+                          >
+                            🐉 Renaissance
+                          </button>
+                          <button
+                            type="button"
+                            className={`utv-psb-style-btn ${!starterRenaissance ? 'is-active' : ''}`}
+                            onClick={() => setStarterRenaissance(false)}
+                          >
+                            🗺️ Modern
+                          </button>
+                        </div>
+                      </>
+                    )}
+                  </>
+                )}
+              </div>
+            )}
+          </div>,
+          placesTopSlotEl
+        )}
+
       {!sidebarCollapsed && (
         <aside
           className={`utv-places-sidebar is-${surface}`}
           aria-label="Places Atlas & Time-Lapse Controls"
         >
-          {/* Slim Header: Title on Left · Single "Options ▾" Dropdown + Collapse on Right */}
           <div className="utv-psb-topbar">
             <div className="utv-psb-heading">
               <span className="utv-psb-kicker">
@@ -2936,265 +3179,6 @@ export function WarmPlacesAtlasView({
                   {Math.round(bookZoom * 100)}% ↺
                 </button>
               )}
-
-              <div className="utv-psb-opt-wrap" ref={optionsMenuRef}>
-                <button
-                  type="button"
-                  className={`utv-psb-opt-trigger ${optionsMenuOpen ? 'is-open' : ''}`}
-                  onClick={() => setOptionsMenuOpen((o) => !o)}
-                  aria-expanded={optionsMenuOpen}
-                  title="Map style, playback speed, zoom & filter options"
-                >
-                  ⚙ Options ▾
-                </button>
-
-                {optionsMenuOpen && (
-                  <div className={`utv-psb-opt-popover is-${surface}`} role="dialog" aria-label="Map and playback options">
-                    {/* 1. Map Engine */}
-                    <div className="utv-opt-label">Map View</div>
-                    <div className="utv-psb-style-switch" role="group" aria-label="Atlas rendering engine">
-                      <button
-                        type="button"
-                        className={`utv-psb-style-btn ${atlasEngineMode === 'book' ? 'is-active' : ''}`}
-                        onClick={() => setAtlasEngineMode('book')}
-                      >
-                        📖 Illustrated Book
-                      </button>
-                      <button
-                        type="button"
-                        className={`utv-psb-style-btn ${atlasEngineMode === 'gis' ? 'is-active' : ''}`}
-                        onClick={() => {
-                          setAtlasEngineMode('gis')
-                          window.setTimeout(() => {
-                            mapRef.current?.invalidateSize({ animate: false })
-                            eastMapRef.current?.invalidateSize({ animate: false })
-                          }, 40)
-                        }}
-                      >
-                        🗺️ Street-Zoom GIS
-                      </button>
-                    </div>
-
-                    {atlasEngineMode === 'gis' && (
-                      <>
-                        <div className="utv-opt-label">Atlantic Split</div>
-                        <div className="utv-psb-split-switch" role="group">
-                          <button
-                            type="button"
-                            className={`utv-psb-style-btn ${splitAtlasMode === 'auto' ? 'is-active' : ''}`}
-                            onClick={() => {
-                              setSplitAtlasMode('auto')
-                              if (isTimeMode) setFollowCamera(true)
-                            }}
-                          >
-                            Auto Split
-                          </button>
-                          <button
-                            type="button"
-                            className={`utv-psb-style-btn ${splitAtlasMode === 'split' ? 'is-active' : ''}`}
-                            onClick={() => {
-                              setSplitAtlasMode('split')
-                              if (isTimeMode) setFollowCamera(true)
-                            }}
-                          >
-                            Always Split
-                          </button>
-                          <button
-                            type="button"
-                            className={`utv-psb-style-btn ${splitAtlasMode === 'single' ? 'is-active' : ''}`}
-                            onClick={() => {
-                              setSplitAtlasMode('single')
-                              if (isTimeMode) setFollowCamera(true)
-                            }}
-                          >
-                            Full Ocean
-                          </button>
-                        </div>
-                      </>
-                    )}
-
-                    {/* 2. Zoom Controls */}
-                    <div className="utv-opt-label">Zoom</div>
-                    <div className="utv-opt-zoom-row">
-                      <div className="utv-psb-zoom-seg" role="group" aria-label="Map zoom">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            if (atlasEngineMode === 'book') {
-                              setBookZoom((z) => Math.max(1, Number((z - 0.25).toFixed(2))))
-                            } else {
-                              setFollowCamera(false)
-                              mapRef.current?.zoomOut(0.6)
-                              if (isSplitActive) eastMapRef.current?.zoomOut(0.6)
-                            }
-                          }}
-                          aria-label="Zoom out"
-                        >
-                          −
-                        </button>
-                        <span>
-                          {atlasEngineMode === 'book' ? `${Math.round(bookZoom * 100)}%` : `${zoomPct}%`}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            if (atlasEngineMode === 'book') {
-                              setBookZoom((z) => Math.min(2.75, Number((z + 0.25).toFixed(2))))
-                            } else {
-                              setFollowCamera(false)
-                              mapRef.current?.zoomIn(0.6)
-                              if (isSplitActive) eastMapRef.current?.zoomIn(0.6)
-                            }
-                          }}
-                          aria-label="Zoom in"
-                        >
-                          +
-                        </button>
-                      </div>
-                      <button
-                        type="button"
-                        className="utv-opt-reset-btn"
-                        onClick={() => {
-                          if (atlasEngineMode === 'book') {
-                            setBookZoom(1)
-                            setSelectedHubId(null)
-                          } else {
-                            fitAll()
-                          }
-                        }}
-                      >
-                        Reset View
-                      </button>
-                    </div>
-
-                    {/* 3. Time-Lapse Speed, Portrait Filter & Overlays */}
-                    {isTimeMode ? (
-                      <>
-                        <div className="utv-opt-label">Playback Speed</div>
-                        <div className="utv-opt-speed-row">
-                          {SPEED_OPTIONS.map((spd) => (
-                            <button
-                              key={spd}
-                              type="button"
-                              className={`utv-opt-chip ${playSpeed === spd ? 'is-active' : ''}`}
-                              onClick={() => setPlaySpeed(spd)}
-                            >
-                              {spd}×
-                            </button>
-                          ))}
-                        </div>
-
-                        <div className="utv-opt-label">Portrait Display</div>
-                        <div className="utv-opt-speed-row">
-                          {CLARITY_LENS_OPTIONS.map((opt) => (
-                            <button
-                              key={opt.id}
-                              type="button"
-                              className={`utv-opt-chip ${clarityLens === opt.id ? 'is-active' : ''}`}
-                              onClick={() => setClarityLens(opt.id)}
-                              title={opt.hint}
-                            >
-                              {opt.shortLabel}
-                            </button>
-                          ))}
-                        </div>
-
-                        <div className="utv-opt-label">Pacing &amp; Map Markers</div>
-                        <div className="utv-opt-checks">
-                          <button
-                            type="button"
-                            className={`utv-opt-check-row ${autoSlowCrossings ? 'is-on' : ''}`}
-                            onClick={() => setAutoSlowCrossings((v) => !v)}
-                          >
-                            <span>⏳ Auto-Slow on Voyages &amp; Wars</span>
-                            <span>{autoSlowCrossings ? '✓' : ''}</span>
-                          </button>
-                          <button
-                            type="button"
-                            className={`utv-opt-check-row ${showHistoricalCartography ? 'is-on' : ''}`}
-                            onClick={() => setShowHistoricalCartography((v) => !v)}
-                          >
-                            <span>🗺️ Wars &amp; Newly Founded Towns</span>
-                            <span>{showHistoricalCartography ? '✓' : ''}</span>
-                          </button>
-                          {atlasEngineMode === 'gis' && (
-                            <button
-                              type="button"
-                              className={`utv-opt-check-row ${followCamera ? 'is-on' : ''}`}
-                              onClick={() => setFollowCamera((v) => !v)}
-                            >
-                              <span>🎥 Auto-Zoom GIS Camera</span>
-                              <span>{followCamera ? '✓' : ''}</span>
-                            </button>
-                          )}
-                        </div>
-                      </>
-                    ) : (
-                      <>
-                        <div className="utv-opt-label">Filter Family Hubs by Era</div>
-                        <div className="utv-psb-era-filter" role="group">
-                          {(['all', 'pre1700', '1700_1850', 'post1850'] as const).map((k) => (
-                            <button
-                              key={k}
-                              type="button"
-                              className={`utv-psb-era-tab ${eraFilter === k ? 'is-active' : ''}`}
-                              onClick={() => setEraFilter(k)}
-                            >
-                              {eraLabels[k]}
-                            </button>
-                          ))}
-                        </div>
-
-                        {atlasEngineMode === 'book' ? (
-                          <>
-                            <div className="utv-opt-label">Preview Book Era Artwork</div>
-                            <div className="utv-opt-era-chips">
-                              {[
-                                { yr: 1570, label: '1570 Renaissance' },
-                                { yr: 1675, label: '1675 Woodcut' },
-                                { yr: 1755, label: '1755 Colonial' },
-                                { yr: 1848, label: '1848 Colton' },
-                                { yr: 1863, label: '1863 Civil War' },
-                                { yr: 1944, label: '1944 Radar' },
-                                { yr: 2015, label: 'Modern' },
-                              ].map((chip) => (
-                                <button
-                                  key={chip.yr}
-                                  type="button"
-                                  className={`utv-opt-chip ${starterSpreadYear === chip.yr ? 'is-active' : ''}`}
-                                  onClick={() => setStarterSpreadYear(chip.yr)}
-                                >
-                                  {chip.label}
-                                </button>
-                              ))}
-                            </div>
-                          </>
-                        ) : (
-                          <>
-                            <div className="utv-opt-label">Starter Map Backdrop</div>
-                            <div className="utv-psb-style-switch" role="group">
-                              <button
-                                type="button"
-                                className={`utv-psb-style-btn ${starterRenaissance ? 'is-active' : ''}`}
-                                onClick={() => setStarterRenaissance(true)}
-                              >
-                                🐉 Renaissance
-                              </button>
-                              <button
-                                type="button"
-                                className={`utv-psb-style-btn ${!starterRenaissance ? 'is-active' : ''}`}
-                                onClick={() => setStarterRenaissance(false)}
-                              >
-                                🗺️ Modern
-                              </button>
-                            </div>
-                          </>
-                        )}
-                      </>
-                    )}
-                  </div>
-                )}
-              </div>
 
               <button
                 type="button"
@@ -3546,8 +3530,30 @@ export function CohesiveSummaryView({
     setLang(initialLang)
   }, [initialLang])
   const [openNoteId, setOpenNoteId] = useState<number | null>(null)
-  const [downloadOpen, setDownloadOpen] = useState(false)
+  const [summaryOptOpen, setSummaryOptOpen] = useState(false)
+  const summaryOptRef = useRef<HTMLDivElement | null>(null)
+  const [summaryTopSlotEl, setSummaryTopSlotEl] = useState<HTMLElement | null>(null)
   const scrollWrapRef = useRef<HTMLDivElement | null>(null)
+
+  useEffect(() => {
+    setSummaryTopSlotEl(document.getElementById('tree-topbar-options-slot'))
+  }, [])
+
+  useEffect(() => {
+    if (!summaryOptOpen) return
+    const onAway = (e: PointerEvent) => {
+      if (!summaryOptRef.current?.contains(e.target as Node)) setSummaryOptOpen(false)
+    }
+    const onEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSummaryOptOpen(false)
+    }
+    document.addEventListener('pointerdown', onAway)
+    document.addEventListener('keydown', onEsc)
+    return () => {
+      document.removeEventListener('pointerdown', onAway)
+      document.removeEventListener('keydown', onEsc)
+    }
+  }, [summaryOptOpen])
 
   const activeChapters = lang === 'fa' ? COHESIVE_STORY_CHAPTERS_FA : COHESIVE_STORY_CHAPTERS
   const activeFootnotes = lang === 'fa' ? COHESIVE_STORY_FOOTNOTES_FA : COHESIVE_STORY_FOOTNOTES
@@ -3624,9 +3630,90 @@ export function CohesiveSummaryView({
     <div
       ref={scrollWrapRef}
       onScroll={handleScroll}
-      onClick={() => setDownloadOpen(false)}
+      onClick={() => setSummaryOptOpen(false)}
       className={`utv-page-scroll utv-book-scroll is-${surface}`}
     >
+      {/* Unified Top-Bar "⚙ Options ▾" Dropdown for Summary (Language, Chapters & PDF/GEDCOM Downloads) */}
+      {summaryTopSlotEl &&
+        createPortal(
+          <div style={{ position: 'relative' }} ref={summaryOptRef}>
+            <button
+              type="button"
+              className={`tb-pill tree-tb-pill ${summaryOptOpen ? 'is-open' : ''}`}
+              onClick={(e) => {
+                e.stopPropagation()
+                setSummaryOptOpen((o) => !o)
+              }}
+              aria-expanded={summaryOptOpen}
+              title="Story language, chapters & PDF/GEDCOM downloads"
+            >
+              <span>⚙ Options</span>
+              <span className="tb-caret">▾</span>
+            </button>
+            {summaryOptOpen && (
+              <div
+                className="tb-popover"
+                style={{ width: 270, padding: 10 }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="tb-popover-kicker">Language</div>
+                <div className="utv-psb-style-switch" style={{ marginBottom: 8 }}>
+                  <button
+                    type="button"
+                    className={`utv-psb-style-btn ${lang === 'en' ? 'is-active' : ''}`}
+                    onClick={() => {
+                      setLang('en')
+                      setOpenNoteId(null)
+                    }}
+                  >
+                    English
+                  </button>
+                  <button
+                    type="button"
+                    className={`utv-psb-style-btn ${lang === 'fa' ? 'is-active' : ''}`}
+                    onClick={() => {
+                      setLang('fa')
+                      setOpenNoteId(null)
+                    }}
+                  >
+                    فارسی (Farsi)
+                  </button>
+                </div>
+
+                <div className="tb-popover-kicker">Downloads &amp; Export</div>
+                <a
+                  href="./docs/tree/hicks-family-story-farsi.pdf"
+                  download="Hicks-Family-Story-Farsi.pdf"
+                  className="tb-pop-item"
+                  style={{ textDecoration: 'none' }}
+                  onClick={() => setSummaryOptOpen(false)}
+                >
+                  <span>📕 داستان خانواده به فارسی (Farsi PDF)</span>
+                </a>
+                <a
+                  href="./docs/tree/hicks-family-master.ged"
+                  download="hicks-family-master.ged"
+                  className="tb-pop-item"
+                  style={{ textDecoration: 'none' }}
+                  onClick={() => setSummaryOptOpen(false)}
+                >
+                  <span>📄 Master GEDCOM 5.5.1 (.ged)</span>
+                </a>
+                <button
+                  type="button"
+                  className="tb-pop-item"
+                  onClick={() => {
+                    setSummaryOptOpen(false)
+                    window.print()
+                  }}
+                >
+                  <span>🖨 Print / Save Story as PDF</span>
+                </button>
+              </div>
+            )}
+          </div>,
+          summaryTopSlotEl
+        )}
       {/* Fixed Left-Margin Chapter Progress Ticks (Matches Screenshot 5!) */}
       <nav className="utv-chapter-ticks" aria-label="Story chapters">
         {activeChapters.map((ch, i) => {
@@ -3655,28 +3742,6 @@ export function CohesiveSummaryView({
         lang={lang}
       >
         <header className="utv-book-title-block">
-          <div className="utv-lang-switch" dir="ltr">
-            <button
-              type="button"
-              className={`utv-lang-btn ${lang === 'en' ? 'is-active' : ''}`}
-              onClick={() => {
-                setLang('en')
-                setOpenNoteId(null)
-              }}
-            >
-              English
-            </button>
-            <button
-              type="button"
-              className={`utv-lang-btn ${lang === 'fa' ? 'is-active' : ''}`}
-              onClick={() => {
-                setLang('fa')
-                setOpenNoteId(null)
-              }}
-            >
-              فارسی (Farsi)
-            </button>
-          </div>
           <h1 className="utv-book-main-title">
             {lang === 'fa' ? FARSI_MAIN_TITLE : 'The Hicks Family'}
           </h1>
@@ -3962,53 +4027,6 @@ export function CohesiveSummaryView({
           )}
         </footer>
       </article>
-
-      {/* Bottom-Right Floating "↓ Download ▾" Pill (Matches Screenshot 5!) */}
-      <div className="tb-float-br" onClick={(e) => e.stopPropagation()}>
-        <div style={{ position: 'relative' }}>
-          <button
-            type="button"
-            className="tb-pill"
-            onClick={() => setDownloadOpen((o) => !o)}
-          >
-            <span>↓ Download</span>
-            <span className="tb-caret">▾</span>
-          </button>
-          {downloadOpen && (
-            <div className="tb-popover tb-up-popover" style={{ width: 255 }}>
-              <div className="tb-popover-kicker">Master Tree &amp; Story</div>
-              <a
-                href="./docs/tree/hicks-family-story-farsi.pdf"
-                download="Hicks-Family-Story-Farsi.pdf"
-                className="tb-pop-item"
-                style={{ textDecoration: 'none' }}
-                onClick={() => setDownloadOpen(false)}
-              >
-                <span>📕 داستان خانواده به فارسی (Farsi PDF)</span>
-              </a>
-              <a
-                href="./docs/tree/hicks-family-master.ged"
-                download="hicks-family-master.ged"
-                className="tb-pop-item"
-                style={{ textDecoration: 'none' }}
-                onClick={() => setDownloadOpen(false)}
-              >
-                <span>📄 Master GEDCOM 5.5.1 (.ged)</span>
-              </a>
-              <button
-                type="button"
-                className="tb-pop-item"
-                onClick={() => {
-                  setDownloadOpen(false)
-                  window.print()
-                }}
-              >
-                <span>🖨 Print / Save Story as PDF</span>
-              </button>
-            </div>
-          )}
-        </div>
-      </div>
     </div>
   )
 }

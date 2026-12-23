@@ -392,7 +392,13 @@ export function resolveOpenBookSpreadPair(year: number): {
   }
   const spreadA = list[idxA]
   const spreadB = list[idxA + 1]
-  const blendT = smoothstep(spreadA.year, spreadB.year, year)
+  // Hold each illustrated spread 100% crisp (blendT = 0) through its era, then cross-fade
+  // quickly over a tight <= 1.35-year window (~0.75s at 1x) right at the era boundary so
+  // two maps never linger fighting each other mid-transition!
+  const gap = Math.max(1, spreadB.year - spreadA.year)
+  const fadeWindow = Math.min(1.35, gap * 0.28)
+  const fadeStart = spreadB.year - fadeWindow
+  const blendT = year <= fadeStart ? 0 : smoothstep(fadeStart, spreadB.year, year)
   return {
     idxA,
     spreadA,

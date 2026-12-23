@@ -1033,10 +1033,10 @@ const HTL_CSS = `
   opacity: 0.42;
 }
 
-/* 2. Top Period Context Banner (sits cleanly below compact Timeline lens pill) */
+/* 2. Top Period Context Banner (sits cleanly at top of timeline with zero floating filter pill above it) */
 .htl-era-banner {
   position: absolute;
-  top: 48px;
+  top: 10px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 12;

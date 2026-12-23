@@ -742,7 +742,11 @@ export function computeActiveEpochPair(year: number): {
   }
   const plateA = HISTORICAL_MAP_EPOCHS[idxA]
   const plateB = HISTORICAL_MAP_EPOCHS[idxA + 1]
-  const t = smoothstep(plateA.year, plateB.year, year)
+  // Hold plateA 100% crisp across its era and cross-fade quickly over <= 1.35 years at boundary
+  const gap = Math.max(1, plateB.year - plateA.year)
+  const fadeWindow = Math.min(1.35, gap * 0.28)
+  const fadeStart = plateB.year - fadeWindow
+  const t = year <= fadeStart ? 0 : smoothstep(fadeStart, plateB.year, year)
   return {
     idxA,
     plateA,

@@ -150,7 +150,10 @@ export default function FamilyTree() {
     })
   }, [])
   const [artifactsMode, setArtifactsMode] = useState<'gallery' | 'index'>('gallery')
+  const [artifactsCat, setArtifactsCat] = useState<string>('all')
+  const [artifactsQuery, setArtifactsQuery] = useState<string>('')
   const [timelineLens, setTimelineLens] = useState<'all' | 'wars' | 'crossed' | 'crises'>('all')
+  const [topOptionsOpen, setTopOptionsOpen] = useState<boolean>(false)
   const [egoMenuOpen, setEgoMenuOpen] = useState<boolean>(false)
   const [searchOpen, setSearchOpen] = useState<boolean>(false)
   const [egoPersonId, setEgoPersonId] = useState<string>(autoEgoId)
@@ -272,7 +275,10 @@ export default function FamilyTree() {
       className={`nyt-tree-root is-canvas-mode ${selectedPersonId ? 'has-person-drawer' : ''} ${
         lightboxDocId ? 'has-artifact-lightbox' : ''
       }`}
-      onClick={() => setEgoMenuOpen(false)}
+      onClick={() => {
+        setEgoMenuOpen(false)
+        setTopOptionsOpen(false)
+      }}
     >
       {/* =================================================================== */}
       {/* UNIFIED SINGLE-ROW TREE TOP BAR (Replaces App Header + Floating HUD) */}
@@ -309,13 +315,16 @@ export default function FamilyTree() {
             <SiteMenu align="left" />
           </div>
 
-          {/* Center-Left Cluster: Family Tree | Ego Switcher (+ Gallery|Index on Artifacts) */}
+          {/* Center Cluster: Family Tree | Ego Switcher + Consistent Single "⚙ Options ▾" Slot Across All 5 Screens */}
           <div className="tree-tb-center">
             <div style={{ position: 'relative' }}>
               <button
                 type="button"
                 className="tb-pill tb-brand-pill tree-tb-pill"
-                onClick={() => setEgoMenuOpen((o) => !o)}
+                onClick={() => {
+                  setEgoMenuOpen((o) => !o)
+                  setTopOptionsOpen(false)
+                }}
                 aria-expanded={egoMenuOpen}
               >
                 <span className="tb-serif-title">
@@ -368,22 +377,139 @@ export default function FamilyTree() {
               )}
             </div>
 
+            {/* Portal slot used by Tree, Places & Summary for their single ⚙ Options ▾ dropdown */}
+            <div id="tree-topbar-options-slot" className="tree-tb-slot" />
+
+            {/* Artifacts single ⚙ Options ▾ dropdown (View mode, Category & Quick Filter) */}
             {activeTab === 'artifacts' && (
-              <div className={`utv-seg-pill tree-tb-subseg is-${surface}`}>
+              <div style={{ position: 'relative' }}>
                 <button
                   type="button"
-                  className={`tb-dock-tab ${artifactsMode === 'gallery' ? 'is-active' : ''}`}
-                  onClick={() => setArtifactsMode('gallery')}
+                  className={`tb-pill tree-tb-pill ${topOptionsOpen ? 'is-open' : ''}`}
+                  onClick={() => {
+                    setTopOptionsOpen((o) => !o)
+                    setEgoMenuOpen(false)
+                  }}
+                  aria-expanded={topOptionsOpen}
                 >
-                  Gallery
+                  <span>⚙ Options</span>
+                  <span className="tb-caret">▾</span>
                 </button>
+                {topOptionsOpen && (
+                  <div className="tb-popover" style={{ width: 290, padding: 10 }}>
+                    <div className="tb-popover-kicker">Layout</div>
+                    <div className="utv-psb-style-switch" style={{ marginBottom: 8 }}>
+                      <button
+                        type="button"
+                        className={`utv-psb-style-btn ${artifactsMode === 'gallery' ? 'is-active' : ''}`}
+                        onClick={() => setArtifactsMode('gallery')}
+                      >
+                        Gallery
+                      </button>
+                      <button
+                        type="button"
+                        className={`utv-psb-style-btn ${artifactsMode === 'index' ? 'is-active' : ''}`}
+                        onClick={() => setArtifactsMode('index')}
+                      >
+                        Index Table
+                      </button>
+                    </div>
+
+                    <div className="tb-popover-kicker">Quick Text Filter</div>
+                    <input
+                      type="search"
+                      value={artifactsQuery}
+                      onChange={(e) => setArtifactsQuery(e.target.value)}
+                      placeholder="Filter manifests, parishes, censuses…"
+                      style={{
+                        width: '100%',
+                        padding: '6px 10px',
+                        borderRadius: 8,
+                        border: '1px solid rgba(150,140,125,0.32)',
+                        background: 'rgba(128,118,104,0.1)',
+                        color: 'inherit',
+                        fontSize: 12,
+                        marginBottom: 8,
+                      }}
+                    />
+
+                    <div className="tb-popover-kicker">Collection Filter</div>
+                    <div className="tb-ego-list">
+                      {[
+                        { id: 'all', label: 'All Artifacts (Default)' },
+                        { id: 'real-people', label: 'Real Family Photos' },
+                        { id: 'originals', label: 'Photographs, Scans & Maps' },
+                        { id: 'scan', label: 'Census, Manifests & Plates' },
+                        { id: 'mayflower', label: 'Mayflower & Plymouth' },
+                        { id: 'colonial', label: 'Colonial & Revolution' },
+                        { id: 'herkimer', label: 'Cavan, NY & Heartland' },
+                        { id: 'modern', label: 'Purdue, Lafayette & Missouri' },
+                      ].map((c) => (
+                        <button
+                          key={c.id}
+                          type="button"
+                          className={`tb-pop-item ${artifactsCat === c.id ? 'is-active' : ''}`}
+                          onClick={() => {
+                            setArtifactsCat(c.id)
+                            setTopOptionsOpen(false)
+                          }}
+                        >
+                          <span>{c.label}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Timeline single ⚙ Options ▾ dropdown (Replaces floating top-center lens bar) */}
+            {activeTab === 'timeline' && (
+              <div style={{ position: 'relative' }}>
                 <button
                   type="button"
-                  className={`tb-dock-tab ${artifactsMode === 'index' ? 'is-active' : ''}`}
-                  onClick={() => setArtifactsMode('index')}
+                  className={`tb-pill tree-tb-pill ${topOptionsOpen ? 'is-open' : ''}`}
+                  onClick={() => {
+                    setTopOptionsOpen((o) => !o)
+                    setEgoMenuOpen(false)
+                  }}
+                  aria-expanded={topOptionsOpen}
                 >
-                  Index
+                  <span>
+                    ⚙{' '}
+                    {timelineLens === 'all'
+                      ? 'Options'
+                      : timelineLens === 'wars'
+                        ? 'Soldiers'
+                        : timelineLens === 'crossed'
+                          ? 'Crossed Paths'
+                          : 'Voyages'}
+                  </span>
+                  <span className="tb-caret">▾</span>
                 </button>
+                {topOptionsOpen && (
+                  <div className="tb-popover" style={{ width: 235 }}>
+                    <div className="tb-popover-kicker">Timeline Story Filter</div>
+                    {[
+                      { id: 'all' as const, label: 'All History (Default)' },
+                      { id: 'wars' as const, label: 'Our Soldiers & Wars' },
+                      { id: 'crossed' as const, label: 'Crossed Paths Before Marriage' },
+                      { id: 'crises' as const, label: 'Famines, Epidemics & Voyages' },
+                    ].map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        className={`tb-pop-item ${timelineLens === opt.id ? 'is-active' : ''}`}
+                        onClick={() => {
+                          setTimelineLens(opt.id)
+                          setTopOptionsOpen(false)
+                        }}
+                      >
+                        <span>{opt.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
           </div>
@@ -398,7 +524,10 @@ export default function FamilyTree() {
                 key={item.id}
                 type="button"
                 className={`tb-dock-tab ${activeTab === item.id ? 'is-active' : ''}`}
-                onClick={() => setActiveTab(item.id)}
+                onClick={() => {
+                  setActiveTab(item.id)
+                  setTopOptionsOpen(false)
+                }}
               >
                 {item.label}
               </button>
@@ -424,43 +553,7 @@ export default function FamilyTree() {
           />
         ) : (
           <div className={`tb-tree-shell is-${surface}`}>
-            {/* Compact Lens Filter Pill on Timeline Only */}
-            {activeTab === 'timeline' && (
-              <div className="utv-float-tc">
-                <div className={`utv-seg-pill is-${surface}`}>
-                  <button
-                    type="button"
-                    className={`tb-dock-tab ${timelineLens === 'all' ? 'is-active' : ''}`}
-                    onClick={() => setTimelineLens('all')}
-                  >
-                    All<span className="tb-hide-mobile"> History</span>
-                  </button>
-                  <button
-                    type="button"
-                    className={`tb-dock-tab ${timelineLens === 'wars' ? 'is-active' : ''}`}
-                    onClick={() => setTimelineLens('wars')}
-                  >
-                    <span className="tb-hide-mobile">Our </span>Soldiers
-                  </button>
-                  <button
-                    type="button"
-                    className={`tb-dock-tab ${timelineLens === 'crossed' ? 'is-active' : ''}`}
-                    onClick={() => setTimelineLens('crossed')}
-                  >
-                    Crossed Paths
-                  </button>
-                  <button
-                    type="button"
-                    className={`tb-dock-tab ${timelineLens === 'crises' ? 'is-active' : ''}`}
-                    onClick={() => setTimelineLens('crises')}
-                  >
-                    <span className="tb-hide-mobile">Famines &amp; </span>Voyages
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {/* Active Sub-View Content */}
+            {/* Active Sub-View Content (Zero Floating Filter Bars!) */}
             <Suspense
               fallback={
                 <div
@@ -482,6 +575,8 @@ export default function FamilyTree() {
                 <WarmArtifactsView
                   surface={surface}
                   mode={artifactsMode}
+                  catFilter={artifactsCat}
+                  query={artifactsQuery}
                   onSelectPerson={openPersonCard}
                   onOpenDoc={setLightboxDocId}
                 />

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 200" width="340" height="200">
+  <defs>
+    <linearGradient id="jetBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FCFBF7"/>
+      <stop offset="56%" stop-color="#E5E8EC"/>
+      <stop offset="100%" stop-color="#AEB8C4"/>
+    </linearGradient>
+    <linearGradient id="jetFin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#275588"/>
+      <stop offset="100%" stop-color="#173557"/>
+    </linearGradient>
+    <linearGradient id="jetWing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D7DEE6"/>
+      <stop offset="100%" stop-color="#8C99A8"/>
+    </linearGradient>
+    <radialGradient id="airShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0F1720" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0F1720" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Soft ground / cloud shadow below aircraft -->
+  <ellipse cx="174" cy="172" rx="112" ry="10" fill="url(#airShadow)"/>
+
+  <!-- Subtle contrail wisps -->
+  <path d="M12 126 Q56 121 98 116" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Far wing tip (rising right-facing profile) -->
+  <path d="M156 96 L118 68 L134 66 L184 93 Z" fill="#9AA7B5" stroke="#243342" stroke-width="1.8" stroke-linejoin="round"/>
+
+  <!-- Swept blue vertical tailfin & gold cheatline -->
+  <path d="M52 103 L28 45 L56 44 L98 98 Z" fill="url(#jetFin)" stroke="#162638" stroke-width="2.3" stroke-linejoin="round"/>
+  <path d="M36 64 L71 63 L79 73 L40 74 Z" fill="#E3A84B"/>
+
+  <!-- Fuselage pitched gently upward facing right -->
+  <path d="M46 105 C56 97, 74 94, 102 91 L252 76 C284 73, 309 82, 318 93 C312 104, 289 111, 256 114 L96 123 C69 124, 51 116, 46 105 Z"
+        fill="url(#jetBody)" stroke="#1D2B3A" stroke-width="2.4" stroke-linejoin="round"/>
+
+  <!-- Classic royal-blue & copper airline cheatline along fuselage -->
+  <path d="M54 108 L307 89 L312 94 L57 113 Z" fill="#234E7D"/>
+  <path d="M56 113 L311 94 L309 97 L59 116 Z" fill="#D4893B"/>
+
+  <!-- Cockpit glass -->
+  <path d="M276 80 L297 84 L293 90 L273 88 Z" fill="#243B52" stroke="#142230" stroke-width="1.4" stroke-linejoin="round"/>
+
+  <!-- Passenger cabin windows -->
+  <g fill="#2A435C">
+    <rect x="116" y="96" width="5" height="6.5" rx="2" transform="rotate(-5 116 96)"/>
+    <rect x="128" y="95" width="5" height="6.5" rx="2" transform="rotate(-5 128 95)"/>
+    <rect x="140" y="94" width="5" height="6.5" rx="2" transform="rotate(-5 140 94)"/>
+    <rect x="152" y="93" width="5" height="6.5" rx="2" transform="rotate(-5 152 93)"/>
+    <rect x="164" y="92" width="5" height="6.5" rx="2" transform="rotate(-5 164 92)"/>
+    <rect x="176" y="91" width="5" height="6.5" rx="2" transform="rotate(-5 176 91)"/>
+    <rect x="188" y="90" width="5" height="6.5" rx="2" transform="rotate(-5 188 90)"/>
+    <rect x="200" y="89" width="5" height="6.5" rx="2" transform="rotate(-5 200 89)"/>
+    <rect x="212" y="88" width="5" height="6.5" rx="2" transform="rotate(-5 212 88)"/>
+    <rect x="224" y="87" width="5" height="6.5" rx="2" transform="rotate(-5 224 87)"/>
+    <rect x="236" y="86" width="5" height="6.5" rx="2" transform="rotate(-5 236 86)"/>
+    <rect x="248" y="85" width="5" height="6.5" rx="2" transform="rotate(-5 248 85)"/>
+  </g>
+
+  <!-- Swept near main wing & rear stabilizer -->
+  <path d="M150 108 L96 152 L122 153 L212 107 Z" fill="url(#jetWing)" stroke="#1D2B3A" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M58 112 L34 128 L52 129 L82 113 Z" fill="url(#jetWing)" stroke="#1D2B3A" stroke-width="1.9" stroke-linejoin="round"/>
+
+  <!-- Under-wing turbofan jet engine nacelle -->
+  <path d="M162 124 L201 121 C206 121, 208 135, 201 136 L163 138 Z" fill="#C9D2DC" stroke="#1D2B3A" stroke-width="2"/>
+  <ellipse cx="202" cy="128.5" rx="4" ry="7.5" fill="#2A3948" stroke="#16222E" stroke-width="1.6"/>
+</svg>

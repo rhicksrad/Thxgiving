@@ -212,17 +212,20 @@ function normalizeAngle(rad: number): number {
   return Math.atan2(Math.sin(rad), Math.cos(rad))
 }
 
-function getTransportBadge(kind: ChronoMotionKind): string {
+function getTransportBadge(kind: ChronoMotionKind, playYear = 1850): string {
   switch (kind) {
     case 'ocean':
-      return '⛵'
+      return playYear >= 1956 ? '✈' : '⛵'
     case 'river':
       return '〰'
     case 'military':
       return '⚔'
     case 'overland':
     default:
-      return '➔'
+      if (playYear >= 1958) return '🚗'
+      if (playYear >= 1916) return '🚗'
+      if (playYear >= 1862) return '🚂'
+      return '🐎'
   }
 }
 
@@ -274,9 +277,23 @@ function resolveConvoyVesselSprite(
     headingRight = toPt.lng - fromPt.lng >= 0
   }
 
+  const distDeg =
+    fromPt && toPt
+      ? Math.hypot(toPt.lat - fromPt.lat, (toPt.lng - fromPt.lng) * 0.78)
+      : 0
+
   let spec: RawVesselSpec | null = null
   if (kind === 'ocean') {
-    if (playYear < 1690) {
+    if (playYear >= 1956) {
+      // Modern transatlantic & international travel (e.g. Heidelberg & Berlin Opera!) flies by airliner
+      spec = {
+        src: './docs/tree/plates/vessels/vessel-1968-passenger-airliner.svg',
+        label: 'Transatlantic Passenger Airliner',
+        baseWidth: 68,
+        facesRight: true,
+        watercraft: false,
+      }
+    } else if (playYear < 1690) {
       spec = {
         src: './docs/tree/plates/vessels/vessel-1620-mayflower-galleon.png',
         label: '17th-Century Merchant Galleon',
@@ -332,12 +349,11 @@ function resolveConvoyVesselSprite(
     }
   } else if (kind === 'military') {
     const spanLng = fromPt && toPt ? Math.abs(toPt.lng - fromPt.lng) : 0
-    const isNavalOrOverseas =
+    const isExplicitNavy = /navy|naval|uss\b|seaman|destroyer|fleet/.test(routeText)
+    const isOverseas =
       spanLng > 16 ||
-      /navy|naval|uss\b|ship|destroyer|pacific|pearl|hawaii|atlantic|france|europe|convoy/.test(
-        routeText
-      )
-    if (isNavalOrOverseas) {
+      /pacific|pearl|hawaii|tokyo|japan|atlantic|france|europe|convoy/.test(routeText)
+    if (isExplicitNavy || (isOverseas && playYear < 1956)) {
       spec =
         playYear >= 1905
           ? {
@@ -354,6 +370,14 @@ function resolveConvoyVesselSprite(
               facesRight: true,
               watercraft: true,
             }
+    } else if (isOverseas && playYear >= 1956) {
+      spec = {
+        src: './docs/tree/plates/vessels/vessel-1968-passenger-airliner.svg',
+        label: 'Military Air Transport',
+        baseWidth: 66,
+        facesRight: true,
+        watercraft: false,
+      }
     } else if (
       playYear >= 1861 &&
       playYear <= 1865 &&
@@ -366,22 +390,87 @@ function resolveConvoyVesselSprite(
         facesRight: false,
         watercraft: true,
       }
+    } else if (playYear < 1914) {
+      // Overland militia marches & Civil War cavalry/campaigns ride on horseback
+      spec = {
+        src: './docs/tree/plates/vessels/vessel-1650-horse-rider.svg',
+        label: 'Cavalry & Campaign Mount',
+        baseWidth: 58,
+        facesRight: true,
+        watercraft: false,
+      }
+    } else if (playYear < 1939) {
+      spec = {
+        src: './docs/tree/plates/vessels/vessel-1885-steam-locomotive.png',
+        label: 'Troop Train Locomotive',
+        baseWidth: 66,
+        facesRight: false,
+        watercraft: false,
+      }
+    } else {
+      spec = {
+        src: './docs/tree/plates/vessels/vessel-1935-touring-automobile.svg',
+        label: 'Staff / Overland Motor Transport',
+        baseWidth: 60,
+        facesRight: true,
+        watercraft: false,
+      }
     }
   } else if (kind === 'overland') {
-    if (playYear < 1869) {
+    // Strictly land-based travel: Horse -> Pioneer Wagon -> Locomotive -> Automobile -> Airplane!
+    if (playYear < 1775 || (playYear < 1862 && distDeg < 2.2)) {
+      spec = {
+        src: './docs/tree/plates/vessels/vessel-1650-horse-rider.svg',
+        label: 'Saddle Horse & Bridle Trail',
+        baseWidth: 58,
+        facesRight: true,
+        watercraft: false,
+      }
+    } else if (playYear < 1862) {
       spec = {
         src: './docs/tree/plates/vessels/vessel-1800-conestoga-wagon.png',
-        label: 'Pioneer Conestoga Wagon',
+        label: 'Pioneer Covered Wagon',
         baseWidth: 64,
         facesRight: true,
         watercraft: false,
       }
-    } else if (playYear <= 1954) {
+    } else if (
+      playYear < 1916 &&
+      distDeg < 1.1 &&
+      !/rail|katy|train|depot/.test(routeText)
+    ) {
+      spec = {
+        src: './docs/tree/plates/vessels/vessel-1650-horse-rider.svg',
+        label: 'Horseback & County Road',
+        baseWidth: 56,
+        facesRight: true,
+        watercraft: false,
+      }
+    } else if (playYear < 1916) {
       spec = {
         src: './docs/tree/plates/vessels/vessel-1885-steam-locomotive.png',
         label: 'American 4-4-0 Steam Locomotive',
         baseWidth: 68,
         facesRight: false,
+        watercraft: false,
+      }
+    } else if (
+      playYear >= 1958 &&
+      (distDeg >= 8.2 || /flight|air|plane|berlin|heidelberg|germany|california|pepperdine/.test(routeText))
+    ) {
+      spec = {
+        src: './docs/tree/plates/vessels/vessel-1968-passenger-airliner.svg',
+        label: 'Passenger Airliner',
+        baseWidth: 66,
+        facesRight: true,
+        watercraft: false,
+      }
+    } else {
+      spec = {
+        src: './docs/tree/plates/vessels/vessel-1935-touring-automobile.svg',
+        label: 'Automobile / Highway Travel',
+        baseWidth: 60,
+        facesRight: true,
         watercraft: false,
       }
     }
@@ -2376,7 +2465,7 @@ export function PlacesTimelapseOverlay({
                 className="ptl-transport-corner"
                 title={getTransportLabel(cv.kind)}
               >
-                {getTransportBadge(cv.kind)}
+                {getTransportBadge(cv.kind, playYear)}
               </span>
             </button>
 
@@ -2397,7 +2486,7 @@ export function PlacesTimelapseOverlay({
                 }}
               >
                 <span className="ptl-travel-name">
-                  {cv.members.length > 1 ? `${getTransportBadge(cv.kind)} ` : ''}
+                  {cv.members.length > 1 ? `${getTransportBadge(cv.kind, playYear)} ` : ''}
                   {cv.headline}
                 </span>
                 <span className="ptl-travel-dest">{cv.subline}</span>
@@ -2632,7 +2721,7 @@ export function PlacesTimelapseOverlay({
                   color: '#8E5B3A',
                 }}
               >
-                {getTransportBadge(activeConvoy.kind)}{' '}
+                {getTransportBadge(activeConvoy.kind, playYear)}{' '}
                 {activeConvoy.vessel ? activeConvoy.vessel.label : getTransportLabel(activeConvoy.kind)} ·{' '}
                 {activeConvoy.members.length} Relatives
               </span>
