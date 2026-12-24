@@ -277,7 +277,7 @@ export const WARS: War[] = [
     years: '1689–1774',
     intro:
       'Britain and France fought over North America for seventy years. Most of our men in it were local militia: Palatine refugees on the Hudson, farmers on the Mohawk, and town companies in New England.',
-    art: 'The Battle of Lake George, 1755, by Benjamin West.',
+    art: 'General Johnson at the Battle of Lake George, by Benjamin West, 1760s.',
     people: [
       {
         id: 'dachstatter', name: 'Georg Friedrich Dachstätter', label: 'Georg Dachstätter', surname: 'Dockstader', years: 'c. 1679–1731', kin: 'ancestor', personId: 'georg-friedrich-dachstatter',

@@ -318,7 +318,7 @@ export function WarsFan({
                         <path id="wars-title-arc" d={arcPath(bandMid - 5, a0, a1)} fill="none" />
                         <text className="wars-title" fill={ink} fontSize={Math.min(22, (bandOut - bandIn) * 0.42)}>
                           <textPath href="#wars-title-arc" startOffset="50%" textAnchor="middle">
-                            {war.title}
+                            {war.title.length > 24 ? war.short.join(' ') : war.title}
                           </textPath>
                         </text>
                       </>
