@@ -2255,11 +2255,11 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
   {
     "id": priv(870),
     "title": priv(871),
-    "year": "July 19, 1944 · Birth",
+    "year": "1944 · Birth",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Syracuse, Onondaga Co., N.Y. Vital & Parish Archives",
-    "citation": "Vital & Genealogical Register · Syracuse, Onondaga Co., N.Y. (July 19, 1944)",
+    "citation": "Vital & Genealogical Register · Syracuse, Onondaga Co., N.Y.",
     "sheetHeader": "COUNTY & STATE VITAL BIRTH LEDGER",
     "imageUrl": priv(872),
     "summary": priv(873),
