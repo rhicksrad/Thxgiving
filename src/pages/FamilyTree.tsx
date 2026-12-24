@@ -439,8 +439,9 @@ export default function FamilyTree() {
                       {[
                         { id: 'all', label: 'All Artifacts (Default)' },
                         { id: 'real-people', label: 'Real Family Photos' },
-                        { id: 'originals', label: 'Photographs, Scans & Maps' },
-                        { id: 'scan', label: 'Census, Manifests & Plates' },
+                        { id: 'originals', label: 'All Real Pictures' },
+                        { id: 'scan', label: 'Scanned Pages & Photos' },
+                        { id: 'summary', label: 'Summaries & Records to Find' },
                         { id: 'mayflower', label: 'Mayflower & Plymouth' },
                         { id: 'colonial', label: 'Colonial & Revolution' },
                         { id: 'herkimer', label: 'Cavan, NY & Heartland' },

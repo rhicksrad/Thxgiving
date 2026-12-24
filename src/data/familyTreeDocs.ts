@@ -1,5 +1,6 @@
 import { priv } from './treePrivate'
 import { EXPANDED_ARCHIVAL_DOCS } from './familyTreeExpandedDocs'
+import { describeCard } from './summaryCard'
 import { BESPOKE_PORTRAITS, BESPOKE_PORTRAIT_DOCS } from './familyBespokePortraits'
 import {
   REAL_FAMILY_PHOTO_DOC_IDS,
@@ -23,7 +24,8 @@ export interface ArchivalDoc {
   title: string
   year: string
   era: 'mayflower' | 'colonial' | 'herkimer' | 'modern'
-  mediaKind: 'scan' | 'landmark' | 'artwork'
+  /** 'summary' is a card drawn from the tree itself (summaryCard.ts), never evidence. */
+  mediaKind: 'scan' | 'landmark' | 'artwork' | 'summary'
   repository: string
   citation: string
   imageUrl?: string
@@ -96,7 +98,7 @@ export const BRANCH_META: Record<BranchKey, { label: string; short: string; colo
   },
 }
 
-export const ARCHIVAL_DOCS: ArchivalDoc[] = [
+const RAW_DOCS: ArchivalDoc[] = [
   ...REAL_PORTRAIT_ARCHIVAL_DOCS,
   // --- RAW MANUSCRIPT & GENEALOGICAL SCANS ---
   {
@@ -1358,6 +1360,26 @@ export const ARCHIVAL_DOCS: ArchivalDoc[] = [
   },
   ...BESPOKE_PORTRAIT_DOCS,
   ...EXPANDED_ARCHIVAL_DOCS,
+]
+
+// "1950 seward-hicks": the census pages we do have a picture of, so nobody is sent looking for them.
+const CENSUS_PAGES_WE_HAVE = new Set(
+  RAW_DOCS.flatMap((d) => {
+    const year = d.imageUrl?.match(/\/mh-census-(\d{4})-/)?.[1]
+    return year ? d.relatedPersonIds.map((id) => `${year} ${id}`) : []
+  })
+)
+
+const ALL_DOCS = RAW_DOCS.filter((d) => {
+  const census = d.id.match(/^doc-census-(\d{4})-/)
+  return !census || !CENSUS_PAGES_WE_HAVE.has(`${census[1]} ${d.relatedPersonIds[0]}`)
+}).map(describeCard)
+  .filter((d): d is ArchivalDoc => d !== null)
+
+/** Real pictures first, then the cards drawn from the tree. */
+export const ARCHIVAL_DOCS: ArchivalDoc[] = [
+  ...ALL_DOCS.filter((d) => d.mediaKind !== 'summary'),
+  ...ALL_DOCS.filter((d) => d.mediaKind === 'summary'),
 ]
 
 export const MIGRATION_STOPS: MigrationStop[] = [

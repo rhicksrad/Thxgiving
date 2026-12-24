@@ -2,8 +2,8 @@ import { priv } from './treePrivate'
 import type { ArchivalDoc } from './familyTreeDocs'
 
 /**
- * Master Primary Record, Historical Photograph, County History & Census Facsimile Vault.
- * Every file in imageUrl is verified on disk under public/docs/tree/.
+ * Photos, county-history pages, landmarks and notes for the family tree. Entries whose picture is a
+ * plates/doc-*.svg have no picture of a record: summaryCard.ts draws them a card that says so.
  */
 export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
   {

@@ -3,7 +3,7 @@ import type { PersonNode } from './familyTreePeople'
 
 /** Extract a person's canonical birth / maiden surname for consistent color-coding across the entire site. */
 export function getPersonSurname(person: PersonNode): string {
-  // 1. Check for parenthesized maiden surname, e.g. "Sarah Jane (Kimbrell) Hicks" -> "Kimbrell"
+  // 1. Check for parenthesized maiden surname, e.g. "Ruth Frances (Muller) Hicks" -> "Muller"
   // Ignore parenthesized alternate given names when followed by "de la ..." (e.g. "Abram (Abraham) de la Montagne")
   if (!/\)\s+de\s+la\s+/i.test(person.name)) {
     const parenMatches = Array.from(person.name.matchAll(/\(([^)]+)\)/g)).map((m) => m[1].trim())

@@ -109,6 +109,8 @@ type ExtendedPersonNode = PersonNode & {
   researchClaims?: ResearchClaimNote[]
 }
 
+const REAL_PICTURE_COUNT = ARCHIVAL_DOCS.filter((d) => d.mediaKind !== 'summary').length
+
 const GRADE_COLORS: Record<EvidenceGradeLabel, { bg: string; fg: string; dot: string }> = {
   Established: { bg: 'rgba(54, 128, 92, 0.13)', fg: '#256446', dot: '#36805C' },
   Provisional: { bg: 'rgba(186, 130, 42, 0.15)', fg: '#8A5B14', dot: '#C4882B' },
@@ -123,31 +125,10 @@ function inferPersonGrade(p: ExtendedPersonNode): EvidenceGradeLabel {
   return 'Established'
 }
 
-function inferConfidenceScore(p: ExtendedPersonNode, docsCount: number): number {
-  if (typeof p.confidenceScore === 'number') return p.confidenceScore
-  const g = inferPersonGrade(p)
-  if (g === 'Provisional') return 91
-  if (p.gen <= 4) return 99
-  if (docsCount >= 4) return 98
-  if (docsCount >= 2) return 96
-  return 95
-}
-
 function inferPrimaryCitation(p: ExtendedPersonNode, docs: ArchivalDoc[]): string {
   if (p.primarySource) return p.primarySource
-  if (docs.length > 0) {
-    return `${docs[0].title} (${docs[0].repository})`
-  }
-  if (p.branch === 'mayflower') {
-    return 'GSMD Mayflower Families Through Five Generations (Silver Books) & Plymouth Colony Vital/Probate Records'
-  }
-  if (p.branch === 'bliss') {
-    return 'Vital Record of Rehoboth (1642–1896), NEHGR Scholarly Corrections & Herkimer Co. Federal Census Schedules'
-  }
-  if (p.branch === 'gerding') {
-    return 'U.S. Federal Census Schedules (Cooper & Warren Co., Mo.), Boonville Parish Registers & Family Archives'
-  }
-  return 'U.S. Federal Census Schedules, County Vital/Marriage Registers & Corroborated Gravestone Inscriptions'
+  const shown = docs.find((d) => d.mediaKind !== 'summary')
+  return shown ? `${shown.title} (${shown.repository})` : 'No source named yet'
 }
 
 function buildPersonClaims(p: ExtendedPersonNode, docs: ArchivalDoc[]): ResearchClaimNote[] {
@@ -376,7 +357,6 @@ export function PersonSlideOverDrawer({
   const heroImageUrl = liveAvatarByPersonId?.[person.id] ?? personVisual.imageUrl
   const relLabel = getRelationshipToEgo(egoPersonId, person.id)
   const grade = inferPersonGrade(person)
-  const confPct = inferConfidenceScore(person, personDocs.length)
   const gradeStyle = GRADE_COLORS[grade]
   const claims = buildPersonClaims(person, personDocs)
   const currentStopId = activeStopId || journeyStops[0]?.id || ''
@@ -420,7 +400,7 @@ export function PersonSlideOverDrawer({
               </span>
             )}
             {isProvisionalNode(person) && (
-              <span className="utv-avatar-qbadge" title="75–94% Provisional Confidence">
+              <span className="utv-avatar-qbadge" title="Not proven yet">
                 ?
               </span>
             )}
@@ -446,9 +426,9 @@ export function PersonSlideOverDrawer({
               <span
                 className="utv-surname-pill"
                 style={{ background: gradeStyle.bg, color: gradeStyle.fg }}
-                title={`Genealogical verification confidence: ${confPct}% (${grade})`}
+                title={`How the tree grades this link: ${grade}`}
               >
-                {confPct}% · {grade}
+                {grade}
               </span>
               <span>{person.years}</span>
               <span>·</span>
@@ -526,12 +506,12 @@ export function PersonSlideOverDrawer({
                 <div className="utv-provisional-callout-head">
                   <span className="utv-prov-qcircle">?</span>
                   <strong>
-                    Provisional Ancestor · {confPct}% Confidence (75%–95% Dotted-Border Tier)
+                    Not proven yet
                   </strong>
                 </div>
                 <p className="utv-provisional-callout-body">
                   {person.researchClaims?.[0]?.claim ??
-                    `Included in the 75%–94% provisional outer-ring expansion based on ${inferPrimaryCitation(person, personDocs)}. Marked with a dotted border and "?" pending an explicit primary parish or probate bridge elevating certainty above 95%.`}
+                    `This link still needs a record that proves it. The tree goes by: ${inferPrimaryCitation(person, personDocs)}.`}
                 </p>
               </div>
             )}
@@ -827,7 +807,7 @@ export function PersonSlideOverDrawer({
         {tab === 'sources' && (
           <div className="utv-sources-flow">
             <div className="utv-section-kicker">
-              Attached Record Images, Facsimiles &amp; Photographs ({personDocs.length})
+              Pictures, pages &amp; summary cards ({personDocs.length})
             </div>
             <div className="utv-doc-grid">
               {personDocs.map((doc) => (
@@ -840,7 +820,7 @@ export function PersonSlideOverDrawer({
                   {doc.imageUrl && <img src={doc.imageUrl} alt={doc.title} loading="lazy" />}
                   <div className="utv-doc-card-body">
                     <div className="utv-doc-year">
-                      {doc.year} · {doc.mediaKind}
+                      {doc.year} · {doc.mediaKind === 'summary' ? 'not a scan' : doc.mediaKind}
                     </div>
                     <div className="utv-doc-title">{doc.title}</div>
                     <div className="utv-doc-repo">{doc.repository}</div>
@@ -860,10 +840,10 @@ export function PersonSlideOverDrawer({
               <span className="tb-branch-dot" style={{ background: gradeStyle.dot }} />
               <div>
                 <div style={{ fontWeight: 700, color: gradeStyle.fg, fontSize: 12.5 }}>
-                  Evidentiary Status: {grade} · {confPct}% Primary-Record Confidence
+                  How the tree grades this link: {grade}
                 </div>
                 <div style={{ fontSize: 11.5, opacity: 0.85, marginTop: 2 }}>
-                  Primary Citation: {inferPrimaryCitation(person, personDocs)}
+                  Source the tree names: {inferPrimaryCitation(person, personDocs)}
                 </div>
               </div>
             </div>
@@ -1348,7 +1328,7 @@ export function MuseumArtifactLightbox({
               </div>
               {isAiGeneratedVisual(doc.imageUrl, doc.id, doc.repository) && (
                 <div className="utv-ai-fineprint is-lightbox">
-                  AI-generated historical illustration · Grounded in verified archival records
+                  AI-generated illustration, not a real likeness
                 </div>
               )}
             </div>
@@ -4011,11 +3991,13 @@ export function CohesiveSummaryView({
                 <em>Conflicted</em>, or <em>Rejected</em>; (3) treat any online tree, index, or
                 memorial biography as a lead until corroborated by an original record; (4) maintain
                 one master GEDCOM 5.5.1 file citing the source for every fact; and (5) preserve
-                record facsimiles and life stories side by side.
+                record facsimiles and life stories side by side. Those are the aims, not a promise: many
+                links are still marked as not proven, and some of what is written here hasn’t been checked.
               </p>
               <p className="utv-colophon-p">
-                Principal repositories cited across {PEOPLE.length} documented relatives and{' '}
-                {ARCHIVAL_DOCS.length.toLocaleString()} preserved plates include FamilySearch parish
+                The tree has {PEOPLE.length} people and {REAL_PICTURE_COUNT.toLocaleString()} real
+                pictures and pages. The other {(ARCHIVAL_DOCS.length - REAL_PICTURE_COUNT).toLocaleString()}{' '}
+                entries are summary cards drawn from the tree, not records. Sources it names include FamilySearch parish
                 &amp; probate microfilms, National Archives (NARA) Castle Garden passenger manifests
                 and federal census schedules (1790–1950), GSMD <em>Mayflower Families</em> Silver
                 Books, <em>NEHGR</em> &amp; <em>TAG</em> scholarly corrections, Internet Archive

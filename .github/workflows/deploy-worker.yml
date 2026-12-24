@@ -43,3 +43,24 @@ jobs:
             SIGNING_SECRET
         env:
           SIGNING_SECRET: ${{ secrets.FILES_SIGNING_SECRET }}
+
+      # Once only: moves the family tree's details about living relatives from the last public version of the code
+      # into D1 and R2 (worker/tree-seed.mjs). After that the database is the only copy and this step does nothing.
+      # This repo's logs are public, so nothing here may print what it moves.
+      - name: Move the family tree's private details to the server
+        working-directory: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          BEFORE: 12739f4e69a78ea234732a1572191bfee238b569
+          AFTER: dc5a090fa9ab9d99304f853d037f9e90cfe1703c
+        run: |
+          have=$(npx wrangler d1 execute thxgiving --remote --json --command "select count(*) as n from tree_private" | node -e 'let s="";process.stdin.on("data",(d)=>s+=d).on("end",()=>console.log(JSON.parse(s)[0].results[0].n))')
+          if [ "$have" != "0" ]; then echo "Already there ($have texts)"; exit 0; fi
+          git fetch --quiet --depth=1 origin "$BEFORE" "$AFTER"
+          node tree-seed.mjs "$BEFORE" "$AFTER" "$RUNNER_TEMP/tree"
+          while IFS=$'\t' read -r key file; do
+            npx wrangler r2 object put "thxgiving-files/$key" --file "$file" --remote > /dev/null 2>&1 || { echo "Upload failed: $key"; exit 1; }
+          done < "$RUNNER_TEMP/tree/uploads.txt"
+          npx wrangler d1 execute thxgiving --remote --yes --file "$RUNNER_TEMP/tree/seed.sql" > /dev/null 2>&1 || { echo "Filling the table failed"; exit 1; }
+          echo "Done"

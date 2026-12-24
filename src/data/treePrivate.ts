@@ -7,10 +7,11 @@ type TreePrivate = { text: Record<string, string>; files: Record<string, string>
 
 let words: Record<string, string> | null = null
 
-export async function loadTreePrivate(): Promise<void> {
-  if (words) return
+/** Resolves to null once the words are here, or to a message saying why they aren't. */
+export async function loadTreePrivate(): Promise<string | null> {
+  if (words) return null
   const { data, error } = await api.get<TreePrivate>('/tree/private')
-  if (error || !data) throw new Error(error?.message ?? 'Could not load the family tree')
+  if (error || !data) return error?.message ?? 'Could not load the family tree.'
   const out: Record<string, string> = {}
   for (const [n, value] of Object.entries(data.text)) {
     // A private picture's path becomes its signed link. The old path stays on as a #fragment, because the tree
@@ -19,6 +20,7 @@ export async function loadTreePrivate(): Promise<void> {
     out[n] = link ? `${link}#${value}` : value
   }
   words = out
+  return null
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

@@ -10,6 +10,7 @@ import { CORS, fail, json, text } from './http.js'
 import * as files from './files.js'
 import * as dm from './dm.js'
 import { routePickem, syncPickem } from './pickem.js'
+import { privateTree } from './tree.js'
 
 export { Live } from './live.js'
 
@@ -91,6 +92,9 @@ async function route(req, env, ctx, url) {
     await db.batch(stmts)
     return json({ ok: true })
   }
+
+  // Family tree: the parts about living relatives (tree.js)
+  if (at('GET', 'tree', 'private')) return privateTree(env, url)
 
   // Private messages (dm.js). Changes go only to the people in the conversation.
   if (a === 'dm' || (a === 'me' && b === 'key')) {

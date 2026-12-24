@@ -1553,7 +1553,7 @@ function buildCuratedHistoricalLegs(
     ]
   }
 
-  // 8. 1953 SYRACUSE -> PURDUE / LAFAYETTE FAMILY MOVE (Charles, Ruth, Bill, Bob, John C. Hicks)
+  // 8. 1953 SYRACUSE -> PURDUE / LAFAYETTE FAMILY MOVE (Charles and Ruth Hicks with their sons)
   if (HICKS_1953_PURDUE_FORMATION.includes(person.id)) {
     const legs: PersonMotionLeg[] = []
 
