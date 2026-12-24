@@ -175,7 +175,7 @@ h3 + .wars-row {
   white-space: nowrap;
 }
 
-/* The Family / Wars switch, on both sides of the tree */
+/* The Family / Wars switch, on both sides of the tree. On the Wars side it sits on the art, so it brings its own paper. */
 .tree-side-switch {
   position: absolute;
   z-index: 20;
@@ -184,6 +184,15 @@ h3 + .wars-row {
   display: flex;
   gap: 18px;
   font: 600 19px/1.2 'Newsreader', Georgia, serif;
+}
+.tree-side-switch.is-wars {
+  top: 0;
+  left: 0;
+  padding: 14px 18px 10px;
+  background: #f7f4ec;
+}
+.tree-side-switch.is-wars.is-dark {
+  background: #131210;
 }
 .tree-side-switch button {
   font: inherit;
@@ -225,7 +234,13 @@ h3 + .wars-row {
   .wars-panel .wars-key {
     margin-top: 18px;
   }
-  .tree-side-switch {
+  .tree-side-switch.is-wars {
+    padding: 0;
+    top: 14px;
+    background: none;
+  }
+  .tree-side-switch,
+  .tree-side-switch.is-wars {
     left: 50%;
     transform: translateX(-50%);
     gap: 26px;

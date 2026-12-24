@@ -56,8 +56,28 @@ function sliceBox(r0: number, r1: number, a0: number, a1: number) {
   return { x, y, width: Math.max(...xs) - x, height: Math.max(...ys) - y }
 }
 
-const cellLabel = (p: WarPerson) =>
-  (p.label ?? p.name) + (p.fate?.includes('died') ? ' †' : '')
+/** The part of a slice between the names and the edges of the stage, where its art shows clear */
+function openArtBox(r0: number, a0: number, a1: number, left: number, top: number, bottom: number) {
+  const toEdge = (deg: number) => {
+    const [x, y] = polar(1, deg)
+    return Math.min(left / Math.max(1e-6, Math.abs(x)), (y < 0 ? top : bottom) / Math.max(1e-6, Math.abs(y)))
+  }
+  const corner = (Math.atan2(top, left) * 180) / Math.PI
+  const angles = [a0, a1, ...[-180, corner - 180, -90, -corner, 0].filter((a) => a > a0 && a < a1)]
+  const pts = angles.flatMap((a) => [polar(r0, a), polar(toEdge(a), a)])
+  const xs = pts.map((p) => p[0])
+  const ys = pts.map((p) => p[1])
+  const x = Math.min(...xs)
+  const y = Math.min(...ys)
+  return { x, y, width: Math.max(...xs) - x, height: Math.max(...ys) - y }
+}
+
+/** The name, then a shorter one with an initial for cells too tight for it */
+const cellLabels = (p: WarPerson) => {
+  const name = p.label ?? p.name
+  const mark = p.fate?.includes('died') ? ' †' : ''
+  return [name + mark, name.replace(/^(\S)\S*\s+(?=\S)/, '$1. ') + mark]
+}
 
 interface Cell {
   person: WarPerson
@@ -95,11 +115,17 @@ function layoutCells(people: WarPerson[], rings: number, r0: number, r1: number,
 }
 
 /** The largest type a cell can hold, and whether it reads along the ring or outward. */
-function fitLabel(c: Cell, max: number): { size: number; along: boolean } {
-  const chars = cellLabel(c.person).length * 0.54
+function fitLabel(c: Cell, max: number): { text: string; size: number; along: boolean } {
+  const [full, short] = cellLabels(c.person)
+  const fit = fitText(c, full, max)
+  return fit.size >= Math.min(max, 8.8) ? { text: full, ...fit } : { text: short, ...fitText(c, short, max) }
+}
+
+function fitText(c: Cell, text: string, max: number): { size: number; along: boolean } {
+  const chars = text.length * 0.54
   const arc = (((c.a1 - c.a0) * Math.PI) / 180) * ((c.r0 + c.r1) / 2)
   const depth = c.r1 - c.r0
-  const outward = Math.min((depth - 10) / chars, arc * 0.7, max)
+  const outward = Math.min((depth - 8) / chars, arc * 0.7, max)
   const along = Math.min((arc * 0.86) / chars, depth * 0.5, max)
   return along >= outward ? { size: along, along: true } : { size: outward, along: false }
 }
@@ -111,7 +137,7 @@ function bestRings(people: WarPerson[], r0: number, r1: number, span: number, ma
   for (let rings = 1; rings <= Math.min(6, people.length); rings++) {
     const cells = layoutCells(people, rings, r0, r1, 0, span)
     if (cells.some((c) => c.r1 <= c.r0)) continue
-    const sizes = cells.map((c) => fitLabel(c, max).size).sort((a, b) => a - b)
+    const sizes = cells.map((c) => fitText(c, cellLabels(c.person)[0], max).size).sort((a, b) => a - b)
     const size = sizes[Math.floor(sizes.length * 0.15)]
     if (size > bestSize + 0.2) {
       best = rings
@@ -218,15 +244,17 @@ export function WarsFan({
   }
 
   const small = size.w > 0 && size.w < 620
-  const R = Math.max(60, Math.min(size.w / 2 - 10, (size.h - (small ? 14 : 26)) / 1.2))
-  const lift = Math.max(small ? 6 : 12, (size.h - R * 1.2) / 2)
+  // The names take as much of the stage as they can, and each war's art carries on past them to its edges
+  const namesOut = Math.max(50, Math.min(size.w * (small ? 0.41 : 0.43), (size.h - 14) / 1.315))
+  const R = namesOut / (small ? 0.82 : 0.86)
+  const below = small ? namesOut * 0.191 + 8 : Math.max(namesOut * 0.191 + 14, namesOut * 0.112 + 62)
+  const above = size.h - below
+  const edge = Math.hypot(size.w, size.h)
   const { id: movingId, t } = opening
   const settled = t === 0 || t === 1
   const bandIn = R * (small ? 0.17 : 0.12)
   const bandOut = R * (small ? 0.58 - 0.29 * t : 0.3 - 0.08 * t)
-  // The names stop short of the edge, so each war's art shows clear around the outside
-  const namesOut = R * (small ? 0.82 : 0.86)
-  const maxType = small ? 13 : 12.5 + 4 * t
+  const maxType = small ? 13 : Math.max(12.5, Math.min(18, namesOut / 48)) + 4 * t
 
   const slices = useMemo(() => {
     const shares = WARS.map((w) => shareOf(w, small) * (w.id === movingId ? 1 : 1 - t))
@@ -262,7 +290,7 @@ export function WarsFan({
           <svg
             width={size.w}
             height={size.h}
-            viewBox={`${-size.w / 2} ${-(R + lift)} ${size.w} ${size.h}`}
+            viewBox={`${-size.w / 2} ${-above} ${size.w} ${size.h}`}
             role="group"
             aria-label="The wars our family was in"
           >
@@ -273,24 +301,35 @@ export function WarsFan({
               const readable = !small || cells.every((c) => fitLabel(c, maxType).size >= 7.6)
               const mid = (a0 + a1) / 2
               const isOpen = war.id === movingId && t > 0.5
+              const artBox = openArtBox(namesOut, a0, a1, size.w / 2, above, below)
               const bandMid = (bandIn + bandOut) / 2
               const arc = (((a1 - a0) * Math.PI) / 180) * bandMid
               const lineSize = small ? 11 : Math.min(15, arc * 0.4, (bandOut - bandIn) / 6)
               const [lx, ly] = polar(bandMid, mid)
               return (
                 <g key={war.id}>
-                  <clipPath id={`wars-art-${war.id}`}>
-                    <path d={wedgePath(bandOut, R, a0, a1)} />
+                  <clipPath id={`wars-under-${war.id}`}>
+                    <path d={wedgePath(bandOut, namesOut, a0, a1)} />
                   </clipPath>
-                  <image
-                    className="wars-art"
-                    href={`./docs/tree/wars/${war.id}.webp`}
-                    {...sliceBox(bandOut, R, a0, a1)}
-                    preserveAspectRatio={`${war.artSide === 'right' ? 'xMax' : 'xMid'}YMin slice`}
-                    clipPath={`url(#wars-art-${war.id})`}
-                  />
+                  <clipPath id={`wars-art-${war.id}`}>
+                    <path d={wedgePath(namesOut, edge, a0, a1)} />
+                  </clipPath>
+                  {[
+                    // An open war is one big picture. Side by side, each slice shows its picture whole, past the names.
+                    { part: 'under', box: isOpen ? artBox : sliceBox(bandOut, namesOut, a0, a1) },
+                    { part: 'art', box: artBox },
+                  ].map(({ part, box }) => (
+                    <image
+                      key={part}
+                      className="wars-art"
+                      href={`./docs/tree/wars/${war.id}.webp`}
+                      {...box}
+                      preserveAspectRatio={`${war.artSide === 'right' ? 'xMax' : 'xMid'}YMin slice`}
+                      clipPath={`url(#wars-${part}-${war.id})`}
+                    />
+                  ))}
                   <path
-                    d={wedgePath(bandOut, R, a0, a1)}
+                    d={wedgePath(bandOut, edge, a0, a1)}
                     fill="transparent"
                     stroke={gap}
                     strokeWidth={small ? 1.5 : 3}
@@ -344,7 +383,7 @@ export function WarsFan({
 
                   {cells.map((c) => {
                     const { person } = c
-                    const { size: type, along } = fitLabel(c, maxType)
+                    const { text, size: type, along } = fitLabel(c, maxType)
                     const cMid = (c.a0 + c.a1) / 2
                     const [tx, ty] = polar((c.r0 + c.r1) / 2, cMid)
                     const turn = along ? cMid + 90 : cMid < -90 ? cMid + 180 : cMid
@@ -384,7 +423,7 @@ export function WarsFan({
                             strokeWidth={small ? 2 : 3.5}
                           />
                         )}
-                        {settled && readable && type >= 7.6 && (
+                        {settled && readable && (
                           <text
                             className="tb-wedge-label"
                             fill={ink}
@@ -394,7 +433,7 @@ export function WarsFan({
                             dominantBaseline="central"
                             transform={`translate(${tx.toFixed(2)} ${ty.toFixed(2)}) rotate(${turn.toFixed(2)})`}
                           >
-                            {cellLabel(person)}
+                            {text}
                           </text>
                         )}
                       </g>
