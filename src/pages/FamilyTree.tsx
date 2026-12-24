@@ -7,11 +7,13 @@ import { useSignedUrls } from '../lib/signedUrls'
 import { getPersonVisual } from '../data/familyTreeDocs'
 import { getPersonSurname, getSurnameHex } from '../data/familySurnameColors'
 import { PEOPLE_MAP } from '../data/familyTreePeople'
+import type { PlaceSearchSelection } from '../data/familyTreePlaces'
 import { resolveLoggedInPersonId } from '../data/familyTreeStories'
 import {
-  CommandSearchModal,
-  FanChartExplorer,
-} from '../components/FanChartExplorer'
+  ArchiveOmniSearchModal,
+  TopbarOmniSearchTrigger,
+} from '../components/ArchiveOmniSearch'
+import { FanChartExplorer } from '../components/FanChartExplorer'
 import { SiteMenu } from '../components/Layout'
 
 const SUBVIEW_RELOAD_KEY = 'tg:tree-subview-reload'
@@ -162,6 +164,8 @@ export default function FamilyTree() {
   const [topOptionsOpen, setTopOptionsOpen] = useState<boolean>(false)
   const [egoMenuOpen, setEgoMenuOpen] = useState<boolean>(false)
   const [searchOpen, setSearchOpen] = useState<boolean>(false)
+  const [searchQuery, setSearchQuery] = useState<string>('')
+  const [focusedPlace, setFocusedPlace] = useState<PlaceSearchSelection | null>(null)
   const [egoPersonId, setEgoPersonId] = useState<string>(autoEgoId)
   const [hasManualEgo, setHasManualEgo] = useState<boolean>(false)
   const [selectedPersonId, setSelectedPersonId] = useState<string | null>(() => {
@@ -203,12 +207,22 @@ export default function FamilyTree() {
     return () => window.clearTimeout(timer)
   }, [])
 
-  // Global Cmd+K / Ctrl+K shortcut for instant search across relatives, towns, wars & manifests
+  // Global Cmd+K / Ctrl+K (or '/' outside text inputs) for instant search across people, places & documents
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
         setSearchOpen((o) => !o)
+        return
+      }
+      if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        const tgt = e.target as HTMLElement | null
+        const tag = tgt?.tagName?.toLowerCase()
+        if (tag === 'input' || tag === 'textarea' || tag === 'select' || tgt?.isContentEditable) {
+          return
+        }
+        e.preventDefault()
+        setSearchOpen(true)
       }
     }
     window.addEventListener('keydown', onKey)
@@ -297,19 +311,14 @@ export default function FamilyTree() {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="tree-tb-row-main">
-          {/* Left Cluster: Search ⌘K · Theme Toggle · Site Hamburger Menu */}
+          {/* Left Cluster: Omni-Search Bar (People · Places · Documents) · Theme Toggle · Site Hamburger Menu */}
           <div className="tree-tb-left">
-            <button
-              type="button"
-              className="tb-pill tb-search-pill tree-tb-pill"
-              onClick={() => setSearchOpen(true)}
-              title="Search all relatives and archival records (Ctrl+K / ⌘K)"
-              aria-label="Search relatives and records"
-            >
-              <span aria-hidden="true">⌕</span>
-              <span className="tb-hide-mobile">Search</span>
-              <kbd className="tb-kbd tb-hide-mobile">⌘K</kbd>
-            </button>
+            <TopbarOmniSearchTrigger
+              query={searchQuery}
+              open={searchOpen}
+              onOpen={() => setSearchOpen(true)}
+              onClear={() => setSearchQuery('')}
+            />
 
             <button
               type="button"
@@ -587,6 +596,7 @@ export default function FamilyTree() {
                   mode={artifactsMode}
                   catFilter={artifactsCat}
                   query={artifactsQuery}
+                  onClearQuery={() => setArtifactsQuery('')}
                   onSelectPerson={openPersonCard}
                   onOpenDoc={setLightboxDocId}
                 />
@@ -606,6 +616,8 @@ export default function FamilyTree() {
                 <WarmPlacesAtlasView
                   surface={surface}
                   liveAvatarByPersonId={liveAvatarByPersonId}
+                  focusedPlace={focusedPlace}
+                  onClearFocusedPlace={() => setFocusedPlace(null)}
                   onSelectPerson={openPersonCard}
                   onOpenDoc={setLightboxDocId}
                 />
@@ -633,17 +645,29 @@ export default function FamilyTree() {
         )}
       </div>
 
-      {/* Spotlight Command Search (⌘K / Ctrl+K) */}
-      <CommandSearchModal
+      {/* Omni-Search Bar & Palette Across People, Places & Archival Documents (⌘K / Ctrl+K / /) */}
+      <ArchiveOmniSearchModal
         open={searchOpen}
+        query={searchQuery}
         egoPersonId={egoPersonId}
+        liveAvatarByPersonId={liveAvatarByPersonId}
+        onChangeQuery={setSearchQuery}
         onClose={() => setSearchOpen(false)}
         onSelectPerson={openPersonCard}
         onCenterEgo={(pid) => {
           handleChangeEgo(pid)
           setActiveTab('tree')
         }}
+        onSelectPlace={(pl) => {
+          setFocusedPlace(pl)
+          setActiveTab('places')
+        }}
         onOpenDoc={setLightboxDocId}
+        onBrowseDocsInVault={(filterText) => {
+          setArtifactsCat('all')
+          setArtifactsQuery(filterText)
+          setActiveTab('artifacts')
+        }}
       />
 
       {/* Right-Side Slide-Over Person Drawer Card (Matches Screenshot 1 — Non-Blocking!) */}

@@ -20,7 +20,7 @@ export interface PersonJourneyStop {
   detail: string
 }
 
-interface GazetteerMatch {
+export interface GazetteerMatch {
   keywords: string[]
   canonical: string
   lat: number
@@ -31,7 +31,34 @@ interface GazetteerMatch {
   docId?: string
 }
 
-const GAZETTEER: GazetteerMatch[] = [
+export interface PlaceHub {
+  id: string
+  label: string
+  regionSub: string
+  lat: number
+  lng: number
+  imageUrl: string
+  summary: string
+  keywords: string[]
+}
+
+export interface PlaceSearchSelection {
+  seq: number
+  hubId: string
+  kind: 'hub' | 'town'
+  title: string
+  subtitle: string
+  summary: string
+  lat: number
+  lng: number
+  zoom: number
+  imageUrl: string
+  docId?: string
+  peopleIds: string[]
+  preferGis?: boolean
+}
+
+export const GAZETTEER: GazetteerMatch[] = [
   // --- NEXT-GENERATION GLOBAL & NAVAL POSTS (BERLIN, HEIDELBERG, PEPPERDINE, U.S. NAVY) ---
   {
     keywords: ['berlin'],
@@ -1193,6 +1220,26 @@ const GAZETTEER: GazetteerMatch[] = [
     docId: 'doc-photo-occupied-japan',
   },
   {
+    keywords: ['uss zane', 'ag-109', 'eniwetok', 'leyte', 'guam', '10° 32', '145° 14', 'philippine sea'],
+    canonical: 'Philippine Sea (10° 32′ N, 145° 14′ E — U.S.S. Zane Loss Site)',
+    lat: 10.5333,
+    lng: 145.2333,
+    zoom: 6,
+    imageUrl: './docs/tree/uss-zane-dd337-navy-photo.jpg',
+    caption: 'Philippine Sea (~175 nautical miles SSE of Guam en route from San Pedro Bay, Leyte to Eniwetok) — coordinates where Fireman 2c Leland Max Kimbrell, USNR (#293-95-51) was lost at sea aboard U.S.S. Zane (AG-109) on October 17, 1945.',
+    docId: 'doc-nara-uss-zane-leland-kimbrell-1945',
+  },
+  {
+    keywords: ['great lakes', 'navtracen'],
+    canonical: 'U.S. Naval Training Center Great Lakes, Illinois',
+    lat: 42.3086,
+    lng: -87.8406,
+    zoom: 12,
+    imageUrl: './docs/tree/uss-zane-dd337-navy-photo.jpg',
+    caption: 'Naval Training Center Great Lakes on Lake Michigan — WWII U.S. Navy boot camp and Basic Engineering school where Leland Max Kimbrell trained (Jan.–June 1945).',
+    docId: 'doc-nara-uss-zane-leland-kimbrell-1945',
+  },
+  {
     keywords: ['navy', 'pacific'],
     canonical: 'World War II U.S. Navy Fleet Duty',
     lat: 35.45,
@@ -1203,6 +1250,325 @@ const GAZETTEER: GazetteerMatch[] = [
     docId: 'doc-wwii-tokyo-bay',
   },
 ]
+
+export const PLACE_HUBS: PlaceHub[] = [
+  {
+    id: 'hub-lafayette',
+    label: 'Lafayette, Purdue & Wingate',
+    regionSub: 'Tippecanoe, Montgomery, Fountain & Clinton Co., Indiana',
+    lat: 40.4167,
+    lng: -86.8753,
+    imageUrl: './docs/tree/purdue-university-hall.jpg',
+    summary:
+      'Heartland convergence of all four branches: Purdue University, 1016 S. 22nd St., Lafayette School Corporation, Tippecanoe School Corporation, and nearby Wingate, Hillsboro, Darlington, and Kirklin.',
+    keywords: ['lafayette', 'purdue', 'tippecanoe', 'wingate', 'hillsboro', 'darlington', 'fountain co', 'montgomery co., ind', 'clinton co., ind', 'kirklin', 'frankfort, ind', 'russiaville', 'howard co., ind', 'delphi', 'indianapolis'],
+  },
+  {
+    id: 'hub-valparaiso',
+    label: 'Valparaiso & NW Indiana',
+    regionSub: 'Porter Co., Indiana',
+    lat: 41.4731,
+    lng: -87.0611,
+    imageUrl: './docs/tree/purdue-bell-tower.jpg',
+    summary:
+      privFix(2217, ['fourth-generation', 'third-generation']),
+    keywords: ['valparaiso', 'porter co'],
+  },
+  {
+    id: 'hub-selma-muncie',
+    label: 'Selma, Muncie & SE Indiana',
+    regionSub: 'Delaware, Decatur, Grant & Switzerland Co., Indiana',
+    lat: 40.1934,
+    lng: -85.2689,
+    imageUrl: './docs/tree/muncie-delaware-courthouse.jpg',
+    summary:
+      'East-central and southeastern Hoosier farmsteads of the Holt, Leeper, Shrack, Ferrell, and Coy families across Selma, Muncie, Swayzee, Decatur County, Switzerland County, and the Wabash-Vermilion border.',
+    keywords: ['selma', 'muncie', 'delaware co., ind', 'decatur', 'vicksburg', 'switzerland co', 'swayzee', 'grant co., ind', 'vermillion co', 'danville'],
+  },
+  {
+    id: 'hub-ohio',
+    label: 'Highland, Clinton & Greene Co., Ohio',
+    regionSub: 'Southern Ohio Free-Soil Quaker & Pioneer Corridor',
+    lat: 39.3512,
+    lng: -83.6918,
+    imageUrl: './docs/tree/fountain-county-courthouse-in.jpg',
+    summary:
+      'Free-soil southern Ohio farmsteads settled after 1804 by North Carolina Quakers Edom Ratcliff Sr. & Jr., Berkeley Co. pioneer John C. Pitzer, Union soldier Pvt. John Andrew Pittser (60th Ohio Inf.), and Samuel Thompson Shrack.',
+    keywords: ['highland co', 'clinton co., ohio', 'dodson twp', 'lynchburg', 'greene co., ohio', 'jamestown, greene', 'cincinnati', 'ross co', 'carroll co., ohio', 'delaware co., ohio', 'butler co., ohio', ', ohio'],
+  },
+  {
+    id: 'hub-kentucky',
+    label: 'Estill, Clark & Madison Co., Ky.',
+    regionSub: 'Bluegrass & Kentucky River Hills',
+    lat: 37.7626,
+    lng: -84.0868,
+    imageUrl: './docs/tree/wm-kentucky-river-palisades-clark-estill.jpg',
+    summary:
+      'Kentucky River palisades and mountain hollows of Union soldier Pvt. John B. Kimbrell (14th Ky. Cav.), Tempa Curtis, Ulysses Grant Kimbrell, Martin Van Buren Howard, Mary Elizabeth Fritts, and early Coy pioneers.',
+    keywords: ['estill', 'powell co', 'clay city', 'clark co., ky', 'madison co., ky', 'garrard', 'kentucky', ', ky.'],
+  },
+  {
+    id: 'hub-west-virginia',
+    label: 'Monongah, Fairmont & Preston Co.',
+    regionSub: 'Marion, Monongalia, Preston, Harrison & Berkeley Co., W.Va.',
+    lat: 39.4851,
+    lng: -80.1426,
+    imageUrl: './docs/tree/wm-monongahela-river-fairmont-bridge-wv.jpg',
+    summary:
+      'Monongahela and Cheat River ridges of County Donegal tomahawk-right settler Henry P. Leeper (1795), Squire Edward Hartley, Union Capt. Samuel Holt (17th W.Va. Inf.), frontier ranger Capt. Nathaniel Cochran, Rev. William Stutler, Pvt. Peter Miller, and John C. Pitzer.',
+    keywords: ['preston co', 'masontown', 'newburg', 'marion co., w.va', 'marion co., va', 'monongah', 'fairmont', 'monongalia', 'harrison co., va', 'berkeley co', 'w.va', 'west virginia'],
+  },
+  {
+    id: 'hub-maryland-va',
+    label: 'Maryland & Tidewater Virginia',
+    regionSub: 'Prince George’s & Montgomery Co., Md. · Jamestown & Petersburg, Va.',
+    lat: 38.7985,
+    lng: -76.9682,
+    imageUrl: './docs/tree/jamestown-1607-church-tower.jpg',
+    summary:
+      'Potomac and Chesapeake settlements: Piscataway in Prince George’s & Montgomery Co., Maryland (Samuel Upton, Mary Ann Lanham, Pvt. William David Coy), Stephen Hopkins’s 1610–1614 Jamestown years, and the 1864 Petersburg Union siege lines.',
+    keywords: ['piscataway', "prince george's", 'prince george’s', 'montgomery co., md', 'frederick co., md', 'talbot co', 'third haven', 'baltimore', 'maryland', ', md.', 'fairfax co', 'frederick co., va', 'jamestown, va', 'jamestown (1610', 'petersburg'],
+  },
+  {
+    id: 'hub-north-carolina',
+    label: 'Chatham & Dobbs Co., N.C.',
+    regionSub: 'North Carolina Quaker Piedmont',
+    lat: 35.7212,
+    lng: -79.2754,
+    imageUrl: './docs/tree/colonial-blacksmith-forge.jpg',
+    summary:
+      'Chatham and Dobbs County Quaker clearings of Edom Ratcliff Sr. (1761–1823), Rachel Cashatt, and Edom Ratcliff Jr. prior to their 1804 anti-slavery Quaker migration north to free-state Highland County, Ohio.',
+    keywords: ['chatham co', 'dobbs co', 'wayne co., n.c', 'cane creek', 'contentnea', 'orange co., n.c', 'north carolina', ', n.c.'],
+  },
+  {
+    id: 'hub-pennsylvania',
+    label: 'Bucks Co. & Pennsylvania',
+    regionSub: 'Buckingham Quaker MM, Middletown Twp., Solebury & Philadelphia, Pa.',
+    lat: 40.3368,
+    lng: -75.0596,
+    imageUrl: './docs/tree/colonial-blacksmith-forge.jpg',
+    summary:
+      'Pennsylvania Quaker and German pioneer corridor: 1682 Ship Amity settlers James Paxson Jr. & Jane Gurden in Middletown Twp., Solebury farmer Henry Paxson (1683–1756) & Ann Plumley at Buckingham Monthly Meeting, Joseph Hartley Sr. & Elizabeth Paxson/Wasson, and the Cumberland & Washington County wagon roads west.',
+    keywords: ['solebury', 'middletown twp', 'neshaminy', 'lahaska', 'buckingham mm', 'bucks co', 'philadelphia', 'cumberland co., pa', 'washington co., pa', 'pennsylvania', ', pa.'],
+  },
+  {
+    id: 'hub-new-jersey',
+    label: 'Somerset Co., New Jersey',
+    regionSub: 'Pluckemin, Raritan, Bridgewater & Basking Ridge, N.J.',
+    lat: 40.6654,
+    lng: -74.6391,
+    imageUrl: './docs/tree/summary-art/cp-1777-pluckemin-artillery.jpg',
+    summary:
+      'Shared colonial valley where Dad’s Teeple/Dippel & Montanye ancestors (Pluckemin & Bridgewater) and Mom’s William Miller, British POW martyr Capt. Garrett Miller Sr., Pvt. Peter Miller, and Polly Meyers (Raritan & Basking Ridge) lived five miles apart.',
+    keywords: ['pluckemin', 'basking ridge', 'raritan', 'bridgewater', 'bedminster', 'somerset co., n.j', 'morristown', 'woodbury, n.j', 'new jersey', ', n.j.'],
+  },
+  {
+    id: 'hub-nyc-harlem',
+    label: 'New Amsterdam, Harlem & Brooklyn',
+    regionSub: 'Manhattan, Flatbush & Castle Garden, New York City',
+    lat: 40.758,
+    lng: -73.965,
+    imageUrl: './docs/tree/ai-castle-garden-packet-1851.jpg',
+    summary:
+      'Three centuries on Manhattan and Long Island: Dr. Johannes de la Montagne’s 1637 Vredendahl farm in New Harlem, Isaac & Johannes Vermilye, Theunis Idens Van Huyse in Bloomingdale & Flatbush, and the 1849–1851 Castle Garden landings of the Cavan Hicks brothers.',
+    keywords: ['new amsterdam', 'new harlem', 'harlem', 'vredendahl', 'bloomingdale', 'manhattan', 'flatbush', 'new utrecht', 'kings co', 'brooklyn', 'castle garden', 'new york harbor', 'orange co., n.y', 'goshen, orange'],
+  },
+  {
+    id: 'hub-herkimer',
+    label: 'Salisbury, Mohawk Valley & Albany',
+    regionSub: 'Herkimer, Fulton, Montgomery, Schoharie & Fort Orange, N.Y.',
+    lat: 43.1412,
+    lng: -74.7925,
+    imageUrl: './docs/tree/ai-salisbury-center-1889.jpg',
+    summary:
+      'Adirondack foothill, Mohawk, and Hudson settlements of Salisbury Center, Stratford, Norway, Oppenheim, German Flatts, Fonda, Sloansville, and Fort Orange (Albany) — uniting Cavan Hicks immigrants with Bliss, Dockstader, Teeple, and de la Montagne pioneers.',
+    keywords: ['salisbury', 'herkimer', 'oppenheim', 'stone arabia', 'west camp', 'hudson, columbia', 'columbia co., n.y', 'stratford, fulton', 'emmonsburg', 'norway, herkimer', 'town of norway', 'german flatts', 'fonda', 'st. johnsville', 'sloansville', 'schoharie', 'little falls', 'fairfield, herkimer', 'fort orange', 'albany'],
+  },
+  {
+    id: 'hub-wanakena',
+    label: 'Wanakena & Northern Adirondacks',
+    regionSub: 'Cranberry Lake & Oswegatchie River, St. Lawrence Co., N.Y.',
+    lat: 44.1389,
+    lng: -74.9183,
+    imageUrl: './docs/tree/wanakena-footbridge-adirondacks.jpg',
+    summary:
+      priv(2218),
+    keywords: ['wanakena', 'cranberry lake', 'st. lawrence co'],
+  },
+  {
+    id: 'hub-syracuse',
+    label: 'Syracuse, Truxton & Erie Canal',
+    regionSub: 'Onondaga, Cortland, Wayne & Allegany Co., New York',
+    lat: 43.0481,
+    lng: -76.1474,
+    imageUrl: './docs/tree/syracuse-clinton-square-1900.jpg',
+    summary:
+      'Salt City, Erie Canal, and central/western NY hills of Seward & Abbie (Teeple) Hicks, Dr. Charles R. & Ruth (Muller) Hicks (221 McLennan Ave. & Syracuse University), and the Call, Buell, Bosworth, Spencer, and Jutton lines in Truxton, Lyons, and Rushford.',
+    keywords: ['syracuse', 'onondaga', 'truxton', 'cortland', 'dewitt', 'fabius', 'lyons', 'wayne co', 'rushford', 'allegany co'],
+  },
+  {
+    id: 'hub-plymouth',
+    label: 'Plymouth & Cape Cod',
+    regionSub: 'Plymouth, Duxbury, Eastham, Middleborough & Barnstable, Mass.',
+    lat: 41.9584,
+    lng: -70.6673,
+    imageUrl: './docs/tree/mayflower-harbor-1882.jpg',
+    summary:
+      '1620 harbor of all ten Mayflower passengers — Bradford, Howland, Tilley (3), Cooke, Hopkins (2), and Rogers (2) — and the Cape Cod & Plymouth Colony towns of Eastham, Barnstable, Middleborough, Plympton, Halifax, Duxbury, and Rochester.',
+    keywords: ['plymouth', 'mayflower', 'eastham', 'cape cod', 'provincetown', 'barnstable', 'middleborough', 'plympton', 'halifax', 'duxbury', 'rocky nook', 'scituate', 'rochester, mass'],
+  },
+  {
+    id: 'hub-boston-bay',
+    label: 'Boston, Hingham, Salem & Weymouth',
+    regionSub: priv(2219),
+    lat: 42.345,
+    lng: -70.985,
+    imageUrl: './docs/tree/summary-art/cp-1648-hingham-ship-church.jpg',
+    summary:
+      'Massachusetts Bay settlements surrounding Boston Harbor: Hingham Old Ship Parish (Rev. Peter Hobart & William Ripley), Weymouth & Dorchester (Thomas & Welthian Richards, Thomas Bliss), Charlestown & Malden (Call & Blodgett), and Salem Village & Chelmsford (Samuel Abbe & Edward Spalding).',
+    keywords: ['boston', 'dorchester', 'weymouth', 'hingham', 'charlestown', 'malden', 'woburn', 'cambridge, mass', 'braintree', 'mount wollaston', 'salem', 'wenham', 'ipswich', 'chelmsford'],
+  },
+  {
+    id: 'hub-rehoboth',
+    label: 'Rehoboth, Swansea & Attleborough',
+    regionSub: 'Bristol Co., Massachusetts & Rhode Island Border',
+    lat: 41.8404,
+    lng: -71.2495,
+    imageUrl: './docs/tree/king-philips-war-1675.jpg',
+    summary:
+      '1643 Seekonk ring-town co-founded by blacksmith Thomas Bliss, Richard Bowen, and Richard Bullock; frontier Swansea (where Elizabeth Tilley Howland died in 1687); and Attleborough (where Drummer Abial Dunham marched on April 19, 1775).',
+    keywords: ['rehoboth', 'swansea', 'attleborough', 'attleboro', 'norton, bristol', 'rhode island'],
+  },
+  {
+    id: 'hub-pioneer-valley-vt',
+    label: 'Springfield, Colrain, Berkshires & Vt.',
+    regionSub: 'Western Massachusetts & Green Mountains, Vermont',
+    lat: 42.58,
+    lng: -72.72,
+    imageUrl: './docs/tree/colrain-franklin-county-ma.jpg',
+    summary:
+      'Connecticut River and western hill towns: Longmeadow & Springfield (Quartermaster George Colton), Colrain (Pvt. Stoddard Totman, Joel Call Sr., Abial Dunham Jr.), Cheshire in the Berkshires (Jacob Bliss’s "freedom job"), and Woodstock/Bridgewater, Vermont (Pvt. John Bosworth).',
+    keywords: ['longmeadow', 'springfield', 'colrain', 'lanesborough', 'lanesboro', 'cheshire', 'berkshire', 'oxford, mass', 'oxford, worcester', 'woodstock, vt', 'bridgewater, vt', 'vermont'],
+  },
+  {
+    id: 'hub-connecticut',
+    label: 'Windsor, Killingworth, Windham & Fairfield',
+    regionSub: 'Connecticut Colony',
+    lat: 41.68,
+    lng: -72.45,
+    imageUrl: './docs/tree/windsor-connecticut-colonial.jpg',
+    summary:
+      'Four corners of colonial Connecticut: Windsor & Killingworth (master joiner William Buell, Deputy Edward Griswold, and the William Stevens 7th-cousin bridge), Windham & Stafford (physician Hannah Bradford Ripley, Joshua Ripley, Deacon Thomas Bingham, Samuel Abbe, Capt. John Blodgett), and Fairfield/Weston (Capt. Najah Bennett).',
+    keywords: ['windsor', 'lyme', 'hadley', 'greenwich', 'stamford', 'killingworth', 'kenilworth', 'windham', 'norwich', 'stafford', 'somers, conn', 'saybrook', 'guilford', 'new haven, conn', 'weston', 'easton', 'stratfield', 'stratford, conn', 'fairfield co'],
+  },
+  {
+    id: 'hub-mo-rhineland',
+    label: 'Missouri Rhineland (Franklin & Warren Co.)',
+    regionSub: 'Washington, New Haven, Pinckney, Holstein & Marthasville, Mo.',
+    lat: 38.63,
+    lng: -91.18,
+    imageUrl: './docs/tree/wm-new-haven-missouri-river.jpg',
+    summary:
+      '1833–1849 German Evangelical settlements on opposite limestone bluffs of the lower Missouri River: Pvt. Christian Heinrich & Louise (Keisker) Gerding in Boeuf Twp./New Haven (Franklin Co.) and the Biesemeier, Schroer, and Dieckmann pioneers in Pinckney, Holstein, Marthasville, and Warrenton (Warren Co.).',
+    keywords: ['boeuf', 'new haven, franklin', 'new haven, mo', 'washington, franklin', 'franklin co., mo', 'pinckney', 'holstein', 'marthasville', 'warrenton', 'elkhorn', 'warren co., mo', 'new orleans'],
+  },
+  {
+    id: 'hub-boonville-mizzou',
+    label: 'Boonville, New Franklin & Mizzou',
+    regionSub: 'Cooper, Howard & Boone Co., Central Missouri',
+    lat: 38.9736,
+    lng: -92.64,
+    imageUrl: './docs/tree/boonville-missouri-river.jpg',
+    summary:
+      priv(2220),
+    keywords: ['boonville', 'cooper co', 'new franklin', 'howard co., mo', 'fayette, mo', 'columbia, mo', 'mizzou', 'boone co., mo', 'ozarks'],
+  },
+  {
+    id: 'hub-kc-lees-summit',
+    label: 'Lee’s Summit, Raytown & St. Joseph',
+    regionSub: 'Jackson & Buchanan Co., Western Missouri (& Neb.)',
+    lat: 38.96,
+    lng: -94.42,
+    imageUrl: './docs/tree/wm-lees-summit-historic-downtown.jpg',
+    summary:
+      priv(2221),
+    keywords: ['lee’s summit', "lee's summit", 'raytown', 'kansas city', 'jackson co., mo', 'st. joseph', 'buchanan co', 'bates co., mo', 'nebraska', 'neb.'],
+  },
+  {
+    id: 'hub-cavan',
+    label: 'County Cavan, Ulster',
+    regionSub: 'Drumbullion, Drumconlester & Killashandra, Ireland',
+    lat: 54.0169,
+    lng: -7.5298,
+    imageUrl: './docs/tree/ai-drumbullion-cavan-1841.jpg',
+    summary:
+      'Dad’s Ulster drumlin and Erne lake homeland: Kilkannan (1707), Drumbullion Houses 22–25 (John Hix Snr., master cartmaker Richard & Ann Hix), Drumconlester (William Cassidy), and Killashandra Parish Church (March 15, 1849 marriage of Robert Hicks & Mary Anne Cassidy).',
+    keywords: ['cavan', 'drumbullion', 'killeshandra', 'killashandra', 'drumconlester', 'corradarren', 'kilkannan', 'belturbet'],
+  },
+  {
+    id: 'hub-donegal',
+    label: 'County Donegal, Ulster',
+    regionSub: 'Northwestern Ulster, Ireland (Mom’s Leeper Line)',
+    lat: 54.6542,
+    lng: -8.1096,
+    imageUrl: './docs/tree/cavan-belturbet-erne.jpg',
+    summary:
+      'Mom’s Ulster Irish homeland thirty-five miles down the River Erne corridor from County Cavan: c. 1770 birthplace of 5th-great-grandfather Henry P. Leeper before his crossing to New Jersey and 1795 tomahawk-right settlement at Monongah, West Virginia.',
+    keywords: ['donegal', 'londonderry', 'derry, ulster'],
+  },
+  {
+    id: 'hub-england',
+    label: 'England & South Wales',
+    regionSub: 'Yorkshire, Northamptonshire, Bedfordshire, Warwickshire, Somerset & Gower',
+    lat: 52.3555,
+    lng: -1.1743,
+    imageUrl: './docs/tree/austerfield-st-helena-church.jpg',
+    summary:
+      'English and Welsh ancestral parishes: Austerfield & Scrooby (Bradford & Robinson), Henlow & Fenstanton (Tilley, Hurst & Howland), Daventry & Watford (Bliss & Rogers), Honington (Spencer, Hyatt & Griswold), Wrington (Carpenter), Shipley (Jutton), East Anglia (Hobart, Ripley, Blodgett, Call), and Gower, Wales (Richard Bowen).',
+    keywords: ['england', 'yorkshire', 'sheffield', 'wellingley', 'tickhill', 'austerfield', 'nottinghamshire', 'scrooby', 'sturton', 'northamptonshire', 'daventry', 'watford', 'preston parva', 'bedfordshire', 'henlow', 'cranfield', 'huntingdonshire', 'fenstanton', 'chesterton', 'hampshire', 'hursley', 'clatford', 'wherwell', 'warwickshire', 'honington', 'brailes', 'solihull', 'kenilworth', 'sussex', 'shipley', 'somerset, england', 'over stowey', 'tolland', 'wedmore', 'taunton', 'wrington', 'pitminster', 'dorset', 'upway', 'fordington', 'chardstock', 'devon', 'harberton', 'buckinghamshire', 'wingrave', 'marsh gibbon', 'high wycombe', 'boveney', 'oxfordshire', 'banbury', 'oxford, england', 'lancashire', 'rossendale', 'derbyshire', 'worcestershire', 'ribbesford', 'essex, england', 'shalford', 'leicestershire', 'earl shilton', 'suffolk', 'stowmarket', 'norfolk', 'kent', 'bermondsey', 'london', 'scotland', 'dundee', 'wales', 'glamorgan'],
+  },
+  {
+    id: 'hub-netherlands-france',
+    label: 'Leiden, Flanders & Huguenot France',
+    regionSub: 'The Netherlands · Walloon Lille & Avesnes · Sedan & Saintes, France',
+    lat: 50.95,
+    lng: 3.45,
+    imageUrl: './docs/tree/leiden-pieterskerk.jpg',
+    summary:
+      'Refugee cities of Reformed Europe: Leiden’s Pieterskerk & Delfshaven (1609–1620 Pilgrim congregation & Leiden University), Walloon Lille & Avesnes-sur-Helpe (Hester Mahieu & Jessé de Forest), and French Huguenot Sedan & Saintes (Marie du Cloux & Dr. Johannes Mousnier de la Montagne).',
+    keywords: ['leiden', 'holland', 'netherlands', 'delfshaven', 'lille', 'avesnes', 'montcornet', 'walloon', 'flanders', 'sedan', 'saintes', 'france', 'guiana'],
+  },
+  {
+    id: 'hub-germany',
+    label: 'Westphalia, Lippe & Rhineland',
+    regionSub: 'Hille, Minden, Extertal (Lippe-Detmold), Krefeld, Palatinate & Württemberg',
+    lat: 51.85,
+    lng: 8.55,
+    imageUrl: './docs/tree/wm-hille-westphalia-windmill-farm.jpg',
+    summary:
+      'German ancestral homelands: Hille & Minden-Ravensberg (Gerding, Stelze, Dieckmann, Keisker, Schroer), Hummerbruch & Extertal in Lippe-Detmold (Biesemeier), Krefeld on the Rhine (Peter D. Muller Sr.), the Palatinate & Westerwald (Dippel/Teeple & Dockstader), and Tailfingen, Württemberg (Bitzer/Pitzer).',
+    keywords: ['westphalia', 'hille', 'minden', 'lippe', 'detmold', 'extertal', 'hummerbruch', 'kleekamp', 'ladbergen', 'tecklenburg', 'overbeck', 'lengerich', 'kraichgau', 'adelshofen', 'hesse', 'altenkirchen', 'prussia', 'germany', 'berlin', 'heidelberg', 'krefeld', 'crefelt', 'palatine', 'palatinate', 'westerwald', 'württemberg', 'wurttemberg', 'tailfingen', 'bremen'],
+  },
+]
+
+export function matchHubForGazetteerEntry(entry: GazetteerMatch): PlaceHub {
+  const hay = `${entry.canonical} ${entry.keywords.join(' ')} ${entry.caption}`.toLowerCase()
+  for (const hub of PLACE_HUBS) {
+    if (hub.keywords.some((kw) => entry.keywords.includes(kw) || hay.includes(kw))) {
+      return hub
+    }
+  }
+  let nearest = PLACE_HUBS[0]
+  let bestDist = Infinity
+  for (const hub of PLACE_HUBS) {
+    const d = Math.hypot(hub.lat - entry.lat, (hub.lng - entry.lng) * 0.75)
+    if (d < bestDist) {
+      bestDist = d
+      nearest = hub
+    }
+  }
+  return nearest
+}
 
 function resolvePlace(rawText: string, branchFallback: string): GazetteerMatch {
   const lower = rawText.toLowerCase()
