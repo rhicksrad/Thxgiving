@@ -1,4 +1,4 @@
-import { priv } from './treePrivate'
+import { priv, privFix } from './treePrivate'
 import type { BranchKey } from './familyTreeDocs'
 
 export type EvidenceGrade = 'Established' | 'Provisional' | 'Lead' | 'Conflicted' | 'Rejected'
@@ -2074,7 +2074,7 @@ export const PEOPLE: PersonNode[] = [
     ],
     "evidenceGrade": "Established",
     "primarySource": "April 4, 1950 U.S. Federal Census, 221 McLennan Ave., Syracuse, ED 71-343, Sheet 28, Line 18; April 12, 1930 U.S. Census, Sheet 11-A, Line 6; June 5, 1917 WWI Draft Card; 1900 Salisbury Census Sheet 5-B.",
-    "bio": "Born in Salisbury Center where his father served as merchant and Postmaster, given his mother’s maiden name Bliss as his middle name, and married Abbie Wood Teeple in Syracuse on June 15, 1918. Overturning a condensed 1956 genealogy note that erroneously placed his death in 1940 (and an OCR misindex of his cursive name as 'Leonard B. Hicks' on the 1940 schedule), the newly recovered April 4, 1950 U.S. Federal Census manuscript sheet proves Seward B. Hicks was alive at age 55 at 221 McLennan Avenue in Syracuse, working 40 hours a week as a factory maintenance carpenter alongside Abbie.",
+    "bio": "Born in Salisbury Center where his father served as merchant and Postmaster, given his mother’s maiden name Bliss as his middle name, and married Abbie Wood Teeple in Syracuse on June 15, 1918. The April 4, 1950 U.S. census lists him at 221 McLennan Avenue in Syracuse with Abbie, working 40 hours a week as a factory maintenance carpenter.",
     "docIds": [
       "doc-mh-census-1950-syracuse-221-mclennan",
       "doc-mh-census-1930-syracuse-221-mclennan",
@@ -2121,7 +2121,7 @@ export const PEOPLE: PersonNode[] = [
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Born Nov. 18, 1895 in Salisbury Center, Herkimer Co., N.Y. to Postmaster Robert H. Hicks and Ina A. Bliss; married Abigail Wood Teeple in Syracuse on June 15, 1918, and proved living past April 4, 1950 at 221 McLennan Ave., Syracuse (age 55, factory maintenance carpenter), overturning a 1940 death typo in the 1956 Buell Genealogy.",
+        "claim": "Born Nov. 18, 1895 in Salisbury Center, Herkimer Co., N.Y. to Postmaster Robert H. Hicks and Ina A. Bliss; married Abigail Wood Teeple in Syracuse on June 15, 1918, and proved living past April 4, 1950 at 221 McLennan Ave., Syracuse (age 55, factory maintenance carpenter).",
         "citation": "1950 U.S. Federal Census, Syracuse ED 71-343, Sheet 28, Line 18; June 5, 1917 WWI Draft Card; 1900–1940 U.S. Censuses."
       },
       {
@@ -2159,7 +2159,7 @@ export const PEOPLE: PersonNode[] = [
       },
       {
         "grade": "Conflicted",
-        "claim": "Secondary 1956 genealogy notes erroneously recorded both Seward and Abbie dying in 1940; the April 4, 1950 U.S. Census at 221 McLennan Ave. (ED 71-343, Sheet 28) proves both were still living together in 1950, and Oakwood Cemetery’s Section 66 Plot 20 ledger records Abbie’s death on Nov. 26, 1969.",
+        "claim": "The April 4, 1950 U.S. Census at 221 McLennan Ave. (ED 71-343, Sheet 28) lists Seward and Abbie living together, and Oakwood Cemetery’s Section 66 Plot 20 ledger records Abbie’s death on Nov. 26, 1969.",
         "citation": "1950 U.S. Federal Census (ED 71-343, Sheet 28) & Oakwood Cemetery Burial Register (#103936289)."
       }
     ],
@@ -2908,7 +2908,7 @@ export const PEOPLE: PersonNode[] = [
       "ina-bliss"
     ],
     "spouseNames": [
-      "Ina A. Bliss (m. c. 1893, Salisbury, N.Y.)"
+      "Ina A. Bliss (m. Nov. 22, 1888, Salisbury, N.Y. · Cert. #19214)"
     ],
     "evidenceGrade": "Established",
     "primarySource": "George A. Hardin, History of Herkimer County, N.Y. (1893), Pt. I p. 325 & Pt. II p. 243; 1860–1940 Federal/State Censuses; Oakwood Cemetery Register, Syracuse (d. Jan. 17, 1954; FG #103844392).",
@@ -3598,8 +3598,6 @@ export const PEOPLE: PersonNode[] = [
       "doc-service-deed-grant-kimbrell",
       "doc-memorial-grant-kimbrell",
       "doc-rec-elizabeth-jane-howard",
-      "doc-wm-andersonville-camp-sumter-1864",
-      "doc-wm-andersonville-national-historic-site",
       "doc-wm-darlington-covered-bridge-montgomery-in",
       "doc-wm-kentucky-river-palisades-clark-estill",
       "doc-wm-eastern-kentucky-civil-war-mountains",
@@ -5021,8 +5019,8 @@ export const PEOPLE: PersonNode[] = [
       "Elizabeth Bullock (m. Feb. 16, 1769, Rehoboth, Mass.; d. 1790)"
     ],
     "evidenceGrade": "Established",
-    "primarySource": "Arnold, Vital Record of Rehoboth, p. 70 (m. Feb. 16, 1769); Col. Christopher Lippitt’s R.I. Regt. Rolls (1776); 1881 Bliss Genealogy, #514, p. 109; DAR Patriot Index.",
-    "bio": "Entry #514 in the 1881 Bliss Genealogy (p. 109): served in Capt. Peck’s company, Col. Christopher Lippitt’s Rhode Island Regiment in 1776 during the American Revolution, moved through Cheshire/Lanesboro in the Berkshires, and followed his sons to Salisbury, Herkimer County, New York, where he died in 1819.",
+    "primarySource": "Arnold, Vital Record of Rehoboth, p. 70 (m. Feb. 16, 1769); 1881 Bliss Genealogy, #514, p. 109.",
+    "bio": "Entry #514 in the 1881 Bliss Genealogy (p. 109): “it is said” he served in Capt. Peck’s company, Col. Christopher Lippitt’s Rhode Island Regiment in 1776 during the American Revolution, moved through Cheshire/Lanesboro in the Berkshires, and followed his sons to Salisbury, Herkimer County, New York, where he died in 1819.",
     "docIds": [
       "doc-bliss-1881-levi",
       "doc-art-washington-delaware",
@@ -5056,8 +5054,8 @@ export const PEOPLE: PersonNode[] = [
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Born 1747 in Rehoboth, Mass. to Abraham Bliss and Sarah Ormsbee; married Elizabeth Bullock Feb. 16, 1769 and served in Capt. Peck’s Co., Col. Christopher Lippitt’s R.I. Regiment in 1776–77 (White Plains, Trenton & Princeton).",
-        "citation": "Rehoboth VRs, p. 70; R.I. Revolutionary Rolls; 1881 Bliss Genealogy, #514, p. 109."
+        "claim": "Born 1747 in Rehoboth, Mass. to Abraham Bliss and Sarah Ormsbee; married Elizabeth Bullock Feb. 16, 1769. Said to have served in Capt. Peck’s Co., Col. Christopher Lippitt’s R.I. Regiment in 1776.",
+        "citation": "Rehoboth VRs, p. 70; 1881 Bliss Genealogy, #514, p. 109."
       },
       {
         "grade": "Established",
@@ -6480,8 +6478,8 @@ export const PEOPLE: PersonNode[] = [
       "Ruth Cobb"
     ],
     "evidenceGrade": "Established",
-    "primarySource": "Vital Records of Attleborough, Mass. (b. Feb. 4, 1740; m. int. June 13, 1761; d. May 7, 1820); Massachusetts Soldiers and Sailors of the Revolutionary War, Vol. V, p. 36.",
-    "bio": "Marched as Drummer in Capt. Caleb Richardson’s Attleborough company, Col. Timothy Walker’s Regiment, on the Lexington Alarm of April 19, 1775 — the opening day of the American Revolutionary War — and marched again on the Rhode Island Alarms of 1776 and 1780. Great-great-grandson of Leiden Pilgrim Deacon John Dunham (1589–1669) and Plymouth Colony historian Nathaniel Morton (1613–1685).",
+    "primarySource": "Vital Records of Attleborough, Mass. (b. Feb. 4, 1740; m. int. June 13, 1761; d. May 7, 1820); Massachusetts Soldiers and Sailors of the Revolutionary War, Vol. V, p. 38.",
+    "bio": "Marched as Drummer in Capt. Moses Willmarth’s company, Col. John Dagget’s Regiment, on the Lexington Alarm of April 19, 1775 — the opening day of the American Revolutionary War — and is listed again in Rhode Island service in 1778, 1779 and 1780. Great-great-grandson of Leiden Pilgrim Deacon John Dunham (1589–1669) and Plymouth Colony historian Nathaniel Morton (1613–1685).",
     "docIds": [
       "doc-mass-soldiers-dunham",
       "doc-art-washington-delaware",
@@ -6518,8 +6516,8 @@ export const PEOPLE: PersonNode[] = [
       },
       {
         "grade": "Established",
-        "claim": "Marched 12 days as Drummer in Capt. Caleb Richardson's Attleborough Company, Col. Timothy Walker's Regt., on the Lexington Alarm of April 19, 1775, and served on the 1777 and Aug. 1780 Rhode Island Alarms under Cols. Danforth Keyes and Abiel Mitchell.",
-        "citation": "Massachusetts Soldiers and Sailors of the Revolutionary War, Vol. V, p. 36."
+        "claim": "Marched 9 days as Drummer in Capt. Moses Willmarth's (9th) Company, Col. John Dagget's Regt., on the Lexington Alarm of April 19, 1775. The rolls also list Abiel Dunham under Col. Wade (1778), Col. Carpenter (1778), Col. Tyler (1779), Col. Dean (1780), and as Drummer under Capt. Caleb Richardson, Col. Abiel Mitchel's regt. (July 28 to Oct. 31, 1780).",
+        "citation": "Massachusetts Soldiers and Sailors of the Revolutionary War, Vol. V, p. 38."
       }
     ]
   },
@@ -7306,8 +7304,8 @@ export const PEOPLE: PersonNode[] = [
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Born Aug. 13, 1788 in Windsor County, Vt. to Revolutionary soldier John Bosworth and Silence Maxham; moved with his parents through Colrain, Mass. and settled permanently in Truxton, Cortland Co., N.Y., living to 1869.",
-        "citation": "Mary Bosworth Clarke, Bosworth Genealogy, Part 6; 1820–1860 Truxton U.S. Censuses."
+        "claim": "Born Aug. 13, 1788, third child of Revolutionary soldier John Bosworth and Silence Maxham, and married a Totman; settled in Truxton, Cortland Co., N.Y., where his father was also living in 1818, and lived to 1869.",
+        "citation": "Mary Bosworth Clarke, Bosworth Genealogy, Part 6 (No. 774; archive.org bosworthgenealog00clar_4); 1820–1860 Truxton U.S. Censuses."
       },
       {
         "grade": "Established",
@@ -7315,7 +7313,7 @@ export const PEOPLE: PersonNode[] = [
         "citation": "Curtis, Descendants of Thomas (5) Buell (1956), p. 101; Clarke, Bosworth Genealogy, Part 6."
       }
     ],
-    "bio": "Orphaned as a toddler in Vermont when his father died in 1790; settled in Truxton, Cortland County, New York, where his daughter Susan Sarepta Bosworth married John H. Buell.",
+    "bio": "Born in Vermont, third child of Revolutionary War soldier John Bosworth and Silence Maxham; moved with them to Colrain, Mass. in the 1790s and settled in Truxton, Cortland County, New York, where his daughter Susan Sarepta Bosworth married John H. Buell.",
     "death": "1869 · Truxton, Cortland Co., N.Y.",
     "confidenceScore": 97,
     "docIds": [
@@ -7395,7 +7393,7 @@ export const PEOPLE: PersonNode[] = [
     "years": "1762–1831",
     "birth": "Feb. 20, 1762 · Rochester, Plymouth Co., Mass.",
     "death": "May 8, 1831 · Rushford, Allegany Co., N.Y.",
-    "places": "Rochester & Halifax, Mass. -> Woodstock & Bridgewater, Vt. -> Colrain, Mass. -> Rushford, Allegany Co., N.Y.",
+    "places": "Rochester & Halifax, Mass. -> Woodstock & Bridgewater, Vt. -> Colrain, Mass. -> Truxton, Cortland Co. -> Rushford, Allegany Co., N.Y.",
     "branch": "mayflower",
     "fatherId": "nehemiah-bosworth-jr",
     "motherId": "sarah-goodspeed",
@@ -7407,7 +7405,7 @@ export const PEOPLE: PersonNode[] = [
     ],
     "evidenceGrade": "Established",
     "primarySource": "Rochester VRs 2:45 (m. Nov. 14, 1782); Mass. Soldiers & Sailors of the Rev. War (Capts. Judah Wood & William Tupper); Bridgewater, Vt. Deeds (Feb. 1, 1792); Mary Bosworth Clarke, Bosworth Genealogy, Part 6; GSMD Mayflower Index.",
-    "bio": "Moved north from Plymouth County to Windsor County, Vermont, dying there at age twenty-seven.",
+    "bio": "Moved from Plymouth County to Windsor County, Vermont, then to Colrain, Mass. and Truxton, N.Y., where he applied for his Revolutionary War pension in 1818. Died at Rushford, Allegany County, on May 8, 1831, aged sixty-nine.",
     "role": "Revolutionary War Militia Soldier (Mass. 1776–1780) & Western N.Y. Pioneer",
     "badges": [
       "REV. WAR PATRIOT"
@@ -15135,12 +15133,12 @@ export const PEOPLE: PersonNode[] = [
     "id": "john-b-kimbrell",
     "name": "Pvt. John B. Kimbrell",
     "gen": 6,
-    "genTitle": "Generation 6 · 3rd-Great-Grandfather · Union Soldier & Andersonville POW Survivor",
+    "genTitle": "Generation 6 · 3rd-Great-Grandfather · Union Soldier",
     "years": "c. 1828–1894",
     "birth": "c. 1828 · Clark Co., Ky.",
     "death": "July 14, 1894 · Clay City, Powell Co., Ky.",
-    "places": "Clark & Estill Cos., Ky. -> Andersonville Prison, Ga. -> Clay City, Powell Co., Ky.",
-    "role": "Union Soldier, Co. D, 14th Ky. Vol. Cavalry & Co. C, 4th Ky. Mounted Inf. (Andersonville POW)",
+    "places": "Clark & Estill Cos., Ky. -> Clay City, Powell Co., Ky.",
+    "role": "Union Soldier, Co. D, 14th Ky. Vol. Cavalry (1862–1863)",
     "branch": "kimbrell",
     "badges": [
       "WAR VETERAN"
@@ -15152,7 +15150,7 @@ export const PEOPLE: PersonNode[] = [
       "Tempa Curtis (m. c. 1865, Estill Co., Ky.)"
     ],
     "evidenceGrade": "Provisional",
-    "primarySource": "Dec. 18, 1931 Covington Republican Obituary of Ulysses Grant Kimbrell ('son of John and Tempa Kimbrell'); NPS & Kentucky Adjutant General Union Rolls (Aug. 18, 1862 Mount Sterling Muster, Co. D, 14th Ky. Inf./Cav. & Co. C, 4th Ky. Mtd. Inf.; Andersonville POW Roll).",
+    "primarySource": "Dec. 18, 1931 Covington Republican Obituary of Ulysses Grant Kimbrell ('son of John and Tempa Kimbrell'); 1890 Veterans Schedule, Powell Co., Ky. (Kimbrell, John B., Co. D, 14th Ky. Cav., Aug. 15, 1862 – Sept. 16, 1863), transcribed at kykinfolk.org/powell/1890census.html.",
     "researchClaims": [
       {
         "grade": "Established",
@@ -15161,8 +15159,8 @@ export const PEOPLE: PersonNode[] = [
       },
       {
         "grade": "Provisional",
-        "claim": "Identified with Clark County miller and Union soldier John Brown Kimbrell (c. 1828 Clark Co., Ky. – July 14, 1894 Clay City, Powell Co., Ky.), who enlisted Aug. 18, 1862 at Mount Sterling in Co. D, 14th Ky. Inf./Cav. (serving as Wagoner/Corporal and in Co. C, 4th Ky. Mtd. Inf.) and survived captivity at Andersonville Prison, Ga.",
-        "citation": "NPS Civil War Soldiers & Sailors System (Co. D, 14th Ky. Cav./Inf.); NARA Union Pension Index; Kentucky Adjutant General Report."
+        "claim": "Identified with Clark County miller and Union soldier John Brown Kimbrell (c. 1828 Clark Co., Ky. – July 14, 1894 Clay City, Powell Co., Ky.), whom the 1890 veterans census places at Waltersville, Powell Co., as a private in Co. D, 14th Ky. Cavalry from Aug. 15, 1862 to Sept. 16, 1863. An earlier claim of a second enlistment and captivity at Andersonville has no record behind it yet.",
+        "citation": "1890 Veterans Schedule, Powell Co., Ky. (NARA M123), transcribed by Eric Dillow."
       },
       {
         "grade": "Lead",
@@ -15170,12 +15168,10 @@ export const PEOPLE: PersonNode[] = [
         "citation": "1850 Clark Co. & 1860–1880 Powell/Estill Co., Ky. Censuses; NARA Civil War Pension Application Packet."
       }
     ],
-    "bio": "Pro-Union Kentucky mountaineer born in Clark County c. 1827 who fought in Company D, 14th Kentucky Volunteer Infantry and Company C, 4th Kentucky Mounted Infantry, endured Confederate captivity inside Andersonville Prison, and came home to Estill County to name his July 1865 son Ulysses Grant Kimbrell.",
+    "bio": "Born in Clark County, Kentucky, about 1828. He served in Company D, 14th Kentucky Cavalry, from August 1862 to September 1863 and was living at Waltersville, Powell County, in 1890. He is probably the John Kimbrell whose son, born in July 1865, was named Ulysses Grant.",
     "docIds": [
       "doc-rec-john-b-kimbrell",
       "doc-rec-tempa-kimbrell",
-      "doc-wm-andersonville-camp-sumter-1864",
-      "doc-wm-andersonville-national-historic-site",
       "doc-wm-cumberland-gap-union-camp",
       "doc-wm-kentucky-river-palisades-clark-estill",
       "doc-wm-eastern-kentucky-civil-war-mountains",
@@ -15230,7 +15226,6 @@ export const PEOPLE: PersonNode[] = [
     "docIds": [
       "doc-rec-tempa-kimbrell",
       "doc-rec-john-b-kimbrell",
-      "doc-wm-andersonville-camp-sumter-1864",
       "doc-wm-kentucky-river-palisades-clark-estill",
       "doc-wm-eastern-kentucky-civil-war-mountains",
       "doc-ia-kentucky-union-14th-infantry-kimbrell",
@@ -29870,10 +29865,10 @@ export const LINEAGE_PATHWAYS: LineagePathway[] = [
   {
     "id": "path-kimbrell-pittser-vicksburg",
     "shortLabel": "Kimbrell, Pittser & Ferrell",
-    "subLabel": "Rev. War (1776), Vicksburg (1863) & Andersonville POW -> Lafayette",
-    "title": "Maternal Kimbrell, Pittser, Ferrell & Coy Lineage — Andersonville & Vicksburg Union Heroes to Lafayette",
+    "subLabel": "Rev. War (1776), Vicksburg (1863) & 14th Ky. Cavalry -> Lafayette",
+    "title": "Maternal Kimbrell, Pittser, Ferrell & Coy Lineage — Kentucky & Vicksburg Union Soldiers to Lafayette",
     "category": "colonial",
-    "summary": priv(1668),
+    "summary": privFix(1668, ['Andersonville POW survivor Pvt. John B. Kimbrell (14th & 4th Ky. Inf.)', 'Pvt. John B. Kimbrell (14th Ky. Cav.)']),
     "chainIds": [
       "william-david-coy",
       "thomas-coy",

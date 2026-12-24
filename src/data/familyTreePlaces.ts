@@ -842,7 +842,7 @@ const GAZETTEER: GazetteerMatch[] = [
     lng: -84.0868,
     zoom: 9,
     imageUrl: './docs/tree/wm-kentucky-river-palisades-clark-estill.jpg',
-    caption: 'Kentucky River Palisades and foothills of Estill, Clark, Powell, Madison, and Garrard Counties — home of Union Andersonville survivor Pvt. John B. Kimbrell, the Howard & Fritts families, and early Coy pioneers.',
+    caption: 'Kentucky River Palisades and foothills of Estill, Clark, Powell, Madison, and Garrard Counties — home of Union cavalryman Pvt. John B. Kimbrell, the Howard & Fritts families, and early Coy pioneers.',
     docId: 'doc-wm-kentucky-river-palisades-clark-estill',
   },
   {
@@ -862,7 +862,7 @@ const GAZETTEER: GazetteerMatch[] = [
     lng: -84.1296,
     zoom: 12,
     imageUrl: './docs/tree/wm-andersonville-camp-sumter-1864.jpg',
-    caption: 'Camp Sumter military prison at Andersonville, Georgia — endured and survived in 1864–1865 by Union cavalryman Pvt. John B. Kimbrell (14th Ky. Inf.).',
+    caption: 'Camp Sumter military prison at Andersonville, Georgia — where Pvt. Joseph N. Stutler of West Virginia died in 1864.',
     docId: 'doc-wm-andersonville-camp-sumter-1864',
   },
   {

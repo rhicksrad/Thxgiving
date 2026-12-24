@@ -1,4 +1,4 @@
-import { priv } from './treePrivate'
+import { priv, privFix } from './treePrivate'
 export type StorySegment =
   | { kind: 'text'; value: string }
   | { kind: 'person'; personId: string; label: string }
@@ -265,9 +265,8 @@ export const COHESIVE_STORY_CHAPTERS: CohesiveChapter[] = [
       ),
       quote(
         'Last Will of Elizabeth (Tilley) Howland, Swansea, December 17, 1686',
-        t('Item, I give unto my daughter Hannah Bosworth '),
-        fn(7, 'twenty shillings'),
-        t(', and to every one of my grandchildren, the children of my son-in-law Jonathan Bosworth, five shillings apiece.')
+        t('Item I give unto my Daughter Hannah Bosworth one pr of sheets & one pr of '),
+        fn(7, 'pillowbeeres')
       ),
       para(
         t('Farther west in Connecticut, Huntingdonshire joiner '),
@@ -299,14 +298,14 @@ export const COHESIVE_STORY_CHAPTERS: CohesiveChapter[] = [
       ),
       quote(
         'Massachusetts Revolutionary War Muster Rolls, April 19, 1775',
-        t('Dunham, Abiel, Attleborough. Drummer, Capt. Caleb Richardson’s co., Col. Timothy Walker’s regt., which marched on the '),
+        t('Dunham, Abiel, Attleborough. Drummer, Capt. Moses Willmarth’s (9th) co., Col. John Dagget’s regt., which marched on the '),
         fn(8, 'alarm of April 19, 1775'),
-        t('; service, 12 days.')
+        t('; service, 9 days.')
       ),
       para(
         t('Every cousin line stepped forward beside him. In Rehoboth, '),
         p('levi-bliss', 'Private Levi Bliss'),
-        t(' marched in Colonel Christopher Lippitt’s Rhode Island Regiment in 1776; in Plymouth, '),
+        t(' is said to have joined Colonel Christopher Lippitt’s Rhode Island Regiment in 1776; in Plymouth, '),
         p('stoddard-totman', 'Private Stoddard Totman'),
         t(' served with the Massachusetts troops before moving inland to Colrain; and in Connecticut, '),
         p('john-blodgett', 'Captain John Blodgett'),
@@ -503,7 +502,7 @@ export const COHESIVE_STORY_CHAPTERS: CohesiveChapter[] = [
         t(' and seven children from Extertal in Lippe-Detmold to Pinckney, dying there in the July 1849 cholera epidemic. Together those German Evangelical townships west of St. Louis—Boeuf Township, New Haven, Pinckney, Holstein, and Marthasville—formed the Missouri Rhineland.')
       ),
       para(
-        t(priv(0)),
+        t(privFix(0, ['an exhaustive audit of', 'a search for'], ['leaves zero ambiguity about which side our family fought on: one hundred percent of every documented Civil War serviceman', 'has so far found only one side: every Civil War serviceman identified'])),
         p('sarah-dockstader', 'Sarah Dockstader Bliss'),
         t(' lost one brother at Nashville while two more survived Shiloh wounds and a Virginia battlefield amputation; '),
         p('henry-call', 'Henry DeWitt Call'),
@@ -595,13 +594,13 @@ export const COHESIVE_STORY_CHAPTERS: CohesiveChapter[] = [
         t(' of the 60th Ohio Infantry.')
       ),
       para(
-        t('In the Kentucky hills of Estill and Powell Counties, Union soldier '),
+        t('In the Kentucky hills of Estill and Powell Counties, '),
         p('john-b-kimbrell', 'Private John B. Kimbrell'),
-        t(' of the 14th Kentucky Infantry and 4th Kentucky Mounted Infantry survived imprisonment inside Confederate '),
-        fn(19, 'Andersonville'),
-        t(' and returned home to '),
+        t(' served a year with the '),
+        fn(19, '14th Kentucky Cavalry'),
+        t(' before its men went home in September 1863. He is probably the John who, with '),
         p('tempa-kimbrell', 'Tempa Kimbrell'),
-        t(' to name their newborn July 1865 son '),
+        t(', named a July 1865 son '),
         p('grant-kimbrell', 'Ulysses Grant Kimbrell'),
         t('. And high in the Alleghenies of Preston County, '),
         p('capt-samuel-holt', 'Captain Samuel Holt'),
@@ -870,7 +869,7 @@ export const COHESIVE_STORY_CHAPTERS: CohesiveChapter[] = [
         p('leroy-gerding', 'Leroy Gerding'),
         t(' and '),
         p('charles-hicks', 'Charles Hicks'),
-        t(' served the World War II fleet—while fourth-generation Boilermaker '),
+        t(' served the World War II fleet—while third-generation Boilermaker '),
         p(priv(37), priv(47)),
         t(' carried the family torch onto the Purdue campus in West Lafayette, '),
         p(priv(39), priv(40)),
@@ -940,9 +939,9 @@ export const COHESIVE_STORY_FOOTNOTES: StoryFootnote[] = [
   {
     id: 7,
     chapterLabel: 'Chapter 2 · 1686',
-    term: 'Twenty shillings',
+    term: 'Pillowbeeres',
     explanation:
-      'In pre-decimal British currency, twenty shillings equaled £1 sterling (12 pence to a shilling, 20 shillings to a pound). In 1680s frontier New England—where silver coin was scarce and most trades ran on barter—twenty shillings equaled roughly the value of a milk cow or two weeks of skilled carpentry.',
+      'An old word for pillowcases. Linen was costly in 1680s New England, and wills listed it piece by piece. This line also shows that Hannah Bosworth was Elizabeth’s daughter. Pilgrim Hall Museum in Plymouth has published the whole will.',
   },
   {
     id: 8,
@@ -1023,10 +1022,10 @@ export const COHESIVE_STORY_FOOTNOTES: StoryFootnote[] = [
   },
   {
     id: 19,
-    chapterLabel: 'Chapter 4 · 1864–1865',
-    term: 'Andersonville',
+    chapterLabel: 'Chapter 4 · 1862–1863',
+    term: '14th Kentucky Cavalry',
     explanation:
-      'Officially Camp Sumter in southwestern Georgia, Andersonville was the deadliest prisoner-of-war stockade of the Civil War: an open, treeless timber pen crammed with up to 33,000 enlisted Union soldiers at once, where polluted water, starvation, and exposure killed nearly 13,000 of the 45,000 Union prisoners held there.',
+      'A Union regiment raised in eastern Kentucky in 1862. The 1890 veterans census for Powell County lists John B. Kimbrell of Waltersville as a private in Co. D, 14th Kentucky Cavalry, from Aug. 15, 1862 to Sept. 16, 1863. An earlier version of this story put him in Andersonville Prison, but that prison opened in February 1864, after his service had ended, and no record naming him there has been found.',
   },
   {
     id: 20,

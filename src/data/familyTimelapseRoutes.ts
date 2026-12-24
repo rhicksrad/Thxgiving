@@ -1377,46 +1377,6 @@ function buildCuratedHistoricalLegs(
     return legs
   }
 
-  if (person.id === 'john-b-kimbrell') {
-    const estillKy = { lat: 37.7, lng: -83.97 }
-    return [
-      {
-        id: 'john-b-kimbrell-andersonville-outbound',
-        kind: 'military',
-        anchorYear: 1863,
-        departYear: 1862.6,
-        arriveYear: 1864.4,
-        fromLabel: 'Estill County, Kentucky',
-        toLabel: 'Andersonville Prison, Georgia',
-        narrative: 'Served in the Union Kentucky Volunteer Infantry across Cumberland Gap; captured in campaign and endured imprisonment at Camp Sumter (Andersonville, Ga.).',
-        path: dedupePolyline([
-          estillKy,
-          WP.cumberlandGap,
-          WP.chattanooga,
-          { lat: 33.75, lng: -84.39 },
-          WP.andersonvilleGa,
-        ]),
-      },
-      {
-        id: 'john-b-kimbrell-andersonville-return',
-        kind: 'military',
-        anchorYear: 1865,
-        departYear: 1864.5,
-        arriveYear: 1866.0,
-        fromLabel: 'Andersonville, Georgia',
-        toLabel: 'Estill & Powell Counties, Kentucky',
-        narrative: 'Survived Andersonville Prison and returned north through Cumberland Gap in 1865 to his family in Estill and Powell Counties, Kentucky.',
-        path: dedupePolyline([
-          WP.andersonvilleGa,
-          { lat: 33.75, lng: -84.39 },
-          WP.chattanooga,
-          WP.cumberlandGap,
-          finalCoord,
-        ]),
-      },
-    ]
-  }
-
   if (person.id === 'john-andrew-pittser') {
     return [
       {

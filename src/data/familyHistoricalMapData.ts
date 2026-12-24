@@ -1048,8 +1048,8 @@ export const HISTORICAL_CONFLICTS: readonly HistoricalConflictSpec[] = [
     lat: 32.2,
     lng: -84.13,
     kind: 'siege',
-    ancestorNote: 'Union Pvt. John B. Kimbrell (14th Ky. Inf.) survived captivity & named his July 1865 son Ulysses Grant',
-    primaryPersonId: 'john-b-kimbrell',
+    ancestorNote: 'Pvt. Joseph N. Stutler of West Virginia, a relative in the Stutler family, died here in 1864',
+    primaryPersonId: 'sarah-stutler',
     accentHex: '#9E2A22',
   },
   {

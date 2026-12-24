@@ -2087,7 +2087,7 @@ export const REAL_PORTRAIT_ARCHIVAL_DOCS: ArchivalDoc[] = [
     repository: "National Archives (NARA T628) \u00b7 MyHeritage Collection #11006-106954674",
     citation: "1950 U.S. Federal Census, City of Syracuse, Onondaga Co., N.Y., ED 71-343, Sheet 28 (stamped 74), April 4, 1950, 221 McLennan Ave., Dwelling 134, Lines 18\u201319",
     imageUrl: "./docs/tree/mh-census-1950-syracuse-221-mclennan-seward-abbie-hicks.jpg",
-    summary: "Major primary-record discovery overturning the 1956 Buell Genealogy\u2019s erroneous 'd. 1940' note: on April 4, 1950, great-grandfather Seward B. Hicks (age 55, working 40 hours/week as a factory maintenance carpenter) and wife Abbie T. Hicks (age 61) are enumerated alive together at their longtime family home at 221 McLennan Avenue in Syracuse.",
+    summary: "On April 4, 1950, great-grandfather Seward B. Hicks (age 55, working 40 hours/week as a factory maintenance carpenter) and wife Abbie T. Hicks (age 61) are enumerated alive together at their longtime family home at 221 McLennan Avenue in Syracuse.",
     abstractNotes: "Form P1 \u2014 1950 Census of Population and Housing, Syracuse, Onondaga Co., N.Y., ED 71-343, Sheet 28, Enumerator Ann S. Shannon, April 4, 1950, 221 [McLennan Ave], Dwelling 134: Line 18: Hicks, Seward B., Head, W, M, 55, Married, b. N.Y., Worked 40 hrs last week, Occupation: Carpenter, Industry: factory maintenance (Private); Line 19: Hicks, Abbie T., Wife, W, F, 61, Married, b. N.Y., Keeping house.",
     relatedPersonIds: ["seward-hicks", "abbie-teeple", "charles-hicks"],
   },

@@ -1,4 +1,4 @@
-import { priv } from './treePrivate'
+import { priv, privFix } from './treePrivate'
 export type CrisisCategory = 'war' | 'famine' | 'migration' | 'modern'
 
 export interface WorldTimelineEvent {
@@ -168,12 +168,12 @@ export const WORLD_TIMELINE: WorldTimelineEvent[] = [
     metricBadge: '10 documented Patriots across all 4 paternal & maternal quadrants',
     imageUrl: './docs/tree/washington-delaware-1776.jpg',
     imageCaption:
-      'Washington Crossing the Delaware (Dec. 1776): 5th-great-grandfather Pvt. Levi Bliss’s unit, Col. Christopher Lippitt’s Rhode Island Regiment, marched in Washington’s winter Trenton-Princeton campaign while Capt. Garrett Miller Sr. gave his life as a British POW in New York in Oct. 1777.',
+      'Washington Crossing the Delaware (Dec. 1776): Col. Christopher Lippitt’s Rhode Island Regiment, in which 5th-great-grandfather Levi Bliss is said to have served, marched in Washington’s winter Trenton-Princeton campaign while Capt. Garrett Miller Sr. gave his life as a British POW in New York in Oct. 1777.',
     imageDocId: 'doc-art-washington-delaware',
     worldContext:
       'At dawn on April 19, 1775, British regulars and Massachusetts militia exchanged fire on Lexington Green and Concord’s North Bridge, igniting an eight-year war of independence marked by winter privation, lethal British prison hulks in New York, and brutal frontier warfare along the Ohio and Monongahela.',
     familyParticipation:
-      'Ten direct grandfathers across both Mom’s and Dad’s branches took the field. On April 19, 1775, Drummer Abial Dunham Sr. marched from Attleborough on the Lexington Alarm. Pvt. Levi Bliss of Rehoboth marched with Col. Lippitt’s R.I. Regiment through Trenton and Princeton; Pvt. Stoddard Totman served from Plymouth; Capt. John Blodgett and Capt. Najah Bennett led Connecticut militia companies in Stafford and Fairfield County. On Grandma Jane Holt’s side, New Jersey militia officer Capt. Garrett Miller Sr. died on Oct. 6, 1777 in a British POW prison in New York while his teenage son Pvt. Peter Miller fought on, frontier ranger Capt. Nathaniel Cochran survived Indian captivity on the Virginia border, and Pvt. Thomas McGee Sr. fought in New Jersey before pioneering Preston County. And on Grandpa Les Kimbrell’s side, Maryland patriot Pvt. William David Coy served in the Revolution before settling Switzerland County, Indiana.',
+      'Ten direct grandfathers across both Mom’s and Dad’s branches took the field. On April 19, 1775, Drummer Abial Dunham Sr. marched from Attleborough on the Lexington Alarm. Levi Bliss of Rehoboth is said to have marched with Col. Lippitt’s R.I. Regiment through Trenton and Princeton; Pvt. Stoddard Totman served from Plymouth; Capt. John Blodgett and Capt. Najah Bennett led Connecticut militia companies in Stafford and Fairfield County. On Grandma Jane Holt’s side, New Jersey militia officer Capt. Garrett Miller Sr. died on Oct. 6, 1777 in a British POW prison in New York while his teenage son Pvt. Peter Miller fought on, frontier ranger Capt. Nathaniel Cochran survived Indian captivity on the Virginia border, and Pvt. Thomas McGee Sr. fought in New Jersey before pioneering Preston County. And on Grandpa Les Kimbrell’s side, Maryland patriot Pvt. William David Coy served in the Revolution before settling Switzerland County, Indiana.',
     ancestorIds: [
       'abial-dunham-sr',
       'levi-bliss',
@@ -248,7 +248,7 @@ export const WORLD_TIMELINE: WorldTimelineEvent[] = [
     worldContext:
       'Virulent pre-antibiotic waves of rural diphtheria and scarlet fever preceded the American Civil War (1861–1865), which tore Border States like Kentucky, western Virginia, and Missouri house against house and claimed more than 620,000 lives from Vicksburg and Andersonville to Petersburg.',
     familyParticipation:
-      priv(2200),
+      privFix(2200, ['Exhaustive Direct', 'Direct'], ['Audit — 100% Union (', 'Search, All Union So Far ('], ['Andersonville survivor Pvt. John B. Kimbrell (14th Ky. Cav. & 4th Ky. Mtd. Inf.)', 'Pvt. John B. Kimbrell (14th Ky. Cav.)']),
     ancestorIds: [
       'pvt-adam-ferrell',
       'john-b-kimbrell',
@@ -304,7 +304,7 @@ export const WORLD_TIMELINE: WorldTimelineEvent[] = [
     worldContext:
       'Emerging from a decade of Great Depression hardship, sixteen million Americans mobilized across the Atlantic, Pacific, and classified wartime laboratories to defeat the Axis powers between 1941 and 1945.',
     familyParticipation:
-      'All three grandfathers of the modern Hicks–Gerding family served the Allied war effort directly. In Lafayette, 1945 Jeff graduate Leslie M. "Les" Kimbrell deployed with the U.S. Army to the Pacific and served in Occupied Japan when the war ended. In Boonville, Missouri, 1941 graduate Leroy George Gerding went to sea with the U.S. Navy before returning to marry Carrie Anna Biesemeyer in Nov. 1946. And in New York, newlywed mathematician Charles Robert Hicks (orphaned at twenty in 1940) worked in Eastman Kodak’s Naval Ordnance Division perfecting statistical quality control on the top-secret Mark 53 VT radio-proximity artillery fuze.',
+      'All three grandfathers of the modern Hicks–Gerding family served the Allied war effort directly. In Lafayette, 1945 Jeff graduate Leslie M. "Les" Kimbrell deployed with the U.S. Army to the Pacific and served in Occupied Japan when the war ended. In Boonville, Missouri, 1941 graduate Leroy George Gerding went to sea with the U.S. Navy before returning to marry Carrie Anna Biesemeyer in Nov. 1946. And in New York, newlywed mathematician Charles Robert Hicks worked in Eastman Kodak’s Naval Ordnance Division perfecting statistical quality control on the top-secret Mark 53 VT radio-proximity artillery fuze.',
     ancestorIds: ['les-kimbrell', 'leroy-gerding', 'charles-hicks', 'ruth-muller', 'jane-holt', 'carrie-biesemeyer'],
     docId: 'doc-wwii-proximity-fuze',
   },
@@ -423,21 +423,21 @@ export const FAMILY_WARS: WarRollChapter[] = [
     eraBadge: '10 Documented Revolutionary War Patriots Across All Branches',
     heroImageUrl: './docs/tree/washington-delaware-1776.jpg',
     heroCaption:
-      'Pvt. Levi Bliss marched in Col. Christopher Lippitt’s R.I. Regiment with Washington’s winter 1776–77 Trenton & Princeton army, while Capt. Garrett Miller Sr. died a British POW in New York in Oct. 1777.',
+      'Levi Bliss is said to have marched in Col. Christopher Lippitt’s R.I. Regiment with Washington’s winter 1776–77 Trenton & Princeton army, while Capt. Garrett Miller Sr. died a British POW in New York in Oct. 1777.',
     heroDocId: 'doc-art-washington-delaware',
     historicalOverview:
       'From the morning of April 19, 1775 through the freezing Delaware crossing, British POW prisons in New York, and frontier ranger patrols on the Monongahela, ten direct grandfathers across both paternal and maternal quadrants bore arms for American independence.',
     soldiers: [
       {
         personId: 'abial-dunham-sr',
-        rankAndName: 'Drummer Abial Dunham Sr. (1742–1820)',
+        rankAndName: 'Drummer Abial Dunham Sr. (1740–1820)',
         branchOfService: 'Massachusetts Minutemen & Militia',
-        unitOrProgram: 'Capt. Caleb Richardson’s Co., Col. Timothy Walker’s Regt.',
-        yearsServed: '1775, 1776, 1780',
+        unitOrProgram: 'Capt. Moses Willmarth’s Co., Col. John Dagget’s Regt.',
+        yearsServed: '1775, 1778–1780',
         theater: 'April 19, 1775 Lexington Alarm · Boston Siege & R.I. Alarms',
         relationNote: '6th-Great-Grandfather (Buell / Pilgrim Branch)',
         serviceStory:
-          'Grabbed his drum in Attleborough and marched twelve days on the alarm of April 19, 1775 toward Cambridge, returning to active duty in Col. Danforth Keyes’s and Col. Abiel Mitchell’s regiments on the 1776 and 1780 Rhode Island alarms.',
+          'Grabbed his drum in Attleborough and marched nine days on the alarm of April 19, 1775. The state rolls also list an Abiel Dunham serving in Rhode Island in 1778, 1779 and 1780, once as a sergeant and once as a drummer again under Capt. Caleb Richardson.',
         docId: 'doc-mass-soldiers-dunham',
       },
       {
@@ -461,7 +461,7 @@ export const FAMILY_WARS: WarRollChapter[] = [
         theater: 'Harlem Heights, White Plains, Delaware Crossing, Trenton & Princeton',
         relationNote: '5th-Great-Grandfather (Paternal Hicks–Bliss Line)',
         serviceStory:
-          'Enlisted from the Rehoboth border into Col. Lippitt’s Regiment, which marched south in Sept. 1776 to reinforce George Washington, crossed into Pennsylvania ahead of Cornwallis, and recrossed the ice-choked Delaware for the decisive winter victories at Assunpink Creek (Trenton) and Princeton.',
+          'Said to have enlisted in Col. Lippitt’s Regiment, which marched south in Sept. 1776 to reinforce George Washington, crossed into Pennsylvania ahead of Cornwallis, and recrossed the ice-choked Delaware for the decisive winter victories at Assunpink Creek (Trenton) and Princeton.',
         docId: 'doc-bliss-1881-levi',
       },
       {
@@ -610,7 +610,7 @@ export const FAMILY_WARS: WarRollChapter[] = [
       'Union defenders across every family quadrant — 47 verified direct, brother, stepbrother, uncle, and first-cousin Union soldiers & sailors (plus 7 second cousins and 0 Confederates) across 8 states, including 8 Gold-Star wartime Union dead.',
     heroDocId: 'doc-civil-war-16th-ny',
     historicalOverview:
-      priv(2203),
+      privFix(2203, ['Exhaustive Brother', 'Brother'], ['Audit — 100% Union (', 'Search, All Union So Far ('], ['confirms', 'has found']),
     soldiers: [
       {
         personId: 'pvt-adam-ferrell',
@@ -627,13 +627,13 @@ export const FAMILY_WARS: WarRollChapter[] = [
       {
         personId: 'john-b-kimbrell',
         rankAndName: 'Pvt. / Cpl. John B. Kimbrell (c. 1827–1894) & Brother Cpl. David B. Kimbrell (1835–1908)',
-        branchOfService: 'Union Army · Kentucky Volunteers (POW Survivor & Lookout Mountain)',
-        unitOrProgram: 'Co. D, 14th Kentucky Vol. Cavalry & Co. C, 4th Ky. Mounted Inf. (Brother: Co. A, 8th Ky. Vol. Inf.)',
-        yearsServed: '1861–1865 (Andersonville POW Survivor)',
-        theater: 'Cumberland Gap, Stones River, Lookout Mountain, Georgia & Andersonville Prison, Ga.',
+        branchOfService: 'Union Army · Kentucky Volunteers (14th Cavalry & Lookout Mountain)',
+        unitOrProgram: 'Co. D, 14th Kentucky Vol. Cavalry (Brother: Co. A, 8th Ky. Vol. Inf.)',
+        yearsServed: 'Aug. 1862 – Sept. 1863 (Brother: 1861–1864)',
+        theater: 'Eastern Kentucky (Brother: Stones River, Chickamauga & Lookout Mountain)',
         relationNote: '3rd-Great-Grandfather & 3rd-Great-Granduncle (Maternal Kimbrell Line)',
         serviceStory:
-          'Loyal Union mountaineers from divided Border-State Kentucky (Clark, Estill & Powell Counties): John B. Kimbrell enlisted at Mount Sterling on Aug. 18, 1862 in Co. D, 14th Ky. Vol. Cavalry and Co. C, 4th Ky. Mounted Infantry, survived Confederate captivity at Camp Sumter (Andersonville Prison), and named his July 12, 1865 son Ulysses Grant Kimbrell — while full brother Cpl. David B. Kimbrell fought with Co. A, 8th Ky. Union Infantry through Stones River, Chickamauga, and the "Battle Above the Clouds" on Lookout Mountain.',
+          'Loyal Union mountaineers from divided Border-State Kentucky (Clark, Estill & Powell Counties): John B. Kimbrell enlisted in August 1862 in Co. D, 14th Ky. Vol. Cavalry and served until Sept. 16, 1863. He is probably the John who named his July 12, 1865 son Ulysses Grant Kimbrell. The tree’s brother for him, Cpl. David B. Kimbrell, fought with Co. A, 8th Ky. Union Infantry through Stones River, Chickamauga, and the "Battle Above the Clouds" on Lookout Mountain.',
         docId: 'doc-vault-kimbrell-40',
       },
       {
@@ -784,7 +784,7 @@ export const FAMILY_WARS: WarRollChapter[] = [
     soldiers: [
       {
         personId: 'seward-hicks',
-        rankAndName: 'Seward Bliss Hicks (1895–1940)',
+        rankAndName: 'Seward Bliss Hicks (1895–after 1950)',
         branchOfService: 'U.S. WWI Selective Service First Registration',
         unitOrProgram: 'June 5, 1917 Draft Registration · Syracuse, N.Y.',
         yearsServed: '1917–1918 Wartime Cohort',

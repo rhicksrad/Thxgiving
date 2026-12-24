@@ -1,4 +1,4 @@
-import { priv } from './treePrivate'
+import { priv, privFix } from './treePrivate'
 export interface CrossedPathBranchGroup {
   branchLabel: string
   ancestorIds: string[]
@@ -25,7 +25,7 @@ export const CROSSED_PATHS_ENCOUNTERS: CrossedPathEncounter[] = [
     location: 'Pluckemin & Basking Ridge, Somerset County, New Jersey',
     interactionType: 'Three Separate Family Quadrants on the Same 5-Mile Winter Road',
     yearsBeforeUnionBadge: '142 yrs before Hicks–Teeple · 193 yrs before Hicks–Kimbrell',
-    headline: 'Pvt. Levi Bliss Marches With Washington Straight Through the Teeple, Montanye & Miller Farmsteads',
+    headline: 'Washington’s Army, and Perhaps Levi Bliss, March Through the Teeple, Montanye & Miller Farmsteads',
     imageUrl: './docs/tree/summary-art/cp-1777-pluckemin-artillery.jpg',
     docId: 'doc-art-cp-1777-pluckemin',
     branchesInvolved: [
@@ -43,7 +43,7 @@ export const CROSSED_PATHS_ENCOUNTERS: CrossedPathEncounter[] = [
       },
     ],
     narrative:
-      priv(129),
+      privFix(129, ['Pvt. Levi Bliss marched north with', 'Levi Bliss is said to have marched north with']),
     primaryProof:
       'NPS Morristown / Ten Crucial Days Campaign Roll of Col. Christopher Lippitt’s R.I. Regt. (Jan. 3–18, 1777); Pluckemin & Raritan First Reformed Church Registers (Somerset Co., N.J.); Basking Ridge Gravestone & Militia Roll of Capt. Garrett Miller Sr.',
   },

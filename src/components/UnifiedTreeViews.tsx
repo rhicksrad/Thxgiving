@@ -1,4 +1,4 @@
-import { priv } from '../data/treePrivate'
+import { priv, privFix } from '../data/treePrivate'
 import {
   useCallback,
   useEffect,
@@ -88,6 +88,7 @@ import { PlacesOpenBookStage } from './PlacesOpenBookStage'
 import { PlacesHistoricalCartography } from './PlacesHistoricalCartography'
 import { HorizontalEventTimeline } from './HorizontalEventTimeline'
 import { isProvisionalNode } from './FanChartExplorer'
+import { OPEN_QUESTIONS } from '../data/familyTreeOpenQuestions'
 
 export type EvidenceGradeLabel =
   | 'Established'
@@ -359,6 +360,7 @@ export function PersonSlideOverDrawer({
   const grade = inferPersonGrade(person)
   const gradeStyle = GRADE_COLORS[grade]
   const claims = buildPersonClaims(person, personDocs)
+  const openQuestion = OPEN_QUESTIONS[person.id]
   const currentStopId = activeStopId || journeyStops[0]?.id || ''
 
   // Build dated chronological episodes for the "Story" tab (matching Screenshot 1's clean dated rail!)
@@ -501,16 +503,15 @@ export function PersonSlideOverDrawer({
                 </p>
               </div>
             )}
-            {isProvisionalNode(person) && (
+            {(openQuestion || isProvisionalNode(person)) && (
               <div className="utv-provisional-callout">
                 <div className="utv-provisional-callout-head">
                   <span className="utv-prov-qcircle">?</span>
-                  <strong>
-                    Not proven yet
-                  </strong>
+                  <strong>{openQuestion?.kind === 'detail' ? 'Sources need checking' : 'Not proven yet'}</strong>
                 </div>
                 <p className="utv-provisional-callout-body">
-                  {person.researchClaims?.[0]?.claim ??
+                  {openQuestion?.note ??
+                    person.researchClaims?.[0]?.claim ??
                     `This link still needs a record that proves it. The tree goes by: ${inferPrimaryCitation(person, personDocs)}.`}
                 </p>
               </div>
@@ -1472,7 +1473,7 @@ const PLACE_HUBS: PlaceHub[] = [
     lng: -87.0611,
     imageUrl: './docs/tree/purdue-bell-tower.jpg',
     summary:
-      priv(2217),
+      privFix(2217, ['fourth-generation', 'third-generation']),
     keywords: ['valparaiso', 'porter co'],
   },
   {
@@ -1505,7 +1506,7 @@ const PLACE_HUBS: PlaceHub[] = [
     lng: -84.0868,
     imageUrl: './docs/tree/wm-kentucky-river-palisades-clark-estill.jpg',
     summary:
-      'Kentucky River palisades and mountain hollows of Union Andersonville survivor Pvt. John B. Kimbrell (14th Ky. Inf.), Tempa Curtis, Ulysses Grant Kimbrell, Martin Van Buren Howard, Mary Elizabeth Fritts, and early Coy pioneers.',
+      'Kentucky River palisades and mountain hollows of Union soldier Pvt. John B. Kimbrell (14th Ky. Cav.), Tempa Curtis, Ulysses Grant Kimbrell, Martin Van Buren Howard, Mary Elizabeth Fritts, and early Coy pioneers.',
     keywords: ['estill', 'powell co', 'clay city', 'clark co., ky', 'madison co., ky', 'garrard', 'kentucky', ', ky.'],
   },
   {

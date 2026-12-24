@@ -31,12 +31,13 @@ import {
   getLifespanRange,
   getRelationshipToEgo,
 } from '../data/familyTreeStories'
+import { OPEN_QUESTIONS } from '../data/familyTreeOpenQuestions'
 
 export type TreeChartStyle = 'fan' | 'generations' | 'lifespans' | 'paths'
 
 export function isProvisionalNode(person: PersonNode): boolean {
   const ext = (person as PersonNode & { isProvisionalExtension?: boolean }).isProvisionalExtension
-  if (ext) return true
+  if (ext || OPEN_QUESTIONS[person.id]?.kind === 'link') return true
   if (person.evidenceGrade === 'Lead' || person.evidenceGrade === 'Conflicted') return true
   const sc = person.confidenceScore ?? 100
   return sc >= 75 && sc < 90

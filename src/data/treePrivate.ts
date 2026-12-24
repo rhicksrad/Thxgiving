@@ -28,3 +28,11 @@ export function priv(n: number): any {
   if (!words) throw new Error('loadTreePrivate() has to finish first')
   return words[n] ?? ''
 }
+
+/**
+ * priv(n) with corrections. The words live on the family server, so when one of them states a fact wrongly the fix
+ * goes here as [wrong, right] pairs. Keep living people's details out of the pairs.
+ */
+export function privFix(n: number, ...fixes: [string, string][]): string {
+  return fixes.reduce((text, [wrong, right]) => text.replace(wrong, right), priv(n) as string)
+}

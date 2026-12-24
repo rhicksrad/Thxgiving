@@ -699,7 +699,7 @@ export const BESPOKE_PORTRAIT_DOCS: ArchivalDoc[] = [
     "citation": "Archival Portrait & Homestead Vignette \u2014 Pvt. John Bosworth \u00b7 Rochester & Halifax, Mass. -> Woodstock & Bridgewater, Vt. -> Colrain, Mass. -> Rushford, Allegany Co., N.Y.",
     "imageUrl": "./docs/tree/portraits/john-bosworth.jpg",
     "summary": "Private John Bosworth, dressed in Revolutionary War militia attire with flintlock musket and felling axe, surveys a cleared frontier homestead and stone wall amid the northern hills.",
-    "abstractNotes": "Moved north from Plymouth County to Windsor County, Vermont, dying there at age twenty-seven.",
+    "abstractNotes": "Moved from Plymouth County to Windsor County, Vermont, then to Colrain, Mass. and Truxton, N.Y., where he applied for his Revolutionary War pension in 1818. Died at Rushford, Allegany County, on May 8, 1831, aged sixty-nine.",
     "relatedPersonIds": [
       "john-bosworth"
     ]

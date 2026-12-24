@@ -1200,8 +1200,8 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "repository": "Wikipedia / Historical Copperplate Engraving · Battle of Lexington, April 19, 1775",
     "citation": "Opening shots of the American War of Independence",
     "imageUrl": "./docs/tree/lexington-battle-1775.jpg",
-    "summary": "Commemorates the afternoon express riders reached Attleborough on April 19, 1775 and 6th-great-grandfather Drummer Abial Dunham Sr. marched twelve days with Capt. Caleb Richardson’s minutemen.",
-    "abstractNotes": "Verified in Massachusetts Soldiers and Sailors of the Revolutionary War, Vol. V, p. 36.",
+    "summary": "Commemorates the afternoon express riders reached Attleborough on April 19, 1775 and 6th-great-grandfather Drummer Abial Dunham Sr. marched with Capt. Moses Willmarth’s company.",
+    "abstractNotes": "Verified in Massachusetts Soldiers and Sailors of the Revolutionary War, Vol. V, p. 38.",
     "relatedPersonIds": [
       "abial-dunham-sr",
       "abial-dunham-jr",
@@ -1217,7 +1217,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "repository": "Wikimedia Commons · John Trumbull, The Capture of the Hessians at Trenton",
     "citation": "Yale University Art Gallery · Washington’s Winter New Jersey Campaign",
     "imageUrl": "./docs/tree/trenton-battle-1776.jpg",
-    "summary": "Illustrates the freezing New Jersey campaign in which Col. Christopher Lippitt’s Rhode Island Regiment (with 5th-great-grandfather Pvt. Levi Bliss in the ranks) held Assunpink Creek bridge at Second Trenton.",
+    "summary": "Illustrates the freezing New Jersey campaign in which Col. Christopher Lippitt’s Rhode Island Regiment (in which 5th-great-grandfather Levi Bliss is said to have served) held Assunpink Creek bridge at Second Trenton.",
     "abstractNotes": "Next morning Lippitt’s regiment marched into battle at Princeton (Jan. 3, 1777).",
     "relatedPersonIds": [
       "levi-bliss",
@@ -1233,7 +1233,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "repository": "Wikipedia / Yale University Art Gallery · John Trumbull, Death of General Mercer at Princeton",
     "citation": "Climactic Continental victory of the Ten Crucial Days",
     "imageUrl": "./docs/tree/princeton-battle-1777-trumbull.jpg",
-    "summary": "Depicts the frozen orchard battlefield at Princeton where Washington rallied the New England and Mid-Atlantic brigades — including Col. Lippitt’s Rhode Islanders and Pvt. Levi Bliss.",
+    "summary": "Depicts the frozen orchard battlefield at Princeton where Washington rallied the New England and Mid-Atlantic brigades — including Col. Lippitt’s Rhode Islanders, with whom Levi Bliss is said to have served.",
     "abstractNotes": "Saved the Continental cause before winter quarters at Morristown.",
     "relatedPersonIds": [
       "levi-bliss",
@@ -1325,7 +1325,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "citation": "National Archives of Ireland, 1841 Census of Killashandra, Corradarren House 38",
     "sheetHeader": "CENSUS OF IRELAND, 6 JUNE 1841 · CORRADARREN TOWNLAND, HOUSE 38",
     "imageUrl": "./docs/tree/plates/doc-cavan-1841-corradarren-james.svg",
-    "summary": "Proves beyond doubt that the Salisbury/Stratford Herkimer County Hicks brothers originated in Killashandra Parish: Corradarren House 38 records James Hix, wife Isabella, and daughter Jane nine years before their 1850 Manhattan U.S. Census enumeration.",
+    "summary": "Supports, but does not prove, that the Salisbury/Stratford Herkimer County Hicks brothers came from Killashandra Parish: Corradarren House 38 records James Hix, wife Isabella, and daughter Jane nine years before their 1850 Manhattan U.S. Census enumeration.",
     "abstractNotes": "Head of Family: James Hix [later Pvt. James B. Hicks, 16th N.Y. Heavy Artillery], age 25, Married 1836 | Wife: Isabella Hix, age 34, Married 1836, born County Cavan | Child: Jane Hix, age 3 years 6 months (b. late 1837, Co. Cavan) | Transatlantic Match: Matches verbatim the 1850 Manhattan & 1860 Stratford NY Census (James Hicks, wife Isabella, dau. Jane)! | Later Service: Enlisted in Herkimer Co.’s 16th N.Y. Heavy Artillery (1863–65); buried Stratford/Salisbury 1891",
     "relatedPersonIds": [
       "james-b-hicks",
@@ -4680,8 +4680,8 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "citation": "Marriage Register & Compiled Family Roll · Salisbury Corners (1893)",
     "sheetHeader": "PARISH & CIVIL MARRIAGE SOLEMNIZATION REGISTER",
     "imageUrl": "./docs/tree/plates/doc-vital-marriage-robert-h-hicks.svg",
-    "summary": "Marriage record uniting Robert H. Hicks (\"Robert Jr.\") and Ina A. Bliss (m. c. 1893, Salisbury, N.Y.) in Salisbury Corners.",
-    "abstractNotes": "Documents the marriage covenant of Robert H. Hicks (\"Robert Jr.\") (Ina A. Bliss (m. c. 1893, Salisbury, N.Y.)) in Salisbury Corners, uniting allied branches of the archive.",
+    "summary": "Marriage record uniting Robert H. Hicks (\"Robert Jr.\") and Ina A. Bliss (m. Nov. 22, 1888, Salisbury, N.Y.) in Salisbury Corners.",
+    "abstractNotes": "Documents the marriage covenant of Robert H. Hicks (\"Robert Jr.\") (Ina A. Bliss (m. Nov. 22, 1888, Salisbury, N.Y.)) in Salisbury Corners, uniting allied branches of the archive.",
     "relatedPersonIds": [
       "robert-h-hicks",
       "robert-hicks-sr",
@@ -10553,7 +10553,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "sheetHeader": "ENGLAND / HOLLAND / ULSTER PARISH BAPTISMAL REGISTER",
     "imageUrl": "./docs/tree/plates/doc-vital-birth-abial-dunham-sr.svg",
     "summary": "Primary birth and parentage abstract for Drummer Abial Dunham Sr. in Plymouth & Attleborough, Mass., linking Recorded in Parish Frontier and Recorded in Family Register.",
-    "abstractNotes": "Establishes the birth and parentage of Drummer Abial Dunham Sr. (1740–1820) in Plymouth & Attleborough, Mass.. Marched as Drummer in Capt. Caleb Richardson’s Attleborough company, Col. Timothy Walker’s Regiment, on the Lexington Alarm of April 19, 1775 — the opening day of the American Revolutionary ",
+    "abstractNotes": "Establishes the birth and parentage of Drummer Abial Dunham Sr. (1740–1820) in Plymouth & Attleborough, Mass.. Marched as Drummer in Capt. Moses Willmarth’s company, Col. John Dagget’s Regiment, on the Lexington Alarm of April 19, 1775 — the opening day of the American Revolutionary ",
     "relatedPersonIds": [
       "abial-dunham-sr"
     ]
@@ -10633,7 +10633,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "sheetHeader": "MILITARY MUSTER, COMMISSION & WAR SERVICE ROLL",
     "imageUrl": "./docs/tree/plates/doc-service-deed-abial-dunham-sr.svg",
     "summary": "Documented military service and muster dossier for Drummer Abial Dunham Sr. in Plymouth & Attleborough, Mass..",
-    "abstractNotes": "Primary service, occupational, or land-tenure record for Drummer Abial Dunham Sr.: Marched as Drummer in Capt. Caleb Richardson’s Attleborough company, Col. Timothy Walker’s Regiment, on the Lexington Alarm of April 19, 1775 — the opening day of the American Revolutionary War — and marched again on the",
+    "abstractNotes": "Primary service, occupational, or land-tenure record for Drummer Abial Dunham Sr.: Marched as Drummer in Capt. Moses Willmarth’s company, Col. John Dagget’s Regiment, on the Lexington Alarm of April 19, 1775 — the opening day of the American Revolutionary War — and marched again on the",
     "relatedPersonIds": [
       "abial-dunham-sr"
     ]
@@ -11777,7 +11777,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "sheetHeader": "EARLY TOWN & FAMILY BIRTH RECORD",
     "imageUrl": "./docs/tree/plates/doc-vital-birth-jesse-bosworth.svg",
     "summary": "Primary birth and parentage abstract for Jesse Bosworth in Bridgewater, Windsor Co., Vt., linking John Bosworth and Betsey (Totman) Bosworth.",
-    "abstractNotes": "Establishes the birth and parentage of Jesse Bosworth (c. 1788–aft. 1850) in Bridgewater, Windsor Co., Vt.. Orphaned as a toddler in Vermont when his father died in 1790; settled in Truxton, Cortland County, New York, where his daughter Susan Sarepta Bosworth married John H. Buell.",
+    "abstractNotes": "Establishes the birth and parentage of Jesse Bosworth (c. 1788–aft. 1850) in Bridgewater, Windsor Co., Vt.. Born in Vermont, third child of Revolutionary War soldier John Bosworth and Silence Maxham; moved with them to Colrain, Mass. in the 1790s and settled in Truxton, Cortland County, New York, where his daughter Susan Sarepta Bosworth married John H. Buell.",
     "relatedPersonIds": [
       "jesse-bosworth",
       "john-bosworth",
@@ -11861,7 +11861,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "sheetHeader": "CIVIC APPOINTMENT, OCCUPATIONAL & LAND DEED LEDGER",
     "imageUrl": "./docs/tree/plates/doc-service-deed-jesse-bosworth.svg",
     "summary": "Documented land, trade, and civic dossier for Jesse Bosworth in Truxton, Cortland Co., N.Y..",
-    "abstractNotes": "Primary service, occupational, or land-tenure record for Jesse Bosworth: Orphaned as a toddler in Vermont when his father died in 1790; settled in Truxton, Cortland County, New York, where his daughter Susan Sarepta Bosworth married John H. Buell.",
+    "abstractNotes": "Primary service, occupational, or land-tenure record for Jesse Bosworth: Born in Vermont, third child of Revolutionary War soldier John Bosworth and Silence Maxham; moved with them to Colrain, Mass. in the 1790s and settled in Truxton, Cortland County, New York, where his daughter Susan Sarepta Bosworth married John H. Buell.",
     "relatedPersonIds": [
       "jesse-bosworth"
     ]
@@ -11993,7 +11993,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "sheetHeader": "ENGLAND / HOLLAND / ULSTER PARISH BAPTISMAL REGISTER",
     "imageUrl": "./docs/tree/plates/doc-vital-birth-john-bosworth.svg",
     "summary": "Primary birth and parentage abstract for John Bosworth in Halifax, Plymouth Co., Mass., linking Nehemiah Bosworth Jr. and Recorded in Family Register.",
-    "abstractNotes": "Establishes the birth and parentage of John Bosworth (1762–1790) in Halifax, Plymouth Co., Mass.. Moved north from Plymouth County to Windsor County, Vermont, dying there at age twenty-seven.",
+    "abstractNotes": "Establishes the birth and parentage of John Bosworth (1762–1790) in Halifax, Plymouth Co., Mass.. Moved from Plymouth County to Windsor County, Vermont, then to Colrain, Mass. and Truxton, N.Y., where he applied for his Revolutionary War pension in 1818. Died at Rushford, Allegany County, on May 8, 1831, aged sixty-nine.",
     "relatedPersonIds": [
       "john-bosworth",
       "nehemiah-bosworth-jr"
@@ -12043,7 +12043,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "sheetHeader": "COLONIAL FREEMAN, LAND GRANT & TOWN PROPRIETOR ROLL",
     "imageUrl": "./docs/tree/plates/doc-service-deed-john-bosworth.svg",
     "summary": "Documented land, trade, and civic dossier for John Bosworth in Bridgewater, Vt..",
-    "abstractNotes": "Primary service, occupational, or land-tenure record for John Bosworth: Moved north from Plymouth County to Windsor County, Vermont, dying there at age twenty-seven.",
+    "abstractNotes": "Primary service, occupational, or land-tenure record for John Bosworth: Moved from Plymouth County to Windsor County, Vermont, then to Colrain, Mass. and Truxton, N.Y., where he applied for his Revolutionary War pension in 1818. Died at Rushford, Allegany County, on May 8, 1831, aged sixty-nine.",
     "relatedPersonIds": [
       "john-bosworth"
     ]
@@ -16491,7 +16491,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "citation": "Dec. 18, 1931 Covington Republican Obituary of Ulysses Grant Kimbrell (\"son of John and Tempa Kimbrell\"); Kentucky Adjutant General Union Rolls (14th Ky. Inf. & 4th Ky. Mtd. Inf.) & NARA Civil War Pension Index.",
     "sheetHeader": "MILITARY MUSTER, SERVICE & PENSION ARCHIVE",
     "imageUrl": "./docs/tree/plates/doc-rec-john-b-kimbrell.svg",
-    "summary": "[Provisional] Pro-Union Kentucky mountaineer born in Clark County c. 1827 who fought in Company D, 14th Kentucky Volunteer Infantry and Company C, 4th Kentucky Mounted Infantry, endured Confederate captivity inside Andersonville Prison, and came home to Estill County to name his July 1865 son Ulysses Grant Kimbrell.",
+    "summary": "[Provisional] Private in Company D, 14th Kentucky Cavalry, 1862–1863, and probably the father of Ulysses Grant Kimbrell (b. July 1865).",
     "abstractNotes": "Primary Source: Dec. 18, 1931 Covington Republican Obituary of Ulysses Grant Kimbrell (\"son of John and Tempa Kimbrell\"); Kentucky Adjutant General Union Rolls (14th Ky. Inf. & 4th Ky. Mtd. Inf.) & NARA Civil War Pension Index.",
     "relatedPersonIds": [
       "john-b-kimbrell",
@@ -18360,8 +18360,8 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "repository": "Wikimedia Commons / Library of Congress",
     "citation": "Wikimedia Commons, File:Andersonville Prison, Ga., August 17, 1864. South view of stockade LCCN2013645522.jpg by Civil War Glass Negatives (between 1864 and 1880 date QS:P,+1850-00) [Public domain]",
     "imageUrl": "./docs/tree/wm-andersonville-camp-sumter-1864.jpg",
-    "summary": "Rare wartime photograph captured by A. J. Riddle on August 16, 1864 showing thousands of captive Union soldiers crowded beneath makeshift canvas 'shebangs' along Stockade Creek inside Camp Sumter at Andersonville — where 3rd-great-grandfather Pvt. John B. Kimbrell (14th & 4th Kentucky Union Infantry) endured Confederate imprisonment.",
-    "abstractNotes": "Surviving Andersonville, Pvt. John B. Kimbrell returned home to Estill County, Kentucky, where his son born July 12, 1865 was proudly named Ulysses Grant Kimbrell.",
+    "summary": "Rare wartime photograph captured by A. J. Riddle on August 16, 1864 showing thousands of captive Union soldiers crowded beneath makeshift canvas 'shebangs' along Stockade Creek inside Camp Sumter at Andersonville — where Pvt. Joseph N. Stutler of West Virginia died in 1864.",
+    "abstractNotes": "An earlier version of this tree said John B. Kimbrell was held here. No record of that has been found.",
     "relatedPersonIds": [
       "john-b-kimbrell",
       "tempa-kimbrell",
@@ -18378,7 +18378,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "citation": "Wikimedia Commons, File:Andersonville Prison.jpg by John L. Ransom (Registered with copyright office: Septem) [Public domain]",
     "imageUrl": "./docs/tree/wm-andersonville-national-historic-site.jpg",
     "summary": "Reconstructed twenty-foot pine-log stockade wall, sentry 'pigeon roosts,' and inner wooden deadline at Andersonville National Historic Site in southwest Georgia — memorializing all American prisoners of war and the 45,000 Union soldiers confined at Camp Sumter.",
-    "abstractNotes": "Nearly 13,000 Union prisoners perished at Andersonville; Kentucky Union mountaineer Pvt. John B. Kimbrell survived to live until 1894 in Clay City, Kentucky.",
+    "abstractNotes": "Nearly 13,000 Union prisoners died at Andersonville. An earlier version of this tree said John B. Kimbrell was held here. No record of that has been found.",
     "relatedPersonIds": [
       "john-b-kimbrell",
       "grant-kimbrell"
@@ -18619,7 +18619,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "repository": "Wikimedia Commons / Library of Congress",
     "citation": "Wikimedia Commons, File:Battle of Lexington LCCN2004669978.jpg by Popular Graphic Arts [Public domain]",
     "imageUrl": "./docs/tree/wm-battle-of-lexington-1775-engraving.jpg",
-    "summary": "Iconic Revolutionary War engraving of British Regulars firing upon the Massachusetts militia at dawn on April 19, 1775 — the Lexington Alarm on which 6th-great-grandfather Drummer Abial Dunham Sr. (1740–1820) beat the muster drum for Capt. Caleb Richardson’s Attleborough company in Col. Timothy Walker’s Regiment.",
+    "summary": "Iconic Revolutionary War engraving of British Regulars firing upon the Massachusetts militia at dawn on April 19, 1775 — the Lexington Alarm on which 6th-great-grandfather Drummer Abial Dunham Sr. (1740–1820) was drummer in Capt. Moses Willmarth’s company, Col. John Dagget’s Regiment.",
     "abstractNotes": "Recorded in Massachusetts Soldiers and Sailors of the Revolutionary War, Vol. V.",
     "relatedPersonIds": [
       "abial-dunham-sr",
@@ -19574,7 +19574,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "repository": "Wikimedia Commons / Library of Congress",
     "citation": "Wikimedia Commons, File:Middle Creek Battlefield.jpg by Nyttend (Taken on 21 April 2014) [Public domain]",
     "imageUrl": "./docs/tree/wm-eastern-kentucky-civil-war-mountains.jpg",
-    "summary": "Wartime illustration of Union mountain campaigning in Eastern Kentucky (January 1862 Big Sandy / Middle Creek expedition), where Col. Laban T. Moore’s newly mustered 14th Kentucky Volunteer Infantry — regiment of 3rd-great-grandfather Pvt. John B. Kimbrell — secured eastern Kentucky for the Union alongside Col. James A. Garfield.",
+    "summary": "Wartime illustration of Union mountain campaigning in Eastern Kentucky (January 1862 Big Sandy / Middle Creek expedition), where Col. Laban T. Moore’s newly mustered 14th Kentucky Volunteer Infantry secured eastern Kentucky for the Union alongside Col. James A. Garfield.",
     "abstractNotes": "Mustered at Louisa, Kentucky, the 14th Kentucky fought across eastern Kentucky, Cumberland Gap, and Georgia.",
     "relatedPersonIds": [
       "john-b-kimbrell",
@@ -20474,7 +20474,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "citation": priv(1042),
     "imageUrl": "./docs/tree/ia-kentucky-union-14th-infantry-kimbrell.jpg",
     "summary": "Historical narrative and Kentucky Adjutant General regimental digest of the pro-Union 14th Kentucky Volunteer Infantry, recruited from eastern and mountain Kentucky loyalists who fought at Middle Creek, Cumberland Gap, and the Atlanta Campaign.",
-    "abstractNotes": "Documents the first Union regiment associated with pro-Union Clark/Estill County mountaineer Pvt. John B. Kimbrell (c. 1827–1894, Co. D, 14th Ky. Inf.), father of Montgomery County, Indiana patriarch Ulysses Grant Kimbrell.",
+    "abstractNotes": "Background only. This is the 14th Kentucky Infantry. The 1890 veterans census puts John B. Kimbrell in a different regiment, the 14th Kentucky Cavalry.",
     "relatedPersonIds": [
       "john-b-kimbrell",
       "tempa-kimbrell",
@@ -20496,7 +20496,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "citation": "Thomas Speed et al., The Union Regiments of Kentucky, Compiled from the Report of the Adjutant General of Kentucky, Vol. 1 (Louisville, 1897), 'The Fourth Kentucky Infantry [Mounted],' leaf n622 (IA unionregimentso00unio).",
     "imageUrl": "./docs/tree/ia-kentucky-union-4th-mounted-infantry.jpg",
     "summary": "Regimental history compiled from the Kentucky Adjutant General’s Rolls for the 4th Kentucky Volunteer Infantry (mounted in 1864 under Col. John T. Croxton), chronicling its central Kentucky organization near Camp Dick Robinson and its encirclement during Stoneman’s July 30–31, 1864 Macon/Hillsboro Raid in Georgia — which sent hundreds of its troopers into Confederate captivity at Andersonville Prison.",
-    "abstractNotes": "Explains how Company C trooper Pvt. John B. Kimbrell (c. 1827–1894) was captured in Georgia, survived Andersonville Prison, and returned home to Estill County to name his July 1865 newborn son Ulysses Grant Kimbrell!",
+    "abstractNotes": "Background only. An earlier version of this tree put John B. Kimbrell in this regiment, but the 1890 veterans census lists him only in the 14th Kentucky Cavalry, 1862–1863.",
     "relatedPersonIds": [
       "john-b-kimbrell",
       "tempa-kimbrell",
@@ -20806,7 +20806,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "citation": "George A. Hardin, ed., History of Herkimer County, New York (Syracuse: D. Mason & Co., 1893), Chapter XIV: The Town of Salisbury, leaf n400 (IA historyofherkime00hard).",
     "imageUrl": "./docs/tree/ia-ny-herkimer-1893-salisbury-chapter.jpg",
     "summary": "Authoritative 1893 town history of Salisbury and Salisbury Center on Spruce Creek at the foot of the Adirondacks — chronicling the Royal Grant settlement where Revolutionary soldier Levi Bliss, Jacob Bliss, Lt. Samuel L. Bliss, and 1849 County Cavan emigrants Robert Hicks Sr., William Hicks, and Pvt. James B. Hicks made their homes.",
-    "abstractNotes": "Salisbury is the historic crucible where the County Cavan Ulster-Irish Hicks line merged with the 1638 Rehoboth Puritan Bliss line through the 1891 marriage of Robert H. Hicks and Ina A. Bliss.",
+    "abstractNotes": "Salisbury is the historic crucible where the County Cavan Ulster-Irish Hicks line merged with the 1638 Rehoboth Puritan Bliss line through the 1888 marriage of Robert H. Hicks and Ina A. Bliss.",
     "relatedPersonIds": [
       "robert-hicks-sr",
       "mary-cassidy",
@@ -20830,7 +20830,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "citation": "George A. Hardin, ed., History of Herkimer County, New York (Syracuse: D. Mason & Co., 1893), Town of Salisbury — Salisbury Center Merchants ('Frank Loucks and Robert Hicks'), leaf n407 (IA historyofherkime00hard).",
     "imageUrl": "./docs/tree/ia-ny-herkimer-1893-robert-hicks-store-p445.jpg",
     "summary": "Contemporary 1893 eyewitness record of Salisbury Center naming 2nd-great-grandfather Robert H. Hicks verbatim on the printed page: 'Stores are kept at the present time by Frank Loucks and Robert Hicks.'",
-    "abstractNotes": "Published two years after Robert H. Hicks (1858–1954, Fairfield Academy ’82 & Salisbury Center Postmaster) married Fairfield schoolteacher Ina A. Bliss and two years before their son Seward Bliss Hicks was born at Salisbury Center on Nov. 18, 1895!",
+    "abstractNotes": "Published five years after Robert H. Hicks (1858–1954, Fairfield Academy ’82 & Salisbury Center Postmaster) married Fairfield schoolteacher Ina A. Bliss and two years before their son Seward Bliss Hicks was born at Salisbury Center on Nov. 18, 1895!",
     "relatedPersonIds": [
       "robert-h-hicks",
       "ina-bliss",
@@ -20985,7 +20985,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "repository": "Internet Archive Digitized Collections",
     "citation": "Oren F. Morton, A History of Preston County, West Virginia, Part I (Kingwood, W.Va.: The Journal Publishing Company, 1914), Pioneer Families — Holt, leaf n732 (IA historyofpreston01mort).",
     "imageUrl": "./docs/tree/ia-wv-preston-1914-holt-family-p373.jpg",
-    "summary": "Genealogical and pioneer history page in Oren F. Morton’s 1914 History of Preston County chronicling the early Holt settlers of western Preston County (Lyon District / Newburg & Kingwood).",
+    "summary": "Page 362 of Oren F. Morton’s 1914 History of Preston County, on the early Holt settlers of western Preston County (Lyon District / Newburg & Kingwood). It does not mention Capt. Samuel Holt’s birth or service.",
     "abstractNotes": priv(1046),
     "relatedPersonIds": [
       "capt-samuel-holt",
@@ -23659,7 +23659,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "repository": "U.S. National Archives (RG 93 Revolutionary War Rolls) & Rhode Island State Archives, Providence",
     "citation": "NARA M246 Revolutionary War Rolls, Col. Christopher Lippitt’s R.I. Regt., Capt. Jonathan Peck’s Co. (1776–77); Cowell, Spirit of ’76 in Rhode Island; Bliss Genealogy (1881), p. 109",
     "sheetHeader": "CONTINENTAL ARMY MUSTER & PAY ROLL · COL. LIPPITT’S RHODE ISLAND REGIMENT · 1776–1777",
-    "summary": "Documents 29-year-old Pvt. Levi Bliss’s Continental service during Washington’s retreat across New York and New Jersey and the decisive winter victories at Assunpink Creek (Second Trenton) and Princeton.",
+    "summary": "Where a muster roll for 29-year-old Levi Bliss would be, if he served as the family genealogy says he did, during Washington’s retreat across New York and New Jersey and the decisive winter victories at Assunpink Creek (Second Trenton) and Princeton.",
     "abstractNotes": "Soldier: Levi Bliss (1747–1819) of Rehoboth, Mass.; Company: Capt. Jonathan Peck; Regiment: Col. Christopher Lippitt’s Rhode Island Battalion on the Continental Establishment. Ordered Sept. 1776 to join Washington at Harlem Heights; fought at White Plains (Oct. 28, 1776), volunteered to extend enlistment across the Delaware through Assunpink Creek (Jan. 2, 1777) and Princeton (Jan. 3, 1777) before discharge at Morristown.",
     "relatedPersonIds": [
       "levi-bliss",
@@ -24716,15 +24716,15 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
   },
   {
     "id": "doc-vault-s3-dunham-revwar-1775-1780-rolls",
-    "title": "Mass. Revolutionary War Rolls (Vol. V, p. 36) — Drummer Abial Dunham Sr. on the Lexington & Rhode Island Alarms",
+    "title": "Mass. Revolutionary War Rolls (Vol. V, p. 38) — Drummer Abial Dunham Sr. on the Lexington & Rhode Island Alarms",
     "year": "1775–1780",
     "era": "colonial",
     "mediaKind": "scan",
     "repository": "Commonwealth of Massachusetts Archives · Massachusetts Soldiers and Sailors of the Revolutionary War",
-    "citation": "Massachusetts Soldiers and Sailors of the Revolutionary War (Boston, 1899), Vol. V, p. 36",
+    "citation": "Massachusetts Soldiers and Sailors of the Revolutionary War (Boston, 1899), Vol. V, p. 38",
     "sheetHeader": "ATTLEBOROUGH MINUTEMAN & MILITIA MUSTER ROLLS · APRIL 19, 1775 – AUGUST 1780",
-    "summary": "Complete military service abstract of 6th-great-grandfather Abial Dunham Sr., who beat the assembly drum for Attleborough's minutemen on April 19, 1775 and served in two subsequent Rhode Island campaigns.",
-    "abstractNotes": "Verbatim abstract: (1) Drummer, Capt. Caleb Richardson's Attleborough Co., Col. Timothy Walker's Regt., marched on the alarm of April 19, 1775, service 12 days; (2) service under Col. Danforth Keyes in Rhode Island (1777); (3) marched on the Rhode Island Alarm of Aug. 1780 under Col. Abiel Mitchell.",
+    "summary": "Complete military service abstract of 6th-great-grandfather Abial Dunham Sr., who beat the assembly drum for Attleborough's minutemen on April 19, 1775 and is listed in Rhode Island service from 1778 to 1780.",
+    "abstractNotes": "From p. 38: (1) Drummer, Capt. Moses Willmarth's (9th) co., Col. John Dagget's regt., alarm of April 19, 1775, 9 days; (2) Private, Capt. Samuel Robinson's co., Col. Wade's regt., June 1778, 22 days at Rhode Island; (3) Sergeant, Capt. Willmarth's co., Aug. 17 to Sept. 9, 1778; (4) Private, Capt. Joseph Franklin's co., Col. Nathan Tyler's regt., Aug. 26 to Dec. 31, 1779; (5) Capt. Willmarth's co., July 31 to Aug. 7, 1780; (6) Drummer, Capt. Caleb Richardson's co., Col. Abiel Mitchel's regt., July 28 to Oct. 31, 1780.",
     "relatedPersonIds": [
       "abial-dunham-sr",
       "abial-dunham-jr",
@@ -27277,15 +27277,15 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
   },
   {
     "id": "doc-vault-kimbrell-40",
-    "title": "Kentucky Union Enlistment Roll (Aug. 18, 1862, Mount Sterling): Pvt. & Wagoner John B. Kimbrell, Co. D, 14th Ky. & Co. C, 4th Ky. Mtd. Inf.",
+    "title": "Kentucky Union Enlistment Roll (Aug. 18, 1862, Mount Sterling): Pvt. John B. Kimbrell, Co. D, 14th Ky. Cavalry",
     "year": "Aug. 18, 1862 – 1865",
     "era": "herkimer",
     "mediaKind": "scan",
     "repository": "National Park Service Soldiers & Sailors Database & Kentucky Adjutant General Union Report (Frankfort, 1866)",
-    "citation": "Report of the Adjutant General of the State of Kentucky (Union), Co. D, 14th Ky. Cav./Inf. & Co. C, 4th Ky. Mtd. Inf. (Enl. Aug. 18, 1862, Mt. Sterling)",
+    "citation": "Report of the Adjutant General of the State of Kentucky (Union), Co. D, 14th Ky. Cavalry (Enl. Aug. 1862, Mt. Sterling)",
     "sheetHeader": "KENTUCKY UNION VOLUNTEERS MUSTER ROLL · MOUNT STERLING, AUG. 18, 1862",
     "summary": "Union Civil War muster record showing thirty-four-year-old Clark County miller John B. Kimbrell volunteering for the United States at Mount Sterling, Kentucky, on August 18, 1862, during Confederate General Braxton Bragg's Kentucky invasion.",
-    "abstractNotes": "Soldier: John B. [John Brown] Kimbrell, age 34, b. Clark Co., Ky., occupation: Miller · Enlisted: Aug. 18, 1862, Mount Sterling, Ky. · Units & Ranks: Private, Wagoner & Corporal in Co. D, 14th Ky. Union Cav./Inf., and service in Co. C, 4th Ky. Mounted Infantry.",
+    "abstractNotes": "Soldier: John B. [John Brown] Kimbrell, age 34, b. Clark Co., Ky., occupation: Miller · Enlisted: Aug. 18, 1862, Mount Sterling, Ky. · Units & Ranks: Private in Co. D, 14th Ky. Cavalry.",
     "relatedPersonIds": [
       "john-b-kimbrell",
       "grant-kimbrell"
@@ -27294,15 +27294,15 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
   },
   {
     "id": "doc-vault-kimbrell-41",
-    "title": "Camp Sumter (Andersonville Prison, Ga.) POW Survival Record & NARA Union Pension Index: John B. Kimbrell (d. July 14, 1894)",
-    "year": "1864–1894",
+    "title": "1890 Veterans Census, Powell County, Kentucky: Pvt. John B. Kimbrell, Co. D, 14th Kentucky Cavalry",
+    "year": "1890",
     "era": "herkimer",
     "mediaKind": "scan",
-    "repository": "National Archives (NARA T288 Union Pension Index) & Andersonville National Historic Site Prisoner Database",
-    "citation": "Andersonville POW Roll & NARA General Index to Pension Files (1861–1934), John B. Kimbrell (d. July 14, 1894, Clay City, Powell Co., Ky.)",
-    "sheetHeader": "ANDERSONVILLE PRISON POW SURVIVOR & UNION PENSION INDEX ABSTRACT",
-    "summary": "Documents John B. Kimbrell's wartime capture and survival inside Camp Sumter (Andersonville Prison), Georgia, and tracks his postwar Union veteran status down to his death on July 14, 1894, at Clay City in Powell County, Kentucky.",
-    "abstractNotes": "Confined as Union Prisoner of War at Camp Sumter (Andersonville, Macon Co., Ga.), where nearly 13,000 of 45,000 Union captives died; survived to return to Estill/Powell Co., Ky., dying July 14, 1894 at Clay City, Powell Co., Ky.",
+    "repository": "National Archives M123, transcribed by Eric Dillow for KYKinfolk Powell County",
+    "citation": "1890 Special Schedule of Surviving Soldiers and Widows, Powell Co., Ky., house 172 (kykinfolk.org/powell/1890census.html)",
+    "sheetHeader": "1890 VETERANS CENSUS · POWELL COUNTY, KENTUCKY",
+    "summary": "Lists John B. Kimbrell of Waltersville as a private in Co. D, 14th Kentucky Cavalry, enlisted Aug. 15, 1862 and discharged Sept. 16, 1863, with chronic diarrhea as his disability.",
+    "abstractNotes": "This replaces a card that said he survived Andersonville Prison. The 1890 list says nothing about prison, and Andersonville opened in February 1864, after he was discharged. His pension file, if found, should name his wife and children.",
     "relatedPersonIds": [
       "john-b-kimbrell",
       "tempa-kimbrell",

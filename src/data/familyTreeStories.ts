@@ -1,4 +1,4 @@
-import { priv } from './treePrivate'
+import { priv, privFix } from './treePrivate'
 import { BRANCH_META } from './familyTreeDocs'
 import { PEOPLE, PEOPLE_MAP, type PersonNode } from './familyTreePeople'
 
@@ -218,7 +218,7 @@ export const CURATED_RESIDENCES: Record<string, CensusAddressEntry[]> = {
       "year": "April 7, 1920",
       "recordType": "Birth & 1930 / 1940 U.S. Federal Censuses",
       "addressOrPlace": "Syracuse, Onondaga County, New York",
-      "householdOrNote": "Raised in Syracuse by Seward Bliss Hicks and Abbie Wood (Teeple) Hicks until both parents died in 1940 during his junior year of college.",
+      "householdOrNote": "Raised in Syracuse by Seward Bliss Hicks and Abbie Wood (Teeple) Hicks, who were both still living at 221 McLennan Avenue in 1950.",
       "sourceCitation": "1930 & 1940 U.S. Census, Syracuse, Onondaga Co., N.Y."
     },
     {
@@ -391,11 +391,11 @@ export const CURATED_RESIDENCES: Record<string, CensusAddressEntry[]> = {
       "sourceCitation": "1920 & 1930 U.S. Censuses (NARA T625, T626) & 1925 N.Y. State Census, Syracuse"
     },
     {
-      "year": "1940",
-      "recordType": "1940 U.S. Federal Census & Syracuse Death / Burial Record",
-      "addressOrPlace": "Syracuse, Onondaga County, New York (Oakwood Cemetery)",
-      "householdOrNote": "Passed away in Syracuse in 1940 at age 44 while son Charles R. Hicks was completing his undergraduate degree at Syracuse University.",
-      "sourceCitation": "1940 U.S. Census, Syracuse; New York State Death Index (1940); 1956 Buell Genealogy, p. 145"
+      "year": "April 4, 1950",
+      "recordType": "1950 U.S. Federal Census",
+      "addressOrPlace": "221 McLennan Avenue, Syracuse, Onondaga County, New York",
+      "householdOrNote": "Listed with wife Abbie, working 40 hours a week as a factory maintenance carpenter. His death date still needs a record.",
+      "sourceCitation": "1950 U.S. Census, Syracuse, ED 71-343, Sheet 28, Line 18"
     }
   ],
   "robert-h-hicks": [
@@ -444,11 +444,11 @@ export const CURATED_RESIDENCES: Record<string, CensusAddressEntry[]> = {
       "sourceCitation": "1875 N.Y. State & 1880 U.S. Census, Salisbury; Bliss Genealogy (1881), p. 367"
     },
     {
-      "year": "Late 1880s – c. 1893",
+      "year": "1880s – Nov. 22, 1888",
       "recordType": "Fairfield District No. 3 Teaching Appointment & Marriage",
       "addressOrPlace": "Fairfield Village & Salisbury Center, Herkimer County, New York",
-      "householdOrNote": "Taught district school in Fairfield Village District No. 3 before marrying fellow Fairfield Academy teacher-turned-merchant and U.S. Postmaster Robert H. Hicks around 1893.",
-      "sourceCitation": "Hardin, History of Herkimer County (1893), Part II, p. 243"
+      "householdOrNote": "Taught district school in Fairfield Village District No. 3 before marrying fellow Fairfield Academy teacher-turned-merchant and U.S. Postmaster Robert H. Hicks on November 22, 1888.",
+      "sourceCitation": "N.Y. State Marriage Index, Cert. #19214; Hardin, History of Herkimer County (1893), Part II, p. 243"
     },
     {
       "year": "1900 & June 1905",
@@ -2278,9 +2278,9 @@ export const CURATED_RESIDENCES: Record<string, CensusAddressEntry[]> = {
     },
     {
       "year": "1940",
-      "recordType": "1940 U.S. Federal Census & Widowhood",
+      "recordType": "1940 U.S. Federal Census",
       "addressOrPlace": "Syracuse (221 McLennan Avenue Family Circle), Onondaga County, New York",
-      "householdOrNote": "Widowed in 1940 at age 52 when husband Seward Bliss Hicks died, while son Charles R. Hicks completed his Syracuse University degree from grandmother Jennie Wood Teeple’s 221 McLennan Ave. residence.",
+      "householdOrNote": "Living at 221 McLennan Avenue with husband Seward, mother Jennie Wood Teeple and son Charles, who was studying at Syracuse University.",
       "sourceCitation": "1940 U.S. Census, Syracuse; 1942 Syracuse Onondagan, p. 277"
     },
     {
@@ -2671,7 +2671,7 @@ export const CURATED_RESIDENCES: Record<string, CensusAddressEntry[]> = {
       "year": "1940–Spring 1942",
       "recordType": "1940 U.S. Census & Grandson’s Syracuse University Residence",
       "addressOrPlace": "221 McLennan Avenue, Syracuse, Onondaga County, New York",
-      "householdOrNote": "Following son-in-law Seward Bliss Hicks’s 1940 death, 221 McLennan Avenue served as home address for grandson Charles R. Hicks through his May 1942 Syracuse graduation and June 13, 1942 marriage.",
+      "householdOrNote": "The family home at 221 McLennan Avenue served as home address for grandson Charles R. Hicks through his May 1942 Syracuse graduation and June 13, 1942 marriage.",
       "sourceCitation": "1940 U.S. Census, Syracuse; 1942 Syracuse University Onondagan, Leaf 277"
     },
     {
@@ -3076,7 +3076,7 @@ export const CURATED_RESIDENCES: Record<string, CensusAddressEntry[]> = {
       "year": "Feb. 1892 & 1893",
       "recordType": "1892 N.Y. State Census, Death & Fairview Cemetery Monument",
       "addressOrPlace": "Left Section, Fairview Cemetery, Salisbury, Herkimer County, New York",
-      "householdOrNote": "Recorded on the Feb. 1892 Salisbury State Census and died in 1893 at age 72 — the exact year daughter Ina married Postmaster Robert H. Hicks; buried in Fairview Cemetery.",
+      "householdOrNote": "Recorded on the Feb. 1892 Salisbury State Census and died in 1893 at age 72; buried in Fairview Cemetery.",
       "sourceCitation": "1892 N.Y. State Census; Fairview Cemetery Monument, Salisbury (FG #87456092)"
     }
   ],
@@ -3187,7 +3187,7 @@ export const CURATED_RESIDENCES: Record<string, CensusAddressEntry[]> = {
       "year": "1820, 1830 & 1840",
       "recordType": "Three Decades on the Stratford Pioneer Homestead",
       "addressOrPlace": "Town of Stratford, Montgomery / Fulton County, New York",
-      "householdOrNote": "Cleared and worked his original 100-acre Stratford farm for forty straight years (1803–1843), raising ten children including Lt. Samuel L. Bliss (b. 1821) and Mary Ann (Bliss) Hopson.",
+      "householdOrNote": "Cleared and worked his original 100-acre Stratford farm for forty straight years (1803–1843), raising a family of six children including Lt. Samuel L. Bliss (b. 1821) and Mary Ann (Bliss) Hopson.",
       "sourceCitation": "1820, 1830 & 1840 U.S. Federal Censuses, Stratford, N.Y."
     },
     {
@@ -3231,7 +3231,7 @@ export const CURATED_RESIDENCES: Record<string, CensusAddressEntry[]> = {
       "year": "Sept. 1, 1811 & 1820–1830",
       "recordType": "Pioneer Marriage & 1820 / 1830 U.S. Censuses",
       "addressOrPlace": "Town of Stratford, Montgomery County, New York",
-      "householdOrNote": "Married Jacob Bliss on Sept. 1, 1811 and raised ten children on their 100-acre Stratford clearing through the War of 1812 and the cold summer of 1816.",
+      "householdOrNote": "Married Jacob Bliss on Sept. 1, 1811 and had six children on their 100-acre Stratford clearing through the War of 1812 and the cold summer of 1816.",
       "sourceCitation": "1881 Bliss Family Genealogy, p. 202; 1820 & 1830 U.S. Censuses, Stratford"
     },
     {
@@ -3312,8 +3312,8 @@ export const CURATED_RESIDENCES: Record<string, CensusAddressEntry[]> = {
       "year": "Sept. 1776 – Jan. 1777",
       "recordType": "Continental Army Muster — Col. Lippitt’s Rhode Island Regiment",
       "addressOrPlace": "Rhode Island -> Harlem Heights & White Plains, N.Y. -> Trenton & Princeton, N.J.",
-      "householdOrNote": "Served as Private in Capt. Jonathan Peck’s company, Col. Christopher Lippitt’s R.I. Regiment, marching to join Washington’s main Continental Army through White Plains, Second Trenton (Assunpink Creek, Jan. 2, 1777), and the Battle of Princeton (Jan. 3, 1777).",
-      "sourceCitation": "R.I. Revolutionary Rolls (Col. Lippitt’s Regt., 1776); Bliss Genealogy (1881), p. 109; DAR Patriot Index"
+      "householdOrNote": "Said to have served in Capt. Peck’s company, Col. Christopher Lippitt’s R.I. Regiment. The regiment marched to join Washington’s main Continental Army through White Plains, Second Trenton (Assunpink Creek, Jan. 2, 1777), and the Battle of Princeton (Jan. 3, 1777).",
+      "sourceCitation": "Bliss Genealogy (1881), p. 109 (“It is said”); no muster roll found yet"
     },
     {
       "year": "1783–1790",
@@ -4954,10 +4954,10 @@ export const CURATED_RESIDENCES: Record<string, CensusAddressEntry[]> = {
       "sourceCitation": "1800 & 1810 U.S. Censuses, Colrain; Clarke, Bosworth Genealogy, Part 6"
     },
     {
-      "year": "1816 – May 8, 1831",
-      "recordType": "Allegany County Pioneer & Burial",
-      "addressOrPlace": "Rushford, Allegany County, New York",
-      "householdOrNote": "Settled permanently in Rushford, Allegany Co., N.Y., where he died May 8, 1831 at age sixty-nine.",
+      "year": "1818 – May 8, 1831",
+      "recordType": "Pension Application at Truxton, Then Rushford",
+      "addressOrPlace": "Truxton, Cortland County -> Rushford, Allegany County, New York",
+      "householdOrNote": "Applied for his pension on April 18, 1818 as a resident of Truxton, then moved to Rushford, Allegany Co., N.Y., where he died May 8, 1831 at age sixty-nine.",
       "sourceCitation": "1820 & 1830 U.S. Censuses, Rushford, N.Y.; Clarke, Bosworth Genealogy, Part 6"
     }
   ],
@@ -5280,15 +5280,15 @@ export const CURATED_RESIDENCES: Record<string, CensusAddressEntry[]> = {
       "year": "April 19, 1775",
       "recordType": "Lexington Alarm Muster Roll — Company Drummer",
       "addressOrPlace": "Attleborough -> Roxbury / Boston Siege Lines, Mass.",
-      "householdOrNote": "Marched 12 days as Drummer in Capt. Caleb Richardson's Attleborough Company, Col. Timothy Walker's Regt., on the opening day of the Revolutionary War.",
-      "sourceCitation": "Massachusetts Soldiers and Sailors of the Revolutionary War, Vol. V, p. 36"
+      "householdOrNote": "Marched 9 days as Drummer in Capt. Moses Willmarth's (9th) Company, Col. John Dagget's Regt., on the opening day of the Revolutionary War.",
+      "sourceCitation": "Massachusetts Soldiers and Sailors of the Revolutionary War, Vol. V, p. 38"
     },
     {
-      "year": "1777 & Aug. 1780",
-      "recordType": "Rhode Island Alarm Campaigns",
+      "year": "1778–1780",
+      "recordType": "Rhode Island Service",
       "addressOrPlace": "Bristol County, Mass. & Narragansett Bay, Rhode Island",
-      "householdOrNote": "Turned out again on the Rhode Island Alarms under Col. Danforth Keyes (1777) and Col. Abiel Mitchell (Aug. 1780).",
-      "sourceCitation": "Massachusetts Soldiers and Sailors of the Revolutionary War, Vol. V, p. 36"
+      "householdOrNote": "The state rolls list an Abiel Dunham in Rhode Island in June 1778, Aug.–Sept. 1778 (as Sergeant), Aug.–Dec. 1779 and July–Aug. 1780, then as Drummer under Capt. Caleb Richardson, Col. Abiel Mitchel's regt., July 28 to Oct. 31, 1780.",
+      "sourceCitation": "Massachusetts Soldiers and Sailors of the Revolutionary War, Vol. V, p. 38"
     },
     {
       "year": "1790–May 7, 1820",
@@ -7098,22 +7098,22 @@ export const CURATED_RESIDENCES: Record<string, CensusAddressEntry[]> = {
       "year": "Aug. 18, 1862",
       "recordType": "Union Army Muster-In Roll",
       "addressOrPlace": "Mount Sterling, Montgomery County, Kentucky",
-      "householdOrNote": "Enlisted at age 34 for the United States during Bragg's invasion of Kentucky, mustering into Co. D, 14th Kentucky Union Cavalry / Infantry (serving as Private, Wagoner, and Corporal, and later Co. C, 4th Ky. Mounted Infantry).",
-      "sourceCitation": "NPS Soldiers & Sailors Roll (Co. D, 14th Ky. Cav./Inf.); Ky. Adjutant General Report"
-    },
-    {
-      "year": "1864–Spring 1865",
-      "recordType": "Confederate Prisoner of War Roll — Camp Sumter (Andersonville)",
-      "addressOrPlace": "Andersonville Prison (Camp Sumter), Macon County, Georgia",
-      "householdOrNote": "Captured during Deep South mounted operations and confined behind the stockade at Andersonville, Georgia, surviving starvation and exposure to be released at war's end.",
-      "sourceCitation": "Andersonville POW Survivor Rolls & NARA Union Civil War Pension Index"
+      "householdOrNote": "Enlisted at age 34 for the United States during Bragg's invasion of Kentucky, mustering into Co. D, 14th Kentucky Union Cavalry. The 1890 veterans census gives the date as Aug. 15.",
+      "sourceCitation": "1890 Veterans Schedule, Powell Co., Ky.; Ky. Adjutant General Report"
     },
     {
       "year": "July 12, 1865 & 1870–1880",
       "recordType": "Son Grant's Birth & Reconstruction Censuses",
       "addressOrPlace": "Estill County & Clay City Precinct, Powell County, Kentucky",
-      "householdOrNote": "Returned to Estill County where wife Tempa Kimbrell bore son Ulysses Grant Kimbrell on July 12, 1865; resided along the Estill–Powell County border through the 1870s and 1880s.",
+      "householdOrNote": "Ulysses Grant Kimbrell was born in Estill County on July 12, 1865 to John and Tempa Kimbrell; the family lived along the Estill–Powell County border through the 1870s and 1880s.",
       "sourceCitation": "Covington Republican Obituary of U. G. Kimbrell (Dec. 18, 1931); 1870–1880 Ky. Censuses"
+    },
+    {
+      "year": "1890",
+      "recordType": "1890 Veterans Census",
+      "addressOrPlace": "Waltersville, Powell County, Kentucky",
+      "householdOrNote": "Listed as Private, Co. D, 14th Kentucky Cavalry, enlisted Aug. 15, 1862, discharged Sept. 16, 1863, with chronic diarrhea as his disability. The list says nothing about being a prisoner.",
+      "sourceCitation": "1890 Veterans Schedule, Powell Co., Ky. (NARA M123), transcribed at kykinfolk.org/powell/1890census.html"
     },
     {
       "year": "July 14, 1894",
@@ -9095,10 +9095,10 @@ export const FEATURED_ARTICLES: Record<string, Omit<PersonNytArticle, 'residence
   "charles-hicks": {
     "rubric": "Family Profiles · Syracuse to Purdue · Generation 3",
     "headline": "From 221 McLennan Avenue to the Secret Fuze That Changed a War",
-    "deck": "Orphaned at twenty in 1940 Syracuse, Dr. Charles Robert Hicks tested top-secret radar shells for World War II Naval Ordnance before writing the textbook that taught a generation of engineers how to run an experiment.",
+    "deck": "Raised in Syracuse, Dr. Charles Robert Hicks tested top-secret radar shells for World War II Naval Ordnance before writing the textbook that taught a generation of engineers how to run an experiment.",
     "dateline": "WEST LAFAYETTE, Ind.",
     "paragraphs": [
-      "Open the 1942 Syracuse University Onondagan to leaf 276 and a twenty-two-year-old Charles Robert Hicks looks straight out through wire-rimmed spectacles from the second row — director of the Pi Mu Epsilon mathematics honorary, inductee of Sigma Pi Sigma physics, living at 221 McLennan Avenue. What the crisp yearbook typography does not mention is what it had taken just to reach graduation: two years earlier, in 1940, both his father Seward Bliss Hicks and his mother Abbie Wood Teeple had died in Syracuse, leaving twenty-year-old Charles sheltered on his widowed grandmother Jennie Wood Teeple’s street in the final winters of the Great Depression.",
+      "Open the 1942 Syracuse University Onondagan to leaf 276 and a twenty-two-year-old Charles Robert Hicks looks straight out through wire-rimmed spectacles from the second row — director of the Pi Mu Epsilon mathematics honorary, inductee of Sigma Pi Sigma physics, living at 221 McLennan Avenue. He shared that house with his father Seward Bliss Hicks, his mother Abbie Wood Teeple and his widowed grandmother Jennie Wood Teeple.",
       "Weeks after that senior portrait was printed, he married Ruth Frances Muller on June 13, 1942, and stepped immediately into one of the most closely guarded scientific bottlenecks of World War II. Working as a Quality Control Engineer in the Naval Ordnance Division of Eastman Kodak, he designed statistical testing protocols for the Mark 53 VT Proximity Fuze — a pint-sized vacuum-tube Doppler radar packed into the nose of a five-inch naval shell. You could not test-fire every shell without destroying it, yet a single defective batch could detonate prematurely in a gun crew’s faces or fail as a kamikaze dove toward a carrier deck. Mathematics had to guarantee what human eyes could not inspect.",
       priv(2031)
     ],
@@ -9177,8 +9177,8 @@ export const FEATURED_ARTICLES: Record<string, Omit<PersonNytArticle, 'residence
     "dateline": "KILLESHANDRA, County Cavan",
     "paragraphs": [
       "For decades, anyone climbing the direct male Hicks line hit silence behind Salisbury Rural Cemetery’s Section D, Lot 28, where a weathered stone marks Robert Hicks (1823–1882) beside his first wife Mary A. Hicks (1826–1861) and three infant daughters who all perished in 1856. County histories published eleven years after his death noted only that his son, Postmaster Robert H. Hicks, was born in nearby Norway, New York, in July 1858 and had kept a general store with his father at Salisbury Corners.",
-      "Cross-examining six New York state and federal census schedules alongside Ireland’s miraculously surviving June 6, 1841 Killashandra Census breaks that silence wide open. In House 23 of Drumbullion townland in Killashandra Parish, County Cavan, eighteen-year-old Robert (\"Robert Hix, 18, Son, Read\") stands inside the stone workshop-farmstead of his fifty-year-old literate cartmaker father Richard Hicks and forty-five-year-old mother Ann Hicks (married 1817), two doors down from grandfather John Hicks Sr. (\"John Hix Snr.\", c. 1760–1840, grantor of the Dec. 1, 1838 Farnham two-lives lease, NLI MS 41,131/11). On March 15, 1849, at the height of the Great Irish Famine, Robert walked into Killeshandra Parish Church to marry neighbor Mary Anne Cassidy, daughter of William Cassidy of bordering Drumconlester.",
-      "Even the family’s Atlantic wakes still surface in the U.S. National Archives Castle Garden ledgers (Collection CGIC). Two months before Robert’s wedding, on January 10, 1849, eldest brother James Hicks (32), wife Isabella (40), daughter Jane (12), and young Wm. (6) stepped ashore in New York from Liverpool aboard the packet ship Kate Hunter (NARA Manifest #3409). Two years later, on March 7, 1851, the Liverpool packet President (NARA Manifest #5120) landed in New York carrying Drumbullion brothers Wm. Hicks (20) and Saml. Hicks (18) alongside twenty-nine-year-old \"Rich. Hicks\" — matching Robert’s exact March 1822 birth age to the month (29 in March 1851, whereas younger brother Richard Jr. was 24, making cursive \"Robt.\" mis-indexed as \"Rich.\" or a follow-on St. Lawrence/Quebec crossing for Mary Anne and infant Christopher the twin halves of their voyage). Pushing north into Stratford, Norway, and Salisbury, Robert endured the 1856 loss of three infant daughters and Mary Anne’s 1861 death at thirty-five, registered for the July 1863 Union Civil War draft, remarried Harriet Bennett, and built the Salisbury Corners general store that launched five generations of merchants, professors, and teachers."
+      "Cross-examining six New York state and federal census schedules alongside Ireland’s miraculously surviving June 6, 1841 Killashandra Census suggests an answer that still needs proof. In House 23 of Drumbullion townland in Killashandra Parish, County Cavan, eighteen-year-old Robert (\"Robert Hix, 18, Son, Read\") stands inside the stone workshop-farmstead of his fifty-year-old literate cartmaker father Richard Hicks and forty-five-year-old mother Ann Hicks (married 1817), two doors down from grandfather John Hicks Sr. (\"John Hix Snr.\", c. 1760–1840, grantor of the Dec. 1, 1838 Farnham two-lives lease, NLI MS 41,131/11). A marriage index entry for March 15, 1849, at the height of the Great Irish Famine, has a Robert Hicks, son of Richard, marrying neighbor Mary Anne Cassidy, daughter of William Cassidy of bordering Drumconlester.",
+      "Even the family’s Atlantic wakes still surface in the U.S. National Archives Castle Garden ledgers (Collection CGIC). Two months before Robert’s wedding, on January 10, 1849, eldest brother James Hicks (32), wife Isabella (40), daughter Jane (12), and young Wm. (6) stepped ashore in New York from Liverpool aboard the packet ship Kate Hunter (NARA Manifest #3409). Two years later, on March 7, 1851, the Liverpool packet President (NARA Manifest #5120) landed in New York carrying Drumbullion brothers Wm. Hicks (20) and Saml. Hicks (18) alongside twenty-nine-year-old \"Rich. Hicks\" — who may be a misread \"Robt.\", since the age fits Robert and not his younger brother Richard. That is a guess until someone reads the original list. Pushing north into Stratford, Norway, and Salisbury, Robert endured the 1856 loss of three infant daughters and Mary Anne’s 1861 death at thirty-five, registered for the July 1863 Union Civil War draft, remarried Harriet Bennett, and built the Salisbury Corners general store that launched five generations of merchants, professors, and teachers."
     ],
     "pullQuote": {
       "quote": "15 March 1849 · Killeshandra, County Cavan: Robert Hicks (son of Richard Hicks) to Mary Anne Cassidy (daughter of William Cassidy).",
@@ -9377,16 +9377,16 @@ export const FEATURED_ARTICLES: Record<string, Omit<PersonNytArticle, 'residence
   "levi-bliss": {
     "rubric": "Revolutionary War Roll of Honor · Rehoboth & Cheshire, Mass. to Salisbury, N.Y. · Generation 8",
     "headline": "Through Sleet and Gunsmoke at Assunpink Creek With Colonel Lippitt’s Rhode Islanders",
-    "deck": "In the ten winter days that saved the American Revolution, twenty-nine-year-old Pvt. Levi Bliss stood in the Continental line at Trenton and Princeton before joining his pioneer sons in the Adirondack foothills of Salisbury.",
+    "deck": "In the ten winter days that saved the American Revolution, twenty-nine-year-old Levi Bliss is said to have served in a Rhode Island regiment that fought at Trenton and Princeton. He later joined his pioneer sons in the Adirondack foothills of Salisbury.",
     "dateline": "SALISBURY, N.Y.",
     "paragraphs": [
       "Born in Rehoboth, Bristol County, Massachusetts, in 1747 — the younger son of seventy-year-old-to-be yeoman Abraham Bliss and Sarah Ormsbee, and fifth in descent from 1643 Rehoboth town founder Thomas Bliss — Levi Bliss grew up where Massachusetts farms interleaved directly with the towns of Rhode Island and Providence Plantations. On February 16, 1769, twenty-two-year-old Levi married Rehoboth neighbor Elizabeth Bullock, carrying a double thread of 1643 Rehoboth Town Clerk Richard Bullock’s bloodline into their young household.",
-      "When British warships menaced Narragansett Bay and New York in 1776, Levi enlisted as a Private in Captain Jonathan Peck’s company of Colonel Christopher Lippitt’s Rhode Island State Regiment — soon placed on the Continental establishment and urgently ordered west by General George Washington in September 1776 to reinforce his battered army on upper Manhattan. Marching over three hundred miles across Connecticut into the teeth of Lord Howe’s invasion, Levi’s regiment held entrenched lines after Harlem Heights, fought hard at White Plains on October 28, retreated across frozen New Jersey in ragged shoes, and answered Washington’s desperate plea to extend their expiring enlistments by one crucial month at year’s end — standing fast on January 2, 1777 behind the stone bridge at Assunpink Creek (Second Trenton) and charging across the frost-hardened orchards of Princeton at dawn on January 3, 1777.",
-      "Returning from that winter campaign, Levi joined the post-war migration of Rehoboth veterans into the high Berkshire hill towns of Lanesboro and Cheshire, Massachusetts, where son Jacob Bliss was born in January 1783 and where tragedy struck in 1790 with Elizabeth’s death at forty-two. In the early 1800s, watching his grown sons push west along the Mohawk Turnpike to clear virgin timberlands in Stratford and Salisbury, New York, the aging veteran of Princeton followed them onto the Herkimer County frontier — appearing there in his sixties and dying in Salisbury in 1819 at age seventy-two."
+      "The 1881 Bliss genealogy says of the war only that “it is said” Levi was in Captain Peck’s company of Colonel Lippitt’s regiment in 1776, and no muster roll naming him has been found yet. If the family tradition is right, this is what he lived through. When British warships menaced Narragansett Bay and New York in 1776, he enlisted as a Private in Captain Jonathan Peck’s company of Colonel Christopher Lippitt’s Rhode Island State Regiment — soon placed on the Continental establishment and urgently ordered west by General George Washington in September 1776 to reinforce his battered army on upper Manhattan. Marching over three hundred miles across Connecticut into the teeth of Lord Howe’s invasion, Levi’s regiment held entrenched lines after Harlem Heights, fought hard at White Plains on October 28, retreated across frozen New Jersey in ragged shoes, and answered Washington’s desperate plea to extend their expiring enlistments by one crucial month at year’s end — standing fast on January 2, 1777 behind the stone bridge at Assunpink Creek (Second Trenton) and charging across the frost-hardened orchards of Princeton at dawn on January 3, 1777.",
+      "Returning from that winter campaign, Levi joined the post-war migration of Rehoboth veterans into the high Berkshire hill towns of Lanesboro and Cheshire, Massachusetts, where son Jacob Bliss was born in January 1783 and where tragedy struck in 1790 with Elizabeth’s death at forty-two. In the early 1800s, watching his grown sons push west along the Mohawk Turnpike to clear virgin timberlands in Stratford and Salisbury, New York, the aging Levi followed them onto the Herkimer County frontier — appearing there in his sixties and dying in Salisbury in 1819 at age seventy-two."
     ],
     "pullQuote": {
-      "quote": "514. LEVI BLISS, of Rehoboth and Cheshire, Mass., and afterward of Salisbury, Herkimer Co., N.Y., b. in 1747; was a Revolutionary soldier in Col. Lippitt’s (R.I.) regiment in 1776; d. at Salisbury in 1819.",
-      "attribution": "John Homer Bliss, Genealogy of the Bliss Family in America (1881), p. 109 & Rehoboth VRs, p. 70"
+      "quote": "He died in 1819. It is said he was in Capt. Peck’s company, in Col. Lippitt’s R. I. regiment, in 1776.",
+      "attribution": "John Homer Bliss, Genealogy of the Bliss Family in America (1881), No. 514, p. 109"
     }
   },
   "abial-dunham-sr": {
@@ -9396,12 +9396,12 @@ export const FEATURED_ARTICLES: Record<string, Omit<PersonNytArticle, 'residence
     "dateline": "ATTLEBOROUGH, Mass.",
     "paragraphs": [
       "Born in Attleborough, Bristol County, Massachusetts, on February 4, 1740 — youngest son of Nathaniel Dunham II and Mercy Whitcomb — Abial Dunham grew up forty miles southwest of Boston in a household carrying twin strands of Leiden and Plymouth Colony memory. Three generations behind him at Plymouth stood Deacon John Dunham, the Leiden Separatist weaver ordained under Elder William Brewster, paired by a November 1657 marriage with Mercy Morton, daughter of Plymouth Colony’s forty-year Secretary and chronicler Nathaniel Morton.",
-      "After publishing marriage intentions on June 13, 1761, with first wife Ruth Cobb — who bore son Abial Purinton Dunham Jr. in November 1765 before dying young prior to 1772 — thirty-five-year-old Abial stood ready in the Attleborough militia when horsebacked express riders galloped south from Lexington and Concord on the afternoon of April 19, 1775. As recorded verbatim on page 36 of Volume V of Massachusetts Soldiers and Sailors of the Revolutionary War, Abial Dunham marched out immediately as Company Drummer in Captain Caleb Richardson’s Attleborough company of Colonel Timothy Walker’s regiment, beating assembly and road cadence for twelve days as New England’s minutemen besieged British-held Boston.",
-      "He did not hang up his drum after the siege of Boston: when British fleets threatened Narragansett Bay, Abial marched again into Rhode Island under Colonel Danforth Keyes in 1777 and turned out once more under Colonel Abiel Mitchell during the summer Rhode Island Alarm of August 1780. Living across eighty years in his native Attleborough until May 7, 1820, the old Lexington Alarm drummer lived long enough to hear news of his grandchildren clearing new farms in Colrain and Truxton, New York."
+      "After publishing marriage intentions on June 13, 1761, with first wife Ruth Cobb — who bore son Abial Purinton Dunham Jr. in November 1765 before dying young prior to 1772 — thirty-five-year-old Abial stood ready in the Attleborough militia when horsebacked express riders galloped south from Lexington and Concord on the afternoon of April 19, 1775. As recorded on page 38 of Volume V of Massachusetts Soldiers and Sailors of the Revolutionary War, Abial Dunham marched out immediately as Company Drummer in Captain Moses Willmarth’s company of Colonel John Dagget’s regiment, serving nine days as New England’s minutemen besieged British-held Boston.",
+      "He did not hang up his drum after the siege of Boston. The state rolls list an Abiel Dunham in Rhode Island in 1778, 1779 and 1780, once as a sergeant, and then as a drummer again in Captain Caleb Richardson’s company of Colonel Abiel Mitchel’s regiment from July 28 to October 31, 1780. Living across eighty years in his native Attleborough until May 7, 1820, the old Lexington Alarm drummer lived long enough to hear news of his grandchildren clearing new farms in Colrain and Truxton, New York."
     ],
     "pullQuote": {
-      "quote": "DUNHAM, ABIEL, Attleborough. Drummer, Capt. Caleb Richardson’s co., Col. Timothy Walker’s regt., which marched on the alarm of April 19, 1775; service, 12 days.",
-      "attribution": "Massachusetts Soldiers and Sailors of the Revolutionary War, Vol. V, p. 36"
+      "quote": "DUNHAM, ABIEL, Attleborough. Drummer, Capt. Moses Willmarth’s (9th) co., Col. John Dagget’s regt., which marched on the alarm of April 19, 1775; service, 9 days",
+      "attribution": "Massachusetts Soldiers and Sailors of the Revolutionary War, Vol. V, p. 38"
     }
   },
   "gov-william-bradford": {
@@ -9502,11 +9502,11 @@ export const FEATURED_ARTICLES: Record<string, Omit<PersonNytArticle, 'residence
     "dateline": "SALISBURY, N.Y.",
     "paragraphs": [
       "Born in Lanesboro in the Berkshire hills of western Massachusetts on January 11, 1783 — the very winter British negotiators signed the preliminary peace recognizing the independence his father Pvt. Levi Bliss had marched across New Jersey to win — Jacob Bliss learned self-reliance the hard way. When his mother Elizabeth (Bullock) Bliss died in 1790 while Jacob was seven, his widowed father eventually bound eleven-year-old Jacob out as an indentured farm boy until his twenty-first birthday. As page 202 of the 1881 Bliss Family Genealogy recounts, twenty-year-old Jacob proposed a bold 'freedom job' to his master in the spring of 1803: if he could single-handedly fell, chop, log, and clear four acres of heavy virgin Berkshire forest at the furious pace of an acre a month, his remaining four months of indenture would be forgiven.",
-      "He finished the fourth acre right on schedule, shouldered his axe as a free man, and in September 1803 walked west across the Hudson and up East Canada Creek into the dense spruce-and-hardwood wilderness of Stratford, New York, contracting for one hundred uncut acres of his own. Eight years later, on September 1, 1811 — having built a cabin and barn out of his own timber — twenty-eight-year-old Jacob married Connecticut-born Eunice Bennett, daughter of Fairfield County Revolutionary militia commander Capt. Najah Bennett. Together on that Stratford hill farm they weathered the War of 1812 and the eerie June snowstorms and August frosts of 1816’s volcanic 'Year Without a Summer,' welcoming ten children between 1812 and 1831.",
+      "He finished the fourth acre right on schedule, shouldered his axe as a free man, and in September 1803 walked west across the Hudson and up East Canada Creek into the dense spruce-and-hardwood wilderness of Stratford, New York, contracting for one hundred uncut acres of his own. Eight years later, on September 1, 1811 — having built a cabin and barn out of his own timber — twenty-eight-year-old Jacob married Connecticut-born Eunice Bennett, daughter of Fairfield County Revolutionary militia commander Capt. Najah Bennett. Together on that Stratford hill farm they weathered the War of 1812 and the eerie June snowstorms and August frosts of 1816’s volcanic 'Year Without a Summer,' welcoming six children between 1813 and 1823, the eldest of whom died before his first birthday.",
       "After forty continuous years working his original Stratford clearing — and watching his aged Revolutionary War father Pvt. Levi Bliss join him across the town line in Salisbury before dying in 1819 — sixty-year-old Jacob retired a few miles west into Salisbury in 1843. Widowed when Eunice died in February 1851, the iron-constitutioned woodsman remained a revered living link to Washington’s generation across the 1855, 1860, 1865, 1870, and 1875 Salisbury censuses — watching son Lt. Samuel L. Bliss oversee the town’s highways, son-in-law Alvah Hopson raise the 1875 Salisbury Center Covered Bridge, and little granddaughter Ina A. Bliss grow to ten years old before Jacob passed away on February 26, 1877, aged ninety-four years, one month, and fifteen days."
     ],
     "pullQuote": {
-      "quote": "At the age of eleven years he was 'bound out' till twenty-one, and bought four months of his time previous to becoming of age by clearing four acres of heavy timbered land — one acre per month — which he called his 'freedom job.'",
+      "quote": "...he gained four months of his time by taking the job of clearing one acre of heavy timber land per month,—clearing four acres,—which he afterwards often spoke of as his “freedom job.”",
       "attribution": "John Homer Bliss, Genealogy of the Bliss Family in America (1881), Entry #1409, p. 202"
     }
   },
@@ -9936,7 +9936,13 @@ export const FEATURED_ARTICLES: Record<string, Omit<PersonNytArticle, 'residence
     "paragraphs": [
       "Born in 1888 in the Montgomery County seat of Fonda — where the Cayadutta Creek tumbles down from Johnstown into the Mohawk River beside the four-track New York Central main line — Abigail 'Abbie' Wood Teeple received both the given name and the family surname of her maternal grandparents, William Wood and Abigail E. 'Abbie' (Wilson) Wood, whose granite stones stand on the bluff at Caughnawaga Cemetery. Behind her father Charles Edward Teeple stretched an even older colonial river story: five generations of Schoharie and Raritan Valley farmers reaching back to 1710 Hessian Palatine emigrant Johann Georg Dippel and Leiden-trained New Amsterdam physician Dr. Johannes de la Montagne.",
       "As a girl in the 1890s, Abbie moved west with her parents and younger brother William Harold Teeple (1894–1955) to Syracuse’s south side, growing up along West Borden Avenue near woodland-draped Oakwood Cemetery across the 1900, 1905, 1910, and 1915 state and federal enumerations. On June 15, 1918, amid wartime Liberty Loan parades in downtown Clinton Square, she married Salisbury Center native Seward Bliss Hicks, joining her Mohawk Valley Dutch-Palatine roots to his Ulster Cavan and colonial Rehoboth Bliss ancestry. Their son Charles Robert Hicks arrived in April 1920 and grew up surrounded by books, mathematics, and the tight-knit Teeple-Wood and Hicks households on Syracuse’s south and valley avenues.",
-      priv(2176)
+      privFix(2176, [
+        'Although a compressed note in a mid-century cousin’s genealogy later left the impression that both parents of young Charles Hicks had died in 1940, the burial ledgers',
+        'The burial ledgers',
+      ], [
+        'preserve the fuller chronology of Abbie’s endurance. Widowed when Seward Bliss Hicks died at forty-four in 1940, she saw',
+        'record Abbie’s later life. With Seward, she saw',
+      ])
     ],
     "pullQuote": {
       "quote": priv(2177),
@@ -9966,7 +9972,7 @@ export const FEATURED_ARTICLES: Record<string, Omit<PersonNytArticle, 'residence
     "paragraphs": [
       "Born on March 25, 1865, in Fonda on the north bank of the Mohawk River — just fifteen days before Appomattox ended the Civil War — Jennie E. Wood grew up in the Montgomery County home of William Wood (1836–1887) and St. Johnsville native Abigail E. 'Abbie' (Wilson) Wood (1839–1914), watching packet boats glide along the Erie Canal across the river at Fultonville. Enumerated at age five on the 1870 federal census and fifteen on the 1880 census in Mohawk Township, she lost her fifty-one-year-old father in October 1887 right around the season she married Sloansville-born neighbor Charles Edward Teeple.",
       "Relocating with Charles to Syracuse in the 1890s, Jennie anchored the family residences on West Borden Avenue and later at 221 McLennan Avenue on Syracuse’s south side, raising daughter Abbie Wood Teeple and son William Harold Teeple while maintaining close ties back to her widowed mother Abbie Wilson Wood in Fonda until 1914. Widowed herself at fifty-five when Charles Edward Teeple died on November 30, 1920, Jennie stood at the center of three generations of Syracuse family life across the 1920s and 1930s.",
-      priv(2178)
+      privFix(2178, ['When her son-in-law Seward Bliss Hicks died in 1940 while', 'While'], ['became young Charles’s anchor', 'was young Charles’s home'])
     ],
     "pullQuote": {
       "quote": "CHARLES R. HICKS · 221 McLennan Ave., Syracuse — Liberal Arts-Education, Sigma Pi Sigma, Pi Mu Epsilon (Director), Kappa Phi Kappa.",
@@ -10071,7 +10077,7 @@ export const FEATURED_ARTICLES: Record<string, Omit<PersonNytArticle, 'residence
     "paragraphs": [
       "When Eunice Bennett was born in the North Fairfield parish of Weston (now Easton), Connecticut, on August 31, 1780, she arrived as a thirty-eighth-birthday gift to her father, Captain Najah Bennett — who was then actively commanding western Connecticut militia detachments guarding the Long Island Sound coast between Green’s Farms and Horseneck in the wake of British Major General William Tryon’s fiery raids on Fairfield and Norwalk. Through her father she descended from four generations of Fairfield and Stratford founders including Deputy Lt. James Bennett and mason William Beardsley; through her Killingworth-born mother Mary (Stevens) Bennett, she shared ancient Connecticut shoreline kinship with the Killingworth Stevens and Buell ancestors on Grandma Ruth (Muller) Hicks’s side of the tree.",
       "Growing up in postwar Fairfield County through the 1790 and 1800 federal censuses as younger New England families streamed north and west toward New York’s newly opened Adirondack and Mohawk tracts, Eunice joined Bennett kinsmen migrating up the East Canada Creek valley into Stratford and Salisbury. There, on September 1, 1811 — the day after her thirty-first birthday — she married Berkshire-born woodsman Jacob Bliss on the hundred-acre Stratford clearing he had purchased eight years earlier with the earnings of his four-acre 'freedom job.'",
-      "Over the next two decades in Stratford, Eunice bore and raised ten children amid pioneer conditions — carding flax and wool through the frozen summer of 1816, welcoming son Samuel L. Bliss in February 1821 and daughter Mary Ann (future wife of covered-bridge builder Alvah Hopson), and retiring across the Fulton–Herkimer line into Salisbury with Jacob in the 1840s. Recorded beside sixty-seven-year-old Jacob on the 1850 federal census of Salisbury, Eunice (Bennett) Bliss passed away on February 5, 1851, at age seventy, and was laid to rest in the Left Section of Salisbury’s Fairview Cemetery, where Jacob joined her twenty-six years later."
+      "Over the next two decades in Stratford, Eunice had six children amid pioneer conditions — carding flax and wool through the frozen summer of 1816, welcoming son Samuel L. Bliss in February 1821 and daughter Mary Ann (future wife of covered-bridge builder Alvah Hopson), and retiring across the Fulton–Herkimer line into Salisbury with Jacob in the 1840s. Recorded beside sixty-seven-year-old Jacob on the 1850 federal census of Salisbury, Eunice (Bennett) Bliss passed away on February 5, 1851, at age seventy, and was laid to rest in the Left Section of Salisbury’s Fairview Cemetery, where Jacob joined her twenty-six years later."
     ],
     "pullQuote": {
       "quote": "Eunice Bennett, born August 31, 1780 at Weston (Easton), Conn., daughter of Capt. Najah Bennett and Mary Stevens; married Jacob Bliss September 1, 1811; died at Salisbury, N.Y., February 5, 1851.",
@@ -10100,7 +10106,7 @@ export const FEATURED_ARTICLES: Record<string, Omit<PersonNytArticle, 'residence
     "dateline": "REHOBOTH, Mass.",
     "paragraphs": [
       "Born around 1748 in the sprawling agricultural township of Rehoboth in Bristol County, Massachusetts, Elizabeth Bullock embodied four generations of Old Colony intermarriage along the Palmer and Warren rivers. Her father John Bullock (1711–1778) descended through Daniel and Deacon Samuel Bullock from Rehoboth’s 1643 founding proprietor and second Town Clerk Richard Bullock; remarkably, a May 18, 1744 Bristol County probate deed proves that her mother Hannah (Eddy) Bullock (born June 21, 1718 in neighboring Swansea) descended from 1630 ship Handmaid Pilgrim Samuel Eddy AND Richard Bullock’s eldest daughter Elizabeth (Bullock) Eddy — giving Elizabeth Bullock a double root in Rehoboth’s founding clerk.",
-      "On February 16, 1769, Rehoboth town records register her marriage to twenty-two-year-old Levi Bliss, uniting two families whose great-grandfathers Thomas Bliss and Richard Bullock had drawn adjacent founding allotments on Rehoboth’s Ring of the Green in 1643. Seven years into their marriage, as Levi marched out of Rhode Island into Manhattan, White Plains, Trenton, and Princeton with Colonel Christopher Lippitt’s regiment in 1776–77, Elizabeth managed their Rehoboth homestead and young children through wartime inflation and coastal blockades — receiving an explicit legacy as 'my daughter Elizabeth Bliss' when her father John Bullock signed his Rehoboth will on December 5, 1777 (proved August 4, 1778).",
+      "On February 16, 1769, Rehoboth town records register her marriage to twenty-two-year-old Levi Bliss, uniting two families whose great-grandfathers Thomas Bliss and Richard Bullock had drawn adjacent founding allotments on Rehoboth’s Ring of the Green in 1643. Seven years into their marriage, while Levi is said to have been away with Colonel Christopher Lippitt’s regiment in 1776–77, Elizabeth managed their Rehoboth homestead and young children through wartime inflation and coastal blockades — receiving an explicit legacy as 'my daughter Elizabeth Bliss' when her father John Bullock signed his Rehoboth will on December 5, 1777 (proved August 4, 1778).",
       "Joining the post-Revolutionary wagon stream of Rehoboth families who followed Baptist elder Nathan Mason into the northwest Berkshire hills around Lanesboro and New Providence (Cheshire), Massachusetts, Elizabeth gave birth to future Adirondack pioneer Jacob Bliss in Lanesboro on January 11, 1783. Seven years later, in 1790, worn down by frontier childbearing and mountain winters, she died in the Berkshires around age forty-two — an early loss that sent eleven-year-old Jacob into the apprenticeship he famously ended with his four-acre 'freedom job.'"
     ],
     "pullQuote": {
@@ -10686,7 +10692,7 @@ export const FEATURED_ARTICLES: Record<string, Omit<PersonNytArticle, 'residence
     "paragraphs": [
       "Born in Rochester, Plymouth County, Massachusetts, on February 20, 1762, to Nehemiah Bosworth Jr. and Sarah Goodspeed — uniting the Mayflower lines of John Howland, Elizabeth Tilley, and Francis Cooke — John Bosworth was only thirteen when shots rang out at Lexington and fourteen when the Declaration of Independence was read from Plymouth County pulpits. Despite his youth, Massachusetts muster rolls preserved in Massachusetts Soldiers and Sailors of the Revolutionary War show teenaged John Bosworth stepping straight into the ranks as early as 1776, marching out on coastal and Rhode Island alarms under commanders including Captain Judah Wood and Captain William Tupper.",
       "As the war wound down after Yorktown, twenty-year-old John filed marriage intentions on February 24, 1782, and wed twenty-one-year-old Rochester neighbor Silence Maxham on November 14, 1782. Restless for broader land than Plymouth County’s divided sandy farms could offer, the newlyweds joined the northward push into Windsor County, Vermont, living first at Woodstock and then clearing land at Bridgewater (where son Jesse was born in August 1788). On February 1, 1792, John personally signed the Windsor County deed conveying his Bridgewater farmstead — a primary record documented in Mary Bosworth Clarke’s Bosworth Genealogy that cleanly disproves older secondary claims that he had died in Vermont in 1790.",
-      "Moving first to Colrain in Franklin County, Massachusetts, and then joining the bold western Genesee-Allegany frontier migration after the War of 1812, John and Silence pioneered the forested hills of Rushford in Allegany County, New York. Surrounded by sons, daughters, and dozens of grandchildren across western and central New York, the veteran militiaman of 1776 died in Rushford on May 8, 1831, at age sixty-nine."
+      "Moving first to Colrain in Franklin County, Massachusetts, John and Silence then went on to central New York. He applied for his pension from Truxton, Cortland County, on April 18, 1818, and their son Benjamin later said his parents had lived with him there. They finally moved to Rushford in Allegany County, New York. Surrounded by sons, daughters, and dozens of grandchildren across western and central New York, the veteran militiaman of 1776 died in Rushford on May 8, 1831, at age sixty-nine."
     ],
     "pullQuote": {
       "quote": "John Bosworth (Feb. 20, 1762 – May 8, 1831) enlisted at fourteen in 1776 in Massachusetts militia service, sold his Bridgewater, Vt. land Feb. 1, 1792, and pioneered Rushford, N.Y.",
@@ -11359,7 +11365,7 @@ export const FEATURED_ARTICLES: Record<string, Omit<PersonNytArticle, 'residence
     "deck": "Named for his Kentucky-born grandfather Martin Van Buren Howard, eighteen-year-old Wingate farmer Mart Howard Kimbrell rode across the county line in December 1920 to wed Florence Pittser and launch a five-child Indiana family.",
     "dateline": "WINGATE, Ind.",
     "paragraphs": [
-      "Born on August 5, 1902, among the black-loam cornfields outside Wingate in Coal Creek Township, Montgomery County, Indiana, Mart Howard Kimbrell carried two Kentucky family histories in his name: 'Mart' and 'Howard' honored his maternal grandfather Martin Van Buren Howard of Estill and Powell Counties, while 'Kimbrell' came straight from his father Ulysses Grant Kimbrell, the post-Appomattox son of an Andersonville survivor. Enumerated on the 1910 and 1920 Montgomery County federal censuses on his father Grant and mother Eliza's Wingate farmstead, young Mart came of age working draft teams along the Montgomery–Fountain county line.",
+      "Born on August 5, 1902, among the black-loam cornfields outside Wingate in Coal Creek Township, Montgomery County, Indiana, Mart Howard Kimbrell carried two Kentucky family histories in his name: 'Mart' and 'Howard' honored his maternal grandfather Martin Van Buren Howard of Estill and Powell Counties, while 'Kimbrell' came straight from his father Ulysses Grant Kimbrell, born three months after Appomattox. Enumerated on the 1910 and 1920 Montgomery County federal censuses on his father Grant and mother Eliza's Wingate farmstead, young Mart came of age working draft teams along the Montgomery–Fountain county line.",
       "Just before Christmas 1920, eighteen-year-old Mart and seventeen-year-old Florence Marie Pittser — elder daughter of neighboring Cain Township farmer William Andrew Pittser and Ida Mae Swisher — filed formal signed parental marriage consents with the Fountain County Clerk at Covington. As the Attica Daily Tribune and Covington Republican reported that week, the two teenagers were united on Saturday, December 18, 1920, in the parlor of the Pittser farmhouse west of Hillsboro, uniting two lineages of Union Civil War veterans across adjacent west-central Indiana townships.",
       "Setting up housekeeping first near Wingate and Darlington in Montgomery County — where eldest son Leslie M. 'Les' Kimbrell was born on October 1, 1924, followed by William Grant, Leland Max, Phyllis Marie, and Cleone Rose — Mart farmed through the price collapses of the 1920s and the dust-and-depression winters of the 1930s before the family's center of gravity shifted north toward Lafayette. Passing away on August 27, 1951, at age forty-nine — just long enough to watch eldest son Les return safely from Occupied Japan and enter Purdue's engineering halls — Mart Howard Kimbrell was laid to rest beside his parents in Waynetown Masonic Cemetery."
     ],
@@ -11386,7 +11392,7 @@ export const FEATURED_ARTICLES: Record<string, Omit<PersonNytArticle, 'residence
   "grant-kimbrell": {
     "rubric": "Reconstruction to the Wabash Corn Belt · Estill County to Wingate · Generation 5",
     "headline": "Born Three Months After Appomattox, He Carried Ulysses Grant's Name Into Indiana",
-    "deck": "Named in July 1865 by an Andersonville survivor in the pro-Union hills of eastern Kentucky, Ulysses Grant Kimbrell transplanted the Kimbrell surname north across the Ohio River to Montgomery County.",
+    "deck": "Named in July 1865 in the pro-Union hills of eastern Kentucky, Ulysses Grant Kimbrell transplanted the Kimbrell surname north across the Ohio River to Montgomery County.",
     "dateline": "WINGATE, Ind.",
     "paragraphs": [
       "Nothing declares the wartime allegiance of an eastern Kentucky mountain cabin in the summer of 1865 more unmistakably than a baby's baptismal name. When John and Tempa Kimbrell welcomed a son in Estill County, Kentucky, on July 12, 1865 — barely ninety days after Robert E. Lee surrendered the Army of Northern Virginia to Ulysses S. Grant at Appomattox Court House — they named the infant Ulysses Grant Kimbrell. In the steep timber valleys along the Red River where Estill, Powell, and Clark Counties meet, pro-Union mountaineers had paid heavily in blood and guerrilla reprisals to keep Kentucky in the Union.",
@@ -11444,18 +11450,18 @@ export const FEATURED_ARTICLES: Record<string, Omit<PersonNytArticle, 'residence
     }
   },
   "john-b-kimbrell": {
-    "rubric": "Union Roll of Honor · Mount Sterling to Andersonville & Estill County · Generation 6",
-    "headline": "Out of the Pine Stockade at Andersonville, Home to Name His Son for General Grant",
-    "deck": "When Confederate armies invaded Kentucky in August 1862, thirty-four-year-old Clark County miller John B. Kimbrell volunteered for the Union at Mount Sterling — surviving Georgia's deadliest prison camp to return to the Red River hills.",
+    "rubric": "Union Roll of Honor · Mount Sterling to Powell County · Generation 6",
+    "headline": "A Year in the Saddle for the Union, and a Boy Named for General Grant",
+    "deck": "When Confederate armies invaded Kentucky in August 1862, thirty-four-year-old Clark County miller John B. Kimbrell volunteered for the Union at Mount Sterling and rode with the 14th Kentucky Cavalry for a year.",
     "dateline": "CLAY CITY, Ky.",
     "paragraphs": [
-      "Born around 1828 in Clark County on the eastern edge of Kentucky's Bluegrass — where Clear Creek and the Red River climb abruptly into the Cumberland plateau of Estill and newly formed Powell Counties — John B. Kimbrell worked as a country miller in a border region split knife-edge by secession. In August 1862, as Confederate generals Braxton Bragg and Edmund Kirby Smith marched north across Tennessee toward Lexington and Richmond, Kentucky, thirty-four-year-old John walked into the Union recruiting rendezvous at Mount Sterling on August 18, 1862, and swore the oath into Company D of the 14th Kentucky Union forces.",
-      "Serving first as Private, Wagoner, and Corporal through brutal counter-guerrilla patrols across eastern Kentucky's mountain gaps and subsequently with Company C of the 4th Kentucky Mounted Infantry during the 1864 Georgia campaign, Kimbrell was captured behind Confederate lines and packed by boxcar south to Camp Sumter at Andersonville, Georgia. Inside that open twenty-six-acre pine stockade — fouled by Stockade Creek, devoid of shelter, and crowded with more than thirty-two thousand starving Union enlisted men — nearly thirteen thousand prisoners perished of scurvy, dysentery, and exposure before war's end.",
-      "Against staggering odds, John B. Kimbrell walked out of Confederate captivity alive and made his way back to the Estill and Powell County hills. There, with his wife Tempa, he welcomed a son on July 12, 1865, and christened the boy Ulysses Grant Kimbrell — a living monument to Union victory that Grant's own December 1931 Indiana obituary still recorded sixty-six years later ('son of John and Tempa Kimbrell, born July 12, 1865, in Estill County, Ky.') long after the old soldier died at Clay City, Powell County, on July 14, 1894."
+      "Born around 1828 in Clark County on the eastern edge of Kentucky's Bluegrass — where Clear Creek and the Red River climb abruptly into the Cumberland plateau of Estill and newly formed Powell Counties — John B. Kimbrell worked as a country miller in a border region split knife-edge by secession. In August 1862, as Confederate generals Braxton Bragg and Edmund Kirby Smith marched north across Tennessee toward Lexington and Richmond, Kentucky, thirty-four-year-old John joined Company D of the 14th Kentucky Cavalry at Mount Sterling.",
+      "The best record found so far is the 1890 census of Union veterans for Powell County. It lists John B. Kimbrell of Waltersville as a private in Company D, 14th Kentucky Cavalry, from August 15, 1862 to September 16, 1863, still suffering from an illness he caught in the army. An earlier version of this page said he was captured in Georgia and survived Andersonville Prison. That prison opened in February 1864, after this service ended, and no record naming him there has been found.",
+      "Grant Kimbrell’s December 1931 Indiana obituary calls him the son of John and Tempa Kimbrell, born July 12, 1865, in Estill County, Kentucky. John B. Kimbrell lived just across the county line, and the dates fit, so he is probably that John. His pension file at the National Archives should name his wife and children and would settle it. The tree gives his death as July 14, 1894, at Clay City."
     ],
     "pullQuote": {
-      "quote": "Enlisted Aug. 18, 1862, at Mount Sterling, Ky., age 34 · Co. D, 14th Ky. Cav./Inf. & Co. C, 4th Ky. Mounted Inf. · Prisoner of War, Andersonville, Ga. · Died July 14, 1894, Clay City, Powell Co., Ky.",
-      "attribution": "NPS Union Soldiers Roll, Kentucky Adjutant General Report & Dec. 18, 1931 Covington Republican"
+      "quote": "Kimbrell, John B. · Private · Co. D, 14th Kentucky Cavalry · Enlisted 8/15/1862 · Discharged 9/16/1863 · Waltersville, Ky.",
+      "attribution": "1890 Veterans Census, Powell County, Ky. (transcribed by Eric Dillow)"
     }
   },
   "tempa-kimbrell": {

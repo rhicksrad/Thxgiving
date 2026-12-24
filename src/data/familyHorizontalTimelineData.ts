@@ -1,4 +1,4 @@
-import { priv } from './treePrivate'
+import { priv, privFix } from './treePrivate'
 export type TimelineLensKey = 'all' | 'wars' | 'crossed' | 'crises'
 
 export type EventDispatchKind = 'war' | 'crisis' | 'migration' | 'crossed' | 'modern'
@@ -130,7 +130,7 @@ export const TIMELINE_ERA_ZONES: readonly TimelineEraZone[] = [
     endYear: 1913,
     eraTitle: 'The Civil War (100% Union Blue) & Transcontinental Heartland Railroads',
     worldOngoings:
-      '1861–65 Civil War across free & divided Border States · Vicksburg, Andersonville, Petersburg & Fort Fisher · MKT "Katy" Railroad & Midwest Courthouse Towns',
+      '1861–65 Civil War across free & divided Border States · Vicksburg, Petersburg & Fort Fisher · MKT "Katy" Railroad & Midwest Courthouse Towns',
     backdropImageUrl: './docs/tree/summary-art/ch4-missouri-union.jpg',
     backdropDocId: 'doc-summary-art-ch4',
     accentHex: '#2C5680',
@@ -759,17 +759,17 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
       'Before dawn on April 19, 1775, Gen. Thomas Gage’s 700 British regulars marched out to seize colonial stores at Concord, sparking gunfire on Lexington Green and Concord’s North Bridge and triggering express riders across every New England town.',
     ],
     familyHowAndWhy: [
-      'Our New England farmers and artisans were heirs to five generations of town-meeting self-rule and jumped immediately when the alarm riders reached Bristol and Plymouth Counties. In Attleborough (carved from old Rehoboth), 32-year-old Drummer Abial Dunham Sr. grabbed his drum and marched twelve days on the April 19, 1775 alarm in Capt. Caleb Richardson’s company, Col. Timothy Walker’s regiment, helping ring British troops inside Boston.',
+      'Our New England farmers and artisans were heirs to five generations of town-meeting self-rule and jumped immediately when the alarm riders reached Bristol and Plymouth Counties. In Attleborough (carved from old Rehoboth), 35-year-old Drummer Abial Dunham Sr. grabbed his drum and marched nine days on the April 19, 1775 alarm in Capt. Moses Willmarth’s company, Col. John Dagget’s regiment, helping ring British troops inside Boston.',
       'Down on Plymouth Bay, 19-year-old Mayflower descendant Pvt. Stoddard Totman enlisted into the Massachusetts coastal regiments; in Stafford, Connecticut, veteran officer Capt. John Blodgett mobilized frontier militia; and along Long Island Sound, Capt. Najah Bennett took command in the 4th Connecticut Militia while Killingworth cousin Elnathan Stevens moderated town revolutionary committees.',
     ],
     primaryProof:
-      'Massachusetts Soldiers and Sailors of the Revolutionary War, Vol. V, p. 41 (Abial Dunham, Drummer, Lexington Alarm Roll of April 19, 1775); Conn. Men in the Revolution.',
+      'Massachusetts Soldiers and Sailors of the Revolutionary War, Vol. V, p. 38 (Abiel Dunham, Drummer, Lexington Alarm Roll of April 19, 1775); Conn. Men in the Revolution.',
     participants: [
       {
         personId: 'abial-dunham-sr',
         roleInEvent: 'Minuteman Drummer on the April 19, 1775 Lexington Alarm',
         branchTag: 'Grandma Ruth Muller · Call–Dunham Line',
-        detail: 'Marched April 19, 1775 from Attleborough in Capt. Richardson’s Co. and re-deployed on the 1776 and 1780 Rhode Island alarms.',
+        detail: 'Marched April 19, 1775 from Attleborough in Capt. Willmarth’s Co. and served again in Rhode Island in 1778, 1779 and 1780.',
       },
       {
         personId: 'stoddard-totman',
@@ -815,7 +815,7 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
       'With enlistments expiring on December 31, Washington staked everything on the "Ten Crucial Days" — recrossing the ice-choked Delaware to strike Trenton, holding Assunpink Creek on January 2, defeating British regulars at Princeton on January 3, 1777, and marching north up the Somerset hills into Morristown winter quarters.',
     ],
     familyHowAndWhy: [
-      'January 4–5, 1777 produced the single most astonishing geographic convergence in our entire archive. Marching north from the smoke of Princeton with the 160 ragged survivors of Col. Christopher Lippitt’s Rhode Island Continental Regiment was Dad’s paternal ancestor Pvt. Levi Bliss (who had persuaded his men to stay past their expiring enlistments).',
+      'January 4–5, 1777 may have brought three branches of the family to the same few miles of road. Marching north from the smoke of Princeton were the 160 ragged survivors of Col. Christopher Lippitt’s Rhode Island Continental Regiment. The Bliss genealogy says Dad’s paternal ancestor Levi Bliss is said to have been one of them, though no roll naming him has been found yet.',
       'Washington halted that exhausted column overnight in the tiny crossroads village of Pluckemin, Somerset County, New Jersey — where local farm families fed the troops. Living right in Pluckemin that winter were 83-year-old Johann Georg Dippel, George Teeple, and Edward Montanye (Dad’s future Teeple line). And five miles up that exact road at Basking Ridge lived militia commander Capt. Garrett Miller Sr. and teenage Pvt. Peter Miller (Mom’s maternal line)! Later that year British troops captured Capt. Garrett Miller Sr.; refusing to abandon the Patriot cause, he died a prisoner of war in British-occupied New York on October 6, 1777.',
     ],
     primaryProof:
@@ -825,7 +825,7 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
         personId: 'levi-bliss',
         roleInEvent: 'Private, Col. Lippitt’s R.I. Regt. (Delaware, Trenton, Princeton & Pluckemin)',
         branchTag: 'Dad Bob Hicks · Bliss Line',
-        detail: 'Extended his winter enlistment at Washington’s plea, fought at Assunpink Creek and Princeton, and marched straight through Pluckemin on Jan. 4–5, 1777.',
+        detail: 'Said to have served in this regiment, which fought at Assunpink Creek and Princeton and passed through Pluckemin on Jan. 4–5, 1777.',
       },
       {
         personId: 'capt-garrett-miller',
@@ -1211,7 +1211,7 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
     headline: 'The American Civil War — 47 Direct, Brother & First-Cousin Union Servicemen (and 0 Confederates) Across 8 States',
     stakesBadge: '47 Uniformed Union Kin (+1 Draft & +7 2nd Cousins) · 0 Confederate · 8 Gold-Star Wartime Dead',
     popupHook:
-      'An exhaustive audit of every brother, stepbrother, uncle, and male first cousin across Free and divided Border States uncovered 47 uniformed Union servicemen (+7 second cousins) — and 0 Confederates.',
+      'A search for every brother, stepbrother, uncle, and male first cousin across Free and divided Border States has found 47 uniformed Union servicemen (+7 second cousins) and no Confederates so far.',
     imageUrl: './docs/tree/civil-war-16th-ny-artillery.jpg',
     imageCaption:
       'Union volunteer artilleryman — representing 47 verified direct, brother, uncle, and first-cousin Union soldiers & sailors (plus 7 second cousins and 0 Confederates) across NY, MI, IN, OH, KY, W.Va., MO, and IA.',
@@ -1222,8 +1222,8 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
       'Inside those Border States, the war was an intimate neighborhood struggle that regularly split brothers and cousins onto opposite sides: Confederate raiders burned B&O Railroad bridges in western Virginia, Confederate armies invaded Kentucky, and bushwhackers terrorized pro-Union German farmsteads along the Missouri River.',
     ],
     familyHowAndWhy: [
-      'Checking not only direct grandfathers but every brother, stepbrother, brother-in-law, uncle, and male first cousin across the tree yielded an extraordinary verdict: 47 uniformed Union servicemen (plus July 1863 Union draft registrant Robert Hicks Sr. and 7 verified second-cousin Union soldiers) and 0 Confederates — 100.0% Union blue. On the paternal New York & New England side (15 uniformed + 1 draft), Cavan immigrant Pvt. James B. Hicks (16th N.Y. Heavy Art.), Lt. Samuel L. Bliss, and Seaman Jesse M. Buell (U.S. Navy) stood alongside Sarah Dockstader Bliss’s three brothers — Gold-Star Pvt. Daniel Doxtader (36th Ind., d. Nashville 1862), Deep Bottom amputee Pvt. Philander Doxtader (115th N.Y.), and Shiloh survivor Sgt. Albert Doxtader — plus Henry DeWitt Call’s six Purinton first cousins, including 1st Lt. Alfred B. Purinton (4th Mich. Cav., present at the May 10, 1865 capture of Confederate President Jefferson Davis) and Pvts. Thomas & Oscar Purinton, who served in the exact same 6th West Virginia Union Infantry as maternal ancestor Capt. Samuel Holt!',
-      'Across Indiana, Ohio, and the slaveholding Border States of Kentucky, West Virginia, and Missouri, free-soil Quaker, upland mountaineer, and German "Forty-Eighter" convictions held 100% firm (32 uniformed Union kin, 0 Confederate): Vicksburg martyr Pvt. Adam Ferrell (34th Ind.), Pvt. John A. Pittser (60th Ohio), Andersonville survivor Pvt. John B. Kimbrell (14th Ky. Cav. & 4th Ky. Mtd. Inf.) and his brother Cpl. David B. Kimbrell (8th Ky. Inf., Lookout Mountain), Capt. Samuel Holt (6th & 17th W.Va. Inf.) with 14 McGee, Gandy, Howard, Hartley, Orr, Stutler, Upton & Cochran brothers and cousins (including Andersonville martyr Pvt. Joseph N. Stutler), and in Missouri/Iowa Pvt. Christian H. Gerding (54th Enrolled Mo. Militia), Cpl. Conrad Biesemeier & Gold-Star brother Pvt. Friedrich Christian Biesemeier (5th Iowa Cav., DOW Jan. 1865), Cpl. August Altheide (4th Mo. Cav., Pea Ridge), and Pvt. Herman Lefholz (49th Mo. Inf.).',
+      'Checking not only direct grandfathers but every brother, stepbrother, brother-in-law, uncle, and male first cousin across the tree has found 47 uniformed Union servicemen (plus July 1863 Union draft registrant Robert Hicks Sr. and 7 verified second-cousin Union soldiers) and no Confederates so far. A few of these men still need a record tying the soldier to the family. On the paternal New York & New England side (15 uniformed + 1 draft), Cavan immigrant Pvt. James B. Hicks (16th N.Y. Heavy Art.), Lt. Samuel L. Bliss, and Seaman Jesse M. Buell (U.S. Navy) stood alongside Sarah Dockstader Bliss’s three brothers — Gold-Star Pvt. Daniel Doxtader (36th Ind., d. Nashville 1862), Deep Bottom amputee Pvt. Philander Doxtader (115th N.Y.), and Shiloh survivor Sgt. Albert Doxtader — plus Henry DeWitt Call’s six Purinton first cousins, including 1st Lt. Alfred B. Purinton (4th Mich. Cav., present at the May 10, 1865 capture of Confederate President Jefferson Davis) and Pvts. Thomas & Oscar Purinton, who served in the exact same 6th West Virginia Union Infantry as maternal ancestor Capt. Samuel Holt!',
+      'Across Indiana, Ohio, and the slaveholding Border States of Kentucky, West Virginia, and Missouri, free-soil Quaker, upland mountaineer, and German "Forty-Eighter" convictions show in every soldier found so far (32 uniformed Union kin, 0 Confederate): Vicksburg martyr Pvt. Adam Ferrell (34th Ind.), Pvt. John A. Pittser (60th Ohio), Pvt. John B. Kimbrell (14th Ky. Cav.) and his brother Cpl. David B. Kimbrell (8th Ky. Inf., Lookout Mountain), Capt. Samuel Holt (6th & 17th W.Va. Inf.) with 14 McGee, Gandy, Howard, Hartley, Orr, Stutler, Upton & Cochran brothers and cousins (including Andersonville martyr Pvt. Joseph N. Stutler), and in Missouri/Iowa Pvt. Christian H. Gerding (54th Enrolled Mo. Militia), Cpl. Conrad Biesemeier & Gold-Star brother Pvt. Friedrich Christian Biesemeier (5th Iowa Cav., DOW Jan. 1865), Cpl. August Altheide (4th Mo. Cav., Pea Ridge), and Pvt. Herman Lefholz (49th Mo. Inf.).',
     ],
     primaryProof:
       'NARA CMSR & Pension Files; Official AG Rosters of NY, MI, IN (Terrell), OH, KY (Speed), W.Va., MO & IA (5th Iowa Cav.): 47 verified immediate-kin Union servicemen (+1 Union draftee, +7 2nd cousins), 0 CSA/MSG.',
@@ -1271,16 +1271,16 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
     yearSort: 1864.5,
     axisYearLabel: '1864',
     yearsSpanLabel: 'July 1863 – Jan. 1865',
-    locationLabel: 'Vicksburg (Miss.), Andersonville POW Camp (Ga.) & Petersburg Trenches (Va.)',
+    locationLabel: 'Vicksburg (Miss.) & Petersburg Trenches (Va.)',
     eraZoneId: 'era-5-civil-war-rails',
     kind: 'war',
     lenses: ['wars', 'crossed'],
-    categoryBadge: 'TRENCHES, POW CAMP & SACRIFICE',
+    categoryBadge: 'TRENCHES & SACRIFICE',
     accentHex: '#1E466E',
-    headline: 'Death at Vicksburg, Survival Inside Andersonville & Parallel Union Trenches at Petersburg',
-    stakesBadge: 'July 26, 1863 Vicksburg sacrifice · Andersonville survivor · 2 branches side by side at Petersburg',
+    headline: 'Death at Vicksburg & Parallel Union Trenches at Petersburg',
+    stakesBadge: 'July 26, 1863 Vicksburg sacrifice · 2 branches side by side at Petersburg',
     popupHook:
-      'Adam Ferrell died winning the Mississippi at Vicksburg; John B. Kimbrell survived Andersonville to name his 1865 baby Ulysses Grant; and two unaware branches fought side by side at Petersburg.',
+      'Adam Ferrell died winning the Mississippi at Vicksburg; a Kentucky family named its 1865 baby Ulysses Grant; and two unaware branches fought side by side at Petersburg.',
     imageUrl: './docs/tree/summary-art/cp-1864-petersburg-trenches.jpg',
     imageCaption:
       'Summer 1864 Siege of Petersburg, Virginia — where Cavan immigrant Pvt. James B. Hicks (16th N.Y.) and Hoosier/Ohio soldier Pvt. John Andrew Pittser (60th Ohio) held adjacent Union sectors 106 years before their branches married.',
@@ -1289,11 +1289,14 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
       'After Grant split the Confederacy by capturing Vicksburg on July 4, 1863, the war’s final eighteen months ground into industrial trench warfare outside Petersburg, Virginia, and catastrophic mortality inside overcrowded prisons after prisoner exchanges broke down — above all Camp Sumter at Andersonville, Georgia, where nearly 13,000 of 45,000 Union prisoners died of starvation and dysentery.',
     ],
     familyHowAndWhy: [
-      'Three profound family stories unfolded simultaneously across those battlefronts. At Vicksburg, Mississippi, young Indiana father Pvt. Adam Ferrell (Co. H, 34th Indiana Infantry) died in Union service on July 26, 1863 — twenty-two days after Vicksburg fell — leaving widow Betsey Coy and young daughter Nancy Jane Ferrell behind as he was laid in Vicksburg National Cemetery.',
-      priv(168),
+      'Three family stories unfolded during those months. At Vicksburg, Mississippi, young Indiana father Pvt. Adam Ferrell (Co. H, 34th Indiana Infantry) died in Union service on July 26, 1863 — twenty-two days after Vicksburg fell — leaving widow Betsey Coy and young daughter Nancy Jane Ferrell behind as he was laid in Vicksburg National Cemetery.',
+      privFix(168, [
+        'In Georgia, Kentucky Union soldier Pvt. John B. Kimbrell (14th & 4th Ky. Inf.) was captured and endured the open stockade hell of Andersonville Prison; walking home gaunt to Kentucky in 1865, he and Tempa Curtis named their newborn son born July 12, 1865 Ulysses Grant Kimbrell!',
+        'In Kentucky, Pvt. John B. Kimbrell served with the 14th Kentucky Cavalry until September 1863. He is probably the John who, with Tempa Curtis, named a son born July 12, 1865 Ulysses Grant Kimbrell.',
+      ]),
     ],
     primaryProof:
-      'Vicksburg National Cemetery Roll (Pvt. Adam Ferrell, d. July 26, 1863); NARA Andersonville POW & Kentucky Pension File of John B. Kimbrell; Official Records Series I Vol. XL (Petersburg 1864: 60th Ohio & 16th N.Y. Heavy Art.).',
+      'Vicksburg National Cemetery Roll (Pvt. Adam Ferrell, d. July 26, 1863); 1890 Veterans Schedule, Powell Co., Ky. (John B. Kimbrell); Official Records Series I Vol. XL (Petersburg 1864: 60th Ohio & 16th N.Y. Heavy Art.).',
     participants: [
       {
         personId: 'pvt-adam-ferrell',
@@ -1303,9 +1306,9 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
       },
       {
         personId: 'john-b-kimbrell',
-        roleInEvent: 'Andersonville Confederate POW Camp Survivor (14th & 4th Ky. Inf.)',
+        roleInEvent: 'Private, Co. D, 14th Kentucky Cavalry (1862–1863)',
         branchTag: priv(170),
-        detail: 'Survived starvation inside Camp Sumter (Andersonville, Ga.) and named his July 1865 son Ulysses Grant Kimbrell in honor of the Union commander.',
+        detail: 'Served from Aug. 15, 1862 to Sept. 16, 1863. Probably the John who named his July 1865 son Ulysses Grant Kimbrell.',
       },
       {
         personId: 'john-andrew-pittser',

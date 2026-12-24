@@ -176,7 +176,7 @@ const RAW_DOCS: ArchivalDoc[] = [
     summary:
       'Eyewitness 1775 copperplate engraving of the April 19, 1775 Lexington Alarm paired with the muster roll recording 6th-great-grandfather Abial Dunham marching as Drummer.',
     abstractNotes:
-      'Served 12 days as Drummer in Capt. Caleb Richardson’s Company, Col. Timothy Walker’s Regiment on the alarm of April 19, 1775, with subsequent Rhode Island alarm service in 1776 and 1780.',
+      'Served 9 days as Drummer in Capt. Moses Willmarth’s (9th) Company, Col. John Dagget’s Regiment on the alarm of April 19, 1775 (Vol. V, p. 38), with later service in Rhode Island from 1778 to 1780.',
     relatedPersonIds: ['abial-dunham-sr', 'abial-dunham-jr', 'polly-dunham'],
   },
   {
@@ -189,7 +189,7 @@ const RAW_DOCS: ArchivalDoc[] = [
     citation: 'John Homer Bliss, Bliss Family Genealogy, Eighth Generation, Entry #514, p. 109',
     imageUrl: './docs/tree/bliss-1881-p109-levi.jpg',
     summary:
-      'Archival scan recording Revolutionary War soldier Levi Bliss (#514, 1747–1819), who served in Col. Lippitt’s Rhode Island Regiment in 1776 and pioneered Salisbury, N.Y.',
+      'Archival scan recording Revolutionary War soldier Levi Bliss (#514, 1747–1819), who “it is said” was in Col. Lippitt’s Rhode Island Regiment in 1776, and who moved to Salisbury, N.Y.',
     abstractNotes:
       'Identifies Levi Bliss as son of Abraham Bliss (#182) and Sarah Ormsbee of Rehoboth, Mass., married Feb. 16, 1769 to Elizabeth Bullock, and father of Salisbury pioneer Jacob Bliss (#1409).',
     relatedPersonIds: ['levi-bliss', 'abraham-bliss', 'jacob-bliss'],
@@ -575,7 +575,7 @@ const RAW_DOCS: ArchivalDoc[] = [
     citation: 'Emanuel Leutze, Washington Crossing the Delaware (1851)',
     imageUrl: './docs/tree/washington-delaware-1776.jpg',
     summary:
-      '5th-great-grandfather Pvt. Levi Bliss (1747–1819) served in 1776 in Col. Christopher Lippitt’s Rhode Island Regiment — attached directly to Washington’s main Continental army for the winter Trenton and Princeton campaign.',
+      '5th-great-grandfather Levi Bliss (1747–1819) is said to have served in 1776 in Col. Christopher Lippitt’s Rhode Island Regiment — attached directly to Washington’s main Continental army for the winter Trenton and Princeton campaign.',
     abstractNotes:
       'After the war, Pvt. Levi Bliss migrated from Rehoboth and Cheshire into Salisbury, Herkimer County, N.Y.',
     relatedPersonIds: ['levi-bliss', 'stoddard-totman', 'john-blodgett', 'abial-dunham-sr'],
@@ -647,13 +647,13 @@ const RAW_DOCS: ArchivalDoc[] = [
     title: 'Salisbury Rural Cemetery Register: Section D, Lot 28 & 1888 Call Ledger',
     year: '1856–1888',
     era: 'herkimer',
-    mediaKind: 'scan',
+    mediaKind: 'summary',
     repository: 'Town of Salisbury Cemetery Inscriptions & Rev. Samuel Call Marriage Register',
     citation: 'Salisbury Rural Cemetery Sec. D Lot 28; Little Falls Methodist Ledger, June 20, 1888',
     imageUrl: './docs/tree/ia-ny-herkimer-1893-salisbury-chapter.jpg',
-    sheetHeader: 'HERKIMER COUNTY PRIMARY TRANSCRIPT · PLOT D-28 & MARRIAGE LEDGER',
+    sheetHeader: 'RESEARCH NOTE · THE PICTURE IS AN 1893 HISTORY PAGE',
     summary:
-      'Cemetery plot register and ministerial marriage record identifying Robert Hicks Sr. (1823–1882), first wife Mary Ann Cassidy (1826–1861), and second wife Harriet Bennet.',
+      'Research note. The picture is a page about Salisbury from an 1893 county history, not the cemetery or marriage register. Cemetery plot register and ministerial marriage record identifying Robert Hicks Sr. (1823–1882), first wife Mary Ann Cassidy (1826–1861), and second wife Harriet Bennet.',
     abstractNotes:
       'Plot D-28 stones: Robert Hicks (1823–1882); Mary A. Hicks (1826–1861); daughters Mary E. (1854–1856), Delilah (1856–1856), and Dulfiny (1856–1856). Daughter Emma Ann Hicks’s June 20, 1888 marriage to Patrick Scannell at Little Falls names parents Robert Hicks & Mary Ann Cassidy.',
     relatedPersonIds: ['robert-hicks-sr', 'mary-cassidy', 'robert-h-hicks'],
@@ -663,13 +663,13 @@ const RAW_DOCS: ArchivalDoc[] = [
     title: '1850 Town of Norway Mortality Schedule: Widow Hannah Hicks (b. c. 1766)',
     year: 'May 1850',
     era: 'herkimer',
-    mediaKind: 'scan',
+    mediaKind: 'summary',
     repository: 'U.S. Federal Census Mortality Schedules, Herkimer County, New York (1850)',
     citation: 'NARA Microfilm, 1850 Mortality Schedule, Town of Norway, Herkimer Co., N.Y.',
     imageUrl: './docs/tree/ia-ny-herkimer-1893-town-of-norway.jpg',
-    sheetHeader: 'FEDERAL MORTALITY SCHEDULE · TOWN OF NORWAY, HERKIMER CO., N.Y. (1850)',
+    sheetHeader: 'RESEARCH NOTE · THE PICTURE IS AN 1893 HISTORY PAGE',
     summary:
-      'Federal census mortality entry recording the death of an 84-year-old Hicks widow in the exact Herkimer County town where Robert Hicks Sr. resided in the 1850s–1860s.',
+      'Research note. The picture is a page about Norway from an 1893 county history, not the 1850 schedule. No link between Hannah and our family has been shown. Federal census mortality entry recording the death of an 84-year-old Hicks widow in the exact Herkimer County town where Robert Hicks Sr. resided in the 1850s–1860s.',
     abstractNotes:
       'Entry: Hannah Hicks, age 84 (born c. 1766 in New York), marital status: Widowed, died: May 1850 in Town of Norway, Herkimer County, N.Y., cause: Old age.',
     relatedPersonIds: ['robert-hicks-sr'],
@@ -679,13 +679,13 @@ const RAW_DOCS: ArchivalDoc[] = [
     title: 'Fountain County Marriage Consent & Notices: Mart Kimbrell & Florence Pittser',
     year: 'Dec. 18, 1920',
     era: 'modern',
-    mediaKind: 'scan',
+    mediaKind: 'summary',
     repository: 'Fountain County Clerk Marriage Records & Covington / Attica Newspaper Archives',
     citation: 'Attica Daily Tribune & Covington Republican, Dec. 1920 (Wingate / Hillsboro)',
     imageUrl: './docs/tree/ia-in-fountain-1881-cain-twp-hillsboro.jpg',
-    sheetHeader: 'FOUNTAIN & MONTGOMERY COUNTY VITAL RECORD ABSTRACT · DEC. 1920',
+    sheetHeader: 'RESEARCH NOTE · THE PICTURE IS AN 1881 HISTORY PAGE',
     summary:
-      'County marriage license and Indiana press notices documenting the 1920 marriage of maternal great-grandparents Mart Howard Kimbrell and Florence Marie Pittser.',
+      'Research note. The picture is a page about Cain Township from an 1881 county history, not the 1920 record. County marriage license and Indiana press notices documenting the 1920 marriage of maternal great-grandparents Mart Howard Kimbrell and Florence Marie Pittser.',
     abstractNotes:
       'Records groom Mart H. Kimbrell (18, farmer of Wingate, Montgomery Co., son of Mr. & Mrs. Grant Kimbrell) and bride Florence M. Pittser (17, daughter of Mr. & Mrs. William Pittser, west of Hillsboro, Fountain Co.), with signed written parental consents filed.',
     relatedPersonIds: ['mart-kimbrell', 'florence-pittser', 'william-pittser', 'grant-kimbrell', 'les-kimbrell'],
@@ -817,11 +817,11 @@ const RAW_DOCS: ArchivalDoc[] = [
     title: priv(547),
     year: priv(548),
     era: 'modern',
-    mediaKind: 'scan',
+    mediaKind: 'summary',
     repository: 'Lafayette School Corporation · Lafayette Jefferson High School Wall of Fame Archives',
     citation: priv(549),
     imageUrl: './docs/tree/wm-lafayette-tippecanoe-courthouse-1884.jpg',
-    sheetHeader: 'LAFAYETTE JEFFERSON HIGH SCHOOL WALL OF FAME · CLASS OF 2001 INDUCTEE',
+    sheetHeader: 'RESEARCH NOTE · THE PICTURE SHOWS THE COURTHOUSE',
     summary:
       priv(550),
     abstractNotes:
@@ -830,18 +830,18 @@ const RAW_DOCS: ArchivalDoc[] = [
   },
   {
     id: 'doc-cavan-1849-marriage',
-    title: 'SOLVED: March 15, 1849 Killeshandra Civil Marriage — Robert Hicks & Mary Anne Cassidy',
+    title: 'March 15, 1849 Killeshandra Marriage Index — Robert Hicks & Mary Anne Cassidy',
     year: 'March 15, 1849 · Co. Cavan, Ireland',
     era: 'herkimer',
-    mediaKind: 'scan',
+    mediaKind: 'summary',
     repository: 'Ireland Civil Registration Marriages, 1845–1958 · Killeshandra District, County Cavan',
     citation: 'FamilySearch ARK 1:1:QGVD-4CKM & 1:1:FGNJ-L32 · Killeshandra, Co. Cavan, March 15, 1849',
     imageUrl: './docs/tree/wm-killeshandra-parish-church-cavan.jpg',
-    sheetHeader: 'IRELAND CIVIL MARRIAGE REGISTER · KILLESHANDRA, COUNTY CAVAN · 15 MARCH 1849',
+    sheetHeader: 'RESEARCH NOTE · THE PICTURE SHOWS THE CHURCH',
     summary:
-      'The primary civil marriage registration that cracks the 200-year paternal Hicks brick wall: proves Robert Hicks Sr. (1823–1882) was born in Ulster, married Mary Anne Cassidy in Killeshandra, County Cavan, Ireland on March 15, 1849 during the Great Famine, and names his father RICHARD HICKS and her father WILLIAM CASSIDY.',
+      'Research note about an index entry. The picture shows the Killeshandra church, not the record. The index lists a Robert Hicks, son of Richard, marrying Mary Anne Cassidy, daughter of William, in Killeshandra on March 15, 1849. This is probably our Robert Hicks Sr. (1823–1882), but a picture of the entry is still needed.',
     abstractNotes:
-      'Verbatim indexed fields — Date: 15 March 1849; Parish/District: Killeshandra, County Cavan, Ireland; Groom: Robert Hicks (bachelor, full age); Groom’s Father: Richard Hicks; Bride: Mary Anne Cassidy (spinster); Bride’s Father: William Cassidy. Corroborated by Griffith’s Valuation (Sheet 19, Killeshandra: William Cassidy in Drumconlester & John Hicks in adjacent Drumbullion) and 1860–1880 N.Y. census enumerations recording Robert, Mary A., eldest son Christopher (b. 1849–50 Ireland), and brothers James B., William, and Samuel Hicks all born in Ireland.',
+      'From the index — Date: 15 March 1849; Parish/District: Killeshandra, County Cavan, Ireland; Groom: Robert Hicks (bachelor, full age); Groom’s Father: Richard Hicks; Bride: Mary Anne Cassidy (spinster); Bride’s Father: William Cassidy. Corroborated by Griffith’s Valuation (Sheet 19, Killeshandra: William Cassidy in Drumconlester & John Hicks in adjacent Drumbullion) and 1860–1880 N.Y. census enumerations recording Robert, Mary A., eldest son Christopher (b. 1849–50 Ireland), and brothers James B., William, and Samuel Hicks all born in Ireland.',
     relatedPersonIds: ['robert-hicks-sr', 'mary-cassidy', 'richard-hicks', 'william-cassidy', 'christopher-hicks', 'robert-h-hicks'],
   },
   {
@@ -1173,7 +1173,7 @@ const RAW_DOCS: ArchivalDoc[] = [
     summary:
       'Editorial panorama joining master cartmaker Richard Hix’s stone cottage and cartwright shed on Drumbullion hill in County Cavan (1841 census House 23) and the Liverpool packets Kate Hunter (1849) and President (1851) with Salisbury Center’s 1875 covered bridge and Robert H. Hicks’s general store.',
     abstractNotes:
-      'Accompanies Chapter 3 ("The cartmaker of Drumbullion and two packets from Liverpool"), celebrating the 1889 marriage of Postmaster Robert H. Hicks and schoolteacher Ina A. Bliss beside Spruce Creek.',
+      'Accompanies Chapter 3 ("The cartmaker of Drumbullion and two packets from Liverpool"), celebrating the 1888 marriage of Postmaster Robert H. Hicks and schoolteacher Ina A. Bliss beside Spruce Creek.',
     relatedPersonIds: ['richard-hicks', 'robert-hicks-sr', 'mary-cassidy', 'james-b-hicks', 'robert-h-hicks', 'ina-bliss'],
   },
   {
@@ -1624,14 +1624,14 @@ export const BRICK_WALL_CLUES: BrickWallClue[] = [
     title: 'Killeshandra, Co. Cavan Marriage Register Names Father Richard Hicks',
     source: 'Ireland Civil Registration Marriages (1849), Killeshandra, Co. Cavan (ARK QGVD-4CKM & FGNJ-L32)',
     finding:
-      'Cracks the 200-year paternal mystery: before arriving in Herkimer County, N.Y., Robert Hicks Sr. married Mary Anne Cassidy on March 15, 1849 in Killeshandra, County Cavan, Ulster, Ireland. The civil register explicitly records groom’s father RICHARD HICKS and bride’s father WILLIAM CASSIDY (occupier of Drumconlester townland, Killeshandra Sheet 19 on Griffith’s Valuation).',
+      'Probably our family: an index lists Robert Hicks marrying Mary Anne Cassidy on March 15, 1849 in Killeshandra, County Cavan, Ireland. It gives groom’s father RICHARD HICKS and bride’s father WILLIAM CASSIDY (occupier of Drumconlester townland, Killeshandra Sheet 19 on Griffith’s Valuation).',
     docId: 'doc-cavan-1849-marriage',
   },
   {
     id: 'clue-1860-1880-ireland-census',
     year: '1855–1880 Censuses',
     status: 'verified',
-    title: 'Four Censuses & 1863 Draft Prove Irish Birth & Eldest Son Christopher (b. 1849)',
+    title: 'Four Censuses & 1863 Draft Record Irish Birth & Eldest Son Christopher (b. 1849)',
     source: '1855 & 1865 Stratford NY Census; 1860 Norway Census; 1870, 1875 & 1880 Salisbury Census; 1863 Draft',
     finding:
       'The 1860 Norway census (MC76-RBX), 1863 Stratford Civil War Draft (age 42), and 1870/1880 Salisbury censuses all record Robert Hicks Sr. and Mary Ann Cassidy born in IRELAND (with both parents born in Ireland), and reveal an older Irish-born first son, Christopher Hicks (b. c. 1849–50 in Cavan before their early-1850s famine crossing), older half-brother/brother to Robert H. Hicks (1858–1954) and Emma Ann Scannell (1860–1898).',
@@ -1957,7 +1957,7 @@ export const PERSON_VISUALS: Record<string, PersonVisual> = {
   },
   'abbie-teeple': {
     imageUrl: './docs/tree/syracuse-erie-canal.jpg',
-    caption: 'Historic downtown Syracuse, N.Y. — home of Abbie Wood (Teeple) Hicks (1891–1940) and Seward Bliss Hicks.',
+    caption: 'Historic downtown Syracuse, N.Y. — home of Abbie Wood (Teeple) Hicks (1888–1969) and Seward Bliss Hicks.',
     docId: 'doc-photo-syracuse',
     kindLabel: 'Syracuse Landmark',
   },
@@ -2017,7 +2017,7 @@ export const PERSON_VISUALS: Record<string, PersonVisual> = {
   },
   'levi-bliss': {
     imageUrl: './docs/tree/washington-delaware-1776.jpg',
-    caption: '1776 Winter Campaign — Pvt. Levi Bliss served in Col. Christopher Lippitt’s Rhode Island Regiment attached to Washington’s Continental Army.',
+    caption: '1776 Winter Campaign — Levi Bliss is said to have served in Col. Christopher Lippitt’s Rhode Island Regiment attached to Washington’s Continental Army.',
     docId: 'doc-art-washington-delaware',
     kindLabel: 'Rev. War Plate',
   },
