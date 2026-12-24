@@ -27,6 +27,13 @@
 .wars.is-dark .wars-band:focus-visible path:first-child {
   filter: brightness(1.25);
 }
+.wars-art {
+  opacity: 0.74;
+  pointer-events: none;
+}
+.wars-panel .wars-credit {
+  margin-top: 26px;
+}
 .wars-title,
 .wars-medal-name {
   font-family: 'Newsreader', Georgia, serif;

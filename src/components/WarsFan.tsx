@@ -45,6 +45,17 @@ function arcPath(r: number, a0: number, a1: number): string {
   return `M ${pt(a0)} A ${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${pt(a1)}`
 }
 
+/** The box around a slice, so its art can cover it */
+function sliceBox(r0: number, r1: number, a0: number, a1: number) {
+  const angles = [a0, a1, ...[-180, -90, 0].filter((a) => a > a0 && a < a1)]
+  const pts = angles.flatMap((a) => [polar(r0, a), polar(r1, a)])
+  const xs = pts.map((p) => p[0])
+  const ys = pts.map((p) => p[1])
+  const x = Math.min(...xs)
+  const y = Math.min(...ys)
+  return { x, y, width: Math.max(...xs) - x, height: Math.max(...ys) - y }
+}
+
 const cellLabel = (p: WarPerson) =>
   (p.label ?? p.name) + (p.fate?.includes('died') ? ' †' : '')
 
@@ -212,7 +223,9 @@ export function WarsFan({
   const { id: movingId, t } = opening
   const settled = t === 0 || t === 1
   const bandIn = R * (small ? 0.17 : 0.12)
-  const bandOut = R * (small ? 0.6 - 0.31 * t : 0.32 - 0.1 * t)
+  const bandOut = R * (small ? 0.58 - 0.29 * t : 0.3 - 0.08 * t)
+  // The names stop short of the edge, so each war's art shows clear around the outside
+  const namesOut = R * (small ? 0.82 : 0.86)
   const maxType = small ? 13 : 12.5 + 4 * t
 
   const slices = useMemo(() => {
@@ -255,8 +268,8 @@ export function WarsFan({
           >
             {slices.map(({ war, a0, a1 }, i) => {
               const people = byKin(war)
-              const rings = bestRings(people, bandOut, R, a1 - a0, maxType)
-              const cells = layoutCells(people, rings, bandOut, R, a0, a1)
+              const rings = bestRings(people, bandOut, namesOut, a1 - a0, maxType)
+              const cells = layoutCells(people, rings, bandOut, namesOut, a0, a1)
               const readable = !small || cells.every((c) => fitLabel(c, maxType).size >= 7.6)
               const mid = (a0 + a1) / 2
               const isOpen = war.id === movingId && t > 0.5
@@ -266,6 +279,24 @@ export function WarsFan({
               const [lx, ly] = polar(bandMid, mid)
               return (
                 <g key={war.id}>
+                  <clipPath id={`wars-art-${war.id}`}>
+                    <path d={wedgePath(bandOut, R, a0, a1)} />
+                  </clipPath>
+                  <image
+                    className="wars-art"
+                    href={`./docs/tree/wars/${war.id}.webp`}
+                    {...sliceBox(bandOut, R, a0, a1)}
+                    preserveAspectRatio={`${war.artSide === 'right' ? 'xMax' : 'xMid'}YMin slice`}
+                    clipPath={`url(#wars-art-${war.id})`}
+                  />
+                  <path
+                    d={wedgePath(bandOut, R, a0, a1)}
+                    fill="transparent"
+                    stroke={gap}
+                    strokeWidth={small ? 1.5 : 3}
+                    style={{ cursor: 'pointer' }}
+                    onClick={() => showWar(war.id === warId ? null : war.id)}
+                  />
                   <g
                     className="wars-band"
                     role="button"
@@ -287,7 +318,7 @@ export function WarsFan({
                         <path id="wars-title-arc" d={arcPath(bandMid - 5, a0, a1)} fill="none" />
                         <text className="wars-title" fill={ink} fontSize={Math.min(22, (bandOut - bandIn) * 0.42)}>
                           <textPath href="#wars-title-arc" startOffset="50%" textAnchor="middle">
-                            {war.title}
+                            {war.title.length > 24 ? war.short.join(' ') : war.title}
                           </textPath>
                         </text>
                       </>
@@ -331,7 +362,7 @@ export function WarsFan({
                         <path
                           d={wedgePath(c.r0, c.r1, c.a0, c.a1)}
                           fill={cellFill(person, lit)}
-                          fillOpacity={person.check === 'unproven' ? 0.78 : 1}
+                          fillOpacity={lit ? 1 : 0.76}
                           stroke={gap}
                           strokeWidth={small ? 0.5 : 1.2}
                         />
@@ -444,6 +475,7 @@ export function WarsFan({
                   </section>
                 )
               })}
+              <p className="wars-line wars-credit">Behind the names: {openWar.art}</p>
               <nav className="wars-next" aria-label="Other wars">
                 {[-1, 1].map((d) => {
                   const next = WARS[WARS.indexOf(openWar) + d]
