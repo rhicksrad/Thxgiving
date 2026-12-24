@@ -1,3 +1,4 @@
+import { priv } from '../data/treePrivate'
 import React, { useEffect, useMemo } from 'react'
 import type L from 'leaflet'
 import {
@@ -539,7 +540,7 @@ export const HISTORICAL_MAP_EPOCHS: readonly HistoricalMapEpochPlate[] = [
     year: 1955,
     title: 'GI Bill Land-Grant Engineering & Mid-Century Atlas',
     mediumTag: '1955 · Turquoise-Teal Drafting Border, Slide-Rule & Tower',
-    src: './docs/tree/plates/epochs/epoch-1955-gi-bill-campus.jpg',
+    src: priv(2232),
     paperOpacity: 0.36,
     darkOpacity: 0.18,
     sepia: 0.08,

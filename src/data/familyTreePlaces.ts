@@ -1,3 +1,4 @@
+import { priv } from './treePrivate'
 import { PEOPLE_MAP, type PersonNode } from './familyTreePeople'
 import { getLifespanRange } from './familyTreeStories'
 
@@ -39,7 +40,7 @@ const GAZETTEER: GazetteerMatch[] = [
     lng: 13.405,
     zoom: 11,
     imageUrl: './docs/tree/wm-hille-westphalia-windmill-farm.jpg',
-    caption: 'Berlin, Germany — where bass vocalist Nick Gerding performed Mozart’s Die Zauberflöte with the Berlin Opera Academy, returning to Germany nearly two centuries after his Westphalian and Rhineland ancestors emigrated.',
+    caption: priv(1671),
     docId: 'doc-wm-hille-westphalia-windmill-farm',
   },
   {
@@ -49,7 +50,7 @@ const GAZETTEER: GazetteerMatch[] = [
     lng: 8.6724,
     zoom: 11,
     imageUrl: './docs/tree/wm-hille-westphalia-windmill-farm.jpg',
-    caption: 'Heidelberg, Germany — where Pepperdine baritone vocalist Jack Gerding studied classical music abroad near his maternal and paternal Rhineland ancestral homelands.',
+    caption: priv(1672),
     docId: 'doc-wm-hille-westphalia-windmill-farm',
   },
   {
@@ -59,7 +60,7 @@ const GAZETTEER: GazetteerMatch[] = [
     lng: -118.7098,
     zoom: 12,
     imageUrl: './docs/tree/purdue-bell-tower.jpg',
-    caption: 'Pepperdine University overlooking the Pacific at Malibu, California — collegiate music and opera alma mater of brothers Jack Gerding and Nick Gerding.',
+    caption: priv(1673),
     docId: 'doc-photo-pepperdine',
   },
   {
@@ -69,7 +70,7 @@ const GAZETTEER: GazetteerMatch[] = [
     lng: -76.3253,
     zoom: 9,
     imageUrl: './docs/tree/wwii-proximity-fuze-plate.jpg',
-    caption: 'United States Navy fleet waters — active-duty naval service of Xavier Hicks, continuing four centuries of family seafaring from the 1620 Mayflower and 1864 Union Navy to World War II.',
+    caption: priv(1674),
     docId: 'doc-wwii-proximity-fuze',
   },
 
@@ -487,7 +488,7 @@ const GAZETTEER: GazetteerMatch[] = [
     lng: -70.9285,
     zoom: 11,
     imageUrl: './docs/tree/pilgrims-going-to-church.jpg',
-    caption: 'North Shore & Merrimack parishes of Salem Village, Wenham, Ipswich, and Chelmsford — home of Samuel Abbe (before moving to Windham in 1697) and Edward Spalding.',
+    caption: priv(1675),
     docId: 'doc-art-pilgrims-church',
   },
   {
@@ -679,7 +680,7 @@ const GAZETTEER: GazetteerMatch[] = [
     lng: -74.9183,
     zoom: 12,
     imageUrl: './docs/tree/ai-wanakena-adirondack-camp.jpg',
-    caption: 'Wanakena on the Oswegatchie River & Cranberry Lake in the northern Adirondacks — Bob and Sarah Hicks’s cherished annual summer camp.',
+    caption: priv(1676),
     docId: 'doc-photo-wanakena-bridge',
   },
   {
@@ -759,7 +760,7 @@ const GAZETTEER: GazetteerMatch[] = [
     lng: -76.1474,
     zoom: 12,
     imageUrl: './docs/tree/syracuse-erie-canal.jpg',
-    caption: 'Syracuse & DeWitt, New York — home of the Hicks, Teeple, Muller, Spencer, and Jutton families, and birthplace of Bill, Bob & John Hicks.',
+    caption: priv(1677),
     docId: 'doc-syracuse-1942-charles',
   },
 
@@ -932,9 +933,9 @@ const GAZETTEER: GazetteerMatch[] = [
     lat: 38.627,
     lng: -90.1994,
     zoom: 11,
-    imageUrl: './docs/tree/kyle-gerding-mid-america-emmy.jpg',
-    caption: 'St. Louis, Missouri — newsroom seat of KSDK (5 On Your Side), where Kyle Gerding won a 50th Annual Mid-America Emmy Award for Evening Newscast ("House Explosion 5PM").',
-    docId: 'doc-kyle-gerding-mid-america-emmy',
+    imageUrl: priv(184),
+    caption: priv(1678),
+    docId: priv(186),
   },
   {
     keywords: ['valparaiso', 'porter co'],
@@ -943,7 +944,7 @@ const GAZETTEER: GazetteerMatch[] = [
     lng: -87.0611,
     zoom: 12,
     imageUrl: './docs/tree/purdue-bell-tower.jpg',
-    caption: 'Valparaiso in northwestern Indiana — home of Kevin & Cindy Hicks and Avery, Carson, Xavier, and Maddie Hicks.',
+    caption: priv(1679),
     docId: 'doc-photo-purdue-bell-tower',
   },
   {
@@ -953,7 +954,7 @@ const GAZETTEER: GazetteerMatch[] = [
     lng: -86.1626,
     zoom: 12,
     imageUrl: './docs/tree/indiana-statehouse-indianapolis.jpg',
-    caption: 'Indianapolis & the Indiana Statehouse — home of Bill & Charlotte Hicks and seat of Bob Hicks’s 1976 Sagamore of the Wabash and Sarah Hicks’s State Textbook Committee appointments.',
+    caption: priv(1680),
     docId: 'doc-photo-indiana-statehouse',
   },
   {
@@ -963,7 +964,7 @@ const GAZETTEER: GazetteerMatch[] = [
     lng: -85.8253,
     zoom: 12,
     imageUrl: './docs/tree/wabash-river-lafayette.jpg',
-    caption: 'Swayzee in north-central Indiana — home of John Charles & Tammy Hicks.',
+    caption: priv(1681),
     docId: 'doc-buell-1956-hicks',
   },
   {
@@ -1003,7 +1004,7 @@ const GAZETTEER: GazetteerMatch[] = [
     lng: -86.9081,
     zoom: 13,
     imageUrl: './docs/tree/purdue-university-hall.jpg',
-    caption: 'Purdue University in West Lafayette, Indiana — campus of Prof. Charles R. Hicks, GI Bill engineer Les Kimbrell (’53), Bill Hicks (’66), Bob Hicks (’75), and Avery Hicks.',
+    caption: priv(1682),
     docId: 'doc-photo-purdue',
   },
   {
@@ -1013,7 +1014,7 @@ const GAZETTEER: GazetteerMatch[] = [
     lng: -86.8753,
     zoom: 12,
     imageUrl: './docs/tree/lafayette-courthouse-in.jpg',
-    caption: 'Lafayette, Indiana — 1016 S. 22nd St., First Baptist Church (1970), Kimbrell’s Garage, Southwestern & Wea Ridge Middle Schools, and LSC Board of School Trustees.',
+    caption: priv(1683),
     docId: 'doc-photo-lafayette-courthouse',
   },
 
@@ -1085,7 +1086,7 @@ const GAZETTEER: GazetteerMatch[] = [
     lng: -92.3288,
     zoom: 13,
     imageUrl: './docs/tree/wm-mizzou-jesse-hall-quadrangle.jpg',
-    caption: 'Francis Quadrangle, Jesse Hall, and the School of Journalism at Mizzou in Columbia, Missouri — where student-government leaders Kelly Hicks and Ryan Gerding met.',
+    caption: priv(1684),
     docId: 'doc-wm-mizzou-jesse-hall-quadrangle',
   },
   {
@@ -1095,7 +1096,7 @@ const GAZETTEER: GazetteerMatch[] = [
     lng: -94.4636,
     zoom: 12,
     imageUrl: './docs/tree/wm-raytown-jackson-county-santa-fe-trail.jpg',
-    caption: 'Raytown in Brooking Township, Jackson County, Missouri — lifelong community of Merle & Myrtle ("Mickey") Woody, WWII U.S. Army veteran & Woody’s Carpets founder Ronald H. Woody (RHS ’45), and early married home of Mike & Linda (Woody) Gerding.',
+    caption: priv(1685),
     docId: 'doc-wm-raytown-jackson-county-santa-fe-trail',
   },
   {
@@ -1105,7 +1106,7 @@ const GAZETTEER: GazetteerMatch[] = [
     lng: -94.8467,
     zoom: 12,
     imageUrl: './docs/tree/wm-missouri-historical-map-1850s.jpg',
-    caption: 'Missouri River port city of St. Joseph in Buchanan County — home of Charles Henry Tiedt (1905–1950), Adria Leola Harris (1905–1989), and 1932 birthplace of W. Louise (Tiedt) Woody.',
+    caption: priv(1686),
     docId: 'doc-wm-missouri-historical-map-1850s',
   },
   {
@@ -1135,7 +1136,7 @@ const GAZETTEER: GazetteerMatch[] = [
     lng: -94.3822,
     zoom: 11,
     imageUrl: './docs/tree/wm-lees-summit-historic-downtown.jpg',
-    caption: 'Lee’s Summit and Eastern Jackson County in Greater Kansas City, Missouri — home of Mike & Linda (Woody) Gerding, Ryan & Kelly (Hicks) Gerding, and sons Jack, Kyle, and Nick.',
+    caption: priv(1687),
     docId: 'doc-wm-lees-summit-historic-downtown',
   },
   {
@@ -1303,7 +1304,7 @@ export function buildPersonStandardJourney(person: PersonNode): PersonJourneySto
     middleCandidates.push({
       raw: 'Purdue University, West Lafayette, Ind.',
       yearHint: '1970–1975',
-      note: 'Graduated Purdue University (Class of 1975) after marrying Sarah Jane Kimbrell at First Baptist Church in Aug. 1970.',
+      note: priv(1688),
     })
     middleCandidates.push({
       raw: 'Indiana Statehouse, Indianapolis (Sagamore of the Wabash)',

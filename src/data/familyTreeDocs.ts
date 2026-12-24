@@ -1,3 +1,4 @@
+import { priv } from './treePrivate'
 import { EXPANDED_ARCHIVAL_DOCS } from './familyTreeExpandedDocs'
 import { BESPOKE_PORTRAITS, BESPOKE_PORTRAIT_DOCS } from './familyBespokePortraits'
 import {
@@ -281,11 +282,11 @@ export const ARCHIVAL_DOCS: ArchivalDoc[] = [
     mediaKind: 'scan',
     repository: 'Internet Archive · Harlow Dunham Curtis, Descendants of Thomas (5) Buell (1956)',
     citation: 'Curtis, The Descendants of Thomas (5) Buell, Branch II.5.ii.3.b, p. 145',
-    imageUrl: './docs/tree/buell-1956-p145-hicks.jpg',
+    imageUrl: priv(517),
     summary:
       'Archival scan printed in 1956 tying the Purdue University Hicks household at 1016 S. 22nd Street in Lafayette directly into the New England Buell and Mayflower pedigree.',
     abstractNotes:
-      'Records Ruth Frances Muller marrying Charles Robert Hicks (son of Seward Bliss and Abbie Wood Teeple Hicks) on June 13, 1942 in Syracuse, N.Y., noting his Purdue Statistical Laboratory faculty post and sons William Seward, Robert Peter, and John Charles Hicks.',
+      priv(518),
     relatedPersonIds: ['charles-hicks', 'ruth-muller', 'seward-hicks', 'abbie-teeple', 'bob-hicks'],
   },
 
@@ -352,7 +353,7 @@ export const ARCHIVAL_DOCS: ArchivalDoc[] = [
   },
   {
     id: 'doc-photo-plymouth-rock',
-    title: 'Plymouth Rock (1620) on the Plymouth Harbor Shore',
+    title: priv(519),
     year: '1620 · Plymouth',
     era: 'mayflower',
     mediaKind: 'landmark',
@@ -465,7 +466,7 @@ export const ARCHIVAL_DOCS: ArchivalDoc[] = [
     citation: 'Purdue Bell Tower at the heart of the West Lafayette campus',
     imageUrl: './docs/tree/purdue-university-hall.jpg',
     summary:
-      'Campus home to three branches of the family: Dr. Charles R. Hicks joined the faculty in 1953 (Statistics & Education), Les Kimbrell earned his Mechanical Engineering degree here after WWII, and Bob Hicks graduated in the Class of 1975.',
+      priv(520),
     abstractNotes:
       'Les Kimbrell was also honored on campus as Grand Marshal of the Purdue Grand Prix.',
     relatedPersonIds: ['charles-hicks', 'les-kimbrell', 'bob-hicks', 'ruth-muller'],
@@ -480,10 +481,10 @@ export const ARCHIVAL_DOCS: ArchivalDoc[] = [
     citation: 'Historic limestone dome of the Tippecanoe County Courthouse on Main Street',
     imageUrl: './docs/tree/lafayette-courthouse-in.jpg',
     summary:
-      'Landmark center of Lafayette civic life — hometown of Ryan, Kelly, and Kevin Hicks, where Bob Hicks ("Campaign Bob") spent 38 years in middle-school classrooms and county leadership and Sarah (Kimbrell) Hicks served on the Lafayette School Board.',
+      priv(521),
     abstractNotes:
-      'Just blocks from First Baptist Church (where Bob and Sarah married in August 1970) and Kimbrell’s Garage.',
-    relatedPersonIds: ['bob-hicks', 'sarah-kimbrell', 'ryan-hicks', 'les-kimbrell', 'jane-holt'],
+      priv(522),
+    relatedPersonIds: ['bob-hicks', priv(8), priv(17), 'les-kimbrell', 'jane-holt'],
   },
   {
     id: 'doc-photo-indy-speedway',
@@ -495,10 +496,10 @@ export const ARCHIVAL_DOCS: ArchivalDoc[] = [
     citation: '2.5-mile rectangular oval and Yard of Bricks Timing & Scoring line',
     imageUrl: './docs/tree/indy-500-pagoda-bricks.jpg',
     summary:
-      'Every May, maternal grandfather Les Kimbrell (1924–2007) — charter member of USAC and owner of Kimbrell’s Garage in Lafayette — worked Official Timing & Scoring right above the Start/Finish Yard of Bricks at the Indianapolis 500.',
+      priv(523),
     abstractNotes:
       'Combines Les Kimbrell’s Purdue mechanical engineering training with four decades of Indiana racing history.',
-    relatedPersonIds: ['les-kimbrell', 'sarah-kimbrell'],
+    relatedPersonIds: ['les-kimbrell', priv(8)],
   },
 
   // --- HISTORICAL WAR, VOYAGE & FAMINE PLATES ---
@@ -701,12 +702,12 @@ export const ARCHIVAL_DOCS: ArchivalDoc[] = [
     summary:
       'Beloved 38-year middle-school teacher and athletic director at Southwestern and Wea Ridge Middle Schools, Purdue Class of 1975 alumnus, Sagamore of the Wabash honoree (1976), and Tippecanoe County Republican Party Chairman (2007–2019).',
     abstractNotes:
-      'Husband of Sarah Jane (Kimbrell) Hicks (m. Aug. 1970); father of Kelly (Hicks) Gerding, Kevin Hicks, and Ryan Hicks; grandfather of Jack, Kyle, Nick, Avery, Carson, Xavier, and Maddie.',
-    relatedPersonIds: ['bob-hicks', 'sarah-kimbrell', 'ryan-hicks', 'kelly-gerding', 'kevin-hicks'],
+      priv(524),
+    relatedPersonIds: ['bob-hicks', priv(8), priv(17), priv(19), priv(21)],
   },
   {
     id: 'doc-portrait-charles-hicks',
-    title: 'Faculty Emeritus Portrait of Dr. Charles Robert Hicks (1920–2015)',
+    title: priv(525),
     year: '1920–2015 · Purdue University',
     era: 'modern',
     mediaKind: 'artwork',
@@ -717,7 +718,7 @@ export const ARCHIVAL_DOCS: ArchivalDoc[] = [
       'Joined Purdue University in 1953 after earning his A.B., M.A., and Ph.D. at Syracuse University and engineering quality-control systems on the WWII U.S. Naval Ordnance VT Proximity Fuze at Eastman Kodak.',
     abstractNotes:
       'Author of Fundamental Concepts in the Design of Experiments, Head of Purdue’s Department of Education, co-founder of the American Society for Quality Control (1946), and Lafayette School Board trustee.',
-    relatedPersonIds: ['charles-hicks', 'ruth-muller', 'bob-hicks', 'bill-hicks', 'john-c-hicks'],
+    relatedPersonIds: ['charles-hicks', 'ruth-muller', 'bob-hicks', priv(2), priv(3)],
   },
   {
     id: 'doc-syracuse-1942-charles',
@@ -736,7 +737,7 @@ export const ARCHIVAL_DOCS: ArchivalDoc[] = [
   },
   {
     id: 'doc-debris-1973-charles',
-    title: '1973 Purdue Debris Yearbook: Prof. Charles R. Hicks, President of Phi Beta Kappa',
+    title: priv(526),
     year: '1973 · Purdue University',
     era: 'modern',
     mediaKind: 'scan',
@@ -744,86 +745,86 @@ export const ARCHIVAL_DOCS: ArchivalDoc[] = [
     citation: '1973 Purdue Debris, Phi Beta Kappa Honor Key Spread, p. 368',
     imageUrl: './docs/tree/debris-1973-charles-hicks-pbk.jpg',
     summary:
-      'Digitized 1973 Purdue University yearbook page recording Dr. Charles R. Hicks serving as President of Purdue’s Phi Beta Kappa chapter during his leadership of teacher education and experimental statistics.',
+      priv(527),
     abstractNotes:
       'Credits Archives and Special Collections, Purdue University Libraries.',
     relatedPersonIds: ['charles-hicks', 'bob-hicks'],
   },
   {
-    id: 'doc-debris-1966-bill',
-    title: '1966 Purdue Debris Yearbook: William S. "Bill" Hicks (Back Row, Right)',
+    id: priv(271),
+    title: priv(528),
     year: '1966 · Purdue University',
     era: 'modern',
     mediaKind: 'scan',
     repository: 'Purdue University Libraries e-Archives · 1966 Debris, p. 374 (ptr 42424)',
     citation: '1966 Purdue Debris, Off-Campus Men’s Association (Ward), p. 374',
-    imageUrl: './docs/tree/debris-1966-bill-hicks-oma.jpg',
+    imageUrl: priv(529),
     summary:
-      'Digitized 1966 Purdue University yearbook group portrait picturing Bob Hicks’s eldest brother William Seward "Bill" Hicks ("W. Hicks", back row, far right in glasses) during his undergraduate years in West Lafayette.',
+      priv(530),
     abstractNotes:
-      'Bill Hicks (b. July 19, 1944 in Syracuse) moved to 1016 S. 22nd Street in Lafayette as a nine-year-old in 1953.',
-    relatedPersonIds: ['bill-hicks', 'charles-hicks', 'ruth-muller', 'bob-hicks'],
+      priv(531),
+    relatedPersonIds: [priv(2), 'charles-hicks', 'ruth-muller', 'bob-hicks'],
   },
   {
-    id: 'doc-portrait-ryan-hicks',
-    title: 'Ryan Hicks (b. 1981) — Granville Island Dispatch Photograph',
-    year: 'Dec. 2026 · Vancouver / Lafayette',
+    id: priv(230),
+    title: priv(532),
+    year: priv(533),
     era: 'modern',
     mediaKind: 'artwork',
     repository: 'Hicks Family Dispatches Archive (granville.hicksfamily.app)',
-    citation: 'Ryan Hicks wearing a Purdue Boilermakers cap on Granville Island, Dec. 2026',
-    imageUrl: './docs/tree/portrait-ryan-hicks-granville.jpg',
+    citation: priv(534),
+    imageUrl: priv(535),
     summary:
-      'Author of the Granville Island dispatch and the Hicks–Gerding Family Archive, photographed with Ana under holiday garlands in Vancouver in December 2026.',
+      priv(536),
     abstractNotes:
-      'Born 1981 in Lafayette, Indiana, to Robert Peter "Bob" Hicks and Sarah Jane (Kimbrell) Hicks.',
-    relatedPersonIds: ['ryan-hicks', 'bob-hicks', 'sarah-kimbrell'],
+      priv(537),
+    relatedPersonIds: [priv(17), 'bob-hicks', priv(8)],
   },
   {
-    id: 'doc-portrait-ryan-gerding',
-    title: 'Portrait of Ryan Gerding — Lee’s Summit & Kansas City, Missouri',
+    id: priv(272),
+    title: priv(538),
     year: 'Kansas City, Mo.',
     era: 'modern',
     mediaKind: 'artwork',
     repository: 'EAG Advertising & Marketing Executive Portrait · Kansas City, Mo.',
-    citation: 'Studio portrait of Ryan Gerding, Chief Public Relations Officer & former TV journalist',
-    imageUrl: './docs/tree/portrait-ryan-gerding.jpg',
+    citation: priv(539),
+    imageUrl: priv(540),
     summary:
-      'Former television journalist, 1994–95 Vice President of the Missouri Students Association at Mizzou (where he and Kelly Hicks both served in student government), and Chief PR Officer in Kansas City.',
+      priv(541),
     abstractNotes:
-      'Son of Mike and Linda Gerding of Lee’s Summit, Mo.; grandson of WWII U.S. Navy veteran Leroy George Gerding and Carrie Anna (Biesemeyer) Gerding; husband of Kelly (Hicks) Gerding and father of Jack, Kyle, and Nick Gerding.',
-    relatedPersonIds: ['ryan-gerding', 'kelly-gerding', 'jack-gerding', 'kyle-gerding', 'nick-gerding', 'mike-gerding', 'leroy-gerding'],
+      priv(542),
+    relatedPersonIds: [priv(24), priv(19), priv(29), priv(31), priv(33), priv(12), 'leroy-gerding'],
   },
   {
     id: 'doc-portrait-martha-holt',
-    title: 'Holt Family Portrait: Martha June (Holt) Pechin (1933–2022), Sister of Jane Holt',
+    title: priv(543),
     year: '1933–2022 · Muncie & Lafayette',
     era: 'modern',
     mediaKind: 'artwork',
     repository: 'Hippensteel Funeral Service Family Archive · Lafayette, Ind.',
-    citation: 'Portrait of Martha June (Holt) Pechin, youngest sister of Gertrude Jane (Holt) Kimbrell Schwartz',
+    citation: priv(544),
     imageUrl: './docs/tree/portrait-martha-holt-pechin.jpg',
     summary:
       'Daughter of Paul J. Holt and Dorothea Leeper of Selma and Muncie, Delaware County, Indiana — preserving the likeness of the six Holt siblings alongside maternal grandmother Gertrude Jane Holt (1924–2018).',
     abstractNotes:
-      'The six children of Paul J. Holt and Dorothea Leeper were Gertrude Jane, H. Jean, Rebecca "Becky", Martha June, Charles, and Harry Holt.',
-    relatedPersonIds: ['jane-holt', 'paul-holt', 'dorothea-leeper', 'sarah-kimbrell'],
+      priv(545),
+    relatedPersonIds: ['jane-holt', 'paul-holt', 'dorothea-leeper', priv(8)],
   },
   {
-    id: 'doc-lsc-wall-of-fame-sarah',
-    title: 'Lafayette Jefferson High School Wall of Fame Citation: Sarah Kimbrell Hicks (Class of 1968 · Inducted 2001)',
-    year: '1987–2001 · Lafayette School Corp.',
+    id: priv(546),
+    title: priv(547),
+    year: priv(548),
     era: 'modern',
     mediaKind: 'scan',
     repository: 'Lafayette School Corporation · Lafayette Jefferson High School Wall of Fame Archives',
-    citation: 'Lafayette Jefferson High School Wall of Fame, Class of 2001 Citation (Sarah Kimbrell Hicks, ’68)',
+    citation: priv(549),
     imageUrl: './docs/tree/wm-lafayette-tippecanoe-courthouse-1884.jpg',
     sheetHeader: 'LAFAYETTE JEFFERSON HIGH SCHOOL WALL OF FAME · CLASS OF 2001 INDUCTEE',
     summary:
-      'Official Lafayette School Corporation honor roll citation inducting Sarah Kimbrell Hicks (Class of 1968) into the Jefferson High School Wall of Fame for her four-term leadership and three presidencies on the LSC Board of School Trustees, regional directorship of the Indiana School Boards Association, and statewide textbook-adoption service.',
+      priv(550),
     abstractNotes:
-      'Documented Honors & Service — Appointed to the Lafayette School Corporation (LSC) Board of School Trustees (1987); elected 1990 and re-elected 1994 & 1998; three-time President of the LSC Board of School Trustees (1990, 1991, and 1999); Regional Director of the Indiana School Boards Association (ISBA, 1996–1999); twice appointed by State Superintendent of Public Instruction Dr. Suellen Reed to the State of Indiana Advisory Committee for Textbook Adoption (1995 & 1999); Vice President & State Community Reinvestment Act Officer at Bank One, Indiana, NA; Greater Lafayette Chamber of Commerce Board of Directors & 1998 Speaker of the House for the Chamber’s "Third House"; Leadership Lafayette graduate; volunteer leader with United Way, Junior Achievement, Hanna Community Center, and the City of Lafayette Neighborhood Action Committee.',
-    relatedPersonIds: ['sarah-kimbrell', 'bob-hicks', 'les-kimbrell', 'jane-holt', 'ryan-hicks', 'kelly-gerding', 'kevin-hicks'],
+      priv(551),
+    relatedPersonIds: [priv(8), 'bob-hicks', 'les-kimbrell', 'jane-holt', priv(17), priv(19), priv(21)],
   },
   {
     id: 'doc-cavan-1849-marriage',
@@ -941,7 +942,7 @@ export const ARCHIVAL_DOCS: ArchivalDoc[] = [
     citation: 'Allied officers aboard USS Missouri in Tokyo Bay, Sept. 2, 1945',
     imageUrl: './docs/tree/wwii-tokyo-bay-1945.jpg',
     summary:
-      'Unites two WWII grandfathers across the Hicks and Gerding branches: maternal grandfather Leslie M. "Les" Kimbrell was stationed in Japan with the U.S. Army when the war ended, while Ryan Gerding’s grandfather Leroy George Gerding served aboard ship in the WWII U.S. Navy.',
+      priv(552),
     abstractNotes:
       'Both veterans returned home in 1946 — Leroy Gerding to marry Carrie Anna Biesemeyer in Boonville, Missouri, and Les Kimbrell to marry Jane Holt and earn his Mechanical Engineering degree at Purdue on the GI Bill.',
     relatedPersonIds: ['les-kimbrell', 'leroy-gerding', 'charles-hicks'],
@@ -971,10 +972,10 @@ export const ARCHIVAL_DOCS: ArchivalDoc[] = [
     citation: 'UH-1D "Huey" helicopters supporting U.S. infantry operations, 1966',
     imageUrl: './docs/tree/vietnam-war-us-helicopters.jpg',
     summary:
-      'Defines the decade in which Bill, Bob, and John Hicks and Sarah Kimbrell came of age in Lafayette and at Purdue — while extended Indiana and Missouri cousins across the Holt and Gerding lines served in uniform.',
+      priv(553),
     abstractNotes:
-      'In August 1970, at the height of the era, Bob Hicks and Sarah Kimbrell married at First Baptist Church in Lafayette.',
-    relatedPersonIds: ['bob-hicks', 'sarah-kimbrell', 'bill-hicks', 'john-c-hicks', 'mike-gerding'],
+      priv(554),
+    relatedPersonIds: ['bob-hicks', priv(8), priv(2), priv(3), priv(12)],
   },
   {
     id: 'doc-missouri-rhineland',
@@ -1001,10 +1002,10 @@ export const ARCHIVAL_DOCS: ArchivalDoc[] = [
     citation: 'Historic brick commercial district of Boonville on the Missouri River opposite New Franklin',
     imageUrl: './docs/tree/boonville-missouri-river.jpg',
     summary:
-      'Twin river communities of New Franklin (Howard Co.) and Boonville (Cooper Co.), where John Rudolph & Emma (Dickmann) Gerding and Simon F. & Ottilie (Schroer) Biesemeyer farmed, and WWII Navy veteran Leroy George Gerding (1923–2015) led the Cooper County Abstract Co. and Boonville School Board.',
+      priv(555),
     abstractNotes:
       'Home parish of the Evangelical United Church of Christ (7th & Spring St., Boonville) and Mt. Pleasant Cemetery in New Franklin.',
-    relatedPersonIds: ['leroy-gerding', 'carrie-biesemeyer', 'john-r-gerding', 'simon-biesemeyer', 'mike-gerding'],
+    relatedPersonIds: ['leroy-gerding', 'carrie-biesemeyer', 'john-r-gerding', 'simon-biesemeyer', priv(12)],
   },
   {
     id: 'doc-mizzou-columns',
@@ -1016,10 +1017,10 @@ export const ARCHIVAL_DOCS: ArchivalDoc[] = [
     citation: 'Iconic 1840 limestone Columns and Jesse Hall dome at Mizzou in Columbia, Missouri',
     imageUrl: './docs/tree/mizzou-francis-quadrangle.jpg',
     summary:
-      'Where the Lafayette Hicks and Missouri Gerding trees met: both Kelly Hicks and Ryan Gerding served as elected executive leaders of the Missouri Students Association (MSA) at Mizzou in the early 1990s before marrying and settling in Lee’s Summit, Missouri.',
+      priv(556),
     abstractNotes:
-      'Kelly (Hicks) Gerding continues to chair Kansas City’s annual Mizzou Alumni Association Tiger Ball scholarship gala.',
-    relatedPersonIds: ['kelly-gerding', 'ryan-gerding', 'jack-gerding', 'kyle-gerding', 'nick-gerding'],
+      priv(557),
+    relatedPersonIds: [priv(19), priv(24), priv(29), priv(31), priv(33)],
   },
   // --- CUSTOM EDITORIAL HISTORICAL AREA ILLUSTRATIONS ---
   {
@@ -1074,13 +1075,13 @@ export const ARCHIVAL_DOCS: ArchivalDoc[] = [
     era: 'modern',
     mediaKind: 'artwork',
     repository: 'Hicks Family Archive Editorial Illustration · Cranberry Lake & Oswegatchie River, N.Y.',
-    citation: 'Northern Adirondack pine-and-lake camp retreat of Robert P. "Bob" & Sarah (Kimbrell) Hicks',
+    citation: priv(558),
     imageUrl: './docs/tree/ai-wanakena-adirondack-camp.jpg',
     summary:
-      'Captures the serene cedar camp, wooden dock, and northern Adirondack pines at Wanakena, New York, where Bob and Sarah Hicks spent cherished weeks every summer surrounded by friends who were like family.',
+      priv(559),
     abstractNotes:
-      'Highlighted in Robert P. "Bob" Hicks’s June 27, 2019 memorial tribute.',
-    relatedPersonIds: ['bob-hicks', 'sarah-kimbrell', 'ryan-hicks', 'kelly-gerding', 'kevin-hicks'],
+      priv(560),
+    relatedPersonIds: ['bob-hicks', priv(8), priv(17), priv(19), priv(21)],
   },
   {
     id: 'doc-ship-kate-hunter-1849',
@@ -1126,7 +1127,7 @@ export const ARCHIVAL_DOCS: ArchivalDoc[] = [
       'Panoramic editorial frontispiece uniting the 1620 North Atlantic crossing, the Rehoboth riverside blacksmith forge of Thomas and Jonathan Bliss, Salisbury Center’s 1875 covered bridge over Spruce Creek, and autumn sycamores along the Wabash River in Lafayette, Indiana.',
     abstractNotes:
       'Created as the opening frontispiece vignette for the six-chapter Summary chronicle ("The Hicks Family"), tracing sixteen generations from Elizabethan England, County Cavan, and Westphalia to Indiana and Missouri.',
-    relatedPersonIds: ['ryan-hicks', 'bob-hicks', 'sarah-kimbrell', 'gov-william-bradford', 'thomas-bliss-rehoboth', 'robert-h-hicks'],
+    relatedPersonIds: [priv(17), 'bob-hicks', priv(8), 'gov-william-bradford', 'thomas-bliss-rehoboth', 'robert-h-hicks'],
   },
   {
     id: 'doc-summary-art-ch1',
@@ -1213,10 +1214,10 @@ export const ARCHIVAL_DOCS: ArchivalDoc[] = [
     citation: 'Summary Chronicle Chapter 6 Plate — Lafayette, Boonville, Raytown, Columbia & the Adirondacks',
     imageUrl: './docs/tree/summary-art/ch6-wabash-road-ahead.jpg',
     summary:
-      'Autumn panorama across the Wabash River valley bringing together Les Kimbrell’s USAC Indy 500 timing stopwatch and garage workbench, Purdue University’s brick clocktower, the six Columns on Mizzou’s Francis Quadrangle where Kelly Hicks and Ryan Gerding met, and the northern Adirondack pines at Wanakena.',
+      priv(561),
     abstractNotes:
-      'Accompanies Chapter 6 ("Two workshops on the Wabash, and the road forward"), celebrating Bob & Sarah (Kimbrell) Hicks, Mike & Linda (Woody) Gerding, Kevin & Cindy Hicks, Ryan & Kelly (Hicks) Gerding, Ryan Hicks, and the seventeenth generation.',
-    relatedPersonIds: ['bob-hicks', 'sarah-kimbrell', 'ryan-hicks', 'kelly-gerding', 'ryan-gerding', 'kevin-hicks', 'mike-gerding', 'linda-gerding'],
+      priv(562),
+    relatedPersonIds: ['bob-hicks', priv(8), priv(17), priv(19), priv(24), priv(21), priv(12), priv(27)],
   },
   // --- BESPOKE EDITORIAL PLATES FOR TIMELINE MASTHEADS, CROSSED PATHS & ARCHIVAL COLOPHON ---
   {
@@ -1277,7 +1278,7 @@ export const ARCHIVAL_DOCS: ArchivalDoc[] = [
       'Sunlit oak archival table holding a leather-bound 17th-century parish register, ribbon-tied ship passenger manifest, brass magnifying glass, pocket compass over a coastal chart, and quill inkwell.',
     abstractNotes:
       'Illustrates the Methodology & Master Archive colophon summarizing the five evidentiary rules and primary-source repositories backing the 466-person master GEDCOM.',
-    relatedPersonIds: ['ryan-hicks', 'charles-hicks'],
+    relatedPersonIds: [priv(17), 'charles-hicks'],
   },
   {
     id: 'doc-art-cp-1777-pluckemin',
@@ -1291,7 +1292,7 @@ export const ARCHIVAL_DOCS: ArchivalDoc[] = [
     summary:
       'Continental Army winter artillery park and glowing stone village smithy at Pluckemin, New Jersey, where Pvt. Levi Bliss marched directly past the Somerset County farmsteads of the Dippel/Teeple, Montanye, and Capt. Garrett Miller families in January 1777.',
     abstractNotes:
-      'Three distinct quadrants of the tree converged along five miles of frozen Watchung ridge road between Pluckemin and Basking Ridge 193 years before Bob Hicks married Sarah Kimbrell.',
+      priv(563),
     relatedPersonIds: ['levi-bliss', 'johann-georg-dippel', 'george-teeple-sloansville', 'edward-montanye', 'capt-garrett-miller', 'pvt-peter-miller'],
   },
   {
@@ -1336,24 +1337,24 @@ export const ARCHIVAL_DOCS: ArchivalDoc[] = [
     summary:
       'Dusk along the Union siege earthworks and mortar batteries at Petersburg, Virginia, manned simultaneously in 1864 by Cavan immigrant Pvt. James B. Hicks (16th N.Y. Heavy Artillery) and Hoosier pioneer Pvt. John Andrew Pittser (Co. E, 60th Ohio Infantry).',
     abstractNotes:
-      'Illustrates paternal and maternal Union ancestors fighting along the same Virginia siege front 106 years before Bob Hicks and Sarah Kimbrell married.',
+      priv(564),
     relatedPersonIds: ['james-b-hicks', 'john-andrew-pittser'],
   },
   {
-    id: 'doc-kyle-gerding-mid-america-emmy',
-    title: '50th Annual Mid-America Emmy Award — Evening Newscast Larger Markets ("House Explosion 5PM," KSDK St. Louis: Kyle Gerding)',
+    id: priv(186),
+    title: priv(565),
     year: '50th Mid-America Emmys · St. Louis, Mo.',
     era: 'modern',
     mediaKind: 'scan',
     repository: 'NATAS Mid-America Chapter (50th Annual Mid-America Emmy Awards) · Hicks–Gerding Family Archive',
     citation:
-      '50th Annual Mid-America Emmy Awards (#EMMYMIDAM) · Category 203 Evening Newscast — Larger Markets (1–49): "House Explosion 5PM," KSDK, St. Louis, MO — Andrea Firestone, Kyle Gerding',
-    imageUrl: './docs/tree/kyle-gerding-mid-america-emmy.jpg',
+      priv(566),
+    imageUrl: priv(184),
     summary:
-      'Official 50th Annual Mid-America Emmy Awards presentation card honoring Kyle Gerding and Andrea Firestone at KSDK (5 On Your Side, St. Louis, Missouri) in Category 203: Evening Newscast — Larger Markets (1–49) for "House Explosion 5PM."',
+      priv(567),
     abstractNotes:
-      'Documents college graduate Kyle Gerding’s Mid-America Emmy Award win in television broadcast journalism prior to teaming up at a news organization alongside his mother Kelly (Hicks) Gerding.',
-    relatedPersonIds: ['kyle-gerding', 'kelly-gerding', 'ryan-gerding'],
+      priv(568),
+    relatedPersonIds: [priv(31), priv(19), priv(24)],
   },
   ...BESPOKE_PORTRAIT_DOCS,
   ...EXPANDED_ARCHIVAL_DOCS,
@@ -1536,9 +1537,9 @@ export const MIGRATION_STOPS: MigrationStop[] = [
     zoom: 12,
     imageUrl: './docs/tree/purdue-university-hall.jpg',
     docId: 'doc-photo-purdue',
-    ancestors: ['Prof. Charles R. & Ruth Hicks', 'Les Kimbrell & Jane Holt', 'Bob & Sarah (Kimbrell) Hicks', 'Ryan, Kelly & Kevin Hicks'],
+    ancestors: ['Prof. Charles R. & Ruth Hicks', 'Les Kimbrell & Jane Holt', priv(569), priv(570)],
     dispatch:
-      'Where every road meets: Kimbrell’s Garage and Purdue University brought the Upstate New York Hickses and Indiana Kimbrells into the same Wabash Valley community, uniting at First Baptist Church in August 1970.',
+      priv(571),
   },
   {
     id: 'stop-killeshandra',
@@ -1587,9 +1588,9 @@ export const MIGRATION_STOPS: MigrationStop[] = [
     zoom: 10,
     imageUrl: './docs/tree/mizzou-francis-quadrangle.jpg',
     docId: 'doc-mizzou-columns',
-    ancestors: ['Mike & Linda Gerding', 'Ryan Gerding & Kelly (Hicks) Gerding', 'Jack, Kyle & Nick Gerding'],
+    ancestors: [priv(572), priv(573), priv(574)],
     dispatch:
-      'After meeting as student-government leaders beneath the Columns at Mizzou in Columbia, Ryan Gerding and Kelly (Hicks) Gerding made their home alongside Mike and Linda Gerding in Lee’s Summit, raising sons Jack, Kyle, and Nick.',
+      priv(575),
   },
 ]
 
@@ -1719,11 +1720,11 @@ export const VISUAL_HIGHLIGHT_FILMSTRIP: {
   },
   {
     id: 'film-gerding',
-    label: 'Ryan & Kelly Gerding',
+    label: priv(576),
     sub: 'Mizzou & Kansas City',
-    imageUrl: './docs/tree/portrait-ryan-gerding.jpg',
-    docId: 'doc-portrait-ryan-gerding',
-    focusPersonId: 'ryan-gerding',
+    imageUrl: priv(540),
+    docId: priv(272),
+    focusPersonId: priv(24),
   },
   {
     id: 'film-cavan',
@@ -1752,57 +1753,57 @@ export const VISUAL_HIGHLIGHT_FILMSTRIP: {
 ]
 
 export const PERSON_VISUALS: Record<string, PersonVisual> = {
-  'ryan-hicks': {
-    imageUrl: './docs/tree/portrait-ryan-hicks.jpg',
-    caption: 'Ryan Hicks wearing his Purdue Boilermakers cap during the December 2026 Granville Island dispatch.',
-    docId: 'doc-portrait-ryan-hicks',
-    kindLabel: 'Family Portrait',
+  [priv(17)]: {
+    imageUrl: priv(228),
+    caption: priv(229),
+    docId: priv(230),
+    kindLabel: priv(234),
   },
   'bob-hicks': {
     imageUrl: './docs/tree/portrait-bob-hicks.jpg',
-    caption: 'Robert Peter "Bob" Hicks (1950–2019) — 38-year middle-school teacher, athletic director, Sagamore of the Wabash, and "Campaign Bob."',
+    caption: priv(577),
     docId: 'doc-portrait-bob-hicks',
     kindLabel: 'Actual Portrait',
   },
-  'sarah-kimbrell': {
-    imageUrl: './docs/tree/lafayette-courthouse-in.jpg',
-    caption: 'Lafayette, Indiana — hometown of Sarah Jane (Kimbrell) Hicks, Lafayette Jeff Wall of Fame inductee (’68) and three-time President of the Lafayette School Corporation Board of School Trustees.',
-    docId: 'doc-photo-lafayette-courthouse',
-    kindLabel: 'Lafayette Landmark',
+  [priv(8)]: {
+    imageUrl: priv(578),
+    caption: priv(579),
+    docId: priv(580),
+    kindLabel: priv(581),
   },
-  'kelly-gerding': {
-    imageUrl: './docs/tree/mizzou-francis-quadrangle.jpg',
-    caption: 'The Columns on Francis Quadrangle at Mizzou — where Kelly (Hicks) Gerding served in MSA leadership and met Ryan Gerding.',
-    docId: 'doc-mizzou-columns',
-    kindLabel: 'Mizzou Landmark',
+  [priv(19)]: {
+    imageUrl: priv(582),
+    caption: priv(583),
+    docId: priv(584),
+    kindLabel: priv(585),
   },
-  'ryan-gerding': {
-    imageUrl: './docs/tree/portrait-ryan-gerding.jpg',
-    caption: 'Ryan Gerding — former TV journalist, 1994–95 Mizzou MSA Vice President, and Chief Public Relations Officer in Kansas City.',
-    docId: 'doc-portrait-ryan-gerding',
-    kindLabel: 'Actual Portrait',
+  [priv(24)]: {
+    imageUrl: priv(540),
+    caption: priv(586),
+    docId: priv(272),
+    kindLabel: priv(210),
   },
-  'kevin-hicks': {
-    imageUrl: './docs/tree/purdue-university-hall.jpg',
-    caption: 'Purdue & Indiana heritage of Kevin Hicks and Cindy Hicks of Valparaiso, Indiana.',
-    docId: 'doc-photo-purdue',
-    kindLabel: 'Indiana Landmark',
+  [priv(21)]: {
+    imageUrl: priv(587),
+    caption: priv(588),
+    docId: priv(589),
+    kindLabel: priv(590),
   },
-  'bill-hicks': {
-    imageUrl: './docs/tree/portrait-bill-hicks-1966.jpg',
-    caption: 'William Seward "Bill" Hicks photographed in the 1966 Purdue University Debris yearbook (p. 374).',
-    docId: 'doc-debris-1966-bill',
-    kindLabel: '1966 Yearbook Photo',
+  [priv(2)]: {
+    imageUrl: priv(591),
+    caption: priv(592),
+    docId: priv(271),
+    kindLabel: priv(593),
   },
-  'john-c-hicks': {
-    imageUrl: './docs/tree/buell-1956-p145-hicks.jpg',
-    caption: '1956 Buell Genealogy (p. 145) recording young John Charles Hicks (b. 1952) with brothers Bill and Bob at 1016 S. 22nd St., Lafayette.',
-    docId: 'doc-buell-1956-hicks',
-    kindLabel: '1956 Archival Page',
+  [priv(3)]: {
+    imageUrl: priv(517),
+    caption: priv(594),
+    docId: priv(595),
+    kindLabel: priv(596),
   },
   'charles-hicks': {
     imageUrl: './docs/tree/portrait-charles-hicks.jpg',
-    caption: 'Dr. Charles Robert Hicks (1920–2015) — WWII Naval Ordnance proximity-fuze engineer and Purdue Professor Emeritus of Statistics & Education.',
+    caption: priv(262),
     docId: 'doc-portrait-charles-hicks',
     kindLabel: 'Actual Portrait',
   },
@@ -1820,27 +1821,27 @@ export const PERSON_VISUALS: Record<string, PersonVisual> = {
   },
   'jane-holt': {
     imageUrl: './docs/tree/portrait-martha-holt-pechin.jpg',
-    caption: 'Holt sisters memorial portrait (Martha June Holt Pechin, younger sister of maternal grandmother Gertrude Jane Holt, 1924–2018).',
+    caption: priv(597),
     docId: 'doc-portrait-martha-holt',
     kindLabel: 'Holt Family Portrait',
   },
   'leroy-gerding': {
     imageUrl: './docs/tree/wwii-tokyo-bay-1945.jpg',
-    caption: 'WWII U.S. Navy era of Seaman Leroy George Gerding (1923–2015) of New Franklin & Boonville, Missouri.',
+    caption: priv(598),
     docId: 'doc-wwii-tokyo-bay',
     kindLabel: 'WWII U.S. Navy',
   },
   'carrie-biesemeyer': {
     imageUrl: './docs/tree/boonville-missouri-river.jpg',
-    caption: 'Boonville & New Franklin, Missouri — lifelong community of Carrie Anna (Biesemeyer) Gerding (1926–2011) and Leroy George Gerding.',
+    caption: priv(599),
     docId: 'doc-boonville-missouri',
     kindLabel: 'Boonville Landmark',
   },
-  'mike-gerding': {
-    imageUrl: './docs/tree/boonville-missouri-river.jpg',
-    caption: 'Boonville & Lee’s Summit, Missouri — roots of Mike and Linda Gerding, parents of Ryan, Tim, Matt, and Chris Gerding.',
-    docId: 'doc-boonville-missouri',
-    kindLabel: 'Missouri Heritage',
+  [priv(12)]: {
+    imageUrl: priv(600),
+    caption: priv(601),
+    docId: priv(602),
+    kindLabel: priv(603),
   },
   'john-r-gerding': {
     imageUrl: './docs/tree/boonville-missouri-river.jpg',

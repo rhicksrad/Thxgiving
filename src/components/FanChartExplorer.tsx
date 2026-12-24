@@ -1,3 +1,4 @@
+import { priv } from '../data/treePrivate'
 import {
   useCallback,
   useEffect,
@@ -276,7 +277,7 @@ export function FanChartExplorer({
   const [branchFilter, setBranchFilter] = useState<string>('all')
   const [activePathId, setActivePathId] = useState<string>('path-hicks-brickwall')
 
-  const egoPerson = PEOPLE_MAP[egoPersonId] ?? PEOPLE_MAP['ryan-hicks']
+  const egoPerson = PEOPLE_MAP[egoPersonId] ?? PEOPLE_MAP[priv(17)]
 
   const resolveAvatar = useCallback(
     (p: PersonNode) =>

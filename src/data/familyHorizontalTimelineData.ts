@@ -1,3 +1,4 @@
+import { priv } from './treePrivate'
 export type TimelineLensKey = 'all' | 'wars' | 'crossed' | 'crises'
 
 export type EventDispatchKind = 'war' | 'crisis' | 'migration' | 'crossed' | 'modern'
@@ -199,8 +200,8 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
       'Across the North Sea, the Dutch Republic negotiated the Twelve Years’ Truce of 1609 in its Eighty Years’ War against Habsburg Spain — turning the university cloth city of Leiden into Europe’s freest haven for English Separatists and French-speaking Walloon Protestants.',
     ],
     familyHowAndWhy: [
-      'Orphaned Yorkshire teenager William Bradford and Cambridge theologian Rev. John Robinson risked arrest at Boston, Lincolnshire, to escape England in 1608 for Amsterdam and Leiden. There they united with woolcomber Francis Cooke and his Walloon wife Hester le Mahieu — herself a Protestant refugee whose family had fled Spanish persecution in Lille. All three of those Leiden exile households are on this page through Grandma Ruth Frances (Muller) Hicks (1920–1983), converging in her maternal grandmother Clara Estelle (Buell) Call: Bradford (via Hannah Bradford Ripley and Jerusha Bingham) and Pastor Robinson (via son Isaac and grandson Lt. Peter Robinson) united in 1731 Windham, Connecticut, passed through the Blodgett and Buell lines to John H. Buell, and joined Francis Cooke and Hester le Mahieu’s line (via Mary Cooke Tomson and the Bosworths) when John H. Buell married Susan Sarepta Bosworth.',
-      'Meanwhile in Northamptonshire, two branches that would not marry until paternal grandparents Dr. Charles Robert Hicks (1920–2015) and Ruth Frances Muller (1920–1983) wed in Syracuse, New York, on June 13, 1942 traded along the exact same five-and-a-half-mile upland ridge: blacksmiths John and Thomas Bliss worked their forges at Preston Parva and Daventry while future Mayflower signer Thomas Rogers and young son Joseph lived up the road at Watford before selling their holdings to join the Leiden exiles.',
+      priv(146),
+      priv(147),
       'Across the next three centuries, those two neighboring Northamptonshire lines traveled completely separate roads to that June 13, 1942 altar in Syracuse: Grandpa Charles Hicks descended ten generations from blacksmiths John and Thomas Bliss (via Rehoboth’s Jonathan, Samuel, and Abraham Bliss, Revolutionary soldier Pvt. Levi Bliss, Adirondack pioneer Jacob Bliss, Lt. Samuel L. Bliss, Ina A. Bliss — who married Irish Famine immigrant Christopher Hicks in 1889 — and Seward Bliss Hicks), while Grandma Ruth Muller descended eleven generations from Watford clothier Thomas Rogers and Lt. Joseph Rogers through her maternal grandfather Henry DeWitt Call (via Eastham’s Thomas and Eleazer Rogers, Experience Rogers Totman, Revolutionary veteran Pvt. Stoddard Totman, Elizabeth Totman Call, Joel Call Jr., Henry DeWitt Call, and Frances Isabel Call Muller).',
     ],
     primaryProof:
@@ -372,7 +373,7 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
       'Ten ancestors crossed on the 66-day Mayflower voyage; John Howland was swept overboard and saved on a topsail halyard before half the ship died that first winter.',
     imageUrl: './docs/tree/mayflower-harbor-1882.jpg',
     imageCaption:
-      'The Mayflower anchored in winter ice off Plymouth Harbor (1882 painting by W. F. Halsall). Ten direct ancestors of Ryan Hicks & Kelly Gerding were aboard.',
+      priv(148),
     imageDocId: 'doc-art-mayflower-harbor',
     worldWhyItHappened: [
       'Delayed until September 1620 after the leaky Speedwell twice turned back, the cargo fluyt Mayflower hit ferocious autumn North Atlantic gales that cracked a main structural beam and blew the ship north of Virginia Company jurisdiction to Cape Cod.',
@@ -466,7 +467,7 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
       },
       {
         personId: 'william-buell',
-        roleInEvent: '1630 Pioneer Master Joiner of Windsor, Conn.',
+        roleInEvent: priv(149),
         branchTag: 'Grandma Ruth Muller · Buell Line',
         detail: 'Built the panel-work and pews of colonial Windsor’s meetinghouse in the first English town on the Connecticut River.',
       },
@@ -623,7 +624,7 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
       {
         personId: 'henry-paxson-solebury',
         roleInEvent: 'First-Generation Bucks Co. Quaker Freehold Farmer (1683–1756)',
-        branchTag: 'Mom Sarah Kimbrell · Holt–Leeper–Hartley–Paxson Line',
+        branchTag: priv(150),
         detail: 'Born in Middletown Twp. one year after his parents’ 1682 Amity crossing; farmed 200+ acres in Solebury Twp. and served in the Pennsylvania Provincial Assembly.',
       },
     ],
@@ -652,7 +653,7 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
       'Between February and September 1692, accusations of witchcraft snowballed into over 150 arrests and 20 executions before Governor William Phips dissolved the Court of Oyer and Terminer.',
     ],
     familyHowAndWhy: [
-      'Grandpa Charles Hicks’s 7th-great-grandfather Samuel Abbe farmed right inside Salem Village. Three years earlier he had sheltered destitute neighbor Sarah and William Good under his roof until friction forced them out; when accusations erupted in March 1692, Samuel and Mary Abbe were deposed in court blaming Sarah Good’s mutterings for the sudden winter deaths of seventeen cattle and sheep.',
+      priv(151),
       'After Sarah Good’s hanging left Salem Village bitterly divided, Samuel Abbe sold out in 1697 and moved his family to the brand-new eastern Connecticut frontier town of Windham. In a remarkable cross-branch convergence 239 years before Charles Hicks married Ruth Muller, Windham’s founding Town Clerk recording Abbe’s land and estate was Ruth’s ancestor Joshua Ripley — husband of colonial America’s pioneering female physician Hannah (Bradford) Ripley.',
     ],
     primaryProof:
@@ -703,7 +704,7 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
     ],
     familyHowAndWhy: [
       'Three separate German colonial threads of our family came out of this exact refugee wave: Mohawk Valley pioneers behind Georg Dachstätter / Heinrich Doxtader and Maria Casselman on the exposed German Flatts frontier, alongside Johann Georg Dippel (patriarch of the Teeple surname) and German immigrant William Miller in northern Somerset County, New Jersey.',
-      'In one of the archive’s biggest surprises, Dad’s ancestors (Johann Georg Dippel, George Teeple, and Edward Montanye at Pluckemin/Bridgewater) and Mom’s ancestors (William Miller and his son Garrett Miller Sr., baptized May 25, 1729 at First Reformed Church of Raritan) farmed five miles apart in the same New Jersey valley for half a century before diverging to Upstate New York and West Virginia/Indiana — reuniting 241 years later when Bob Hicks married Sarah Kimbrell in 1970.',
+      priv(152),
     ],
     primaryProof:
       'Hank Z. Jones, The Palatine Families of New York (1710); First Reformed Church of Raritan Baptismal Register (May 25, 1729 baptism of Garrett Miller); Pluckemin Lutheran & Reformed Rolls.',
@@ -717,7 +718,7 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
       {
         personId: 'william-miller-basking-ridge',
         roleInEvent: 'German Pioneer of Raritan & Basking Ridge, N.J.',
-        branchTag: 'Mom Sarah Kimbrell · Holt–Leeper–Miller Line',
+        branchTag: priv(153),
         detail: 'Baptized son Garrett Miller Sr. at Raritan First Reformed Church in 1729 just down the road from the Montanye and Teeple farms.',
       },
       {
@@ -829,13 +830,13 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
       {
         personId: 'capt-garrett-miller',
         roleInEvent: 'Somerset Co. Militia Captain · Died British POW (Oct. 6, 1777)',
-        branchTag: 'Mom Sarah Kimbrell · Holt–Leeper–Miller Line',
+        branchTag: priv(153),
         detail: 'Commanded Somerset County Patriot militia at Basking Ridge until captured; perished in a British New York prison at age 48.',
       },
       {
         personId: 'pvt-peter-miller',
         roleInEvent: '18-Year-Old Patriot Private Carrying On After Father’s POW Death',
-        branchTag: 'Mom Sarah Kimbrell · Holt–Leeper–Miller Line',
+        branchTag: priv(153),
         detail: 'Fought through the New Jersey war years after losing his father in British captivity, then migrated over the Alleghenies to Marion Co. (W.Va.).',
       },
       {
@@ -847,7 +848,7 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
       {
         personId: 'thomas-mcgee-sr',
         roleInEvent: 'New Jersey Militia Soldier & 1833 Federal Pensioner',
-        branchTag: 'Mom Sarah Kimbrell · Holt–McGee Line',
+        branchTag: priv(154),
         detail: 'Fought in Cumberland and Monmouth County New Jersey companies before settling Preston County, western Virginia.',
       },
     ],
@@ -885,13 +886,13 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
       {
         personId: 'capt-nathaniel-cochran',
         roleInEvent: 'Monongahela Frontier Scout, Detroit POW Escapee & Ranger Captain',
-        branchTag: 'Mom Sarah Kimbrell · Holt–Leeper–Bowman Line',
+        branchTag: priv(155),
         detail: 'Survived capture and British imprisonment at Detroit before leading West Fork frontier rangers in present-day Marion Co., W.Va.',
       },
       {
         personId: 'william-david-coy',
         roleInEvent: 'Private, Montgomery County Maryland Patriot Militia',
-        branchTag: 'Mom Sarah Kimbrell · Kimbrell–Pittser–Ferrell Line',
+        branchTag: priv(156),
         detail: 'Served in Maryland during the Revolution before pioneering Kentucky and southeastern Indiana.',
       },
     ],
@@ -929,13 +930,13 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
       {
         personId: 'henry-p-leeper',
         roleInEvent: 'County Donegal Immigrant & 1795 Monongah Tomahawk-Right Pioneer',
-        branchTag: 'Mom Sarah Kimbrell · Holt–Leeper Line',
+        branchTag: priv(157),
         detail: 'Born in Ulster downriver from Cavan; blazed 1795 homestead bounds in Marion County, western Virginia.',
       },
       {
         personId: 'edom-ratcliff-sr',
         roleInEvent: '1804 Anti-Slavery Quaker Migrant (Chatham Co., N.C. → Highland Co., Ohio)',
-        branchTag: 'Mom Sarah Kimbrell · Kimbrell–Pittser–Ratcliff Line',
+        branchTag: priv(158),
         detail: 'Joined the great Carolina Quaker exodus across the Ohio River so his descendants would live on Northwest Ordinance free soil.',
       },
     ],
@@ -973,7 +974,7 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
       {
         personId: 'thomas-coy',
         roleInEvent: 'Private, Kentucky Volunteer Militia (Northwest Theater)',
-        branchTag: 'Mom Sarah Kimbrell · Kimbrell–Pittser–Ferrell Line',
+        branchTag: priv(156),
         detail: 'Served from Kentucky in 1812–15, married Rosanna Warren in Madison Co., Ky. (1817), and settled Decatur Co., Indiana.',
       },
       {
@@ -1059,7 +1060,7 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
     ],
     familyHowAndWhy: [
       'Every branch of our family followed these new water highways. In Upstate New York, the Erie Canal drew our Buell, Muller, Spencer, Jutton, and Teeple families into Lyons, Fonda, and Syracuse while giving Salisbury’s Adirondack lumber mills a market.',
-      'In Indiana, Wabash–Erie canal and turnpike growth pulled our Coy, Ferrell, Pittser, Ratcliff, and Shrack pioneers from Ohio and southeastern Indiana toward Fountain, Montgomery, Clinton, and Delaware Counties. And in 1837, responding directly to Gottfried Duden’s Missouri book, Mike Gerding’s ancestor William Heinrich Schroer joined the Ladbergen Westphalian Evangelical colony steaming up the Mississippi and Missouri Rivers to found Holstein and Pinckney in Warren County, Missouri.',
+      priv(159),
     ],
     primaryProof:
       '1825 Tippecanoe/Lafayette Plat; Erie Canal Weighlock & Wayne/Onondaga Census Rolls; Kamphoefner, The Westfalians: From Germany to Missouri (1837 Ladbergen migration to Warren Co., Mo.).',
@@ -1067,7 +1068,7 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
       {
         personId: 'william-heinrich-schroer',
         roleInEvent: '1837 Westphalian Pioneer of Warren County, Missouri',
-        branchTag: 'Mike Gerding · Biesemeyer–Schroer Line',
+        branchTag: priv(160),
         detail: 'Emigrated from Tecklenburg/Westphalia in the earliest Duden-era wave to help plant the German Evangelical community at Pinckney & Holstein, Mo.',
       },
       {
@@ -1157,7 +1158,7 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
       'Christian Gerding landed from Bremen in Feb. 1848 just before the 1849 cholera pandemic swept Missouri steamboats and orphaned the young Biesemeier boys across the river.',
     imageUrl: './docs/tree/missouri-rhineland-hermann.jpg',
     imageCaption:
-      'Lower Missouri River German bluff country (Franklin and Warren Counties) — where all four of Mike Gerding’s ancestral families settled opposite banks of one ten-mile ferry bend.',
+      priv(161),
     imageDocId: 'doc-missouri-rhineland',
     worldWhyItHappened: [
       'Across Prussia, Minden-Ravensberg (Westphalia), and the Principality of Lippe-Detmold, the collapse of domestic hand-linen spinning under British factory competition, partible inheritance pressures, Prussian military conscription, and the Revolutions of 1848 triggered a massive emigration wave out of Bremen.',
@@ -1173,25 +1174,25 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
       {
         personId: 'christian-gerding',
         roleInEvent: 'Feb. 1848 Westphalian Emigrant to Boeuf Twp., Franklin Co., Mo.',
-        branchTag: 'Mike Gerding · Paternal Gerding Line',
+        branchTag: priv(162),
         detail: 'Sailed from Hille via Bremen and New Orleans (Feb. 11, 1848), weathered the 1849 river cholera summer, and married fellow Westphalian Louise Keisker.',
       },
       {
         personId: 'christian-ernst-biesemeier',
         roleInEvent: '2-Year-Old Orphan Survivor of the July 1849 Pinckney Cholera Outbreak',
-        branchTag: 'Mike Gerding · Maternal Biesemeyer Line',
+        branchTag: priv(163),
         detail: 'Born in Hummerbruch, Lippe-Detmold (1847); survived the 1849 Warren County cholera tragedy that claimed his parents and later founded the New Franklin Biesemeyer farmstead.',
       },
       {
         personId: 'conrad-biesemeier-5th-iowa',
         roleInEvent: '7-Year-Old Cholera Orphan → Future 4-Year Union Cavalry Corporal',
-        branchTag: 'Mike Gerding · Maternal Biesemeyer Line',
+        branchTag: priv(163),
         detail: 'Helped his orphaned younger brothers survive on the Missouri frontier before riding four years in the 5th Iowa Union Cavalry.',
       },
       {
         personId: 'heinrich-wilhelm-dieckmann',
         roleInEvent: 'Westphalian Neighbor on the Marthasville / Warren Co. Bluff',
-        branchTag: 'Mike Gerding · Gerding–Dickmann Line',
+        branchTag: priv(164),
         detail: 'Part of the tight-knit four-family Westphalian/Lippe circle straddling one bend of the lower Missouri River.',
       },
     ],
@@ -1230,19 +1231,19 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
       {
         personId: 'capt-samuel-holt',
         roleInEvent: 'Union Captain, 6th & Co. I, 17th West Virginia Infantry (1861–65)',
-        branchTag: 'Mom Sarah Kimbrell · Holt Line',
+        branchTag: priv(165),
         detail: 'Guarded vital B&O Railroad viaducts in breakaway pro-Union western Virginia, rose to Captain, married Maria McGee on Jan. 1865 winter leave, and mustered out June 30, 1865.',
       },
       {
         personId: 'christian-gerding',
         roleInEvent: 'Union Private, Co. I, 54th Enrolled Missouri Militia (Franklin Co.)',
-        branchTag: 'Mike Gerding · Gerding Line',
+        branchTag: priv(166),
         detail: 'Enrolled Aug. 15, 1862 at Washington, Mo., defending Missouri River landings and Pacific Railroad bridges against Confederate raids including Price’s 1864 invasion.',
       },
       {
         personId: 'conrad-biesemeier-5th-iowa',
         roleInEvent: '4-Year Veteran Union Corporal, Co. D, 5th Iowa Cavalry ("Curtis Horse")',
-        branchTag: 'Mike Gerding · Biesemeyer Line',
+        branchTag: priv(167),
         detail: 'Campaigned from Fort Donelson through Tennessee and Georgia (1861–65), while younger brother Pvt. Friedrich Christian Biesemeier died of Union combat wounds in 1865.',
       },
       {
@@ -1289,7 +1290,7 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
     ],
     familyHowAndWhy: [
       'Three profound family stories unfolded simultaneously across those battlefronts. At Vicksburg, Mississippi, young Indiana father Pvt. Adam Ferrell (Co. H, 34th Indiana Infantry) died in Union service on July 26, 1863 — twenty-two days after Vicksburg fell — leaving widow Betsey Coy and young daughter Nancy Jane Ferrell behind as he was laid in Vicksburg National Cemetery.',
-      'In Georgia, Kentucky Union soldier Pvt. John B. Kimbrell (14th & 4th Ky. Inf.) was captured and endured the open stockade hell of Andersonville Prison; walking home gaunt to Kentucky in 1865, he and Tempa Curtis named their newborn son born July 12, 1865 Ulysses Grant Kimbrell! Meanwhile outside Petersburg in summer–autumn 1864, 20-year-old Pvt. John Andrew Pittser (60th Ohio, IX Corps — who returned home in 1869 to marry Vicksburg martyr Adam Ferrell’s daughter Nancy Jane!) manned trenches within earshot of Dad’s granduncle Pvt. James B. Hicks (16th N.Y. Heavy Artillery, Army of the James) — 106 years before Bob Hicks married Sarah Kimbrell.',
+      priv(168),
     ],
     primaryProof:
       'Vicksburg National Cemetery Roll (Pvt. Adam Ferrell, d. July 26, 1863); NARA Andersonville POW & Kentucky Pension File of John B. Kimbrell; Official Records Series I Vol. XL (Petersburg 1864: 60th Ohio & 16th N.Y. Heavy Art.).',
@@ -1297,19 +1298,19 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
       {
         personId: 'pvt-adam-ferrell',
         roleInEvent: 'Died in Union Service at Vicksburg, Miss. (July 26, 1863)',
-        branchTag: 'Mom Sarah Kimbrell · Pittser–Ferrell Line',
+        branchTag: priv(169),
         detail: 'Marched through Champion Hill and the 47-day Siege of Vicksburg with Co. H, 34th Indiana Infantry; buried at Vicksburg National Cemetery.',
       },
       {
         personId: 'john-b-kimbrell',
         roleInEvent: 'Andersonville Confederate POW Camp Survivor (14th & 4th Ky. Inf.)',
-        branchTag: 'Mom Sarah Kimbrell · Direct Kimbrell Line',
+        branchTag: priv(170),
         detail: 'Survived starvation inside Camp Sumter (Andersonville, Ga.) and named his July 1865 son Ulysses Grant Kimbrell in honor of the Union commander.',
       },
       {
         personId: 'john-andrew-pittser',
         roleInEvent: '20-Year-Old Trench Rifleman at Wilderness, Cold Harbor & Petersburg (60th Ohio)',
-        branchTag: 'Mom Sarah Kimbrell · Pittser Line',
+        branchTag: priv(171),
         detail: 'Fought adjacent to the 16th N.Y. sector at Petersburg in 1864, then came home to marry Vicksburg martyr Adam Ferrell’s daughter Nancy Jane in 1869.',
       },
       {
@@ -1358,7 +1359,7 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
       {
         personId: 'john-r-gerding',
         roleInEvent: 'Howard County Farm Patriarch in the New Franklin Katy Rail Corridor',
-        branchTag: 'Mike Gerding · Gerding Line',
+        branchTag: priv(166),
         detail: 'Anchored the move from the lower Missouri River bluffs up the Katy Railroad corridor to New Franklin and Boonville.',
       },
     ],
@@ -1408,13 +1409,13 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
       {
         personId: 'mart-kimbrell',
         roleInEvent: '1920 Montgomery County Farm Groom Entering the Post-WWI Farm Slump',
-        branchTag: 'Mom Sarah Kimbrell · Kimbrell Line',
+        branchTag: priv(172),
         detail: 'Married Florence Pittser at Wingate/Fountain Co. on Dec. 18, 1920 and worked Indiana farms and Lafayette shops through the 1920s–30s.',
       },
       {
         personId: 'john-r-gerding',
         roleInEvent: '1918 WWI Draft Registrant & Missouri Wartime Grain Producer',
-        branchTag: 'Mike Gerding · Gerding Line',
+        branchTag: priv(166),
         detail: 'Registered with the Howard County Local Board while sustaining central Missouri farm output during WWI.',
       },
     ],
@@ -1464,7 +1465,7 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
         personId: 'leroy-gerding',
         roleInEvent: 'United States Navy Seaman (1942–1946)',
         branchTag: 'Paternal Gerding Grandfather',
-        detail: 'Served four wartime years in the U.S. Navy fleet, came home to marry Carrie Biesemeyer (Nov. 2, 1946), and passed away at 92 on Veterans Day 2015.',
+        detail: priv(173),
       },
       {
         personId: 'ronald-h-woody',
@@ -1475,7 +1476,7 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
     ],
   },
   {
-    id: 'htl-1953-gi-bill-purdue-bicentennial',
+    id: priv(174),
     yearSort: 1953,
     axisYearLabel: '1953',
     yearsSpanLabel: '1953–1976',
@@ -1486,7 +1487,7 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
     categoryBadge: 'GI BILL & 1953 CONVERGENCE',
     accentHex: '#8E5B3A',
     headline: '1953: The GI Bill Engineering Boom Puts Both Fathers on Purdue’s Campus 17 Years Before the Wedding',
-    stakesBadge: 'Purdue Class of ’53 & Faculty ’53 · Aug. 1970 Wedding · Oct. 13, 1976 Sagamore of the Wabash',
+    stakesBadge: priv(175),
     popupHook:
       'In the exact Korean War armistice year of 1953, GI Bill senior Les Kimbrell graduated Purdue Engineering just as Prof. Charles Hicks arrived from Syracuse to join Purdue’s faculty.',
     imageUrl: './docs/tree/purdue-university-hall.jpg',
@@ -1497,11 +1498,11 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
       'Powered by the Servicemen’s Readjustment Act (the GI Bill) and Cold War aerospace and manufacturing investment at the close of the Korean War (1953), Midwest land-grant engineering universities like Purdue doubled in scale, recruiting top wartime scientists and training returning veterans side by side.',
     ],
     familyHowAndWhy: [
-      'That national GI Bill boom physically brought the Upstate New York Hicks–Mayflower tree and the Indiana/Appalachian Kimbrell–Holt tree onto the same Wabash River campus seventeen years before they became one family. In spring 1953, WWII Army veteran Les Kimbrell walked across Purdue’s stage with his Mechanical Engineering degree (living at 414 N. 11th St. and raising two-year-old Sarah Jane in Lafayette) in the exact academic year Dr. Charles R. Hicks moved Ruth and three-year-old Bob Hicks from Syracuse to 1016 South 22nd Street to teach engineering experimental design at Purdue!',
-      'Growing up across downtown Lafayette, Bob Hicks (Purdue ’75, 38-year school educator & Athletic Director) and Sarah Jane Kimbrell (longtime Tippecanoe School Corporation Board leader) married at First Baptist Church in August 1970 — and during America’s 1976 Bicentennial, Governor Otis R. Bowen appointed 26-year-old Robert P. Hicks a Sagamore of the Wabash (Oct. 13, 1976), Indiana’s highest civic honor.',
+      priv(176),
+      priv(177),
     ],
     primaryProof:
-      '1953 Purdue University Commencement & Faculty Rolls; Aug. 1970 First Baptist Church Lafayette Marriage Register; State of Indiana Sagamore of the Wabash Patent of Robert P. Hicks (Oct. 13, 1976, Gov. Otis R. Bowen).',
+      priv(178),
     participants: [
       {
         personId: 'charles-hicks',
@@ -1519,13 +1520,13 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
         personId: 'bob-hicks',
         roleInEvent: '1970 Groom, 1976 Sagamore of the Wabash & 38-Year Educator / AD',
         branchTag: 'Hicks–Kimbrell Union',
-        detail: 'Arrived in Lafayette at age three in 1953, wed Sarah Kimbrell in 1970, and received Indiana’s Sagamore of the Wabash on Oct. 13, 1976.',
+        detail: priv(179),
       },
       {
-        personId: 'sarah-kimbrell',
-        roleInEvent: '1970 Bride & Multi-Decade Public Education / TSC School Board Leader',
-        branchTag: 'Hicks–Kimbrell Union',
-        detail: 'Lifelong Lafayette civic and Tippecanoe School Corporation school board champion uniting the Indiana and New York lines.',
+        personId: priv(8),
+        roleInEvent: priv(180),
+        branchTag: priv(181),
+        detail: priv(182),
       },
     ],
   },
@@ -1541,58 +1542,58 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
     categoryBadge: 'MODERN WORLD · 16 GENERATIONS',
     accentHex: '#4B8378',
     headline: 'From Mizzou’s Columns to the U.S. Navy Fleet, Mid-America Emmy Newsrooms & Berlin Opera',
-    stakesBadge: 'Xavier Hicks (U.S. Navy) · Kyle Gerding (Mid-America Emmy) · Nick Gerding (Berlin Opera)',
+    stakesBadge: priv(183),
     popupHook:
       'Four centuries after Leiden, Cavan, and Westphalia, the 16th generation sails in the U.S. Navy, wins a Mid-America Emmy in broadcast news, and sings Mozart in Berlin.',
-    imageUrl: './docs/tree/kyle-gerding-mid-america-emmy.jpg',
+    imageUrl: priv(184),
     imageCaption:
-      '50th Annual Mid-America Emmy Award honor for Kyle Gerding (Category 203 Evening Newscast, KSDK St. Louis) — alongside cousin Xavier Hicks in the U.S. Navy and brother Nick Gerding on stage in Berlin.',
-    imageDocId: 'doc-kyle-gerding-mid-america-emmy',
+      priv(185),
+    imageDocId: priv(186),
     worldWhyItHappened: [
       'In the digital and global era spanning the 1990s to 2026, American Naval deployments on open oceans, breaking local television journalism in major metro markets, land-grant university clinical professions, and transatlantic European cultural exchanges connect Midwest hometowns directly back to the wider world.',
     ],
     familyHowAndWhy: [
-      'Beneath the Columns at the University of Missouri in the early 1990s, student government brought Lafayette’s Kelly Hicks and Kansas City/Boonville’s Ryan Gerding together — uniting the 1620 Mayflower, 1849 County Cavan, and 1795 Appalachian lines with the 1837/1848 German-Missouri Gerding–Biesemeyer–Woody lines.',
-      'Today the youngest generation is actively writing the next historical chapter across the map: out of Kevin and Cindy Hicks’s home in Valparaiso (alongside Purdue Boilermaker Avery, Carson, and 16-year-old high schooler Maddie), Xavier Hicks serves at sea in the United States Navy — carrying four centuries of family maritime service from 1620 John Howland and WWII Seaman Leroy Gerding & Dr. Charles Hicks forward. Out of Ryan and Kelly Gerding’s family in Lee’s Summit (alongside Pepperdine/Kantorei baritone Jack), college graduate Kyle Gerding has won a 50th Annual Mid-America Emmy Award in broadcast news ("House Explosion 5PM," KSDK St. Louis) and works at a news organization alongside his mom Kelly, while classical bass Nick Gerding has performed Mozart’s Die Zauberflöte on stage in Berlin, Germany — bringing the family’s voice back to Germany 178 years after Christian Gerding sailed from Bremen.',
+      priv(187),
+      priv(188),
     ],
     primaryProof:
-      'U.S. Navy Active Service Roll (Xavier Hicks); 50th Annual NATAS Mid-America Emmy Roll (#EMMYMIDAM, Kyle Gerding); Berlin Opera Academy Production Roll (Theater im Delphi, Berlin, Nick Gerding); Hicks–Gerding Family Register (2026).',
+      priv(189),
     participants: [
       {
-        personId: 'xavier-hicks',
-        roleInEvent: 'United States Navy Sailor · Modern Maritime Torchbearer',
-        branchTag: 'Valparaiso Hicks Branch (Gen 0)',
-        detail: 'Carries the 1760 County Cavan Hicks surname and four centuries of family seafaring and Naval Ordnance heritage in active U.S. Navy service.',
+        personId: priv(41),
+        roleInEvent: priv(190),
+        branchTag: priv(191),
+        detail: priv(192),
       },
       {
-        personId: 'kyle-gerding',
-        roleInEvent: '50th Mid-America Emmy-Winning Journalist · News Colleague With Kelly',
-        branchTag: 'Lee’s Summit Gerding Branch (Gen 0)',
-        detail: 'Graduated college, won a Mid-America Emmy for KSDK St. Louis Evening Newscast ("House Explosion 5PM"), and works in news alongside mom Kelly Gerding.',
+        personId: priv(31),
+        roleInEvent: priv(193),
+        branchTag: priv(194),
+        detail: priv(195),
       },
       {
-        personId: 'nick-gerding',
-        roleInEvent: 'Operatic Bass Vocalist · Berlin Opera Academy (Germany)',
-        branchTag: 'Lee’s Summit Gerding Branch (Gen 0)',
-        detail: 'Performed Mozart’s Die Zauberflöte in Berlin — returning to German stages nearly two centuries after our 1848 Westphalian emigrants left.',
+        personId: priv(33),
+        roleInEvent: priv(196),
+        branchTag: priv(194),
+        detail: priv(197),
       },
       {
-        personId: 'jack-gerding',
-        roleInEvent: 'Pepperdine Applied Music Baritone, Heidelberg Scholar & Kantorei KC',
-        branchTag: 'Lee’s Summit Gerding Branch (Gen 0)',
-        detail: 'Studied in Heidelberg, Germany, and performs choral masterworks in Kansas City.',
+        personId: priv(29),
+        roleInEvent: priv(198),
+        branchTag: priv(194),
+        detail: priv(199),
       },
       {
-        personId: 'avery-hicks',
-        roleInEvent: 'Fourth-Generation Purdue Boilermaker & Clinical Social Worker (LCSW)',
-        branchTag: 'Valparaiso / Lafayette Hicks Branch (Gen 0)',
-        detail: 'Carried the 1953 Purdue tradition into a fourth Boilermaker generation.',
+        personId: priv(37),
+        roleInEvent: priv(200),
+        branchTag: priv(201),
+        detail: priv(202),
       },
       {
-        personId: 'ryan-hicks',
-        roleInEvent: 'Keeper of the 16-Generation Transatlantic Archive',
-        branchTag: 'Indiana Hicks Branch',
-        detail: 'Brought 700 documented relatives, primary records, maps, and four centuries of world history together under one roof.',
+        personId: priv(17),
+        roleInEvent: priv(203),
+        branchTag: priv(204),
+        detail: priv(205),
       },
     ],
   },

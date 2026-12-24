@@ -1,3 +1,4 @@
+import { priv } from '../data/treePrivate'
 import {
   useCallback,
   useEffect,
@@ -911,8 +912,8 @@ export function PersonSlideOverDrawer({
               <div>
                 <strong>Master GEDCOM ID:</strong> <code>@{person.id}@</code> in{' '}
                 <a
-                  href="./docs/tree/hicks-family-master.ged"
-                  download="hicks-family-master.ged"
+                  href={priv(2215)}
+                  download={priv(2216)}
                   style={{ color: surnameColor, fontWeight: 600 }}
                 >
                   hicks-family-master.ged
@@ -1491,7 +1492,7 @@ const PLACE_HUBS: PlaceHub[] = [
     lng: -87.0611,
     imageUrl: './docs/tree/purdue-bell-tower.jpg',
     summary:
-      'Northwestern Indiana home of Kevin & Cindy Hicks and fourth-generation Purdue Boilermaker Avery Hicks alongside Carson, Xavier, and Maddie Hicks.',
+      priv(2217),
     keywords: ['valparaiso', 'porter co'],
   },
   {
@@ -1612,7 +1613,7 @@ const PLACE_HUBS: PlaceHub[] = [
     lng: -74.9183,
     imageUrl: './docs/tree/wanakena-footbridge-adirondacks.jpg',
     summary:
-      'Northern Adirondack pine woods along the Oswegatchie River and Cranberry Lake at Wanakena — Bob and Sarah Hicks’s cherished annual summer family camp eighty miles north of old Salisbury Center.',
+      priv(2218),
     keywords: ['wanakena', 'cranberry lake', 'st. lawrence co'],
   },
   {
@@ -1640,7 +1641,7 @@ const PLACE_HUBS: PlaceHub[] = [
   {
     id: 'hub-boston-bay',
     label: 'Boston, Hingham, Salem & Weymouth',
-    regionSub: 'Massachusetts Bay & North Shore',
+    regionSub: priv(2219),
     lat: 42.345,
     lng: -70.985,
     imageUrl: './docs/tree/summary-art/cp-1648-hingham-ship-church.jpg',
@@ -1700,7 +1701,7 @@ const PLACE_HUBS: PlaceHub[] = [
     lng: -92.64,
     imageUrl: './docs/tree/boonville-missouri-river.jpg',
     summary:
-      'Central Missouri Katy Trail & Boonslick heartland: New Franklin & Immanuel Evangelical Church (John Rudolph & Emma Dickmann Gerding; Simon & Ottilie Schroer Biesemeyer), Boonville (WWII Navy veteran Leroy & Carrie Gerding), Lake of the Ozarks, and Mizzou’s Francis Quadrangle in Columbia (where Kelly Hicks and Ryan Gerding met).',
+      priv(2220),
     keywords: ['boonville', 'cooper co', 'new franklin', 'howard co., mo', 'fayette, mo', 'columbia, mo', 'mizzou', 'boone co., mo', 'ozarks'],
   },
   {
@@ -1711,7 +1712,7 @@ const PLACE_HUBS: PlaceHub[] = [
     lng: -94.42,
     imageUrl: './docs/tree/wm-lees-summit-historic-downtown.jpg',
     summary:
-      'Western Missouri communities: Raytown (Merle & Mickey Woody, WWII Army veteran Ronald H. & W. Louise Woody, early home of Mike & Linda Woody Gerding), St. Joseph (Charles Henry Tiedt & Adria Harris), Sterling/David City, Nebraska (Cpl. Conrad Biesemeier), and Lee’s Summit (home of Mike & Linda Gerding and Ryan, Kelly, Jack, Kyle & Nick Gerding).',
+      priv(2221),
     keywords: ['lee’s summit', "lee's summit", 'raytown', 'kansas city', 'jackson co., mo', 'st. joseph', 'buchanan co', 'bates co., mo', 'nebraska', 'neb.'],
   },
   {
@@ -1787,8 +1788,8 @@ const TIMELAPSE_MILESTONES: { start: number; end: number; headline: string }[] =
   { start: 1867, end: 1913, headline: '1875–1910 · Salisbury Center General Store, Katy Railroad to New Franklin & Hoosier Farmsteads' },
   { start: 1914, end: 1940, headline: '1918–1940 · Syracuse, Boonville, Raytown, Wingate, Hillsboro & Selma Converge Toward Mid-Century' },
   { start: 1941, end: 1951, headline: '1941–1948 · WWII: Mark 53 Proximity Fuze in Syracuse/Rochester, U.S. Navy Fleet & Tokyo Bay' },
-  { start: 1952, end: 1979, headline: '1953–1976 · Two Workshops on the Wabash; Bob & Sarah Wed (1970); Sagamore of the Wabash (Oct. 13, 1976)' },
-  { start: 1980, end: 2027, headline: '1981–2026 · Next Generation Out in the World: Purdue, U.S. Navy (Xavier) & Opera in Berlin (Nick)' },
+  { start: 1952, end: 1979, headline: priv(2222) },
+  { start: 1980, end: 2027, headline: priv(2223) },
 ]
 
 // Strict Euro-American Family Corridor bounds — crops out empty Russia, China, Asia,
@@ -3682,7 +3683,7 @@ export function CohesiveSummaryView({
 
                 <div className="tb-popover-kicker">Downloads &amp; Export</div>
                 <a
-                  href="./docs/tree/hicks-family-story-farsi.pdf"
+                  href={priv(2224)}
                   download="Hicks-Family-Story-Farsi.pdf"
                   className="tb-pop-item"
                   style={{ textDecoration: 'none' }}
@@ -3691,8 +3692,8 @@ export function CohesiveSummaryView({
                   <span>📕 داستان خانواده به فارسی (Farsi PDF)</span>
                 </a>
                 <a
-                  href="./docs/tree/hicks-family-master.ged"
-                  download="hicks-family-master.ged"
+                  href={priv(2215)}
+                  download={priv(2216)}
                   className="tb-pop-item"
                   style={{ textDecoration: 'none' }}
                   onClick={() => setSummaryOptOpen(false)}
@@ -3862,11 +3863,11 @@ export function CohesiveSummaryView({
                             type="button"
                             className="utv-book-img-btn"
                             onClick={() => onOpenDoc?.('doc-sagamore-wabash-1976')}
-                            title="Inspect Bob Hicks’s original Oct. 13, 1976 Sagamore of the Wabash certificate in full resolution"
+                            title={priv(2225)}
                           >
                             <img
                               src="./docs/tree/bob-hicks-sagamore-of-the-wabash-1976.jpg"
-                              alt="Original framed October 13, 1976 State of Indiana Sagamore of the Wabash commission awarded to Robert P. Hicks and signed by Governor Otis R. Bowen, M.D."
+                              alt={priv(2226)}
                               className="utv-book-img is-framed-doc"
                               loading="lazy"
                             />
@@ -3879,7 +3880,7 @@ export function CohesiveSummaryView({
                             </span>
                             {lang === 'fa'
                               ? 'فرمانِ قاب‌شده و ممهور به مهر برجستهٔ طلاییِ «ساگامورِ واباش» به نام رابرت پی. هیکس (Robert P. Hicks) با امضای فرماندار ایندیانا، دکتر اوتیس آر. بوئن — به‌پاسِ «انسانیت در زیستن، وفاداری در دوستی، خِرَد در مشورت و الهام‌بخشی در رهبری».'
-                              : 'Original gold-sealed Sagamore of the Wabash commission bestowed upon twenty-six-year-old Robert P. Hicks at Indianapolis on October 13, 1976, and signed by Governor Otis R. Bowen, M.D., citing “his Humanity in Living, his Loyalty in Friendship, his Wisdom in Council, and his Inspiration in Leadership.”'}
+                              : priv(2227)}
                           </figcaption>
                         </figure>
                       )}
@@ -3891,12 +3892,12 @@ export function CohesiveSummaryView({
                           <button
                             type="button"
                             className="utv-book-img-btn"
-                            onClick={() => onOpenDoc?.('doc-kyle-gerding-mid-america-emmy')}
-                            title="Inspect Kyle Gerding’s 50th Annual Mid-America Emmy Award broadcast card in full resolution"
+                            onClick={() => onOpenDoc?.(priv(186))}
+                            title={priv(2228)}
                           >
                             <img
-                              src="./docs/tree/kyle-gerding-mid-america-emmy.jpg"
-                              alt="50th Annual Mid-America Emmy Awards presentation card honoring Kyle Gerding and Andrea Firestone at KSDK St. Louis in Category 203 Evening Newscast — Larger Markets (1–49) for House Explosion 5PM"
+                              src={priv(184)}
+                              alt={priv(2229)}
                               className="utv-book-img is-framed-doc"
                               loading="lazy"
                             />
@@ -3908,8 +3909,8 @@ export function CohesiveSummaryView({
                                 : 'Next-Generation Milestone · 50th Annual Mid-America Emmy Awards'}
                             </span>
                             {lang === 'fa'
-                              ? 'لوحِ معرفیِ پنجاهمین دورهٔ جوایز اِمی (Mid-America Emmys) در بخش ۲۰۳ «خبر شامگاهی — بازارهای بزرگ»: برنامهٔ «House Explosion 5PM» از شبکهٔ KSDK سنت‌لوئیس به تهیه‌کنندگیِ کایل گردینگ (Kyle Gerding) و آندریا فایرستون — پیش از همکار شدن کایل با مادرش کِلی (هیکس) گردینگ در یک سازمان خبری.'
-                              : '50th Annual Mid-America Emmy Awards presentation card honoring Kyle Gerding and Andrea Firestone at KSDK (5 On Your Side, St. Louis) in Category 203: Evening Newscast — Larger Markets (1–49) for “House Explosion 5PM,” ahead of Kyle teaming up at a news organization alongside his mother Kelly (Hicks) Gerding.'}
+                              ? priv(2230)
+                              : priv(2231)}
                           </figcaption>
                         </figure>
                       )}
