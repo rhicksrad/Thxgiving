@@ -41,6 +41,10 @@ export interface War {
   title: string
   years: string
   intro: string
+  /** What the picture behind this war is. The picture is public/docs/tree/wars/<id>.webp */
+  art: string
+  /** Which side to keep when a narrow slice crops the picture. The middle, unless told otherwise. */
+  artSide?: 'right'
   people: WarPerson[]
 }
 
@@ -73,6 +77,7 @@ export const WARS: War[] = [
     years: '1620–1664',
     intro:
       'There was no army. Every town drilled its own men, and a few of ours were in charge. In 1637 Plymouth called for men to fight the Pequots. James Cole and the Hopkins family are on the lists, but Plymouth’s company was never needed.',
+    art: 'Pilgrims Going to Church, by George Henry Boughton, 1867.',
     people: [
       {
         id: 'stephen-hopkins', name: 'Stephen Hopkins', surname: 'Hopkins', years: '1581–1644', kin: 'ancestor', personId: 'stephen-hopkins',
@@ -159,6 +164,7 @@ export const WARS: War[] = [
     years: '1675–1676',
     intro:
       'The war between the New England colonies and Metacomet, called King Philip, began at Swansea, where several of our families lived. For its size it was one of the deadliest wars ever fought in America, for the Native nations most of all.',
+    art: 'A raid on settlers, by F. O. C. Darley, 1800s.',
     people: [
       {
         id: 'william-bradford-jr', name: 'Maj. William Bradford Jr.', label: 'Wm. Bradford Jr.', surname: 'Bradford', years: '1624–1704', kin: 'ancestor', personId: 'william-bradford-jr',
@@ -271,6 +277,7 @@ export const WARS: War[] = [
     years: '1689–1774',
     intro:
       'Britain and France fought over North America for seventy years. Most of our men in it were local militia: Palatine refugees on the Hudson, farmers on the Mohawk, and town companies in New England.',
+    art: 'The Battle of Lake George, 1755, by Benjamin West.',
     people: [
       {
         id: 'dachstatter', name: 'Georg Friedrich Dachstätter', label: 'Georg Dachstätter', surname: 'Dockstader', years: 'c. 1679–1731', kin: 'ancestor', personId: 'georg-friedrich-dachstatter',
@@ -348,6 +355,7 @@ export const WARS: War[] = [
     years: '1775–1783',
     intro:
       'All the ancestors we know of who took a side took the American one. Their families didn’t all agree. Peter Teeple rode for the king after American cavalry took his horse, while his brother George stayed in the New Jersey militia.',
+    art: 'The Battle of Lexington, by William Barnes Wollen, 1910.',
     people: [
       {
         id: 'nathaniel-cochran', name: 'Capt. Nathaniel Cochran', label: 'Nathaniel Cochran', surname: 'Cochran', years: '1757–1808', kin: 'ancestor', personId: 'capt-nathaniel-cochran',
@@ -589,6 +597,8 @@ export const WARS: War[] = [
     years: '1812–1815',
     intro:
       'The Coy brothers went out with the Kentucky militia, and Thomas and Samuel were in a regiment that fought at New Orleans. Over the border, Peter Teeple was a militia captain on the British side.',
+    art: 'The Battle of New Orleans, by E. Percy Moran, 1910.',
+    artSide: 'right',
     people: [
       {
         id: 'thomas-coy', name: 'Thomas Coy', surname: 'Coy', years: '1780–1843', kin: 'ancestor', personId: 'thomas-coy',
@@ -630,6 +640,7 @@ export const WARS: War[] = [
     years: '1861–1865',
     intro:
       'Everyone we’ve found so far fought for the Union, even in Kentucky, western Virginia and Missouri, where neighbors went both ways. We haven’t searched Confederate records the same way, so that could change.',
+    art: 'The Battle of the Wilderness, by Kurz & Allison, 1887.',
     people: [
       {
         id: 'adam-ferrell', name: 'Adam Ferrell', surname: 'Ferrell', years: '1828–1863', kin: 'ancestor', personId: 'pvt-adam-ferrell',
@@ -825,6 +836,7 @@ export const WARS: War[] = [
     title: 'World War I',
     years: '1917–1918',
     intro: 'Our great-grandfathers were mostly married with children by then. They filled in draft cards and stayed home. A Buell cousin went to France.',
+    art: 'American gunners in the Meuse-Argonne, 1918.',
     people: [
       {
         id: 'charles-buell', name: 'Charles Buell', surname: 'Buell', years: '1887–1949', kin: 'cousin', relation: 'First cousin of Frances (Call) Muller', viaId: 'frances-call',
@@ -854,6 +866,7 @@ export const WARS: War[] = [
     title: 'World War II',
     years: '1941–1947',
     intro: 'Three grandfathers wore a uniform and a fourth worked on a secret Navy fuze. Les Kimbrell’s little brother Leland was lost from his ship in the Pacific six weeks after Japan surrendered. He was 18.',
+    art: 'U.S.S. Zane, Leland Kimbrell’s ship. U.S. Navy photo.',
     people: [
       {
         id: 'leland-kimbrell', name: 'Leland Max Kimbrell', label: 'Leland Kimbrell', surname: 'Kimbrell', years: '1927–1945', kin: 'brother', relation: 'Younger brother of Les Kimbrell', viaId: 'les-kimbrell', docId: 'doc-nara-uss-zane-leland-kimbrell-1945',
@@ -912,6 +925,7 @@ export const WARS: War[] = [
     title: 'Korea, Vietnam and since',
     years: '1950 on',
     intro: 'Brothers, cousins and in-laws served in Korea and Vietnam, and the family still has someone in uniform.',
+    art: 'U.S. Army helicopters in Vietnam.',
     people: [
       {
         id: 'charles-tiedt', name: 'Charles Raymond Tiedt', label: 'Charles Tiedt', surname: 'Tiedt', years: '1933–2011', kin: 'brother', relation: 'Brother of Louise (Tiedt) Woody', viaId: 'louise-tiedt-woody',
