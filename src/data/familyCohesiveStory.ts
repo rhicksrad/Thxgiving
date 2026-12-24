@@ -861,7 +861,7 @@ export const COHESIVE_STORY_CHAPTERS: CohesiveChapter[] = [
       para(
         t('And the chronicle does not end in Lafayette—because the youngest generation is already carrying those sixteen centuries-old threads back out across the oceans, newsrooms, and stages of the world. Out of Valparaiso, '),
         p(priv(41), priv(46)),
-        t(' stepped into the uniform of the United States Navy, carrying the unbroken 1760 County Cavan Hicks surname back onto blue water four centuries after '),
+        t(' stepped into the uniform of the United States Navy—stationed out in San Diego, California—carrying the unbroken 1760 County Cavan Hicks surname back onto blue water four centuries after '),
         p('john-howland', 'John Howland'),
         t(' caught a trailing topsail halyard in a mid-Atlantic gale, a century and a half after Union Seaman '),
         p('clara-buell', 'Jesse M. Buell'),

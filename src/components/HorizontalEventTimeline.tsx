@@ -814,6 +814,37 @@ export function HorizontalEventTimeline({
                   II. How, When &amp; Why Our Families Participated
                 </div>
 
+                {activeEvent.showRevWarAllegianceBreakdown && (
+                  <div className="utv-civil-allegiance-box" style={{ marginTop: 8, marginBottom: 16 }}>
+                    <div className="utv-civil-allegiance-head">
+                      <span className="utv-union-badge" style={{ background: '#8F3124' }}>
+                        ★ DIRECT GRANDFATHERS: 22 PATRIOTS · 0 LOYALISTS | BROTHERS, IN-LAWS &amp; COUSINS: 44 PATRIOTS vs. 10 BRITISH LOYALISTS
+                      </span>
+                    </div>
+                    <p className="utv-civil-allegiance-lead">
+                      <strong>Revolutionary War Side Breakdown Across Every Branch (1775–1783):</strong> Along the direct bloodline, <strong>all 22 direct grandfathers who took a side in America (19 uniformed Continental/Militia soldiers + 3 Association/Oath/Supply Patriots)</strong> stood for American independence with <strong>0 Loyalist direct grandfathers</strong>. Unlike the Civil War’s 54–0 Union sweep, however, auditing <strong>brothers, brothers-in-law, uncles, and 1st cousins</strong> uncovers <strong>44 Patriot kin</strong> (including NYC British POW martyr Sgt. Daniel Blodgett III and frontier martyr Thomas Hughes Sr.) alongside <strong>10 verified British Crown Loyalists ("Tories")</strong> across three colonial New Jersey, Hudson Highlands, and Mohawk Valley families:
+                    </p>
+                    <div className="utv-civil-state-grid">
+                      <div className="utv-civil-state-item">
+                        <strong>Hicks side · New England MA, RI, CT &amp; NH (9 Direct Patriots · 0 Loyalists)</strong>
+                        <span>Lexington Alarm Drummer Abial Dunham Sr., Continental Pvt. Levi Bliss (R.I.), Capt. Najah Bennett (4th Conn.), father-and-son Sgt. Joshua Totman (2nd Mass. Continentals) &amp; Pvt. Stoddard Totman, father-and-son Cpl. Nehemiah Bosworth Jr. &amp; teenage Pvt. John Bosworth, Pvt./Deacon John Call Sr. (Colrain), and Capt. John Blodgett (Stafford) — plus 25+ Patriot brothers &amp; cousins led by British NYC POW martyr Sgt. Daniel Blodgett III (d. Nov. 12, 1776), Lexington Minuteman Capt. Samuel Bliss, and 2nd Conn. Continental Lt. Matthew Buell.</span>
+                      </div>
+                      <div className="utv-civil-state-item">
+                        <strong>Hicks side · NJ &amp; Mohawk Palatines (3 Direct Patriots vs. 9 Loyalist Brothers &amp; Cousins!)</strong>
+                        <span>Direct Patriots Pvt. George Teeple &amp; Pvt. Edward Montanye (1st Bn. Somerset N.J. Militia) and Pvt. John Nicholas Dockstader (2nd Tryon N.Y. Militia) — <strong>vs. 9 Loyalist kin:</strong> Sgt./Capt. Peter Teeple (King’s American Dragoons after Patriot cavalry seized his Pluckemin horse → Ontario UEL!), Cpl. Luke Teeple &amp; Pvt. William Teeple (3rd Bn. N.J. Volunteers / Skinner’s Greens at Ninety Six, S.C.), Casselman brothers Warner, William &amp; Suffrenus (Sir John Johnson’s King’s Royal Regt. of N.Y. → Ontario), and cousins Capt. John, 2nd Lt. Frederick (KIA 1781 at Otsego Lake), &amp; Sgt. John Dockstader (Butler’s Rangers / KRRNY).</span>
+                      </div>
+                      <div className="utv-civil-state-item">
+                        <strong>Kimbrell &amp; Holt side · NY, NJ, MD &amp; Virginia (10 Direct Patriots vs. 1 Loyalist Son-in-Law!)</strong>
+                        <span>British Brooklyn POW martyr Capt. Garrett Miller Sr. (d. Oct. 6, 1777) &amp; son Pvt. Peter Miller (West Point), 5-year Detroit/Quebec POW survivor Capt. Nathaniel Cochran, Pvt. Abraham Rundle Jr. (N.Y.), pensioner Pvt. Thomas McGee Sr. (N.J.), Pvt. William David Coy (Md.), Pvt. John Adam Stutler Jr. (Va., alongside famed scouts Jesse &amp; Capt. Elias/Ellis Hughes), plus Goshen signer Jasper Writer, Md. Oath signer Stephen Lanham Sr. &amp; Va. supplier Matthias Pitzer — while Capt. Garrett Miller’s own son-in-law <strong>Philip Roblin UEL</strong> joined the British Barrack Master’s Dept. in NYC, causing NY to confiscate his wife Elizabeth Miller’s inherited share of the family mills!</span>
+                      </div>
+                      <div className="utv-civil-state-item">
+                        <strong>3 Quaker Pacifist Branches &amp; 0 German "Hessian" Mercenaries</strong>
+                        <span>Quaker ancestors Ratcliff (N.C.), Paxson (Pa./Va.) &amp; Hartley refused arms for both King and Congress under the Quaker Peace Testimony. In Europe, Gerding/Biesemeier/Schroer lived in Lippe-Detmold &amp; Prussian Westphalia — neither rented Hessian troops to Britain (Prussia’s Frederick the Great actively blocked Hessian marches!).</span>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
                 {activeEvent.showCivilWarUnionBreakdown && (
                   <div className="utv-civil-allegiance-box" style={{ marginTop: 8, marginBottom: 16 }}>
                     <div className="utv-civil-allegiance-head">

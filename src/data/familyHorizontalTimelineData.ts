@@ -49,6 +49,7 @@ export interface HorizontalTimelineEvent {
     quote: string
     citation: string
   }
+  showRevWarAllegianceBreakdown?: boolean
   showCivilWarUnionBreakdown?: boolean
   participants: EventParticipantRole[]
 }
@@ -744,26 +745,27 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
     eraZoneId: 'era-3-revolution-tambora',
     kind: 'war',
     lenses: ['wars'],
-    categoryBadge: 'LEXINGTON ALARM',
+    categoryBadge: '22–0 DIRECT PATRIOTS · LEXINGTON',
     accentHex: '#B23A2C',
-    headline: 'April 19, 1775: The Lexington Alarm & Siege of British Boston',
-    stakesBadge: 'Drummer Abial Dunham Sr. marched April 19, 1775 · 4 New England Patriot lines',
+    headline: '1775–1783 Revolutionary War Breakdown: 22 Direct Patriots, 0 Direct Tories — and 10 Loyalist Brothers & Cousins',
+    stakesBadge: '22 Direct Patriots (19 Soldiers + 3 Civil) · 44 Patriot Kin vs. 10 Loyalist Kin · 0 Hessians',
     popupHook:
-      'When riders shouted the Lexington Alarm on April 19, 1775, Attleborough drummer Abial Dunham Sr. slung his drum and marched straight toward British-held Boston.',
+      'Drummer Abial Dunham marched April 19, 1775 launching 22–0 direct Patriot allegiance — though a confiscated Pluckemin horse, mill seizures & Mohawk raids turned 10 kin into Canadian Loyalists.',
     imageUrl: './docs/tree/summary-art/ch2-rehoboth-lexington.jpg',
     imageCaption:
-      'April 19, 1775 militia muster across Bristol and Plymouth Counties, where Drummer Abial Dunham Sr. and Pvt. Stoddard Totman answered the opening call of the Revolution.',
+      'April 19, 1775 militia muster across Bristol and Plymouth Counties — opening an eight-year struggle in which 22 direct grandfathers stood for American independence.',
     imageDocId: 'doc-summary-art-ch2',
+    showRevWarAllegianceBreakdown: true,
     worldWhyItHappened: [
-      'Following the Boston Tea Party and Parliament’s Coercive Acts shutting Boston Harbor and suspending Massachusetts self-government, provincial towns organized armed minuteman companies and cached gunpowder.',
-      'Before dawn on April 19, 1775, Gen. Thomas Gage’s 700 British regulars marched out to seize colonial stores at Concord, sparking gunfire on Lexington Green and Concord’s North Bridge and triggering express riders across every New England town.',
+      'Following the Boston Tea Party and Parliament’s Coercive Acts shutting Boston Harbor and suspending Massachusetts self-government, provincial towns organized armed minuteman companies and cached gunpowder — while in New Jersey, New York’s Mohawk Valley, and the Southern backcountry, neighbors braced for America’s first internal civil war between Patriots, Crown Loyalists ("Tories"), and religious pacifists.',
+      'Before dawn on April 19, 1775, Gen. Thomas Gage’s 700 British regulars marched out to seize colonial stores at Concord, sparking gunfire on Lexington Green and Concord’s North Bridge and triggering express riders across every colony.',
     ],
     familyHowAndWhy: [
-      'Our New England farmers and artisans were heirs to five generations of town-meeting self-rule and jumped immediately when the alarm riders reached Bristol and Plymouth Counties. In Attleborough (carved from old Rehoboth), 35-year-old Drummer Abial Dunham Sr. grabbed his drum and marched nine days on the April 19, 1775 alarm in Capt. Moses Willmarth’s company, Col. John Dagget’s regiment, helping ring British troops inside Boston.',
-      'Down on Plymouth Bay, 19-year-old Mayflower descendant Pvt. Stoddard Totman enlisted into the Massachusetts coastal regiments; in Stafford, Connecticut, veteran officer Capt. John Blodgett mobilized frontier militia; and along Long Island Sound, Capt. Najah Bennett took command in the 4th Connecticut Militia while Killingworth cousin Elnathan Stevens moderated town revolutionary committees.',
+      'Along the direct bloodline, all 22 colonial grandfathers who took a side (19 uniformed soldiers/officers plus 3 Association/Oath/Supply signers, with 3 Quaker branches holding strict religious pacifism) backed the United States. In New England (9 direct soldiers, 0 Loyalists), 35-year-old Drummer Abial Dunham Sr. slung his drum in Attleborough and marched nine days on the April 19, 1775 alarm in Capt. Moses Willmarth’s company, Col. John Dagget’s regiment; father-and-son Mayflower descendants Sgt. Joshua Totman (2nd Mass. Continentals) and 19-year-old Pvt. Stoddard Totman enlisted out of Plymouth; father-and-son Cpl. Nehemiah Bosworth Jr. and teenage Pvt. John Bosworth mustered in Plymouth County; Pvt./Deacon John Call Sr. marched with Colrain’s Hampshire militia; Capt. John Blodgett mobilized Stafford, Conn. (while his brother Sgt. Daniel Blodgett III died a British POW in NYC on Nov. 12, 1776); Capt. Najah Bennett defended the Fairfield coast; and Pvt. Levi Bliss is recorded in the Bliss genealogy as joining Col. Lippitt’s Rhode Island Continentals.',
+      'Yet checking brothers, brothers-in-law, uncles, and cousins uncovers 10 verified British Crown Loyalists across three families! In Pluckemin, N.J., while direct grandfathers Pvt. George Teeple and Pvt. Edward Montanye (DAR #A081277) fought in the 1st Bn. Somerset Patriot Militia, Patriot cavalrymen seized 16-year-old brother Peter Teeple’s prized horse at a watering hole — driving Peter into the Loyalist King’s American Dragoons (-> Ontario UEL) while kinsmen Cpl. Luke and Pvt. William Teeple fought in Skinner’s Greens (3rd Bn. N.J. Volunteers) as far south as Ninety Six, South Carolina! In Smith’s Clove, N.Y., while Capt. Garrett Miller Sr. died as a British POW in Brooklyn, his own son-in-law Philip Roblin joined the British in NYC, causing New York to confiscate his wife Elizabeth Miller’s share of the family mills; and on the Mohawk River, Casselman brothers Warner, William & Suffrenus (King’s Royal Regt. of N.Y.) and cousins Capt. John, 2nd Lt. Frederick (KIA 1781), & Sgt. John Dockstader (Butler’s Rangers / KRRNY) fought for the Crown before resettling in Ontario.',
     ],
     primaryProof:
-      'Massachusetts Soldiers and Sailors of the Revolutionary War, Vol. V, p. 38 (Abiel Dunham, Drummer, Lexington Alarm Roll of April 19, 1775); Conn. Men in the Revolution.',
+      'Mass. Soldiers & Sailors 5:38, 41 (Abiel Dunham, April 19, 1775); NARA Rev. Pensions S.31433 (Totman), W.6733 (Cochran), SW7456 (P. Miller); NJ Somerset Militia Rolls; Haldimand / Montreal Loyalist Claims (1788).',
     participants: [
       {
         personId: 'abial-dunham-sr',
@@ -877,17 +879,23 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
       'The western war raged without quarter until after Cornwallis’s surrender at Yorktown (1781) and the 1783 Treaty of Paris ceded all territory east of the Mississippi to the new United States.',
     ],
     familyHowAndWhy: [
-      'Mom’s maternal West Virginia ancestors fought in the thick of this trans-Allegheny theater. Enlisting at nineteen on the Monongahela frontier, scout Nathaniel Cochran was ambushed while warning neighboring cabins, forced to run the gauntlet, and sold as a prisoner to the British garrison at Fort Detroit — escaping years of captivity to command a Virginia frontier ranger company back home on the West Fork.',
-      'Simultaneously in Montgomery County, Maryland, Grandpa Les Kimbrell’s 4th-great-grandfather Pvt. William David Coy served in the Maryland Patriot militia (marrying Mary Ann Dennis in Nov. 1779). Victory in 1783 unlocked the western river valleys, drawing William David Coy down the Ohio into Kentucky and Switzerland County, Indiana, and uniting Cochran, Miller, and McGee families along the Monongahela.',
+      'Maternal West Virginia ancestors fought in the thick of this trans-Allegheny theater. Hoeing corn alongside Capt. James Booth on Booth’s Creek on June 16, 1778, 21-year-old Virginia Ranger Nathaniel Cochran saw Booth shot dead and took two musket balls himself (across the breastbone inches from his heart and through the forearm). Spared when a Shawnee chief declared the Great Spirit guarded his heart, he ran the gauntlet, marched to Fort Detroit, broke free into the Maumee Old Towns before recapture, was sold to the British past Niagara Falls, refused to turn coat across 4 years and 8 months locked in Quebec prisons, and walked hundreds of miles home across winter mountains on Feb. 10, 1783 — later receiving an 1802 Virginia Militia Captain’s commission from Gov. James Monroe.',
+      'Nearby on the West Fork, Pvt. John Adam Stutler Jr. (DAR #A134129) defended Nutter’s Fort and wed Sarah Abigail Hughes (niece and cousin of legendary border scouts Thomas, Elias, and Jesse Hughes), while in Montgomery County, Maryland, Pvt. William David Coy served in the Maryland Patriot militia before migrating down the Ohio into Kentucky and Indiana.',
     ],
     primaryProof:
-      'Revolutionary War Pension & Virginia Frontier Ranger Files of Capt. Nathaniel Cochran (Marion Co., W.Va., FG #64735157) & Pvt. William David Coy (Maryland → Switzerland Co., Ind., FG #6902427).',
+      'NARA Revolutionary War Widow’s Pension File W.6733 (Capt. Nathaniel Cochran & Elizabeth Ford Cochran); Withers, Chronicles of Border Warfare (1831); DAR #A134129 (Stutler) & Md. Militia Rolls (William David Coy).',
     participants: [
       {
         personId: 'capt-nathaniel-cochran',
-        roleInEvent: 'Monongahela Frontier Scout, Detroit POW Escapee & Ranger Captain',
+        roleInEvent: 'Shot Twice on Booth’s Creek, Survived Gauntlet, Detroit Escape & 4 Years in Quebec Prison',
         branchTag: priv(155),
-        detail: 'Survived capture and British imprisonment at Detroit before leading West Fork frontier rangers in present-day Marion Co., W.Va.',
+        detail: 'Ambushed June 16, 1778, recaptured in Maumee Old Towns fleeing Detroit, sold at Niagara, held in Quebec until walking home Feb. 10, 1783; commissioned Captain by Gov. James Monroe (1802).',
+      },
+      {
+        personId: 'john-adam-stutler',
+        roleInEvent: 'Virginia Frontier Militia Soldier (DAR #A134129) · West Fork Defenses',
+        branchTag: priv(155),
+        detail: 'Defended northwestern Virginia valleys and wed Sarah Abigail Hughes of the celebrated border-scout Hughes clan.',
       },
       {
         personId: 'william-david-coy',
@@ -1557,16 +1565,19 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
     ],
     familyHowAndWhy: [
       priv(187),
-      priv(188),
+      privFix(188, [
+        'serves at sea in the United States Navy',
+        'serves on active duty in the United States Navy stationed out in San Diego, California',
+      ]),
     ],
     primaryProof:
-      priv(189),
+      privFix(189, ['U.S. Navy Active Service Roll', 'U.S. Navy Active Service Roll (San Diego, Calif.)']),
     participants: [
       {
         personId: priv(41),
-        roleInEvent: priv(190),
+        roleInEvent: privFix(190, ['United States Navy Sailor', 'United States Navy Sailor (Stationed in San Diego, Calif.)']),
         branchTag: priv(191),
-        detail: priv(192),
+        detail: privFix(192, ['in active U.S. Navy service.', 'in active U.S. Navy service stationed in San Diego, California.']),
       },
       {
         personId: priv(31),

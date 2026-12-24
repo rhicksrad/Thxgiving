@@ -68,6 +68,7 @@ const WarmPlacesAtlasView = lazyTreeView(() =>
 const CohesiveSummaryView = lazyTreeView(() =>
   loadUnifiedViews().then((m) => ({ default: m.CohesiveSummaryView }))
 )
+const BandOfBrothersView = lazyTreeView(() => import('../components/BandOfBrothersView'))
 const PersonSlideOverDrawer = lazyTreeView(() =>
   loadUnifiedViews().then((m) => ({ default: m.PersonSlideOverDrawer }))
 )
@@ -75,13 +76,14 @@ const MuseumArtifactLightbox = lazyTreeView(() =>
   loadUnifiedViews().then((m) => ({ default: m.MuseumArtifactLightbox }))
 )
 
-type ActiveTab = 'tree' | 'artifacts' | 'timeline' | 'places' | 'summary'
+type ActiveTab = 'tree' | 'artifacts' | 'timeline' | 'places' | 'military' | 'summary'
 
 const DOCK_ITEMS: { id: ActiveTab; label: string }[] = [
   { id: 'tree', label: 'Tree' },
   { id: 'artifacts', label: 'Artifacts' },
   { id: 'timeline', label: 'Timeline' },
   { id: 'places', label: 'Places' },
+  { id: 'military', label: 'Military' },
   { id: 'summary', label: 'Summary' },
 ]
 
@@ -123,9 +125,12 @@ export default function FamilyTree() {
     initialTabParam === 'artifacts' ||
     initialTabParam === 'timeline' ||
     initialTabParam === 'places' ||
+    initialTabParam === 'military' ||
     initialTabParam === 'summary'
       ? initialTabParam
-      : 'tree'
+      : initialTabParam === 'service'
+        ? 'military'
+        : 'tree'
   const initialLangParam = searchParams.get('lang') === 'fa' ? 'fa' : 'en'
 
   const [activeTab, setActiveTab] = useState<ActiveTab>(validInitialTab)
@@ -173,9 +178,12 @@ export default function FamilyTree() {
       t === 'artifacts' ||
       t === 'timeline' ||
       t === 'places' ||
+      t === 'military' ||
       t === 'summary'
     ) {
       setActiveTab(t)
+    } else if (t === 'service') {
+      setActiveTab('military')
     }
     const p = searchParams.get('person')
     if (p && PEOPLE_MAP[p]) {
@@ -596,6 +604,15 @@ export default function FamilyTree() {
 
               {activeTab === 'places' && (
                 <WarmPlacesAtlasView
+                  surface={surface}
+                  liveAvatarByPersonId={liveAvatarByPersonId}
+                  onSelectPerson={openPersonCard}
+                  onOpenDoc={setLightboxDocId}
+                />
+              )}
+
+              {activeTab === 'military' && (
+                <BandOfBrothersView
                   surface={surface}
                   liveAvatarByPersonId={liveAvatarByPersonId}
                   onSelectPerson={openPersonCard}

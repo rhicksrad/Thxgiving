@@ -200,7 +200,10 @@ export function getOffTheaterEntriesAtYear(
         track,
         state: snap.state,
         age: snap.age,
-        theaterTag: snap.lng < -128 || snap.lng > 100 ? 'WWII Pacific Theater' : 'Pacific Coast',
+        theaterTag:
+          snap.lng < -128 || snap.lng > 100
+            ? 'WWII Pacific Theater'
+            : 'San Diego (U.S. Navy) & Pacific Coast',
         activityText: snap.activityText,
       })
     }
@@ -1490,7 +1493,10 @@ export function PlacesTimelapseOverlay({
           track,
           state: snap.state,
           age: snap.age,
-          theaterTag: snap.lng < -128 || snap.lng > 100 ? 'WWII Pacific Theater' : 'Pacific Coast',
+          theaterTag:
+          snap.lng < -128 || snap.lng > 100
+            ? 'WWII Pacific Theater'
+            : 'San Diego (U.S. Navy) & Pacific Coast',
           activityText: snap.activityText,
         })
         continue

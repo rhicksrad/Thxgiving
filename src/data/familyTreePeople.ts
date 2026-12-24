@@ -402,8 +402,8 @@ export const PEOPLE: PersonNode[] = [
     "gen": 0,
     "genTitle": priv(1316),
     "years": priv(1224),
-    "places": priv(1317),
-    "role": priv(1318),
+    "places": privFix(1317, ['United States Navy', 'San Diego, Calif. (United States Navy)']),
+    "role": privFix(1318, ['United States Navy Sailor', 'United States Navy Sailor (Stationed in San Diego, Calif.)']),
     "branch": "hicks",
     "badges": [
       priv(1319),
@@ -416,8 +416,8 @@ export const PEOPLE: PersonNode[] = [
       priv(1321)
     ],
     "evidenceGrade": "Established",
-    "primarySource": priv(1322),
-    "bio": priv(1323),
+    "primarySource": privFix(1322, ['United States Navy Active Service Roll', 'United States Navy Active Service Roll (San Diego, Calif.)']),
+    "bio": privFix(1323, ['serves in the United States Navy', 'serves on active duty in the United States Navy stationed out in San Diego, California']),
     "docIds": [
       priv(223),
       priv(275),
@@ -5533,13 +5533,14 @@ export const PEOPLE: PersonNode[] = [
   },
   {
     "id": "joel-call-sr",
-    "name": "Deacon Joel Call Sr.",
+    "name": "Capt. & Deacon Joel Call Sr.",
     "gen": 7,
     "genTitle": "Generation 7 · 4th-Great-Grandfather",
     "years": "1785–1860",
     "birth": "Feb. 21, 1785 · Colrain, Franklin Co., Mass.",
     "death": "June 1, 1860 · Truxton, Cortland Co., N.Y.",
     "places": "Colrain, Mass. -> Truxton, Cortland Co., N.Y.",
+    "role": "Capt., 124th N.Y. Militia (1822) & Baptist Deacon of Truxton",
     "branch": "mayflower",
     "fatherId": "deacon-john-call",
     "motherId": "lucy-chaffee",
@@ -5756,12 +5757,16 @@ export const PEOPLE: PersonNode[] = [
   },
   {
     "id": "joshua-totman",
-    "name": "Joshua Totman",
+    "name": "Sgt. Joshua Totman",
     "gen": 9,
     "genTitle": "Generation 9 · 6th-Great-Grandfather",
     "years": "1737–1808",
     "places": "Plymouth -> Colrain, Mass.",
+    "role": "Revolutionary War Sergeant · Col. John Bailey’s 2nd Mass. Continental Regt.",
     "branch": "mayflower",
+    "badges": [
+      "REV. WAR PATRIOT"
+    ],
     "fatherId": "samuel-totman",
     "motherId": "experience-rogers",
     "spouseIds": [
@@ -5771,8 +5776,8 @@ export const PEOPLE: PersonNode[] = [
       "Elizabeth Ward (1733–1818)"
     ],
     "evidenceGrade": "Established",
-    "primarySource": "Plymouth Vital Records, p. 347 (m. Jan. 22, 1756); Colrain Vital Records; GSMD Mayflower Families Vol. 19 (Thomas Rogers, 2nd ed.).",
-    "bio": "Moved his Plymouth household inland to the Berkshire foothills at Colrain.",
+    "primarySource": "Mass. Soldiers & Sailors of the Rev. War, Vol. 15, p. 882 (Col. John Bailey’s 2nd Mass. Regt.); Plymouth Vital Records, p. 347 (m. Jan. 22, 1756); Colrain Vital Records; GSMD Mayflower Families Vol. 19 (Thomas Rogers, 2nd ed.).",
+    "bio": "Mayflower descendant who enlisted in Col. John Bailey’s 2nd Massachusetts Continental Regiment alongside his teenage son Stoddard Totman during the Saratoga and Valley Forge years, then resettled his Plymouth household in the Berkshire foothills at Colrain.",
     "confidenceScore": 97,
     "researchClaims": [
       {
@@ -7127,7 +7132,8 @@ export const PEOPLE: PersonNode[] = [
     "role": "Commander-in-Chief & Deputy Governor of Plymouth Colony",
     "branch": "mayflower",
     "badges": [
-      "PLYMOUTH COLONY"
+      "PLYMOUTH COLONY",
+      "WAR VETERAN"
     ],
     "fatherId": "gov-william-bradford",
     "motherId": "alice-carpenter",
@@ -7284,13 +7290,17 @@ export const PEOPLE: PersonNode[] = [
   },
   {
     "id": "jesse-bosworth",
-    "name": "Jesse Bosworth",
+    "name": "Cpl. Jesse Bosworth",
     "gen": 7,
     "genTitle": "Generation 7 · 4th-Great-Grandfather",
     "years": "1788–1869",
     "birth": "Aug. 13, 1788 · Bridgewater, Windsor Co., Vt.",
-    "places": "Bridgewater, Vt. -> Truxton, Cortland Co., N.Y.",
+    "places": "Bridgewater, Vt. -> Mass. -> Truxton, Cortland Co., N.Y.",
+    "role": "War of 1812 Corporal (Defense of Boston, 1814) & Cortland Co. Pioneer",
     "branch": "mayflower",
+    "badges": [
+      "WAR VETERAN"
+    ],
     "fatherId": "john-bosworth",
     "motherId": "silence-maxham",
     "spouseIds": [
@@ -7439,12 +7449,16 @@ export const PEOPLE: PersonNode[] = [
   },
   {
     "id": "nehemiah-bosworth-jr",
-    "name": "Nehemiah Bosworth Jr.",
+    "name": "Cpl. Nehemiah Bosworth Jr.",
     "gen": 9,
     "genTitle": "Generation 9 · 6th-Great-Grandfather",
     "years": "1731–1802",
     "places": "Halifax, Plympton & Rochester, Plymouth Co., Mass.",
+    "role": "Revolutionary War Corporal · Col. Ebenezer Sprout’s 4th Plymouth Co. Militia",
     "branch": "mayflower",
+    "badges": [
+      "REV. WAR PATRIOT"
+    ],
     "fatherId": "nehemiah-bosworth-sr",
     "motherId": "sarah-tomson",
     "spouseIds": [
@@ -13211,14 +13225,18 @@ export const PEOPLE: PersonNode[] = [
   },
   {
     "id": "george-teeple-sloansville",
-    "name": "George Teeple",
+    "name": "Pvt. George Teeple",
     "gen": 8,
     "genTitle": "Generation 8 · 5th-Great-Grandfather",
     "years": "1758–1810",
     "birth": "Feb. 17, 1758 · Pluckemin, Somerset Co., N.J.",
     "death": "May 27, 1810 · Sloansville, Schoharie Co., N.Y.",
     "places": "Pluckemin, Somerset Co., N.J. -> Sloansville, Schoharie Co., N.Y.",
+    "role": "Revolutionary War Patriot · 1st Bn. Somerset Co. N.J. Militia",
     "branch": "teeple",
+    "badges": [
+      "REV. WAR PATRIOT"
+    ],
     "fatherId": "george-jurey-teeple",
     "motherId": "mary-margaret-shipman",
     "spouseIds": [
@@ -13300,14 +13318,18 @@ export const PEOPLE: PersonNode[] = [
   },
   {
     "id": "edward-montanye",
-    "name": "Edward Montanye",
+    "name": "Pvt. Edward Montanye",
     "gen": 9,
     "genTitle": "Generation 9 · 6th-Great-Grandfather",
     "years": "1732–1800",
     "birth": "Bapt. April 9, 1732 · Raritan First Reformed Church, Somerset Co., N.J.",
     "death": "1800 · Bridgewater, Somerset Co., N.J.",
     "places": "Raritan & Bridgewater, Somerset Co., N.J.",
+    "role": "Revolutionary War Patriot · Capt. Jacob Ten Eyck’s Co., Somerset Co. N.J. Militia",
     "branch": "teeple",
+    "badges": [
+      "REV. WAR PATRIOT"
+    ],
     "spouseIds": [
       "elizabeth-wintersteen"
     ],
@@ -14665,8 +14687,11 @@ export const PEOPLE: PersonNode[] = [
     "birth": "April 16, 1739 · Oxford, Worcester Co., Mass.",
     "death": "April 14, 1808 · Colrain, Franklin Co., Mass.",
     "places": "Oxford, Mass. -> Woodstock, Conn. -> Colrain, Franklin Co., Mass.",
-    "role": "Revolutionary-Era Baptist Deacon of Colrain",
+    "role": "Revolutionary War Patriot Militia Soldier & Baptist Deacon of Colrain",
     "branch": "mayflower",
+    "badges": [
+      "REV. WAR PATRIOT"
+    ],
     "fatherId": "samuel-call-charlestown",
     "motherId": "abigail-sprague",
     "spouseIds": [
@@ -17777,12 +17802,12 @@ export const PEOPLE: PersonNode[] = [
     "id": "capt-nathaniel-cochran",
     "name": "Capt. Nathaniel Cochran",
     "gen": 8,
-    "genTitle": "Generation 8 · 5th-Great-Grandfather · Revolutionary Ranger & Captive Survivor",
+    "genTitle": "Generation 8 · 5th-Great-Grandfather · Revolutionary Ranger & 5-Year Detroit/Quebec POW Survivor",
     "years": "1757–1808",
     "birth": "Feb. 27, 1757 · Near Philadelphia, Pa. / Winchester Frontier",
-    "death": "April 19, 1808 · Monongah / White Day, Monongalia (now Marion) Co., Va. (DAR Monument; FG #64735157)",
-    "places": "Virginia Frontier -> British POW Quebec/Detroit -> Marion Co., Va. (W.Va.)",
-    "role": "Revolutionary War Scout, Indian Captive Survivor & Frontier Militia Captain",
+    "death": "April 19, 1808 · Worthington / Monongah, Monongalia (now Marion) Co., Va. (DAR & SAR Monuments; FG #64735157)",
+    "places": "Booth’s Creek, Va. -> Shawnee Gauntlet, Fort Detroit, Maumee, Niagara & British Quebec Prison -> Marion Co., Va. (W.Va.)",
+    "role": "Revolutionary War Ranger Scout, 4-Yr 8-Mo Shawnee/British POW Survivor & Captain, 11th Regt. Va. Militia (1802)",
     "branch": "holt",
     "badges": [
       "REV. WAR PATRIOT"
@@ -17791,11 +17816,11 @@ export const PEOPLE: PersonNode[] = [
       "elizabeth-ford-cochran"
     ],
     "spouseNames": [
-      "Elizabeth Ford (m. c. 1789, Monongalia Co., Va.)"
+      "Elizabeth Ford (m. Feb. 10, 1789, Mercersburg, Pa.)"
     ],
     "evidenceGrade": "Established",
-    "primarySource": "NARA Revolutionary War Widow’s Pension File W.6733 (Elizabeth Cochran); Alexander Scott Withers, Chronicles of Border Warfare (1831); Mercersburg, Pa. Marriage Record (Feb. 10, 1789); DAR Monument, Marion Co., W.Va. (FG #64735157).",
-    "bio": "Celebrated Revolutionary frontier scout in Capt. James Booth’s rangers: wounded and captured in 1778 while warning West’s Fort of an impending attack, marched to British Detroit and prison on the St. Lawrence before escaping home to command a Monongahela militia company (commemorated by a historic DAR monument in Marion County, West Virginia).",
+    "primarySource": "NARA Revolutionary War Widow’s Pension File W.6733 (Elizabeth Cochran, d. May 20, 1863 aged 94); Alexander Scott Withers, Chronicles of Border Warfare (1831); Mercersburg, Pa. Marriage Record (Feb. 10, 1789); Gov. James Monroe Militia Captaincy Commission (11th Va. Regt., 1802); Worthington DAR/SAR Monuments (FG #64735157).",
+    "bio": "Celebrated Revolutionary frontier scout in Capt. James Booth’s rangers: ambushed hoeing Booth’s cornfield on June 16, 1778 (Booth killed; Cochran shot across the breastbone inches from his heart and through the forearm), spared after surviving the Shawnee gauntlet, recaptured in the Maumee Old Towns escaping Fort Detroit, sold to the British past Niagara Falls, and locked for 4 years and 8 months in Quebec prisons for refusing to turn coat — before walking home across winter mountains on Feb. 10, 1783, marrying Elizabeth Ford on Feb. 10, 1789, and receiving a Virginia Militia Captain’s commission from Gov. James Monroe in 1802.",
     "docIds": [
       "doc-rec-capt-nathaniel-cochran",
       "doc-rec-mary-ann-cochran",
@@ -22248,6 +22273,9 @@ export const PEOPLE: PersonNode[] = [
     "places": "Stone Arabia & German Flatts, Mohawk Valley, N.Y.",
     "role": "Tryon County Revolutionary Militia Private & Mohawk Valley Farmer",
     "branch": "bliss",
+    "badges": [
+      "REV. WAR PATRIOT"
+    ],
     "fatherId": "george-adam-dockstader",
     "motherId": "anna-catharina-stahring",
     "spouseIds": [
@@ -26566,8 +26594,11 @@ export const PEOPLE: PersonNode[] = [
     "birth": "Feb. 24, 1731 · Tailfingen, Duchy of Württemberg, Germany",
     "death": "June 10, 1816 · Martinsburg area, Berkeley Co., Va. (now W.Va.)",
     "places": "Tailfingen, Württemberg -> Pennsylvania -> Berkeley Co., Va. (now W.Va.)",
-    "role": "German Immigrant Yeoman & Shenandoah Valley Landowner",
+    "role": "German Immigrant Yeoman & Revolutionary War Virginia Army Supplier",
     "branch": "kimbrell",
+    "badges": [
+      "REV. WAR PATRIOT"
+    ],
     "spouseIds": [
       "margaret-pitzer-berkeley"
     ],
@@ -28208,8 +28239,11 @@ export const PEOPLE: PersonNode[] = [
     "birth": "1733 · Greenwich, Fairfield Co., Conn.",
     "death": "aft. 1790 · Minisink / Orange Co., N.Y.",
     "places": "Greenwich, Fairfield Co., Conn. -> Westchester & Minisink, Orange Co., N.Y.",
-    "role": "Colonial Connecticut & Hudson Highlands Yeoman",
+    "role": "French & Indian War Provincial Drummer (1759) & N.Y. Revolutionary Militia Soldier",
     "branch": "holt",
+    "badges": [
+      "REV. WAR PATRIOT"
+    ],
     "fatherId": "abraham-rundle-sr-greenwich",
     "motherId": "rebecca-mead-rundle",
     "spouseIds": [
@@ -28328,8 +28362,11 @@ export const PEOPLE: PersonNode[] = [
     "birth": "c. 1740 · Germany",
     "death": "Nov. 15, 1842 · Mount Hope / Otisville, Orange Co., N.Y. (Aged ~102)",
     "places": "Germany -> Little Britain, Lancaster Co., Pa. -> Mount Hope / Deerpark, Orange Co., N.Y. (bef. 1763)",
-    "role": "German Immigrant Pioneer of Mount Hope, Orange County, N.Y.",
+    "role": "1775 Goshen Revolutionary Association Signer & Pioneer of Mount Hope, Orange Co., N.Y.",
     "branch": "holt",
+    "badges": [
+      "REV. WAR PATRIOT"
+    ],
     "spouseIds": [
       "eve-kortright-writer"
     ],

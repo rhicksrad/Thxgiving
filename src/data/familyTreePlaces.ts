@@ -1,4 +1,4 @@
-import { priv } from './treePrivate'
+import { priv, privFix } from './treePrivate'
 import { PEOPLE_MAP, type PersonNode } from './familyTreePeople'
 import { getLifespanRange } from './familyTreeStories'
 
@@ -64,14 +64,17 @@ const GAZETTEER: GazetteerMatch[] = [
     docId: 'doc-photo-pepperdine',
   },
   {
-    keywords: ['united states navy'],
-    canonical: 'United States Navy · Atlantic & Fleet Operations (Norfolk, Va.)',
-    lat: 36.9466,
-    lng: -76.3253,
-    zoom: 9,
-    imageUrl: './docs/tree/wwii-proximity-fuze-plate.jpg',
-    caption: priv(1674),
-    docId: 'doc-wwii-proximity-fuze',
+    keywords: ['san diego', 'naval base san diego', 'united states navy'],
+    canonical: 'Naval Base San Diego, San Diego, California (U.S. Navy)',
+    lat: 32.6841,
+    lng: -117.1278,
+    zoom: 11,
+    imageUrl: './docs/tree/wwii-tokyo-bay-1945.jpg',
+    caption: privFix(1674, [
+      'United States Navy fleet waters —',
+      'San Diego, California — Pacific Fleet homeport and',
+    ]),
+    docId: 'doc-wwii-tokyo-bay',
   },
 
   // --- COUNTY CAVAN & COUNTY DONEGAL, ULSTER, IRELAND ---

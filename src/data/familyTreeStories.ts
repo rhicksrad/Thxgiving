@@ -997,10 +997,10 @@ export const CURATED_RESIDENCES: Record<string, CensusAddressEntry[]> = {
     },
     {
       "year": priv(1757),
-      "recordType": priv(1891),
-      "addressOrPlace": priv(1892),
-      "householdOrNote": priv(1893),
-      "sourceCitation": priv(1894)
+      "recordType": privFix(1891, ['United States Navy', 'Naval Base San Diego, Calif.']),
+      "addressOrPlace": privFix(1892, ['United States Navy', 'San Diego, California · United States Navy']),
+      "householdOrNote": privFix(1893, ['Serving sailor in the United States Navy', 'Active-duty sailor in the United States Navy stationed in San Diego, California']),
+      "sourceCitation": privFix(1894, ['(2026)', '(San Diego, Calif., 2026)'])
     }
   ],
   [priv(37)]: [
@@ -9124,7 +9124,7 @@ export const FEATURED_ARTICLES: Record<string, Omit<PersonNytArticle, 'residence
     "deck": priv(2034),
     "dateline": "LAFAYETTE, Ind.",
     "paragraphs": [
-      "Born on an autumn morning in Darlington, Montgomery County, Indiana, on October 1, 1924 — the eldest of five children born to young Montgomery County farmer Mart Howard Kimbrell and Hillsboro bride Florence Marie Pittser — Leslie M. 'Les' Kimbrell grew up in the farm-and-shop towns between Crawfordsville and the Wabash River during the Great Depression. Moving north with his family into Lafayette, he graduated from Lafayette Jefferson High School in the spring of 1945, put on a United States Army uniform in the closing months of World War II, and shipped across the Pacific to serve with American occupation troops in postwar Japan.",
+      "Born on an autumn morning in Darlington, Montgomery County, Indiana, on October 1, 1924 — the eldest of five children born to young Montgomery County farmer Mart Howard Kimbrell and Hillsboro bride Florence Marie Pittser — Leslie M. 'Les' Kimbrell grew up in the farm-and-shop towns between Crawfordsville and the Wabash River during the Great Depression. Moving north with his family into Lafayette, he graduated from Lafayette Jefferson High School in the spring of 1945 and put on a United States Army uniform in the closing months of World War II, shipping across the Pacific to serve with American occupation troops in postwar Japan. That same autumn brought the family's deepest wartime heartbreak: on October 17, 1945, Les's eighteen-year-old younger brother, United States Naval Reserve Fireman Second Class Leland Max Kimbrell (Service No. 02939551, b. 1927), was lost at sea in the Pacific Ocean — a Gold-Star sacrifice permanently inscribed on the Courts of the Missing at the Honolulu Memorial (Punchbowl) and on the Tippecanoe County War Memorial in downtown Lafayette.",
       priv(2035),
       "On January 8, 1956, when Indianapolis Motor Speedway leadership formed the United States Auto Club (USAC) in the wake of AAA's withdrawal from American auto racing, the new sanctioning body turned to the thirty-one-year-old Purdue engineer from Lafayette to keep the official lap sheets honest. Enrolled as a USAC charter member and the very first official scorer in USAC history, Les spent decades perched high in the timing stand above the Yard of Bricks at the Indianapolis 500, served as Board Member Emeritus of the National Midget Auto Racing Hall of Fame, and returned to his alma mater as Grand Marshal of the Purdue Grand Prix before closing his remarkable eighty-two-year lifespan (1924–2007) in Lafayette on September 11, 2007."
     ],
@@ -9556,18 +9556,18 @@ export const FEATURED_ARTICLES: Record<string, Omit<PersonNytArticle, 'residence
     }
   },
   [priv(41)]: {
-    "rubric": priv(2112),
+    "rubric": privFix(2112, ['Valparaiso to the Fleet', 'Valparaiso to San Diego & the Pacific Fleet']),
     "headline": priv(2113),
-    "deck": priv(2114),
-    "dateline": priv(2115),
+    "deck": privFix(2114, ['United States Navy sailor', 'stationed out in San Diego, California, United States Navy sailor']),
+    "dateline": "SAN DIEGO, Calif. · U.S. NAVY",
     "paragraphs": [
-      priv(2116),
+      privFix(2116, ['stepped onto a deck', 'stationed in San Diego, California, stands watch on a deck']),
       priv(2117),
-      priv(2118)
+      privFix(2118, ['out across the world’s oceans', 'from northwest Indiana to San Diego Harbor and the world’s oceans'])
     ],
     "pullQuote": {
-      "quote": priv(2119),
-      "attribution": priv(2120)
+      "quote": privFix(2119, ['modern United States Navy.', 'United States Navy out of San Diego, California.']),
+      "attribution": privFix(2120, ['U.S. Navy)', 'San Diego, Calif. · U.S. Navy)'])
     }
   },
   [priv(37)]: {
@@ -9995,18 +9995,19 @@ export const FEATURED_ARTICLES: Record<string, Omit<PersonNytArticle, 'residence
     }
   },
   "george-teeple-sloansville": {
-    "rubric": "Early Republic Pioneers · Pluckemin, N.J. to Sloansville, N.Y. · Generation 8",
-    "headline": "Out of Washington’s Winter Camp Hills Into the Uncut Valleys of Schoharie",
-    "deck": "Born in Somerset County during the French and Indian War and married to Huguenot-Dutch descendant Hannah Montanye at the close of the Revolution, George Teeple blazed the family trail north from New Jersey into New York.",
-    "dateline": "SLOANSVILLE, N.Y.",
+    "rubric": "Revolutionary War & Early Republic · Pluckemin, N.J. to Sloansville, N.Y. · Generation 8",
+    "headline": "A Patriot Militiaman at Pluckemin, a Stolen Horse That Made His Kinsman a Tory, and the Trail to Schoharie",
+    "deck": "While Pvt. George Teeple stood with the Somerset County New Jersey Patriot Militia and watched Washington’s winter column camp around Pluckemin, Patriot cavalrymen confiscated teenage brother Peter Teeple’s prized horse — splitting one Pluckemin family across the US–Canadian border forever.",
+    "dateline": "PLUCKEMIN, N.J. & SLOANSVILLE, N.Y.",
     "paragraphs": [
-      "Baptized in Somerset County, New Jersey, after his birth on February 17, 1758, George Teeple grew up in the shadow of the Watchung hills around Pluckemin and Bedminster — third generation of the German Lutheran Dippel-Teeple clan in the Raritan watershed. He was nineteen years old in the winter of 1777 when his octogenarian Palatine grandfather Johann Georg Dippel died at Bridgewater and General George Washington marched the Continental Army right through Pluckemin following the victory at Princeton, turning the village around St. Paul’s Lutheran Church into an artillery encampment.",
-      "On March 6, 1783 — scarcely five months before the Treaty of Paris ratified American independence — twenty-five-year-old George Teeple married seventeen-year-old neighbor Hannah Montanye, daughter of Revolutionary militiaman Pvt. Edward Montanye and sixth-generation descendant of Leiden-trained New Amsterdam physician Dr. Johannes de la Montagne and Walloon visionary Jessé de Forest. That marriage wove together two of colonial New York and New Jersey’s oldest continental streams: 1710 Hessian Palatines and 1637 Manhattan Huguenots.",
-      "In the early 1790s, as post-Revolutionary land patents opened the burned-over Mohawk and Schoharie frontier west of Albany, George and Hannah loaded their household goods onto wagons and headed north into the newly organized county of Schoharie, clearing homestead acreage around Sloansville where son Peter Teeple was born in 1795. Enumerated there on the 1800 federal census as turnpike stages began clattering past Sloansville’s stone taverns, George Teeple farmed his Schoharie hills until his death at fifty-two on May 27, 1810 — while hardy widow Hannah (Montanye) Teeple outlived him by forty-five years, still answering the Schoharie census taker in 1850 at eighty-four."
+      "Baptized in Somerset County, New Jersey, after his birth on February 17, 1758, George Teeple grew up in the shadow of the Watchung hills around Pluckemin and Bedminster — third generation of the German Lutheran Dippel-Teeple clan in the Raritan watershed. Eighteen years old in July 1776, George stood with the Somerset County Patriot Militia alongside his older kinsmen John and Luke Teeple. On January 4–5, 1777, just after the victories at Trenton and Princeton, General George Washington marched the exhausted Continental Army — including a Rhode Island tradition linking Levi Bliss, whose great-granddaughter would one day marry into George Teeple’s line in Syracuse! — right into Pluckemin village, turning the crossroads around St. Paul’s Lutheran Church into an American camp.",
+      "Yet Pluckemin also produced one of the American Revolution’s classic 'brother against brother' family fractures. George’s younger brother Peter Teeple (born July 14, 1762) owned a prized saddle horse that he carefully hid in the woods from foraging parties of both armies. Leading the horse down to water one day, sixteen-year-old Peter was spotted by Patriot light horsemen, who summarily seized his mount for Continental service. Furious — and speaking mostly High German — teenage Peter walked straight across the lines into British-occupied New York City, enlisted in the Loyalist New Jersey Volunteers and King’s American Dragoons, rose to Sergeant and Captain for King George III (while kinsmen Cpl. Luke and Pvt. William Teeple fought in Skinner’s Greens at Ninety Six, South Carolina!), evacuated to New Brunswick in 1783, and trekked overland to Norfolk and Oxford Counties, Ontario, as a celebrated United Empire Loyalist magistrate.",
+      "Back in Somerset County, Patriot militiaman George Teeple stayed true to the new Republic. On March 6, 1783 — five months before the Treaty of Paris ratified American independence — twenty-five-year-old George married seventeen-year-old neighbor Hannah Montanye, daughter of fellow Somerset Patriot militiaman Pvt. Edward Montanye (DAR #A081277) and sixth-generation descendant of New Amsterdam physician Dr. Johannes de la Montagne and Walloon visionary Jessé de Forest.",
+      "In the early 1790s, as post-Revolutionary land patents opened the burned-over Mohawk and Schoharie frontier west of Albany, George and Hannah loaded their household goods onto wagons and headed north into newly organized Schoharie County, clearing homestead acreage around Sloansville where son Peter Teeple — pointedly given the family given name on American soil — was born in 1795. Enumerated there on the 1800 federal census, George Teeple farmed his Schoharie hills until his death at fifty-two on May 27, 1810, while hardy widow Hannah (Montanye) Teeple outlived him by forty-five years to age eighty-four."
     ],
     "pullQuote": {
-      "quote": "Married March 6, 1783 in Somerset Co., N.J.: George Teeple (b. Feb. 17, 1758) to Hannah Montanye (dau. of Pvt. Edward Montanye), pioneers of Sloansville, Schoharie Co., N.Y.",
-      "attribution": "Somerset County Historical Quarterly & Schoharie County Estate Records (1810)"
+      "quote": "While George Teeple served in the Somerset County Patriot Militia and pioneered Schoharie Co., N.Y., Patriot dragoons confiscated young Peter Teeple’s prized horse at water — sending Peter into the British King’s American Dragoons and exile in Upper Canada.",
+      "attribution": "Somerset Co. Militia Rolls; E. A. Owen, Pioneer Sketches of Long Point Settlement (1898) & Schoharie Estate File (1810)"
     }
   },
   "johann-georg-dippel": {
@@ -10602,7 +10603,7 @@ export const FEATURED_ARTICLES: Record<string, Omit<PersonNytArticle, 'residence
     "paragraphs": [
       "Born on April 16, 1739, in the inland frontier town of Oxford, Worcester County, Massachusetts — where English Puritans had resettled hills once cleared by French Huguenots — John Call was barely eight years old when his father Samuel Call’s estate entered Worcester probate in June 1747. Raised by his resolute Malden-born mother Abigail (Sprague) Call along the Massachusetts-Connecticut borderland, young John learned farming and independent Scripture reading during the tumultuous years of the French and Indian War.",
       "On New Year’s Day, January 1, 1761, twenty-one-year-old John crossed just south into Windham County, Connecticut, to marry eighteen-year-old Lucy Chaffee in Woodstock. Soon afterward the young couple joined the northward surge up the Connecticut and Deerfield River watersheds into the steep, green hills of Colrain on Massachusetts’s northwestern frontier near the Vermont line.",
-      "In Colrain, John Call emerged as an enduring pillar of the town’s early Baptist church — at a moment in late colonial Massachusetts when Baptists still had to petition for exemption from standing-order Congregational parish taxes. Serving through the entire American Revolution and the early Republic as Deacon John Call, he buried his wife Lucy in December 1797, witnessed youngest son Joel’s December 31, 1807 wedding to Eliza Totman, and died in Colrain two days shy of his sixty-ninth birthday on April 14, 1808."
+      "In Colrain, John Call answered both the military and spiritual calls of the Revolution. Muster rolls of the Massachusetts Militia record Private John Call turning out repeatedly with Hampshire County companies under Captains Lawrence Kemp and Hugh McClallen in the regiments of Colonels Leonard, Field, and David Wells during the Burgoyne and northern border alarms of 1777. Simultaneously he emerged as an enduring pillar of Colrain’s early Baptist church — at a moment when Massachusetts Baptists still petitioned for exemption from standing-order parish taxes. Serving for decades as Deacon John Call, he buried his wife Lucy in December 1797, witnessed youngest son Joel’s December 31, 1807 wedding to fellow Revolutionary veteran’s daughter Eliza Totman, and died in Colrain on April 14, 1808."
     ],
     "pullQuote": {
       "quote": "John Call of Oxford and Lucy Chaffee of Woodstock, married Jan. 1, 1761; Deacon John Call died at Colrain, April 14, 1808, aged 69.",
@@ -11367,7 +11368,7 @@ export const FEATURED_ARTICLES: Record<string, Omit<PersonNytArticle, 'residence
     "paragraphs": [
       "Born on August 5, 1902, among the black-loam cornfields outside Wingate in Coal Creek Township, Montgomery County, Indiana, Mart Howard Kimbrell carried two Kentucky family histories in his name: 'Mart' and 'Howard' honored his maternal grandfather Martin Van Buren Howard of Estill and Powell Counties, while 'Kimbrell' came straight from his father Ulysses Grant Kimbrell, born three months after Appomattox. Enumerated on the 1910 and 1920 Montgomery County federal censuses on his father Grant and mother Eliza's Wingate farmstead, young Mart came of age working draft teams along the Montgomery–Fountain county line.",
       "Just before Christmas 1920, eighteen-year-old Mart and seventeen-year-old Florence Marie Pittser — elder daughter of neighboring Cain Township farmer William Andrew Pittser and Ida Mae Swisher — filed formal signed parental marriage consents with the Fountain County Clerk at Covington. As the Attica Daily Tribune and Covington Republican reported that week, the two teenagers were united on Saturday, December 18, 1920, in the parlor of the Pittser farmhouse west of Hillsboro, uniting two lineages of Union Civil War veterans across adjacent west-central Indiana townships.",
-      "Setting up housekeeping first near Wingate and Darlington in Montgomery County — where eldest son Leslie M. 'Les' Kimbrell was born on October 1, 1924, followed by William Grant, Leland Max, Phyllis Marie, and Cleone Rose — Mart farmed through the price collapses of the 1920s and the dust-and-depression winters of the 1930s before the family's center of gravity shifted north toward Lafayette. Passing away on August 27, 1951, at age forty-nine — just long enough to watch eldest son Les return safely from Occupied Japan and enter Purdue's engineering halls — Mart Howard Kimbrell was laid to rest beside his parents in Waynetown Masonic Cemetery."
+      "Setting up housekeeping first near Wingate and Darlington in Montgomery County — where eldest son Leslie M. 'Les' Kimbrell was born on October 1, 1924, followed by William Grant, Leland Max, Phyllis Marie, and Cleone Rose — Mart farmed through the price collapses of the 1920s and the dust-and-depression winters of the 1930s before the family's center of gravity shifted north toward Lafayette. World War II demanded an immense price from Mart and Florence's Lafayette home: while eldest son Les served with the U.S. Army in Occupied Japan and son-in-law Capt. Everett E. 'Ed' Gruber flew transatlantic Air Transport Command transports, eighteen-year-old son Fireman 2nd Class Leland Max Kimbrell, USNR (1927–Oct. 17, 1945), was lost at sea in the Pacific Ocean and memorialized on Honolulu's Courts of the Missing and the Tippecanoe County War Memorial. Passing away on August 27, 1951, at age forty-nine — long enough to watch Les return safely and enter Purdue's engineering halls — Mart Howard Kimbrell was laid to rest beside his parents in Waynetown Masonic Cemetery."
     ],
     "pullQuote": {
       "quote": "Married Saturday, Dec. 18, 1920, at the home of the bride's parents west of Hillsboro: Miss Florence Marie Pittser, daughter of Mr. and Mrs. William Pittser, and Mart H. Kimbrell, son of Mr. and Mrs. Grant Kimbrell of near Wingate.",
@@ -11382,7 +11383,7 @@ export const FEATURED_ARTICLES: Record<string, Omit<PersonNytArticle, 'residence
     "paragraphs": [
       "When Florence Marie Pittser entered the world on April 2, 1903, on her parents' farmstead outside Hillsboro in Fountain County, Indiana, three of her four grandparents — Union veteran John Andrew Pittser, Vicksburg war orphan Nancy Jane Ferrell, and Ohio-born pioneer couple James Madison and Nervina Swisher — were still living within an afternoon's buggy ride across the Clinton and Boone County prairies. Growing up alongside younger sister Georgia Pittser in the household of William Andrew Pittser and Ida Mae Swisher, Florence learned rural self-reliance in kitchens where Civil War memories and Quaker thrift remained everyday inheritances.",
       "At seventeen, with her father William Pittser's written consent entered into the Fountain County marriage ledger, she stood in her parents' farmhouse parlor west of Hillsboro on December 18, 1920, to marry eighteen-year-old neighbor Mart Howard Kimbrell of Wingate. Before her twenty-second birthday she was raising newborn Leslie M. Kimbrell in Darlington, soon welcoming sons William Grant and Leland Max and daughters Phyllis Marie and Cleone Rose across the lean agricultural years between the wars.",
-      priv(2197)
+      privFix(2197, ['Widowed at forty-eight', 'A Gold-Star Mother in October 1945 when eighteen-year-old son Fireman 2nd Class Leland Max Kimbrell, USNR, was lost at sea in the Pacific Ocean, and widowed at forty-eight'])
     ],
     "pullQuote": {
       "quote": "In her single Hillsboro pedigree converged a 60th Ohio rifleman, a 34th Indiana soldier buried above Vicksburg, North Carolina anti-slavery Quakers, and a Maryland Revolutionary militiaman.",
@@ -12005,18 +12006,21 @@ export const FEATURED_ARTICLES: Record<string, Omit<PersonNytArticle, 'residence
     }
   },
   "capt-nathaniel-cochran": {
-    "rubric": "Revolutionary War Roll of Honor · Booth’s Creek to Detroit, Quebec & Monongah · Generation 8",
-    "headline": "Shot in the Cornfield on Booth’s Creek, Marched to Detroit and Locked in Quebec — Then Home to Command",
-    "deck": "Chronicled in Alexander Scott Withers’s 1831 classic Chronicles of Border Warfare and sworn pension file W.6733, 5th-great-grandfather Captain Nathaniel Cochran endured nearly five years of Shawnee and British captivity before returning to build Marion County.",
-    "dateline": "BOOTH’S CREEK, Va.",
+    "rubric": "Revolutionary War Roll of Honor · Booth’s Creek to Detroit, Maumee, Niagara & Quebec · Generation 8",
+    "headline": "Two Bullets in the Cornfield, the Shawnee Gauntlet, a Failed Break Into the Maumee Woods, and Five Winters Locked in Quebec",
+    "deck": "Immortalized in Alexander Scott Withers’s 1831 Chronicles of Border Warfare and sworn NARA Pension Packet W.6733, 5th-great-grandfather Captain Nathaniel Cochran lived one of the wildest survival odysseys of the American Revolution — walking back over the mountains in 1783 to a frontier that thought him five years dead.",
+    "dateline": "BOOTH’S CREEK & MONONGAH, W.Va.",
     "paragraphs": [
-      "Open Alexander Scott Withers’s landmark 1831 frontier history Chronicles of Border Warfare — or unseal National Archives Revolutionary War Widow’s Pension Packet W.6733 — and you step directly onto a sun-dappled clearing beside Booth’s Creek on the West Fork of the Monongahela on the morning of June 16, 1778. Twenty-one-year-old Virginia Ranger Nathaniel Cochran (born February 27, 1757 near Philadelphia and raised on the western Virginia border since 1774) was hoeing young corn alongside his commander, Captain James Booth, to feed frontier families huddled near West’s Fort when concealed Shawnee muskets roared from the timberline. Captain Booth fell dead on the spot; a lead ball smashed through Nathaniel Cochran’s breast and arm. Dropping his hoe to race warning toward the settlements, bleeding young Cochran was overtaken, bound, and marched north across the Ohio River.",
-      "What followed was an epic four-and-a-half-year odyssey across nearly two thousand miles of wartime wilderness. Carried through Shawnee towns in the Ohio country while nursing shattered flesh, Cochran was marched up to the British frontier stronghold at Fort Detroit, taken back into Ohio, and then hauled past the thundering cataracts of Niagara Falls, where his captors sold him over to the British Crown garrison. Refusing to turn coat against the American cause, he was shipped down Lake Ontario and the St. Lawrence River into military prison pods at Quebec, enduring sub-zero Canadian winters behind stone walls until a prisoner-of-war exchange finally set him ashore near the end of the war in 1783.",
-      "Walking all the way back across the mountains to the West Fork valley whose neighbors had long presumed him dead, Nathaniel Cochran married twenty-year-old Elizabeth Ford at Mercersburg, Pennsylvania, on February 10, 1789, cleared a fine homestead near Monongah and White Day in Monongalia (now Marion) County, and was elected Captain of the local Virginia frontier militia — welcoming daughter Mary Ann Cochran on his own thirty-ninth birthday (February 27, 1796). When old war wounds and frontier toil claimed him on April 19, 1808, at fifty-one, his neighbors laid him to rest beneath the hills he had bled to defend — a grave honored today by a dedicated Daughters of the American Revolution stone monument."
+      "Born February 27, 1757, near Philadelphia to Dundee-born Scottish emigrant William James Cochran and Ulster-born Hannah Mitchell, seventeen-year-old Nathaniel Cochran crossed the Alleghenies into the untamed West Fork watershed of Monongalia (now Marion and Harrison) County, Virginia, around 1774. When British commanders at Fort Detroit began arming trans-Ohio raiding parties to burn western Virginia settlements in 1776, nineteen-year-old Cochran enlisted as an 'Indian spy' (wilderness scout) and ranger under frontier pioneer Captain James Booth, patrolling the forest ridges around Coon’s Fort and West’s Fort.",
+      "On the morning of June 16, 1778, Cochran and Captain Booth stepped into a clearing along Booth’s Creek (near modern Monongah and Boothsville) to hoe young corn needed to keep the fort families alive through winter. Suddenly a concealed Shawnee war party opened fire at point-blank range from the brushline. Captain Booth dropped dead in the furrow. Two lead musket balls tore into twenty-one-year-old Nathaniel Cochran — one ball grazing directly across his breastbone inches above his heart, the second smashing clear through his forearm below the elbow. Dropping his hoe and sprinting bleeding toward the settlements to sound the alarm, Cochran was run down, bound with rawhide, and inspected by a Shawnee war chief who fingered the scorched bullet rent across Cochran’s chest and declared in awe that the 'Great Spirit' must be guarding the young scout’s heart — sparing him from the tomahawk on the spot.",
+      "Still bleeding from arm and chest, Cochran was force-marched across the Ohio River into the Shawnee towns, where he was forced to run the gauntlet between double lines of war clubs and switches before being hauled north to the British western command hub at Fort Detroit. Refusing to accept lifelong captivity, Cochran slipped past his guards in a daring solo break into the Michigan-Ohio timber — only to follow a deceptively beaten forest trace straight into the heart of the 'Maumee Old Towns' along the Maumee River! Surrounded and recaptured by warriors there, he was marched all the way back to Detroit under heavy guard.",
+      "From Detroit his captors took him back through the Ohio country and then hauled him east past the roaring gorge of Niagara Falls, where he was bartered over as a prisoner of war to the British Crown garrison. British officers repeatedly offered frontier captives instant release and rations if they would swear allegiance to King George III and enlist in Loyalist ranger corps; Cochran flatly refused. In retaliation, the British shipped him in irons down Lake Ontario and the St. Lawrence River to the grim stone casemates and island stockades at Quebec, where he endured starvation rations, smallpox outbreaks, and four brutal Canadian winters.",
+      "After four years and eight months in Shawnee camps and British military prisons, a post-Yorktown prisoner exchange finally set the gaunt twenty-five-year-old scout ashore. Walking hundreds of miles south and west across snow-covered Appalachian ridges, Nathaniel Cochran strode back into the West Fork valley on February 10, 1783 — stunning kin and neighbors who had mourned him as dead since the summer of 1778.",
+      "Exactly six years to the day after walking back from captivity — on February 10, 1789 — thirty-one-year-old Nathaniel stood before the Presbyterian minister at Mercersburg, Pennsylvania, to marry twenty-year-old Elizabeth Ford. Together they cleared a landmark farmstead between Monongah, Worthington, and White Day; in 1802 Virginia Governor (and future U.S. President) James Monroe commissioned him Captain in the 11th Regiment of Virginia Militia. When old gunshot trauma and frontier labor ended his life at fifty-one on April 19, 1808, he was laid to rest at Worthington beneath a grave honored today by both DAR and SAR monuments — while indomitable widow Elizabeth (Ford) Cochran lived fifty-five more years to age ninety-four, dictating every harrowing chapter into National Archives File W.6733 before passing away on May 20, 1863, just thirty-one days before West Virginia entered the Union as a free state."
     ],
     "pullQuote": {
-      "quote": "On June 16, 1778, while hoeing corn on Booth’s Creek, Capt. James Booth was killed and Nathaniel Cochran wounded in the breast and arm, captured by the Shawnee, carried to Detroit and Niagara, and imprisoned by the British at Quebec until exchanged.",
-      "attribution": "Withers, Chronicles of Border Warfare (1831) & NARA Pension File W.6733"
+      "quote": "Ambushed hoeing corn on Booth’s Creek June 16, 1778 (Capt. James Booth killed; Cochran shot across the breast and through the arm), spared after surviving the gauntlet, recaptured in the Maumee Old Towns escaping Detroit, sold at Niagara, held 4 years & 8 months by the British at Quebec, walked home Feb. 10, 1783, and commissioned Captain by Gov. James Monroe in 1802.",
+      "attribution": "Withers, Chronicles of Border Warfare (1831); Dunnington, History of Marion County (1880); NARA Pension Packet W.6733 & Worthington SAR/DAR Monuments"
     }
   },
   "elizabeth-ford-cochran": {
@@ -12128,6 +12132,110 @@ export const FEATURED_ARTICLES: Record<string, Omit<PersonNytArticle, 'residence
       "Born at mid-century into the pioneer Missouri Rhineland household of 1848 Hille immigrant Pvt. Christian Heinrich Gerding and Louise Marie Keisker, Henry Gerding came of age along the limestone bluffs where Boeuf Township in Franklin County faces southern Warren County across the Missouri River. During the Civil War call-ups of 1862–1864, while his father guarded bridges and river landings in Company I of the 54th Enrolled Missouri Militia, the elder boys kept ploughteams and harvest work moving on the family acreage.",
       "Across the river in Warren County — where Christian Heinrich Gerding himself later kept a country store at Kruegerville — county marriage registers record Henry Gerding marrying Emma Niemann on March 11, 1875. From those tightly interwoven Warren and Franklin County Evangelical parishes, the opening of the Missouri-Kansas-Texas ('Katy') Railroad along the north river bank carried the next generation sixty miles upstream into the rich bottomlands of New Franklin in Howard County."
     ]
+  },
+  "edward-montanye": {
+    "rubric": "Revolutionary War Roll of Honor · Raritan & Pluckemin, Somerset Co., N.J. · Generation 9",
+    "headline": "Descendant of New Amsterdam’s First Physician, Marching With Somerset’s Minutemen to Bergen and Newark",
+    "deck": "Fifth-generation grandson of Leiden-trained Manhattan doctor Johannes de la Montagne, Private Edward Montanye (DAR #A081277) mustered in June 1775 in Capt. Jacob Ten Eyck’s Somerset Militia and watched his daughter marry Patriot neighbor George Teeple.",
+    "dateline": "BRIDGEWATER & PLUCKEMIN, N.J.",
+    "paragraphs": [
+      "Baptized on April 9, 1732, in the Dutch Reformed congregation of Raritan (Somerville) in Somerset County, New Jersey, Edward Montanye carried into eighteenth-century New Jersey one of early Manhattan’s most storied French Huguenot lineages: his great-great-grandfather Dr. Johannes de la Montagne had studied medicine at the University of Leiden, married Walloon colonizer Jessé de Forest’s daughter Rachel, and governed Fort Orange and New Amsterdam alongside Peter Stuyvesant.",
+      "Farming Bridgewater Township near Pluckemin with wife Elizabeth Wintersteen — within five miles of both the Palatine Dippel-Teeple homesteads and the Raritan Miller ancestors — forty-three-year-old Edward Montanye answered New Jersey’s earliest Revolutionary mobilization on June 23, 1775, enrolling as a Private in Captain Jacob Ten Eyck’s Company, First Battalion, Somerset County Militia. Surviving muster and relief rolls trace him marching across northern New Jersey’s hottest 1776–1777 battle corridor: to Bergen on July 8, 1776, as British fleets filled New York Harbor; onto relief lines at Elizabeth; to Newark from October 21 to November 4, 1776, covering Washington’s retreat; and back into winter and summer active tours in February–March and August 1777 right around Washington’s Pluckemin and Middlebrook encampments.",
+      "Six months before the final Peace of Paris, on March 6, 1783, Edward and Elizabeth watched their seventeen-year-old daughter Hannah Montanye marry neighboring Patriot militiaman George Teeple before heading north to pioneer Schoharie County, New York. Recognized today as DAR Patriot Ancestor #A081277, Private Edward Montanye farmed his Bridgewater land until the spring of 1800, his estate entering Somerset probate before April 11, 1800."
+    ],
+    "pullQuote": {
+      "quote": "Private, Capt. Jacob Ten Eyck’s Co., 1st Battalion Somerset County New Jersey Militia (enlisted June 23, 1775; active marches to Bergen, Elizabeth & Newark, 1776–1777) · NSDAR Patriot #A081277.",
+      "attribution": "New Jersey Revolutionary Militia Rolls & Somerset County Probate (1800)"
+    }
+  },
+  "joshua-totman": {
+    "rubric": "Revolutionary War Roll of Honor · Plymouth Harbor to Colrain, Mass. · Generation 9",
+    "headline": "A Mayflower Father and Son Under Arms: Sergeant Joshua Totman of the 2nd Massachusetts Continentals",
+    "deck": "Descendant of Mayflower passengers Thomas Rogers and Stephen & Constance Hopkins, Sergeant Joshua Totman marched in Col. John Bailey’s Continental regiment while his nineteen-year-old son Stoddard served beside him.",
+    "dateline": "PLYMOUTH & COLRAIN, Mass.",
+    "paragraphs": [
+      "Born in Plymouth, Massachusetts, in October 1737 to Samuel Totman and Experience Rogers — fourth in descent from Mayflower Compact signers Thomas Rogers and Stephen Hopkins — Joshua Totman grew up within sight of Plymouth Rock, marrying Elizabeth Ward there on January 22, 1756, nine months before welcoming eldest son Stoddard Totman.",
+      "When the Revolution broke over Massachusetts Bay, both father and son took up arms. While nineteen-year-old Private Stoddard Totman served five wartime turns in Plymouth coastal and Rhode Island campaigns (NARA Pension S.31433), thirty-nine-year-old Joshua Totman enlisted in January 1777 as a Sergeant in Captain Seth Drew’s Plymouth company of Colonel John Bailey’s 2nd Massachusetts Continental Regiment — part of the Continental line brigade that confronted Burgoyne’s 1777 invasion from Canada and endured the winter war.",
+      "Following independence, Sergeant Joshua and Elizabeth Totman joined their children in leaving sandy coastal Plymouth for the high, clear-water hill farms of Colrain in northwestern Massachusetts, where granddaughter Eliza Totman married Deacon John Call’s son Joel Call on New Year’s Eve 1807. Joshua Totman died in Colrain on October 25, 1808, at age seventy-one, six months after fellow Patriot grandfather Deacon John Call passed away in the very same hill town."
+    ],
+    "pullQuote": {
+      "quote": "Joshua Totman of Plymouth: Sergeant, Capt. Seth Drew’s Company, Col. John Bailey’s (2nd Massachusetts) Continental Regiment, enlisted January 1777; died at Colrain, Oct. 25, 1808.",
+      "attribution": "Massachusetts Soldiers & Sailors of the Revolutionary War & GSMD Mayflower Families Vol. 19"
+    }
+  },
+  "john-nicholas-dockstader": {
+    "rubric": "Mohawk Valley Civil War · Stone Arabia & German Flatts, N.Y. · Generation 8 (Provisional)",
+    "headline": "Holding the Mohawk Stockades While His Own Dockstader Cousins Raided for Butler’s Rangers",
+    "deck": "Nowhere in America did the Revolution tear a single German surname apart more violently than along the Mohawk River, where Tryon County Patriot militiaman John Nicholas Dockstader defended valleys raided by his Loyalist cousins Captain John and Lieutenant Frederick Dockstader.",
+    "dateline": "STONE ARABIA & GERMAN FLATTS, N.Y.",
+    "paragraphs": [
+      "Born around 1743 on the exposed Mohawk Valley frontier of Stone Arabia and German Flatts — grandson of 1710 Palatine fleet emigrant Georg Friedrich Dachstätter and maternal grandson of Burnetsfield patentee Captain Nicholas Stahring — John Nicholas Dockstader grew up speaking Palatine German along a river valley that stood on the front line of every eighteenth-century imperial war.",
+      "When fighting erupted in Tryon County in 1775–1777, the Dockstader (Dachstätter) clan fractured down the middle in a literal neighborhood civil war. John Nicholas Dockstader enrolled as a Private in Colonel Jacob Klock’s 2nd Regiment of Tryon County Patriot Militia, standing guard over Mohawk Valley stone churches and blockhouses through the bloodbath of Oriskany (August 1777) and the burning of Stone Arabia (October 1780). Riding on the opposite side in British green jackets were his own Mohawk Valley kinsmen: Loyalist Captain John Dockstader of the British Indian Department and Butler’s Rangers (who escaped an Albany Patriot jail in 1777 to lead devastating Crown raids alongside Joseph Brant, including the July 1781 burning of Currytown, before taking Six Nations land on Ontario’s Grand River) and his brother 2nd Lieutenant Frederick Dockstader of Butler’s Rangers, who was killed in action fighting for King George III near Otsego Lake in late 1781.",
+      "Surviving eight years of scorched-earth border warfare with wife Catharina Van der Werken, Private John Nicholas Dockstader kept his branch anchored on the American bank of the Mohawk around German Flatts and Oppenheim — the resilient Palatine root from which Heinrich Doxtader (born 1786) and Salisbury matriarch Sarah (Dockstader) Bliss carried three Union Civil War brothers and the future Hicks line forward."
+    ],
+    "pullQuote": {
+      "quote": "Private, 2nd Regiment (Col. Jacob Klock’s) Tryon County Patriot Militia — holding the Mohawk Valley while Loyalist cousins Capt. John Dockstader and 2nd Lt. Frederick Dockstader (KIA 1781) rode with British Butler’s Rangers.",
+      "attribution": "New York in the Revolution as Colony and State & Doris Dockstader Rooney, The Dockstader Family (1983)"
+    }
+  },
+  "johann-wilhelm-casselman-jr": {
+    "rubric": "Mohawk Valley Civil War · Stone Arabia & Oppenheim, N.Y. · Generation 8 (Provisional)",
+    "headline": "When His Brothers Put On British Royal Green and Left for Ontario, He Kept the Mohawk Farm",
+    "deck": "Son of 1711 Kocherthal-baptized Palatine pioneer Johann Wilhelm Casselman Sr., he remained on the north bank of the Mohawk with Catharina Heppel while brothers Warner, William, and Suffrenus Casselman fought for Sir John Johnson’s King’s Royal Regiment of New York.",
+    "dateline": "STONE ARABIA & OPPENHEIM, N.Y.",
+    "paragraphs": [
+      "Born in 1748 on the fertile limestone bench of Stone Arabia north of the Mohawk River — grandson of 1710 Palatine immigrants Hans Dietrich and Anna Elisabetha Casselmann — Johann Wilhelm Casselman Jr. married Catharina Heppel in 1767, eight years before Sir William Johnson’s Loyalist heirs and Tryon County’s Patriot Committee of Safety locked horns for control of western New York.",
+      "Few families in American history experienced the Revolution’s partisan split as starkly as the Stone Arabia Casselmans. In 1777, Johann Wilhelm’s older brother Warner (Werner) Casselman (born 1739) slipped north through the forest to British Fort Oswego and enlisted in the 1st Battalion of Sir John Johnson’s Loyalist King’s Royal Regiment of New York ('the Royal Greens'), joined on the Crown side by kinsmen William and Suffrenus (Cephrenus) Casselman — forfeiting their confiscated Mohawk Valley farms, testifying before the British Loyalist Claims Commission at Montreal on February 27, 1788, and founding United Empire Loyalist settlements in Williamsburg, Dundas County, Ontario.",
+      "Johann Wilhelm Casselman Jr. and Catharina Heppel chose to stay in the American Mohawk uplands along the Stone Arabia, Manheim, and Oppenheim ridge north of German Flatts. Living there until 1816, his remain-in-New-York household anchors the surviving Montgomery/Herkimer Casselman cluster where Maria Casselman married German Flatts neighbor Heinrich Doxtader on June 26, 1814."
+    ],
+    "pullQuote": {
+      "quote": "While Loyalist brothers Warner and Suffrenus Casselman enlisted in the British King’s Royal Regiment of New York at Oswego (1777) and resettled in Dundas Co., Ontario, Johann Wilhelm Casselman Jr. remained on the American Mohawk frontier until 1816.",
+      "attribution": "Henry Z Jones Jr., The Palatine Families of New York 1710, pp. 118–122 & Montreal Loyalist Claims (Feb. 27, 1788)"
+    }
+  },
+  "stephen-lanham-sr": {
+    "rubric": "Patriot Civil Roll · Piscataway to 'Mizpah', Montgomery Co., Md. · Generation 9",
+    "headline": "On the 1778 Maryland Oath of Fidelity Roll Along the Potomac Above Mount Vernon",
+    "deck": "Born in colonial King George’s Parish across the Potomac from Virginia in 1726, Stephen Lanham Sr. pledged formal allegiance to the revolutionary State of Maryland in 1778 and watched daughter Mary Ann head over the Alleghenies.",
+    "dateline": "PISCATAWAY & MONTGOMERY CO., Md.",
+    "paragraphs": [
+      "Born around 1726 at Piscataway in Prince George’s County, Maryland — directly across the broad Potomac River from Fairfax County and George Washington’s Mount Vernon — Stephen Lanham Sr. farmed tobacco and grain with wife Leah along the Tidewater-Piedmont transition before acquiring his 'Mizpah' plantation tract in newly carved Montgomery County (documented on colonial debt books and slaveholding tax rolls carrying our archive’s accountability Black Mark).",
+      "In early 1778, with British armies occupying Philadelphia just north of the Maryland line, the Maryland General Assembly required every free male over eighteen to publicly subscribe the Oath of Fidelity and Support to the independent State of Maryland — renouncing King George III under penalty of treble taxation and civil disqualification. Fifty-two-year-old Stephen Lanham Sr. stepped before the county magistrate and signed the 1778 Patriot Oath of Fidelity, aligning his household with the American cause while neighboring Montgomery County youth Pvt. William David Coy marched in the county militia.",
+      "Living to age eighty in Montgomery County until 1806, Stephen Lanham Sr. saw his daughter Mary Ann (Lanham) Upton migrate northwest across the mountains into Monongalia (Marion) County, western Virginia, carrying her line toward free-state West Virginia and Captain Samuel Holt’s family."
+    ],
+    "pullQuote": {
+      "quote": "Stephen Lanham Sr. (1726–1806): Subscribed the 1778 Maryland Patriot Oath of Fidelity and Support in Prince George’s / Montgomery County, Maryland.",
+      "attribution": "Maryland Revolutionary War Oaths of Fidelity (1778) & Montgomery Co. Probate (1806)"
+    }
+  },
+  "matthias-pitzer-berkeley": {
+    "rubric": "Patriot Supply Roll · Tailfingen, Württemberg to Berkeley Co., Va. · Generation 8",
+    "headline": "From the 1752 Ship Forest to Provisioning Virginia’s Continental Troops in the Shenandoah",
+    "deck": "Sailing out of Württemberg at twenty-one with brother Michael Bitzer, Matthias Pitzer cleared Shenandoah limestone land in Berkeley County, supplied Revolutionary forces, and sent abolitionist son John C. Pitzer into free-soil Ohio.",
+    "dateline": "MARTINSBURG, Berkeley Co., Va. (W.Va.)",
+    "paragraphs": [
+      "Born July 22, 1731, in the Swabian weaving town of Tailfingen in the Duchy of Württemberg, twenty-one-year-old Johannes Matthias Bitzer and his twenty-year-old brother Michael Christian Bitzer sailed down the Rhine to Rotterdam and landed at Philadelphia aboard the ship Forest on October 10, 1752, signing their Pennsylvania courthouse allegiance oaths in crisp German script.",
+      "Moving down the Great Wagon Road into the lower Shenandoah Valley of Frederick (after 1772 Berkeley) County, Virginia — today’s Eastern Panhandle of West Virginia — Matthias anglicized his surname to Pitzer and established a prosperous grain-and-livestock farmstead with wife Margaret. During the American Revolution, Berkeley County served as the breadbasket and prisoner-guarding hub of Virginia’s northern valley: both Matthias Pitzer and his brother Michael Christian Pitzer (NSDAR Patriot #A089477) are recorded in Anne Waller Reddy’s West Virginia Revolutionary War Ancestors for furnishing provisions and non-military public-service supplies to support Continental and Virginia forces.",
+      "Living to age eighty-five in Berkeley County until 1816, Matthias Pitzer passed on an independent German yeoman ethic to his youngest son John Conrad Pitzer (born 1799), who left slaveholding Virginia behind for free-soil Highland County, Ohio, and raised 60th Ohio Union soldier Pvt. John Andrew Pittser."
+    ],
+    "pullQuote": {
+      "quote": "Landed at Philadelphia Oct. 10, 1752 aboard the ship Forest from Tailfingen, Württemberg; documented with brother Michael Pitzer (DAR #A089477) for Berkeley County, Virginia Revolutionary War public supply aid.",
+      "attribution": "Strassburger & Hinke, Pennsylvania German Pioneers (1752) & Reddy, West Virginia Revolutionary War Ancestors"
+    }
+  },
+  "ellis-hughes-west-fork": {
+    "rubric": "Appalachian Border Wars · South Branch Potomac to the West Fork · Generation 9 (Provisional)",
+    "headline": "In the Frontier Scout Clan of Jesse and Captain Elias Hughes on Virginia’s Western Border",
+    "deck": "Kinsman of northwestern Virginia’s most famous Revolutionary ranger brothers — Point Pleasant survivor and pensioner Elias ('Ellis') Hughes and scout Jesse Hughes — Ellis Hughes anchored the West Fork settlements where daughter Sarah Abigail wed Patriot Pvt. John Adam Stutler Jr.",
+    "dateline": "WEST FORK RIVER, Harrison Co., Va. (W.Va.)",
+    "paragraphs": [
+      "Along the South Branch of the Potomac in Hampshire and Hardy Counties and westward across the Cheat and West Fork headwaters in the 1760s and 1770s, no surname loomed larger in frontier defense than the Hughes clan. When Shawnee and Mingo raiders struck the upper Monongahela settlements in 1778 — killing Thomas Hughes and Captain James Booth and capturing young scout Nathaniel Cochran — brothers Jesse Hughes (c. 1750–1829) and Elias Hughes (c. 1755–1844, recorded interchangeably as 'Ellis Hughes' on his federal Revolutionary War pension application after fighting at the October 1774 Battle of Point Pleasant and serving throughout 1775–1783 as Captain of Virginia frontier spies!) led the reconnaissance patrols that kept West’s Fort and Nutter’s Fort from being wiped off the map.",
+      "Rooted in this exact Harrison County Hughes border settlement with wife Susannah Anderson, pioneer Ellis Hughes weathered the incessant sieges of 1777–1782 and watched daughter Sarah Abigail Hughes marry fellow Virginia Revolutionary militiaman Pvt. John Adam Stutler Jr. (DAR #A134129) around 1782 at West Milford — launching a three-generation Stutler-Hughes-Upton free-soil mountaineer network that would send five Union first cousins into West Virginia’s Civil War regiments eighty years later."
+    ],
+    "pullQuote": {
+      "quote": "From the 1774 Battle of Point Pleasant through the 1778–1782 West Fork fort sieges, the Hughes border clan — led by scouts Jesse and Capt. Elias ('Ellis') Hughes — formed the shield of northwestern Virginia.",
+      "attribution": "Lucullus V. McWhorter, The Border Settlers of Northwestern Virginia (1915) & NARA Rev. War Pension Rolls"
+    }
   }
 }
 
