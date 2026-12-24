@@ -575,7 +575,7 @@ export default function FamilyTree() {
       {/* =================================================================== */}
       <div className="tree-canvas-stage">
         {activeTab === 'tree' && (
-          <div className={`tree-side-switch is-${surface}`} role="group" aria-label="Tree">
+          <div className={`tree-side-switch is-${surface} is-${treeSide}`} role="group" aria-label="Tree">
             <button
               type="button"
               aria-pressed={treeSide === 'family'}
