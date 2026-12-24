@@ -24,7 +24,7 @@ export default defineConfig({
             { name: 'tree-stories', priority: 10, test: /src[\\/]data[\\/]familyTreeStories\.ts/ },
             { name: 'tree-chronicle', priority: 10, test: /src[\\/]data[\\/](familyCohesiveStory|familyCohesiveStoryFarsi|familyTreeTimeline|familyHorizontalTimelineData|familyCrossedPaths)\.ts/ },
             { name: 'tree-atlas-data', priority: 10, test: /src[\\/]data[\\/](familyTimelapseRoutes|familyTreePlaces|familyBookSpreadAtlas|familyHistoricalMapLayers)\.ts/ },
-            { name: 'tree-military-data', priority: 10, test: /src[\\/]data[\\/]familyBandOfBrothersData\.ts/ },
+            { name: 'tree-wars-data', priority: 10, test: /src[\\/]data[\\/]familyWars\.ts/ },
           ],
         },
       },

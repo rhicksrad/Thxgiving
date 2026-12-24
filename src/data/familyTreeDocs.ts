@@ -1213,7 +1213,7 @@ const RAW_DOCS: ArchivalDoc[] = [
     era: 'herkimer',
     mediaKind: 'artwork',
     repository: 'Hicks & Gerding Family Archive · Commissioned Summary Chronicle Folio',
-    citation: 'Summary Chronicle Chapter 4 Plate — Missouri River Bluffs, 100% Union Roll of Honor & Hoosier Farmsteads',
+    citation: 'Summary Chronicle Chapter 4 Plate — Missouri River Bluffs, Union Soldiers & Hoosier Farmsteads',
     imageUrl: './docs/tree/summary-art/ch4-missouri-union.jpg',
     summary:
       'Editorial heartland panorama portraying an 1848 Missouri River sidewheel steamer off the limestone bluffs of Franklin and Warren Counties, eleven family soldiers marching under Union Stars-and-Stripes banners (1861–1865), and the Wingate and Hillsboro farmsteads of west-central Indiana.',

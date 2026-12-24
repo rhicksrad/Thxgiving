@@ -203,6 +203,7 @@ export function FanChartExplorer({
   onChangeEgoPerson: _onChangeEgoPerson,
   onOpenPersonCard,
   onOpenSearch: _onOpenSearch,
+  only,
 }: {
   egoPersonId: string
   loggedInName?: string | null
@@ -212,8 +213,10 @@ export function FanChartExplorer({
   onChangeEgoPerson?: (personId: string) => void
   onOpenPersonCard: (personId: string) => void
   onOpenSearch?: () => void
+  /** Show just this one view, with no options menu. The When tab uses it for lifespans. */
+  only?: TreeChartStyle
 }) {
-  const [chartStyle, setChartStyle] = useState<TreeChartStyle>('fan')
+  const [chartStyle, setChartStyle] = useState<TreeChartStyle>(only ?? 'fan')
   const [maxGen, setMaxGen] = useState<number>(19)
   const [showProvisional, setShowProvisional] = useState<boolean>(true)
   const [zoom, setZoom] = useState<number>(1)
@@ -817,7 +820,7 @@ export function FanChartExplorer({
       {/* =================================================================== */}
       {/* UNIFIED TOP-BAR "⚙ Options ▾" DROPDOWN (Zero Floating Chart Clutter) */}
       {/* =================================================================== */}
-      {topSlotEl &&
+      {topSlotEl && !only &&
         createPortal(
           <div style={{ position: 'relative' }} ref={treeOptRef}>
             <button
@@ -846,7 +849,6 @@ export function FanChartExplorer({
                     { id: 'fan' as const, label: '◐ Fan Chart' },
                     { id: 'paths' as const, label: '⑃ Paths' },
                     { id: 'generations' as const, label: '⊞ Generations' },
-                    { id: 'lifespans' as const, label: '▤ Lifespans' },
                   ].map((st) => (
                     <button
                       key={st.id}
@@ -1360,7 +1362,7 @@ export function FanChartExplorer({
 
             <div className="tb-lifespan-chart">
               <div className="tb-lifespan-years">
-                {[1440, 1500, 1560, 1620, 1675, 1776, 1849, 1865, 1945, 2026].map((yr) => (
+                {[1440, 1500, 1560, 1620, 1675, 1776, 1860, 1945, 2026].map((yr) => (
                   <span
                     key={yr}
                     style={{ left: `${((yr - 1440) / (2026 - 1440)) * 100}%` }}

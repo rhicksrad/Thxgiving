@@ -914,6 +914,13 @@ export function PersonSlideOverDrawer({
 // ============================================================================
 // 3. ARTIFACTS GALLERY & INDEX VIEW (MATCHES SCREENSHOT 2)
 // ============================================================================
+/** What a record is, going by its title */
+const RECORD_KINDS: Record<string, RegExp> = {
+  census: /\bcensus/i,
+  vital: /\b(birth|baptis\w*|marriage|death|burial|vital|headstone|grave\w*|cemetery)\b/i,
+  war: /\b(war|muster|pension|draft|regiment|roster|military|u\.s\. (army|navy))\b|u\.s\.s\./i,
+}
+
 export function WarmArtifactsView({
   surface,
   mode,
@@ -948,14 +955,8 @@ export function WarmArtifactsView({
       if (!d.imageUrl) return false
       if (catFilter === 'real-people' && !REAL_FAMILY_PHOTO_DOC_IDS.has(d.id)) return false
       if (catFilter === 'originals' && d.imageUrl.endsWith('.svg')) return false
-      if (
-        catFilter !== 'all' &&
-        catFilter !== 'real-people' &&
-        catFilter !== 'originals' &&
-        d.era !== catFilter &&
-        d.mediaKind !== catFilter
-      )
-        return false
+      if (['scan', 'landmark', 'artwork', 'summary'].includes(catFilter) && d.mediaKind !== catFilter) return false
+      if (RECORD_KINDS[catFilter] && !RECORD_KINDS[catFilter].test(d.title)) return false
       if (tokens.length === 0) return true
       const relNames = d.relatedPersonIds
         .map((pid) => PEOPLE_MAP[pid]?.name ?? '')
@@ -1477,7 +1478,7 @@ const TIMELAPSE_MILESTONES: { start: number; end: number; headline: string }[] =
   { start: 1790, end: 1815, headline: '1795–1805 · Henry P. Leeper’s Donegal→Monongah Tomahawk Rights; N.C. Quakers Move to Free-Soil Ohio' },
   { start: 1816, end: 1846, headline: '1816–1845 · Erie Canal & Mohawk Foothills, Indiana Frontier Clearings & First Lippe Pioneers in Missouri' },
   { start: 1847, end: 1860, headline: '1848–1851 · Cavan Hicks Brothers Sail Liverpool Packets to N.Y.; Christian Gerding Steams Up the Missouri' },
-  { start: 1861, end: 1866, headline: '1861–1865 · Civil War: 47 Direct, Brother & First-Cousin Soldiers March Under 100% Union Blue (0 Confederate)' },
+  { start: 1861, end: 1866, headline: '1861–1865 · Civil War: Our Soldiers in Eight Union States' },
   { start: 1867, end: 1913, headline: '1875–1910 · Salisbury Center General Store, Katy Railroad to New Franklin & Hoosier Farmsteads' },
   { start: 1914, end: 1940, headline: '1918–1940 · Syracuse, Boonville, Raytown, Wingate, Hillsboro & Selma Converge Toward Mid-Century' },
   { start: 1941, end: 1951, headline: '1941–1948 · WWII: Mark 53 Proximity Fuze in Syracuse/Rochester, U.S. Navy Fleet & Tokyo Bay' },

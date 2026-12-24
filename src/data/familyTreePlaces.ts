@@ -91,16 +91,13 @@ export const GAZETTEER: GazetteerMatch[] = [
     docId: 'doc-photo-pepperdine',
   },
   {
-    keywords: ['san diego', 'naval base san diego', 'united states navy'],
-    canonical: 'Naval Base San Diego, San Diego, California (U.S. Navy)',
-    lat: 32.6841,
-    lng: -117.1278,
+    keywords: [priv(2260), 'united states navy'],
+    canonical: priv(2258),
+    lat: Number(priv(2261)),
+    lng: Number(priv(2262)),
     zoom: 11,
     imageUrl: './docs/tree/wwii-tokyo-bay-1945.jpg',
-    caption: privFix(1674, [
-      'United States Navy fleet waters —',
-      'San Diego, California — Pacific Fleet homeport and',
-    ]),
+    caption: priv(2259),
     docId: 'doc-wwii-tokyo-bay',
   },
 
@@ -802,7 +799,7 @@ export const GAZETTEER: GazetteerMatch[] = [
     lng: -74.6391,
     zoom: 10,
     imageUrl: './docs/tree/wm-somerset-county-raritan-pluckemin-nj.jpg',
-    caption: 'Colonial Somerset County, New Jersey — shared valley of Ide & Edward Montanye, Palatine pioneer Johann Georg Dippel (Teeple), George Teeple, William Miller, and Rev. War martyr Capt. Garrett Miller Sr.',
+    caption: 'Colonial Somerset County, New Jersey — shared valley of Ide & Edward Montanye, Palatine pioneer Johann Georg Dippel (Teeple), George Teeple, William Miller, and Capt. Garrett Miller Sr.',
     docId: 'doc-art-cp-1777-pluckemin',
   },
   {
@@ -1359,7 +1356,7 @@ export const PLACE_HUBS: PlaceHub[] = [
     lng: -74.6391,
     imageUrl: './docs/tree/summary-art/cp-1777-pluckemin-artillery.jpg',
     summary:
-      'Shared colonial valley where Dad’s Teeple/Dippel & Montanye ancestors (Pluckemin & Bridgewater) and Mom’s William Miller, British POW martyr Capt. Garrett Miller Sr., Pvt. Peter Miller, and Polly Meyers (Raritan & Basking Ridge) lived five miles apart.',
+      'Shared colonial valley where Dad’s Teeple/Dippel & Montanye ancestors (Pluckemin & Bridgewater) and Mom’s William Miller, British prisoner Capt. Garrett Miller Sr., Pvt. Peter Miller, and Polly Meyers (Raritan & Basking Ridge) lived five miles apart.',
     keywords: ['pluckemin', 'basking ridge', 'raritan', 'bridgewater', 'bedminster', 'somerset co., n.j', 'morristown', 'woodbury, n.j', 'new jersey', ', n.j.'],
   },
   {

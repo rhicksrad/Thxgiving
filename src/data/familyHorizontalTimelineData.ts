@@ -49,8 +49,8 @@ export interface HorizontalTimelineEvent {
     quote: string
     citation: string
   }
-  showRevWarAllegianceBreakdown?: boolean
-  showCivilWarUnionBreakdown?: boolean
+  /** The war in familyWars.ts, when the family fought in it */
+  warId?: string
   participants: EventParticipantRole[]
 }
 
@@ -129,7 +129,7 @@ export const TIMELINE_ERA_ZONES: readonly TimelineEraZone[] = [
     yearsLabel: '1861–1913',
     startYear: 1861,
     endYear: 1913,
-    eraTitle: 'The Civil War (100% Union Blue) & Transcontinental Heartland Railroads',
+    eraTitle: 'The Civil War & Transcontinental Heartland Railroads',
     worldOngoings:
       '1861–65 Civil War across free & divided Border States · Vicksburg, Petersburg & Fort Fisher · MKT "Katy" Railroad & Midwest Courthouse Towns',
     backdropImageUrl: './docs/tree/summary-art/ch4-missouri-union.jpg',
@@ -753,16 +753,16 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
       'Drummer Abial Dunham marched April 19, 1775 launching 22–0 direct Patriot allegiance — though a confiscated Pluckemin horse, mill seizures & Mohawk raids turned 10 kin into Canadian Loyalists.',
     imageUrl: './docs/tree/summary-art/ch2-rehoboth-lexington.jpg',
     imageCaption:
-      'April 19, 1775 militia muster across Bristol and Plymouth Counties — opening an eight-year struggle in which 22 direct grandfathers stood for American independence.',
+      'April 19, 1775 militia muster across Bristol and Plymouth Counties — opening an eight-year struggle that both sides of the family fought in.',
     imageDocId: 'doc-summary-art-ch2',
-    showRevWarAllegianceBreakdown: true,
+    warId: 'revolution',
     worldWhyItHappened: [
       'Following the Boston Tea Party and Parliament’s Coercive Acts shutting Boston Harbor and suspending Massachusetts self-government, provincial towns organized armed minuteman companies and cached gunpowder — while in New Jersey, New York’s Mohawk Valley, and the Southern backcountry, neighbors braced for America’s first internal civil war between Patriots, Crown Loyalists ("Tories"), and religious pacifists.',
       'Before dawn on April 19, 1775, Gen. Thomas Gage’s 700 British regulars marched out to seize colonial stores at Concord, sparking gunfire on Lexington Green and Concord’s North Bridge and triggering express riders across every colony.',
     ],
     familyHowAndWhy: [
-      'Along the direct bloodline, all 22 colonial grandfathers who took a side (19 uniformed soldiers/officers plus 3 Association/Oath/Supply signers, with 3 Quaker branches holding strict religious pacifism) backed the United States. In New England (9 direct soldiers, 0 Loyalists), 35-year-old Drummer Abial Dunham Sr. slung his drum in Attleborough and marched nine days on the April 19, 1775 alarm in Capt. Moses Willmarth’s company, Col. John Dagget’s regiment; father-and-son Mayflower descendants Sgt. Joshua Totman (2nd Mass. Continentals) and 19-year-old Pvt. Stoddard Totman enlisted out of Plymouth; father-and-son Cpl. Nehemiah Bosworth Jr. and teenage Pvt. John Bosworth mustered in Plymouth County; Pvt./Deacon John Call Sr. marched with Colrain’s Hampshire militia; Capt. John Blodgett mobilized Stafford, Conn. (while his brother Sgt. Daniel Blodgett III died a British POW in NYC on Nov. 12, 1776); Capt. Najah Bennett defended the Fairfield coast; and Pvt. Levi Bliss is recorded in the Bliss genealogy as joining Col. Lippitt’s Rhode Island Continentals.',
-      'Yet checking brothers, brothers-in-law, uncles, and cousins uncovers 10 verified British Crown Loyalists across three families! In Pluckemin, N.J., while direct grandfathers Pvt. George Teeple and Pvt. Edward Montanye (DAR #A081277) fought in the 1st Bn. Somerset Patriot Militia, Patriot cavalrymen seized 16-year-old brother Peter Teeple’s prized horse at a watering hole — driving Peter into the Loyalist King’s American Dragoons (-> Ontario UEL) while kinsmen Cpl. Luke and Pvt. William Teeple fought in Skinner’s Greens (3rd Bn. N.J. Volunteers) as far south as Ninety Six, South Carolina! In Smith’s Clove, N.Y., while Capt. Garrett Miller Sr. died as a British POW in Brooklyn, his own son-in-law Philip Roblin joined the British in NYC, causing New York to confiscate his wife Elizabeth Miller’s share of the family mills; and on the Mohawk River, Casselman brothers Warner, William & Suffrenus (King’s Royal Regt. of N.Y.) and cousins Capt. John, 2nd Lt. Frederick (KIA 1781), & Sgt. John Dockstader (Butler’s Rangers / KRRNY) fought for the Crown before resettling in Ontario.',
+      'In New England, Abial Dunham marched from Attleborough as a drummer on April 19, 1775. Joshua and Stoddard Totman turned out with the Plympton company that same week. Nehemiah Bosworth and his son John served from Plymouth County, and Deacon John Call was with the northern army when Burgoyne surrendered at Saratoga. The rolls also show a Levi Bliss of Rehoboth on duty along the Rhode Island coast in 1777 and 1778.',
+      'In New Jersey, George Teeple and Edward Montanye were in the Somerset County militia, but George’s brother Peter joined the British after American cavalry took his horse. Philip Roblin, son-in-law of Captain Garrett Miller, and some of the Casselmans and Dockstaders were on the British side too. Most of them ended up in Ontario.',
     ],
     primaryProof:
       'Mass. Soldiers & Sailors 5:38, 41 (Abiel Dunham, April 19, 1775); NARA Rev. Pensions S.31433 (Totman), W.6733 (Cochran), SW7456 (P. Miller); NJ Somerset Militia Rolls; Haldimand / Montreal Loyalist Claims (1788).',
@@ -818,7 +818,7 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
     ],
     familyHowAndWhy: [
       'January 4–5, 1777 may have brought three branches of the family to the same few miles of road. Marching north from the smoke of Princeton were the 160 ragged survivors of Col. Christopher Lippitt’s Rhode Island Continental Regiment. The Bliss genealogy says Dad’s paternal ancestor Levi Bliss is said to have been one of them, though no roll naming him has been found yet.',
-      'Washington halted that exhausted column overnight in the tiny crossroads village of Pluckemin, Somerset County, New Jersey — where local farm families fed the troops. Living right in Pluckemin that winter were 83-year-old Johann Georg Dippel, George Teeple, and Edward Montanye (Dad’s future Teeple line). And five miles up that exact road at Basking Ridge lived militia commander Capt. Garrett Miller Sr. and teenage Pvt. Peter Miller (Mom’s maternal line)! Later that year British troops captured Capt. Garrett Miller Sr.; refusing to abandon the Patriot cause, he died a prisoner of war in British-occupied New York on October 6, 1777.',
+      'Washington halted that exhausted column overnight in the tiny crossroads village of Pluckemin, Somerset County, New Jersey — where local farm families fed the troops. Living right in Pluckemin that winter were 83-year-old Johann Georg Dippel, George Teeple, and Edward Montanye (Dad’s future Teeple line). And five miles up that exact road at Basking Ridge lived militia captain Garrett Miller Sr. (Mom’s maternal line), who died a prisoner of war in British-occupied New York on October 6, 1777.',
     ],
     primaryProof:
       'NPS Morristown / Ten Crucial Days Roll of Col. Christopher Lippitt’s R.I. Regt. (Jan. 1777); 1881 Bliss Genealogy, p. 193; Basking Ridge Presbyterian Patriot Gravestone of Capt. Garrett Miller (d. Oct. 6, 1777, POW NY).',
@@ -839,7 +839,7 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
         personId: 'pvt-peter-miller',
         roleInEvent: '18-Year-Old Patriot Private Carrying On After Father’s POW Death',
         branchTag: priv(153),
-        detail: 'Fought through the New Jersey war years after losing his father in British captivity, then migrated over the Alleghenies to Marion Co. (W.Va.).',
+        detail: 'Served with New York troops in 1776 and 1777, then migrated over the Alleghenies to Marion Co. (W.Va.).',
       },
       {
         personId: 'george-teeple-sloansville',
@@ -1216,25 +1216,25 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
     lenses: ['wars'],
     categoryBadge: '100% UNION · 47 KIN · 0 CSA',
     accentHex: '#224B7D',
-    headline: 'The American Civil War — 47 Direct, Brother & First-Cousin Union Servicemen (and 0 Confederates) Across 8 States',
-    stakesBadge: '47 Uniformed Union Kin (+1 Draft & +7 2nd Cousins) · 0 Confederate · 8 Gold-Star Wartime Dead',
+    headline: 'The American Civil War',
+    stakesBadge: 'Union soldiers in eight states',
     popupHook:
-      'A search for every brother, stepbrother, uncle, and male first cousin across Free and divided Border States has found 47 uniformed Union servicemen (+7 second cousins) and no Confederates so far.',
+      'Everyone we have found so far fought for the Union, in eight states.',
     imageUrl: './docs/tree/civil-war-16th-ny-artillery.jpg',
     imageCaption:
-      'Union volunteer artilleryman — representing 47 verified direct, brother, uncle, and first-cousin Union soldiers & sailors (plus 7 second cousins and 0 Confederates) across NY, MI, IN, OH, KY, W.Va., MO, and IA.',
+      'Union volunteer artilleryman of the 16th New York, James B. Hicks’s regiment.',
     imageDocId: 'doc-civil-war-16th-ny',
-    showCivilWarUnionBreakdown: true,
+    warId: 'civil-war',
     worldWhyItHappened: [
       'When eleven Southern slaveholding states seceded after Abraham Lincoln’s election and fired on Fort Sumter in April 1861, the survival of the United States and the fate of four million enslaved people hung on whether the free states could hold the strategic Border States — Maryland, western Virginia, Kentucky, and Missouri.',
       'Inside those Border States, the war was an intimate neighborhood struggle that regularly split brothers and cousins onto opposite sides: Confederate raiders burned B&O Railroad bridges in western Virginia, Confederate armies invaded Kentucky, and bushwhackers terrorized pro-Union German farmsteads along the Missouri River.',
     ],
     familyHowAndWhy: [
-      'Checking not only direct grandfathers but every brother, stepbrother, brother-in-law, uncle, and male first cousin across the tree has found 47 uniformed Union servicemen (plus July 1863 Union draft registrant Robert Hicks Sr. and 7 verified second-cousin Union soldiers) and no Confederates so far. A few of these men still need a record tying the soldier to the family. On the paternal New York & New England side (15 uniformed + 1 draft), Cavan immigrant Pvt. James B. Hicks (16th N.Y. Heavy Art.), Lt. Samuel L. Bliss, and Seaman Jesse M. Buell (U.S. Navy) stood alongside Sarah Dockstader Bliss’s three brothers — Gold-Star Pvt. Daniel Doxtader (36th Ind., d. Nashville 1862), Deep Bottom amputee Pvt. Philander Doxtader (115th N.Y.), and Shiloh survivor Sgt. Albert Doxtader — plus Henry DeWitt Call’s six Purinton first cousins, including 1st Lt. Alfred B. Purinton (4th Mich. Cav., present at the May 10, 1865 capture of Confederate President Jefferson Davis) and Pvts. Thomas & Oscar Purinton, who served in the exact same 6th West Virginia Union Infantry as maternal ancestor Capt. Samuel Holt!',
-      'Across Indiana, Ohio, and the slaveholding Border States of Kentucky, West Virginia, and Missouri, free-soil Quaker, upland mountaineer, and German "Forty-Eighter" convictions show in every soldier found so far (32 uniformed Union kin, 0 Confederate): Vicksburg martyr Pvt. Adam Ferrell (34th Ind.), Pvt. John A. Pittser (60th Ohio), Pvt. John B. Kimbrell (14th Ky. Cav.) and his brother Cpl. David B. Kimbrell (8th Ky. Inf., Lookout Mountain), Capt. Samuel Holt (6th & 17th W.Va. Inf.) with 14 McGee, Gandy, Howard, Hartley, Orr, Stutler, Upton & Cochran brothers and cousins (including Andersonville martyr Pvt. Joseph N. Stutler), and in Missouri/Iowa Pvt. Christian H. Gerding (54th Enrolled Mo. Militia), Cpl. Conrad Biesemeier & Gold-Star brother Pvt. Friedrich Christian Biesemeier (5th Iowa Cav., DOW Jan. 1865), Cpl. August Altheide (4th Mo. Cav., Pea Ridge), and Pvt. Herman Lefholz (49th Mo. Inf.).',
+      'Everyone we have found so far fought for the Union. Adam Ferrell of the 34th Indiana died at Vicksburg in July 1863. Samuel Holt guarded the B&O Railroad in West Virginia with his stepbrother Uriah Orr. James B. Hicks, born in County Cavan, joined a New York artillery regiment when he was nearly fifty. Three brothers of Sarah (Dockstader) Bliss went: Daniel died at Nashville, Philander lost an arm in Virginia, and Albert came home a sergeant.',
+      'In Missouri, Christian Gerding turned out with the local militia, and two Biesemeier brothers rode with the 5th Iowa Cavalry. The younger one, Christian, died of wounds in January 1865. John B. Kimbrell drove a wagon for the 14th Kentucky Cavalry, though we still need a record that ties that soldier to our John.',
     ],
     primaryProof:
-      'NARA CMSR & Pension Files; Official AG Rosters of NY, MI, IN (Terrell), OH, KY (Speed), W.Va., MO & IA (5th Iowa Cav.): 47 verified immediate-kin Union servicemen (+1 Union draftee, +7 2nd cousins), 0 CSA/MSG.',
+      'State adjutant generals’ reports and rosters; 1890 veterans census. Each person’s source is under Who, on the Wars side of the tree.',
     participants: [
       {
         personId: 'capt-samuel-holt',
@@ -1565,19 +1565,16 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
     ],
     familyHowAndWhy: [
       priv(187),
-      privFix(188, [
-        'serves at sea in the United States Navy',
-        'serves on active duty in the United States Navy stationed out in San Diego, California',
-      ]),
+      priv(2253),
     ],
     primaryProof:
-      privFix(189, ['U.S. Navy Active Service Roll', 'U.S. Navy Active Service Roll (San Diego, Calif.)']),
+      priv(2254),
     participants: [
       {
         personId: priv(41),
-        roleInEvent: privFix(190, ['United States Navy Sailor', 'United States Navy Sailor (Stationed in San Diego, Calif.)']),
+        roleInEvent: priv(2255),
         branchTag: priv(191),
-        detail: privFix(192, ['in active U.S. Navy service.', 'in active U.S. Navy service stationed in San Diego, California.']),
+        detail: priv(2256),
       },
       {
         personId: priv(31),

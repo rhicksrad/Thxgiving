@@ -997,10 +997,10 @@ export const CURATED_RESIDENCES: Record<string, CensusAddressEntry[]> = {
     },
     {
       "year": priv(1757),
-      "recordType": privFix(1891, ['United States Navy', 'Naval Base San Diego, Calif.']),
-      "addressOrPlace": privFix(1892, ['United States Navy', 'San Diego, California · United States Navy']),
-      "householdOrNote": privFix(1893, ['Serving sailor in the United States Navy', 'Active-duty sailor in the United States Navy stationed in San Diego, California']),
-      "sourceCitation": privFix(1894, ['(2026)', '(San Diego, Calif., 2026)'])
+      "recordType": priv(2238),
+      "addressOrPlace": priv(2239),
+      "householdOrNote": priv(2240),
+      "sourceCitation": priv(2241)
     }
   ],
   [priv(37)]: [
@@ -7528,7 +7528,7 @@ export const CURATED_RESIDENCES: Record<string, CensusAddressEntry[]> = {
     },
     {
       "year": "July 26, 1863 – 1869",
-      "recordType": "Gold-Star Union Widow's & Minor Pension Application",
+      "recordType": "Union Widow's & Minor Pension Application",
       "addressOrPlace": "Howard County, Indiana",
       "householdOrNote": "Widowed at twenty-nine when Pvt. Adam Ferrell perished at Vicksburg; filed sworn marriage and birth proofs with the U.S. Pension Bureau to raise Nancy Jane and siblings.",
       "sourceCitation": "NARA Civil War Widow's Pension Packet (Adam Ferrell, Co. H, 34th Ind. Inf.)"
@@ -8765,7 +8765,7 @@ export const CURATED_RESIDENCES: Record<string, CensusAddressEntry[]> = {
       "year": "May 15, 1759",
       "recordType": "Colonial Birth Record (Pension Deposition)",
       "addressOrPlace": "Woodbury, Gloucester County, Province of New Jersey",
-      "householdOrNote": "Born May 15, 1759 in Woodbury, N.J., son of Capt. Garrett Miller Sr. (and first wife Patience); raised between New Jersey and Smith’s Clove, Orange Co., N.Y.",
+      "householdOrNote": "Born May 15, 1759 in Woodbury, N.J.; the tree shows him as a son of Capt. Garrett Miller Sr., which is not proven; raised between New Jersey and Smith’s Clove, Orange Co., N.Y.",
       "sourceCitation": "NARA Revolutionary War Pension File #SW7456"
     },
     {
@@ -8899,7 +8899,7 @@ export const CURATED_RESIDENCES: Record<string, CensusAddressEntry[]> = {
       "year": "1720s–May 25, 1729",
       "recordType": "Raritan First Reformed Church Parish Roll",
       "addressOrPlace": "Raritan Valley, Somerset County, Province of New Jersey",
-      "householdOrNote": "Recorded with wife Margaritha Strassweg baptizing children including future Patriot martyr Garrett Miller (May 25, 1729) at Raritan First Reformed Dutch Church.",
+      "householdOrNote": "Recorded with wife Margaritha Strassweg baptizing children including Garrett Miller (May 25, 1729) at Raritan First Reformed Dutch Church.",
       "sourceCitation": "Somerset County Historical Quarterly, Vol. 2, p. 212"
     },
     {
@@ -9556,18 +9556,18 @@ export const FEATURED_ARTICLES: Record<string, Omit<PersonNytArticle, 'residence
     }
   },
   [priv(41)]: {
-    "rubric": privFix(2112, ['Valparaiso to the Fleet', 'Valparaiso to San Diego & the Pacific Fleet']),
+    "rubric": priv(2242),
     "headline": priv(2113),
-    "deck": privFix(2114, ['United States Navy sailor', 'stationed out in San Diego, California, United States Navy sailor']),
-    "dateline": "SAN DIEGO, Calif. · U.S. NAVY",
+    "deck": priv(2243),
+    "dateline": priv(2244),
     "paragraphs": [
-      privFix(2116, ['stepped onto a deck', 'stationed in San Diego, California, stands watch on a deck']),
+      priv(2116),
       priv(2117),
-      privFix(2118, ['out across the world’s oceans', 'from northwest Indiana to San Diego Harbor and the world’s oceans'])
+      priv(2246)
     ],
     "pullQuote": {
-      "quote": privFix(2119, ['modern United States Navy.', 'United States Navy out of San Diego, California.']),
-      "attribution": privFix(2120, ['U.S. Navy)', 'San Diego, Calif. · U.S. Navy)'])
+      "quote": priv(2247),
+      "attribution": priv(2248)
     }
   },
   [priv(37)]: {
@@ -11526,13 +11526,13 @@ export const FEATURED_ARTICLES: Record<string, Omit<PersonNytArticle, 'residence
     }
   },
   "nancy-jane-ferrell": {
-    "rubric": "Gold-Star Daughters of the Union · Decatur County to Kirklin · Generation 6",
+    "rubric": "Daughters of a Union Soldier · Decatur County to Kirklin · Generation 6",
     "headline": "Orphaned by Vicksburg at Eleven, She Closed Her Eyes on the Fourth of July",
     "deck": "Named in her father Pvt. Adam Ferrell's Union minor pension packet after July 1863, Nancy Jane (Ferrell) Pittser united two Civil War soldier families in central Indiana.",
     "dateline": "KIRKLIN, Ind.",
     "paragraphs": [
       "Born on March 8, 1852, in Decatur County, Indiana, Nancy Jane Ferrell was the firstborn child of twenty-four-year-old farmer Adam Ferrell and his sixteen-year-old bride Elizabeth Ann 'Betsey' Coy. Moving north with her parents to a farmstead near Alto in Howard County by the 1860 census, nine-year-old Nancy watched her father shoulder a rifle and march away in October 1861 with Company H of the 34th Indiana Volunteer Infantry, the famed 'Morton Rifles.'",
-      "In late summer 1863, when Nancy was eleven years old, word arrived up the Mississippi Valley that Vicksburg had fallen on July 4 — followed weeks later by the devastating dispatch that Private Adam Ferrell had died at Vicksburg on July 26, 1863. Growing into adolescence inside a Gold-Star widow's household whose survival was documented line-by-line in her mother Betsey's National Archives minor-children pension affidavits, Nancy learned fortitude early. Four days shy of her seventeenth birthday, on March 4, 1869, she married returning 60th Ohio Union veteran John Andrew Pittser.",
+      "In late summer 1863, when Nancy was eleven years old, word arrived up the Mississippi Valley that Vicksburg had fallen on July 4 — followed weeks later by the devastating dispatch that Private Adam Ferrell had died at Vicksburg on July 26, 1863. Growing into adolescence inside a war widow's household whose survival was documented line-by-line in her mother Betsey's National Archives minor-children pension affidavits, Nancy learned fortitude early. Four days shy of her seventeenth birthday, on March 4, 1869, she married returning 60th Ohio Union veteran John Andrew Pittser.",
       "Across fifty-seven years of marriage in Howard County and at Kirklin in southeastern Clinton County, Nancy Jane and John raised a close-knit Hoosier family including son William Andrew Pittser (born August 1881) and lived long enough to celebrate great-grandson Les Kimbrell's October 1924 birth. With striking historical poetry for a daughter whose father had given his life securing the July 4th surrender of Vicksburg, Nancy Jane (Ferrell) Pittser passed away at Kirklin on Independence Day — July 4, 1926 — at age seventy-four."
     ],
     "pullQuote": {
@@ -11616,7 +11616,7 @@ export const FEATURED_ARTICLES: Record<string, Omit<PersonNytArticle, 'residence
     }
   },
   "betsey-coy": {
-    "rubric": "Gold-Star Matriarchs · Adams Township to Howard & Clinton Counties · Generation 7",
+    "rubric": "War Widows · Adams Township to Howard & Clinton Counties · Generation 7",
     "headline": "A Bride at Sixteen, a Vicksburg Widow at Twenty-Nine, Unbowed at Eighty-Three",
     "deck": "Elizabeth Ann 'Betsey' (Coy) Ferrell lost both her pioneer father in boyhood and her Union soldier husband on the Mississippi, yet raised her children across fifty-four years of postwar Indiana life.",
     "dateline": "ALTO, Ind.",
@@ -11671,7 +11671,7 @@ export const FEATURED_ARTICLES: Record<string, Omit<PersonNytArticle, 'residence
       "Drawn north across the Ohio River after the New Purchase Treaty opened central Indiana, Thomas and Rosanna cleared virgin beech-and-maple woodland along Clifty Creek in Adams Township, Decatur County, Indiana. There they welcomed the younger half of their ten children — including daughter Elizabeth Ann 'Betsey' Coy in 1834 and future Union soldier George A. Coy in 1840 — before sixty-three-year-old Thomas B. Coy died on April 12, 1843, resting under a pioneer headstone in Adams Township."
     ],
     "pullQuote": {
-      "quote": "Born during the American Revolution (1780), enrolled in the Kentucky Militia in the War of 1812, and father of Civil War soldiers and a Vicksburg Gold-Star widow in Decatur County, Indiana.",
+      "quote": "Born during the American Revolution (1780), enrolled in the Kentucky Militia in the War of 1812, and father of Civil War soldiers and a Vicksburg widow in Decatur County, Indiana.",
       "attribution": "Kentucky War of 1812 Rolls, Madison Co. Marriage Bond (Dec. 1817) & FG #48330213"
     }
   },
@@ -11757,7 +11757,7 @@ export const FEATURED_ARTICLES: Record<string, Omit<PersonNytArticle, 'residence
     "dateline": "MUNCIE, Ind.",
     "paragraphs": [
       "Born on September 5, 1904, in Selma, Delaware County, Indiana, Dorothea Hope Leeper grew up steeped in stories that stretched back up the Ohio River to the steep coal-and-hardwood hills of Marion County, West Virginia, and the Shenandoah-to-Ohio farms of Greene County. Her father, Darius Jefferson 'Jeff' Leeper, had left the old 1795 Leeper homestead at Monongah as a young man to clear his own stake in eastern Indiana; her mother, Gertrude Rachel Shrack, belonged to an Ohio pioneer clan anchored around Mount Pleasant Church Cemetery.",
-      "When Dorothea married neighbor Paul Jones Holt in the early 1920s and named their firstborn daughter Gertrude Jane Holt on July 18, 1924, she quietly re-knotted an eighteenth-century family thread. Through her grandfather Lambert Myers Leeper and great-grandmother Eleanor 'Nelley' Miller, Dorothea descended from Fairmont Revolutionary soldier Peter Miller and his martyred father Captain Garrett Miller Sr. — the very same father-and-son Patriots from whom Paul Holt descended through Nelley’s older sister Margaret (Miller) Hartley of Masontown, alongside Dorothea’s own descent from famed frontier scout Captain Nathaniel Cochran.",
+      "When Dorothea married neighbor Paul Jones Holt in the early 1920s and named their firstborn daughter Gertrude Jane Holt on July 18, 1924, she quietly re-knotted an eighteenth-century family thread. Through her grandfather Lambert Myers Leeper and great-grandmother Eleanor 'Nelley' Miller, Dorothea descended from Fairmont Revolutionary soldier Peter Miller — the same soldier from whom Paul Holt descended through Nelley’s older sister Margaret (Miller) Hartley of Masontown, alongside Dorothea’s own descent from famed frontier scout Captain Nathaniel Cochran.",
       "Warm, industrious, and fiercely devoted to her six children across decades in Delaware County, Lafayette, and eventually Phoenix, Arizona, Dorothea kept sibling ties tightly woven from Indiana to the West Coast until her passing in Phoenix on March 24, 1980, at age seventy-five — returning home to the Wabash Valley to be laid to rest at Rest Haven Memorial Park in Lafayette."
     ],
     "pullQuote": {
@@ -11863,7 +11863,7 @@ export const FEATURED_ARTICLES: Record<string, Omit<PersonNytArticle, 'residence
     "paragraphs": [
       "Genealogy occasionally uncovers a symmetry that no novelist would dare invent. Born on October 3, 1788, as her parents Private Peter Miller and Mary Miller transitioned from post-Revolutionary Orange County, New York, toward the upper Monongahela Valley of western Virginia, Margaret Miller grew up on the fertile river bottomlands that later became the city of Fairmont — seven years older than her younger sister Eleanor 'Nelley' Miller, born July 16, 1795.",
       "Ten winters apart in Monongalia County, the two Miller sisters walked into marriages that pointed their descendants down separate valleys: on December 20, 1808, twenty-year-old Margaret married Squire Edward Hartley and moved twenty-five miles northeast in 1813 to pioneer Masontown in Preston County; on February 23, 1818, twenty-two-year-old Nelley married William Harrison Leeper and settled five miles upstream at Monongah in future Marion County. After the Civil War, Margaret’s grandson Captain Samuel Holt left Preston County for Liberty Township, Delaware County, Indiana — and a generation later, Nelley’s grandson Jeff Leeper left Marion County for the exact same Indiana township.",
-      "When Paul Jones Holt and Dorothea Hope Leeper exchanged vows in Delaware County in the early 1920s, the separated lines of Margaret (Miller) Hartley (who had died at Masontown on May 5, 1843) and Eleanor (Miller) Leeper (who had died at Monongah on April 2, 1834) snapped back together after 115 years — giving Gertrude Jane (Holt) Kimbrell Schwartz and all her Lafayette, Valparaiso, and Kansas City descendants a verified double descent from Revolutionary patriots Peter Miller and Captain Garrett Miller Sr."
+      "When Paul Jones Holt and Dorothea Hope Leeper exchanged vows in Delaware County in the early 1920s, the separated lines of Margaret (Miller) Hartley (who had died at Masontown on May 5, 1843) and Eleanor (Miller) Leeper (who had died at Monongah on April 2, 1834) snapped back together after 115 years — giving Gertrude Jane (Holt) Kimbrell Schwartz and all her Lafayette, Valparaiso, and Kansas City descendants a verified double descent from Revolutionary soldier Peter Miller"
     ],
     "pullQuote": {
       "quote": "Dec. 20, 1808 (Monongalia Co.): Margaret Miller to Edward Hartley · Feb. 23, 1818 (Monongalia Co.): Eleanor 'Nelley' Miller to William H. Leeper — two daughters of Rev. War veteran Peter Miller reunited in Selma, Indiana.",
@@ -12040,31 +12040,31 @@ export const FEATURED_ARTICLES: Record<string, Omit<PersonNytArticle, 'residence
   },
   "pvt-peter-miller": {
     "rubric": "Revolutionary War Roll of Honor · Woodbury, New Jersey & West Point to Fairmont · Generation 8",
-    "headline": "While His Father Perished in a British Prison, Teenage Peter Miller Built the Forts Above the Hudson",
+    "headline": "Teenage Peter Miller Fought at White Plains and Built the Forts Above the Hudson",
     "deck": "Veteran of Long Island, White Plains, and the West Point fortifications (Pension #SW7456), 5th-great-grandfather Private Peter Miller settled the river meadows of Fairmont and became a double ancestor of the Holt-Leeper family.",
     "dateline": "FAIRMONT, W.Va.",
     "paragraphs": [
-      "Born on May 15, 1759, in Woodbury, Gloucester County, New Jersey — and raised between colonial New Jersey and his father Captain Garrett Miller Sr.’s grist-and-sawmill settlement in Smith’s Clove, Orange County, New York — Peter Miller turned seventeen six weeks before the Declaration of Independence. Before the summer of 1776 was out, as he testified fifty-five years later in federal pension dossier #SW7456, young Peter shouldered a musket in the Patriot militia during the desperate New York campaign around Long Island and White Plains, and then swung pickaxes and timber beams raising the crucial Hudson Highlands river batteries at Fort Montgomery and West Point to block British warships from splitting the colonies in two.",
-      "Autumn 1777 brought searing personal sacrifice: on October 6, 1777 — the exact day Sir Henry Clinton’s redcoats stormed Fort Montgomery in the Hudson Highlands — Peter’s forty-eight-year-old father Captain Garrett Miller Sr. died of smallpox inside a pestilential British military prison in Brooklyn. Surviving the war and marrying Goshen, Orange County native Mary Miller (born December 20, 1762), Peter looked southwestward after independence toward the broad, navigable forks of the Monongahela River.",
-      "Acquiring rich riverfront acreage encompassing portions of what grew into the city of Fairmont in Monongalia (now Marion) County, West Virginia, Peter and Mary Miller became double ancestors of every child of Paul Jones Holt and Dorothea Hope Leeper: their older daughter Margaret Miller (born 1788) married Masontown founder Squire Edward Hartley to launch the Holt line, while their younger daughter Eleanor 'Nelley' Miller (born 1795) married Monongah’s William Harrison Leeper! Awarded a $40 annual federal Revolutionary pension in March 1831 at age seventy-one, the old Hudson Highlands soldier died at Fairmont on April 20, 1838, and rests in Fairmont’s Woodlawn Cemetery."
+      "Born on May 15, 1759, in Woodbury, Gloucester County, New Jersey — and raised between New Jersey and Orange County, New York — Peter Miller turned seventeen six weeks before the Declaration of Independence. Before the summer of 1776 was out, as he testified fifty-five years later in federal pension dossier #SW7456, young Peter shouldered a musket in the Patriot militia during the desperate New York campaign around Long Island and White Plains, and then swung pickaxes and timber beams raising the crucial Hudson Highlands river batteries at Fort Montgomery and West Point to block British warships from splitting the colonies in two.",
+      "The tree shows him as a son of Captain Garrett Miller of Smith’s Clove, who died of smallpox in a British prison in New York on October 6, 1777. That is not proven: another family study names Henry Miller and Margaret Hempen as his parents. Surviving the war and marrying Goshen, Orange County native Mary Miller (born December 20, 1762), Peter looked southwestward after independence toward the broad, navigable forks of the Monongahela River.",
+      "Acquiring rich riverfront acreage encompassing portions of what grew into the city of Fairmont in Monongalia (now Marion) County, West Virginia, Peter and Mary Miller became double ancestors of every child of Paul Jones Holt and Dorothea Hope Leeper: their older daughter Margaret Miller (born 1788) married Masontown founder Squire Edward Hartley to launch the Holt line, while their younger daughter Eleanor 'Nelley' Miller (born 1795) married Monongah’s William Harrison Leeper! Awarded a $40 annual federal Revolutionary pension in March 1833 at age seventy-three, the old Hudson Highlands soldier died at Fairmont on April 20, 1838, and rests in Fairmont’s Woodlawn Cemetery."
     ],
     "pullQuote": {
-      "quote": "Born May 15, 1759 in Woodbury, N.J.; served at Long Island, White Plains, Fort Montgomery & West Point; awarded Revolutionary War Pension #SW7456 in Monongalia County, Virginia, 1831.",
+      "quote": "Born May 15, 1759 in Woodbury, N.J.; served at Long Island, White Plains, Fort Montgomery & West Point; awarded Revolutionary War Pension #SW7456 in Monongalia County, Virginia, 1833.",
       "attribution": "U.S. National Archives Pension File #SW7456 & Woodlawn Cemetery, Fairmont (FG #43348252)"
     }
   },
   "capt-garrett-miller": {
-    "rubric": "Martyrs of the Revolution · Somerset County, N.J. & Smith’s Clove, N.Y. to Brooklyn Prison · Generation 9",
+    "rubric": "Died a Prisoner · Somerset County, N.J. & Smith’s Clove, N.Y. to the Provost Prison · Generation 9",
     "headline": "Baptized on the Raritan, Captured Defending the Hudson, Martyr of a British Prison in October 1777",
-    "deck": "Christened at Raritan First Reformed Church in 1729 within miles of the paternal Teeple homesteads, 6th-great-grandfather Captain Garrett Miller Sr. gave his life in British captivity in Brooklyn.",
+    "deck": "Christened at Raritan First Reformed Church in 1729 within miles of the paternal Teeple homesteads, 6th-great-grandfather Captain Garrett Miller Sr. died in British captivity in New York.",
     "dateline": "SMITH’S CLOVE, N.Y.",
     "paragraphs": [
       "Open Volume 2, page 212 of the Somerset County Historical Quarterly to the colonial Dutch baptismal register of Raritan First Reformed Church for May 25, 1729, and an uncanny geographic echo jumps off the page: 'Willem Miller and Margaritha Strassweg' presenting their infant son Garrett (Gerrit) Miller for baptism in the very same Raritan and Basking Ridge valley of Somerset County, New Jersey, where the paternal-side Palatine immigrant Johann Georg Dippel (Teeple) and Edward Montanye were raising their own children just down the road! Growing to manhood in Somerset County and marrying his first wife Patience around 1754, Garrett Miller moved north into the dramatic mountain pass of Smith’s Clove (Blooming Grove and Woodbury) in Orange County, New York, where he built thriving mills and cleared upland farms along the Ramapo-Hudson corridor.",
-      "When war erupted with Great Britain in 1775, Smith’s Clove became one of General George Washington’s most vital strategic arteries — the sheltered mountain road linking New Jersey to West Point and Newburgh behind the wall of the Hudson Highlands. Despite being forty-seven years old with a large family and mills to run, Garrett Miller accepted a Captain’s commission in the Orange County Patriot Militia, while his teenage sons Garrett Jr. and seventeen-year-old Peter Miller marched beside him.",
-      "Captured by British forces during the fierce New York–Highlands operations of 1776–77, Captain Garrett Miller Sr. was hauled downriver into British-occupied New York and locked inside the overcrowded military prison pens of Brooklyn — where Crown authorities denied rebel militia officers conventional parole and typhus, starvation, and smallpox killed more than eleven thousand American captives, nearly double the number killed on every Revolutionary battlefield combined. On October 6, 1777, Captain Garrett Miller Sr. succumbed to smallpox in captivity in Brooklyn at age forty-eight, sealing the family’s independence with his life."
+      "When war erupted with Great Britain in 1775, Smith’s Clove became one of General George Washington’s most vital strategic arteries — the sheltered mountain road linking New Jersey to West Point and Newburgh behind the wall of the Hudson Highlands. Despite being forty-seven years old with a large family and mills to run, Garrett Miller accepted a Captain’s commission in the Orange County Patriot Militia, and his son Garrett Jr. is said to have served too.",
+      "Captured by British forces during the fierce New York–Highlands operations of 1776–77, Captain Garrett Miller Sr. was hauled downriver into British-occupied New York and locked inside the Provost, the British military prison in Manhattan — where Crown authorities denied rebel militia officers conventional parole and typhus, starvation, and smallpox killed more than eleven thousand American captives, nearly double the number killed on every Revolutionary battlefield combined. On October 6, 1777, Captain Garrett Miller Sr. died there of smallpox at age forty-eight."
     ],
     "pullQuote": {
-      "quote": "Baptized May 25, 1729 at Raritan First Reformed Church, Somerset County, N.J. · Captain, Orange County Patriot Militia · Died Oct. 6, 1777 of smallpox as a British prisoner of war in Brooklyn, New York.",
+      "quote": "Baptized May 25, 1729 at Raritan First Reformed Church, Somerset County, N.J. · Captain, Orange County Patriot Militia · Died Oct. 6, 1777 of smallpox as a British prisoner of war in New York.",
       "attribution": "Raritan Dutch Reformed Register & Revolutionary War POW Roll of Honor (FG #61142480)"
     }
   },
@@ -12149,18 +12149,18 @@ export const FEATURED_ARTICLES: Record<string, Omit<PersonNytArticle, 'residence
     }
   },
   "joshua-totman": {
-    "rubric": "Revolutionary War Roll of Honor · Plymouth Harbor to Colrain, Mass. · Generation 9",
-    "headline": "A Mayflower Father and Son Under Arms: Sergeant Joshua Totman of the 2nd Massachusetts Continentals",
-    "deck": "Descendant of Mayflower passengers Thomas Rogers and Stephen & Constance Hopkins, Sergeant Joshua Totman marched in Col. John Bailey’s Continental regiment while his nineteen-year-old son Stoddard served beside him.",
+    "rubric": "Plymouth to Colrain, Mass. · Generation 9",
+    "headline": "Joshua Totman Marched With His Son in April 1775, Then Left the Coast for Colrain",
+    "deck": "The rolls put a Joshua Totman and a Stoddard Totman in the same Plympton company when the war began.",
     "dateline": "PLYMOUTH & COLRAIN, Mass.",
     "paragraphs": [
-      "Born in Plymouth, Massachusetts, in October 1737 to Samuel Totman and Experience Rogers — fourth in descent from Mayflower Compact signers Thomas Rogers and Stephen Hopkins — Joshua Totman grew up within sight of Plymouth Rock, marrying Elizabeth Ward there on January 22, 1756, nine months before welcoming eldest son Stoddard Totman.",
-      "When the Revolution broke over Massachusetts Bay, both father and son took up arms. While nineteen-year-old Private Stoddard Totman served five wartime turns in Plymouth coastal and Rhode Island campaigns (NARA Pension S.31433), thirty-nine-year-old Joshua Totman enlisted in January 1777 as a Sergeant in Captain Seth Drew’s Plymouth company of Colonel John Bailey’s 2nd Massachusetts Continental Regiment — part of the Continental line brigade that confronted Burgoyne’s 1777 invasion from Canada and endured the winter war.",
-      "Following independence, Sergeant Joshua and Elizabeth Totman joined their children in leaving sandy coastal Plymouth for the high, clear-water hill farms of Colrain in northwestern Massachusetts, where granddaughter Eliza Totman married Deacon John Call’s son Joel Call on New Year’s Eve 1807. Joshua Totman died in Colrain on October 25, 1808, at age seventy-one, six months after fellow Patriot grandfather Deacon John Call passed away in the very same hill town."
+      "Joshua Totman was born in Plymouth, Massachusetts, in October 1737 to Samuel Totman and Experience Rogers. He married Elizabeth Ward there on January 22, 1756. Their eldest son, Stoddard, was born that October.",
+      "In April 1775 Captain Nathaniel Shaw’s Plympton company marched to Marshfield, and the state’s printed rolls list both a Joshua and a Stoddard Totman in it. They are probably this father and son. An earlier version of this page also made him a sergeant in Colonel John Bailey’s Continental regiment. That sergeant was 23 years old in 1777, when this Joshua was about 40, so he was someone else.",
+      "After the war Joshua and Elizabeth left the coast for the hill farms of Colrain, where their granddaughter Eliza Totman married Joel Call on New Year’s Eve 1807. Joshua died in Colrain on October 25, 1808, at seventy-one."
     ],
     "pullQuote": {
-      "quote": "Joshua Totman of Plymouth: Sergeant, Capt. Seth Drew’s Company, Col. John Bailey’s (2nd Massachusetts) Continental Regiment, enlisted January 1777; died at Colrain, Oct. 25, 1808.",
-      "attribution": "Massachusetts Soldiers & Sailors of the Revolutionary War & GSMD Mayflower Families Vol. 19"
+      "quote": "Joshua Totman, Plympton: Capt. Nathaniel Shaw’s company, which marched to Marshfield, April 1775.",
+      "attribution": "Massachusetts Soldiers and Sailors of the Revolutionary War, vol. 15 (summary of the entry)"
     }
   },
   "john-nicholas-dockstader": {
@@ -12174,7 +12174,7 @@ export const FEATURED_ARTICLES: Record<string, Omit<PersonNytArticle, 'residence
       "Surviving eight years of scorched-earth border warfare with wife Catharina Van der Werken, Private John Nicholas Dockstader kept his branch anchored on the American bank of the Mohawk around German Flatts and Oppenheim — the resilient Palatine root from which Heinrich Doxtader (born 1786) and Salisbury matriarch Sarah (Dockstader) Bliss carried three Union Civil War brothers and the future Hicks line forward."
     ],
     "pullQuote": {
-      "quote": "Private, 2nd Regiment (Col. Jacob Klock’s) Tryon County Patriot Militia — holding the Mohawk Valley while Loyalist cousins Capt. John Dockstader and 2nd Lt. Frederick Dockstader (KIA 1781) rode with British Butler’s Rangers.",
+      "quote": "Private, 2nd Regiment (Col. Jacob Klock’s) Tryon County Patriot Militia — holding the Mohawk Valley while Loyalist cousins Capt. John Dockstader and Lt. Frederick Dockstader (d. Oct. 1781) rode with British Butler’s Rangers.",
       "attribution": "New York in the Revolution as Colony and State & Doris Dockstader Rooney, The Dockstader Family (1983)"
     }
   },

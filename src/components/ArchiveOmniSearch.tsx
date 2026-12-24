@@ -958,7 +958,7 @@ export function ArchiveOmniSearchModal({
             autoFocus
             value={query}
             onChange={(e) => onChangeQuery(e.target.value)}
-            placeholder="Search people, places (Cavan, Salisbury, Boonville, San Diego) & documents…"
+            placeholder="Search people, places (Cavan, Salisbury, Boonville) & documents…"
             aria-label="Search people, places, and documents"
           />
           {query && (

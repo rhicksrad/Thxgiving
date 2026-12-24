@@ -814,73 +814,19 @@ export function HorizontalEventTimeline({
                   II. How, When &amp; Why Our Families Participated
                 </div>
 
-                {activeEvent.showRevWarAllegianceBreakdown && (
-                  <div className="utv-civil-allegiance-box" style={{ marginTop: 8, marginBottom: 16 }}>
-                    <div className="utv-civil-allegiance-head">
-                      <span className="utv-union-badge" style={{ background: '#8F3124' }}>
-                        ★ DIRECT GRANDFATHERS: 22 PATRIOTS · 0 LOYALISTS | BROTHERS, IN-LAWS &amp; COUSINS: 44 PATRIOTS vs. 10 BRITISH LOYALISTS
-                      </span>
-                    </div>
-                    <p className="utv-civil-allegiance-lead">
-                      <strong>Revolutionary War Side Breakdown Across Every Branch (1775–1783):</strong> Along the direct bloodline, <strong>all 22 direct grandfathers who took a side in America (19 uniformed Continental/Militia soldiers + 3 Association/Oath/Supply Patriots)</strong> stood for American independence with <strong>0 Loyalist direct grandfathers</strong>. Unlike the Civil War’s 54–0 Union sweep, however, auditing <strong>brothers, brothers-in-law, uncles, and 1st cousins</strong> uncovers <strong>44 Patriot kin</strong> (including NYC British POW martyr Sgt. Daniel Blodgett III and frontier martyr Thomas Hughes Sr.) alongside <strong>10 verified British Crown Loyalists ("Tories")</strong> across three colonial New Jersey, Hudson Highlands, and Mohawk Valley families:
-                    </p>
-                    <div className="utv-civil-state-grid">
-                      <div className="utv-civil-state-item">
-                        <strong>Hicks side · New England MA, RI, CT &amp; NH (9 Direct Patriots · 0 Loyalists)</strong>
-                        <span>Lexington Alarm Drummer Abial Dunham Sr., Continental Pvt. Levi Bliss (R.I.), Capt. Najah Bennett (4th Conn.), father-and-son Sgt. Joshua Totman (2nd Mass. Continentals) &amp; Pvt. Stoddard Totman, father-and-son Cpl. Nehemiah Bosworth Jr. &amp; teenage Pvt. John Bosworth, Pvt./Deacon John Call Sr. (Colrain), and Capt. John Blodgett (Stafford) — plus 25+ Patriot brothers &amp; cousins led by British NYC POW martyr Sgt. Daniel Blodgett III (d. Nov. 12, 1776), Lexington Minuteman Capt. Samuel Bliss, and 2nd Conn. Continental Lt. Matthew Buell.</span>
-                      </div>
-                      <div className="utv-civil-state-item">
-                        <strong>Hicks side · NJ &amp; Mohawk Palatines (3 Direct Patriots vs. 9 Loyalist Brothers &amp; Cousins!)</strong>
-                        <span>Direct Patriots Pvt. George Teeple &amp; Pvt. Edward Montanye (1st Bn. Somerset N.J. Militia) and Pvt. John Nicholas Dockstader (2nd Tryon N.Y. Militia) — <strong>vs. 9 Loyalist kin:</strong> Sgt./Capt. Peter Teeple (King’s American Dragoons after Patriot cavalry seized his Pluckemin horse → Ontario UEL!), Cpl. Luke Teeple &amp; Pvt. William Teeple (3rd Bn. N.J. Volunteers / Skinner’s Greens at Ninety Six, S.C.), Casselman brothers Warner, William &amp; Suffrenus (Sir John Johnson’s King’s Royal Regt. of N.Y. → Ontario), and cousins Capt. John, 2nd Lt. Frederick (KIA 1781 at Otsego Lake), &amp; Sgt. John Dockstader (Butler’s Rangers / KRRNY).</span>
-                      </div>
-                      <div className="utv-civil-state-item">
-                        <strong>Kimbrell &amp; Holt side · NY, NJ, MD &amp; Virginia (10 Direct Patriots vs. 1 Loyalist Son-in-Law!)</strong>
-                        <span>British Brooklyn POW martyr Capt. Garrett Miller Sr. (d. Oct. 6, 1777) &amp; son Pvt. Peter Miller (West Point), 5-year Detroit/Quebec POW survivor Capt. Nathaniel Cochran, Pvt. Abraham Rundle Jr. (N.Y.), pensioner Pvt. Thomas McGee Sr. (N.J.), Pvt. William David Coy (Md.), Pvt. John Adam Stutler Jr. (Va., alongside famed scouts Jesse &amp; Capt. Elias/Ellis Hughes), plus Goshen signer Jasper Writer, Md. Oath signer Stephen Lanham Sr. &amp; Va. supplier Matthias Pitzer — while Capt. Garrett Miller’s own son-in-law <strong>Philip Roblin UEL</strong> joined the British Barrack Master’s Dept. in NYC, causing NY to confiscate his wife Elizabeth Miller’s inherited share of the family mills!</span>
-                      </div>
-                      <div className="utv-civil-state-item">
-                        <strong>3 Quaker Pacifist Branches &amp; 0 German "Hessian" Mercenaries</strong>
-                        <span>Quaker ancestors Ratcliff (N.C.), Paxson (Pa./Va.) &amp; Hartley refused arms for both King and Congress under the Quaker Peace Testimony. In Europe, Gerding/Biesemeier/Schroer lived in Lippe-Detmold &amp; Prussian Westphalia — neither rented Hessian troops to Britain (Prussia’s Frederick the Great actively blocked Hessian marches!).</span>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {activeEvent.showCivilWarUnionBreakdown && (
-                  <div className="utv-civil-allegiance-box" style={{ marginTop: 8, marginBottom: 16 }}>
-                    <div className="utv-civil-allegiance-head">
-                      <span className="utv-union-badge">
-                        ★ 100% UNION (UNITED STATES) · 47 UNIFORMED UNION KIN (+1 DRAFT &amp; +7 2ND COUSINS) · 0 CONFEDERATE
-                      </span>
-                    </div>
-                    <p className="utv-civil-allegiance-lead">
-                      <strong>Direct ancestors, brothers, uncles &amp; first cousins found so far:</strong> The tree counts <strong>47 uniformed Union soldiers &amp; sailors</strong> (plus <strong>1 July 1863 Union Draft registrant</strong> and <strong>7 verified 2nd-cousin Union soldiers</strong> = <strong>54 uniformed Union men</strong>) and has found <strong>no Confederates</strong>. A few of these men, John B. Kimbrell among them, still need a record tying the soldier to the family—even across bitterly divided slaveholding Border States (<strong>Kentucky</strong>, <strong>breakaway Western Virginia</strong>, and <strong>Missouri</strong>):
-                    </p>
-                    <div className="utv-civil-state-grid">
-                      <div className="utv-civil-state-item">
-                        <strong>Hicks side · NY, MI, OH &amp; W.Va. (15 Uniformed + 1 Draft · 0 CSA)</strong>
-                        <span>Pvt. James B. Hicks (16th N.Y. Heavy Art.), brother Robert Hicks Sr. (July 1863 N.Y. Draft), Lt. Samuel L. Bliss (N.Y. Militia), Seaman Jesse M. Buell (U.S. Navy), Sarah Dockstader Bliss’s 3 brothers—Pvt. Daniel Doxtader (36th Ind., d. Nashville 1862), Pvt. Philander Doxtader (115th N.Y., arm lost Deep Bottom) &amp; Shiloh survivor Sgt. Albert Doxtader (36th Ind.)—plus Pvt. Dexter E. Buell (14th N.Y. Heavy Art.), Maj. M. D. L. Buell (144th Ohio), 1st Lt. Homer D. Call (76th N.Y. POW), and Henry Call’s 6 Purinton 1st cousins (led by 1st Lt. Alfred B. Purinton, 4th Mich. Cav. at Jefferson Davis’s capture, Pvt. Joel Purinton [61st N.Y., d. 1864], and Pvts. Thomas &amp; Oscar Purinton in the 6th W.Va. Inf.).</span>
-                      </div>
-                      <div className="utv-civil-state-item">
-                        <strong>Kimbrell &amp; Holt side · IN, OH, KY &amp; W.Va. (27 Uniformed Union · 0 CSA)</strong>
-                        <span>Direct ancestors Pvt. Adam Ferrell (34th Ind., d. Vicksburg 1863), Pvt. John A. Pittser (60th Ohio), Pvt. John B. Kimbrell (14th Ky. Cav.) &amp; Capt. Samuel Holt (6th &amp; 17th W.Va. Inf.), plus 23 brothers &amp; 1st cousins: brother Cpl. David B. Kimbrell (8th Ky. Inf., Lookout Mountain), uncle Cpl. Edom Ratcliff III (101st Ind.), Gold-Star kin Pvt. George A. Coy (123rd Ind., d. 1864), Pvt. John Coy (Ind. Inf.), Andersonville martyr Pvt. Joseph N. Stutler (W.Va., d. 1864) &amp; Pvt. William H. Cochran (4th W.Va. Cav., d. 1865), alongside 17 more Pitzer, Shrack, Stutler, Upton, McGee, Gandy, Howard, Hartley, Orr &amp; Cochran Union soldiers.</span>
-                      </div>
-                      <div className="utv-civil-state-item">
-                        <strong>Gerding side · MO &amp; IA (5 Uniformed Union · 0 CSA / 0 MSG)</strong>
-                        <span>Pvt. Christian Heinrich Gerding (Co. I, 54th Enrolled Mo. Militia), Cpl. Conrad Biesemeier (Co. D, 5th Iowa Cav.), Gold-Star brother Pvt. Friedrich Christian Biesemeier (Co. D, 5th Iowa Cav., mortally wounded Pulaski, d. Jan. 14, 1865), Gerding son-in-law Cpl. August Phillip Altheide (Co. D, 4th Mo. Cav., Pea Ridge), and Schroer brother-in-law Pvt. Herman Rudolph Lefholz (Co. K, 49th Mo. Inf., Spanish Fort).</span>
-                      </div>
-                      <div className="utv-civil-state-item">
-                        <strong>Woody side · Western Missouri (0 Civil War Combatants)</strong>
-                        <span>Tiedt ancestors immigrated from Germany post-war; pre-1900 offline vital-record brick walls behind Merle/Mickey Woody &amp; Adria Harris link to 0 Union or Confederate soldiers, with military service beginning in WWII (Ronald H. Woody, U.S. Army 1945–47).</span>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
                 {activeEvent.familyHowAndWhy.map((para, idx) => (
                   <p key={idx} className="htl-modal-p">
                     {para}
                   </p>
                 ))}
+
+                {activeEvent.warId && (
+                  <p className="htl-modal-p">
+                    <a href={`#/tree?tab=wars&war=${activeEvent.warId}`} onClick={() => setActiveEventId(null)}>
+                      See everyone who was in it
+                    </a>
+                  </p>
+                )}
 
                 {activeEvent.primaryQuote && (
                   <blockquote className="htl-modal-quote">
