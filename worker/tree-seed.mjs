@@ -8,7 +8,8 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { extname, join } from 'node:path'
 
 const [before, after, out] = process.argv.slice(2)
-const git = (...a) => execFileSync('git', a, { maxBuffer: 1 << 30 })
+const root = join(import.meta.dirname, '..') // git reads the paths below from where it runs
+const git = (...a) => execFileSync('git', a, { cwd: root, maxBuffer: 1 << 30 })
 mkdirSync(out, { recursive: true })
 
 /** The end of the string literal that starts at text[i]. */
