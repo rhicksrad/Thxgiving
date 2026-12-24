@@ -46,6 +46,10 @@ export interface BandOfBrothersMember {
   personId?: string
   /** Closest linked relative in PEOPLE_MAP (for collateral brothers/cousins without their own tree node) */
   anchorPersonId: string
+  /** Optional custom portrait / ship / document thumbnail & linked archival vault docId */
+  customThumbUrl?: string
+  primaryDocId?: string
+  secondaryDocId?: string
   distinctions?: HonorDistinction[]
   distinctionBadge?: string
   evidenceGrade: 'Established' | 'Provisional'
@@ -1921,28 +1925,31 @@ export const MILITARY_CONFLICT_ERAS: MilitaryConflictEra[] = [
     allegianceHeadline: '12 Verified WWII Servicemen (4 Direct Grandfathers/Great-Grandfathers + 8 Brothers, In-Laws & 1st Cousins · 1 Gold-Star MIA Lost at Sea)',
     summaryParagraphs: [
       'World War II mobilized every single modern branch of the Hicks and Gerding families simultaneously: Grandpa Leslie M. "Les" Kimbrell shipped across the Pacific with the U.S. Army to Occupied Japan, Missouri grandfathers Seaman Leroy George Gerding (U.S. Navy) and Ronald Harold "Woody" Woody (U.S. Army) wore uniform, and Grandpa Dr. Charles Robert Hicks engineered statistical quality control for the top-secret Mark 53 VT radio-proximity naval anti-aircraft fuze at Eastman Kodak’s Naval Ordnance Division.',
-      'Our Band-of-Brothers audit also recovered one of the most moving chapters in family history: on October 17, 1945, Grandpa Les Kimbrell’s eighteen-year-old younger brother — U.S. Naval Reserve Fireman Second Class Leland Max Kimbrell of Lafayette — was lost at sea in the Pacific Ocean, where his name is carved into the Courts of the Missing at Honolulu’s Punchbowl Memorial and the Tippecanoe County War Memorial in downtown Lafayette.',
+      'Our Band-of-Brothers audit also solved an 81-year family mystery behind "lost at sea": original U.S. Navy muster rolls reveal that Grandpa Les Kimbrell’s eighteen-year-old younger brother — Fireman 2nd Class (Basic Engineering) Leland Max Kimbrell, USNR (#293-95-51) — served aboard the Pearl Harbor & Guadalcanal veteran four-stacker U.S.S. Zane (AG-109) and drowned/went missing overboard on October 17, 1945 at Lat. 10° 32′ N, Long. 145° 14′ E (175 nautical miles south-southeast of Guam) four days out of Leyte on the ship’s final voyage home via Eniwetok, Pearl Harbor, and San Diego.',
     ],
     members: [
       {
         id: 'bob-wwii-leland-max-kimbrell-gold-star',
         conflictId: 'wwii-1941',
-        name: 'Fireman 2nd Class Leland Max Kimbrell, USNR',
-        rank: 'Fireman Second Class (Service No. 02939551)',
-        years: '1927 – Oct. 17, 1945 (Lost at Sea, Age 18)',
+        name: 'Fireman 2nd Class (BE) Leland Max Kimbrell, USNR',
+        rank: 'Fireman Second Class · Basic Engineering (Service No. 293-95-51)',
+        years: 'Feb. 1927 – Oct. 17, 1945 (Lost Aboard U.S.S. Zane at 10° 32′ N, 145° 14′ E · Age 18)',
         serviceBranchOrState: 'United States Naval Reserve · Lafayette, Tippecanoe Co., Indiana',
-        unit: 'U.S. Navy Pacific Fleet · Inscribed on Courts of the Missing, Honolulu Memorial (Punchbowl) & Tippecanoe County War Memorial',
+        unit: 'U.S.S. Zane (AG-109, ex-DD-337 / DMS-14) · Honolulu Memorial Court 3 & Tippecanoe County War Memorial',
         allegiance: 'american',
         allegianceLabel: 'United States Navy (WWII)',
         kinshipKind: 'brother-uncle',
         kinshipLabel: 'WWII Gold-Star Great-Uncle (18-Year-Old Younger Brother of Grandpa Leslie M. "Les" Kimbrell · Son of Mart & Florence Kimbrell)',
         quadrant: 'hicks-maternal',
         anchorPersonId: 'les-kimbrell',
+        customThumbUrl: './docs/tree/uss-zane-dd337-navy-photo.jpg',
+        primaryDocId: 'doc-nara-uss-zane-leland-kimbrell-1945',
+        secondaryDocId: 'doc-photo-uss-zane-ag109',
         distinctions: ['gold-star'],
-        distinctionBadge: '★ GOLD STAR · LOST AT SEA IN PACIFIC OCT. 17, 1945',
+        distinctionBadge: '★ GOLD STAR · U.S.S. ZANE (AG-109) · OCT. 17, 1945',
         evidenceGrade: 'Established',
-        story: 'Born in 1927 in Montgomery County, Indiana as third son of Mart Howard Kimbrell and Florence Marie Pittser and raised in Lafayette beside eldest brother Les Kimbrell. Enlisting in the United States Naval Reserve as a teenager out of Tippecanoe County (Service No. 02939551), eighteen-year-old Fireman Second Class Leland Max Kimbrell was lost at sea in the Pacific Ocean on October 17, 1945 during hazardous postwar naval operations; his unrecovered body is permanently honored by the American Battle Monuments Commission on the Courts of the Missing at the National Memorial Cemetery of the Pacific (Honolulu) and on the Tippecanoe County War Memorial on the courthouse square in Lafayette.',
-        primarySource: 'American Battle Monuments Commission (ABMC) Honolulu Memorial Courts of the Missing Roll & Defense POW/MIA Accounting Agency (DPAA) WWII Unaccounted-For Roster (F2c Leland Max Kimbrell, USNR, #02939551, Oct. 17, 1945); Tippecanoe County War Memorial.',
+        story: 'Born Feb. 20/21, 1927 near Wingate, Montgomery Co., Indiana ("Maxie," age 3 on the 1930 Lafayette census) and raised in Lafayette. Enlisting at age 17 through Navy Recruiting Station Indianapolis, he reported to Naval Training Center Great Lakes on Jan. 26, 1945 as an Apprentice Seaman (V-6), completed Basic Engineering school as Fireman 2nd Class — F2c(BE) — by March 31, 1945, shipped west through Shoemaker, Calif. (June 24 – July 13, 1945), and reported aboard the veteran flush-deck four-stack destroyer/target-towing auxiliary U.S.S. Zane (AG-109) in the Philippines on Aug. 17, 1945 via ComServDiv 101. On Oct. 13, 1945, USS Zane departed San Pedro Bay, Leyte, beginning her final homeward voyage across the Pacific. Four days out — on Oct. 17, 1945, in deep Philippine Sea waters 175 nautical miles south-southeast of Guam — 18-year-old Leland drowned / was lost at sea (the sole U.S. Navy fatality at sea that day). Commanding Officer Lt. L. C. McFarland’s Oct. 30, 1945 Report of Changes (filed as USS Zane sailed from Pearl Harbor for San Diego, Calif.) records verbatim: "DEATH | 10/17 | Missing at sea this date. Lat. 10° 32\' N, Long. 145° 14\' E. En route Eniwetok from Leyte." Inscribed on Court 3 of the Courts of the Missing at Honolulu’s Punchbowl Memorial and the Tippecanoe County War Memorial.',
+        primarySource: 'NARA RG 24 WWII U.S. Navy Muster Rolls: U.S.S. Zane (AG-109) Report of Changes (30 Oct. 1945, Page 4, Line 1; 1 Sept. 1945 & 1 Oct. 1945 Rolls), NTC Great Lakes (26 Jan. 1945) & Shoemaker, Calif. (June–July 1945); Lafayette Journal & Courier Index ("Drowned at sea - 17 Oct 1945"); ABMC Honolulu Memorial (Court 3).',
       },
       {
         id: 'bob-wwii-les-kimbrell',

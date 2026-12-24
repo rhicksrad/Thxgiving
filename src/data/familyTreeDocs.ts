@@ -950,6 +950,36 @@ const RAW_DOCS: ArchivalDoc[] = [
     relatedPersonIds: ['les-kimbrell', 'leroy-gerding', 'charles-hicks'],
   },
   {
+    id: 'doc-nara-uss-zane-leland-kimbrell-1945',
+    title: 'U.S.S. Zane (AG-109) Report of Changes (Oct. 30, 1945) — Loss at Sea of F2c(BE) Leland Max Kimbrell, USNR',
+    year: 'Oct. 17 / Oct. 30, 1945 · Western Pacific (10° 32′ N, 145° 14′ E)',
+    era: 'modern',
+    mediaKind: 'scan',
+    repository: 'National Archives (NARA RG 24, WWII U.S. Navy Muster Rolls, 1938–1949 · Form NavPers 605-B, Page 4)',
+    citation: 'U.S.S. Zane (AG-109) Report of Changes, 30 Oct. 1945 (sailing Pearl Harbor to San Diego), Line 1, signed Lt. L. C. McFarland, USNR, Commanding',
+    imageUrl: './docs/tree/nara-uss-zane-1945-leland-kimbrell-loss.jpg',
+    summary:
+      'Original U.S. Navy Report of Changes filed aboard U.S.S. Zane (AG-109) recording the October 17, 1945 loss at sea of eighteen-year-old Fireman 2nd Class (Basic Engineering) Leland Max Kimbrell, USNR (#293-95-51) — younger brother of Leslie M. "Les" Kimbrell and son of Mart and Florence Kimbrell of Lafayette.',
+    abstractNotes:
+      'Line 1 verbatim: "KIMBRELL, Leland Max | 293-95-51 | F2c(BE) | USNR | DEATH | 10/17 | Missing at sea this date. Lat. 10° 32\' N, Long. 145° 14\' E. En route Eniwetok from Leyte." Signed by Lt. Lee Charles McFarland, USNR, Commanding, as USS Zane sailed from Pearl Harbor toward San Diego, California.',
+    relatedPersonIds: ['les-kimbrell', 'mart-kimbrell', 'florence-pittser'],
+  },
+  {
+    id: 'doc-photo-uss-zane-ag109',
+    title: 'U.S.S. Zane (DD-337 / DMS-14 / AG-109) — WWII Ship of F2c(BE) Leland Max Kimbrell, USNR',
+    year: '1921–1945 · U.S. Navy Pacific Fleet',
+    era: 'modern',
+    mediaKind: 'scan',
+    repository: 'U.S. Naval History and Heritage Command / Wikimedia Commons (Official U.S. Navy Aerial Photograph)',
+    citation: 'Clemson-class flush-deck destroyer / auxiliary USS Zane (DD-337 / DMS-14 / AG-109)',
+    imageUrl: './docs/tree/uss-zane-dd337-navy-photo.jpg',
+    summary:
+      'Official U.S. Navy aerial photograph of the veteran four-stacker USS Zane — Pearl Harbor attack survivor, Guadalcanal & Guam minesweeper, and target-towing auxiliary (AG-109) aboard which 18-year-old F2c(BE) Leland Max Kimbrell reported on Aug. 17, 1945 and was lost overboard/drowned on Oct. 17, 1945 four days out of Leyte bound for Eniwetok.',
+    abstractNotes:
+      'Built at Mare Island, California and longtime prewar San Diego Destroyer Squadron ship; departed San Pedro Bay, Leyte on Oct. 13, 1945 on her final homeward voyage via Eniwetok, Pearl Harbor, and San Diego before decommissioning Dec. 14, 1945.',
+    relatedPersonIds: ['les-kimbrell', 'mart-kimbrell', 'florence-pittser'],
+  },
+  {
     id: 'doc-korea-war-plate',
     title: 'The Korean War & Early Cold War Mobilization (1950–1953)',
     year: '1950–1953 · Korea & GI Bill Campus',

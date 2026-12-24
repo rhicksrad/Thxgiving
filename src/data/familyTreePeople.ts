@@ -1722,6 +1722,8 @@ export const PEOPLE: PersonNode[] = [
     "bio": priv(1582),
     "docIds": [
       "doc-real-portrait-les-kimbrell-1945-jefferson",
+      "doc-nara-uss-zane-leland-kimbrell-1945",
+      "doc-photo-uss-zane-ag109",
       "doc-real-nautilus-1940-holt-kimbrell-spread",
       "doc-real-nautilus-1945-les-kimbrell-spread",
       "doc-real-portrait-les-kimbrell-1940-jefferson",
@@ -2340,6 +2342,8 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "Dec. 18, 1920 Fountain Co., Ind. Marriage License & Parental Consent; 1910–1940 Montgomery & Tippecanoe Co., Ind. Federal Censuses; Waynetown Masonic Cemetery Monument (FG #176132024).",
     "bio": "Son of Mr. and Mrs. Grant Kimbrell of near Wingate; farmed near Wingate and Darlington in Montgomery County, Indiana, and married Florence Marie Pittser on Dec. 18, 1920 at the Pittser home near Hillsboro. Father of Leslie M., William Grant, Leland Max, Phyllis Marie (Mansfield), and Cleone Rose (Gruber).",
     "docIds": [
+      "doc-nara-uss-zane-leland-kimbrell-1945",
+      "doc-photo-uss-zane-ag109",
       "doc-fountain-1920-kimbrell",
       "doc-photo-montgomery-in",
       "doc-photo-fountain-in",
@@ -2403,6 +2407,8 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "1910 & 1920 Fountain Co., Ind. U.S. Federal Censuses; Dec. 18, 1920 Fountain Co. Marriage Register; Waynetown Masonic Cemetery / Indiana Memorial (FG #177106331).",
     "bio": "Raised west of Hillsboro in Fountain County, Indiana; sister of Georgia Pittser.",
     "docIds": [
+      "doc-nara-uss-zane-leland-kimbrell-1945",
+      "doc-photo-uss-zane-ag109",
       "doc-fountain-1920-kimbrell",
       "doc-photo-montgomery-in",
       "doc-photo-fountain-in",

@@ -47,6 +47,7 @@ function resolveMemberThumb(
   member: BandOfBrothersMember,
   liveAvatarByPersonId?: Record<string, string>
 ): string {
+  if (member.customThumbUrl) return member.customThumbUrl
   const pid = member.personId && PEOPLE_MAP[member.personId]
     ? member.personId
     : member.anchorPersonId
@@ -738,6 +739,37 @@ export default function BandOfBrothersView({
               <div className="bob-modal-citation">
                 <strong>Primary Archival Sources:</strong> {dossierMember.primarySource}
               </div>
+
+              {(dossierMember.primaryDocId || dossierMember.secondaryDocId) && (
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
+                  {dossierMember.primaryDocId && (
+                    <button
+                      type="button"
+                      className="bob-anchor-jump-btn"
+                      onClick={() => {
+                        const doc = dossierMember.primaryDocId!
+                        setDossierMember(null)
+                        onOpenDoc(doc)
+                      }}
+                    >
+                      <span>📜 Inspect Original 1945 Navy Muster Roll Scan →</span>
+                    </button>
+                  )}
+                  {dossierMember.secondaryDocId && (
+                    <button
+                      type="button"
+                      className="bob-anchor-jump-btn"
+                      onClick={() => {
+                        const doc = dossierMember.secondaryDocId!
+                        setDossierMember(null)
+                        onOpenDoc(doc)
+                      }}
+                    >
+                      <span>⚓ View Official U.S. Navy Ship Photograph →</span>
+                    </button>
+                  )}
+                </div>
+              )}
 
               {PEOPLE_MAP[dossierMember.anchorPersonId] && (
                 <button
