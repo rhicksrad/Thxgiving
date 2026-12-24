@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220">
+  <defs>
+    <radialGradient id="hrShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1E140B" stop-opacity="0.46"/>
+      <stop offset="70%" stop-color="#1E140B" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#1E140B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="horseCoat" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9A582C"/>
+      <stop offset="52%" stop-color="#7A3F1B"/>
+      <stop offset="100%" stop-color="#4F260E"/>
+    </linearGradient>
+    <linearGradient id="riderCoat" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3B4F5E"/>
+      <stop offset="100%" stop-color="#222F3A"/>
+    </linearGradient>
+    <linearGradient id="saddleCloth" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B98A45"/>
+      <stop offset="100%" stop-color="#7F5723"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground shadow -->
+  <ellipse cx="162" cy="196" rx="92" ry="12" fill="url(#hrShadow)"/>
+
+  <!-- Flowing dark mane & tail -->
+  <path d="M92 108 C72 104, 54 118, 44 142 C41 150, 48 154, 56 146 C68 134, 78 126, 95 123 Z" fill="#2A170B" stroke="#1A0E06" stroke-width="2"/>
+
+  <!-- Far hind & fore legs (trotting stride) -->
+  <path d="M112 138 L94 166 L84 191 L92 193 L103 169 L123 144 Z" fill="#4D250E" stroke="#241106" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M196 136 L216 160 L232 182 L239 178 L224 154 L206 131 Z" fill="#4D250E" stroke="#241106" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Horse body, chest, neck & head facing right -->
+  <path d="M92 114 C94 96, 114 92, 142 95 L182 94 C196 82, 208 64, 219 52 L231 48 L236 55 L254 68 C258 72, 256 79, 249 80 L232 78 L216 98 C219 114, 214 132, 201 139 L124 142 C104 142, 90 130, 92 114 Z"
+        fill="url(#horseCoat)" stroke="#241106" stroke-width="2.4" stroke-linejoin="round"/>
+
+  <!-- Dark mane along crest -->
+  <path d="M188 89 C198 75, 208 61, 219 51 C212 50, 201 62, 184 85 Z" fill="#261409"/>
+  <!-- White blaze & eye -->
+  <circle cx="235" cy="61" r="2.3" fill="#1A0E06"/>
+
+  <!-- Near hind & fore legs -->
+  <path d="M105 135 L112 166 L108 193 L117 194 L123 166 L120 136 Z" fill="#743B19" stroke="#241106" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M189 135 L186 165 L183 193 L192 194 L196 166 L201 136 Z" fill="#743B19" stroke="#241106" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Hooves -->
+  <rect x="106" y="191" width="12" height="5" rx="1.5" fill="#1F1610"/>
+  <rect x="181" y="191" width="12" height="5" rx="1.5" fill="#1F1610"/>
+
+  <!-- Saddlecloth, leather saddle & bedroll -->
+  <path d="M126 94 L177 93 L182 119 L123 118 Z" fill="url(#saddleCloth)" stroke="#3A240E" stroke-width="2"/>
+  <ellipse cx="123" cy="94" rx="10" ry="6" fill="#6E4423" stroke="#2A170B" stroke-width="1.8"/>
+  <path d="M134 91 C146 98, 162 98, 171 90 L175 104 L132 104 Z" fill="#543015" stroke="#241106" stroke-width="2"/>
+
+  <!-- Rider leg & riding boot in stirrup -->
+  <path d="M150 98 L161 122 L156 145 L167 147 L171 143 L163 141 L171 119 L161 96 Z" fill="#231B15" stroke="#120D0A" stroke-width="1.8"/>
+  <line x1="158" y1="103" x2="161" y2="144" stroke="#8C6D46" stroke-width="1.5"/>
+
+  <!-- Rider frock coat / cloak & arm holding reins -->
+  <path d="M141 56 C152 54, 164 59, 166 71 L179 81 L175 87 L162 81 L165 106 L130 110 C131 93, 134 71, 141 56 Z"
+        fill="url(#riderCoat)" stroke="#172027" stroke-width="2.2" stroke-linejoin="round"/>
+
+  <!-- Rider collar, head & period broad-brimmed traveler hat -->
+  <circle cx="155" cy="44" r="9.5" fill="#E6BE9A" stroke="#3A2516" stroke-width="1.8"/>
+  <path d="M136 41 C146 38, 166 38, 176 42 C168 44, 145 44, 136 41 Z" fill="#261D16" stroke="#140F0B" stroke-width="1.8"/>
+  <path d="M145 41 C146 30, 163 29, 165 41 Z" fill="#2F241C" stroke="#140F0B" stroke-width="1.8"/>
+
+  <!-- Bridle & leather reins -->
+  <path d="M229 53 L247 74 M228 73 L248 73" stroke="#2B190C" stroke-width="2"/>
+  <path d="M177 83 C196 86, 218 81, 244 75" fill="none" stroke="#3B2312" stroke-width="2"/>
+</svg>

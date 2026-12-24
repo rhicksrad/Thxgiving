@@ -143,6 +143,63 @@ html:has(.app) body { position: fixed; inset: 0; width: 100%; }
 .me-chip:hover { color: var(--text); border-color: var(--line-2); }
 .me-name { font-weight: 600; font-size: 13.5px; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+.topbar-logout {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+.topbar-logout:hover {
+  color: var(--text);
+  border-color: var(--line-2);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.menu-divider {
+  height: 1px;
+  background: var(--line);
+  margin: 4px 8px;
+}
+
+.menu-logout {
+  appearance: none;
+  width: 100%;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 0 12px;
+  border-radius: 9px;
+  color: var(--text-2);
+  font: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  text-align: left;
+}
+.menu-logout svg.lucide { opacity: 0.8; }
+.menu-logout:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+@media (max-width: 760px) {
+  .topbar-logout-label { display: none; }
+  .topbar-logout { padding: 7px 9px; }
+}
+
 @media (max-width: 760px) {
   :root { --topbar-row: 56px; }
   .topbar { padding: calc(env(safe-area-inset-top, 0px) + var(--topbar-clear)) 16px 0; }

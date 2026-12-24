@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { NavLink, useLocation } from 'react-router'
-import { CalendarDays, Gift, House, Images, LockKeyhole, Menu, MessagesSquare, Trophy, Users, X } from 'lucide-react'
+import { BookOpen, CalendarDays, Gift, House, Images, LockKeyhole, LogOut, Menu, MessagesSquare, Trophy, Users, X } from 'lucide-react'
 import { useAuth } from '../auth'
 import Logo from './Logo'
 import { Avatar, badgeFor, DEFAULT_BADGE } from './Avatar'
@@ -20,15 +20,17 @@ const NAV = [
   { to: '/gallery', label: 'Photos', Icon: Images },
   { to: '/gifts', label: 'Gift lists', Icon: Gift },
   { to: '/pickem', label: "Pick'em", Icon: Trophy },
+  { to: '/tree', label: 'Family tree', Icon: BookOpen },
   { to: '/family', label: 'Family', Icon: Users },
   { to: '/mine', label: 'My page', Icon: LockKeyhole },
 ]
 
 export default function Layout({ children }: { children: ReactNode }) {
-  const { me } = useAuth()
+  const { me, signedIn, signOut } = useAuth()
   const theme = useTheme()
   // A new page starts at the top, like an app, instead of keeping the last page's scroll.
   const { pathname } = useLocation()
+  const isTreeRoute = pathname === '/tree' || pathname.startsWith('/tree/')
   useEffect(() => { scroller().scrollTo(0, 0) }, [pathname])
   // Whose birthday is when: fetched once signed in, so the site can dress up on the day.
   const myId = me?.id
@@ -46,26 +48,40 @@ export default function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="app">
       <SeasonSky />
-      {/* The top bar sits above the scrolling area, not in it, so iOS's bounce at the top can't drag it down. */}
-      <header className="topbar">
-        <NavLink to="/" className="brand">
-          <Logo size={36} />
-          <span>
-            <span className="brand-name">Hicks Family</span>
-            <span className="brand-tag">{theme.tagline}</span>
-          </span>
-        </NavLink>
-        <ActivityBell />
-        {me && (
-          <NavLink to="/family" className="me-chip" title="Your profile">
-            <Avatar p={me} size={30} />
-            <span className="me-name">{me.display_name}</span>
+      {/* On /tree, FamilyTree renders its own unified top bar (including <SiteMenu />) to maximize canvas space. */}
+      {!isTreeRoute && (
+        <header className="topbar">
+          <NavLink to="/" className="brand">
+            <Logo size={36} />
+            <span>
+              <span className="brand-name">Hicks Family</span>
+              <span className="brand-tag">{theme.tagline}</span>
+            </span>
           </NavLink>
-        )}
-        <SiteMenu />
-      </header>
+          <ActivityBell />
+          {me && (
+            <NavLink to="/family" className="me-chip" title="Your profile">
+              <Avatar p={me} size={30} />
+              <span className="me-name">{me.display_name}</span>
+            </NavLink>
+          )}
+          {signedIn && (
+            <button
+              type="button"
+              className="topbar-logout"
+              onClick={signOut}
+              title="Log out of hicksfamily.app"
+              aria-label="Log out"
+            >
+              <LogOut size={16} strokeWidth={2} aria-hidden="true" />
+              <span className="topbar-logout-label">Log out</span>
+            </button>
+          )}
+          <SiteMenu />
+        </header>
+      )}
       <div className="app-scroll">
-        <PullToRefresh />
+        {!isTreeRoute && <PullToRefresh />}
         <main className="page">{children}</main>
       </div>
       {me && !me.onboarded && <Onboard />}
@@ -74,7 +90,8 @@ export default function Layout({ children }: { children: ReactNode }) {
 }
 
 /** Every page of the site, behind one button. Closes when you pick one, tap outside, or press Escape. */
-function SiteMenu() {
+export function SiteMenu({ align = 'right' }: { align?: 'left' | 'right' } = {}) {
+  const { signedIn, signOut } = useAuth()
   const [open, setOpen] = useState(false)
   const wrap = useRef<HTMLDivElement>(null)
   const { pathname } = useLocation()
@@ -88,7 +105,7 @@ function SiteMenu() {
     return () => { document.removeEventListener('pointerdown', away); document.removeEventListener('keydown', esc) }
   }, [open])
   return (
-    <div className="menu-wrap" ref={wrap}>
+    <div className={`menu-wrap ${align === 'left' ? 'is-align-left' : ''}`} ref={wrap}>
       <button className="bell menu-btn" aria-label="Menu" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen((o) => !o)}>
         {open ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}
       </button>
@@ -99,6 +116,22 @@ function SiteMenu() {
               <n.Icon size={19} strokeWidth={1.9} aria-hidden="true" />{n.label}
             </NavLink>
           ))}
+          {signedIn && (
+            <>
+              <div className="menu-divider" role="separator" />
+              <button
+                type="button"
+                className="menu-logout"
+                onClick={() => {
+                  setOpen(false)
+                  signOut()
+                }}
+              >
+                <LogOut size={19} strokeWidth={1.9} aria-hidden="true" />
+                Log out
+              </button>
+            </>
+          )}
         </nav>
       )}
     </div>

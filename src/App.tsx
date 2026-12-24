@@ -1,5 +1,5 @@
 import { lazy, Suspense, type ComponentType } from 'react'
-import { HashRouter, Navigate, Route, Routes } from 'react-router'
+import { HashRouter, Link, Navigate, Route, Routes } from 'react-router'
 import { AuthProvider, useAuth } from './auth'
 import { isConfigured } from './lib/api'
 import Layout from './components/Layout'
@@ -34,6 +34,13 @@ const Mine = page(() => import('./pages/Mine'))
 const Messages = page(() => import('./pages/Messages'))
 const Gifts = page(() => import('./pages/Gifts'))
 const Pickem = page(() => import('./pages/Pickem'))
+// The tree's code reads living relatives' details as it loads, so they have to arrive first.
+const FamilyTree = page(async () => {
+  const { loadTreePrivate } = await import('./data/treePrivate')
+  const problem = await loadTreePrivate()
+  if (problem) return { default: () => <TreeUnavailable message={problem} /> }
+  return import('./pages/FamilyTree')
+})
 
 export default function App() {
   if (!isConfigured) return <SetupNeeded />
@@ -66,10 +73,26 @@ function Gate() {
           <Route path="/mine" element={<Mine />} />
           <Route path="/gifts" element={<Gifts />} />
           <Route path="/pickem" element={<Pickem />} />
+          <Route path="/tree" element={<FamilyTree />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
     </Layout>
+  )
+}
+
+function TreeUnavailable({ message }: { message: string }) {
+  return (
+    <div className="center-screen">
+      <div className="card narrow stack">
+        <h1 className="display">Family tree</h1>
+        <p>{message}</p>
+        <div className="row">
+          <button className="btn gold" onClick={() => window.location.reload()}>Try again</button>
+          <Link className="btn" to="/">Home</Link>
+        </div>
+      </div>
+    </div>
   )
 }
 
