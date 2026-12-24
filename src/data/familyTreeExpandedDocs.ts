@@ -1,8 +1,9 @@
+import { priv } from './treePrivate'
 import type { ArchivalDoc } from './familyTreeDocs'
 
 /**
- * Master Primary Record, Historical Photograph, County History & Census Facsimile Vault.
- * Every file in imageUrl is verified on disk under public/docs/tree/.
+ * Photos, county-history pages, landmarks and notes for the family tree. Entries whose picture is a
+ * plates/doc-*.svg have no picture of a record: summaryCard.ts draws them a card that says so.
  */
 export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
   {
@@ -217,21 +218,21 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
   },
   {
     "id": "doc-photo-wanakena-bridge",
-    "title": "Wanakena Footbridge & Pines in the Adirondacks — Bob & Sarah Hicks’s Summer Camp",
+    "title": priv(604),
     "year": "Summers · Wanakena, N.Y.",
     "era": "modern",
     "mediaKind": "landmark",
     "repository": "Wikimedia Commons · Historic Wanakena Footbridge over the Oswegatchie River, Adirondacks",
     "citation": "Wanakena, St. Lawrence County, New York (Cranberry Lake / Oswegatchie River)",
     "imageUrl": "./docs/tree/wanakena-footbridge-adirondacks.jpg",
-    "summary": "Beloved northern Adirondack village where Bob and Sarah (Kimbrell) Hicks spent several weeks every summer at the family camp surrounded by friends who felt like family.",
+    "summary": priv(605),
     "abstractNotes": "Sits less than eighty miles north through the Adirondack forest from Robert Hicks Sr. and Jacob Bliss’s pioneer clearings in Salisbury and Stratford.",
     "relatedPersonIds": [
       "bob-hicks",
-      "sarah-kimbrell",
-      "ryan-hicks",
-      "kelly-gerding",
-      "kevin-hicks"
+      priv(8),
+      priv(17),
+      priv(19),
+      priv(21)
     ]
   },
   {
@@ -241,13 +242,13 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "era": "modern",
     "mediaKind": "landmark",
     "repository": "Wikimedia Commons · Cranberry Lake & Wanakena Shoreline, Adirondack Park, N.Y.",
-    "citation": "Summer lake country cherished by Robert P. 'Bob' & Sarah Hicks",
+    "citation": priv(606),
     "imageUrl": "./docs/tree/cranberry-lake-adirondacks.jpg",
-    "summary": "Pine-lined Adirondack shoreline adjoining Wanakena where Bob and Sarah Hicks returned year after year — remembered tenderly in Bob’s June 2019 tribute.",
+    "summary": priv(607),
     "abstractNotes": "Links three centuries of Upstate New York Hicks heritage from Herkimer & Syracuse to Wanakena.",
     "relatedPersonIds": [
       "bob-hicks",
-      "sarah-kimbrell",
+      priv(8),
       "charles-hicks",
       "ruth-muller"
     ]
@@ -303,9 +304,9 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "relatedPersonIds": [
       "charles-hicks",
       "ruth-muller",
-      "bill-hicks",
+      priv(2),
       "bob-hicks",
-      "john-c-hicks"
+      priv(3)
     ]
   },
   {
@@ -387,12 +388,12 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "repository": "Wikipedia / Wikimedia Commons · Indiana Statehouse, Indianapolis",
     "citation": "Capitol of the State of Indiana (completed 1888)",
     "imageUrl": "./docs/tree/indiana-statehouse-indianapolis.jpg",
-    "summary": "Capitol from which Gov. Otis R. Bowen, M.D. issued Bob Hicks’s Oct. 1976 Sagamore of the Wabash commission, toward which Bob campaigned as 2002 House District 27 nominee, and where Sarah Kimbrell Hicks served on the 1995 & 1999 State Textbook Adoption Committees.",
-    "abstractNotes": "Also home city of Bob’s older brother William S. 'Bill' & Charlotte Hicks.",
+    "summary": priv(608),
+    "abstractNotes": priv(609),
     "relatedPersonIds": [
       "bob-hicks",
-      "sarah-kimbrell",
-      "bill-hicks"
+      priv(8),
+      priv(2)
     ]
   },
   {
@@ -404,15 +405,15 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "repository": "Wikimedia Commons · Purdue Bell Tower, West Lafayette, Indiana",
     "citation": "Campus carillon tower standing above Purdue’s historic academic oval",
     "imageUrl": "./docs/tree/purdue-bell-tower.jpg",
-    "summary": "Anchors four generations of Boilermaker ties: Les Kimbrell (B.S.M.E. ’53 & Grand Prix Grand Marshal), Prof. Charles R. Hicks (1953–2015), Bill Hicks (’66), Bob Hicks (’75), and granddaughter Avery Hicks.",
+    "summary": priv(610),
     "abstractNotes": "Just across the Wabash River from 1016 S. 22nd Street in Lafayette.",
     "relatedPersonIds": [
       "charles-hicks",
       "les-kimbrell",
-      "bill-hicks",
+      priv(2),
       "bob-hicks",
-      "avery-hicks",
-      "ryan-hicks"
+      priv(37),
+      priv(17)
     ]
   },
   {
@@ -431,8 +432,8 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
       "charles-hicks",
       "ruth-muller",
       "bob-hicks",
-      "bill-hicks",
-      "avery-hicks"
+      priv(2),
+      priv(37)
     ]
   },
   {
@@ -444,15 +445,15 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "repository": "Wikipedia / Wikimedia Commons · Ross–Ade Stadium, Purdue University",
     "citation": "Purdue football stadium in West Lafayette, Indiana",
     "imageUrl": "./docs/tree/purdue-ross-ade-stadium.jpg",
-    "summary": "Reflects Athletic Director Bob Hicks’s lifelong devotion to Purdue and youth sports — and the family’s designation of Purdue’s Tyler Trent Cancer Research Endowment in his 2019 memory.",
+    "summary": priv(611),
     "abstractNotes": "Tyler Trent’s courage as a Purdue student inspired cancer research funding at the Purdue Center for Cancer Research.",
     "relatedPersonIds": [
       "bob-hicks",
-      "sarah-kimbrell",
-      "ryan-hicks",
-      "kelly-gerding",
-      "kevin-hicks",
-      "avery-hicks"
+      priv(8),
+      priv(17),
+      priv(19),
+      priv(21),
+      priv(37)
     ]
   },
   {
@@ -470,7 +471,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
       "les-kimbrell",
       "charles-hicks",
       "bob-hicks",
-      "avery-hicks"
+      priv(37)
     ]
   },
   {
@@ -482,14 +483,14 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "repository": "Wikipedia / Wikimedia Commons · Wabash River in Tippecanoe County, Indiana",
     "citation": "Namesake river of Indiana’s Sagamore of the Wabash distinction",
     "imageUrl": "./docs/tree/wabash-river-lafayette.jpg",
-    "summary": "Flows between West Lafayette’s Purdue campus and downtown Lafayette, where Bob Hicks and Sarah Kimbrell married at First Baptist Church in August 1970.",
+    "summary": priv(612),
     "abstractNotes": "Heart of the Hoosier convergence of the Hicks, Kimbrell, and Holt families.",
     "relatedPersonIds": [
       "bob-hicks",
-      "sarah-kimbrell",
-      "ryan-hicks",
-      "kelly-gerding",
-      "kevin-hicks",
+      priv(8),
+      priv(17),
+      priv(19),
+      priv(21),
       "les-kimbrell",
       "jane-holt"
     ]
@@ -503,14 +504,14 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "repository": "Wikimedia Commons · Historic Downtown Streetscape, Lafayette, Indiana",
     "citation": "Civic, banking, and school-governance center of Greater Lafayette",
     "imageUrl": "./docs/tree/downtown-lafayette-historic.jpg",
-    "summary": "Downtown arena where Les Kimbrell ran Kimbrell’s Garage for 36 years, Sarah Kimbrell Hicks served as Bank One VP and 3-time LSC School Board President, and 'Campaign Bob' Hicks chaired the Tippecanoe County GOP.",
-    "abstractNotes": "Home parish of First Baptist Church of Lafayette (Aug. 1970 wedding of Bob & Sarah Hicks).",
+    "summary": priv(613),
+    "abstractNotes": priv(614),
     "relatedPersonIds": [
       "bob-hicks",
-      "sarah-kimbrell",
+      priv(8),
       "les-kimbrell",
       "jane-holt",
-      "ryan-hicks"
+      priv(17)
     ]
   },
   {
@@ -528,7 +529,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
       "jane-holt",
       "paul-holt",
       "dorothea-leeper",
-      "sarah-kimbrell"
+      priv(8)
     ]
   },
   {
@@ -580,7 +581,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "relatedPersonIds": [
       "les-kimbrell",
       "jane-holt",
-      "sarah-kimbrell"
+      priv(8)
     ]
   },
   {
@@ -590,18 +591,18 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "era": "modern",
     "mediaKind": "landmark",
     "repository": "Wikipedia / Wikimedia Commons · Harbour Town Light, Hilton Head Island, South Carolina",
-    "citation": "Atlantic coastal landmark of Bob & Sarah Hicks’s annual family beach trips",
+    "citation": priv(615),
     "imageUrl": "./docs/tree/hilton-head-lighthouse.jpg",
-    "summary": "Celebrates the annual Hilton Head Island beach weeks treasured by Bob and Sarah Hicks with children Kelly, Kevin, Ryan, and all seven grandchildren.",
-    "abstractNotes": "Highlighted in Bob Hicks’s June 2019 family memorial alongside Wanakena and Hawaii.",
+    "summary": priv(616),
+    "abstractNotes": priv(617),
     "relatedPersonIds": [
       "bob-hicks",
-      "sarah-kimbrell",
-      "kelly-gerding",
-      "ryan-gerding",
-      "kevin-hicks",
-      "cindy-hicks",
-      "ryan-hicks"
+      priv(8),
+      priv(19),
+      priv(24),
+      priv(21),
+      priv(35),
+      priv(17)
     ]
   },
   {
@@ -620,7 +621,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
       "louise-keisker",
       "friedrich-biesemeyer",
       "john-r-gerding",
-      "ryan-gerding"
+      priv(24)
     ]
   },
   {
@@ -725,16 +726,16 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "repository": "Wikipedia / Wikimedia Commons · Busch Stadium, Home of the St. Louis Cardinals",
     "citation": "Celebrated milestone in WWII Navy veteran Leroy Gerding’s 92-year life",
     "imageUrl": "./docs/tree/cardinals-sportsmans-park-1934.jpg",
-    "summary": "Lifelong St. Louis Cardinals fan Leroy George Gerding (1923–2015) — faithful since the 1934 Gas House Gang — celebrated his 90th birthday sitting right in the Cardinals dugout wearing a Joe 'Ducky' Medwick jersey.",
+    "summary": priv(618),
     "abstractNotes": "Passed away peacefully two years later on Veterans Day, Nov. 11, 2015.",
     "relatedPersonIds": [
       "leroy-gerding",
       "carrie-biesemeyer",
-      "mike-gerding",
-      "ryan-gerding",
-      "jack-gerding",
-      "kyle-gerding",
-      "nick-gerding"
+      priv(12),
+      priv(24),
+      priv(29),
+      priv(31),
+      priv(33)
     ]
   },
   {
@@ -746,14 +747,14 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "repository": "Wikimedia Commons · Jesse Hall & Francis Quadrangle, University of Missouri",
     "citation": "Administration & student-government seat at Mizzou",
     "imageUrl": "./docs/tree/mizzou-jesse-hall.jpg",
-    "summary": "Where Kelly Hicks and Ryan Gerding both served in executive leadership of the Missouri Students Association (MSA) in the early 1990s — launching the Lafayette–Kansas City marriage bridge.",
-    "abstractNotes": "Ryan Gerding served as MSA Vice President in 1994–95 while completing his Missouri School of Journalism degree.",
+    "summary": priv(619),
+    "abstractNotes": priv(620),
     "relatedPersonIds": [
-      "kelly-gerding",
-      "ryan-gerding",
-      "jack-gerding",
-      "kyle-gerding",
-      "nick-gerding"
+      priv(19),
+      priv(24),
+      priv(29),
+      priv(31),
+      priv(33)
     ]
   },
   {
@@ -763,54 +764,54 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "era": "modern",
     "mediaKind": "landmark",
     "repository": "Wikimedia Commons · Memorial Union Gothic Tower, University of Missouri",
-    "citation": "Campus landmark of Kelly (Hicks) Gerding & Ryan Gerding’s Mizzou years",
+    "citation": priv(621),
     "imageUrl": "./docs/tree/mizzou-memorial-union.jpg",
     "summary": "Gothic campus tower at Mizzou in Columbia — a city where Leroy & Carrie Anna Gerding also spent their later years near family.",
-    "abstractNotes": "Kelly (Hicks) Gerding continues to chair Kansas City’s Mizzou Tiger Ball scholarship gala.",
+    "abstractNotes": priv(622),
     "relatedPersonIds": [
-      "kelly-gerding",
-      "ryan-gerding",
+      priv(19),
+      priv(24),
       "leroy-gerding",
       "carrie-biesemeyer"
     ]
   },
   {
     "id": "doc-photo-kc-union-station",
-    "title": "Kansas City Union Station & Metro — Home of Ryan, Kelly, Jack, Kyle & Nick Gerding",
+    "title": priv(623),
     "year": "1995–2026 · Kansas City & Lee’s Summit",
     "era": "modern",
     "mediaKind": "landmark",
     "repository": "Wikipedia / Wikimedia Commons · Union Station, Kansas City, Missouri",
     "citation": "Architectural landmark of Greater Kansas City, Missouri",
     "imageUrl": "./docs/tree/kansas-city-union-station.jpg",
-    "summary": "Anchors the modern Missouri wing of the family in Lee’s Summit and Greater Kansas City: Mike & Linda Gerding, Ryan & Kelly (Hicks) Gerding, and sons Jack, Kyle, and Nick.",
-    "abstractNotes": "Where Ryan Gerding serves as Chief Public Relations Officer at EAG Advertising & Marketing.",
+    "summary": priv(624),
+    "abstractNotes": priv(625),
     "relatedPersonIds": [
-      "ryan-gerding",
-      "kelly-gerding",
-      "mike-gerding",
-      "linda-gerding",
-      "jack-gerding",
-      "kyle-gerding",
-      "nick-gerding"
+      priv(24),
+      priv(19),
+      priv(12),
+      priv(27),
+      priv(29),
+      priv(31),
+      priv(33)
     ]
   },
   {
     "id": "doc-photo-pepperdine",
-    "title": "Pepperdine University Overlooking the Pacific, Malibu — Scholarship Campus of Jack Gerding",
+    "title": priv(626),
     "year": "2019–2020s · Malibu, Calif.",
     "era": "modern",
     "mediaKind": "landmark",
     "repository": "Wikimedia Commons · Pepperdine University Malibu Campus",
-    "citation": "Pacific coast campus celebrated in Grandfather Bob Hicks’s 2019 memorial",
+    "citation": priv(627),
     "imageUrl": "./docs/tree/pepperdine-malibu-campus.jpg",
-    "summary": "Commemorates eldest grandson Jack Gerding’s scholarship enrollment at Pepperdine University — singled out alongside Avery Hicks’s Purdue enrollment as a point of immense pride for grandfather Bob Hicks.",
-    "abstractNotes": "Recorded in Robert P. 'Bob' Hicks’s June 27, 2019 memorial tribute.",
+    "summary": priv(628),
+    "abstractNotes": priv(629),
     "relatedPersonIds": [
-      "jack-gerding",
+      priv(29),
       "bob-hicks",
-      "kelly-gerding",
-      "ryan-gerding"
+      priv(19),
+      priv(24)
     ]
   },
   {
@@ -1024,7 +1025,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
   },
   {
     "id": "doc-photo-duxbury-shore",
-    "title": "Duxbury Bay & Myles Standish Shore — Early Grants of Howland, Bradford & Lt. Joseph Rogers",
+    "title": priv(630),
     "year": "1632–1678 · Duxbury, Plymouth Colony",
     "era": "mayflower",
     "mediaKind": "landmark",
@@ -1116,7 +1117,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
   },
   {
     "id": "doc-photo-windsor-ct",
-    "title": "Colonial Windsor, Connecticut — 1630s Settlement of Pioneer Joiner William Buell",
+    "title": priv(631),
     "year": "1635–1750 · Connecticut",
     "era": "colonial",
     "mediaKind": "landmark",
@@ -1242,36 +1243,36 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
   },
   {
     "id": "doc-bob-hicks-service-honors",
-    "title": "Robert Peter 'Bob' Hicks (1950–2019): 38-Yr TSC Educator & Athletic Director, Sagamore of the Wabash & 6-Yr GOP Chairman",
+    "title": priv(632),
     "year": "Robert Peter 'Bob' Hicks",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Indiana Gubernatorial, Educational & Civic Service Dossier",
     "citation": "Office of Gov. Otis R. Bowen (Oct. 1976); Tippecanoe School Corp.; Hippensteel Memorial (obId 24211344)",
     "sheetHeader": "INDIANA GUBERNATORIAL, EDUCATIONAL & CIVIC SERVICE DOSSIER",
-    "imageUrl": "./docs/tree/plates/doc-bob-hicks-service-honors.svg",
+    "imageUrl": priv(633),
     "summary": "Official civic & educational service roll compiled from Indiana gubernatorial records (Oct. 1976 Sagamore of the Wabash), Tippecanoe School Corporation 38-year tenure, 2002 Indiana House Dist. 27 nomination, 2007–2013 Tippecanoe Co. Republican Party Chairmanship, and June 27, 2019 Hippensteel memorial.",
-    "abstractNotes": "Subject: Robert Peter 'Bob' Hicks ('Campaign Bob' / 'C.B.' / 'GrandBob') | Education & Marriage: Purdue University (Class of 1975); m. Sarah Jane Kimbrell, Aug. 1970, First Baptist Church | 38-Yr School Career: Teacher & Athletic Director, Southwestern & Wea Ridge Middle Schools (Tippecanoe School Corp.) | State & Civic Honors: Sagamore of the Wabash (Gov. Otis R. Bowen, M.D., Oct. 1976); 6-Yr Tippecanoe Co. GOP Chair (2007–13) | Family & Legacy: Father of Kelly, Kevin & Ryan; GrandBob to 7; summers at Wanakena, N.Y.; Tyler Trent Endowment",
+    "abstractNotes": priv(634),
     "relatedPersonIds": [
       "bob-hicks",
-      "sarah-kimbrell",
-      "ryan-hicks",
-      "kelly-gerding",
-      "kevin-hicks",
+      priv(8),
+      priv(17),
+      priv(19),
+      priv(21),
       "charles-hicks",
       "ruth-muller",
-      "jack-gerding",
-      "kyle-gerding",
-      "nick-gerding",
-      "avery-hicks",
-      "carson-hicks",
-      "xavier-hicks",
-      "maddie-hicks"
+      priv(29),
+      priv(31),
+      priv(33),
+      priv(37),
+      priv(39),
+      priv(41),
+      priv(43)
     ]
   },
   {
     "id": "doc-sagamore-wabash-1976",
-    "title": "Oct. 13, 1976 Framed Gubernatorial Commission: Sagamore of the Wabash — Bestowed Upon Robert P. Hicks by Gov. Otis R. Bowen, M.D.",
+    "title": priv(635),
     "year": "Oct. 13, 1976",
     "era": "modern",
     "mediaKind": "scan",
@@ -1279,15 +1280,15 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "citation": "Original Framed Commission Signed by Gov. Otis R. Bowen, M.D., Indianapolis, Indiana, 13th Day of October, 1976 (Gold Embossed Seal & Ribbons)",
     "sheetHeader": "STATE OF INDIANA · COUNCIL OF THE SAGAMORES OF THE WABASH",
     "imageUrl": "./docs/tree/bob-hicks-sagamore-of-the-wabash-1976.jpg",
-    "summary": "Original framed parchment certificate dated October 13, 1976 and personally signed by Indiana Governor Otis R. Bowen, M.D., appointing twenty-six-year-old Purdue graduate and educator Robert P. 'Bob' Hicks a Chieftain upon his staff with the rank and title of Sagamore of the Wabash — Indiana’s highest civilian honor.",
+    "summary": priv(636),
     "abstractNotes": "Verbatim Inscription: 'STATE OF INDIANA · COUNCIL OF THE SAGAMORES OF THE WABASH · OTIS R. BOWEN, Governor of the State of Indiana · Know All Men by These Presents: ... there has endeared himself to the Citizens of Indiana, one Robert P. Hicks, distinguished by his Humanity in Living, his Loyalty in Friendship, his Wisdom in Council, and his Inspiration in Leadership: NOW, THEREFORE recognizing his greatness and desiring to avail myself of his counsel, I do hereby appoint him a Chieftain upon my Staff with the rank and title of SAGAMORE of the WABASH. WITNESS my hand and the Seal of the Council of the Sagamores, at Indianapolis, Indiana, this the 13th day of October, in the Year of Our Lord, Nineteen Hundred and 76. — Otis R. Bowen M.D., Governor of the State of Indiana.'",
     "relatedPersonIds": [
       "bob-hicks",
-      "sarah-kimbrell",
+      priv(8),
       "charles-hicks",
-      "ryan-hicks",
-      "kelly-gerding",
-      "kevin-hicks"
+      priv(17),
+      priv(19),
+      priv(21)
     ]
   },
   {
@@ -1408,677 +1409,677 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     ]
   },
   {
-    "id": "doc-vital-birth-jack-gerding",
-    "title": "Birth & Parentage Record: Jack Gerding (Modern Register)",
+    "id": priv(637),
+    "title": priv(638),
     "year": "Modern Register · Birth",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Lee’s Summit & Kansas City, Mo. Vital & Parish Archives",
     "citation": "Vital & Genealogical Register · Lee’s Summit & Kansas City, Mo. (Modern Register)",
     "sheetHeader": "COUNTY & STATE VITAL BIRTH LEDGER",
-    "imageUrl": "./docs/tree/plates/doc-vital-birth-jack-gerding.svg",
-    "summary": "Primary birth and parentage abstract for Jack Gerding in Lee’s Summit & Kansas City, Mo., linking Ryan Gerding and Kelly (Hicks) Gerding.",
-    "abstractNotes": "Establishes the birth and parentage of Jack Gerding (Living) in Lee’s Summit & Kansas City, Mo.. Son of Ryan Gerding and Kelly (Hicks) Gerding of Lee’s Summit, Missouri, and Pepperdine University scholar whose achievement filled his grandfather Bob Hicks with pride; grandson of Bob & Sa",
+    "imageUrl": priv(639),
+    "summary": priv(640),
+    "abstractNotes": priv(641),
     "relatedPersonIds": [
-      "jack-gerding",
-      "ryan-gerding",
-      "kelly-gerding"
+      priv(29),
+      priv(24),
+      priv(19)
     ]
   },
   {
-    "id": "doc-service-deed-jack-gerding",
-    "title": "Civic & Land Record: Jack Gerding — Uniting the Hicks–Kimbrell–Mayflower & Gerding–Biesemeyer ",
+    "id": priv(642),
+    "title": priv(643),
     "year": "20th–21st C. · Ledger",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Lee’s Summit & Kansas City, Mo. Land & Civic Archives",
     "citation": "Town Proprietor, Deed & Civic Rolls · Lee’s Summit & Kansas City, Mo.",
     "sheetHeader": "CIVIC APPOINTMENT, OCCUPATIONAL & LAND DEED LEDGER",
-    "imageUrl": "./docs/tree/plates/doc-service-deed-jack-gerding.svg",
-    "summary": "Documented land, trade, and civic dossier for Jack Gerding in Lee’s Summit & Kansas City, Mo..",
-    "abstractNotes": "Primary service, occupational, or land-tenure record for Jack Gerding: Son of Ryan Gerding and Kelly (Hicks) Gerding of Lee’s Summit, Missouri, and Pepperdine University scholar whose achievement filled his grandfather Bob Hicks with pride; grandson of Bob & Sarah Hicks of Lafayette and Mik",
+    "imageUrl": priv(644),
+    "summary": priv(645),
+    "abstractNotes": priv(646),
     "relatedPersonIds": [
-      "jack-gerding"
+      priv(29)
     ]
   },
   {
-    "id": "doc-modern-residence-jack-gerding",
-    "title": "Family Branch & Residence Record: Jack Gerding — Lee’s Summit & Kansas City, Mo.",
+    "id": priv(647),
+    "title": priv(648),
     "year": "Present · Family Roll",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Hicks–Gerding Family Archive Registry",
     "citation": "Hicks–Kimbrell–Holt–Gerding Living Family Registry · Lee’s Summit & Kansas City, Mo.",
     "sheetHeader": "CONTEMPORARY FAMILY GEOGRAPHY & KINSHIP DOSSIER",
-    "imageUrl": "./docs/tree/plates/doc-modern-residence-jack-gerding.svg",
-    "summary": "Living family branch and geographic residence record for Jack Gerding (Lee’s Summit & Kansas City, Mo.).",
-    "abstractNotes": "Contemporary family archive dossier for Jack Gerding in Lee’s Summit & Kansas City, Mo.. Son of Ryan Gerding and Kelly (Hicks) Gerding of Lee’s Summit, Missouri, and Pepperdine University scholar whose achievement filled his grandfather Bob Hicks with pride; grandson of Bob & Sarah Hicks of Lafayet",
+    "imageUrl": priv(649),
+    "summary": priv(650),
+    "abstractNotes": priv(651),
     "relatedPersonIds": [
-      "jack-gerding",
-      "ryan-gerding",
-      "kelly-gerding"
+      priv(29),
+      priv(24),
+      priv(19)
     ]
   },
   {
-    "id": "doc-vital-birth-kyle-gerding",
-    "title": "Birth & Parentage Record: Kyle Gerding (Modern Register)",
+    "id": priv(652),
+    "title": priv(653),
     "year": "Modern Register · Birth",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Lee’s Summit & Kansas City, Mo. Vital & Parish Archives",
     "citation": "Vital & Genealogical Register · Lee’s Summit & Kansas City, Mo. (Modern Register)",
     "sheetHeader": "COUNTY & STATE VITAL BIRTH LEDGER",
-    "imageUrl": "./docs/tree/plates/doc-vital-birth-kyle-gerding.svg",
-    "summary": "Primary birth and parentage abstract for Kyle Gerding in Lee’s Summit & Kansas City, Mo., linking Ryan Gerding and Kelly (Hicks) Gerding.",
-    "abstractNotes": "Establishes the birth and parentage of Kyle Gerding (Living) in Lee’s Summit & Kansas City, Mo.. Son of Ryan Gerding and Kelly (Hicks) Gerding of Lee’s Summit, Missouri; football and baseball athlete who traded regular game-day texts with his former-Athletic-Director grandfather Bob Hic",
+    "imageUrl": priv(654),
+    "summary": priv(655),
+    "abstractNotes": priv(656),
     "relatedPersonIds": [
-      "kyle-gerding",
-      "ryan-gerding",
-      "kelly-gerding"
+      priv(31),
+      priv(24),
+      priv(19)
     ]
   },
   {
-    "id": "doc-service-deed-kyle-gerding",
-    "title": "Civic & Land Record: Kyle Gerding — Uniting the Hicks–Kimbrell–Mayflower & Gerding–Biesemeyer ",
+    "id": priv(657),
+    "title": priv(658),
     "year": "20th–21st C. · Ledger",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Lee’s Summit & Kansas City, Mo. Land & Civic Archives",
     "citation": "Town Proprietor, Deed & Civic Rolls · Lee’s Summit & Kansas City, Mo.",
     "sheetHeader": "CIVIC APPOINTMENT, OCCUPATIONAL & LAND DEED LEDGER",
-    "imageUrl": "./docs/tree/plates/doc-service-deed-kyle-gerding.svg",
-    "summary": "Documented land, trade, and civic dossier for Kyle Gerding in Lee’s Summit & Kansas City, Mo..",
-    "abstractNotes": "Primary service, occupational, or land-tenure record for Kyle Gerding: Son of Ryan Gerding and Kelly (Hicks) Gerding of Lee’s Summit, Missouri; football and baseball athlete who traded regular game-day texts with his former-Athletic-Director grandfather Bob Hicks; brother of Jack and Nick G",
+    "imageUrl": priv(659),
+    "summary": priv(660),
+    "abstractNotes": priv(661),
     "relatedPersonIds": [
-      "kyle-gerding"
+      priv(31)
     ]
   },
   {
-    "id": "doc-modern-residence-kyle-gerding",
-    "title": "Family Branch & Residence Record: Kyle Gerding — Lee’s Summit & Kansas City, Mo.",
+    "id": priv(662),
+    "title": priv(663),
     "year": "Present · Family Roll",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Hicks–Gerding Family Archive Registry",
     "citation": "Hicks–Kimbrell–Holt–Gerding Living Family Registry · Lee’s Summit & Kansas City, Mo.",
     "sheetHeader": "CONTEMPORARY FAMILY GEOGRAPHY & KINSHIP DOSSIER",
-    "imageUrl": "./docs/tree/plates/doc-modern-residence-kyle-gerding.svg",
-    "summary": "Living family branch and geographic residence record for Kyle Gerding (Lee’s Summit & Kansas City, Mo.).",
-    "abstractNotes": "Contemporary family archive dossier for Kyle Gerding in Lee’s Summit & Kansas City, Mo.. Son of Ryan Gerding and Kelly (Hicks) Gerding of Lee’s Summit, Missouri; football and baseball athlete who traded regular game-day texts with his former-Athletic-Director grandfather Bob Hicks; brother of Jack ",
+    "imageUrl": priv(664),
+    "summary": priv(665),
+    "abstractNotes": priv(666),
     "relatedPersonIds": [
-      "kyle-gerding",
-      "ryan-gerding",
-      "kelly-gerding"
+      priv(31),
+      priv(24),
+      priv(19)
     ]
   },
   {
-    "id": "doc-vital-birth-nick-gerding",
-    "title": "Birth & Parentage Record: Nick Gerding (Modern Register)",
+    "id": priv(667),
+    "title": priv(668),
     "year": "Modern Register · Birth",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Lee’s Summit & Kansas City, Mo. Vital & Parish Archives",
     "citation": "Vital & Genealogical Register · Lee’s Summit & Kansas City, Mo. (Modern Register)",
     "sheetHeader": "COUNTY & STATE VITAL BIRTH LEDGER",
-    "imageUrl": "./docs/tree/plates/doc-vital-birth-nick-gerding.svg",
-    "summary": "Primary birth and parentage abstract for Nick Gerding in Lee’s Summit & Kansas City, Mo., linking Ryan Gerding and Kelly (Hicks) Gerding.",
-    "abstractNotes": "Establishes the birth and parentage of Nick Gerding (Living) in Lee’s Summit & Kansas City, Mo.. Son of Ryan Gerding and Kelly (Hicks) Gerding of Lee’s Summit, Missouri; avid angler whose grandfather Bob Hicks famously braved a Missouri January just to take him fishing; great-grandson o",
+    "imageUrl": priv(669),
+    "summary": priv(670),
+    "abstractNotes": priv(671),
     "relatedPersonIds": [
-      "nick-gerding",
-      "ryan-gerding",
-      "kelly-gerding"
+      priv(33),
+      priv(24),
+      priv(19)
     ]
   },
   {
-    "id": "doc-service-deed-nick-gerding",
-    "title": "Civic & Land Record: Nick Gerding — Uniting the Hicks–Kimbrell–Mayflower & Gerding–Biesemeyer ",
+    "id": priv(672),
+    "title": priv(673),
     "year": "20th–21st C. · Ledger",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Lee’s Summit & Kansas City, Mo. Land & Civic Archives",
     "citation": "Town Proprietor, Deed & Civic Rolls · Lee’s Summit & Kansas City, Mo.",
     "sheetHeader": "CIVIC APPOINTMENT, OCCUPATIONAL & LAND DEED LEDGER",
-    "imageUrl": "./docs/tree/plates/doc-service-deed-nick-gerding.svg",
-    "summary": "Documented land, trade, and civic dossier for Nick Gerding in Lee’s Summit & Kansas City, Mo..",
-    "abstractNotes": "Primary service, occupational, or land-tenure record for Nick Gerding: Son of Ryan Gerding and Kelly (Hicks) Gerding of Lee’s Summit, Missouri; avid angler whose grandfather Bob Hicks famously braved a Missouri January just to take him fishing; great-grandson of WWII veterans Leroy George G",
+    "imageUrl": priv(674),
+    "summary": priv(675),
+    "abstractNotes": priv(676),
     "relatedPersonIds": [
-      "nick-gerding"
+      priv(33)
     ]
   },
   {
-    "id": "doc-modern-residence-nick-gerding",
-    "title": "Family Branch & Residence Record: Nick Gerding — Lee’s Summit & Kansas City, Mo.",
+    "id": priv(677),
+    "title": priv(678),
     "year": "Present · Family Roll",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Hicks–Gerding Family Archive Registry",
     "citation": "Hicks–Kimbrell–Holt–Gerding Living Family Registry · Lee’s Summit & Kansas City, Mo.",
     "sheetHeader": "CONTEMPORARY FAMILY GEOGRAPHY & KINSHIP DOSSIER",
-    "imageUrl": "./docs/tree/plates/doc-modern-residence-nick-gerding.svg",
-    "summary": "Living family branch and geographic residence record for Nick Gerding (Lee’s Summit & Kansas City, Mo.).",
-    "abstractNotes": "Contemporary family archive dossier for Nick Gerding in Lee’s Summit & Kansas City, Mo.. Son of Ryan Gerding and Kelly (Hicks) Gerding of Lee’s Summit, Missouri; avid angler whose grandfather Bob Hicks famously braved a Missouri January just to take him fishing; great-grandson of WWII veterans Lero",
+    "imageUrl": priv(679),
+    "summary": priv(680),
+    "abstractNotes": priv(681),
     "relatedPersonIds": [
-      "nick-gerding",
-      "ryan-gerding",
-      "kelly-gerding"
+      priv(33),
+      priv(24),
+      priv(19)
     ]
   },
   {
-    "id": "doc-vital-birth-avery-hicks",
-    "title": "Birth & Parentage Record: Avery Hicks (Modern Register)",
+    "id": priv(682),
+    "title": priv(683),
     "year": "Modern Register · Birth",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Valparaiso & West Lafayette (Purdue), Ind. Vital & Parish Archives",
     "citation": "Vital & Genealogical Register · Valparaiso & West Lafayette (Purdue), Ind. (Modern Register)",
     "sheetHeader": "COUNTY & STATE VITAL BIRTH LEDGER",
-    "imageUrl": "./docs/tree/plates/doc-vital-birth-avery-hicks.svg",
-    "summary": "Primary birth and parentage abstract for Avery Hicks in Valparaiso & West Lafayette (Purdue), Ind., linking Kevin Hicks and Cindy Hicks.",
-    "abstractNotes": "Establishes the birth and parentage of Avery Hicks (Living) in Valparaiso & West Lafayette (Purdue), Ind.. Raised in Valparaiso, Indiana, by Kevin and Cindy Hicks alongside Carson, Xavier, and Maddie, and carried the third-generation Boilermaker torch onto the Purdue University campus to the imme",
+    "imageUrl": priv(684),
+    "summary": priv(685),
+    "abstractNotes": priv(686),
     "relatedPersonIds": [
-      "avery-hicks",
-      "kevin-hicks",
-      "cindy-hicks"
+      priv(37),
+      priv(21),
+      priv(35)
     ]
   },
   {
-    "id": "doc-service-deed-avery-hicks",
-    "title": "Civic & Land Record: Avery Hicks — Purdue Boilermaker · 16th Generation of the Hicks–Bliss–Ma",
+    "id": priv(687),
+    "title": priv(688),
     "year": "20th–21st C. · Ledger",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Valparaiso & West Lafayette (Purdue), Ind. Land & Civic Archives",
     "citation": "Town Proprietor, Deed & Civic Rolls · Valparaiso & West Lafayette (Purdue), Ind.",
     "sheetHeader": "CIVIC APPOINTMENT, OCCUPATIONAL & LAND DEED LEDGER",
-    "imageUrl": "./docs/tree/plates/doc-service-deed-avery-hicks.svg",
-    "summary": "Documented land, trade, and civic dossier for Avery Hicks in Valparaiso & West Lafayette (Purdue), Ind..",
-    "abstractNotes": "Primary service, occupational, or land-tenure record for Avery Hicks: Raised in Valparaiso, Indiana, by Kevin and Cindy Hicks alongside Carson, Xavier, and Maddie, and carried the third-generation Boilermaker torch onto the Purdue University campus to the immense pride of grandfather Bob H",
+    "imageUrl": priv(689),
+    "summary": priv(690),
+    "abstractNotes": priv(691),
     "relatedPersonIds": [
-      "avery-hicks"
+      priv(37)
     ]
   },
   {
-    "id": "doc-modern-residence-avery-hicks",
-    "title": "Family Branch & Residence Record: Avery Hicks — Valparaiso & West Lafayette (Purdue), Ind.",
+    "id": priv(692),
+    "title": priv(693),
     "year": "Present · Family Roll",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Hicks–Gerding Family Archive Registry",
     "citation": "Hicks–Kimbrell–Holt–Gerding Living Family Registry · Valparaiso & West Lafayette (Purdue), Ind.",
     "sheetHeader": "CONTEMPORARY FAMILY GEOGRAPHY & KINSHIP DOSSIER",
-    "imageUrl": "./docs/tree/plates/doc-modern-residence-avery-hicks.svg",
-    "summary": "Living family branch and geographic residence record for Avery Hicks (Valparaiso & West Lafayette (Purdue), Ind.).",
-    "abstractNotes": "Contemporary family archive dossier for Avery Hicks in Valparaiso & West Lafayette (Purdue), Ind.. Raised in Valparaiso, Indiana, by Kevin and Cindy Hicks alongside Carson, Xavier, and Maddie, and carried the third-generation Boilermaker torch onto the Purdue University campus to the immense pride of grandfa",
+    "imageUrl": priv(694),
+    "summary": priv(695),
+    "abstractNotes": priv(696),
     "relatedPersonIds": [
-      "avery-hicks",
-      "kevin-hicks",
-      "cindy-hicks"
+      priv(37),
+      priv(21),
+      priv(35)
     ]
   },
   {
-    "id": "doc-vital-birth-carson-hicks",
-    "title": "Birth & Parentage Record: Carson Hicks (Modern Register)",
+    "id": priv(697),
+    "title": priv(698),
     "year": "Modern Register · Birth",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Valparaiso, Ind. Vital & Parish Archives",
     "citation": "Vital & Genealogical Register · Valparaiso, Ind. (Modern Register)",
     "sheetHeader": "COUNTY & STATE VITAL BIRTH LEDGER",
-    "imageUrl": "./docs/tree/plates/doc-vital-birth-carson-hicks.svg",
-    "summary": "Primary birth and parentage abstract for Carson Hicks in Valparaiso, Ind., linking Kevin Hicks and Cindy Hicks.",
-    "abstractNotes": "Establishes the birth and parentage of Carson Hicks (Living) in Valparaiso, Ind.. Raised in Valparaiso, Indiana, by Kevin and Cindy Hicks alongside Avery, Xavier, and Maddie; shared a deep love of exploring historical places with grandfather Bob Hicks.",
+    "imageUrl": priv(699),
+    "summary": priv(700),
+    "abstractNotes": priv(701),
     "relatedPersonIds": [
-      "carson-hicks",
-      "kevin-hicks",
-      "cindy-hicks"
+      priv(39),
+      priv(21),
+      priv(35)
     ]
   },
   {
-    "id": "doc-service-deed-carson-hicks",
-    "title": "Civic & Land Record: Carson Hicks — 16th Generation of the Hicks–Bliss–Mayflower–Kimbrell Tree",
+    "id": priv(702),
+    "title": priv(703),
     "year": "20th–21st C. · Ledger",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Valparaiso, Ind. Land & Civic Archives",
     "citation": "Town Proprietor, Deed & Civic Rolls · Valparaiso, Ind.",
     "sheetHeader": "CIVIC APPOINTMENT, OCCUPATIONAL & LAND DEED LEDGER",
-    "imageUrl": "./docs/tree/plates/doc-service-deed-carson-hicks.svg",
-    "summary": "Documented land, trade, and civic dossier for Carson Hicks in Valparaiso, Ind..",
-    "abstractNotes": "Primary service, occupational, or land-tenure record for Carson Hicks: Raised in Valparaiso, Indiana, by Kevin and Cindy Hicks alongside Avery, Xavier, and Maddie; shared a deep love of exploring historical places with grandfather Bob Hicks.",
+    "imageUrl": priv(704),
+    "summary": priv(705),
+    "abstractNotes": priv(706),
     "relatedPersonIds": [
-      "carson-hicks"
+      priv(39)
     ]
   },
   {
-    "id": "doc-modern-residence-carson-hicks",
-    "title": "Family Branch & Residence Record: Carson Hicks — Valparaiso, Ind.",
+    "id": priv(707),
+    "title": priv(708),
     "year": "Present · Family Roll",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Hicks–Gerding Family Archive Registry",
     "citation": "Hicks–Kimbrell–Holt–Gerding Living Family Registry · Valparaiso, Ind.",
     "sheetHeader": "CONTEMPORARY FAMILY GEOGRAPHY & KINSHIP DOSSIER",
-    "imageUrl": "./docs/tree/plates/doc-modern-residence-carson-hicks.svg",
-    "summary": "Living family branch and geographic residence record for Carson Hicks (Valparaiso, Ind.).",
-    "abstractNotes": "Contemporary family archive dossier for Carson Hicks in Valparaiso, Ind.. Raised in Valparaiso, Indiana, by Kevin and Cindy Hicks alongside Avery, Xavier, and Maddie; shared a deep love of exploring historical places with grandfather Bob Hicks.",
+    "imageUrl": priv(709),
+    "summary": priv(710),
+    "abstractNotes": priv(711),
     "relatedPersonIds": [
-      "carson-hicks",
-      "kevin-hicks",
-      "cindy-hicks"
+      priv(39),
+      priv(21),
+      priv(35)
     ]
   },
   {
-    "id": "doc-vital-birth-xavier-hicks",
-    "title": "Birth & Parentage Record: Xavier Hicks (Modern Register)",
+    "id": priv(712),
+    "title": priv(713),
     "year": "Modern Register · Birth",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Valparaiso, Ind. Vital & Parish Archives",
     "citation": "Vital & Genealogical Register · Valparaiso, Ind. (Modern Register)",
     "sheetHeader": "COUNTY & STATE VITAL BIRTH LEDGER",
-    "imageUrl": "./docs/tree/plates/doc-vital-birth-xavier-hicks.svg",
-    "summary": "Primary birth and parentage abstract for Xavier Hicks in Valparaiso, Ind., linking Kevin Hicks and Cindy Hicks.",
-    "abstractNotes": "Establishes the birth and parentage of Xavier Hicks (Living) in Valparaiso, Ind.. Raised in Valparaiso, Indiana, by Kevin and Cindy Hicks alongside Avery, Carson, and Maddie; always ready with curious questions for his grandfather Bob Hicks — and carries the direct patern",
+    "imageUrl": priv(714),
+    "summary": priv(715),
+    "abstractNotes": priv(716),
     "relatedPersonIds": [
-      "xavier-hicks",
-      "kevin-hicks",
-      "cindy-hicks"
+      priv(41),
+      priv(21),
+      priv(35)
     ]
   },
   {
-    "id": "doc-service-deed-xavier-hicks",
-    "title": "Civic & Land Record: Xavier Hicks — 16th Generation of the Hicks–Bliss–Mayflower–Kimbrell Tree",
+    "id": priv(717),
+    "title": priv(718),
     "year": "20th–21st C. · Ledger",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Valparaiso, Ind. Land & Civic Archives",
     "citation": "Town Proprietor, Deed & Civic Rolls · Valparaiso, Ind.",
     "sheetHeader": "CIVIC APPOINTMENT, OCCUPATIONAL & LAND DEED LEDGER",
-    "imageUrl": "./docs/tree/plates/doc-service-deed-xavier-hicks.svg",
-    "summary": "Documented land, trade, and civic dossier for Xavier Hicks in Valparaiso, Ind..",
-    "abstractNotes": "Primary service, occupational, or land-tenure record for Xavier Hicks: Raised in Valparaiso, Indiana, by Kevin and Cindy Hicks alongside Avery, Carson, and Maddie; always ready with curious questions for his grandfather Bob Hicks — and carries the direct paternal Hicks surname unbroken from",
+    "imageUrl": priv(719),
+    "summary": priv(720),
+    "abstractNotes": priv(721),
     "relatedPersonIds": [
-      "xavier-hicks"
+      priv(41)
     ]
   },
   {
-    "id": "doc-modern-residence-xavier-hicks",
-    "title": "Family Branch & Residence Record: Xavier Hicks — Valparaiso, Ind.",
+    "id": priv(722),
+    "title": priv(723),
     "year": "Present · Family Roll",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Hicks–Gerding Family Archive Registry",
     "citation": "Hicks–Kimbrell–Holt–Gerding Living Family Registry · Valparaiso, Ind.",
     "sheetHeader": "CONTEMPORARY FAMILY GEOGRAPHY & KINSHIP DOSSIER",
-    "imageUrl": "./docs/tree/plates/doc-modern-residence-xavier-hicks.svg",
-    "summary": "Living family branch and geographic residence record for Xavier Hicks (Valparaiso, Ind.).",
-    "abstractNotes": "Contemporary family archive dossier for Xavier Hicks in Valparaiso, Ind.. Raised in Valparaiso, Indiana, by Kevin and Cindy Hicks alongside Avery, Carson, and Maddie; always ready with curious questions for his grandfather Bob Hicks — and carries the direct paternal Hicks surname unb",
+    "imageUrl": priv(724),
+    "summary": priv(725),
+    "abstractNotes": priv(726),
     "relatedPersonIds": [
-      "xavier-hicks",
-      "kevin-hicks",
-      "cindy-hicks"
+      priv(41),
+      priv(21),
+      priv(35)
     ]
   },
   {
-    "id": "doc-vital-birth-maddie-hicks",
-    "title": "Birth & Parentage Record: Maddie Hicks (Modern Register)",
+    "id": priv(727),
+    "title": priv(728),
     "year": "Modern Register · Birth",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Valparaiso, Ind. Vital & Parish Archives",
     "citation": "Vital & Genealogical Register · Valparaiso, Ind. (Modern Register)",
     "sheetHeader": "COUNTY & STATE VITAL BIRTH LEDGER",
-    "imageUrl": "./docs/tree/plates/doc-vital-birth-maddie-hicks.svg",
-    "summary": "Primary birth and parentage abstract for Maddie Hicks in Valparaiso, Ind., linking Kevin Hicks and Cindy Hicks.",
-    "abstractNotes": "Establishes the birth and parentage of Maddie Hicks (Living) in Valparaiso, Ind.. Raised in Valparaiso, Indiana, by Kevin and Cindy Hicks alongside Avery, Carson, and Xavier; coined her grandfather Bob Hicks’s favorite title \"GrandBob\" — and was affectionately dubbed \"Bob",
+    "imageUrl": priv(729),
+    "summary": priv(730),
+    "abstractNotes": priv(731),
     "relatedPersonIds": [
-      "maddie-hicks",
-      "kevin-hicks",
-      "cindy-hicks"
+      priv(43),
+      priv(21),
+      priv(35)
     ]
   },
   {
-    "id": "doc-service-deed-maddie-hicks",
-    "title": "Civic & Land Record: Maddie Hicks — 16th Generation of the Hicks–Bliss–Mayflower–Kimbrell Tree",
+    "id": priv(732),
+    "title": priv(733),
     "year": "20th–21st C. · Ledger",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Valparaiso, Ind. Land & Civic Archives",
     "citation": "Town Proprietor, Deed & Civic Rolls · Valparaiso, Ind.",
     "sheetHeader": "CIVIC APPOINTMENT, OCCUPATIONAL & LAND DEED LEDGER",
-    "imageUrl": "./docs/tree/plates/doc-service-deed-maddie-hicks.svg",
-    "summary": "Documented land, trade, and civic dossier for Maddie Hicks in Valparaiso, Ind..",
-    "abstractNotes": "Primary service, occupational, or land-tenure record for Maddie Hicks: Raised in Valparaiso, Indiana, by Kevin and Cindy Hicks alongside Avery, Carson, and Xavier; coined her grandfather Bob Hicks’s favorite title \"GrandBob\" — and was affectionately dubbed \"Bobbette\" in return.",
+    "imageUrl": priv(734),
+    "summary": priv(735),
+    "abstractNotes": priv(736),
     "relatedPersonIds": [
-      "maddie-hicks"
+      priv(43)
     ]
   },
   {
-    "id": "doc-modern-residence-maddie-hicks",
-    "title": "Family Branch & Residence Record: Maddie Hicks — Valparaiso, Ind.",
+    "id": priv(737),
+    "title": priv(738),
     "year": "Present · Family Roll",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Hicks–Gerding Family Archive Registry",
     "citation": "Hicks–Kimbrell–Holt–Gerding Living Family Registry · Valparaiso, Ind.",
     "sheetHeader": "CONTEMPORARY FAMILY GEOGRAPHY & KINSHIP DOSSIER",
-    "imageUrl": "./docs/tree/plates/doc-modern-residence-maddie-hicks.svg",
-    "summary": "Living family branch and geographic residence record for Maddie Hicks (Valparaiso, Ind.).",
-    "abstractNotes": "Contemporary family archive dossier for Maddie Hicks in Valparaiso, Ind.. Raised in Valparaiso, Indiana, by Kevin and Cindy Hicks alongside Avery, Carson, and Xavier; coined her grandfather Bob Hicks’s favorite title \"GrandBob\" — and was affectionately dubbed \"Bobbette\" in return.",
+    "imageUrl": priv(739),
+    "summary": priv(740),
+    "abstractNotes": priv(741),
     "relatedPersonIds": [
-      "maddie-hicks",
-      "kevin-hicks",
-      "cindy-hicks"
+      priv(43),
+      priv(21),
+      priv(35)
     ]
   },
   {
-    "id": "doc-vital-birth-ryan-hicks",
-    "title": "Birth & Parentage Record: Ryan Hicks (1981)",
+    "id": priv(742),
+    "title": priv(743),
     "year": "1981 · Birth",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Lafayette, Tippecanoe Co., Ind. Vital & Parish Archives",
-    "citation": "Vital & Genealogical Register · Lafayette, Tippecanoe Co., Ind. (1981)",
+    "citation": priv(744),
     "sheetHeader": "COUNTY & STATE VITAL BIRTH LEDGER",
-    "imageUrl": "./docs/tree/plates/doc-vital-birth-ryan-hicks.svg",
-    "summary": "Primary birth and parentage abstract for Ryan Hicks in Lafayette, Tippecanoe Co., Ind., linking Robert Peter \"Bob\" Hicks and Sarah Jane (Kimbrell) Hicks.",
-    "abstractNotes": "Establishes the birth and parentage of Ryan Hicks (b. 1981) in Lafayette, Tippecanoe Co., Ind.. Born in Lafayette, Indiana, in 1981 to Robert Peter \"Bob\" Hicks and Sarah Jane (Kimbrell) Hicks; raised alongside sister Kelly (Hicks) Gerding and brother Kevin Hicks where Upstate New York ",
+    "imageUrl": priv(745),
+    "summary": priv(746),
+    "abstractNotes": priv(747),
     "relatedPersonIds": [
-      "ryan-hicks",
+      priv(17),
       "bob-hicks",
-      "sarah-kimbrell"
+      priv(8)
     ]
   },
   {
-    "id": "doc-service-deed-ryan-hicks",
-    "title": "Civic & Land Record: Ryan Hicks — Chronicle Author · Son of Bob & Sarah Hicks",
+    "id": priv(748),
+    "title": priv(749),
     "year": "20th–21st C. · Ledger",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Lafayette, Ind. Land & Civic Archives",
     "citation": "Town Proprietor, Deed & Civic Rolls · Lafayette, Ind.",
     "sheetHeader": "CIVIC APPOINTMENT, OCCUPATIONAL & LAND DEED LEDGER",
-    "imageUrl": "./docs/tree/plates/doc-service-deed-ryan-hicks.svg",
-    "summary": "Documented land, trade, and civic dossier for Ryan Hicks in Lafayette, Ind..",
-    "abstractNotes": "Primary service, occupational, or land-tenure record for Ryan Hicks: Born in Lafayette, Indiana, in 1981 to Robert Peter \"Bob\" Hicks and Sarah Jane (Kimbrell) Hicks; raised alongside sister Kelly (Hicks) Gerding and brother Kevin Hicks where Upstate New York academic and County Cavan / Mo",
+    "imageUrl": priv(750),
+    "summary": priv(751),
+    "abstractNotes": priv(752),
     "relatedPersonIds": [
-      "ryan-hicks"
+      priv(17)
     ]
   },
   {
-    "id": "doc-modern-residence-ryan-hicks",
-    "title": "Family Branch & Residence Record: Ryan Hicks — Lafayette, Ind.",
+    "id": priv(753),
+    "title": priv(754),
     "year": "Present · Family Roll",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Hicks–Gerding Family Archive Registry",
     "citation": "Hicks–Kimbrell–Holt–Gerding Living Family Registry · Lafayette, Ind.",
     "sheetHeader": "CONTEMPORARY FAMILY GEOGRAPHY & KINSHIP DOSSIER",
-    "imageUrl": "./docs/tree/plates/doc-modern-residence-ryan-hicks.svg",
-    "summary": "Living family branch and geographic residence record for Ryan Hicks (Lafayette, Ind.).",
-    "abstractNotes": "Contemporary family archive dossier for Ryan Hicks in Lafayette, Ind.. Born in Lafayette, Indiana, in 1981 to Robert Peter \"Bob\" Hicks and Sarah Jane (Kimbrell) Hicks; raised alongside sister Kelly (Hicks) Gerding and brother Kevin Hicks where Upstate New York academic and County ",
+    "imageUrl": priv(755),
+    "summary": priv(756),
+    "abstractNotes": priv(757),
     "relatedPersonIds": [
-      "ryan-hicks",
+      priv(17),
       "bob-hicks",
-      "sarah-kimbrell"
+      priv(8)
     ]
   },
   {
-    "id": "doc-vital-birth-kelly-gerding",
-    "title": "Birth & Parentage Record: Kelly (Hicks) Gerding (Lafayette, Tippecanoe Co., Ind.)",
+    "id": priv(758),
+    "title": priv(759),
     "year": "Lafayette, Tippecanoe Co., Ind. · Birth",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Lafayette, Ind. Vital & Parish Archives",
     "citation": "Vital & Genealogical Register · Lafayette, Ind. (Lafayette, Tippecanoe Co., Ind.)",
     "sheetHeader": "COUNTY & STATE VITAL BIRTH LEDGER",
-    "imageUrl": "./docs/tree/plates/doc-vital-birth-kelly-gerding.svg",
-    "summary": "Primary birth and parentage abstract for Kelly (Hicks) Gerding in Lafayette, Ind., linking Robert Peter \"Bob\" Hicks and Sarah Jane (Kimbrell) Hicks.",
-    "abstractNotes": "Establishes the birth and parentage of Kelly (Hicks) Gerding (Living) in Lafayette, Ind.. Daughter of Bob and Sarah (Kimbrell) Hicks of Lafayette. Attended the University of Missouri in Columbia, where she was active in Kappa Delta and served as an executive officer of the Missou",
+    "imageUrl": priv(760),
+    "summary": priv(761),
+    "abstractNotes": priv(762),
     "relatedPersonIds": [
-      "kelly-gerding",
+      priv(19),
       "bob-hicks",
-      "sarah-kimbrell"
+      priv(8)
     ]
   },
   {
-    "id": "doc-vital-marriage-kelly-gerding",
-    "title": "Marriage Ledger Entry: Kelly (Hicks) Gerding & Ryan Gerding",
+    "id": priv(763),
+    "title": priv(764),
     "year": "Family Register · Marriage",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Columbia (Mizzou) Civil & Church Marriage Registers",
     "citation": "Marriage Register & Compiled Family Roll · Columbia (Mizzou) (Family Register)",
     "sheetHeader": "PARISH & CIVIL MARRIAGE SOLEMNIZATION REGISTER",
-    "imageUrl": "./docs/tree/plates/doc-vital-marriage-kelly-gerding.svg",
-    "summary": "Marriage record uniting Kelly (Hicks) Gerding and Ryan Gerding (Lee’s Summit, Mo.) in Columbia (Mizzou).",
-    "abstractNotes": "Documents the marriage covenant of Kelly (Hicks) Gerding (Ryan Gerding (Lee’s Summit, Mo.)) in Columbia (Mizzou), uniting allied branches of the archive.",
+    "imageUrl": priv(765),
+    "summary": priv(766),
+    "abstractNotes": priv(767),
     "relatedPersonIds": [
-      "kelly-gerding",
+      priv(19),
       "bob-hicks",
-      "sarah-kimbrell"
+      priv(8)
     ]
   },
   {
-    "id": "doc-service-deed-kelly-gerding",
-    "title": "Civic & Land Record: Kelly (Hicks) Gerding — Mizzou Student Leader & Kansas City Tiger Ball Chair",
+    "id": priv(768),
+    "title": priv(769),
     "year": "20th–21st C. · Ledger",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Lee’s Summit, Mo. Land & Civic Archives",
     "citation": "Town Proprietor, Deed & Civic Rolls · Lee’s Summit, Mo.",
     "sheetHeader": "CIVIC APPOINTMENT, OCCUPATIONAL & LAND DEED LEDGER",
-    "imageUrl": "./docs/tree/plates/doc-service-deed-kelly-gerding.svg",
-    "summary": "Documented land, trade, and civic dossier for Kelly (Hicks) Gerding in Lee’s Summit, Mo..",
-    "abstractNotes": "Primary service, occupational, or land-tenure record for Kelly (Hicks) Gerding: Daughter of Bob and Sarah (Kimbrell) Hicks of Lafayette. Attended the University of Missouri in Columbia, where she was active in Kappa Delta and served as an executive officer of the Missouri Students Association (MSA) ",
+    "imageUrl": priv(770),
+    "summary": priv(771),
+    "abstractNotes": priv(772),
     "relatedPersonIds": [
-      "kelly-gerding"
+      priv(19)
     ]
   },
   {
-    "id": "doc-modern-residence-kelly-gerding",
-    "title": "Family Branch & Residence Record: Kelly (Hicks) Gerding — Lee’s Summit, Mo.",
+    "id": priv(773),
+    "title": priv(774),
     "year": "Present · Family Roll",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Hicks–Gerding Family Archive Registry",
     "citation": "Hicks–Kimbrell–Holt–Gerding Living Family Registry · Lee’s Summit, Mo.",
     "sheetHeader": "CONTEMPORARY FAMILY GEOGRAPHY & KINSHIP DOSSIER",
-    "imageUrl": "./docs/tree/plates/doc-modern-residence-kelly-gerding.svg",
-    "summary": "Living family branch and geographic residence record for Kelly (Hicks) Gerding (Lafayette, Ind. -> Columbia (Mizzou) -> Lee’s Summit, Mo.).",
-    "abstractNotes": "Contemporary family archive dossier for Kelly (Hicks) Gerding in Lee’s Summit, Mo.. Daughter of Bob and Sarah (Kimbrell) Hicks of Lafayette. Attended the University of Missouri in Columbia, where she was active in Kappa Delta and served as an executive officer of the Missouri Students Associat",
+    "imageUrl": priv(775),
+    "summary": priv(776),
+    "abstractNotes": priv(777),
     "relatedPersonIds": [
-      "kelly-gerding",
+      priv(19),
       "bob-hicks",
-      "sarah-kimbrell"
+      priv(8)
     ]
   },
   {
-    "id": "doc-vital-birth-ryan-gerding",
-    "title": "Birth & Parentage Record: Ryan Gerding (Modern Register)",
+    "id": priv(778),
+    "title": priv(779),
     "year": "Modern Register · Birth",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Missouri Vital & Parish Archives",
     "citation": "Vital & Genealogical Register · Missouri (Modern Register)",
     "sheetHeader": "COUNTY & STATE VITAL BIRTH LEDGER",
-    "imageUrl": "./docs/tree/plates/doc-vital-birth-ryan-gerding.svg",
-    "summary": "Primary birth and parentage abstract for Ryan Gerding in Missouri, linking Mike Gerding and Linda Gerding.",
-    "abstractNotes": "Establishes the birth and parentage of Ryan Gerding (Living) in Missouri. Son of Mike and Linda Gerding of Lee’s Summit and grandson of WWII U.S. Navy veteran Leroy George Gerding and Carrie Anna (Biesemeyer) Gerding of Boonville and New Franklin, Missouri. Served",
+    "imageUrl": priv(780),
+    "summary": priv(781),
+    "abstractNotes": priv(782),
     "relatedPersonIds": [
-      "ryan-gerding",
-      "mike-gerding",
-      "linda-gerding"
+      priv(24),
+      priv(12),
+      priv(27)
     ]
   },
   {
-    "id": "doc-vital-marriage-ryan-gerding",
-    "title": "Marriage Ledger Entry: Ryan Gerding & Kelly Hicks Gerding",
+    "id": priv(783),
+    "title": priv(784),
     "year": "Family Register · Marriage",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Columbia (Mizzou) Civil & Church Marriage Registers",
     "citation": "Marriage Register & Compiled Family Roll · Columbia (Mizzou) (Family Register)",
     "sheetHeader": "PARISH & CIVIL MARRIAGE SOLEMNIZATION REGISTER",
-    "imageUrl": "./docs/tree/plates/doc-vital-marriage-ryan-gerding.svg",
-    "summary": "Marriage record uniting Ryan Gerding and Kelly Hicks Gerding in Columbia (Mizzou).",
-    "abstractNotes": "Documents the marriage covenant of Ryan Gerding (Kelly Hicks Gerding) in Columbia (Mizzou), uniting allied branches of the archive.",
+    "imageUrl": priv(785),
+    "summary": priv(786),
+    "abstractNotes": priv(787),
     "relatedPersonIds": [
-      "ryan-gerding",
-      "mike-gerding",
-      "linda-gerding"
+      priv(24),
+      priv(12),
+      priv(27)
     ]
   },
   {
-    "id": "doc-service-deed-ryan-gerding",
-    "title": "Civic & Land Record: Ryan Gerding — Chief Public Relations Officer (EAG) & Former TV Journalis",
+    "id": priv(788),
+    "title": priv(789),
     "year": "20th–21st C. · Ledger",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Lee’s Summit & Kansas City, Mo. Land & Civic Archives",
     "citation": "Town Proprietor, Deed & Civic Rolls · Lee’s Summit & Kansas City, Mo.",
     "sheetHeader": "CIVIC APPOINTMENT, OCCUPATIONAL & LAND DEED LEDGER",
-    "imageUrl": "./docs/tree/plates/doc-service-deed-ryan-gerding.svg",
-    "summary": "Documented land, trade, and civic dossier for Ryan Gerding in Lee’s Summit & Kansas City, Mo..",
-    "abstractNotes": "Primary service, occupational, or land-tenure record for Ryan Gerding: Son of Mike and Linda Gerding of Lee’s Summit and grandson of WWII U.S. Navy veteran Leroy George Gerding and Carrie Anna (Biesemeyer) Gerding of Boonville and New Franklin, Missouri. Served as Vice President of the Miss",
+    "imageUrl": priv(790),
+    "summary": priv(791),
+    "abstractNotes": priv(792),
     "relatedPersonIds": [
-      "ryan-gerding"
+      priv(24)
     ]
   },
   {
-    "id": "doc-modern-residence-ryan-gerding",
-    "title": "Family Branch & Residence Record: Ryan Gerding — Lee’s Summit & Kansas City, Mo.",
+    "id": priv(793),
+    "title": priv(794),
     "year": "Present · Family Roll",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Hicks–Gerding Family Archive Registry",
     "citation": "Hicks–Kimbrell–Holt–Gerding Living Family Registry · Lee’s Summit & Kansas City, Mo.",
     "sheetHeader": "CONTEMPORARY FAMILY GEOGRAPHY & KINSHIP DOSSIER",
-    "imageUrl": "./docs/tree/plates/doc-modern-residence-ryan-gerding.svg",
-    "summary": "Living family branch and geographic residence record for Ryan Gerding (Missouri -> Columbia (Mizzou) -> Lee’s Summit & Kansas City, Mo.).",
-    "abstractNotes": "Contemporary family archive dossier for Ryan Gerding in Lee’s Summit & Kansas City, Mo.. Son of Mike and Linda Gerding of Lee’s Summit and grandson of WWII U.S. Navy veteran Leroy George Gerding and Carrie Anna (Biesemeyer) Gerding of Boonville and New Franklin, Missouri. Served as Vice President o",
+    "imageUrl": priv(795),
+    "summary": priv(796),
+    "abstractNotes": priv(797),
     "relatedPersonIds": [
-      "ryan-gerding",
-      "mike-gerding",
-      "linda-gerding"
+      priv(24),
+      priv(12),
+      priv(27)
     ]
   },
   {
-    "id": "doc-vital-birth-kevin-hicks",
-    "title": "Birth & Parentage Record: Kevin Hicks (Lafayette, Tippecanoe Co., Ind.)",
+    "id": priv(798),
+    "title": priv(799),
     "year": "Lafayette, Tippecanoe Co., Ind. · Birth",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Lafayette, Ind. Vital & Parish Archives",
     "citation": "Vital & Genealogical Register · Lafayette, Ind. (Lafayette, Tippecanoe Co., Ind.)",
     "sheetHeader": "COUNTY & STATE VITAL BIRTH LEDGER",
-    "imageUrl": "./docs/tree/plates/doc-vital-birth-kevin-hicks.svg",
-    "summary": "Primary birth and parentage abstract for Kevin Hicks in Lafayette, Ind., linking Robert Peter \"Bob\" Hicks and Sarah Jane (Kimbrell) Hicks.",
-    "abstractNotes": "Establishes the birth and parentage of Kevin Hicks (Living) in Lafayette, Ind.. Son of Bob and Sarah (Kimbrell) Hicks of Lafayette; resides in Valparaiso, Indiana, with his wife Cindy Hicks, where they raised four children: Avery, Carson, Xavier, and Maddie Hicks.",
+    "imageUrl": priv(800),
+    "summary": priv(801),
+    "abstractNotes": priv(802),
     "relatedPersonIds": [
-      "kevin-hicks",
+      priv(21),
       "bob-hicks",
-      "sarah-kimbrell"
+      priv(8)
     ]
   },
   {
-    "id": "doc-vital-marriage-kevin-hicks",
-    "title": "Marriage Ledger Entry: Kevin Hicks & Cindy Hicks",
+    "id": priv(803),
+    "title": priv(804),
     "year": "Family Register · Marriage",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Valparaiso, Ind. Civil & Church Marriage Registers",
     "citation": "Marriage Register & Compiled Family Roll · Valparaiso, Ind. (Family Register)",
     "sheetHeader": "PARISH & CIVIL MARRIAGE SOLEMNIZATION REGISTER",
-    "imageUrl": "./docs/tree/plates/doc-vital-marriage-kevin-hicks.svg",
-    "summary": "Marriage record uniting Kevin Hicks and Cindy Hicks in Valparaiso, Ind..",
-    "abstractNotes": "Documents the marriage covenant of Kevin Hicks (Cindy Hicks) in Valparaiso, Ind., uniting allied branches of the archive.",
+    "imageUrl": priv(805),
+    "summary": priv(806),
+    "abstractNotes": priv(807),
     "relatedPersonIds": [
-      "kevin-hicks",
+      priv(21),
       "bob-hicks",
-      "sarah-kimbrell"
+      priv(8)
     ]
   },
   {
-    "id": "doc-service-deed-kevin-hicks",
-    "title": "Civic & Land Record: Kevin Hicks — Son of Bob & Sarah Hicks · Father of Avery, Carson, Xavier",
+    "id": priv(808),
+    "title": priv(809),
     "year": "20th–21st C. · Ledger",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Valparaiso, Ind. Land & Civic Archives",
     "citation": "Town Proprietor, Deed & Civic Rolls · Valparaiso, Ind.",
     "sheetHeader": "CIVIC APPOINTMENT, OCCUPATIONAL & LAND DEED LEDGER",
-    "imageUrl": "./docs/tree/plates/doc-service-deed-kevin-hicks.svg",
-    "summary": "Documented land, trade, and civic dossier for Kevin Hicks in Valparaiso, Ind..",
-    "abstractNotes": "Primary service, occupational, or land-tenure record for Kevin Hicks: Son of Bob and Sarah (Kimbrell) Hicks of Lafayette; resides in Valparaiso, Indiana, with his wife Cindy Hicks, where they raised four children: Avery, Carson, Xavier, and Maddie Hicks.",
+    "imageUrl": priv(810),
+    "summary": priv(811),
+    "abstractNotes": priv(812),
     "relatedPersonIds": [
-      "kevin-hicks"
+      priv(21)
     ]
   },
   {
-    "id": "doc-modern-residence-kevin-hicks",
-    "title": "Family Branch & Residence Record: Kevin Hicks — Valparaiso, Ind.",
+    "id": priv(813),
+    "title": priv(814),
     "year": "Present · Family Roll",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Hicks–Gerding Family Archive Registry",
     "citation": "Hicks–Kimbrell–Holt–Gerding Living Family Registry · Valparaiso, Ind.",
     "sheetHeader": "CONTEMPORARY FAMILY GEOGRAPHY & KINSHIP DOSSIER",
-    "imageUrl": "./docs/tree/plates/doc-modern-residence-kevin-hicks.svg",
-    "summary": "Living family branch and geographic residence record for Kevin Hicks (Lafayette, Ind. -> Valparaiso, Ind.).",
-    "abstractNotes": "Contemporary family archive dossier for Kevin Hicks in Valparaiso, Ind.. Son of Bob and Sarah (Kimbrell) Hicks of Lafayette; resides in Valparaiso, Indiana, with his wife Cindy Hicks, where they raised four children: Avery, Carson, Xavier, and Maddie Hicks.",
+    "imageUrl": priv(815),
+    "summary": priv(816),
+    "abstractNotes": priv(817),
     "relatedPersonIds": [
-      "kevin-hicks",
+      priv(21),
       "bob-hicks",
-      "sarah-kimbrell"
+      priv(8)
     ]
   },
   {
-    "id": "doc-vital-birth-cindy-hicks",
-    "title": "Birth & Parentage Record: Cindy Hicks (Modern Register)",
+    "id": priv(818),
+    "title": priv(819),
     "year": "Modern Register · Birth",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Valparaiso, Porter Co., Ind. Vital & Parish Archives",
     "citation": "Vital & Genealogical Register · Valparaiso, Porter Co., Ind. (Modern Register)",
     "sheetHeader": "COUNTY & STATE VITAL BIRTH LEDGER",
-    "imageUrl": "./docs/tree/plates/doc-vital-birth-cindy-hicks.svg",
-    "summary": "Primary birth and parentage abstract for Cindy Hicks in Valparaiso, Porter Co., Ind., linking Recorded in Parish Frontier and Recorded in Family Register.",
-    "abstractNotes": "Establishes the birth and parentage of Cindy Hicks (Living) in Valparaiso, Porter Co., Ind.. Wife of Kevin Hicks in Valparaiso, Indiana, and mother of Avery, Carson, Xavier, and Maddie Hicks.",
+    "imageUrl": priv(820),
+    "summary": priv(821),
+    "abstractNotes": priv(822),
     "relatedPersonIds": [
-      "cindy-hicks"
+      priv(35)
     ]
   },
   {
-    "id": "doc-vital-marriage-cindy-hicks",
-    "title": "Marriage Ledger Entry: Cindy Hicks & Kevin Hicks",
+    "id": priv(823),
+    "title": priv(824),
     "year": "Family Register · Marriage",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Valparaiso, Porter Co., Ind. Civil & Church Marriage Registers",
     "citation": "Marriage Register & Compiled Family Roll · Valparaiso, Porter Co., Ind. (Family Register)",
     "sheetHeader": "PARISH & CIVIL MARRIAGE SOLEMNIZATION REGISTER",
-    "imageUrl": "./docs/tree/plates/doc-vital-marriage-cindy-hicks.svg",
-    "summary": "Marriage record uniting Cindy Hicks and Kevin Hicks in Valparaiso, Porter Co., Ind..",
-    "abstractNotes": "Documents the marriage covenant of Cindy Hicks (Kevin Hicks) in Valparaiso, Porter Co., Ind., uniting allied branches of the archive.",
+    "imageUrl": priv(825),
+    "summary": priv(826),
+    "abstractNotes": priv(827),
     "relatedPersonIds": [
-      "cindy-hicks"
+      priv(35)
     ]
   },
   {
-    "id": "doc-modern-residence-cindy-hicks",
-    "title": "Family Branch & Residence Record: Cindy Hicks — Valparaiso, Porter Co., Ind.",
+    "id": priv(828),
+    "title": priv(829),
     "year": "Present · Family Roll",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Hicks–Gerding Family Archive Registry",
     "citation": "Hicks–Kimbrell–Holt–Gerding Living Family Registry · Valparaiso, Porter Co., Ind.",
     "sheetHeader": "CONTEMPORARY FAMILY GEOGRAPHY & KINSHIP DOSSIER",
-    "imageUrl": "./docs/tree/plates/doc-modern-residence-cindy-hicks.svg",
-    "summary": "Living family branch and geographic residence record for Cindy Hicks (Valparaiso, Porter Co., Ind.).",
-    "abstractNotes": "Contemporary family archive dossier for Cindy Hicks in Valparaiso, Porter Co., Ind.. Wife of Kevin Hicks in Valparaiso, Indiana, and mother of Avery, Carson, Xavier, and Maddie Hicks.",
+    "imageUrl": priv(830),
+    "summary": priv(831),
+    "abstractNotes": priv(832),
     "relatedPersonIds": [
-      "cindy-hicks"
+      priv(35)
     ]
   },
   {
@@ -2092,7 +2093,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "sheetHeader": "COUNTY & STATE VITAL BIRTH LEDGER",
     "imageUrl": "./docs/tree/plates/doc-vital-birth-bob-hicks.svg",
     "summary": "Primary birth and parentage abstract for Robert Peter \"Bob\" Hicks in Syracuse, Onondaga Co., N.Y., linking Dr. Charles Robert Hicks and Ruth Frances (Muller) Hicks.",
-    "abstractNotes": "Establishes the birth and parentage of Robert Peter \"Bob\" Hicks (1950–2019) in Syracuse, Onondaga Co., N.Y.. Born Jan. 12, 1950 in Syracuse, N.Y., moving at age three to 1016 S. 22nd Street in Lafayette (recorded at age six in the 1956 Buell Genealogy alongside brothers Bill and John). Married Sara",
+    "abstractNotes": priv(833),
     "relatedPersonIds": [
       "bob-hicks",
       "charles-hicks",
@@ -2101,16 +2102,16 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
   },
   {
     "id": "doc-vital-marriage-bob-hicks",
-    "title": "Marriage Ledger Entry: Robert Peter \"Bob\" Hicks & Sarah Jane Kimbrell",
+    "title": priv(834),
     "year": "1970 · Marriage",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "1016 S. 22nd St., Lafayette, Ind. (& Wanakena, N.Y. Summer Camp) Civil & Church Marriage Registers",
-    "citation": "Marriage Register & Compiled Family Roll · 1016 S. 22nd St., Lafayette, Ind. (& Wanakena, N.Y. Summer Camp) (1970)",
+    "citation": priv(835),
     "sheetHeader": "PARISH & CIVIL MARRIAGE SOLEMNIZATION REGISTER",
-    "imageUrl": "./docs/tree/plates/doc-vital-marriage-bob-hicks.svg",
-    "summary": "Marriage record uniting Robert Peter \"Bob\" Hicks and Sarah Jane Kimbrell (m. Aug. 1970, First Baptist Church, Lafayette) in 1016 S. 22nd St., Lafayette, Ind. (& Wanakena, N.Y. Summer Camp).",
-    "abstractNotes": "Documents the marriage covenant of Robert Peter \"Bob\" Hicks (Sarah Jane Kimbrell (m. Aug. 1970, First Baptist Church, Lafayette)) in 1016 S. 22nd St., Lafayette, Ind. (& Wanakena, N.Y. Summer Camp), uniting allied branches of the archive.",
+    "imageUrl": priv(836),
+    "summary": priv(837),
+    "abstractNotes": priv(838),
     "relatedPersonIds": [
       "bob-hicks",
       "charles-hicks",
@@ -2142,16 +2143,16 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "repository": "1016 S. 22nd St., Lafayette, Ind. (& Wanakena, N.Y. Summer Camp) Land & Civic Archives",
     "citation": "Town Proprietor, Deed & Civic Rolls · 1016 S. 22nd St., Lafayette, Ind. (& Wanakena, N.Y. Summer Camp)",
     "sheetHeader": "CIVIC APPOINTMENT, OCCUPATIONAL & LAND DEED LEDGER",
-    "imageUrl": "./docs/tree/plates/doc-service-deed-bob-hicks.svg",
+    "imageUrl": priv(839),
     "summary": "Documented land, trade, and civic dossier for Robert Peter \"Bob\" Hicks in 1016 S. 22nd St., Lafayette, Ind. (& Wanakena, N.Y. Summer Camp).",
-    "abstractNotes": "Primary service, occupational, or land-tenure record for Robert Peter \"Bob\" Hicks: Born Jan. 12, 1950 in Syracuse, N.Y., moving at age three to 1016 S. 22nd Street in Lafayette (recorded at age six in the 1956 Buell Genealogy alongside brothers Bill and John). Married Sarah Jane Kimbrell at First Bapti",
+    "abstractNotes": priv(840),
     "relatedPersonIds": [
       "bob-hicks"
     ]
   },
   {
     "id": "doc-memorial-bob-hicks",
-    "title": "Burial & Estate Record: Robert Peter \"Bob\" Hicks (1950–2019) — Lafayette, Tippecanoe Co., Ind.",
+    "title": priv(841),
     "year": "June 27, 2019 · Memorial",
     "era": "modern",
     "mediaKind": "scan",
@@ -2159,524 +2160,524 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "citation": "Cemetery Inscriptions & Probate Index · Lafayette, Tippecanoe Co., Ind. (June 27, 2019)",
     "sheetHeader": "CEMETERY MONUMENT INSCRIPTION & PROBATE ESTATE REGISTER",
     "imageUrl": "./docs/tree/plates/doc-memorial-bob-hicks.svg",
-    "summary": "Final resting place and estate abstract for Robert Peter \"Bob\" Hicks (1950–2019) in Lafayette, Tippecanoe Co., Ind..",
-    "abstractNotes": "Memorial inscription and probate/burial abstract for Robert Peter \"Bob\" Hicks (1950–2019) at Lafayette, Tippecanoe Co., Ind., completing a journey from Syracuse, N.Y..",
+    "summary": priv(842),
+    "abstractNotes": priv(843),
     "relatedPersonIds": [
       "bob-hicks"
     ]
   },
   {
-    "id": "doc-vital-birth-sarah-kimbrell",
-    "title": "Birth & Parentage Record: Sarah Jane (Kimbrell) Hicks (c. 1950)",
+    "id": priv(844),
+    "title": priv(845),
     "year": "c. 1950 · Birth",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Lafayette, Tippecanoe Co., Ind. Vital & Parish Archives",
     "citation": "Vital & Genealogical Register · Lafayette, Tippecanoe Co., Ind. (c. 1950)",
     "sheetHeader": "COUNTY & STATE VITAL BIRTH LEDGER",
-    "imageUrl": "./docs/tree/plates/doc-vital-birth-sarah-kimbrell.svg",
-    "summary": "Primary birth and parentage abstract for Sarah Jane (Kimbrell) Hicks in Lafayette, Tippecanoe Co., Ind., linking Leslie M. \"Les\" Kimbrell and Gertrude Jane (Holt) Kimbrell Schwartz.",
-    "abstractNotes": "Establishes the birth and parentage of Sarah Jane (Kimbrell) Hicks (b. c. 1950) in Lafayette, Tippecanoe Co., Ind.. Lafayette Jefferson High School graduate (Class of 1968) and 2001 inductee into the Lafayette Jeff Wall of Fame. Appointed to the Lafayette School Corporation (LSC) Board of School Trustees ",
+    "imageUrl": priv(846),
+    "summary": priv(847),
+    "abstractNotes": priv(848),
     "relatedPersonIds": [
-      "sarah-kimbrell",
+      priv(8),
       "les-kimbrell",
       "jane-holt"
     ]
   },
   {
-    "id": "doc-vital-marriage-sarah-kimbrell",
-    "title": "Marriage Ledger Entry: Sarah Jane (Kimbrell) Hicks & Robert Peter \"Bob\" Hicks",
+    "id": priv(849),
+    "title": priv(850),
     "year": "1970 · Marriage",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Lafayette, Ind. Civil & Church Marriage Registers",
-    "citation": "Marriage Register & Compiled Family Roll · Lafayette, Ind. (1970)",
+    "citation": priv(851),
     "sheetHeader": "PARISH & CIVIL MARRIAGE SOLEMNIZATION REGISTER",
-    "imageUrl": "./docs/tree/plates/doc-vital-marriage-sarah-kimbrell.svg",
-    "summary": "Marriage record uniting Sarah Jane (Kimbrell) Hicks and Robert Peter \"Bob\" Hicks (m. Aug. 1970, First Baptist Church, Lafayette) in Lafayette, Ind..",
-    "abstractNotes": "Documents the marriage covenant of Sarah Jane (Kimbrell) Hicks (Robert Peter \"Bob\" Hicks (m. Aug. 1970, First Baptist Church, Lafayette)) in Lafayette, Ind., uniting allied branches of the archive.",
+    "imageUrl": priv(852),
+    "summary": priv(853),
+    "abstractNotes": priv(854),
     "relatedPersonIds": [
-      "sarah-kimbrell",
+      priv(8),
       "les-kimbrell",
       "jane-holt"
     ]
   },
   {
-    "id": "doc-census-1950-sarah-kimbrell",
-    "title": "1950 U.S. Federal Census: Sarah Jane (Kimbrell) Hicks (Age ~0) in Lafayette, Ind.",
+    "id": priv(855),
+    "title": priv(856),
     "year": "1950 U.S. Census",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "U.S. National Archives (NARA) · 1950 Federal Census",
     "citation": "1950 U.S. Federal Census, Lafayette, Ind. (National Archives Microfilm Publication)",
     "sheetHeader": "UNITED STATES FEDERAL CENSUS · 1950 POPULATION SCHEDULE",
-    "imageUrl": "./docs/tree/plates/doc-census-1950-sarah-kimbrell.svg",
-    "summary": "1950 U.S. Federal Census enumeration establishing Sarah Jane (Kimbrell) Hicks’s residence in Lafayette, Ind. at approx. age 0.",
-    "abstractNotes": "1950 U.S. Federal Census population schedule placing Sarah Jane (Kimbrell) Hicks (approx. age 0) in Lafayette, Ind.. Establishes continuous residence along the Lafayette, Ind. migration path.",
+    "imageUrl": priv(857),
+    "summary": priv(858),
+    "abstractNotes": priv(859),
     "relatedPersonIds": [
-      "sarah-kimbrell"
+      priv(8)
     ]
   },
   {
-    "id": "doc-service-deed-sarah-kimbrell",
-    "title": "Civic & Land Record: Sarah Jane (Kimbrell) Hicks — 3x President, LSC Board of School Trustees · ISBA Regional",
+    "id": priv(860),
+    "title": priv(861),
     "year": "20th–21st C. · Ledger",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Lafayette, Ind. Land & Civic Archives",
     "citation": "Town Proprietor, Deed & Civic Rolls · Lafayette, Ind.",
     "sheetHeader": "CIVIC APPOINTMENT, OCCUPATIONAL & LAND DEED LEDGER",
-    "imageUrl": "./docs/tree/plates/doc-service-deed-sarah-kimbrell.svg",
-    "summary": "Documented land, trade, and civic dossier for Sarah Jane (Kimbrell) Hicks in Lafayette, Ind..",
-    "abstractNotes": "Primary service, occupational, or land-tenure record for Sarah Jane (Kimbrell) Hicks: Lafayette Jefferson High School graduate (Class of 1968) and 2001 inductee into the Lafayette Jeff Wall of Fame. Appointed to the Lafayette School Corporation (LSC) Board of School Trustees in 1987 and elected three time",
+    "imageUrl": priv(862),
+    "summary": priv(863),
+    "abstractNotes": priv(864),
     "relatedPersonIds": [
-      "sarah-kimbrell"
+      priv(8)
     ]
   },
   {
-    "id": "doc-modern-residence-sarah-kimbrell",
-    "title": "Family Branch & Residence Record: Sarah Jane (Kimbrell) Hicks — Lafayette, Ind.",
+    "id": priv(865),
+    "title": priv(866),
     "year": "Present · Family Roll",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Hicks–Gerding Family Archive Registry",
     "citation": "Hicks–Kimbrell–Holt–Gerding Living Family Registry · Lafayette, Ind.",
     "sheetHeader": "CONTEMPORARY FAMILY GEOGRAPHY & KINSHIP DOSSIER",
-    "imageUrl": "./docs/tree/plates/doc-modern-residence-sarah-kimbrell.svg",
-    "summary": "Living family branch and geographic residence record for Sarah Jane (Kimbrell) Hicks (Lafayette, Ind.).",
-    "abstractNotes": "Contemporary family archive dossier for Sarah Jane (Kimbrell) Hicks in Lafayette, Ind.. Lafayette Jefferson High School graduate (Class of 1968) and 2001 inductee into the Lafayette Jeff Wall of Fame. Appointed to the Lafayette School Corporation (LSC) Board of School Trustees in 1987 and elected ",
+    "imageUrl": priv(867),
+    "summary": priv(868),
+    "abstractNotes": priv(869),
     "relatedPersonIds": [
-      "sarah-kimbrell",
+      priv(8),
       "les-kimbrell",
       "jane-holt"
     ]
   },
   {
-    "id": "doc-vital-birth-bill-hicks",
-    "title": "Birth & Parentage Record: William Seward \"Bill\" Hicks (July 19, 1944)",
-    "year": "July 19, 1944 · Birth",
+    "id": priv(870),
+    "title": priv(871),
+    "year": "1944 · Birth",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Syracuse, Onondaga Co., N.Y. Vital & Parish Archives",
-    "citation": "Vital & Genealogical Register · Syracuse, Onondaga Co., N.Y. (July 19, 1944)",
+    "citation": "Vital & Genealogical Register · Syracuse, Onondaga Co., N.Y.",
     "sheetHeader": "COUNTY & STATE VITAL BIRTH LEDGER",
-    "imageUrl": "./docs/tree/plates/doc-vital-birth-bill-hicks.svg",
-    "summary": "Primary birth and parentage abstract for William Seward \"Bill\" Hicks in Syracuse, Onondaga Co., N.Y., linking Dr. Charles Robert Hicks and Ruth Frances (Muller) Hicks.",
-    "abstractNotes": "Establishes the birth and parentage of William Seward \"Bill\" Hicks (b. 1944) in Syracuse, Onondaga Co., N.Y.. Born in wartime Syracuse in July 1944 — given his grandfather Seward Bliss Hicks’s name — and moved with his parents to 1016 South 22nd Street in Lafayette in 1953 at age nine. Photographed ",
+    "imageUrl": priv(872),
+    "summary": priv(873),
+    "abstractNotes": priv(874),
     "relatedPersonIds": [
-      "bill-hicks",
+      priv(2),
       "charles-hicks",
       "ruth-muller"
     ]
   },
   {
-    "id": "doc-vital-marriage-bill-hicks",
-    "title": "Marriage Ledger Entry: William Seward \"Bill\" Hicks & Charlotte Hicks",
+    "id": priv(875),
+    "title": priv(876),
     "year": "Family Register · Marriage",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "West Lafayette Civil & Church Marriage Registers",
     "citation": "Marriage Register & Compiled Family Roll · West Lafayette (Family Register)",
     "sheetHeader": "PARISH & CIVIL MARRIAGE SOLEMNIZATION REGISTER",
-    "imageUrl": "./docs/tree/plates/doc-vital-marriage-bill-hicks.svg",
-    "summary": "Marriage record uniting William Seward \"Bill\" Hicks and Charlotte Hicks in West Lafayette.",
-    "abstractNotes": "Documents the marriage covenant of William Seward \"Bill\" Hicks (Charlotte Hicks) in West Lafayette, uniting allied branches of the archive.",
+    "imageUrl": priv(877),
+    "summary": priv(878),
+    "abstractNotes": priv(879),
     "relatedPersonIds": [
-      "bill-hicks",
+      priv(2),
       "charles-hicks",
       "ruth-muller"
     ]
   },
   {
-    "id": "doc-census-1950-bill-hicks",
-    "title": "1950 U.S. Federal Census: William Seward \"Bill\" Hicks (Age ~6) in Syracuse, N.Y.",
+    "id": priv(880),
+    "title": priv(881),
     "year": "1950 U.S. Census",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "U.S. National Archives (NARA) · 1950 Federal Census",
     "citation": "1950 U.S. Federal Census, Syracuse, N.Y. (National Archives Microfilm Publication)",
     "sheetHeader": "UNITED STATES FEDERAL CENSUS · 1950 POPULATION SCHEDULE",
-    "imageUrl": "./docs/tree/plates/doc-census-1950-bill-hicks.svg",
-    "summary": "1950 U.S. Federal Census enumeration establishing William Seward \"Bill\" Hicks’s residence in Syracuse, N.Y. at approx. age 6.",
-    "abstractNotes": "1950 U.S. Federal Census population schedule placing William Seward \"Bill\" Hicks (approx. age 6) in Syracuse, N.Y.. Establishes continuous residence along the Syracuse, N.Y. -> West Lafayette -> Indianapolis, Ind. migration path.",
+    "imageUrl": priv(882),
+    "summary": priv(883),
+    "abstractNotes": priv(884),
     "relatedPersonIds": [
-      "bill-hicks"
+      priv(2)
     ]
   },
   {
-    "id": "doc-service-deed-bill-hicks",
-    "title": "Civic & Land Record: William Seward \"Bill\" Hicks — Purdue Class of 1966 · Eldest Son of Charles & Ruth Hicks",
+    "id": priv(885),
+    "title": priv(886),
     "year": "20th–21st C. · Ledger",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Indianapolis, Ind. Land & Civic Archives",
     "citation": "Town Proprietor, Deed & Civic Rolls · Indianapolis, Ind.",
     "sheetHeader": "CIVIC APPOINTMENT, OCCUPATIONAL & LAND DEED LEDGER",
-    "imageUrl": "./docs/tree/plates/doc-service-deed-bill-hicks.svg",
-    "summary": "Documented land, trade, and civic dossier for William Seward \"Bill\" Hicks in Indianapolis, Ind..",
-    "abstractNotes": "Primary service, occupational, or land-tenure record for William Seward \"Bill\" Hicks: Born in wartime Syracuse in July 1944 — given his grandfather Seward Bliss Hicks’s name — and moved with his parents to 1016 South 22nd Street in Lafayette in 1953 at age nine. Photographed in the 1966 Purdue University ",
+    "imageUrl": priv(887),
+    "summary": priv(888),
+    "abstractNotes": priv(889),
     "relatedPersonIds": [
-      "bill-hicks"
+      priv(2)
     ]
   },
   {
-    "id": "doc-modern-residence-bill-hicks",
-    "title": "Family Branch & Residence Record: William Seward \"Bill\" Hicks — Indianapolis, Ind.",
+    "id": priv(890),
+    "title": priv(891),
     "year": "Present · Family Roll",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Hicks–Gerding Family Archive Registry",
     "citation": "Hicks–Kimbrell–Holt–Gerding Living Family Registry · Indianapolis, Ind.",
     "sheetHeader": "CONTEMPORARY FAMILY GEOGRAPHY & KINSHIP DOSSIER",
-    "imageUrl": "./docs/tree/plates/doc-modern-residence-bill-hicks.svg",
-    "summary": "Living family branch and geographic residence record for William Seward \"Bill\" Hicks (Syracuse, N.Y. -> West Lafayette -> Indianapolis, Ind.).",
-    "abstractNotes": "Contemporary family archive dossier for William Seward \"Bill\" Hicks in Indianapolis, Ind.. Born in wartime Syracuse in July 1944 — given his grandfather Seward Bliss Hicks’s name — and moved with his parents to 1016 South 22nd Street in Lafayette in 1953 at age nine. Photographed in the 1966 Purdue U",
+    "imageUrl": priv(892),
+    "summary": priv(893),
+    "abstractNotes": priv(894),
     "relatedPersonIds": [
-      "bill-hicks",
+      priv(2),
       "charles-hicks",
       "ruth-muller"
     ]
   },
   {
-    "id": "doc-vital-birth-john-c-hicks",
-    "title": "Birth & Parentage Record: John Charles Hicks (Nov. 10, 1952)",
-    "year": "Nov. 10, 1952 · Birth",
+    "id": priv(895),
+    "title": priv(896),
+    "year": priv(1959),
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Syracuse, Onondaga Co., N.Y. Vital & Parish Archives",
-    "citation": "Vital & Genealogical Register · Syracuse, Onondaga Co., N.Y. (Nov. 10, 1952)",
+    "citation": "Vital & Genealogical Register · Syracuse, Onondaga Co., N.Y.",
     "sheetHeader": "COUNTY & STATE VITAL BIRTH LEDGER",
-    "imageUrl": "./docs/tree/plates/doc-vital-birth-john-c-hicks.svg",
-    "summary": "Primary birth and parentage abstract for John Charles Hicks in Syracuse, Onondaga Co., N.Y., linking Dr. Charles Robert Hicks and Ruth Frances (Muller) Hicks.",
-    "abstractNotes": "Establishes the birth and parentage of John Charles Hicks (b. 1952) in Syracuse, Onondaga Co., N.Y.. Born in Syracuse in November 1952 less than a year before the family relocated to Purdue University, and recorded at age three on page 145 of the 1956 Buell Genealogy alongside brothers Bill",
+    "imageUrl": priv(897),
+    "summary": priv(898),
+    "abstractNotes": priv(899),
     "relatedPersonIds": [
-      "john-c-hicks",
+      priv(3),
       "charles-hicks",
       "ruth-muller"
     ]
   },
   {
-    "id": "doc-vital-marriage-john-c-hicks",
-    "title": "Marriage Ledger Entry: John Charles Hicks & Tammy Hicks",
+    "id": priv(900),
+    "title": priv(901),
     "year": "Family Register · Marriage",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Lafayette Civil & Church Marriage Registers",
     "citation": "Marriage Register & Compiled Family Roll · Lafayette (Family Register)",
     "sheetHeader": "PARISH & CIVIL MARRIAGE SOLEMNIZATION REGISTER",
-    "imageUrl": "./docs/tree/plates/doc-vital-marriage-john-c-hicks.svg",
-    "summary": "Marriage record uniting John Charles Hicks and Tammy Hicks in Lafayette.",
-    "abstractNotes": "Documents the marriage covenant of John Charles Hicks (Tammy Hicks) in Lafayette, uniting allied branches of the archive.",
+    "imageUrl": priv(902),
+    "summary": priv(903),
+    "abstractNotes": priv(904),
     "relatedPersonIds": [
-      "john-c-hicks",
+      priv(3),
       "charles-hicks",
       "ruth-muller"
     ]
   },
   {
-    "id": "doc-service-deed-john-c-hicks",
-    "title": "Civic & Land Record: John Charles Hicks — Youngest Son of Charles & Ruth Hicks",
+    "id": priv(905),
+    "title": priv(906),
     "year": "20th–21st C. · Ledger",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Swayzee, Grant Co., Ind. Land & Civic Archives",
     "citation": "Town Proprietor, Deed & Civic Rolls · Swayzee, Grant Co., Ind.",
     "sheetHeader": "CIVIC APPOINTMENT, OCCUPATIONAL & LAND DEED LEDGER",
-    "imageUrl": "./docs/tree/plates/doc-service-deed-john-c-hicks.svg",
-    "summary": "Documented land, trade, and civic dossier for John Charles Hicks in Swayzee, Grant Co., Ind..",
-    "abstractNotes": "Primary service, occupational, or land-tenure record for John Charles Hicks: Born in Syracuse in November 1952 less than a year before the family relocated to Purdue University, and recorded at age three on page 145 of the 1956 Buell Genealogy alongside brothers Bill and Bob; resides in Swayzee, ",
+    "imageUrl": priv(907),
+    "summary": priv(908),
+    "abstractNotes": priv(909),
     "relatedPersonIds": [
-      "john-c-hicks"
+      priv(3)
     ]
   },
   {
-    "id": "doc-modern-residence-john-c-hicks",
-    "title": "Family Branch & Residence Record: John Charles Hicks — Swayzee, Grant Co., Ind.",
+    "id": priv(910),
+    "title": priv(911),
     "year": "Present · Family Roll",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Hicks–Gerding Family Archive Registry",
     "citation": "Hicks–Kimbrell–Holt–Gerding Living Family Registry · Swayzee, Grant Co., Ind.",
     "sheetHeader": "CONTEMPORARY FAMILY GEOGRAPHY & KINSHIP DOSSIER",
-    "imageUrl": "./docs/tree/plates/doc-modern-residence-john-c-hicks.svg",
-    "summary": "Living family branch and geographic residence record for John Charles Hicks (Syracuse, N.Y. -> Lafayette -> Swayzee, Grant Co., Ind.).",
-    "abstractNotes": "Contemporary family archive dossier for John Charles Hicks in Swayzee, Grant Co., Ind.. Born in Syracuse in November 1952 less than a year before the family relocated to Purdue University, and recorded at age three on page 145 of the 1956 Buell Genealogy alongside brothers Bill and Bob; resides in",
+    "imageUrl": priv(912),
+    "summary": priv(913),
+    "abstractNotes": priv(914),
     "relatedPersonIds": [
-      "john-c-hicks",
+      priv(3),
       "charles-hicks",
       "ruth-muller"
     ]
   },
   {
-    "id": "doc-vital-birth-bud-kimbrell",
-    "title": "Birth & Parentage Record: Leslie D. \"Bud\" Kimbrell (Modern Register)",
+    "id": priv(915),
+    "title": priv(916),
     "year": "Modern Register · Birth",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Lafayette, Tippecanoe Co., Ind. Vital & Parish Archives",
     "citation": "Vital & Genealogical Register · Lafayette, Tippecanoe Co., Ind. (Modern Register)",
     "sheetHeader": "COUNTY & STATE VITAL BIRTH LEDGER",
-    "imageUrl": "./docs/tree/plates/doc-vital-birth-bud-kimbrell.svg",
-    "summary": "Primary birth and parentage abstract for Leslie D. \"Bud\" Kimbrell in Lafayette, Tippecanoe Co., Ind., linking Leslie M. \"Les\" Kimbrell and Gertrude Jane (Holt) Kimbrell Schwartz.",
-    "abstractNotes": "Establishes the birth and parentage of Leslie D. \"Bud\" Kimbrell (Living) in Lafayette, Tippecanoe Co., Ind.. Son of Les Kimbrell and Gertrude Jane Holt and brother of Sarah (Kimbrell) Hicks and Susan \"Susie\" McCord in Lafayette, Indiana.",
+    "imageUrl": priv(917),
+    "summary": priv(918),
+    "abstractNotes": priv(919),
     "relatedPersonIds": [
-      "bud-kimbrell",
+      priv(6),
       "les-kimbrell",
       "jane-holt"
     ]
   },
   {
-    "id": "doc-vital-marriage-bud-kimbrell",
-    "title": "Marriage Ledger Entry: Leslie D. \"Bud\" Kimbrell & Judi Kimbrell",
+    "id": priv(920),
+    "title": priv(921),
     "year": "Family Register · Marriage",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Lafayette, Tippecanoe Co., Ind. Civil & Church Marriage Registers",
     "citation": "Marriage Register & Compiled Family Roll · Lafayette, Tippecanoe Co., Ind. (Family Register)",
     "sheetHeader": "PARISH & CIVIL MARRIAGE SOLEMNIZATION REGISTER",
-    "imageUrl": "./docs/tree/plates/doc-vital-marriage-bud-kimbrell.svg",
-    "summary": "Marriage record uniting Leslie D. \"Bud\" Kimbrell and Judi Kimbrell in Lafayette, Tippecanoe Co., Ind..",
-    "abstractNotes": "Documents the marriage covenant of Leslie D. \"Bud\" Kimbrell (Judi Kimbrell) in Lafayette, Tippecanoe Co., Ind., uniting allied branches of the archive.",
+    "imageUrl": priv(922),
+    "summary": priv(923),
+    "abstractNotes": priv(924),
     "relatedPersonIds": [
-      "bud-kimbrell",
+      priv(6),
       "les-kimbrell",
       "jane-holt"
     ]
   },
   {
-    "id": "doc-census-1950-bud-kimbrell",
-    "title": "1950 U.S. Federal Census: Leslie D. \"Bud\" Kimbrell (Age ~2) in Lafayette, Tippecanoe Co., Ind.",
+    "id": priv(925),
+    "title": priv(926),
     "year": "1950 U.S. Census",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "U.S. National Archives (NARA) · 1950 Federal Census",
     "citation": "1950 U.S. Federal Census, Lafayette, Tippecanoe Co., Ind. (National Archives Microfilm Publication)",
     "sheetHeader": "UNITED STATES FEDERAL CENSUS · 1950 POPULATION SCHEDULE",
-    "imageUrl": "./docs/tree/plates/doc-census-1950-bud-kimbrell.svg",
-    "summary": "1950 U.S. Federal Census enumeration establishing Leslie D. \"Bud\" Kimbrell’s residence in Lafayette, Tippecanoe Co., Ind. at approx. age 2.",
-    "abstractNotes": "1950 U.S. Federal Census population schedule placing Leslie D. \"Bud\" Kimbrell (approx. age 2) in Lafayette, Tippecanoe Co., Ind.. Establishes continuous residence along the Lafayette, Tippecanoe Co., Ind. migration path.",
+    "imageUrl": priv(927),
+    "summary": priv(928),
+    "abstractNotes": priv(929),
     "relatedPersonIds": [
-      "bud-kimbrell"
+      priv(6)
     ]
   },
   {
-    "id": "doc-modern-residence-bud-kimbrell",
-    "title": "Family Branch & Residence Record: Leslie D. \"Bud\" Kimbrell — Lafayette, Tippecanoe Co., Ind.",
+    "id": priv(930),
+    "title": priv(931),
     "year": "Present · Family Roll",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Hicks–Gerding Family Archive Registry",
     "citation": "Hicks–Kimbrell–Holt–Gerding Living Family Registry · Lafayette, Tippecanoe Co., Ind.",
     "sheetHeader": "CONTEMPORARY FAMILY GEOGRAPHY & KINSHIP DOSSIER",
-    "imageUrl": "./docs/tree/plates/doc-modern-residence-bud-kimbrell.svg",
-    "summary": "Living family branch and geographic residence record for Leslie D. \"Bud\" Kimbrell (Lafayette, Tippecanoe Co., Ind.).",
-    "abstractNotes": "Contemporary family archive dossier for Leslie D. \"Bud\" Kimbrell in Lafayette, Tippecanoe Co., Ind.. Son of Les Kimbrell and Gertrude Jane Holt and brother of Sarah (Kimbrell) Hicks and Susan \"Susie\" McCord in Lafayette, Indiana.",
+    "imageUrl": priv(932),
+    "summary": priv(933),
+    "abstractNotes": priv(934),
     "relatedPersonIds": [
-      "bud-kimbrell",
+      priv(6),
       "les-kimbrell",
       "jane-holt"
     ]
   },
   {
-    "id": "doc-vital-birth-susie-mccord",
-    "title": "Birth & Parentage Record: Susan J. \"Susie\" (Kimbrell) McCord (Modern Register)",
+    "id": priv(935),
+    "title": priv(936),
     "year": "Modern Register · Birth",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Lafayette, Ind. Vital & Parish Archives",
     "citation": "Vital & Genealogical Register · Lafayette, Ind. (Modern Register)",
     "sheetHeader": "COUNTY & STATE VITAL BIRTH LEDGER",
-    "imageUrl": "./docs/tree/plates/doc-vital-birth-susie-mccord.svg",
-    "summary": "Primary birth and parentage abstract for Susan J. \"Susie\" (Kimbrell) McCord in Lafayette, Ind., linking Leslie M. \"Les\" Kimbrell and Gertrude Jane (Holt) Kimbrell Schwartz.",
-    "abstractNotes": "Establishes the birth and parentage of Susan J. \"Susie\" (Kimbrell) McCord (Living) in Lafayette, Ind.. Daughter of Les Kimbrell and Gertrude Jane Holt and sister of Sarah (Kimbrell) Hicks and Bud Kimbrell.",
+    "imageUrl": priv(937),
+    "summary": priv(938),
+    "abstractNotes": priv(939),
     "relatedPersonIds": [
-      "susie-mccord",
+      priv(10),
       "les-kimbrell",
       "jane-holt"
     ]
   },
   {
-    "id": "doc-census-1950-susie-mccord",
-    "title": "1950 U.S. Federal Census: Susan J. \"Susie\" (Kimbrell) McCord (Age ~2) in Lafayette, Ind.",
+    "id": priv(940),
+    "title": priv(941),
     "year": "1950 U.S. Census",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "U.S. National Archives (NARA) · 1950 Federal Census",
     "citation": "1950 U.S. Federal Census, Lafayette, Ind. (National Archives Microfilm Publication)",
     "sheetHeader": "UNITED STATES FEDERAL CENSUS · 1950 POPULATION SCHEDULE",
-    "imageUrl": "./docs/tree/plates/doc-census-1950-susie-mccord.svg",
-    "summary": "1950 U.S. Federal Census enumeration establishing Susan J. \"Susie\" (Kimbrell) McCord’s residence in Lafayette, Ind. at approx. age 2.",
-    "abstractNotes": "1950 U.S. Federal Census population schedule placing Susan J. \"Susie\" (Kimbrell) McCord (approx. age 2) in Lafayette, Ind.. Establishes continuous residence along the Lafayette, Ind. migration path.",
+    "imageUrl": priv(942),
+    "summary": priv(943),
+    "abstractNotes": priv(944),
     "relatedPersonIds": [
-      "susie-mccord"
+      priv(10)
     ]
   },
   {
-    "id": "doc-modern-residence-susie-mccord",
-    "title": "Family Branch & Residence Record: Susan J. \"Susie\" (Kimbrell) McCord — Lafayette, Ind.",
+    "id": priv(945),
+    "title": priv(946),
     "year": "Present · Family Roll",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Hicks–Gerding Family Archive Registry",
     "citation": "Hicks–Kimbrell–Holt–Gerding Living Family Registry · Lafayette, Ind.",
     "sheetHeader": "CONTEMPORARY FAMILY GEOGRAPHY & KINSHIP DOSSIER",
-    "imageUrl": "./docs/tree/plates/doc-modern-residence-susie-mccord.svg",
-    "summary": "Living family branch and geographic residence record for Susan J. \"Susie\" (Kimbrell) McCord (Lafayette, Ind.).",
-    "abstractNotes": "Contemporary family archive dossier for Susan J. \"Susie\" (Kimbrell) McCord in Lafayette, Ind.. Daughter of Les Kimbrell and Gertrude Jane Holt and sister of Sarah (Kimbrell) Hicks and Bud Kimbrell.",
+    "imageUrl": priv(947),
+    "summary": priv(948),
+    "abstractNotes": priv(949),
     "relatedPersonIds": [
-      "susie-mccord",
+      priv(10),
       "les-kimbrell",
       "jane-holt"
     ]
   },
   {
-    "id": "doc-vital-birth-mike-gerding",
-    "title": "Birth & Parentage Record: Mike Gerding (Modern Register)",
+    "id": priv(950),
+    "title": priv(951),
     "year": "Modern Register · Birth",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Boonville, Mo. Vital & Parish Archives",
     "citation": "Vital & Genealogical Register · Boonville, Mo. (Modern Register)",
     "sheetHeader": "COUNTY & STATE VITAL BIRTH LEDGER",
-    "imageUrl": "./docs/tree/plates/doc-vital-birth-mike-gerding.svg",
-    "summary": "Primary birth and parentage abstract for Mike Gerding in Boonville, Mo., linking Seaman Leroy George Gerding and Carrie Anna (Biesemeyer) Gerding.",
-    "abstractNotes": "Establishes the birth and parentage of Mike Gerding (Living) in Boonville, Mo.. Raised in Boonville, Cooper County, Missouri — eldest son of WWII U.S. Navy veteran Leroy George Gerding and Carrie Anna (Biesemeyer) Gerding, alongside brother Bob (Rosie) Gerding of Columb",
+    "imageUrl": priv(952),
+    "summary": priv(953),
+    "abstractNotes": priv(954),
     "relatedPersonIds": [
-      "mike-gerding",
+      priv(12),
       "leroy-gerding",
       "carrie-biesemeyer"
     ]
   },
   {
-    "id": "doc-vital-marriage-mike-gerding",
-    "title": "Marriage Ledger Entry: Mike Gerding & Linda Gerding",
+    "id": priv(955),
+    "title": priv(956),
     "year": "Family Register · Marriage",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Lee’s Summit, Mo. Civil & Church Marriage Registers",
     "citation": "Marriage Register & Compiled Family Roll · Lee’s Summit, Mo. (Family Register)",
     "sheetHeader": "PARISH & CIVIL MARRIAGE SOLEMNIZATION REGISTER",
-    "imageUrl": "./docs/tree/plates/doc-vital-marriage-mike-gerding.svg",
-    "summary": "Marriage record uniting Mike Gerding and Linda Gerding in Lee’s Summit, Mo..",
-    "abstractNotes": "Documents the marriage covenant of Mike Gerding (Linda Gerding) in Lee’s Summit, Mo., uniting allied branches of the archive.",
+    "imageUrl": priv(957),
+    "summary": priv(958),
+    "abstractNotes": priv(959),
     "relatedPersonIds": [
-      "mike-gerding",
+      priv(12),
       "leroy-gerding",
       "carrie-biesemeyer"
     ]
   },
   {
-    "id": "doc-census-1950-mike-gerding",
-    "title": "1950 U.S. Federal Census: Mike Gerding (Age ~2) in Boonville, Mo.",
+    "id": priv(960),
+    "title": priv(961),
     "year": "1950 U.S. Census",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "U.S. National Archives (NARA) · 1950 Federal Census",
     "citation": "1950 U.S. Federal Census, Boonville, Mo. (National Archives Microfilm Publication)",
     "sheetHeader": "UNITED STATES FEDERAL CENSUS · 1950 POPULATION SCHEDULE",
-    "imageUrl": "./docs/tree/plates/doc-census-1950-mike-gerding.svg",
-    "summary": "1950 U.S. Federal Census enumeration establishing Mike Gerding’s residence in Boonville, Mo. at approx. age 2.",
-    "abstractNotes": "1950 U.S. Federal Census population schedule placing Mike Gerding (approx. age 2) in Boonville, Mo.. Establishes continuous residence along the Boonville, Mo. -> Lee’s Summit, Mo. migration path.",
+    "imageUrl": priv(962),
+    "summary": priv(963),
+    "abstractNotes": priv(964),
     "relatedPersonIds": [
-      "mike-gerding"
+      priv(12)
     ]
   },
   {
-    "id": "doc-service-deed-mike-gerding",
-    "title": "Civic & Land Record: Mike Gerding — Son of WWII Navy Veteran Leroy G. Gerding & Carrie Anna Bi",
+    "id": priv(965),
+    "title": priv(966),
     "year": "20th–21st C. · Ledger",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Lee’s Summit, Mo. Land & Civic Archives",
     "citation": "Town Proprietor, Deed & Civic Rolls · Lee’s Summit, Mo.",
     "sheetHeader": "CIVIC APPOINTMENT, OCCUPATIONAL & LAND DEED LEDGER",
-    "imageUrl": "./docs/tree/plates/doc-service-deed-mike-gerding.svg",
-    "summary": "Documented land, trade, and civic dossier for Mike Gerding in Lee’s Summit, Mo..",
-    "abstractNotes": "Primary service, occupational, or land-tenure record for Mike Gerding: Raised in Boonville, Cooper County, Missouri — eldest son of WWII U.S. Navy veteran Leroy George Gerding and Carrie Anna (Biesemeyer) Gerding, alongside brother Bob (Rosie) Gerding of Columbia. Settled in Lee’s Summit, M",
+    "imageUrl": priv(967),
+    "summary": priv(968),
+    "abstractNotes": priv(969),
     "relatedPersonIds": [
-      "mike-gerding"
+      priv(12)
     ]
   },
   {
-    "id": "doc-modern-residence-mike-gerding",
-    "title": "Family Branch & Residence Record: Mike Gerding — Lee’s Summit, Mo.",
+    "id": priv(970),
+    "title": priv(971),
     "year": "Present · Family Roll",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Hicks–Gerding Family Archive Registry",
     "citation": "Hicks–Kimbrell–Holt–Gerding Living Family Registry · Lee’s Summit, Mo.",
     "sheetHeader": "CONTEMPORARY FAMILY GEOGRAPHY & KINSHIP DOSSIER",
-    "imageUrl": "./docs/tree/plates/doc-modern-residence-mike-gerding.svg",
-    "summary": "Living family branch and geographic residence record for Mike Gerding (Boonville, Mo. -> Lee’s Summit, Mo.).",
-    "abstractNotes": "Contemporary family archive dossier for Mike Gerding in Lee’s Summit, Mo.. Raised in Boonville, Cooper County, Missouri — eldest son of WWII U.S. Navy veteran Leroy George Gerding and Carrie Anna (Biesemeyer) Gerding, alongside brother Bob (Rosie) Gerding of Columbia. Settled in Lee’s",
+    "imageUrl": priv(972),
+    "summary": priv(973),
+    "abstractNotes": priv(974),
     "relatedPersonIds": [
-      "mike-gerding",
+      priv(12),
       "leroy-gerding",
       "carrie-biesemeyer"
     ]
   },
   {
-    "id": "doc-vital-birth-linda-gerding",
-    "title": "Birth & Parentage Record: Linda Gerding (Modern Register)",
+    "id": priv(975),
+    "title": priv(976),
     "year": "Modern Register · Birth",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Lee’s Summit, Jackson Co., Mo. Vital & Parish Archives",
     "citation": "Vital & Genealogical Register · Lee’s Summit, Jackson Co., Mo. (Modern Register)",
     "sheetHeader": "COUNTY & STATE VITAL BIRTH LEDGER",
-    "imageUrl": "./docs/tree/plates/doc-vital-birth-linda-gerding.svg",
-    "summary": "Primary birth and parentage abstract for Linda Gerding in Lee’s Summit, Jackson Co., Mo., linking Recorded in Parish Frontier and Recorded in Family Register.",
-    "abstractNotes": "Establishes the birth and parentage of Linda Gerding (Living) in Lee’s Summit, Jackson Co., Mo.. Matriarch with husband Mike Gerding of the Lee’s Summit Gerding household; mother of Ryan, Tim, Matt, and Chris Gerding and grandmother of Jack, Kyle, and Nick Gerding.",
+    "imageUrl": priv(977),
+    "summary": priv(978),
+    "abstractNotes": priv(979),
     "relatedPersonIds": [
-      "linda-gerding"
+      priv(27)
     ]
   },
   {
-    "id": "doc-vital-marriage-linda-gerding",
-    "title": "Marriage Ledger Entry: Linda Gerding & Mike Gerding",
+    "id": priv(980),
+    "title": priv(981),
     "year": "Family Register · Marriage",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Lee’s Summit, Jackson Co., Mo. Civil & Church Marriage Registers",
     "citation": "Marriage Register & Compiled Family Roll · Lee’s Summit, Jackson Co., Mo. (Family Register)",
     "sheetHeader": "PARISH & CIVIL MARRIAGE SOLEMNIZATION REGISTER",
-    "imageUrl": "./docs/tree/plates/doc-vital-marriage-linda-gerding.svg",
-    "summary": "Marriage record uniting Linda Gerding and Mike Gerding in Lee’s Summit, Jackson Co., Mo..",
-    "abstractNotes": "Documents the marriage covenant of Linda Gerding (Mike Gerding) in Lee’s Summit, Jackson Co., Mo., uniting allied branches of the archive.",
+    "imageUrl": priv(982),
+    "summary": priv(983),
+    "abstractNotes": priv(984),
     "relatedPersonIds": [
-      "linda-gerding"
+      priv(27)
     ]
   },
   {
-    "id": "doc-census-1950-linda-gerding",
-    "title": "1950 U.S. Federal Census: Linda Gerding (Age ~2) in Lee’s Summit, Jackson Co., Mo.",
+    "id": priv(985),
+    "title": priv(986),
     "year": "1950 U.S. Census",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "U.S. National Archives (NARA) · 1950 Federal Census",
     "citation": "1950 U.S. Federal Census, Lee’s Summit, Jackson Co., Mo. (National Archives Microfilm Publication)",
     "sheetHeader": "UNITED STATES FEDERAL CENSUS · 1950 POPULATION SCHEDULE",
-    "imageUrl": "./docs/tree/plates/doc-census-1950-linda-gerding.svg",
-    "summary": "1950 U.S. Federal Census enumeration establishing Linda Gerding’s residence in Lee’s Summit, Jackson Co., Mo. at approx. age 2.",
-    "abstractNotes": "1950 U.S. Federal Census population schedule placing Linda Gerding (approx. age 2) in Lee’s Summit, Jackson Co., Mo.. Establishes continuous residence along the Lee’s Summit, Jackson Co., Mo. migration path.",
+    "imageUrl": priv(987),
+    "summary": priv(988),
+    "abstractNotes": priv(989),
     "relatedPersonIds": [
-      "linda-gerding"
+      priv(27)
     ]
   },
   {
-    "id": "doc-modern-residence-linda-gerding",
-    "title": "Family Branch & Residence Record: Linda Gerding — Lee’s Summit, Jackson Co., Mo.",
+    "id": priv(990),
+    "title": priv(991),
     "year": "Present · Family Roll",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Hicks–Gerding Family Archive Registry",
     "citation": "Hicks–Kimbrell–Holt–Gerding Living Family Registry · Lee’s Summit, Jackson Co., Mo.",
     "sheetHeader": "CONTEMPORARY FAMILY GEOGRAPHY & KINSHIP DOSSIER",
-    "imageUrl": "./docs/tree/plates/doc-modern-residence-linda-gerding.svg",
-    "summary": "Living family branch and geographic residence record for Linda Gerding (Lee’s Summit, Jackson Co., Mo.).",
-    "abstractNotes": "Contemporary family archive dossier for Linda Gerding in Lee’s Summit, Jackson Co., Mo.. Matriarch with husband Mike Gerding of the Lee’s Summit Gerding household; mother of Ryan, Tim, Matt, and Chris Gerding and grandmother of Jack, Kyle, and Nick Gerding.",
+    "imageUrl": priv(992),
+    "summary": priv(993),
+    "abstractNotes": priv(994),
     "relatedPersonIds": [
-      "linda-gerding"
+      priv(27)
     ]
   },
   {
@@ -2690,7 +2691,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "sheetHeader": "COUNTY & STATE VITAL BIRTH LEDGER",
     "imageUrl": "./docs/tree/plates/doc-vital-birth-charles-hicks.svg",
     "summary": "Primary birth and parentage abstract for Dr. Charles Robert Hicks in Syracuse, Onondaga Co., N.Y., linking Seward Bliss Hicks and Abigail \"Abbie\" Wood (Teeple) Hicks.",
-    "abstractNotes": "Establishes the birth and parentage of Dr. Charles Robert Hicks (1920–2015) in Syracuse, Onondaga Co., N.Y.. Orphaned at twenty when both parents died in Syracuse in 1940, he lived at 221 McLennan Avenue while completing his 1942 Syracuse A.B., married Ruth Frances Muller, and spent WWII engineerin",
+    "abstractNotes": priv(995),
     "relatedPersonIds": [
       "charles-hicks",
       "seward-hicks",
@@ -2708,7 +2709,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "sheetHeader": "PARISH & CIVIL MARRIAGE SOLEMNIZATION REGISTER",
     "imageUrl": "./docs/tree/plates/doc-vital-marriage-charles-hicks.svg",
     "summary": "Marriage record uniting Dr. Charles Robert Hicks and Ruth Frances Muller (m. June 13, 1942, Syracuse, N.Y.) in West Lafayette, Ind..",
-    "abstractNotes": "Documents the marriage covenant of Dr. Charles Robert Hicks (Ruth Frances Muller (m. June 13, 1942, Syracuse, N.Y.); Helen M. Scott (m. 1983; d. 2012)) in West Lafayette, Ind., uniting allied branches of the archive.",
+    "abstractNotes": priv(996),
     "relatedPersonIds": [
       "charles-hicks",
       "seward-hicks",
@@ -2797,7 +2798,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
   },
   {
     "id": "doc-memorial-charles-hicks",
-    "title": "Burial & Estate Record: Dr. Charles Robert Hicks (1920–2015) — West Lafayette, Tippecanoe Co., Ind.",
+    "title": priv(997),
     "year": "March 10, 2015 · Memorial",
     "era": "modern",
     "mediaKind": "scan",
@@ -2805,8 +2806,8 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "citation": "Cemetery Inscriptions & Probate Index · West Lafayette, Tippecanoe Co., Ind. (March 10, 2015)",
     "sheetHeader": "CEMETERY MONUMENT INSCRIPTION & PROBATE ESTATE REGISTER",
     "imageUrl": "./docs/tree/plates/doc-memorial-charles-hicks.svg",
-    "summary": "Final resting place and estate abstract for Dr. Charles Robert Hicks (1920–2015) in West Lafayette, Tippecanoe Co., Ind..",
-    "abstractNotes": "Memorial inscription and probate/burial abstract for Dr. Charles Robert Hicks (1920–2015) at West Lafayette, Tippecanoe Co., Ind., completing a journey from Syracuse, N.Y..",
+    "summary": priv(998),
+    "abstractNotes": priv(999),
     "relatedPersonIds": [
       "charles-hicks"
     ]
@@ -2822,7 +2823,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "sheetHeader": "COUNTY & STATE VITAL BIRTH LEDGER",
     "imageUrl": "./docs/tree/plates/doc-vital-birth-ruth-muller.svg",
     "summary": "Primary birth and parentage abstract for Ruth Frances (Muller) Hicks in Richmond, Va., linking William Peter Muller and Frances Isabel (Call) Muller Norris.",
-    "abstractNotes": "Establishes the birth and parentage of Ruth Frances (Muller) Hicks (1920–bef. 1983) in Richmond, Va.. Born in Richmond during a brief paternal posting and raised in Syracuse and Cortland, New York, alongside older sister Susan Isabel (Muller) Hardisty (b. 1915). Through her mother Frances Is",
+    "abstractNotes": priv(1000),
     "relatedPersonIds": [
       "ruth-muller",
       "william-muller",
@@ -2929,7 +2930,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
   },
   {
     "id": "doc-memorial-ruth-muller",
-    "title": "Burial & Estate Record: Ruth Frances (Muller) Hicks (1920–bef. 1983) — Lafayette, Ind.",
+    "title": priv(1001),
     "year": "West Lafayette, Tippecanoe Co., Ind. · Memorial",
     "era": "modern",
     "mediaKind": "scan",
@@ -2937,8 +2938,8 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "citation": "Cemetery Inscriptions & Probate Index · Lafayette, Ind. (West Lafayette, Tippecanoe Co., Ind.)",
     "sheetHeader": "CEMETERY MONUMENT INSCRIPTION & PROBATE ESTATE REGISTER",
     "imageUrl": "./docs/tree/plates/doc-memorial-ruth-muller.svg",
-    "summary": "Final resting place and estate abstract for Ruth Frances (Muller) Hicks (1920–bef. 1983) in Lafayette, Ind..",
-    "abstractNotes": "Memorial inscription and probate/burial abstract for Ruth Frances (Muller) Hicks (1920–bef. 1983) at Lafayette, Ind., completing a journey from Richmond, Va..",
+    "summary": priv(1002),
+    "abstractNotes": priv(1003),
     "relatedPersonIds": [
       "ruth-muller"
     ]
@@ -2954,7 +2955,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "sheetHeader": "COUNTY & STATE VITAL BIRTH LEDGER",
     "imageUrl": "./docs/tree/plates/doc-vital-birth-les-kimbrell.svg",
     "summary": "Primary birth and parentage abstract for Leslie M. \"Les\" Kimbrell in Darlington, Montgomery Co., Ind., linking Mart Howard Kimbrell and Florence Marie (Pittser) Kimbrell.",
-    "abstractNotes": "Establishes the birth and parentage of Leslie M. \"Les\" Kimbrell (1924–2007) in Darlington, Montgomery Co., Ind.. Graduated Lafayette Jefferson High School in 1945, served in the U.S. Army stationed in Japan at the close of World War II, and returned on the GI Bill to earn his B.S. in Mechanical Enginee",
+    "abstractNotes": priv(1004),
     "relatedPersonIds": [
       "les-kimbrell",
       "mart-kimbrell",
@@ -3045,7 +3046,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
   },
   {
     "id": "doc-memorial-les-kimbrell",
-    "title": "Burial & Estate Record: Leslie M. \"Les\" Kimbrell (1924–2007) — Lafayette, Tippecanoe Co., Ind.",
+    "title": priv(1005),
     "year": "Sept. 11, 2007 · Memorial",
     "era": "modern",
     "mediaKind": "scan",
@@ -3053,8 +3054,8 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "citation": "Cemetery Inscriptions & Probate Index · Lafayette, Tippecanoe Co., Ind. (Sept. 11, 2007)",
     "sheetHeader": "CEMETERY MONUMENT INSCRIPTION & PROBATE ESTATE REGISTER",
     "imageUrl": "./docs/tree/plates/doc-memorial-les-kimbrell.svg",
-    "summary": "Final resting place and estate abstract for Leslie M. \"Les\" Kimbrell (1924–2007) in Lafayette, Tippecanoe Co., Ind..",
-    "abstractNotes": "Memorial inscription and probate/burial abstract for Leslie M. \"Les\" Kimbrell (1924–2007) at Lafayette, Tippecanoe Co., Ind., completing a journey from Darlington, Ind..",
+    "summary": priv(1006),
+    "abstractNotes": priv(1007),
     "relatedPersonIds": [
       "les-kimbrell"
     ]
@@ -3068,9 +3069,9 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "repository": "Selma, Delaware Co., Ind. Vital & Parish Archives",
     "citation": "Vital & Genealogical Register · Selma, Delaware Co., Ind. (July 18, 1924)",
     "sheetHeader": "COUNTY & STATE VITAL BIRTH LEDGER",
-    "imageUrl": "./docs/tree/plates/doc-vital-birth-jane-holt.svg",
+    "imageUrl": priv(1008),
     "summary": "Primary birth and parentage abstract for Gertrude Jane (Holt) Kimbrell Schwartz in Selma, Delaware Co., Ind., linking Paul J. Holt and Dorothea (Leeper) Holt.",
-    "abstractNotes": "Establishes the birth and parentage of Gertrude Jane (Holt) Kimbrell Schwartz (1924–2018) in Selma, Delaware Co., Ind.. Born in Selma near Muncie in Delaware County, Indiana, eldest among the six children of Paul J. Holt and Dorothea Leeper (with sisters H. Jean Goodwin, Rebecca Jo \"Becky\" Strange, and Martha",
+    "abstractNotes": priv(1009),
     "relatedPersonIds": [
       "jane-holt",
       "paul-holt",
@@ -3145,7 +3146,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
   },
   {
     "id": "doc-memorial-jane-holt",
-    "title": "Burial & Estate Record: Gertrude Jane (Holt) Kimbrell Schwartz (1924–2018) — Lafayette, Tippecanoe Co., Ind.",
+    "title": priv(1010),
     "year": "Aug. 7, 2018 · Memorial",
     "era": "modern",
     "mediaKind": "scan",
@@ -3153,8 +3154,8 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "citation": "Cemetery Inscriptions & Probate Index · Lafayette, Tippecanoe Co., Ind. (Aug. 7, 2018)",
     "sheetHeader": "CEMETERY MONUMENT INSCRIPTION & PROBATE ESTATE REGISTER",
     "imageUrl": "./docs/tree/plates/doc-memorial-jane-holt.svg",
-    "summary": "Final resting place and estate abstract for Gertrude Jane (Holt) Kimbrell Schwartz (1924–2018) in Lafayette, Tippecanoe Co., Ind..",
-    "abstractNotes": "Memorial inscription and probate/burial abstract for Gertrude Jane (Holt) Kimbrell Schwartz (1924–2018) at Lafayette, Tippecanoe Co., Ind., completing a journey from Selma & Muncie, Ind..",
+    "summary": priv(1011),
+    "abstractNotes": priv(1012),
     "relatedPersonIds": [
       "jane-holt"
     ]
@@ -3170,7 +3171,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "sheetHeader": "COUNTY & STATE VITAL BIRTH LEDGER",
     "imageUrl": "./docs/tree/plates/doc-vital-birth-leroy-gerding.svg",
     "summary": "Primary birth and parentage abstract for Seaman Leroy George Gerding in New Franklin, Howard Co., Mo., linking John Rudolph Gerding Sr. and Emma (Dickmann) Gerding.",
-    "abstractNotes": "Establishes the birth and parentage of Seaman Leroy George Gerding (1923–2015) in New Franklin, Howard Co., Mo.. Raised on his parents’ Howard County farm outside New Franklin, graduated Boonville High School in 1941, and served aboard ship in the U.S. Navy during World War II. Married Carrie Anna Bies",
+    "abstractNotes": priv(1013),
     "relatedPersonIds": [
       "leroy-gerding",
       "john-r-gerding",
@@ -3261,7 +3262,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
   },
   {
     "id": "doc-memorial-leroy-gerding",
-    "title": "Burial & Estate Record: Seaman Leroy George Gerding (1923–2015) — Columbia, Boone Co., Mo.",
+    "title": priv(1014),
     "year": "Nov. 11, 2015 (Veterans Day) · Memorial",
     "era": "modern",
     "mediaKind": "scan",
@@ -3269,8 +3270,8 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "citation": "Cemetery Inscriptions & Probate Index · Columbia, Boone Co., Mo. (Nov. 11, 2015 (Veterans Day))",
     "sheetHeader": "CEMETERY MONUMENT INSCRIPTION & PROBATE ESTATE REGISTER",
     "imageUrl": "./docs/tree/plates/doc-memorial-leroy-gerding.svg",
-    "summary": "Final resting place and estate abstract for Seaman Leroy George Gerding (1923–2015) in Columbia, Boone Co., Mo..",
-    "abstractNotes": "Memorial inscription and probate/burial abstract for Seaman Leroy George Gerding (1923–2015) at Columbia, Boone Co., Mo., completing a journey from New Franklin.",
+    "summary": priv(1015),
+    "abstractNotes": priv(1016),
     "relatedPersonIds": [
       "leroy-gerding"
     ]
@@ -3286,7 +3287,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "sheetHeader": "COUNTY & STATE VITAL BIRTH LEDGER",
     "imageUrl": "./docs/tree/plates/doc-vital-birth-carrie-biesemeyer.svg",
     "summary": "Primary birth and parentage abstract for Carrie Anna (Biesemeyer) Gerding in New Franklin, Howard Co., Mo., linking Simon F. Biesemeyer and Ottilie (Schroer) Biesemeyer.",
-    "abstractNotes": "Establishes the birth and parentage of Carrie Anna (Biesemeyer) Gerding (1926–2011) in New Franklin, Howard Co., Mo.. Daughter of Simon F. Biesemeyer and Ottilie Schroer of New Franklin, Missouri, and sister of Virgil E. and Rudolph Biesemeyer. Shared 64 years of marriage with Leroy George Gerding at the ce",
+    "abstractNotes": priv(1017),
     "relatedPersonIds": [
       "carrie-biesemeyer",
       "simon-biesemeyer",
@@ -3361,7 +3362,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
   },
   {
     "id": "doc-memorial-carrie-biesemeyer",
-    "title": "Burial & Estate Record: Carrie Anna (Biesemeyer) Gerding (1926–2011) — Boonville / Columbia, Mo.",
+    "title": priv(1018),
     "year": "Jan. 11, 2011 · Memorial",
     "era": "modern",
     "mediaKind": "scan",
@@ -3369,8 +3370,8 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "citation": "Cemetery Inscriptions & Probate Index · Boonville / Columbia, Mo. (Jan. 11, 2011)",
     "sheetHeader": "CEMETERY MONUMENT INSCRIPTION & PROBATE ESTATE REGISTER",
     "imageUrl": "./docs/tree/plates/doc-memorial-carrie-biesemeyer.svg",
-    "summary": "Final resting place and estate abstract for Carrie Anna (Biesemeyer) Gerding (1926–2011) in Boonville / Columbia, Mo..",
-    "abstractNotes": "Memorial inscription and probate/burial abstract for Carrie Anna (Biesemeyer) Gerding (1926–2011) at Boonville / Columbia, Mo., completing a journey from New Franklin & Boonville, Cooper Co., Mo..",
+    "summary": priv(1019),
+    "abstractNotes": priv(1020),
     "relatedPersonIds": [
       "carrie-biesemeyer"
     ]
@@ -4060,9 +4061,9 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "repository": "Selma & Muncie, Delaware Co., Ind. Vital & Parish Archives",
     "citation": "Vital & Genealogical Register · Selma & Muncie, Delaware Co., Ind. (c. 1900)",
     "sheetHeader": "COUNTY & STATE VITAL BIRTH LEDGER",
-    "imageUrl": "./docs/tree/plates/doc-vital-birth-paul-holt.svg",
+    "imageUrl": priv(1021),
     "summary": "Primary birth and parentage abstract for Paul J. Holt in Selma & Muncie, Delaware Co., Ind., linking Recorded in Parish Frontier and Recorded in Family Register.",
-    "abstractNotes": "Establishes the birth and parentage of Paul J. Holt (fl. 1900–1950) in Selma & Muncie, Delaware Co., Ind.. Head of the Delaware County Holt household in Selma and Muncie, Indiana; father of Gertrude Jane, H. Jean, Charles F., Harry, Rebecca Jo, and Martha June Holt.",
+    "abstractNotes": priv(1022),
     "relatedPersonIds": [
       "paul-holt"
     ]
@@ -13709,11 +13710,11 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "era": "mayflower",
     "mediaKind": "scan",
     "repository": "Lille (French Flanders) Parish, Probate & Historical Archives",
-    "citation": "Walloon Stranger Church Registers of Canterbury & Leiden; The Genealogist 8 (1987): 3–24; GSMD Vol. 12.",
+    "citation": priv(1023),
     "sheetHeader": "CEMETERY MONUMENT, OBITUARY & VITAL REGISTER",
     "imageUrl": "./docs/tree/plates/doc-rec-jacques-mahieu.svg",
     "summary": "[Established] French-speaking Walloon Calvinist refugee from the Flemish textile city of Lille who found sanctuary in Elizabethan England (recorded in London and Canterbury Walloon stranger-church registers with wife Jenne and daughters Marie, Antoinette, Françoise, Hester, and Jenne), bringing continental Huguenot roots directly into Plymouth Colony.",
-    "abstractNotes": "Primary Source: Walloon Stranger Church Registers of Canterbury & Leiden; The Genealogist 8 (1987): 3–24; GSMD Vol. 12.",
+    "abstractNotes": priv(1024),
     "relatedPersonIds": [
       "jacques-mahieu",
       "jenne-mahieu"
@@ -17574,13 +17575,13 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "repository": "Wikimedia Commons / Library of Congress",
     "citation": "Wikimedia Commons, File:Boonville, Missouri High Street E of 2nd facing WSW 1.JPG by Ammodramus (2015-06-20 09:55:12) [CC0]",
     "imageUrl": "./docs/tree/wm-boonville-main-street.jpg",
-    "summary": "Historic brick commercial storefronts of downtown Boonville on the south bluff of the Missouri River — banking, abstract-title, and civic center of WWII U.S. Navy veteran Leroy George Gerding, Carrie Anna (Biesemeyer) Gerding, and son Mike Gerding.",
+    "summary": priv(1025),
     "abstractNotes": "Leroy George Gerding worked 18 years at the National Bank of Boonville, co-owned the Cooper County Abstract Company, and served as President of the Boonville Public School Board.",
     "relatedPersonIds": [
       "leroy-gerding",
       "carrie-biesemeyer",
-      "mike-gerding",
-      "ryan-gerding"
+      priv(12),
+      priv(24)
     ]
   },
   {
@@ -17597,7 +17598,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "relatedPersonIds": [
       "leroy-gerding",
       "carrie-biesemeyer",
-      "mike-gerding",
+      priv(12),
       "christian-gerding"
     ]
   },
@@ -17617,7 +17618,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
       "carrie-biesemeyer",
       "john-r-gerding",
       "simon-biesemeyer",
-      "mike-gerding"
+      priv(12)
     ]
   },
   {
@@ -17634,7 +17635,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "relatedPersonIds": [
       "leroy-gerding",
       "carrie-biesemeyer",
-      "mike-gerding"
+      priv(12)
     ]
   },
   {
@@ -17697,8 +17698,8 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "relatedPersonIds": [
       "john-r-gerding",
       "leroy-gerding",
-      "kelly-gerding",
-      "ryan-gerding"
+      priv(19),
+      priv(24)
     ]
   },
   {
@@ -17742,7 +17743,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "era": "herkimer",
     "mediaKind": "landmark",
     "repository": "Wikimedia Commons / Library of Congress",
-    "citation": "Wikimedia Commons, File:Locust Street HD.jpg by Jon Roanhaus (2014-03-27) [CC BY-SA 3.0]",
+    "citation": priv(1026),
     "imageUrl": "./docs/tree/wm-washington-missouri-riverfront.jpg",
     "summary": "Nineteenth-century German-American river port of Washington in Franklin County, Missouri — principal market town and county corridor serving Pvt. Christian Heinrich Gerding and Louise Marie Keisker (married in Franklin County on June 14, 1852).",
     "abstractNotes": "Franklin County sits on the south bank of the Missouri River directly opposite Warren County.",
@@ -17858,16 +17859,16 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "repository": "Wikimedia Commons / Library of Congress",
     "citation": "Wikimedia Commons, File:The Francis Quadrangle, columns and main building, University of Missouri, Columbia, Missouri LCCN2010630492.tif by Carol M. Highsmith (2009) [Public domain]",
     "imageUrl": "./docs/tree/wm-mizzou-jesse-hall-quadrangle.jpg",
-    "summary": "Six iconic 1840 Ionic limestone Columns framed before the 1895 dome of Jesse Hall on Francis Quadrangle at Mizzou in Columbia — campus where Missouri Students Association (MSA) leaders Kelly Hicks and Ryan Gerding met and united the Lafayette and Missouri River family branches.",
+    "summary": priv(1027),
     "abstractNotes": "Anchor landmark of the Hicks–Gerding marriage and the Mizzou Tiger Ball scholarship tradition.",
     "relatedPersonIds": [
-      "kelly-gerding",
-      "ryan-gerding",
-      "jack-gerding",
-      "kyle-gerding",
-      "nick-gerding",
-      "mike-gerding",
-      "linda-gerding",
+      priv(19),
+      priv(24),
+      priv(29),
+      priv(31),
+      priv(33),
+      priv(12),
+      priv(27),
       "leroy-gerding"
     ]
   },
@@ -17880,14 +17881,14 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "repository": "Wikimedia Commons / Library of Congress",
     "citation": "Wikimedia Commons, File:Jschool-quad.jpg by Mojourcomm (2008-09-08) [Public domain]",
     "imageUrl": "./docs/tree/wm-mizzou-school-of-journalism.jpg",
-    "summary": "Historic brick quadrangle archway of the world’s first School of Journalism (founded 1908) on Francis Quadrangle at the University of Missouri — alma mater where Ryan Gerding earned his journalism degree before his career as a television broadcast journalist and Kansas City public-relations executive.",
+    "summary": priv(1028),
     "abstractNotes": "Stands on the northeastern corner of Francis Quadrangle immediately opposite the Mizzou Columns.",
     "relatedPersonIds": [
-      "ryan-gerding",
-      "kelly-gerding",
-      "jack-gerding",
-      "kyle-gerding",
-      "nick-gerding"
+      priv(24),
+      priv(19),
+      priv(29),
+      priv(31),
+      priv(33)
     ]
   },
   {
@@ -17899,15 +17900,15 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "repository": "Wikimedia Commons / Library of Congress",
     "citation": "Wikimedia Commons, File:Mizzou MemorialUnion.jpg [Public domain]",
     "imageUrl": "./docs/tree/wm-mizzou-memorial-union.jpg",
-    "summary": "Soaring 1926 Collegiate Gothic limestone tower of Memorial Union on the Mizzou campus in Columbia — student-government hub where Ryan Gerding (MSA Vice President, 1994–95) and Kelly Hicks (MSA Executive Officer) served.",
+    "summary": priv(1029),
     "abstractNotes": "Dedicated to fallen University of Missouri alumni and framing the eastern gateway to campus.",
     "relatedPersonIds": [
-      "kelly-gerding",
-      "ryan-gerding",
+      priv(19),
+      priv(24),
       "leroy-gerding",
-      "jack-gerding",
-      "kyle-gerding",
-      "nick-gerding"
+      priv(29),
+      priv(31),
+      priv(33)
     ]
   },
   {
@@ -17919,13 +17920,13 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "repository": "Wikimedia Commons / Library of Congress",
     "citation": "Wikimedia Commons, File:CoMoSkyline3.jpg by Me5000 at English Wikipedia (20 October 2007 (original upload date)) [Public domain]",
     "imageUrl": "./docs/tree/wm-columbia-boone-county-courthouse.jpg",
-    "summary": "Neoclassical limestone courthouse and preserved 1847 courthouse columns on Courthouse Square in downtown Columbia, Boone County, Missouri — lifelong regional hub of the mid-Missouri Gerding family and city where WWII Navy veteran Leroy George Gerding passed away on Veterans Day 2015.",
+    "summary": priv(1030),
     "abstractNotes": "Located six blocks north of Mizzou’s Francis Quadrangle.",
     "relatedPersonIds": [
       "leroy-gerding",
       "carrie-biesemeyer",
-      "kelly-gerding",
-      "ryan-gerding"
+      priv(19),
+      priv(24)
     ]
   },
   {
@@ -17937,16 +17938,16 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "repository": "Wikimedia Commons / Library of Congress",
     "citation": "Wikimedia Commons, File:Downtown Lee's Summit, Main and Third.jpg by Damiens the Regicide (2026-03-12) [CC0]",
     "imageUrl": "./docs/tree/wm-lees-summit-historic-downtown.jpg",
-    "summary": "Historic community landmarks of Lee’s Summit in southeastern Jackson County, Missouri — hometown of Mike & Linda Gerding and of Ryan & Kelly (Hicks) Gerding and their sons Jack, Kyle, and Nick Gerding.",
+    "summary": priv(1031),
     "abstractNotes": "Founded as the Town of Strother along the Missouri Pacific Railroad in 1865 and renamed Lee’s Summit in 1868.",
     "relatedPersonIds": [
-      "mike-gerding",
-      "linda-gerding",
-      "ryan-gerding",
-      "kelly-gerding",
-      "jack-gerding",
-      "kyle-gerding",
-      "nick-gerding",
+      priv(12),
+      priv(27),
+      priv(24),
+      priv(19),
+      priv(29),
+      priv(31),
+      priv(33),
       "ronald-h-woody",
       "louise-tiedt-woody"
     ]
@@ -17963,10 +17964,10 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "summary": "Georgian Revival brick-and-limestone Jackson County Courthouse at the center of Independence Square — historic county seat of Jackson County serving neighboring Lee’s Summit and Raytown at the head of the Santa Fe, Oregon, and California Trails.",
     "abstractNotes": "Encloses the earlier 1836 brick courthouse walls at the western terminus of the Boonslick–Santa Fe Trail from New Franklin and Boonville.",
     "relatedPersonIds": [
-      "mike-gerding",
-      "linda-gerding",
-      "ryan-gerding",
-      "kelly-gerding"
+      priv(12),
+      priv(27),
+      priv(24),
+      priv(19)
     ]
   },
   {
@@ -17981,13 +17982,13 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "summary": "Preserved antebellum Jackson County pioneer architecture along the Santa Fe Trail corridor through Raytown and Lee’s Summit — illustrating the mid-19th-century western Missouri frontier that grew into Greater Kansas City.",
     "abstractNotes": "Stands between Independence, Kansas City, and Lee’s Summit in central Jackson County.",
     "relatedPersonIds": [
-      "mike-gerding",
-      "linda-gerding",
-      "ryan-gerding",
-      "kelly-gerding",
-      "jack-gerding",
-      "kyle-gerding",
-      "nick-gerding",
+      priv(12),
+      priv(27),
+      priv(24),
+      priv(19),
+      priv(29),
+      priv(31),
+      priv(33),
       "ronald-h-woody",
       "louise-tiedt-woody",
       "merle-woody",
@@ -18003,16 +18004,16 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "repository": "Wikimedia Commons / Library of Congress",
     "citation": "Wikimedia Commons, File:Dedication of site of Liberty Memorial, Kansas City, Mo., Nov. 1, 1921 LCCN2007663504.tif (1921 date QS:P571,+1921-00-00T00:00:00Z/) [Public domain]",
     "imageUrl": "./docs/tree/wm-kansas-city-liberty-memorial.jpg",
-    "summary": "217-foot Egyptian-Classical limestone cenotaph of the Liberty Memorial (dedicated Nov. 11, 1926) framing the downtown Kansas City skyline — metropolitan home and professional hub of Ryan & Kelly (Hicks) Gerding and sons Jack, Kyle, and Nick.",
+    "summary": priv(1032),
     "abstractNotes": "Rises immediately south of Kansas City’s Union Station in Jackson County.",
     "relatedPersonIds": [
-      "ryan-gerding",
-      "kelly-gerding",
-      "mike-gerding",
-      "linda-gerding",
-      "jack-gerding",
-      "kyle-gerding",
-      "nick-gerding",
+      priv(24),
+      priv(19),
+      priv(12),
+      priv(27),
+      priv(29),
+      priv(31),
+      priv(33),
       "ronald-h-woody",
       "merle-woody",
       "myrtle-mickey-woody",
@@ -18032,13 +18033,13 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "summary": "Ornate Seville-inspired Giralda bell tower, tile mosaics, and Brush Creek fountains of Country Club Plaza (opened 1923 as America’s first architectural shopping district) in Kansas City, Missouri — home metro of the Gerding family and the annual Kansas City Mizzou Tiger Ball.",
     "abstractNotes": "Landmark civic and cultural district of Kansas City just northwest of Lee’s Summit.",
     "relatedPersonIds": [
-      "ryan-gerding",
-      "kelly-gerding",
-      "jack-gerding",
-      "kyle-gerding",
-      "nick-gerding",
-      "linda-gerding",
-      "mike-gerding",
+      priv(24),
+      priv(19),
+      priv(29),
+      priv(31),
+      priv(33),
+      priv(27),
+      priv(12),
       "ronald-h-woody",
       "louise-tiedt-woody",
       "merle-woody",
@@ -18110,11 +18111,11 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
       "henry-gerding-warren",
       "john-r-gerding",
       "leroy-gerding",
-      "mike-gerding",
-      "ryan-gerding",
-      "jack-gerding",
-      "kyle-gerding",
-      "nick-gerding"
+      priv(12),
+      priv(24),
+      priv(29),
+      priv(31),
+      priv(33)
     ]
   },
   {
@@ -18258,7 +18259,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
       "john-r-gerding",
       "simon-biesemeyer",
       "leroy-gerding",
-      "ryan-gerding",
+      priv(24),
       "charles-henry-tiedt",
       "adria-leola-harris",
       "louise-tiedt-woody",
@@ -18582,7 +18583,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "relatedPersonIds": [
       "christian-gerding",
       "leroy-gerding",
-      "mike-gerding"
+      priv(12)
     ]
   },
   {
@@ -18602,11 +18603,11 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
       "friedrich-biesemeyer",
       "conrad-biesemeier-5th-iowa",
       "henry-gerding-warren",
-      "ryan-gerding",
-      "mike-gerding",
-      "jack-gerding",
-      "kyle-gerding",
-      "nick-gerding"
+      priv(24),
+      priv(12),
+      priv(29),
+      priv(31),
+      priv(33)
     ]
   },
   {
@@ -18892,7 +18893,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "repository": "Wikimedia Commons / Library of Congress",
     "citation": "Wikimedia Commons, File:GENERAL VIEW OF WEIGHLOCK BUILDING AND JUNCTION OF ERIE AND OSWEGO CANALS, WINTER OF 1888-1889 - Weighlock Building, Erie Boulevard East and Montgomery Street, Syracuse, Onondaga HABS NY,34-SYRA,8A-2.tif [Public domain]",
     "imageUrl": "./docs/tree/wm-syracuse-erie-canal-weighlock.jpg",
-    "summary": "Last surviving Erie Canal weighlock building in America — Greek Revival brick-and-limestone landmark built in 1850 in the heart of downtown Syracuse, where four branches of the family (Hicks, Teeple, Muller/Call/Buell, and Spencer/Jutton) converged and where Dr. Charles R. Hicks (1920), Bill Hicks (1944), Bob Hicks (1950), and John C. Hicks (1952) were born.",
+    "summary": priv(1033),
     "abstractNotes": "Here 100-ton canal boats were drained onto giant cradle scales to assess New York State cargo tolls.",
     "relatedPersonIds": [
       "charles-hicks",
@@ -18900,8 +18901,8 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
       "abbie-teeple",
       "william-muller",
       "bob-hicks",
-      "bill-hicks",
-      "john-c-hicks"
+      priv(2),
+      priv(3)
     ]
   },
   {
@@ -18919,8 +18920,8 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
       "charles-hicks",
       "ruth-muller",
       "bob-hicks",
-      "bill-hicks",
-      "john-c-hicks"
+      priv(2),
+      priv(3)
     ]
   },
   {
@@ -18956,10 +18957,10 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "abstractNotes": "Marks the November 7, 1811 engagement from which Tippecanoe County took its name in 1826.",
     "relatedPersonIds": [
       "bob-hicks",
-      "sarah-kimbrell",
-      "ryan-hicks",
-      "kelly-gerding",
-      "kevin-hicks"
+      priv(8),
+      priv(17),
+      priv(19),
+      priv(21)
     ]
   },
   {
@@ -18971,18 +18972,18 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "repository": "Wikimedia Commons / Library of Congress",
     "citation": "Wikimedia Commons, File:Indiana. Lafayette County Court House at Tippecanoe County LCCN2012645737.jpg by Miscellaneous Items in High Demand, PPOC, Library of Congress (1890) [Public domain]",
     "imageUrl": "./docs/tree/wm-lafayette-tippecanoe-courthouse-1884.jpg",
-    "summary": "Soaring 226-foot Second Empire and Baroque Indiana-limestone dome of the Tippecanoe County Courthouse at 4th and Main Streets in downtown Lafayette — civic heart of the hometown where Bob & Sarah (Kimbrell) Hicks married at First Baptist Church in August 1970, served decades in public education and school-board leadership, and raised Kelly, Kevin, and Ryan Hicks.",
+    "summary": priv(1034),
     "abstractNotes": "Crowned by a fourteen-foot statue of Lady Liberty overlooking the Wabash River valley toward Purdue University.",
     "relatedPersonIds": [
       "bob-hicks",
-      "sarah-kimbrell",
+      priv(8),
       "les-kimbrell",
       "jane-holt",
       "charles-hicks",
       "ruth-muller",
-      "ryan-hicks",
-      "kelly-gerding",
-      "kevin-hicks"
+      priv(17),
+      priv(19),
+      priv(21)
     ]
   },
   {
@@ -18994,15 +18995,15 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "repository": "Wikimedia Commons / Library of Congress",
     "citation": "Wikimedia Commons, File:University Hall Purdue University 2016 02.jpg by Julian Herzog ( Website ) (2016-12-19 09:20:00) [CC BY 4.0]",
     "imageUrl": "./docs/tree/wm-purdue-university-hall-campus.jpg",
-    "summary": "Victorian brick-and-limestone facade of 1877 University Hall on Purdue’s central mall in West Lafayette — academic home of four Boilermaker generations: WWII GI Bill mechanical engineer Les Kimbrell (’53), Professor Emeritus of Statistics & Education Head Dr. Charles R. Hicks (1953–2015), Bill Hicks (’66), Bob Hicks (’75), and Avery Hicks.",
+    "summary": priv(1035),
     "abstractNotes": "Only surviving building from founder John Purdue’s original nineteenth-century campus core.",
     "relatedPersonIds": [
       "charles-hicks",
       "les-kimbrell",
-      "bill-hicks",
+      priv(2),
       "bob-hicks",
-      "avery-hicks",
-      "ryan-hicks"
+      priv(37),
+      priv(17)
     ]
   },
   {
@@ -19012,15 +19013,15 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "era": "modern",
     "mediaKind": "landmark",
     "repository": "Wikimedia Commons / Library of Congress",
-    "citation": "Wikimedia Commons, File:Indianapolis motor speedway pagoda (51221640568).jpg by Zach Catanzareti Photo (2021-06-02 19:01) [CC BY 2.0]",
+    "citation": priv(1036),
     "imageUrl": "./docs/tree/wm-indy-500-pagoda-speedway.jpg",
-    "summary": "Iconic control tower Pagoda overlooking the three-foot-wide Yard of Bricks start/finish line at Indianapolis Motor Speedway — where maternal grandfather Leslie M. 'Les' Kimbrell (1924–2007), Purdue ’53 engineer and charter first official scorer in USAC history (Jan. 8, 1956), worked Timing & Scoring across decades of Indianapolis 500s.",
+    "summary": priv(1037),
     "abstractNotes": "Les Kimbrell was honored as Board Member Emeritus of the National Midget Auto Racing Hall of Fame.",
     "relatedPersonIds": [
       "les-kimbrell",
-      "bud-kimbrell",
-      "sarah-kimbrell",
-      "susie-mccord"
+      priv(6),
+      priv(8),
+      priv(10)
     ]
   },
   {
@@ -19131,7 +19132,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "era": "herkimer",
     "mediaKind": "landmark",
     "repository": "Wikimedia Commons / Library of Congress",
-    "citation": "Wikimedia Commons, File:Tom Dorman Nature Preserve.JPG by Mason Brock ( Masebrock ) (2008-07-11) [Public domain]",
+    "citation": priv(1038),
     "imageUrl": "./docs/tree/wm-kentucky-river-palisades-clark-estill.jpg",
     "summary": "Sheer 300-foot limestone gorges carved by the Kentucky River rolling down out of Estill and Powell Counties past Clark and Madison Counties — rugged Kentucky Bluegrass-to-Cumberland borderland of Union soldier Pvt. John B. Kimbrell (b. c. 1827 Clark Co.; m. Tempa Curtis in Estill Co.; d. 1894 Clay City, Powell Co.) and earlier Madison County pioneer Pvt. Thomas Coy.",
     "abstractNotes": "Ulysses Grant Kimbrell was born in Estill County on July 12, 1865 before migrating north to Wingate, Indiana.",
@@ -19214,7 +19215,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "era": "colonial",
     "mediaKind": "landmark",
     "repository": "Wikimedia Commons / Library of Congress",
-    "citation": "Wikimedia Commons, File:Burning the autumn leaves 1a33827v.jpg by Jack Delano (November 1940 date QS:P571,+1940-11-00T0) [Public domain]",
+    "citation": priv(1039),
     "imageUrl": "./docs/tree/wm-norwich-colonial-green-connecticut.jpg",
     "summary": "Colonial commons and seventeenth-century homestead quarter at Norwichtown at the head of the Thames River in eastern Connecticut — co-founded in 1660 on the Nine Miles Square purchase from Mohegan Sachem Uncas by seventeen-year-old original proprietor Deacon Thomas Bingham (1642–1730), husband of Mary Rudd.",
     "abstractNotes": "Joshua Ripley, Hannah (Bradford) Ripley, and Lt. Peter Robinson all lived in the Norwich–Windham corridor.",
@@ -19427,7 +19428,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "era": "colonial",
     "mediaKind": "landmark",
     "repository": "Wikimedia Commons / Library of Congress",
-    "citation": "Wikimedia Commons, File:Greek Revival - Basking Ridge, NJ - Presbyterian Church in Basking Ridge (2).jpg by Bmzuckerman (1987-04) [CC BY 4.0]",
+    "citation": priv(1040),
     "imageUrl": "./docs/tree/wm-somerset-county-raritan-pluckemin-nj.jpg",
     "summary": "Historic Raritan Valley landmarks of Somerset County, New Jersey — eighteenth-century cradle where Palatine pioneer Johann Georg Dippel (d. 1777) founded the American Teeple family at Pluckemin, Edward Montanye farmed Bridgewater, and Patriot militia officer Capt. Garrett Miller Sr. (1729–1777) was baptized at Raritan First Reformed Church.",
     "abstractNotes": "After the Revolution, George Teeple migrated north from Pluckemin to Schoharie County, New York, while Garrett Miller’s son Pvt. Peter Miller pioneered the Monongahela Valley in West Virginia.",
@@ -20042,7 +20043,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
       "seward-hicks",
       "charles-hicks",
       "bob-hicks",
-      "ryan-hicks"
+      priv(17)
     ]
   },
   {
@@ -20312,7 +20313,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
       "seward-hicks",
       "charles-hicks",
       "bob-hicks",
-      "ryan-hicks"
+      priv(17)
     ]
   },
   {
@@ -20429,7 +20430,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "citation": "Report of W. H. H. Terrell, Adjutant General, State of Indiana, Vol. 5 (Indianapolis: Samuel M. Douglass, State Printer, 1866), Roster of Enlisted Men of Company 'H,' 34th Indiana Volunteer Infantry, p. 126, leaf n135 (IA reportindiana05dougrich).",
     "imageUrl": "./docs/tree/ia-indiana-adjgen-v5-34th-coh-ferrell.jpg",
     "summary": "Official State of Indiana Civil War enlisted roster for Company H, 34th Indiana Volunteer Infantry ('Morton Rifles'), recording 4th-great-grandfather Pvt. Adam Ferrell with the stark casualty entry: 'Died at Vicksburg, July 26, ’63.'",
-    "abstractNotes": "Pvt. Adam Ferrell (1828–1863), husband of Betsey Coy and father of Nancy Jane (Ferrell) Pittser, fought through Port Gibson, Champion Hill, and the 47-day Siege of Vicksburg before perishing three weeks after the fortress surrendered; great-great-great-grandfather of Sarah (Kimbrell) Hicks and great-great-great-great-grandfather of Ryan, Kelly, and Kevin Hicks.",
+    "abstractNotes": priv(1041),
     "relatedPersonIds": [
       "pvt-adam-ferrell",
       "betsey-coy",
@@ -20438,9 +20439,9 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
       "william-pittser",
       "florence-pittser",
       "les-kimbrell",
-      "sarah-kimbrell",
-      "ryan-hicks",
-      "kelly-gerding"
+      priv(8),
+      priv(17),
+      priv(19)
     ]
   },
   {
@@ -20460,7 +20461,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
       "nancy-jane-ferrell",
       "florence-pittser",
       "les-kimbrell",
-      "sarah-kimbrell"
+      priv(8)
     ]
   },
   {
@@ -20470,7 +20471,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "era": "herkimer",
     "mediaKind": "scan",
     "repository": "Internet Archive Digitized Collections",
-    "citation": "Thomas Speed, R. M. Kelly & Alfred Pirtle, The Union Regiments of Kentucky, Compiled from the Report of the Adjutant General of Kentucky, Vol. 2 (Louisville: Courier-Journal Job Printing Co., 1897), 'Fourteenth Kentucky Infantry,' leaf n98 (IA unionregimentsof00unio).",
+    "citation": priv(1042),
     "imageUrl": "./docs/tree/ia-kentucky-union-14th-infantry-kimbrell.jpg",
     "summary": "Historical narrative and Kentucky Adjutant General regimental digest of the pro-Union 14th Kentucky Volunteer Infantry, recruited from eastern and mountain Kentucky loyalists who fought at Middle Creek, Cumberland Gap, and the Atlanta Campaign.",
     "abstractNotes": "Documents the first Union regiment associated with pro-Union Clark/Estill County mountaineer Pvt. John B. Kimbrell (c. 1827–1894, Co. D, 14th Ky. Inf.), father of Montgomery County, Indiana patriarch Ulysses Grant Kimbrell.",
@@ -20480,9 +20481,9 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
       "grant-kimbrell",
       "mart-kimbrell",
       "les-kimbrell",
-      "sarah-kimbrell",
-      "bud-kimbrell",
-      "susie-mccord"
+      priv(8),
+      priv(6),
+      priv(10)
     ]
   },
   {
@@ -20502,9 +20503,9 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
       "grant-kimbrell",
       "mart-kimbrell",
       "les-kimbrell",
-      "sarah-kimbrell",
-      "ryan-hicks",
-      "kelly-gerding"
+      priv(8),
+      priv(17),
+      priv(19)
     ]
   },
   {
@@ -20545,11 +20546,11 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
       "ottilie-schroer",
       "leroy-gerding",
       "carrie-biesemeyer",
-      "mike-gerding",
-      "ryan-gerding",
-      "jack-gerding",
-      "kyle-gerding",
-      "nick-gerding"
+      priv(12),
+      priv(24),
+      priv(29),
+      priv(31),
+      priv(33)
     ]
   },
   {
@@ -20570,8 +20571,8 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
       "emma-dickmann",
       "simon-biesemeyer",
       "ottilie-schroer",
-      "mike-gerding",
-      "ryan-gerding"
+      priv(12),
+      priv(24)
     ]
   },
   {
@@ -20584,16 +20585,16 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "citation": "History of Howard and Cooper Counties, Missouri (St. Louis: National Historical Co., 1883), Part II: Cooper County — City of Boonville, leaf n661 (IA historyofhowardc00nati).",
     "imageUrl": "./docs/tree/ia-mo-howard-cooper-1883-city-of-boonville.jpg",
     "summary": "Nineteenth-century chronicle of Boonville, county seat of Cooper County perched on the south bluffs of the Missouri River opposite New Franklin — documenting its banks, public schools, Evangelical congregation, and commercial district.",
-    "abstractNotes": "In 20th-century Boonville, WWII U.S. Navy veteran Leroy George Gerding (1923–2015) spent 18 years at the National Bank of Boonville, co-owned the Cooper County Abstract Company, chaired the Boonville Public School Board, led Boy Scout Troop 69, and raised sons Mike and Bob Gerding with wife Carrie Anna Biesemeyer.",
+    "abstractNotes": priv(1043),
     "relatedPersonIds": [
       "leroy-gerding",
       "carrie-biesemeyer",
-      "mike-gerding",
-      "ryan-gerding",
-      "kelly-gerding",
-      "jack-gerding",
-      "kyle-gerding",
-      "nick-gerding"
+      priv(12),
+      priv(24),
+      priv(19),
+      priv(29),
+      priv(31),
+      priv(33)
     ]
   },
   {
@@ -20615,7 +20616,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
       "louise-keisker",
       "simon-biesemeyer",
       "ottilie-schroer",
-      "ryan-gerding",
+      priv(24),
       "johann-heinrich-wilhelm-schroer",
       "maria-elsabein-kuck",
       "william-heinrich-schroer",
@@ -20649,7 +20650,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
       "simon-biesemeyer",
       "ottilie-schroer",
       "carrie-biesemeyer",
-      "ryan-gerding",
+      priv(24),
       "heinrich-wilhelm-dieckmann",
       "johanna-maria-wahlbrink",
       "emma-dickmann",
@@ -20676,11 +20677,11 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
       "anna-feldmann",
       "simon-biesemeyer",
       "carrie-biesemeyer",
-      "mike-gerding",
-      "ryan-gerding",
-      "jack-gerding",
-      "kyle-gerding",
-      "nick-gerding",
+      priv(12),
+      priv(24),
+      priv(29),
+      priv(31),
+      priv(33),
       "sophia-krone-biesemeyer",
       "christian-friedrich-biesemeier-1751",
       "christian-friedrich-biesemeier",
@@ -20705,11 +20706,11 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
       "louise-keisker",
       "john-r-gerding",
       "leroy-gerding",
-      "mike-gerding",
-      "ryan-gerding",
-      "jack-gerding",
-      "kyle-gerding",
-      "nick-gerding",
+      priv(12),
+      priv(24),
+      priv(29),
+      priv(31),
+      priv(33),
       "friedrich-wilhelm-gerding-hille",
       "sophie-caroline-louise-stelze",
       "johann-henrich-wilhelm-keisker",
@@ -20736,8 +20737,8 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
       "john-r-gerding",
       "emma-dickmann",
       "leroy-gerding",
-      "mike-gerding",
-      "ryan-gerding",
+      priv(12),
+      priv(24),
       "friedrich-wilhelm-gerding-hille",
       "sophie-caroline-louise-stelze",
       "johann-henrich-wilhelm-keisker",
@@ -20755,15 +20756,15 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "citation": "The History of Jackson County, Missouri (Kansas City: Union Historical Company, Birdsall, Williams & Co., 1881), Prairie Township & Lee’s Summit, leaf n207 (IA cu31924028846505).",
     "imageUrl": "./docs/tree/ia-mo-jackson-1881-lees-summit-prairie-twp.jpg",
     "summary": "Early county history account of Prairie Township and the Missouri Pacific Railroad town of Lee’s Summit (founded 1865 as Town of Strother by William B. Howard and renamed Lee’s Summit in 1868) in southeastern Jackson County, Missouri.",
-    "abstractNotes": "Lee’s Summit is today home to Mike & Linda Gerding and Ryan & Kelly (Hicks) Gerding — where Jack, Kyle, and Nick Gerding grew up uniting the Missouri River Gerding–Biesemeyer line with the Lafayette Hicks–Kimbrell–Mayflower line.",
+    "abstractNotes": priv(1044),
     "relatedPersonIds": [
-      "mike-gerding",
-      "linda-gerding",
-      "ryan-gerding",
-      "kelly-gerding",
-      "jack-gerding",
-      "kyle-gerding",
-      "nick-gerding",
+      priv(12),
+      priv(27),
+      priv(24),
+      priv(19),
+      priv(29),
+      priv(31),
+      priv(33),
       "ronald-h-woody",
       "louise-tiedt-woody",
       "merle-woody",
@@ -20782,13 +20783,13 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "summary": "Nineteenth-century history of Brooking Township and Raytown (named for blacksmith William Ray’s 1848 Santa Fe/Oregon Trail shop along the Blue Ridge ridgeway between Independence, Kansas City, and Lee’s Summit).",
     "abstractNotes": "Captures the historic Jackson County corridor connecting Lee’s Summit and greater Kansas City for the modern Gerding family.",
     "relatedPersonIds": [
-      "ryan-gerding",
-      "kelly-gerding",
-      "mike-gerding",
-      "linda-gerding",
-      "jack-gerding",
-      "kyle-gerding",
-      "nick-gerding",
+      priv(24),
+      priv(19),
+      priv(12),
+      priv(27),
+      priv(29),
+      priv(31),
+      priv(33),
       "ronald-h-woody",
       "louise-tiedt-woody",
       "merle-woody",
@@ -20837,11 +20838,11 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
       "robert-hicks-sr",
       "charles-hicks",
       "bob-hicks",
-      "bill-hicks",
-      "john-c-hicks",
-      "ryan-hicks",
-      "kelly-gerding",
-      "kevin-hicks"
+      priv(2),
+      priv(3),
+      priv(17),
+      priv(19),
+      priv(21)
     ]
   },
   {
@@ -20874,7 +20875,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "citation": "History of Montgomery and Fulton Counties, N.Y., With Illustrations and Portraits of Old Pioneers and Prominent Residents (New York: F. W. Beers & Co., 1878), Town of Mohawk — Village of Fonda, leaf n346 (IA historyofmontgom00beer).",
     "imageUrl": "./docs/tree/ia-ny-montgomery-1878-fonda-mohawk.jpg",
     "summary": "F. W. Beers’s 1878 history of the Mohawk River county-seat village of Fonda (old Caughnawaga) in the Town of Mohawk, Montgomery County, New York — home in 1878 to William & Abigail (Wilson) Wood and Edward & Keren Happuch (Holmes) Teeple.",
-    "abstractNotes": "Ten years after this volume went to press, great-grandmother Abigail 'Abbie' Wood Teeple (1888–1969, wife of Seward Bliss Hicks and mother of Dr. Charles R. Hicks) was born in Fonda to Charles Edward Teeple and Jennie E. Wood.",
+    "abstractNotes": priv(1045),
     "relatedPersonIds": [
       "abbie-teeple",
       "charles-teeple",
@@ -20985,19 +20986,19 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "citation": "Oren F. Morton, A History of Preston County, West Virginia, Part I (Kingwood, W.Va.: The Journal Publishing Company, 1914), Pioneer Families — Holt, leaf n732 (IA historyofpreston01mort).",
     "imageUrl": "./docs/tree/ia-wv-preston-1914-holt-family-p373.jpg",
     "summary": "Genealogical and pioneer history page in Oren F. Morton’s 1914 History of Preston County chronicling the early Holt settlers of western Preston County (Lyon District / Newburg & Kingwood).",
-    "abstractNotes": "Preston County was the 1836 birthplace of Union Army Captain Samuel Holt (Co. I, 17th West Virginia Volunteer Infantry) and the Oct. 23, 1865 Newburg birthplace of his son Elmer Holt — great-grandfather of Sarah (Kimbrell) Hicks!",
+    "abstractNotes": priv(1046),
     "relatedPersonIds": [
       "capt-samuel-holt",
       "maria-elizabeth-mcgee",
       "elmer-holt",
       "paul-holt",
       "jane-holt",
-      "sarah-kimbrell",
-      "bud-kimbrell",
-      "susie-mccord",
-      "ryan-hicks",
-      "kelly-gerding",
-      "kevin-hicks"
+      priv(8),
+      priv(6),
+      priv(10),
+      priv(17),
+      priv(19),
+      priv(21)
     ]
   },
   {
@@ -21042,7 +21043,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
       "elmer-holt",
       "paul-holt",
       "jane-holt",
-      "sarah-kimbrell"
+      priv(8)
     ]
   },
   {
@@ -21066,7 +21067,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
       "maria-elizabeth-mcgee",
       "jeff-leeper",
       "gertrude-rachel-shrack",
-      "sarah-kimbrell"
+      priv(8)
     ]
   },
   {
@@ -21087,7 +21088,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
       "jeff-leeper",
       "dorothea-leeper",
       "jane-holt",
-      "sarah-kimbrell"
+      priv(8)
     ]
   },
   {
@@ -21131,12 +21132,12 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
       "mart-kimbrell",
       "florence-pittser",
       "les-kimbrell",
-      "sarah-kimbrell",
-      "bud-kimbrell",
-      "susie-mccord",
-      "ryan-hicks",
-      "kelly-gerding",
-      "kevin-hicks"
+      priv(8),
+      priv(6),
+      priv(10),
+      priv(17),
+      priv(19),
+      priv(21)
     ]
   },
   {
@@ -21149,17 +21150,17 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "citation": "H. W. Beckwith, History of Montgomery County, Together With Historic Notes on the Wabash Valley (Chicago: H. H. Hill and N. Iddings, 1881), Franklin Township & Darlington, leaf n457 (IA historyofmontgom00beck).",
     "imageUrl": "./docs/tree/ia-in-montgomery-1881-franklin-twp-darlington.jpg",
     "summary": "1881 historical account of Franklin Township and the covered-bridge Sugar Creek town of Darlington in northeastern Montgomery County, Indiana.",
-    "abstractNotes": "Darlington was the Oct. 1, 1924 birthplace of maternal grandfather Leslie M. 'Les' Kimbrell (1924–2007) — WWII U.S. Army veteran, Purdue ’53 mechanical engineer, 36-year owner of Kimbrell’s Garage in Lafayette, and the very first official scorer in USAC auto-racing history.",
+    "abstractNotes": priv(1047),
     "relatedPersonIds": [
       "les-kimbrell",
       "mart-kimbrell",
       "florence-pittser",
-      "sarah-kimbrell",
-      "bud-kimbrell",
-      "susie-mccord",
-      "ryan-hicks",
-      "kelly-gerding",
-      "kevin-hicks"
+      priv(8),
+      priv(6),
+      priv(10),
+      priv(17),
+      priv(19),
+      priv(21)
     ]
   },
   {
@@ -21181,7 +21182,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
       "john-andrew-pittser",
       "nancy-jane-ferrell",
       "les-kimbrell",
-      "sarah-kimbrell"
+      priv(8)
     ]
   },
   {
@@ -21688,21 +21689,21 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
   },
   {
     "id": "doc-vault-wilmsmeyer-century-farm",
-    "title": "Missouri Century Farm Charter: The 1912–2012 Wilmsmeyer–Gerding Homestead in Southern Howard County",
+    "title": priv(1048),
     "year": "1912 / 1954",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "University of Missouri Extension Century Farm Program & The Fayette Advertiser Archives",
-    "citation": "Howard County Missouri Century Farm Registry (est. 1912 by Chris & Amanda Wilmsmeyer; succeeded 1954 by Martin & Esther Bertha [Gerding] Wilmsmeyer)",
+    "citation": priv(1049),
     "sheetHeader": "STATE OF MISSOURI · CENTURY FARM DESIGNATION · HOWARD COUNTY (EST. 1912)",
-    "summary": "Honors a full century of unbroken Howard County family farming stewarded from 1954 by Martin Wilmsmeyer (1910–2006) and Esther Bertha (Gerding) Wilmsmeyer (1918–2007).",
-    "abstractNotes": "Traces ownership from Christian Friedrich 'Chris' Wilmsmeyer Jr. (1868–1960) & Amanda L. Taake (1877–1969) in 1912 to son Martin & wife Esther Bertha Gerding (daughter of John R. & Emma Dickmann Gerding) in 1954, and onward to third-generation sons Larry and Donnie Wilmsmeyer.",
+    "summary": priv(1050),
+    "abstractNotes": priv(1051),
     "relatedPersonIds": [
       "esther-gerding-wilmsmeyer",
       "john-r-gerding",
       "emma-dickmann"
     ],
-    "imageUrl": "./docs/tree/plates/doc-vault-wilmsmeyer-century-farm.svg"
+    "imageUrl": priv(1052)
   },
   {
     "id": "doc-vault-louise-keisker-1915-death-cert",
@@ -21829,14 +21830,14 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "repository": "U.S. National Archives (Buchanan Co., Mo.) & Mount Auburn Cemetery Office, St. Joseph, Missouri",
     "citation": "1930 & 1940 U.S. Censuses, St. Joseph, Buchanan Co., Mo.; Mount Auburn Cemetery Interments (1950, 1989)",
     "sheetHeader": "MOUNT AUBURN CEMETERY & BUCHANAN COUNTY VITAL REGISTER · ST. JOSEPH, MO.",
-    "summary": "Verifies the St. Joseph, Missouri birthplace and parentage of Wilhelmina 'Louise' (Tiedt) Woody (1932–2024) under Charles Henry Tiedt (1894–1950) and Adria Leola Harris (1905–1989).",
-    "abstractNotes": "Charles Henry Tiedt (Oct. 23, 1894 – May 19, 1950) and Adria Leola 'Ada' Harris (1905–1989; later Sample), buried at Mount Auburn Cemetery, St. Joseph; children Doris A. (1927–2013), Wilma Jean (1930–2004), Wilhelmina 'Louise' (May 24, 1932 – June 4, 2024), Charles Raymond (1933–2011), and Norman 'Jerry' Tiedt.",
+    "summary": priv(1053),
+    "abstractNotes": priv(1054),
     "relatedPersonIds": [
       "louise-tiedt-woody",
       "charles-henry-tiedt",
       "adria-leola-harris"
     ],
-    "imageUrl": "./docs/tree/plates/doc-vault-tiedt-st-joseph-mount-auburn.svg"
+    "imageUrl": priv(1055)
   },
   {
     "id": "doc-vault-double-wedding-1939-1946",
@@ -21889,7 +21890,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "citation": "U.S. Navy World War II Service & Honorable Discharge Record: Leroy George Gerding (b. March 8, 1923, New Franklin, Mo.)",
     "sheetHeader": "BUREAU OF NAVAL PERSONNEL · UNITED STATES NAVY · WORLD WAR II SERVICE ROLL",
     "summary": "Verifies Leroy George Gerding’s World War II naval service between his 1941 Boonville graduation and his November 1946 homecoming marriage in New Franklin.",
-    "abstractNotes": "Seaman Leroy George Gerding (March 8, 1923 – Nov. 11, 2015), U.S. Navy WWII veteran; honored with full veteran rites upon passing away on Veterans Day, Nov. 11, 2015.",
+    "abstractNotes": priv(1056),
     "relatedPersonIds": [
       "leroy-gerding",
       "carrie-biesemeyer"
@@ -21911,31 +21912,31 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
       "ronald-h-woody",
       "merle-woody",
       "myrtle-mickey-woody",
-      "linda-gerding"
+      priv(27)
     ],
     "imageUrl": "./docs/tree/plates/doc-vault-woody-1945-raytown-army.svg"
   },
   {
     "id": "doc-vault-gerding-four-wwii-grandfathers",
-    "title": "Consolidated World War II Honor Roll: All Four Great-Grandfathers of Jack, Kyle & Nick Gerding (1942–1946)",
+    "title": priv(1057),
     "year": "1942–1946",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Hicks–Gerding Family Military & Defense Engineering Archive (Missouri, Indiana & New York)",
     "citation": "WWII Service Synthesis: U.S. Navy (Gerding), U.S. Army (Woody), U.S. Army Occupied Japan (Kimbrell) & Naval Ordnance VT Fuze (Hicks)",
     "sheetHeader": "WORLD WAR II FAMILY ROLL OF HONOR · FOUR BRANCHES OF SERVICE · 1942–1946",
-    "summary": "Demonstrates that every single one of Jack, Kyle, and Nick Gerding’s four great-grandfathers served in the World War II military or classified naval ordnance effort.",
-    "abstractNotes": "1) Seaman Leroy George Gerding (1923–2015), U.S. Navy; 2) Ronald Harold 'Woody' Woody (1927–2015), U.S. Army (1945–47); 3) Leslie M. 'Les' Kimbrell (1924–2007), U.S. Army in Occupied Japan; 4) Dr. Charles Robert Hicks (1920–2015), Naval Ordnance Division Mark 53 VT Proximity Fuze statistical quality-control engineer at Eastman Kodak.",
+    "summary": priv(1058),
+    "abstractNotes": priv(1059),
     "relatedPersonIds": [
-      "jack-gerding",
-      "kyle-gerding",
-      "nick-gerding",
-      "ryan-gerding",
-      "kelly-gerding",
+      priv(29),
+      priv(31),
+      priv(33),
+      priv(24),
+      priv(19),
       "leroy-gerding",
       "ronald-h-woody"
     ],
-    "imageUrl": "./docs/tree/plates/doc-vault-gerding-four-wwii-grandfathers.svg"
+    "imageUrl": priv(1060)
   },
   {
     "id": "doc-vault-1950-census-boonville-raytown",
@@ -21946,21 +21947,21 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "repository": "U.S. National Archives (NARA) · Seventeenth Decennial Census of the United States (April 1950)",
     "citation": "NARA RG 29, 1950 Census Schedules: Cooper County (Boonville) & Jackson County (Brooking Twp. / Raytown), Missouri",
     "sheetHeader": "UNITED STATES DEPARTMENT OF COMMERCE · 1950 CENSUS OF POPULATION · MISSOURI",
-    "summary": "Captures the parallel postwar Missouri households of young bank employee Leroy & Carrie Anna Gerding in Boonville and young Army veteran Ronald H. Woody with infant daughter Linda in Jackson County.",
-    "abstractNotes": "April 1950 enumeration window showing postwar GI generation households establishing careers in Boonville banking and Kansas City revenue/flooring trade as baby-boom children Mike Gerding and Linda Woody entered early childhood.",
+    "summary": priv(1061),
+    "abstractNotes": priv(1062),
     "relatedPersonIds": [
       "leroy-gerding",
       "carrie-biesemeyer",
-      "mike-gerding",
+      priv(12),
       "ronald-h-woody",
-      "linda-gerding",
+      priv(27),
       "merle-woody",
       "myrtle-mickey-woody",
       "charles-henry-tiedt",
       "adria-leola-harris",
       "louise-tiedt-woody"
     ],
-    "imageUrl": "./docs/tree/plates/doc-vault-1950-census-boonville-raytown.svg"
+    "imageUrl": priv(1063)
   },
   {
     "id": "doc-vault-cooper-county-abstract-bank",
@@ -21976,9 +21977,9 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "relatedPersonIds": [
       "leroy-gerding",
       "carrie-biesemeyer",
-      "mike-gerding"
+      priv(12)
     ],
-    "imageUrl": "./docs/tree/plates/doc-vault-cooper-county-abstract-bank.svg"
+    "imageUrl": priv(1064)
   },
   {
     "id": "doc-vault-evangelical-ucc-boonville",
@@ -21990,62 +21991,62 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "citation": "Evangelical UCC Boonville Church Council Presidential Roll, Chancel Choir Roster & Memorial Service Bulletins (2011, 2015)",
     "sheetHeader": "EVANGELICAL UNITED CHURCH OF CHRIST · SEVENTH & SPRING · BOONVILLE, MO.",
     "summary": "Chronicles more than sixty years of spiritual and musical leadership by Council President Leroy George Gerding and choir vocalist, pianist, and Sunday school teacher Carrie Anna (Biesemeyer) Gerding.",
-    "abstractNotes": "Records Leroy G. Gerding’s presidency of the Church Council and Carrie Anna Gerding’s decades in the choir, Sunday school classrooms, and Women’s Fellowship prior to Rev. Judy Fiocco officiating her Jan. 11, 2011 funeral there.",
+    "abstractNotes": priv(1065),
     "relatedPersonIds": [
       "leroy-gerding",
       "carrie-biesemeyer",
-      "mike-gerding"
+      priv(12)
     ],
-    "imageUrl": "./docs/tree/plates/doc-vault-evangelical-ucc-boonville.svg"
+    "imageUrl": priv(1066)
   },
   {
     "id": "doc-vault-woody-1961-1980-carpets",
-    "title": "Missouri Retail Business Filings: North Hills Linoleum & Tile (1962) & Woody’s Carpets of Raytown (1980–1990)",
+    "title": priv(1067),
     "year": "1962 / 1980",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Missouri Secretary of State Business Archives & Raytown Chamber of Commerce Historical File",
-    "citation": "North Hills Linoleum & Tile Partnership (1962, with Joe & Virginia Bushyager) & Woody’s Carpets Establishment (Raytown, Mo., 1980)",
+    "citation": priv(1068),
     "sheetHeader": "WOODY’S CARPETS · RAYTOWN, JACKSON COUNTY, MISSOURI · EST. 1980",
-    "summary": "Traces Ronald Harold Woody and Wilhelmina 'Louise' (Tiedt) Woody’s twenty-eight-year flooring entrepreneurship across Greater Kansas City and Raytown following their Nov. 18, 1961 marriage.",
-    "abstractNotes": "After working at Davison’s Carpets, Ronald and Louise Woody opened two North Hills Linoleum & Tile locations in 1962 and launched Woody’s Carpets in Raytown in 1980, operating the family store until retiring in 1990.",
+    "summary": priv(1069),
+    "abstractNotes": priv(1070),
     "relatedPersonIds": [
       "ronald-h-woody",
       "louise-tiedt-woody",
-      "linda-gerding"
+      priv(27)
     ],
-    "imageUrl": "./docs/tree/plates/doc-vault-woody-1961-1980-carpets.svg"
+    "imageUrl": priv(1071)
   },
   {
     "id": "doc-vault-boonville-cpa-1981-gerding",
-    "title": "Gerding, Korte & Chitwood CPAs Founding Charter (1981): Boonville & Columbia Sibling Branch Disambiguation",
+    "title": priv(1072),
     "year": "1981",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Missouri State Board of Accountancy & Gerding, Korte & Chitwood Historical Archive (Boonville & Columbia, Mo.)",
-    "citation": "Founding Partnership Record (1981): Robert A. 'Bob' Gerding, CPA (Mizzou B.S.B.A.), Fred Korte & Joe Chitwood",
+    "citation": priv(1073),
     "sheetHeader": "GERDING, KORTE & CHITWOOD, CERTIFIED PUBLIC ACCOUNTANTS · BOONVILLE & COLUMBIA",
-    "summary": "Anchors Mike Gerding’s younger brother Robert A. 'Bob' Gerding, CPA, and wife Rosie in Columbia and Boonville — providing primary proof separating their Columbia sons (Tim and Matt) from Mike and Linda’s Lee’s Summit sons (Ryan and Chris).",
-    "abstractNotes": "Confirms that Leroy & Carrie Anna Gerding’s four grandsons split cleanly across two cities: Ryan Gerding (Kelly) and Chris Gerding (Nancy) in Mike & Linda (Woody) Gerding’s Raytown/Lee’s Summit branch, and attorney Tim Gerding (Laura, b. 1977 Columbia) and venue owner Matt Gerding (Tori, Mizzou ’02) in Bob & Rosie Gerding’s Columbia branch.",
+    "summary": priv(1074),
+    "abstractNotes": priv(1075),
     "relatedPersonIds": [
-      "mike-gerding",
+      priv(12),
       "leroy-gerding",
       "carrie-biesemeyer",
-      "ryan-gerding"
+      priv(24)
     ],
-    "imageUrl": "./docs/tree/plates/doc-vault-boonville-cpa-1981-gerding.svg"
+    "imageUrl": priv(1076)
   },
   {
     "id": "doc-vault-mo-sports-hall-biesemeyer-1988",
-    "title": "Missouri Sports Hall of Fame Induction Citation (1988): Coach Fred E. Biesemeyer of New Franklin & Boonville High",
+    "title": priv(1077),
     "year": "1988",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Missouri Sports Hall of Fame (Springfield, Mo.) · Inductee Class of 1988 Archive",
-    "citation": "Missouri Sports Hall of Fame (1988): Lt. Fred E. E. Biesemeyer (May 18, 1923 New Franklin – June 17, 2002 Boonville)",
+    "citation": priv(1078),
     "sheetHeader": "MISSOURI SPORTS HALL OF FAME · CLASS OF 1988 · BOONVILLE HIGH SCHOOL",
     "summary": "Documents the New Franklin Biesemeyer kinship network in Boonville through WWII/Korea officer and legendary Boonville High basketball coach Fred E. Biesemeyer (son of Warren-to-New-Franklin farmer Fred Biesemeyer, 1892–1957).",
-    "abstractNotes": "Born May 18, 1923 in New Franklin (ten weeks after neighbor Leroy G. Gerding), son of Warren Co.-born Fred Biesemeyer (Dec. 19, 1892 – July 24, 1957) & Emma Louise Hackman (1899–1991); illustrates the tight Warren-to-New-Franklin-to-Boonville Biesemeyer cousin cluster.",
+    "abstractNotes": priv(1079),
     "relatedPersonIds": [
       "carrie-biesemeyer",
       "simon-biesemeyer",
@@ -22056,52 +22057,52 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
   },
   {
     "id": "doc-vault-mizzou-msa-1994-1995",
-    "title": "University of Missouri Students Association (MSA) Executive Roll (1994–1995): Ryan Gerding & Kelly Hicks",
+    "title": priv(1080),
     "year": "1994–1995",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "University of Missouri Archives (Ellis Library / State Historical Society of Missouri, Columbia) · MSA Collection",
     "citation": "Missouri Students Association Historical Executive Officers Ledger (1994–1995 Administration) & Savitar Yearbook",
     "sheetHeader": "UNIVERSITY OF MISSOURI – COLUMBIA · MISSOURI STUDENTS ASSOCIATION · 1994–1995",
-    "summary": "Primary campus governance record placing senior journalism leader Ryan Gerding (1994–95 MSA Vice President) and Kappa Delta executive officer Kelly Hicks side by side on Francis Quadrangle.",
-    "abstractNotes": "Records Ryan Gerding serving as 1994–1995 Vice President of the Missouri Students Association alongside fellow MSA student-government officer Kelly Hicks (initiated Kappa Delta 1993) — the exact meeting ground that united the Lafayette Hicks and Boonville/Lee’s Summit Gerding trees.",
+    "summary": priv(1081),
+    "abstractNotes": priv(1082),
     "relatedPersonIds": [
-      "ryan-gerding",
-      "kelly-gerding"
+      priv(24),
+      priv(19)
     ],
-    "imageUrl": "./docs/tree/plates/doc-vault-mizzou-msa-1994-1995.svg"
+    "imageUrl": priv(1083)
   },
   {
     "id": "doc-vault-mizzou-journalism-eag-career",
-    "title": "Mizzou School of Journalism Diploma Roll & Kansas City Broadcast / PR Career Dossier: Ryan Gerding",
+    "title": priv(1084),
     "year": "1995–2026",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "University of Missouri School of Journalism Alumni Roll & EAG Advertising & Marketing (Kansas City, Mo.)",
-    "citation": "Univ. of Missouri Bachelor of Journalism Conferral; INK inc. PR Founding Charter; EAG Chief Public Relations Officer Bio",
+    "citation": priv(1085),
     "sheetHeader": "SCHOOL OF JOURNALISM · UNIVERSITY OF MISSOURI & GREATER KANSAS CITY PR",
-    "summary": "Traces Ryan Gerding’s thirty-year communications arc from the Missouri School of Journalism through eight years as a television reporter/anchor to founding INK inc. PR and serving as Chief Public Relations Officer at EAG.",
+    "summary": priv(1086),
     "abstractNotes": "Includes leadership as President of the Board of Directors for Kantorei KC (Kantorei of Kansas City) in Lee’s Summit and Greater Kansas City.",
     "relatedPersonIds": [
-      "ryan-gerding",
-      "kelly-gerding",
-      "jack-gerding",
-      "kyle-gerding",
-      "nick-gerding"
+      priv(24),
+      priv(19),
+      priv(29),
+      priv(31),
+      priv(33)
     ],
-    "imageUrl": "./docs/tree/plates/doc-vault-mizzou-journalism-eag-career.svg"
+    "imageUrl": priv(1087)
   },
   {
     "id": "doc-vault-erna-virgil-obits-2000-2001",
-    "title": "Columbia Daily Tribune Memorials: Virgil E. Biesemeyer (Jan. 24, 2000) & Erna E. (Gerding) Biesemeyer (June 6, 2001)",
+    "title": priv(1088),
     "year": "2000–2001",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Columbia Daily Tribune Archives & Hickman High Kewpie Alumni Memorial Collection (Columbia, Mo.)",
-    "citation": "Columbia Daily Tribune, Jan. 25, 2000 (Virgil E. Biesemeyer, 84) & June 7, 2001 (Erna E. Biesemeyer, 87)",
+    "citation": priv(1089),
     "sheetHeader": "COLUMBIA DAILY TRIBUNE · BOONE & HOWARD COUNTY MEMORIAL REGISTER · 2000–2001",
     "summary": "Paired obituaries explicitly naming both sets of Generation-4 New Franklin parents — Simon F. & Ottilie (Schroer) Biesemeyer and John Rudolph & Emma (Dickmann) Gerding — and confirming the Aug. 9, 1939 wedding.",
-    "abstractNotes": "Virgil E. Biesemeyer (April 8, 1915 – Jan. 24, 2000, shop foreman at Prigmore Chevrolet, Nathe Chevrolet & International Harvester) & Erna E. Gerding (Aug. 9, 1913 – June 6, 2001, died Liberty, Mo.; survived by children Jim Biesemeyer & Sandra Shore and brother Leroy Gerding of Boonville).",
+    "abstractNotes": priv(1090),
     "relatedPersonIds": [
       "erna-gerding-biesemeyer",
       "virgil-biesemeyer",
@@ -22111,81 +22112,81 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
       "ottilie-schroer",
       "leroy-gerding"
     ],
-    "imageUrl": "./docs/tree/plates/doc-vault-erna-virgil-obits-2000-2001.svg"
+    "imageUrl": priv(1091)
   },
   {
     "id": "doc-vault-carrie-biesemeyer-2011-obit",
-    "title": "Davis Funeral Chapel & Boonville Daily News Memorial: Carrie Anna (Biesemeyer) Gerding (Jan. 12, 1926 – Jan. 8, 2011)",
+    "title": priv(1092),
     "year": "2011",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Davis Funeral Chapel Archives & Boonville Daily News (Boonville, Cooper Co., Mo.)",
     "citation": "Boonville Daily News / Legacy Memorial, Jan. 9–11, 2011 (Funeral Jan. 11, 2011 at Evangelical UCC Boonville)",
     "sheetHeader": "DAVIS FUNERAL CHAPEL · BOONVILLE, COOPER COUNTY, MISSOURI · JANUARY 2011",
-    "summary": "Primary memorial establishing Carrie Anna (Biesemeyer) Gerding’s exact Jan. 12, 1926 birth in New Franklin to Simon F. and Ottilie (Schroer) Biesemeyer, her Recorder of Deeds career, and her Jan. 8, 2011 passing.",
-    "abstractNotes": "Preceded in death by parents Simon F. and Ottilie Schroer Biesemeyer and brothers Virgil and Rudolph Biesemeyer; survived by husband of 64 years Leroy Gerding, sons Mike (Linda) Gerding of Lee’s Summit and Bob (Rosie) Gerding of Columbia, grandsons Ryan, Tim, Matt, and Chris Gerding, and five great-grandchildren; buried Mount Pleasant Cemetery, New Franklin.",
+    "summary": priv(1093),
+    "abstractNotes": priv(1094),
     "relatedPersonIds": [
       "carrie-biesemeyer",
       "leroy-gerding",
       "simon-biesemeyer",
       "ottilie-schroer",
-      "mike-gerding",
-      "linda-gerding",
-      "ryan-gerding",
+      priv(12),
+      priv(27),
+      priv(24),
       "rudolph-fritz-biesemeyer"
     ],
-    "imageUrl": "./docs/tree/plates/doc-vault-carrie-biesemeyer-2011-obit.svg"
+    "imageUrl": priv(1095)
   },
   {
     "id": "doc-vault-woody-2015-floral-hills",
-    "title": "Newcomer’s Floral Hills Memorial Record: Ronald Harold 'Woody' Woody (Dec. 10, 1927 – March 26, 2015)",
+    "title": priv(1096),
     "year": "2015",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "D.W. Newcomer’s Sons Floral Hills Funeral Home & Cemetery (7000 Blue Ridge Blvd., Kansas City, Mo.)",
     "citation": "Floral Hills Chapel Memorial Register, March 26–30, 2015, Kansas City, Jackson Co., Mo.",
     "sheetHeader": "NEWCOMER’S FLORAL HILLS CHAPEL & CEMETERY · KANSAS CITY, MISSOURI · MARCH 2015",
-    "summary": "Cornerstone primary obituary proving Linda (Woody) Gerding’s paternity under Raytown native, 1945 U.S. Army veteran, and Woody’s Carpets founder Ronald Harold Woody, and naming grandparents Merle and Myrtle ('Mickey') Woody.",
-    "abstractNotes": "Born Dec. 10, 1927 to Merle & Myrtle (Mickey) Woody; Raytown High ’45 ('King of Sports'); U.S. Army (2 yrs from 1945); married 1947 (children Linda [Mike] Gerding, Maxi [Frank] Gile, Ronald II); married Nov. 18, 1961 to Louise (stepchildren Susan Kendig, Larry Schmidt, Judy Joiner, Nancy McCurdy); memorials to Ronald H. Woody Track Scholarship established by him and daughter Linda.",
+    "summary": priv(1097),
+    "abstractNotes": priv(1098),
     "relatedPersonIds": [
       "ronald-h-woody",
-      "linda-gerding",
-      "mike-gerding",
+      priv(27),
+      priv(12),
       "louise-tiedt-woody",
       "merle-woody",
       "myrtle-mickey-woody",
-      "ryan-gerding",
-      "jack-gerding",
-      "kyle-gerding",
-      "nick-gerding"
+      priv(24),
+      priv(29),
+      priv(31),
+      priv(33)
     ],
-    "imageUrl": "./docs/tree/plates/doc-vault-woody-2015-floral-hills.svg"
+    "imageUrl": priv(1099)
   },
   {
     "id": "doc-vault-woody-track-scholarship",
-    "title": "Raytown Educational Foundation Endowment Charter: The Ronald H. Woody Track Scholarship (Est. 2015)",
+    "title": priv(1100),
     "year": "2015",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Raytown Educational Foundation (Raytown Quality Schools, Raytown, Jackson Co., Mo.)",
     "citation": "Raytown Educational Foundation Annual Scholarship Directory & Board of Trustees Roll (2006–2026)",
     "sheetHeader": "RAYTOWN EDUCATIONAL FOUNDATION · ENDOWED SCHOLARSHIP CHARTER · EST. 2015",
-    "summary": "Documents the perpetual track-and-field scholarship endowed at Raytown High School by 1945 alumnus Ronald H. Woody and his daughter, past REF President Linda (Woody) Gerding.",
-    "abstractNotes": "Awarded annually to graduating male student-athletes on the Raytown High School Track Team; recognizes Linda and Mike Gerding as 'Pillars of the Foundation' donors following Linda’s 2006–2014 presidency of the REF Board of Trustees.",
+    "summary": priv(1101),
+    "abstractNotes": priv(1102),
     "relatedPersonIds": [
       "ronald-h-woody",
-      "linda-gerding",
-      "mike-gerding",
-      "kyle-gerding",
+      priv(27),
+      priv(12),
+      priv(31),
       "merle-woody",
       "myrtle-mickey-woody",
-      "ryan-gerding"
+      priv(24)
     ],
-    "imageUrl": "./docs/tree/plates/doc-vault-woody-track-scholarship.svg"
+    "imageUrl": priv(1103)
   },
   {
     "id": "doc-vault-leroy-gerding-2015-obit",
-    "title": "Millard Family Chapels Veterans Day Memorial: Seaman Leroy George Gerding (March 8, 1923 – Nov. 11, 2015)",
+    "title": priv(1104),
     "year": "2015",
     "era": "modern",
     "mediaKind": "scan",
@@ -22193,18 +22194,18 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "citation": "Parker-Millard / Millard Family Chapels Memorial Record, Nov. 11–14, 2015; Burial at Mount Pleasant Cemetery, New Franklin",
     "sheetHeader": "MILLARD FAMILY CHAPELS · VETERANS DAY MEMORIAL · NOVEMBER 11, 2015",
     "summary": "Comprehensive biographical obituary of WWII Navy veteran Leroy George Gerding detailing his Howard County farm youth, six siblings, Boonville civic leadership, Cardinals 90th-birthday dugout visit, and Veterans Day passing.",
-    "abstractNotes": "Born March 8, 1923 in New Franklin to John R. and Emma (Dickmann) Gerding; preceded in death by wife Carrie Anna (Jan. 2011), sisters Marie Stonner, Bertha Wortman, Erna Biesemeyer, Esther Wilmsmeyer, and brother John Gerding Jr.; survived by sons Mike (Linda) and Bob (Rosie) Gerding, grandsons Ryan (Kelly), Tim (Laura), Matt (Tori), and Chris (Nancy) Gerding, and great-grandchildren.",
+    "abstractNotes": priv(1105),
     "relatedPersonIds": [
       "leroy-gerding",
       "carrie-biesemeyer",
       "john-r-gerding",
       "emma-dickmann",
-      "mike-gerding",
-      "linda-gerding",
-      "ryan-gerding",
-      "kelly-gerding"
+      priv(12),
+      priv(27),
+      priv(24),
+      priv(19)
     ],
-    "imageUrl": "./docs/tree/plates/doc-vault-leroy-gerding-2015-obit.svg"
+    "imageUrl": priv(1106)
   },
   {
     "id": "doc-vault-mount-pleasant-cemetery-new-franklin",
@@ -22215,8 +22216,8 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "repository": "Mount Pleasant Cemetery Association (County Road 450 / Hwy F, New Franklin, Howard Co., Mo.) & SHSMO Kingsbury File",
     "citation": "Mount Pleasant Cemetery Burial Roll, New Franklin, Howard Co., Mo. & Lilburn A. Kingsbury Cemetery Transcription (SHSMO)",
     "sheetHeader": "MOUNT PLEASANT CEMETERY ASSOCIATION · NEW FRANKLIN, HOWARD COUNTY, MO.",
-    "summary": "Records the shared burial ground overlooking the Missouri River valley outside New Franklin where Leroy George Gerding (1923–2015), Carrie Anna (Biesemeyer) Gerding (1926–2011), and generations of Biesemeyer and Gerding kin rest.",
-    "abstractNotes": "Located along County Road 450 near Highway F outside New Franklin; burying ground for Carrie Anna (Biesemeyer) Gerding (interred Jan. 11, 2011), Seaman Leroy George Gerding (interred Nov. 2015), and numerous Howard County Biesemeyer, Rohlfing, and Schupp cousins.",
+    "summary": priv(1107),
+    "abstractNotes": priv(1108),
     "relatedPersonIds": [
       "leroy-gerding",
       "carrie-biesemeyer",
@@ -22229,82 +22230,82 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
   },
   {
     "id": "doc-vault-kc-tiger-ball-mizzou",
-    "title": "Mizzou Alumni Association Kansas City Tiger Ball Gala & Kappa Delta Alumnae Roll: Kelly (Hicks) Gerding",
+    "title": priv(1109),
     "year": "2010s–2025",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Mizzou Alumni Association (Kansas City Chapter) & The Independent (Kansas City’s Journal of Society)",
     "citation": "Kansas City Tiger Ball Scholarship Gala Chair Listings & Greater KC Kappa Delta Alumnae Advisory Board Roll",
     "sheetHeader": "MIZZOU ALUMNI ASSOCIATION · KANSAS CITY CHAPTER · ANNUAL TIGER BALL GALA",
-    "summary": "Chronicles Kelly (Hicks) Gerding’s decades of Kansas City civic and collegiate volunteer leadership chairing the Tiger Ball scholarship fundraiser and advising Greater Kansas City Kappa Delta alumnae.",
+    "summary": priv(1110),
     "abstractNotes": "Raises annual scholarship endowments supporting Greater Kansas City high school graduates attending the University of Missouri in Columbia.",
     "relatedPersonIds": [
-      "kelly-gerding",
-      "ryan-gerding",
-      "jack-gerding",
-      "kyle-gerding",
-      "nick-gerding"
+      priv(19),
+      priv(24),
+      priv(29),
+      priv(31),
+      priv(33)
     ],
-    "imageUrl": "./docs/tree/plates/doc-vault-kc-tiger-ball-mizzou.svg"
+    "imageUrl": priv(1111)
   },
   {
     "id": "doc-vault-truman-heartland-gerding-fund",
-    "title": "Truman Heartland Community Foundation Governance & Endowment Roll: The Linda and Mike Gerding Family Fund",
+    "title": priv(1112),
     "year": "2014–2026",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Truman Heartland Community Foundation (Independence / Lee’s Summit, Eastern Jackson Co., Mo.)",
-    "citation": "THCF Board of Directors Directory (Linda Gerding, Director) & Named Family Endowment Ledger",
+    "citation": priv(1113),
     "sheetHeader": "TRUMAN HEARTLAND COMMUNITY FOUNDATION · EASTERN JACKSON COUNTY, MISSOURI",
-    "summary": "Documents Linda (Woody) Gerding’s service on the Board of Directors of the Truman Heartland Community Foundation and the establishment of the Linda and Mike Gerding Family Fund.",
+    "summary": priv(1114),
     "abstractNotes": "Supports educational scholarships and community grants throughout Lee’s Summit, Raytown, Independence, and Eastern Jackson County.",
     "relatedPersonIds": [
-      "linda-gerding",
-      "mike-gerding",
-      "ryan-gerding"
+      priv(27),
+      priv(12),
+      priv(24)
     ],
-    "imageUrl": "./docs/tree/plates/doc-vault-truman-heartland-gerding-fund.svg"
+    "imageUrl": priv(1115)
   },
   {
     "id": "doc-vault-frank-gile-2019-obit",
-    "title": "Floral Hills Memorial: U.S. Army Intelligence Officer Frank Allen Gile (1947–2019), Brother-in-Law of Linda & Mike Gerding",
+    "title": priv(1116),
     "year": "2019",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Newcomer’s Floral Hills Funeral Home & Cemetery (Lee’s Summit / Kansas City, Mo.)",
-    "citation": "Dignity Memorial / Floral Hills Obituary: Frank Allen Gile (Oct. 1, 1947 – July 28, 2019, Lee’s Summit, Mo.)",
+    "citation": priv(1117),
     "sheetHeader": "MEMORIAL RECORD · LEE’S SUMMIT & KANSAS CITY, MISSOURI · JULY 28, 2019",
-    "summary": "Corroborates the Lee’s Summit family circle uniting sisters Maxine 'Maxi' (Woody) Gile and Linda (Woody) Gerding (husband Mike) alongside mother-in-law W. Louise Woody.",
-    "abstractNotes": "Confirms Frank Allen Gile (Vietnam-era U.S. Army military intelligence officer, Eagle Scout, husband of 43 years to Maxi Woody Gile) in Lee’s Summit alongside sister-in-law Linda Gerding (Mike) and mother-in-law Louise Woody.",
+    "summary": priv(1118),
+    "abstractNotes": priv(1119),
     "relatedPersonIds": [
-      "linda-gerding",
-      "mike-gerding",
+      priv(27),
+      priv(12),
       "ronald-h-woody",
       "louise-tiedt-woody"
     ],
-    "imageUrl": "./docs/tree/plates/doc-vault-frank-gile-2019-obit.svg"
+    "imageUrl": priv(1120)
   },
   {
     "id": "doc-vault-louise-woody-2024-obit",
-    "title": "Newcomer’s Floral Hills Memorial: Wilhelmina 'Louise' (Tiedt) Woody (May 24, 1932 – June 4, 2024)",
+    "title": priv(1121),
     "year": "2024",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Newcomer’s Floral Hills Funeral Home & Cemetery (Kansas City / Lee’s Summit, Mo.)",
-    "citation": "Floral Hills Obituary, June 4–10, 2024: W. Louise Woody, age 92, of Lee’s Summit, Mo.",
+    "citation": priv(1122),
     "sheetHeader": "NEWCOMER’S FLORAL HILLS CHAPEL · IN LOVING MEMORY · JUNE 4, 2024",
-    "summary": "Complete ninety-two-year biographical record detailing Louise (Tiedt) Woody’s 1932 St. Joseph birth to Charles Henry and Adria Leola (Harris) Tiedt, her 1961 marriage to Ronald H. Woody, and her surviving Lee’s Summit family.",
-    "abstractNotes": "Lists parents Charles Henry & Adria Leola (Harris) Tiedt; first marriage to Fred Schmidt (4 children); Nov. 18, 1961 marriage to Ronald H. Woody (gaining Linda Gerding [Mike], Maxi Gile, and Ron Woody II); brother Norman 'Jerry' Tiedt; 9 surviving grandchildren, 16 great-grandchildren, and 1 great-great-grandchild.",
+    "summary": priv(1123),
+    "abstractNotes": priv(1124),
     "relatedPersonIds": [
       "louise-tiedt-woody",
       "ronald-h-woody",
-      "linda-gerding",
-      "mike-gerding",
+      priv(27),
+      priv(12),
       "charles-henry-tiedt",
       "adria-leola-harris",
-      "ryan-gerding"
+      priv(24)
     ],
-    "imageUrl": "./docs/tree/plates/doc-vault-louise-woody-2024-obit.svg"
+    "imageUrl": priv(1125)
   },
   {
     "id": "doc-vault-lees-summit-gerding-chronicle",
@@ -22313,20 +22314,20 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Lee’s Summit Historical & School District Archives / Hicks–Gerding Family Collection",
-    "citation": "Lee’s Summit R-7 Excellence in Teaching Roll (Christopher Gerding); Lee’s Summit Residency & Family Ledger",
+    "citation": priv(1126),
     "sheetHeader": "CITY OF LEE’S SUMMIT, JACKSON COUNTY, MISSOURI · THREE-GENERATION CHRONICLE",
-    "summary": "Captures three generations of the Gerding family living side by side in Lee’s Summit — grandparents Mike & Linda (Woody) Gerding, sons Ryan & Kelly (Hicks) Gerding and Chris & Nancy Gerding, and grandsons Jack, Kyle, and Nick.",
+    "summary": priv(1127),
     "abstractNotes": "Unites Boonville/New Franklin Westphalian-Lippe roots and Raytown Jackson County roots with Lafayette/Purdue/Mizzou Hicks-Kimbrell heritage in Lee’s Summit.",
     "relatedPersonIds": [
-      "jack-gerding",
-      "kyle-gerding",
-      "nick-gerding",
-      "ryan-gerding",
-      "kelly-gerding",
-      "mike-gerding",
-      "linda-gerding"
+      priv(29),
+      priv(31),
+      priv(33),
+      priv(24),
+      priv(19),
+      priv(12),
+      priv(27)
     ],
-    "imageUrl": "./docs/tree/plates/doc-vault-lees-summit-gerding-chronicle.svg"
+    "imageUrl": priv(1128)
   },
   {
     "id": "doc-vault-hummerbruch-no144-1751-1812",
@@ -22417,12 +22418,12 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
   },
   {
     "id": "doc-vault-emma-biesemeyer-klusmeyer-1876-1966",
-    "title": "Warren-to-New-Franklin Migration Proof: Emma (Biesemeyer) Klusmeyer (Jan. 5, 1876 – May 10, 1966, Boonville)",
+    "title": priv(1129),
     "year": "1876–1966",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Missouri State Archives Death Records & Cooper/Howard County Vital Registers",
-    "citation": "Missouri Vital File: Emma (Biesemeyer) Klusmeyer, b. Jan. 5, 1876 Warren Co., Mo. – d. May 10, 1966 Boonville, Cooper Co., Mo.",
+    "citation": priv(1130),
     "sheetHeader": "MISSOURI DIVISION OF HEALTH · VITAL RECORD · COOPER & HOWARD COUNTIES · 1966",
     "summary": "Tracks Christian Ernst Ludwig Carl Biesemeier and Catherine Caroline Lisette Wessel’s daughter Emma directly from her 1876 Warren County birth to long residence in New Franklin and 1966 death in Boonville.",
     "abstractNotes": "Proves that Christian Ernst & Carrie (Wessel) Biesemeier’s children moved directly along the MKT corridor from Warren County into New Franklin and Boonville — mirroring Simon F. Biesemeyer (b. March 24, 1885) and Fred Biesemeyer (1892–1957).",
@@ -22440,10 +22441,10 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Missouri State Archives Death Certificates (July 1957, Howard Co., Mo.) & New Franklin Parish Roll",
-    "citation": "Missouri Death Certificate (July 24, 1957, Howard Co.): Fred Biesemeyer, husband of Emma Louise Hackman (1899–1991)",
+    "citation": priv(1131),
     "sheetHeader": "STATE OF MISSOURI · HOWARD COUNTY DEATH RECORD · NEW FRANKLIN · JULY 24, 1957",
     "summary": "Documents Warren County-born farmer Fred Biesemeyer (1892–1957) in New Franklin alongside contemporary Simon F. Biesemeyer (b. 1885) and the Hackmann–Schroer kinship circle.",
-    "abstractNotes": "Born Dec. 19, 1892 in Warren Co., Mo.; married New Franklin native Emma Louise Hackman (1899–1991); father of Missouri Sports Hall of Fame coach Lt. Fred E. Biesemeyer (1923–2002) and Howard H. Biesemeyer (1925–1987); died July 24, 1957 in New Franklin.",
+    "abstractNotes": priv(1132),
     "relatedPersonIds": [
       "simon-biesemeyer",
       "christian-ernst-biesemeier",
@@ -22458,7 +22459,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Immanuel United Church of Christ (New Franklin) & Howard County Memorial Archives",
-    "citation": "Obituaries of Lorene Anna Hocker (1926–2012), Leonard William Hackmann (1928–2016) & Betty June Dale (1934–2026)",
+    "citation": priv(1133),
     "sheetHeader": "IMMANUEL UNITED CHURCH OF CHRIST · NEW FRANKLIN SCHROER–HACKMANN CIRCLE",
     "summary": "Establishes the parallel New Franklin Schroer sister/cousin household of Emma Louise (Schroer) Hackmann worshipping alongside Ottilie (Schroer) Biesemeyer at Immanuel UCC.",
     "abstractNotes": "Corroborates the tight Schroer–Hackmann–Biesemeyer family cluster on neighboring small farms around New Franklin in southern Howard County during the 1910s–1930s.",
@@ -22527,12 +22528,12 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
   },
   {
     "id": "doc-vault-rudy-loucille-biesemeyer-boonville",
-    "title": "Boonville Marriage & Memorial Roll: Rudolph Fritz 'Rudy' Biesemeyer (1918–2007) & Loucille L. Plank (1926–2012)",
+    "title": priv(1134),
     "year": "1949 / 2012",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Cooper County Recorder of Deeds & Boonville Daily News Archives (Boonville, Mo.)",
-    "citation": "Cooper Co. Marriage License (Aug. 27, 1949) & Boonville Daily News Obituary of Loucille L. Biesemeyer (2012)",
+    "citation": priv(1135),
     "sheetHeader": "BOONVILLE DAILY NEWS · COOPER COUNTY COMMUNITY CHRONICLE · 1949–2012",
     "summary": "Documents Carrie Anna (Biesemeyer) Gerding’s brother Rudolph Fritz 'Rudy' Biesemeyer and wife Loucille running Loucille’s Alterations and playing band music across Boonville nursing homes.",
     "abstractNotes": "Confirms the shared musical heritage raised in Simon F. and Ottilie (Schroer) Biesemeyer’s New Franklin home across siblings Virgil, Rudy, and Carrie Anna.",
@@ -22552,10 +22553,10 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "era": "modern",
     "mediaKind": "scan",
     "repository": "State Historical Society of Missouri & Saline / Howard County Newspaper Archives",
-    "citation": "Consolidated Sibling Rolls in Obituaries of Erna E. Biesemeyer (2001), Esther B. Wilmsmeyer (2007) & Leroy G. Gerding (2015)",
+    "citation": priv(1136),
     "sheetHeader": "CENTRAL MISSOURI RIVER CORRIDOR · HOWARD, COOPER & SALINE COUNTIES",
     "summary": "Documents the remaining three children raised by John Rudolph Gerding Sr. and Emma Mary (Dickmann) Gerding on the New Franklin farm alongside Erna, Esther, and Leroy.",
-    "abstractNotes": "Verifies all six children of John R. Gerding Sr. & Emma Dickmann: 1) Erna E. Biesemeyer (1913–2001); 2) Marie Stonner (resided Miami, Saline Co., Mo.); 3) Bertha Wortman; 4) Esther Bertha Wilmsmeyer (1918–2007); 5) John Rudolph Gerding Jr.; 6) Seaman Leroy George Gerding (1923–2015).",
+    "abstractNotes": priv(1137),
     "relatedPersonIds": [
       "john-r-gerding",
       "emma-dickmann",
@@ -22575,17 +22576,17 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "citation": "Boonville R-I Board of Education Presidential Minutes; Great Rivers Council BSA Troop 69 Charter; Boonville Jaycees Charter Roll",
     "sheetHeader": "BOONVILLE R-I SCHOOL DISTRICT & CIVIC LEADERSHIP ROLL · BOONVILLE, MO.",
     "summary": "Records Leroy George Gerding’s decades of volunteer youth and educational governance in Boonville as charter Jaycee, five-year Scoutmaster of Boy Scout Troop 69, and President of the Boonville Public School Board.",
-    "abstractNotes": "Forms a remarkable mirror across the tree with Lafayette’s three-time LSC School Board President Sarah Jane (Kimbrell) Hicks, Purdue faculty trustee Dr. Charles R. Hicks, and Raytown Educational Foundation President Linda (Woody) Gerding.",
+    "abstractNotes": priv(1138),
     "relatedPersonIds": [
       "leroy-gerding",
       "carrie-biesemeyer",
-      "mike-gerding"
+      priv(12)
     ],
-    "imageUrl": "./docs/tree/plates/doc-vault-boonville-troop69-jaycees-schoolboard.svg"
+    "imageUrl": priv(1139)
   },
   {
     "id": "doc-vault-busch-stadium-2013-ducky-medwick",
-    "title": "Busch Stadium 90th-Birthday Dugout Chronicle (March 2013): Leroy George Gerding in Joe 'Ducky' Medwick’s Cardinals Jersey",
+    "title": priv(1140),
     "year": "2013",
     "era": "modern",
     "mediaKind": "scan",
@@ -22593,73 +22594,73 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "citation": "March 2013 St. Louis Cardinals Dugout Commemoration & Nov. 11, 2015 Millard Family Chapels Tribute",
     "sheetHeader": "BUSCH STADIUM · ST. LOUIS CARDINALS DUGOUT · NINETY YEARS OF GAS HOUSE GANG LOYALTY",
     "summary": "Captures ninety-year-old WWII Navy veteran Leroy George Gerding sitting inside the St. Louis Cardinals dugout wearing a replica jersey of 1934 Gas House Gang Triple Crown left-fielder Joe 'Ducky' Medwick.",
-    "abstractNotes": "Bridges Leroy’s 1934 boyhood listening to Cardinals World Series broadcasts on a New Franklin farmhouse radio with four generations of Missouri baseball fans down to great-grandsons Jack, Kyle, and Nick Gerding.",
+    "abstractNotes": priv(1141),
     "relatedPersonIds": [
       "leroy-gerding",
-      "mike-gerding",
-      "ryan-gerding",
-      "jack-gerding",
-      "kyle-gerding",
-      "nick-gerding"
+      priv(12),
+      priv(24),
+      priv(29),
+      priv(31),
+      priv(33)
     ],
-    "imageUrl": "./docs/tree/plates/doc-vault-busch-stadium-2013-ducky-medwick.svg"
+    "imageUrl": priv(1142)
   },
   {
     "id": "doc-vault-st-matthews-raytown-peo",
-    "title": "St. Matthew’s Episcopal Church (Raytown) & P.E.O. Sisterhood Chapter Roll: Linda (Woody) Gerding",
+    "title": priv(1143),
     "year": "1980s–2020s",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "St. Matthew’s Episcopal Church Parish Archive (9349 E. 65th St., Raytown, Mo.) & Missouri P.E.O. Roll",
     "citation": "St. Matthew’s Episcopal Parish & Outreach Directory, Raytown, Jackson County, Missouri",
     "sheetHeader": "ST. MATTHEW’S EPISCOPAL CHURCH · RAYTOWN, JACKSON COUNTY, MISSOURI",
-    "summary": "Documents Linda (Woody) Gerding’s long-standing parish fellowship and women’s educational philanthropy in Raytown alongside her leadership of the Raytown Educational Foundation.",
+    "summary": priv(1144),
     "abstractNotes": "Highlights decades of Eastern Jackson County parish, P.E.O. educational scholarship, and community outreach service connecting Raytown and Lee’s Summit.",
     "relatedPersonIds": [
-      "linda-gerding",
-      "mike-gerding",
-      "ryan-gerding"
+      priv(27),
+      priv(12),
+      priv(24)
     ],
-    "imageUrl": "./docs/tree/plates/doc-vault-st-matthews-raytown-peo.svg"
+    "imageUrl": priv(1145)
   },
   {
     "id": "doc-vault-lake-ozarks-woody-37-years",
-    "title": "Lake of the Ozarks Thirty-Seven-Year Family Retreat Chronicle: Ronald H. & W. Louise Woody (1978–2015)",
+    "title": priv(1146),
     "year": "1978–2015",
     "era": "modern",
     "mediaKind": "scan",
-    "repository": "Woody–Gerding Family Archive & Floral Hills Memorial Biography (2015, 2024)",
-    "citation": "Memorial Biographies of Ronald H. Woody (March 2015) & W. Louise Woody (June 2024)",
+    "repository": priv(1147),
+    "citation": priv(1148),
     "sheetHeader": "LAKE OF THE OZARKS, MISSOURI · THIRTY-SEVEN SEASONS OF FAMILY GATHERINGS",
     "summary": "Chronicles the thirty-seven-year Lake of the Ozarks home where Ronald and Louise Woody gathered seven children, ten grandchildren, and thirteen great-grandchildren for fishing, boating, and summer holidays.",
-    "abstractNotes": "Parallels the Hicks family’s northern Adirondack summer camp at Wanakena, New York — anchoring water, fishing, and multi-generational family weeks on both sides of Jack, Kyle, and Nick Gerding’s heritage.",
+    "abstractNotes": priv(1149),
     "relatedPersonIds": [
       "ronald-h-woody",
       "louise-tiedt-woody",
-      "linda-gerding",
-      "mike-gerding",
-      "ryan-gerding",
-      "nick-gerding"
+      priv(27),
+      priv(12),
+      priv(24),
+      priv(33)
     ],
-    "imageUrl": "./docs/tree/plates/doc-vault-lake-ozarks-woody-37-years.svg"
+    "imageUrl": priv(1150)
   },
   {
     "id": "doc-vault-kantorei-kc-choral-arts",
-    "title": "Kantorei KC (Kantorei of Kansas City) Board of Directors Roll: Ryan Gerding, Board President",
+    "title": priv(1151),
     "year": "2018–2025",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Kantorei of Kansas City Choral Ensemble Governance Archive (Lee’s Summit / Kansas City, Mo.)",
-    "citation": "Kantorei KC Board of Directors Roster (Ryan Gerding, President)",
+    "citation": priv(1152),
     "sheetHeader": "KANTOREI OF KANSAS CITY · CHORAL ARTS GOVERNANCE · GREATER KANSAS CITY",
-    "summary": "Records Ryan Gerding’s service as Board President of premier Greater Kansas City choral ensemble Kantorei KC — carrying forward his grandmother Carrie Anna (Biesemeyer) Gerding’s seventy-year devotion to choral music.",
+    "summary": priv(1153),
     "abstractNotes": "Connects Immanuel Evangelical New Franklin and Boonville Evangelical UCC choir lofts to contemporary choral arts leadership in Lee’s Summit and Kansas City.",
     "relatedPersonIds": [
-      "ryan-gerding",
+      priv(24),
       "carrie-biesemeyer",
-      "kelly-gerding"
+      priv(19)
     ],
-    "imageUrl": "./docs/tree/plates/doc-vault-kantorei-kc-choral-arts.svg"
+    "imageUrl": priv(1154)
   },
   {
     "id": "doc-vault-1878-warren-marriage-schroer-dothage",
@@ -22833,23 +22834,23 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
   },
   {
     "id": "doc-vault-2019-bob-hicks-grandchildren-tribute",
-    "title": "Hippensteel Memorial Roll (June 27, 2019): 'GrandBob' Hicks’s Individual Tributes to Jack, Kyle & Nick Gerding",
+    "title": priv(1155),
     "year": "2019",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Hippensteel Funeral Service & Journal & Courier Memorial Archive (Lafayette, Tippecanoe Co., Ind.)",
-    "citation": "Robert Peter 'Bob' Hicks Memorial Biography (Jan. 12, 1950 – June 27, 2019, Lafayette, Ind.)",
+    "citation": priv(1156),
     "sheetHeader": "LAFAYETTE, TIPPECANOE COUNTY, INDIANA · GRANDCHILDREN’S MEMORIAL ROLL · JUNE 2019",
-    "summary": "Primary family document recording specific personal milestones for Lee’s Summit grandsons Jack Gerding (Pepperdine scholarship), Kyle Gerding (football & baseball texts), and Nick Gerding (January Missouri fishing trip).",
+    "summary": priv(1157),
     "abstractNotes": "Demonstrates the warm daily bond uniting Lafayette’s Hicks-Kimbrell household with Lee’s Summit’s Gerding-Woody household.",
     "relatedPersonIds": [
-      "jack-gerding",
-      "kyle-gerding",
-      "nick-gerding",
-      "kelly-gerding",
-      "ryan-gerding"
+      priv(29),
+      priv(31),
+      priv(33),
+      priv(19),
+      priv(24)
     ],
-    "imageUrl": "./docs/tree/plates/doc-vault-2019-bob-hicks-grandchildren-tribute.svg"
+    "imageUrl": priv(1158)
   },
   {
     "id": "doc-vault-cbt-1855-ny-stratford-hicks",
@@ -23167,7 +23168,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
   },
   {
     "id": "doc-vault-cbt-1950-us-syracuse-charles-bob-hicks",
-    "title": "1950 U.S. Federal Census: Syracuse, Onondaga Co. — Charles R. & Ruth Hicks With Bill (5) & Infant Bob Hicks",
+    "title": priv(1159),
     "year": "April 1950",
     "era": "modern",
     "mediaKind": "scan",
@@ -23175,14 +23176,14 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "citation": "NARA, Seventeenth Census of the United States (April 1950), City of Syracuse, Onondaga Co., N.Y.",
     "sheetHeader": "SEVENTEENTH CENSUS OF THE UNITED STATES · APRIL 1950 · SYRACUSE, ONONDAGA CO., N.Y.",
     "summary": "Most recently unsealed U.S. decennial census sheet, recording three-month-old Robert Peter 'Bob' Hicks (born Jan. 12, 1950) in his parents’ Syracuse household three years before the move to Purdue.",
-    "abstractNotes": "Household: Charles R. Hicks (30, Head, Syracuse University faculty/doctoral statistician, b. N.Y.), Ruth M. Hicks (29, Wife, b. Va./N.Y.), William S. Hicks (5, Son, b. N.Y.), and Robert P. Hicks ('Jan.', Infant Son, b. N.Y.).",
+    "abstractNotes": priv(1160),
     "relatedPersonIds": [
       "charles-hicks",
       "ruth-muller",
-      "bill-hicks",
+      priv(2),
       "bob-hicks"
     ],
-    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1950-us-syracuse-charles-bob-hicks.svg"
+    "imageUrl": priv(1161)
   },
   {
     "id": "doc-vault-cbt-1850-us-stratford-salisbury-bliss-doxtader",
@@ -23601,8 +23602,8 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "repository": "Oakwood Cemetery Association (940 Comstock Ave., Syracuse) & Onondaga Co. Public Library Newspaper Archive",
     "citation": "Syracuse Post-Standard (Sept. 15, 1948, Jennie Wood Teeple, 221 McLennan Ave.); Oakwood Cemetery Sect. 66, Plot 20 (#103795070, #103843267, #103844392, #103936289)",
     "sheetHeader": "OAKWOOD CEMETERY INTERMENT LEDGER & SYRACUSE POST-STANDARD · 1920–1969",
-    "summary": "Unites four Syracuse generations across 221 McLennan Avenue and Oakwood Cemetery — from Charles E. & Jennie Wood Teeple and Postmaster Robert H. Hicks down to four-year-old great-grandson William Seward 'Bill' Hicks.",
-    "abstractNotes": "Sept. 15, 1948 Post-Standard: Funeral of Jennie Wood Teeple (widow of Charles E. Teeple) of 221 McLennan Ave. at Fairchild Chapel, Rev. John T. Reeve officiating, naming great-grandson William Seward Hicks; burial Oakwood Cemetery. Oakwood registers confirm Charles E. Teeple (d. Nov. 30, 1920), Jennie W. Teeple (d. Sept. 13, 1948), Robert H. Hicks (d. Jan. 17, 1954), and Abigail Wood Teeple Hicks (Sect. 66, Plot 20, d. Nov. 26, 1969).",
+    "summary": priv(1162),
+    "abstractNotes": priv(1163),
     "relatedPersonIds": [
       "jennie-wood",
       "charles-teeple",
@@ -23610,9 +23611,9 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
       "seward-hicks",
       "robert-h-hicks",
       "charles-hicks",
-      "bill-hicks"
+      priv(2)
     ],
-    "imageUrl": "./docs/tree/plates/doc-vault-cbt-1948-1969-oakwood-syracuse-hicks-teeple.svg"
+    "imageUrl": priv(1164)
   },
   {
     "id": "doc-vault-cbt-1864-16th-ny-heavy-artillery-muster",
@@ -24303,7 +24304,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "citation": "Harlow Dunham Curtis, The Descendants of Thomas (5) Buell (1956), Branch II.5.ii.3, pp. 144–145",
     "sheetHeader": "THE DESCENDANTS OF THOMAS (5) BUELL · PAGES 144–145 · CORTLAND & LAFAYETTE",
     "summary": "Firsthand genealogical testimony furnished from 6 Arthur Avenue, Cortland, N.Y. by great-grandmother Frances Isabel (Call) Muller Norris proving every birth, marriage, and street address from Truxton to Lafayette, Indiana.",
-    "abstractNotes": "Documents Henry DeWitt Call (1850–1926) & Clara Estelle Buell (1851–1932); deceased infants Susan Clara (d. Sept. 1886) & Edith Mindwell (d. Oct. 1886); Frances Isabel Call (b. Jan. 24, 1889; m. 1st Nov. 27, 1912 William Peter Muller [1886–1940]; m. 2nd June 20, 1942 Thomas Keator Norris); daughters Susan Isabel Hardisty (b. 1915) and Ruth Frances Hicks (b. Oct. 14, 1920 Richmond; m. June 13, 1942 Dr. Charles Robert Hicks of 1016 S. 22nd St., Lafayette, Ind., with sons Bill, Bob, and John).",
+    "abstractNotes": priv(1165),
     "relatedPersonIds": [
       "frances-call",
       "william-muller",
@@ -27509,14 +27510,14 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "citation": "Lafayette Jeff Class of 1945; U.S. Army Pacific Occupation Discharge (1945–46); Purdue University Commencement Program, B.S.M.E. (1953)",
     "sheetHeader": "WORLD WAR II OCCUPIED JAPAN SERVICE & PURDUE ENGINEERING DIPLOMA ROLL (1945–1953)",
     "summary": "Documents maternal grandfather Les Kimbrell's wartime sequence from his 1945 graduation at Lafayette Jefferson High School into U.S. Army occupation duty in postwar Japan, his Oct. 23, 1948 marriage to Gertrude Jane Holt, and his 1953 GI Bill B.S. in Mechanical Engineering at Purdue University.",
-    "abstractNotes": "Veteran: Leslie M. Kimbrell (b. Oct. 1, 1924, Darlington, Ind.) · Service: U.S. Army, Occupied Japan (1945–46) · Degree: Bachelor of Science in Mechanical Engineering, Purdue University (Class of 1953).",
+    "abstractNotes": priv(1166),
     "relatedPersonIds": [
       "les-kimbrell",
-      "sarah-kimbrell",
-      "bud-kimbrell",
-      "susie-mccord"
+      priv(8),
+      priv(6),
+      priv(10)
     ],
-    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-52.svg"
+    "imageUrl": priv(1167)
   },
   {
     "id": "doc-vault-kimbrell-53",
@@ -27527,32 +27528,32 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "repository": "United States Auto Club (USAC) Historical Archives, Speedway, Ind. & National Midget Auto Racing Hall of Fame",
     "citation": "USAC Founding Charter Scorer Appointment (Jan. 8, 1956); Indianapolis 500 Timing & Scoring Roster; Sept. 2007 Lafayette Journal & Courier Obituary (FG #66510523)",
     "sheetHeader": "UNITED STATES AUTO CLUB CHARTER ROLL · INDIANAPOLIS MOTOR SPEEDWAY (JAN. 8, 1956)",
-    "summary": "Records Purdue mechanical engineer and 36-year Kimbrell's Garage proprietor Leslie M. 'Les' Kimbrell (1924–2007) as a founding charter member and the very first official scorer in USAC history on January 8, 1956.",
-    "abstractNotes": "Charter Appointment: Jan. 8, 1956 (First Official Scorer of USAC) · Motorsport Career: Decades on Official Timing & Scoring crew at the Indianapolis 500, Board Member Emeritus of the National Midget Auto Racing Hall of Fame, Grand Marshal of the Purdue Grand Prix · Business: Proprietor of Kimbrell's Garage, Lafayette (36 years, retired 1984) · Died: Sept. 11, 2007 (FG #66510523).",
+    "summary": priv(1168),
+    "abstractNotes": priv(1169),
     "relatedPersonIds": [
       "les-kimbrell",
-      "sarah-kimbrell",
-      "bud-kimbrell",
-      "susie-mccord"
+      priv(8),
+      priv(6),
+      priv(10)
     ],
-    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-53.svg"
+    "imageUrl": priv(1170)
   },
   {
     "id": "doc-vault-kimbrell-54",
-    "title": "Lafayette School Corporation Board Minutes (1987–2002) & Lafayette Jeff Wall of Fame Citation (2001): Sarah Jane (Kimbrell) Hicks",
-    "year": "1987–2002",
+    "title": priv(1171),
+    "year": priv(1172),
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Lafayette School Corporation Archives (Hiatt Administration Center) & Lafayette Jefferson High School Alumni Association",
-    "citation": "LSC Board of School Trustees Rolls (Presidencies: 1990, 1991, 1999); ISBA Regional Director Roll (1996–99); Lafayette Jeff Wall of Fame (Class of 2001)",
-    "sheetHeader": "LAFAYETTE SCHOOL CORPORATION & WALL OF FAME OFFICIAL CITATION (1987–2002)",
-    "summary": "Documents fifteen years of public-education governance by Sarah Jane (Kimbrell) Hicks — appointed in 1987, elected three times by Lafayette voters, three-time LSC School Board President, ISBA Regional Director, two-time State Textbook Adoption appointee, and 2001 Lafayette Jeff Wall of Fame inductee.",
-    "abstractNotes": "Honoree: Sarah Jane (Kimbrell) Hicks (Lafayette Jeff Class of 1968; m. Robert P. 'Bob' Hicks, Aug. 1970) · Civic & Professional Offices: 3x President, LSC Board of School Trustees (1990, 1991, 1999); Regional Director, Indiana School Boards Association (1996–99); Indiana State Advisory Committee for Textbook Adoption (1995, 1999); VP & State CRA Officer, Bank One, Indiana, NA.",
+    "citation": priv(1173),
+    "sheetHeader": priv(1174),
+    "summary": priv(1175),
+    "abstractNotes": priv(1176),
     "relatedPersonIds": [
-      "sarah-kimbrell",
+      priv(8),
       "les-kimbrell"
     ],
-    "imageUrl": "./docs/tree/plates/doc-vault-kimbrell-54.svg"
+    "imageUrl": priv(1177)
   },
   {
     "id": "doc-vault-holt-01",
@@ -27828,13 +27829,13 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "citation": "NARA Series T626 (1930) & T627 (1940), Delaware & Tippecanoe Cos., Ind.",
     "sheetHeader": "FIFTEENTH & SIXTEENTH CENSUSES OF THE UNITED STATES · INDIANA",
     "summary": "Enumerates Paul J. and Dorothea H. Holt raising eldest daughter Gertrude Jane Holt and her five younger siblings from Selma/Muncie to Lafayette.",
-    "abstractNotes": "Lists Paul J. Holt (b. Ind.) and wife Dorothea H. Holt (b. Ind.) with eldest daughter Gertrude Jane Holt (b. July 18, 1924) and siblings H. Jean, Rebecca Jo, Martha June, Charles F., and Harry.",
+    "abstractNotes": priv(1178),
     "relatedPersonIds": [
       "paul-holt",
       "dorothea-leeper",
       "jane-holt"
     ],
-    "imageUrl": "./docs/tree/plates/doc-vault-holt-15.svg"
+    "imageUrl": priv(1179)
   },
   {
     "id": "doc-vault-holt-16",
@@ -27846,7 +27847,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "citation": "Find A Grave Memorials #67306135 (Paul J. Holt), #67306134 (Dorothea H. Holt), #192072933 (Jane Holt Schwartz)",
     "sheetHeader": "REST HAVEN MEMORIAL PARK · LAFAYETTE, TIPPECANOE COUNTY, INDIANA",
     "summary": "Lafayette cemetery inscriptions verifying exact birth and death dates for great-grandparents Paul Jones & Dorothea (Leeper) Holt and maternal grandmother Gertrude Jane (Holt) Kimbrell Schwartz.",
-    "abstractNotes": "Paul J. Holt (April 28, 1901 – Dec. 30, 1986); Dorothea H. Leeper Holt (Sept. 5, 1904 – March 24, 1980); Gertrude Jane Holt Kimbrell Schwartz (July 18, 1924 – Aug. 7, 2018).",
+    "abstractNotes": priv(1180),
     "relatedPersonIds": [
       "paul-holt",
       "dorothea-leeper",
@@ -27856,23 +27857,23 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
   },
   {
     "id": "doc-vault-holt-17",
-    "title": "Lafayette Journal & Courier Obituary of Jane Holt (Kimbrell) Schwartz (Aug. 9, 2018)",
+    "title": priv(1181),
     "year": "2018",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Tippecanoe County Public Library / Soller-Baker Funeral Homes & Lafayette Journal & Courier",
-    "citation": "Lafayette Journal & Courier, Aug. 9, 2018 ('Jane Holt Kimbrell Schwartz, 94')",
+    "citation": priv(1182),
     "sheetHeader": "LAFAYETTE JOURNAL & COURIER · MEMORIAL RECORD · AUGUST 2018",
-    "summary": "Comprehensive life chronicle of maternal grandmother Gertrude Jane (Holt) Kimbrell Schwartz (1924–2018), detailing her Selma birthplace, 1942 Lafayette Jeff graduation, West Lafayette bookstore/keypunch career, and Eureka, California years.",
-    "abstractNotes": "Born July 18, 1924 in Selma, Ind., eldest of six children of Paul J. & Dorothea Leeper Holt. Graduated Jefferson High School 1942; married 1st Leslie M. Kimbrell (children Leslie D. 'Bud' Kimbrell Sr., Sarah J. Hicks, Susan J. McCord); worked at Southworth’s Bookstore, National Homes Acceptance Corp., and Kappa Delta Pi. Married 2nd Jan. 22, 1972 Walter P. 'Red' Schwartz (d. March 2009); lived in Eureka, Calif. until 1995 (Worthy Matron, Camellia Chapter O.E.S.); 50-year member Brown St. UMC.",
+    "summary": priv(1183),
+    "abstractNotes": priv(1184),
     "relatedPersonIds": [
       "jane-holt",
       "paul-holt",
       "dorothea-leeper",
       "les-kimbrell",
-      "sarah-kimbrell"
+      priv(8)
     ],
-    "imageUrl": "./docs/tree/plates/doc-vault-holt-17.svg"
+    "imageUrl": priv(1185)
   },
   {
     "id": "doc-vault-holt-18",
@@ -28575,7 +28576,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
   },
   {
     "id": "doc-rec-ronald-h-woody",
-    "title": "Primary Biographical & Evidentiary Dossier: Ronald Harold \"Woody\" Woody (1927–2015)",
+    "title": priv(1186),
     "year": "1927–2015 · Raytown",
     "era": "modern",
     "mediaKind": "scan",
@@ -28583,8 +28584,8 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "citation": "Newcomer’s Floral Hills Funeral Home & Cemetery Obituary (March 2015); Raytown Educational Foundation Archives.",
     "imageUrl": "./docs/tree/plates/doc-rec-ronald-h-woody.svg",
     "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 99%",
-    "summary": "Born Dec. 10, 1927 near Raytown in Jackson County, Missouri, to Merle and Myrtle (\"Mickey\") Woody, he attended William A. Knotts Grade School and graduated from Raytown High School in 1945 — where his dominance on the cinder track earned him senior election as \"King of Sports\" — before entering two years of U.S. Army service in 1945. After working for the Internal Revenue Service and Davison’s Carpets, he co-opened North Hills Linoleum & Tile in 1962 and founded Woody’s Carpets in Raytown with his wife Louise in 1980, later co-establishing the Ronald H. Woody Track Scholarship with his daughter Linda (Woody) Gerding.",
-    "abstractNotes": "Evidentiary Finding (Established, 99%): Born Dec. 10, 1927 near Raytown, Jackson Co., Mo., to Merle and Myrtle (\"Mickey\") Woody; graduated Raytown High School in 1945 (track standout voted \"King of Sports\"), served two years in the U.S. Army starting in 1945, and died March 26, 2015 at age 87.",
+    "summary": priv(1187),
+    "abstractNotes": priv(1188),
     "relatedPersonIds": [
       "ronald-h-woody",
       "merle-woody",
@@ -28594,16 +28595,16 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
   },
   {
     "id": "doc-rec-louise-tiedt-woody",
-    "title": "Primary Biographical & Evidentiary Dossier: Wilhelmina \"Louise\" (Tiedt) Schmidt Woody (1932–2024)",
+    "title": priv(1189),
     "year": "1932–2024 · St. Joseph, Mo.",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Newcomer’s Floral Hills Funeral Home & Cemetery Obituary (June 4, 2024, Lee’s Summit / Kansas City, Mo.)",
-    "citation": "W. Louise Woody Obituary, Newcomer’s Floral Hills Chapel (June 2024); Mount Auburn Cemetery Tiedt Family Records.",
+    "citation": priv(1190),
     "imageUrl": "./docs/tree/plates/doc-rec-louise-tiedt-woody.svg",
     "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 99%",
-    "summary": "Born May 24, 1932 in St. Joseph, Missouri, to Charles Henry Tiedt and Adria Leola Harris, Wilhelmina \"Louise\" Tiedt married Ronald Harold Woody on Nov. 18, 1961, lovingly knitting together seven children across their blended household for more than half a century. Alongside Ronald she co-founded North Hills Linoleum & Tile and Woody’s Carpets in Raytown, cherished thirty-seven summers at their Lake of the Ozarks retreat, and lived in Lee’s Summit to age ninety-two.",
-    "abstractNotes": "Evidentiary Finding (Established, 99%): Born May 24, 1932 in St. Joseph, Buchanan Co., Mo., daughter of Charles Henry Tiedt (1894–1950) and Adria Leola (Harris) Tiedt (1905–1989); died June 4, 2024 at age 92 in Lee’s Summit, Mo.",
+    "summary": priv(1191),
+    "abstractNotes": priv(1192),
     "relatedPersonIds": [
       "louise-tiedt-woody",
       "charles-henry-tiedt",
@@ -28613,15 +28614,15 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
   },
   {
     "id": "doc-rec-merle-woody",
-    "title": "Primary Biographical & Evidentiary Dossier: Merle Woody (c. 1900–bef. 2015)",
+    "title": priv(1193),
     "year": "c. 1900–bef. 2015 · Raytown & Kansas City, Jackson Co., Mo.",
     "era": "herkimer",
     "mediaKind": "scan",
-    "repository": "March 26, 2015 Memorial Record of Son Ronald Harold Woody (b. Dec. 10, 1927, Raytown, Jackson Co., Mo.), Newcomer’s Floral Hills Chapel.",
-    "citation": "Ronald Harold Woody Obituary, Newcomer’s Floral Hills Funeral Home & Cemetery (March 2015).",
+    "repository": priv(1194),
+    "citation": priv(1195),
     "imageUrl": "./docs/tree/plates/doc-rec-merle-woody.svg",
     "sheetHeader": "VERIFIED PROVISIONAL DOSSIER · CONFIDENCE 92%",
-    "summary": "Father, with wife Myrtle (\"Mickey\") Woody, of Ronald Harold Woody (1927–2015), anchoring the family in the rural Brooking Township and Raytown outskirts of eastern Jackson County, Missouri, during the interwar decades when William A. Knotts Grade School and Raytown High School served surrounding farms and suburban homesteads.",
+    "summary": priv(1196),
     "abstractNotes": "Evidentiary Finding (Provisional, 92%): Named explicitly with wife Myrtle (\"Mickey\") Woody as father of Ronald Harold Woody (born Dec. 10, 1927; raised near Raytown in Jackson County, Missouri).",
     "relatedPersonIds": [
       "merle-woody",
@@ -28630,16 +28631,16 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
   },
   {
     "id": "doc-rec-myrtle-mickey-woody",
-    "title": "Primary Biographical & Evidentiary Dossier: Myrtle \"Mickey\" Woody (c. 1902–bef. 2015)",
+    "title": priv(1197),
     "year": "c. 1902–bef. 2015 · Raytown & Kansas City, Jackson Co., Mo.",
     "era": "herkimer",
     "mediaKind": "scan",
-    "repository": "March 26, 2015 Memorial Record of Son Ronald Harold Woody (b. Dec. 10, 1927), Newcomer’s Floral Hills Chapel, Kansas City, Mo.",
-    "citation": "Ronald Harold Woody Memorial Notice, Newcomer’s Floral Hills Funeral Home (March 2015).",
+    "repository": priv(1198),
+    "citation": priv(1199),
     "imageUrl": "./docs/tree/plates/doc-rec-myrtle-mickey-woody.svg",
     "sheetHeader": "VERIFIED PROVISIONAL DOSSIER · CONFIDENCE 92%",
     "summary": "Affectionately remembered in family records by her nickname \"Mickey,\" she and husband Merle Woody raised their son Ronald Harold Woody near Raytown in Jackson County, Missouri, through the Great Depression and World War II.",
-    "abstractNotes": "Evidentiary Finding (Provisional, 92%): Recorded as Myrtle (\"Mickey\") Woody, mother of Ronald Harold Woody (Dec. 10, 1927 – March 26, 2015) of Raytown, Jackson County, Missouri.",
+    "abstractNotes": priv(1200),
     "relatedPersonIds": [
       "myrtle-mickey-woody",
       "merle-woody"
@@ -28652,11 +28653,11 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "era": "herkimer",
     "mediaKind": "scan",
     "repository": "Missouri State Archives Death Record (May 19, 1950, Cole Co., Mo.)",
-    "citation": "1930 & 1940 U.S. Federal Censuses, St. Joseph, Buchanan Co., Mo.; W. Louise Woody Obituary (June 4, 2024).",
-    "imageUrl": "./docs/tree/plates/doc-rec-charles-henry-tiedt.svg",
+    "citation": priv(1201),
+    "imageUrl": priv(1202),
     "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 97%",
-    "summary": "Born in Missouri on Oct. 23, 1894, Charles Henry Tiedt made his home in the Missouri River packing and rail city of St. Joseph, Buchanan County, with wife Adria Leola Harris, raising children Doris, Wilma Jean, Wilhelmina \"Louise,\" Charles Raymond, and Norman \"Jerry\" Tiedt before his death in May 1950 and burial at Mount Auburn Cemetery.",
-    "abstractNotes": "Evidentiary Finding (Established, 97%): Born Oct. 23, 1894 in Missouri; married Adria Leola Harris in St. Joseph, Buchanan Co., Mo., fathering Doris A. (1927–2013), Wilma Jean (1930–2004), Wilhelmina \"Louise\" (1932–2024), Charles Raymond (1933–2011), and Norman \"Jerry\" Tiedt.",
+    "summary": priv(1203),
+    "abstractNotes": priv(1204),
     "relatedPersonIds": [
       "charles-henry-tiedt",
       "adria-leola-harris"
@@ -28664,16 +28665,16 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
   },
   {
     "id": "doc-rec-adria-leola-harris",
-    "title": "Primary Biographical & Evidentiary Dossier: Adria Leola \"Ada\" (Harris) Tiedt Sample (1905–1989)",
+    "title": priv(1205),
     "year": "1905–1989 · St. Joseph, Buchanan Co., Mo.",
     "era": "herkimer",
     "mediaKind": "scan",
     "repository": "Mount Auburn Cemetery Register, St. Joseph, Buchanan Co., Mo. (1905–1989)",
-    "citation": "Mount Auburn Cemetery Inscription, St. Joseph, Mo.; W. Louise Woody Obituary (June 4, 2024).",
+    "citation": priv(1206),
     "imageUrl": "./docs/tree/plates/doc-rec-adria-leola-harris.svg",
     "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 97%",
-    "summary": "St. Joseph, Missouri matriarch (1905–1989) who raised the Tiedt children through the Great Depression and postwar years, later marrying John R. Sample and resting beside her family at Mount Auburn Cemetery overlooking the Missouri River bluffs.",
-    "abstractNotes": "Evidentiary Finding (Established, 97%): Born in 1905; married first Charles Henry Tiedt (1894–1950) in St. Joseph, Missouri, and second John R. Sample; buried at Mount Auburn Cemetery in St. Joseph in 1989.",
+    "summary": priv(1207),
+    "abstractNotes": priv(1208),
     "relatedPersonIds": [
       "adria-leola-harris",
       "charles-henry-tiedt"
@@ -28681,15 +28682,15 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
   },
   {
     "id": "doc-rec-erna-gerding-biesemeyer",
-    "title": "Primary Biographical & Evidentiary Dossier: Erna E. (Gerding) Biesemeyer (1913–2001)",
+    "title": priv(1209),
     "year": "1913–2001 · New Franklin",
     "era": "herkimer",
     "mediaKind": "scan",
     "repository": "Columbia Daily Tribune / Hickman Kewpie Memorial Archive (June 2001 & Jan. 2000)",
-    "citation": "Columbia Obituary Archives (Jan. 24, 2000 & June 6, 2001); Leroy George Gerding Obituary (Nov. 2015).",
+    "citation": priv(1210),
     "imageUrl": "./docs/tree/plates/doc-rec-erna-gerding-biesemeyer.svg",
     "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 99%",
-    "summary": "Eldest child of John Rudolph Gerding Sr. and Emma Mary (Dickmann) Gerding on their New Franklin farm in Howard County, Missouri. On August 9, 1939, she married neighbor Virgil E. Biesemeyer — son of Simon F. Biesemeyer and Ottilie Schroer — forging the first half of a double Gerding–Biesemeyer sibling alliance completed when her youngest brother Leroy married Virgil’s sister Carrie Anna in 1946. Mother of Jim Biesemeyer and Sandra Sue (Biesemeyer) Shore in Columbia before her passing at age 87 in 2001.",
+    "summary": priv(1211),
     "abstractNotes": "Evidentiary Finding (Established, 99%): Eldest daughter of John Rudolph Gerding Sr. and Emma Mary (Dickmann) Gerding, born in New Franklin, Howard Co., Mo., in 1913 (recorded Aug. 9 / Sept. 9, 1913) and married on Aug. 9, 1939 in New Franklin to Virgil E. Biesemeyer, eldest son of Simon F. and Ottilie (Schroer) Biesemeyer.",
     "relatedPersonIds": [
       "erna-gerding-biesemeyer",
@@ -28700,16 +28701,16 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
   },
   {
     "id": "doc-rec-virgil-biesemeyer",
-    "title": "Primary Biographical & Evidentiary Dossier: Virgil E. Biesemeyer (1915–2000)",
+    "title": priv(1212),
     "year": "1915–2000 · New Franklin",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "Columbia Daily Tribune Obituary (Jan. 25, 2000)",
-    "citation": "Virgil E. Biesemeyer Obituary, Columbia, Mo. (Jan. 2000).",
+    "citation": priv(1213),
     "imageUrl": "./docs/tree/plates/doc-rec-virgil-biesemeyer.svg",
     "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 99%",
     "summary": "Born April 8, 1915 in New Franklin, Missouri, eldest child of Simon F. Biesemeyer and Ottilie Schroer and older brother of Rudolph Fritz \"Rudy\" Biesemeyer and Carrie Anna (Biesemeyer) Gerding. Married neighbor Erna E. Gerding in New Franklin on August 9, 1939, and spent his career as a respected automotive and agricultural-implement shop foreman for Prigmore Chevrolet, Nathe Chevrolet, and International Harvester in Boonville and Columbia.",
-    "abstractNotes": "Evidentiary Finding (Established, 99%): Born April 8, 1915 in New Franklin, Howard Co., Mo., eldest son of Simon F. Biesemeyer and Ottilie (Schroer) Biesemeyer; married Erna E. Gerding on Aug. 9, 1939 in New Franklin and died Jan. 24, 2000 in Columbia at age 84.",
+    "abstractNotes": priv(1214),
     "relatedPersonIds": [
       "virgil-biesemeyer",
       "simon-biesemeyer",
@@ -28719,16 +28720,16 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
   },
   {
     "id": "doc-rec-esther-gerding-wilmsmeyer",
-    "title": "Primary Biographical & Evidentiary Dossier: Esther Bertha (Gerding) Wilmsmeyer (1918–2007)",
+    "title": priv(1215),
     "year": "1918–2007 · New Franklin & Franklin Township, Howard Co., Mo.",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "The Fayette Advertiser Missouri Century Farm Feature & Feb. 2007 Howard County Obituary",
-    "citation": "Howard County Obituary Register (Feb. 2007) & Leroy George Gerding Obituary (Nov. 2015).",
+    "citation": priv(1216),
     "imageUrl": "./docs/tree/plates/doc-rec-esther-gerding-wilmsmeyer.svg",
     "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 99%",
-    "summary": "Born March 26, 1918 on the Gerding farmstead outside New Franklin, Missouri, to John Rudolph Gerding Sr. and Emma Mary (Dickmann) Gerding. Married neighboring German-American farmer Martin Wilmsmeyer (1910–2006), taking over stewardship in 1954 of the landmark 1912 Wilmsmeyer farm in southern Howard County — officially designated a Missouri Century Farm and passed down to sons Larry and Donnie Wilmsmeyer.",
-    "abstractNotes": "Evidentiary Finding (Established, 99%): Born March 26, 1918 in New Franklin, Howard Co., Mo., daughter of John Rudolph Gerding Sr. and Emma Mary (Dickmann) Gerding; died Feb. 21, 2007 at age 88.",
+    "summary": priv(1217),
+    "abstractNotes": priv(1218),
     "relatedPersonIds": [
       "esther-gerding-wilmsmeyer",
       "john-r-gerding",
@@ -28737,12 +28738,12 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
   },
   {
     "id": "doc-rec-rudolph-fritz-biesemeyer",
-    "title": "Primary Biographical & Evidentiary Dossier: Rudolph Fritz \"Rudy\" Biesemeyer (1918–2007)",
+    "title": priv(1219),
     "year": "1918–2007 · New Franklin",
     "era": "modern",
     "mediaKind": "scan",
-    "repository": "Boonville Daily News Memorials (2007 & Loucille Plank Biesemeyer 2012)",
-    "citation": "Loucille L. (Plank) Biesemeyer Obituary (2012) & Carrie Anna Gerding Obituary (2011).",
+    "repository": priv(1220),
+    "citation": priv(1221),
     "imageUrl": "./docs/tree/plates/doc-rec-rudolph-fritz-biesemeyer.svg",
     "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 98%",
     "summary": "Born in 1918 in New Franklin, Howard County, Missouri, to Simon F. Biesemeyer and Ottilie Schroer. Married Loucille L. Plank on August 27, 1949, making a lifelong home in Boonville where Loucille ran Loucille’s Alterations and the couple played together in a local band entertaining residents at central Missouri nursing homes — echoing sister Carrie Anna (Biesemeyer) Gerding’s piano ministry across the river.",
@@ -28817,7 +28818,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "imageUrl": "./docs/tree/plates/doc-rec-catherine-lisette-wessel.svg",
     "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 97%",
     "summary": "Known in Missouri records as \"Carrie\" Wessel — a name echoed two generations later in Carrie Anna (Biesemeyer) Gerding of New Franklin — she married Lippe immigrant Christian Ernst Ludwig Carl Biesemeier in Warren County on March 1, 1872, raising a large farming household that helped transplant Warren County’s Evangelical German heritage onto the rich river bottomlands of New Franklin.",
-    "abstractNotes": "Evidentiary Finding (Established, 97%): Married Christian Ernst Ludwig Carl Biesemeier on March 1, 1872 in Warren County, Missouri, and mothered a twelve-child German-American farming family including Emma (Biesemeyer) Klusmeyer (1876–1966), John Henry Biesemeyer (1879–1947), William Ernest, Henry, and Wilhelmina Lasetta 'Minnie' Biesemeyer.",
+    "abstractNotes": priv(1222),
     "relatedPersonIds": [
       "catherine-lisette-wessel",
       "christian-ernst-biesemeier"

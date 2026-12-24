@@ -1,3 +1,4 @@
+import { priv } from './treePrivate'
 import {
   HISTORICAL_GEO_SHAPES,
   type GeoLatLngRing,
@@ -342,7 +343,7 @@ export const HISTORICAL_TERRITORIES: readonly HistoricalTerritorySpec[] = [
   {
     id: 'old-reunified-germany-1990',
     name: 'Germany (Reunified 1990)',
-    ownerLabel: 'Reunified Federal Republic of Germany (Oct. 3, 1990 — Nick Gerding’s Berlin Opera Stage)',
+    ownerLabel: priv(139),
     startYear: 1990,
     endYear: 2026,
     fadeIn: 2,
@@ -1435,7 +1436,7 @@ export const HISTORICAL_TOWN_FOUNDINGS: readonly HistoricalTownFoundingSpec[] = 
     lng: -86.875,
     tier: 1,
     familySignificance: 'Platted on the Wabash River in May 1825 — heartland convergence of the Hicks, Kimbrell, Holt & Bliss branches',
-    primaryPersonId: 'ryan-hicks',
+    primaryPersonId: priv(17),
   },
   {
     id: 'town-new-franklin-mo-1828',
@@ -1467,8 +1468,8 @@ export const HISTORICAL_TOWN_FOUNDINGS: readonly HistoricalTownFoundingSpec[] = 
     lat: 41.473,
     lng: -87.061,
     tier: 2,
-    familySignificance: 'Porter County seat founded 1836 — home of Kevin & Cindy Hicks and Avery, Carson, Xavier & Maddie',
-    primaryPersonId: 'kevin-hicks',
+    familySignificance: priv(140),
+    primaryPersonId: priv(21),
   },
   {
     id: 'town-mizzou-columbia-1839',
@@ -1478,8 +1479,8 @@ export const HISTORICAL_TOWN_FOUNDINGS: readonly HistoricalTownFoundingSpec[] = 
     lat: 38.945,
     lng: -92.329,
     tier: 1,
-    familySignificance: 'First public university west of the Mississippi (1839) — where Kelly Hicks & Ryan Gerding met on Francis Quadrangle',
-    primaryPersonId: 'kelly-gerding',
+    familySignificance: priv(141),
+    primaryPersonId: priv(19),
   },
   {
     id: 'town-kansas-city-raytown-1850',
@@ -1489,8 +1490,8 @@ export const HISTORICAL_TOWN_FOUNDINGS: readonly HistoricalTownFoundingSpec[] = 
     lat: 39.01,
     lng: -94.47,
     tier: 2,
-    familySignificance: 'Santa Fe Trail hub & eastern Jackson County home of Ronald H. & W. Louise Woody and Mike & Linda Gerding',
-    primaryPersonId: 'linda-gerding',
+    familySignificance: priv(142),
+    primaryPersonId: priv(27),
   },
   {
     id: 'town-selma-in-1852',
@@ -1511,8 +1512,8 @@ export const HISTORICAL_TOWN_FOUNDINGS: readonly HistoricalTownFoundingSpec[] = 
     lat: 38.911,
     lng: -94.382,
     tier: 1,
-    familySignificance: 'Platted at Civil War’s end in Oct. 1865 — home of Mike & Linda Gerding and Ryan, Kelly, Jack, Kyle & Nick Gerding',
-    primaryPersonId: 'ryan-gerding',
+    familySignificance: priv(143),
+    primaryPersonId: priv(24),
   },
   {
     id: 'town-purdue-1869',
@@ -1522,7 +1523,7 @@ export const HISTORICAL_TOWN_FOUNDINGS: readonly HistoricalTownFoundingSpec[] = 
     lat: 40.424,
     lng: -86.921,
     tier: 1,
-    familySignificance: 'Founded May 6, 1869 across the Wabash — four-generation campus of Dr. Charles R. Hicks, Les Kimbrell ’53, Bill ’66, Bob ’75 & Avery Hicks',
+    familySignificance: priv(144),
     primaryPersonId: 'charles-hicks',
   },
   {
@@ -1544,7 +1545,7 @@ export const HISTORICAL_TOWN_FOUNDINGS: readonly HistoricalTownFoundingSpec[] = 
     lat: 44.139,
     lng: -74.918,
     tier: 2,
-    familySignificance: 'Northern Adirondack pine camp on the Oswegatchie River — cherished summer retreat of Bob & Sarah Hicks',
+    familySignificance: priv(145),
     primaryPersonId: 'bob-hicks',
   },
 ] as const

@@ -1,3 +1,4 @@
+import { priv } from './treePrivate'
 import type { BranchKey } from './familyTreeDocs'
 
 export type EvidenceGrade = 'Established' | 'Provisional' | 'Lead' | 'Conflicted' | 'Rejected'
@@ -83,815 +84,815 @@ export function getSlaveholdingCitation(person: PersonNode | null | undefined): 
 
 export const PEOPLE: PersonNode[] = [
   {
-    "id": "jack-gerding",
-    "name": "Jack Gerding",
+    "id": priv(29),
+    "name": priv(51),
     "gen": 0,
-    "genTitle": "Younger Generation · Son of Ryan & Kelly Gerding",
-    "years": "Living",
-    "places": "Lee’s Summit, Mo. -> Malibu (Pepperdine), Calif. & Heidelberg, Germany -> Kansas City, Mo.",
-    "role": "Pepperdine Applied Music Baritone (B.A. 2022) · Heidelberg Scholar · Kantorei KC Vocalist",
+    "genTitle": priv(1223),
+    "years": priv(1224),
+    "places": priv(1225),
+    "role": priv(1226),
     "branch": "gerding",
     "badges": [
-      "MIZZOU / KC"
+      priv(1227)
     ],
-    "fatherId": "ryan-gerding",
-    "motherId": "kelly-gerding",
+    "fatherId": priv(24),
+    "motherId": priv(19),
     "loginAliases": [
-      "jack",
-      "jack gerding"
+      priv(1228),
+      priv(1229)
     ],
     "evidenceGrade": "Established",
-    "primarySource": "Robert P. 'Bob' Hicks Memorial Roll (June 2019, Lafayette, Ind.); Pepperdine University Scholar Citation; Hicks–Gerding Family Register.",
-    "bio": "Son of Ryan Gerding and Kelly (Hicks) Gerding of Lee’s Summit, Missouri, and Pepperdine University scholar whose achievement filled his grandfather Bob Hicks with pride; grandson of Bob & Sarah Hicks of Lafayette and Mike & Linda Gerding of Lee’s Summit, carrying both the 1620 Mayflower / 1760 County Cavan Hicks ancestry and the 1848 Westphalian Missouri Gerding–Biesemeyer heritage.",
+    "primarySource": priv(1230),
+    "bio": priv(1231),
     "docIds": [
-      "doc-real-portrait-jack-gerding-kantorei",
-      "doc-real-photo-bob-sarah-hicks-15person-family",
-      "doc-real-photo-jack-gerding-opera-stage",
-      "doc-portrait-ryan-gerding",
-      "doc-mizzou-columns",
-      "doc-bob-hicks-service-honors",
-      "doc-vault-gerding-four-wwii-grandfathers",
-      "doc-vault-lees-summit-gerding-chronicle",
-      "doc-vault-mizzou-journalism-eag-career",
-      "doc-vault-kc-tiger-ball-mizzou",
-      "doc-vault-busch-stadium-2013-ducky-medwick",
-      "doc-vault-2019-bob-hicks-grandchildren-tribute",
-      "doc-photo-cardinals-stadium",
-      "doc-photo-mizzou-jesse",
-      "doc-photo-kc-union-station",
-      "doc-photo-pepperdine",
-      "doc-vital-birth-jack-gerding",
-      "doc-service-deed-jack-gerding",
-      "doc-modern-residence-jack-gerding",
-      "doc-wm-mizzou-jesse-hall-quadrangle",
-      "doc-wm-mizzou-school-of-journalism",
-      "doc-wm-mizzou-memorial-union",
-      "doc-wm-lees-summit-historic-downtown",
-      "doc-wm-raytown-jackson-county-santa-fe-trail",
-      "doc-wm-kansas-city-liberty-memorial",
-      "doc-wm-kansas-city-country-club-plaza",
-      "doc-wm-hille-westphalia-windmill-farm",
-      "doc-wm-missouri-german-union-militia",
-      "doc-ia-mo-howard-cooper-1883-franklin-twp",
-      "doc-ia-mo-howard-cooper-1883-city-of-boonville",
-      "doc-ia-mo-warren-1885-biesemeyer-sketch",
-      "doc-ia-mo-franklin-1888-boeuf-twp-new-haven",
-      "doc-ia-mo-jackson-1881-lees-summit-prairie-twp",
-      "doc-ia-mo-jackson-1881-brooking-raytown",
-      "doc-vault-woody-2015-floral-hills"
+      priv(209),
+      priv(275),
+      priv(282),
+      priv(272),
+      priv(584),
+      priv(1232),
+      priv(1233),
+      priv(1234),
+      priv(1235),
+      priv(1236),
+      priv(1237),
+      priv(1238),
+      priv(1239),
+      priv(1240),
+      priv(1241),
+      priv(1242),
+      priv(637),
+      priv(642),
+      priv(647),
+      priv(1243),
+      priv(1244),
+      priv(1245),
+      priv(1246),
+      priv(1247),
+      priv(1248),
+      priv(1249),
+      priv(1250),
+      priv(1251),
+      priv(1252),
+      priv(1253),
+      priv(1254),
+      priv(1255),
+      priv(1256),
+      priv(1257),
+      priv(1258)
     ],
     "confidenceScore": 99,
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Eldest son of Ryan Gerding and Kelly (Hicks) Gerding of Lee’s Summit, Missouri, and grandson of Mike & Linda (Woody) Gerding and Bob & Sarah (Kimbrell) Hicks; earned scholarship honors to Pepperdine University celebrated in grandfather Bob Hicks’s June 2019 memorial.",
-        "citation": "Hippensteel Funeral Service Memorial for Robert P. 'Bob' Hicks (June 27, 2019)."
+        "claim": priv(1259),
+        "citation": priv(1260)
       },
       {
         "grade": "Established",
-        "claim": "Unites four World War II veteran great-grandfathers across both halves of his pedigree: Seaman Leroy George Gerding (U.S. Navy), Ronald Harold Woody (U.S. Army), Leslie M. 'Les' Kimbrell (U.S. Army, Occupied Japan), and Naval Ordnance proximity-fuze engineer Dr. Charles R. Hicks.",
-        "citation": "Consolidated WWII Service & Memorial Rolls (2007, 2015)."
+        "claim": priv(1261),
+        "citation": priv(1262)
       }
     ]
   },
   {
-    "id": "kyle-gerding",
-    "name": "Kyle Gerding",
+    "id": priv(31),
+    "name": priv(49),
     "gen": 0,
-    "genTitle": "Younger Generation · Emmy-Winning Journalist · Son of Ryan & Kelly Gerding",
-    "years": "Living",
-    "places": "Lee’s Summit -> St. Louis (KSDK) -> Kansas City, Mo.",
-    "role": "Mid-America Emmy Award-Winning Broadcast Journalist · News Colleague With Kelly (Hicks) Gerding",
+    "genTitle": priv(1263),
+    "years": priv(1224),
+    "places": priv(1264),
+    "role": priv(1265),
     "branch": "gerding",
     "badges": [
-      "MIZZOU / KC"
+      priv(1227)
     ],
-    "fatherId": "ryan-gerding",
-    "motherId": "kelly-gerding",
+    "fatherId": priv(24),
+    "motherId": priv(19),
     "loginAliases": [
-      "kyle",
-      "kyle gerding"
+      priv(1266),
+      priv(1267)
     ],
     "evidenceGrade": "Established",
-    "primarySource": "50th Annual Mid-America Emmy Awards Roll (Category 203 Evening Newscast — Larger Markets 1–49: 'House Explosion 5PM,' KSDK, St. Louis, Mo.); Hicks–Gerding Family Register; Robert P. 'Bob' Hicks Memorial Roll (June 2019).",
-    "bio": "Son of Ryan Gerding and Kelly (Hicks) Gerding of Lee’s Summit, Missouri; college graduate and Mid-America Emmy Award-winning broadcast journalist (honored at the 50th Annual Mid-America Emmys in Category 203 Evening Newscast — Larger Markets 1–49 for 'House Explosion 5PM' at KSDK 5 On Your Side in St. Louis, Mo.) who now works for a news organization alongside his mother Kelly (Hicks) Gerding, after growing up as a two-sport football and baseball athlete trading game-day texts with his former-Athletic-Director grandfather Bob Hicks.",
+    "primarySource": priv(1268),
+    "bio": priv(1269),
     "docIds": [
-      "doc-kyle-gerding-mid-america-emmy",
-      "doc-real-portrait-kyle-gerding-lees-summit-44",
-      "doc-real-photo-bob-sarah-hicks-15person-family",
-      "doc-portrait-ryan-gerding",
-      "doc-mizzou-columns",
-      "doc-bob-hicks-service-honors",
-      "doc-vault-woody-track-scholarship",
-      "doc-vault-lees-summit-gerding-chronicle",
-      "doc-vault-gerding-four-wwii-grandfathers",
-      "doc-vault-mizzou-journalism-eag-career",
-      "doc-vault-kc-tiger-ball-mizzou",
-      "doc-vault-busch-stadium-2013-ducky-medwick",
-      "doc-vault-2019-bob-hicks-grandchildren-tribute",
-      "doc-photo-cardinals-stadium",
-      "doc-photo-mizzou-jesse",
-      "doc-photo-kc-union-station",
-      "doc-vital-birth-kyle-gerding",
-      "doc-service-deed-kyle-gerding",
-      "doc-modern-residence-kyle-gerding",
-      "doc-wm-mizzou-jesse-hall-quadrangle",
-      "doc-wm-mizzou-school-of-journalism",
-      "doc-wm-mizzou-memorial-union",
-      "doc-wm-lees-summit-historic-downtown",
-      "doc-wm-raytown-jackson-county-santa-fe-trail",
-      "doc-wm-kansas-city-liberty-memorial",
-      "doc-wm-kansas-city-country-club-plaza",
-      "doc-wm-hille-westphalia-windmill-farm",
-      "doc-wm-missouri-german-union-militia",
-      "doc-ia-mo-howard-cooper-1883-franklin-twp",
-      "doc-ia-mo-howard-cooper-1883-city-of-boonville",
-      "doc-ia-mo-warren-1885-biesemeyer-sketch",
-      "doc-ia-mo-franklin-1888-boeuf-twp-new-haven",
-      "doc-ia-mo-jackson-1881-lees-summit-prairie-twp",
-      "doc-ia-mo-jackson-1881-brooking-raytown",
-      "doc-vault-woody-2015-floral-hills"
+      priv(186),
+      priv(213),
+      priv(275),
+      priv(272),
+      priv(584),
+      priv(1232),
+      priv(1270),
+      priv(1234),
+      priv(1233),
+      priv(1235),
+      priv(1236),
+      priv(1237),
+      priv(1238),
+      priv(1239),
+      priv(1240),
+      priv(1241),
+      priv(652),
+      priv(657),
+      priv(662),
+      priv(1243),
+      priv(1244),
+      priv(1245),
+      priv(1246),
+      priv(1247),
+      priv(1248),
+      priv(1249),
+      priv(1250),
+      priv(1251),
+      priv(1252),
+      priv(1253),
+      priv(1254),
+      priv(1255),
+      priv(1256),
+      priv(1257),
+      priv(1258)
     ],
     "confidenceScore": 99,
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Graduated college into television and news journalism, winning a Mid-America Emmy Award at the 50th Annual Mid-America Emmys (Category 203 Evening Newscast — Larger Markets 1–49: 'House Explosion 5PM,' KSDK, St. Louis, Mo., with Andrea Firestone) and working for a news organization alongside his mother Kelly (Hicks) Gerding.",
-        "citation": "NATAS Mid-America Chapter · 50th Annual Mid-America Emmy Awards Roll (#EMMYMIDAM) & Family Register (2026)."
+        "claim": priv(1271),
+        "citation": priv(1272)
       },
       {
         "grade": "Established",
-        "claim": "Son of Ryan Gerding and Kelly (Hicks) Gerding of Lee’s Summit, Missouri; two-sport football and baseball athlete documented trading post-game texts with grandfather and 38-year Athletic Director Bob Hicks.",
-        "citation": "Robert P. 'Bob' Hicks Memorial Tribute (June 27, 2019, Lafayette, Ind.)."
+        "claim": priv(1273),
+        "citation": priv(1274)
       }
     ]
   },
   {
-    "id": "nick-gerding",
-    "name": "Nick Gerding",
+    "id": priv(33),
+    "name": priv(50),
     "gen": 0,
-    "genTitle": "Younger Generation · Son of Ryan & Kelly Gerding",
-    "years": "Living",
-    "places": "Lee’s Summit, Mo. -> Malibu (Pepperdine), Calif. -> Berlin, Germany (Berlin Opera Academy)",
-    "role": "Classical & Operatic Bass Vocalist · Berlin Opera Academy (Die Zauberflöte) & Pepperdine Music",
+    "genTitle": priv(1223),
+    "years": priv(1224),
+    "places": priv(1275),
+    "role": priv(1276),
     "branch": "gerding",
     "badges": [
-      "MIZZOU / KC"
+      priv(1227)
     ],
-    "fatherId": "ryan-gerding",
-    "motherId": "kelly-gerding",
+    "fatherId": priv(24),
+    "motherId": priv(19),
     "loginAliases": [
-      "nick",
-      "nick gerding",
-      "nicholas gerding"
+      priv(1277),
+      priv(1278),
+      priv(1279)
     ],
     "evidenceGrade": "Established",
-    "primarySource": "Berlin Opera Academy Production Roll (Theater im Delphi, Berlin, Germany: Mozart’s Die Zauberflöte); Pepperdine University Music & NATS Honors; Robert P. 'Bob' Hicks Memorial Roll (June 2019).",
-    "bio": "Son of Ryan Gerding and Kelly (Hicks) Gerding of Lee’s Summit, Missouri; classical and operatic bass vocalist who trained at Pepperdine University and performed Mozart’s Die Zauberflöte on stage in Berlin, Germany, with the Berlin Opera Academy — returning the family’s voice to Germany nearly two centuries after his Westphalian and Rhineland ancestors emigrated — and avid angler whose grandfather Bob Hicks famously braved a Missouri January to take him fishing.",
+    "primarySource": priv(1280),
+    "bio": priv(1281),
     "docIds": [
-      "doc-real-portrait-nick-gerding-pepperdine",
-      "doc-real-photo-bob-sarah-hicks-15person-family",
-      "doc-real-portrait-nick-gerding-nats-certificate",
-      "doc-real-portrait-nick-gerding-newsnation",
-      "doc-real-portrait-nick-gerding-oklahoma-jud",
-      "doc-portrait-ryan-gerding",
-      "doc-mizzou-columns",
-      "doc-bob-hicks-service-honors",
-      "doc-vault-gerding-four-wwii-grandfathers",
-      "doc-vault-lees-summit-gerding-chronicle",
-      "doc-vault-mizzou-journalism-eag-career",
-      "doc-vault-kc-tiger-ball-mizzou",
-      "doc-vault-busch-stadium-2013-ducky-medwick",
-      "doc-vault-lake-ozarks-woody-37-years",
-      "doc-vault-2019-bob-hicks-grandchildren-tribute",
-      "doc-photo-cardinals-stadium",
-      "doc-photo-mizzou-jesse",
-      "doc-photo-kc-union-station",
-      "doc-vital-birth-nick-gerding",
-      "doc-service-deed-nick-gerding",
-      "doc-modern-residence-nick-gerding",
-      "doc-wm-mizzou-jesse-hall-quadrangle",
-      "doc-wm-mizzou-school-of-journalism",
-      "doc-wm-mizzou-memorial-union",
-      "doc-wm-lees-summit-historic-downtown",
-      "doc-wm-raytown-jackson-county-santa-fe-trail",
-      "doc-wm-kansas-city-liberty-memorial",
-      "doc-wm-kansas-city-country-club-plaza",
-      "doc-wm-hille-westphalia-windmill-farm",
-      "doc-wm-missouri-german-union-militia",
-      "doc-ia-mo-howard-cooper-1883-franklin-twp",
-      "doc-ia-mo-howard-cooper-1883-city-of-boonville",
-      "doc-ia-mo-warren-1885-biesemeyer-sketch",
-      "doc-ia-mo-franklin-1888-boeuf-twp-new-haven",
-      "doc-ia-mo-jackson-1881-lees-summit-prairie-twp",
-      "doc-ia-mo-jackson-1881-brooking-raytown",
-      "doc-vault-woody-2015-floral-hills"
+      priv(217),
+      priv(275),
+      priv(289),
+      priv(290),
+      priv(291),
+      priv(272),
+      priv(584),
+      priv(1232),
+      priv(1233),
+      priv(1234),
+      priv(1235),
+      priv(1236),
+      priv(1237),
+      priv(1282),
+      priv(1238),
+      priv(1239),
+      priv(1240),
+      priv(1241),
+      priv(667),
+      priv(672),
+      priv(677),
+      priv(1243),
+      priv(1244),
+      priv(1245),
+      priv(1246),
+      priv(1247),
+      priv(1248),
+      priv(1249),
+      priv(1250),
+      priv(1251),
+      priv(1252),
+      priv(1253),
+      priv(1254),
+      priv(1255),
+      priv(1256),
+      priv(1257),
+      priv(1258)
     ],
     "confidenceScore": 99,
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Son of Ryan Gerding and Kelly (Hicks) Gerding of Lee’s Summit, Missouri; remembered in his grandfather Bob Hicks’s June 2019 memorial for their January winter fishing expedition in Missouri.",
-        "citation": "Robert P. 'Bob' Hicks Memorial Tribute (June 27, 2019)."
+        "claim": priv(1283),
+        "citation": priv(1284)
       },
       {
         "grade": "Established",
-        "claim": "Great-grandson of WWII U.S. Navy veteran Leroy George Gerding of Boonville, WWII-era U.S. Army veteran Ronald Harold Woody of Raytown, WWII U.S. Army veteran Les Kimbrell, and Dr. Charles R. Hicks.",
-        "citation": "Consolidated Family Vital & Military Service Ledger."
+        "claim": priv(1285),
+        "citation": priv(1286)
       }
     ]
   },
   {
-    "id": "avery-hicks",
-    "name": "Avery Hicks",
+    "id": priv(37),
+    "name": priv(47),
     "gen": 0,
-    "genTitle": "Younger Generation · Child of Kevin & Cindy Hicks",
-    "years": "Living",
-    "places": "Valparaiso & West Lafayette (Purdue), Ind.",
-    "role": "Purdue Boilermaker · 16th Generation of the Hicks–Bliss–Mayflower–Kimbrell Tree",
+    "genTitle": priv(1287),
+    "years": priv(1224),
+    "places": priv(1288),
+    "role": priv(1289),
     "branch": "hicks",
     "badges": [
-      "PURDUE / LAFAYETTE"
+      priv(1290)
     ],
-    "fatherId": "kevin-hicks",
-    "motherId": "cindy-hicks",
+    "fatherId": priv(21),
+    "motherId": priv(35),
     "loginAliases": [
-      "avery",
-      "avery hicks"
+      priv(1291),
+      priv(1292)
     ],
     "evidenceGrade": "Established",
-    "primarySource": "Hippensteel Funeral Service Memorial Tribute of Robert P. 'Bob' Hicks (June 27, 2019, naming grandchild Avery Hicks & Purdue enrollment); Hicks Family Vital Register.",
-    "bio": "Raised in Valparaiso, Indiana, by Kevin and Cindy Hicks alongside Carson, Xavier, and Maddie, and carried the third-generation Boilermaker torch onto the Purdue University campus to the immense pride of grandfather Bob Hicks.",
+    "primarySource": priv(1293),
+    "bio": priv(1294),
     "docIds": [
-      "doc-real-portrait-avery-hicks-psychology-today",
-      "doc-real-photo-avery-hicks-2018-grad-bob-sarah",
-      "doc-real-photo-bob-sarah-hicks-15person-family",
-      "doc-real-portrait-avery-hicks-purdue-lcsw",
-      "doc-portrait-bob-hicks",
-      "doc-bob-hicks-service-honors",
-      "doc-photo-purdue-bell-tower",
-      "doc-photo-purdue-pmu",
-      "doc-photo-ross-ade",
-      "doc-photo-engineering-fountain",
-      "doc-vital-birth-avery-hicks",
-      "doc-service-deed-avery-hicks",
-      "doc-modern-residence-avery-hicks",
-      "doc-wm-purdue-university-hall-campus"
+      priv(220),
+      priv(274),
+      priv(275),
+      priv(285),
+      priv(1295),
+      priv(1232),
+      priv(1296),
+      priv(1297),
+      priv(1298),
+      priv(1299),
+      priv(682),
+      priv(687),
+      priv(692),
+      priv(1300)
     ],
     "confidenceScore": 99,
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Child of Kevin Hicks and Cindy Hicks of Valparaiso, Porter Co., Indiana, and third-generation Purdue University Boilermaker.",
-        "citation": "Robert P. 'Bob' Hicks Memorial Tribute (Lafayette, June 27, 2019)."
+        "claim": priv(1301),
+        "citation": priv(1302)
       },
       {
         "grade": "Established",
-        "claim": "Represents the 16th documented generation descending from Elizabethan blacksmith John Blisse (c. 1562–1617) and 15th from Mayflower Governor William Bradford.",
-        "citation": "1956 Buell Genealogy, p. 145; 1881 Bliss Genealogy, p. 367; 2019 Family Roll."
+        "claim": priv(1303),
+        "citation": priv(1304)
       }
     ]
   },
   {
-    "id": "carson-hicks",
-    "name": "Carson Hicks",
+    "id": priv(39),
+    "name": priv(1305),
     "gen": 0,
-    "genTitle": "Younger Generation · Child of Kevin & Cindy Hicks",
-    "years": "Living",
-    "places": "Valparaiso, Ind.",
-    "role": "16th Generation of the Hicks–Bliss–Mayflower–Kimbrell Tree",
+    "genTitle": priv(1287),
+    "years": priv(1224),
+    "places": priv(1306),
+    "role": priv(1307),
     "branch": "hicks",
     "badges": [
-      "PURDUE / LAFAYETTE"
+      priv(1290)
     ],
-    "fatherId": "kevin-hicks",
-    "motherId": "cindy-hicks",
+    "fatherId": priv(21),
+    "motherId": priv(35),
     "loginAliases": [
-      "carson",
-      "carson hicks"
+      priv(1308),
+      priv(1309)
     ],
     "evidenceGrade": "Established",
-    "primarySource": "Hippensteel Memorial Tribute of Robert P. 'Bob' Hicks (Lafayette, June 27, 2019); Valparaiso Hicks Family Vital Register.",
-    "bio": "Raised in Valparaiso, Indiana, by Kevin and Cindy Hicks alongside Avery, Xavier, and Maddie; shared a deep love of exploring historical places with grandfather Bob Hicks.",
+    "primarySource": priv(1310),
+    "bio": priv(1311),
     "docIds": [
-      "doc-real-photo-bob-sarah-hicks-15person-family",
-      "doc-portrait-bob-hicks",
-      "doc-bob-hicks-service-honors",
-      "doc-vital-birth-carson-hicks",
-      "doc-service-deed-carson-hicks",
-      "doc-modern-residence-carson-hicks"
+      priv(275),
+      priv(1295),
+      priv(1232),
+      priv(697),
+      priv(702),
+      priv(707)
     ],
     "confidenceScore": 99,
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Child of Kevin Hicks and Cindy Hicks of Valparaiso, Indiana, explicitly named among the seven grandchildren of Robert P. and Sarah (Kimbrell) Hicks.",
-        "citation": "Hippensteel Memorial Tribute of Robert P. 'Bob' Hicks (June 27, 2019)."
+        "claim": priv(1312),
+        "citation": priv(1313)
       },
       {
         "grade": "Established",
-        "claim": "Carries the combined County Cavan Hicks, Rehoboth Bliss, ten-passenger Mayflower, and Indiana Kimbrell-Holt-Leeper lineages.",
-        "citation": "Hicks–Kimbrell–Gerding Family Archive Lineage Proof."
+        "claim": priv(1314),
+        "citation": priv(1315)
       }
     ]
   },
   {
-    "id": "xavier-hicks",
-    "name": "Xavier Hicks",
+    "id": priv(41),
+    "name": priv(46),
     "gen": 0,
-    "genTitle": "Younger Generation · United States Navy · Son of Kevin & Cindy Hicks",
-    "years": "Living",
-    "places": "Valparaiso, Ind. -> United States Navy",
-    "role": "United States Navy Sailor · 16th Generation of the Hicks–Bliss–Mayflower–Kimbrell Tree",
+    "genTitle": priv(1316),
+    "years": priv(1224),
+    "places": priv(1317),
+    "role": priv(1318),
     "branch": "hicks",
     "badges": [
-      "WAR VETERAN",
-      "PURDUE / LAFAYETTE"
+      priv(1319),
+      priv(1290)
     ],
-    "fatherId": "kevin-hicks",
-    "motherId": "cindy-hicks",
+    "fatherId": priv(21),
+    "motherId": priv(35),
     "loginAliases": [
-      "xavier",
-      "xavier hicks"
+      priv(1320),
+      priv(1321)
     ],
     "evidenceGrade": "Established",
-    "primarySource": "United States Navy Active Service Roll; Hippensteel Memorial Tribute of Robert P. 'Bob' Hicks (Lafayette, June 27, 2019); Valparaiso Hicks Family Vital Register.",
-    "bio": "Raised in Valparaiso, Indiana, by Kevin and Cindy Hicks alongside Avery, Carson, and Maddie, and serves in the United States Navy — carrying the unbroken 1760 Drumbullion, County Cavan paternal Hicks surname and four centuries of family maritime heritage (from 1620 Mayflower passenger John Howland and 1864 Union Seaman Jesse M. Buell to WWII Naval Ordnance statistician Dr. Charles R. Hicks) back out onto the world’s oceans.",
+    "primarySource": priv(1322),
+    "bio": priv(1323),
     "docIds": [
-      "doc-real-portrait-xavier-hicks-valparaiso-crop",
-      "doc-real-photo-bob-sarah-hicks-15person-family",
-      "doc-portrait-bob-hicks",
-      "doc-bob-hicks-service-honors",
-      "doc-vital-birth-xavier-hicks",
-      "doc-service-deed-xavier-hicks",
-      "doc-modern-residence-xavier-hicks"
+      priv(223),
+      priv(275),
+      priv(1295),
+      priv(1232),
+      priv(712),
+      priv(717),
+      priv(722)
     ],
     "confidenceScore": 99,
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Son of Kevin Hicks and Cindy Hicks of Valparaiso, Indiana, named among the seven grandchildren in grandfather Bob Hicks’s June 2019 Lafayette memorial.",
-        "citation": "Hippensteel Memorial Tribute (June 27, 2019)."
+        "claim": priv(1324),
+        "citation": priv(1325)
       },
       {
         "grade": "Established",
-        "claim": "Carries the direct unbroken y-chromosomal paternal Hicks surname down nine documented generations from John Hicks Sr. (c. 1760–1840) of Drumbullion, Killashandra, County Cavan.",
-        "citation": "NLI Farnham Lease MS 41,131/11 -> 1841 Cavan Census -> 1893 Hardin Bio -> 1956 Buell Gen. -> 2019 Roll."
+        "claim": priv(1326),
+        "citation": priv(1327)
       }
     ]
   },
   {
-    "id": "maddie-hicks",
-    "name": "Maddie Hicks",
+    "id": priv(43),
+    "name": priv(1328),
     "gen": 0,
-    "genTitle": "Younger Generation · Valparaiso High Schooler · Daughter of Kevin & Cindy Hicks",
-    "years": "Living",
-    "places": "Valparaiso, Ind.",
-    "role": "Valparaiso High School Student (Age 16) · Coined “GrandBob” · 16th Generation",
+    "genTitle": priv(1329),
+    "years": priv(1224),
+    "places": priv(1306),
+    "role": priv(1330),
     "branch": "hicks",
     "badges": [
-      "PURDUE / LAFAYETTE"
+      priv(1290)
     ],
-    "fatherId": "kevin-hicks",
-    "motherId": "cindy-hicks",
+    "fatherId": priv(21),
+    "motherId": priv(35),
     "loginAliases": [
-      "maddie",
-      "madeline hicks",
-      "maddie hicks"
+      priv(1331),
+      priv(1332),
+      priv(1333)
     ],
     "evidenceGrade": "Established",
-    "primarySource": "Hippensteel Memorial Tribute of Robert P. 'Bob' Hicks (Lafayette, June 27, 2019, recording 'GrandBob' and 'Bobbette' nicknames); Valparaiso Hicks Family Register.",
-    "bio": "Sixteen-year-old high school student in Valparaiso, Indiana, raised by Kevin and Cindy Hicks alongside older siblings Avery, Carson, and U.S. Navy sailor Xavier; as a young girl she coined her grandfather Bob Hicks’s favorite title in life — \"GrandBob\" — and was affectionately dubbed \"Bobbette\" in return.",
+    "primarySource": priv(1334),
+    "bio": priv(1335),
     "docIds": [
-      "doc-real-portrait-maddie-hicks-2016-vca",
-      "doc-real-photo-bob-sarah-hicks-15person-family",
-      "doc-real-photo-sarah-maddie-bob-hicks-2016-vca",
-      "doc-portrait-bob-hicks",
-      "doc-bob-hicks-service-honors",
-      "doc-vital-birth-maddie-hicks",
-      "doc-service-deed-maddie-hicks",
-      "doc-modern-residence-maddie-hicks"
+      priv(226),
+      priv(275),
+      priv(284),
+      priv(1295),
+      priv(1232),
+      priv(727),
+      priv(732),
+      priv(737)
     ],
     "confidenceScore": 99,
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Daughter of Kevin Hicks and Cindy Hicks of Valparaiso, Indiana; explicitly credited in Bob Hicks’s June 2019 memorial with coining the beloved family title 'GrandBob'.",
-        "citation": "Hippensteel Funeral Service Memorial Tribute (June 27, 2019)."
+        "claim": priv(1336),
+        "citation": priv(1337)
       },
       {
         "grade": "Established",
-        "claim": "Member of the 16th documented generation of the Hicks–Bliss–Mayflower–Kimbrell family tree.",
-        "citation": "1956 Buell Genealogy, p. 145 & 2019 Tippecanoe Memorial Roster."
+        "claim": priv(1338),
+        "citation": priv(1339)
       }
     ]
   },
   {
-    "id": "ryan-hicks",
-    "name": "Ryan Hicks",
+    "id": priv(17),
+    "name": priv(18),
     "gen": 1,
-    "genTitle": "Generation 1 · Lafayette, Indiana",
-    "years": "b. 1981",
-    "birth": "1981 · Lafayette, Tippecanoe Co., Ind.",
-    "places": "Lafayette, Ind.",
-    "role": "Chronicle Author · Son of Bob & Sarah Hicks",
+    "genTitle": priv(1340),
+    "years": priv(1341),
+    "birth": priv(1342),
+    "places": priv(1343),
+    "role": priv(1344),
     "branch": "hicks",
     "badges": [
-      "PURDUE / LAFAYETTE"
+      priv(1290)
     ],
-    "fatherId": "bob-hicks",
-    "motherId": "sarah-kimbrell",
+    "fatherId": priv(1345),
+    "motherId": priv(8),
     "loginAliases": [
-      "ryan",
-      "ryan hicks",
-      "rhicks"
+      priv(1346),
+      priv(1347),
+      priv(1348)
     ],
     "evidenceGrade": "Established",
-    "primarySource": "Tippecanoe County, Ind. Birth Record (1981); Hippensteel Memorial Tribute of Robert P. 'Bob' Hicks (June 27, 2019); Granville Island Dispatch (Dec. 18, 2026).",
-    "bio": "Born in Lafayette, Indiana, in 1981 to Robert Peter \"Bob\" Hicks and Sarah Jane (Kimbrell) Hicks; raised alongside sister Kelly (Hicks) Gerding and brother Kevin Hicks where Upstate New York academic and County Cavan / Mohawk Valley merchant roots met West-Central Indiana engineering, auto-racing, and public-school board leadership.",
+    "primarySource": priv(1349),
+    "bio": priv(1350),
     "docIds": [
-      "doc-real-photo-bob-sarah-hicks-15person-family",
-      "doc-real-photo-bob-sarah-hicks-nuclear-family-1980s",
-      "doc-real-photo-bob-sarah-ryan-amber-hicks-wedding",
-      "doc-real-portrait-ryan-hicks-wedding-crop",
-      "doc-portrait-ryan-hicks",
-      "doc-portrait-bob-hicks",
-      "doc-photo-lafayette-courthouse",
-      "doc-lsc-wall-of-fame-sarah",
-      "doc-ai-wanakena-camp",
-      "doc-photo-wanakena-bridge",
-      "doc-photo-purdue-bell-tower",
-      "doc-photo-ross-ade",
-      "doc-photo-wabash-river",
-      "doc-photo-downtown-lafayette",
-      "doc-photo-hilton-head",
-      "doc-bob-hicks-service-honors",
-      "doc-sagamore-wabash-1976",
-      "doc-vital-birth-ryan-hicks",
-      "doc-service-deed-ryan-hicks",
-      "doc-modern-residence-ryan-hicks",
-      "doc-wm-tippecanoe-battlefield-monument-in",
-      "doc-wm-lafayette-tippecanoe-courthouse-1884",
-      "doc-wm-purdue-university-hall-campus",
-      "doc-ia-bliss-1881-samuel-l-ina-p367",
-      "doc-ia-mass-rev-v2-levi-bliss",
-      "doc-ia-indiana-adjgen-v5-34th-coh-ferrell",
-      "doc-ia-kentucky-union-4th-mounted-infantry",
-      "doc-ia-ny-herkimer-1893-robert-hicks-store-p445",
-      "doc-ia-wv-preston-1914-holt-family-p373",
-      "doc-ia-in-montgomery-1881-coal-creek-wingate",
-      "doc-ia-in-montgomery-1881-franklin-twp-darlington"
+      priv(275),
+      priv(278),
+      priv(281),
+      priv(292),
+      priv(230),
+      priv(1295),
+      priv(580),
+      priv(546),
+      priv(1351),
+      priv(1352),
+      priv(1296),
+      priv(1298),
+      priv(1353),
+      priv(1354),
+      priv(1355),
+      priv(1232),
+      priv(1356),
+      priv(742),
+      priv(748),
+      priv(753),
+      priv(1357),
+      priv(1358),
+      priv(1300),
+      priv(1359),
+      priv(1360),
+      priv(1361),
+      priv(1362),
+      priv(1363),
+      priv(1364),
+      priv(1365),
+      priv(1366)
     ],
     "confidenceScore": 100,
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Born in Lafayette, Tippecanoe Co., Indiana, in 1981, younger son of Robert Peter 'Bob' Hicks (1950–2019) and Sarah Jane (Kimbrell) Hicks.",
-        "citation": "Tippecanoe County Vital Records & June 27, 2019 Lafayette Memorial Tribute."
+        "claim": priv(1367),
+        "citation": priv(1368)
       },
       {
         "grade": "Established",
-        "claim": "Compiler of the primary-source Hicks–Gerding archival tree uniting the 1760 Drumbullion Cavan Hicks, 1562 Bliss, 1620 Mayflower, 1693 Palatine Teeple, and Indiana Kimbrell-Holt lines.",
-        "citation": "Hicks Family Dispatches & Archival Repository (2026)."
+        "claim": priv(1369),
+        "citation": priv(1370)
       }
     ]
   },
   {
-    "id": "kelly-gerding",
-    "name": "Kelly (Hicks) Gerding",
+    "id": priv(19),
+    "name": priv(1371),
     "gen": 1,
-    "genTitle": "Generation 1 · Sister · Hicks–Gerding Bridge",
-    "years": "Living",
-    "birth": "Lafayette, Tippecanoe Co., Ind.",
-    "places": "Lafayette, Ind. -> Columbia (Mizzou) -> Lee’s Summit, Mo.",
-    "role": "News Organization Professional (Working Alongside Son Kyle) · Mizzou Leader & KC Tiger Ball Chair",
+    "genTitle": priv(1372),
+    "years": priv(1224),
+    "birth": priv(1373),
+    "places": priv(1374),
+    "role": priv(1375),
     "branch": "gerding",
     "badges": [
-      "PURDUE / LAFAYETTE",
-      "MIZZOU / KC"
+      priv(1290),
+      priv(1227)
     ],
-    "fatherId": "bob-hicks",
-    "motherId": "sarah-kimbrell",
+    "fatherId": priv(1345),
+    "motherId": priv(8),
     "spouseIds": [
-      "ryan-gerding"
+      priv(24)
     ],
     "spouseNames": [
-      "Ryan Gerding (Lee’s Summit, Mo.)"
+      priv(1376)
     ],
     "loginAliases": [
-      "kelly",
-      "kelly gerding",
-      "kelly hicks",
-      "kelly hicks gerding"
+      priv(1377),
+      priv(1378),
+      priv(1379),
+      priv(1380)
     ],
     "evidenceGrade": "Established",
-    "primarySource": "Missouri Students Association (MSA) Executive Roll (Univ. of Missouri, mid-1990s); Mizzou Alumni Association KC Tiger Ball Archive; Kappa Delta Alumnae Register.",
-    "bio": "Daughter of Bob and Sarah (Kimbrell) Hicks of Lafayette. Attended the University of Missouri in Columbia, where she was active in Kappa Delta and served as an executive officer of the Missouri Students Association (MSA) right alongside fellow student-government leader Ryan Gerding. Together in Lee’s Summit, Missouri, they raised sons Jack, Kyle, and Nick; Kelly chairs Kansas City’s annual Mizzou Tiger Ball scholarship gala and works at a news organization alongside her Emmy Award-winning son Kyle Gerding.",
+    "primarySource": priv(1381),
+    "bio": priv(1382),
     "docIds": [
-      "doc-real-portrait-kelly-hicks-gerding-studio-1980s",
-      "doc-kyle-gerding-mid-america-emmy",
-      "doc-real-photo-bob-sarah-hicks-15person-family",
-      "doc-real-photo-bob-sarah-hicks-nuclear-family-1980s",
-      "doc-real-portrait-kelly-gerding-family-crop",
-      "doc-mizzou-columns",
-      "doc-portrait-ryan-gerding",
-      "doc-portrait-bob-hicks",
-      "doc-vault-mizzou-msa-1994-1995",
-      "doc-vault-kc-tiger-ball-mizzou",
-      "doc-vault-gerding-four-wwii-grandfathers",
-      "doc-vault-mizzou-journalism-eag-career",
-      "doc-vault-leroy-gerding-2015-obit",
-      "doc-vault-lees-summit-gerding-chronicle",
-      "doc-vault-kantorei-kc-choral-arts",
-      "doc-vault-2019-bob-hicks-grandchildren-tribute",
-      "doc-lsc-wall-of-fame-sarah",
-      "doc-ai-wanakena-camp",
-      "doc-photo-wanakena-bridge",
-      "doc-photo-ross-ade",
-      "doc-photo-wabash-river",
-      "doc-photo-hilton-head",
-      "doc-photo-mizzou-jesse",
-      "doc-photo-mizzou-union",
-      "doc-photo-kc-union-station",
-      "doc-photo-pepperdine",
-      "doc-bob-hicks-service-honors",
-      "doc-vital-birth-jack-gerding",
-      "doc-modern-residence-jack-gerding",
-      "doc-vital-birth-kyle-gerding",
-      "doc-modern-residence-kyle-gerding",
-      "doc-vital-birth-nick-gerding",
-      "doc-modern-residence-nick-gerding",
-      "doc-vital-birth-kelly-gerding",
-      "doc-vital-marriage-kelly-gerding",
-      "doc-service-deed-kelly-gerding",
-      "doc-modern-residence-kelly-gerding",
-      "doc-wm-rocheport-katy-trail-tunnel",
-      "doc-wm-mizzou-jesse-hall-quadrangle",
-      "doc-wm-mizzou-school-of-journalism",
-      "doc-wm-mizzou-memorial-union",
-      "doc-wm-columbia-boone-county-courthouse",
-      "doc-wm-lees-summit-historic-downtown",
-      "doc-wm-independence-truman-courthouse",
-      "doc-wm-raytown-jackson-county-santa-fe-trail",
-      "doc-wm-kansas-city-liberty-memorial",
-      "doc-wm-kansas-city-country-club-plaza",
-      "doc-wm-tippecanoe-battlefield-monument-in",
-      "doc-wm-lafayette-tippecanoe-courthouse-1884",
-      "doc-ia-indiana-adjgen-v5-34th-coh-ferrell",
-      "doc-ia-kentucky-union-4th-mounted-infantry",
-      "doc-ia-mo-howard-cooper-1883-city-of-boonville",
-      "doc-ia-mo-jackson-1881-lees-summit-prairie-twp",
-      "doc-ia-mo-jackson-1881-brooking-raytown",
-      "doc-ia-ny-herkimer-1893-robert-hicks-store-p445",
-      "doc-ia-wv-preston-1914-holt-family-p373",
-      "doc-ia-in-montgomery-1881-coal-creek-wingate",
-      "doc-ia-in-montgomery-1881-franklin-twp-darlington"
+      priv(233),
+      priv(186),
+      priv(275),
+      priv(278),
+      priv(288),
+      priv(584),
+      priv(272),
+      priv(1295),
+      priv(1383),
+      priv(1236),
+      priv(1233),
+      priv(1235),
+      priv(1384),
+      priv(1234),
+      priv(1385),
+      priv(1238),
+      priv(546),
+      priv(1351),
+      priv(1352),
+      priv(1298),
+      priv(1353),
+      priv(1355),
+      priv(1240),
+      priv(1386),
+      priv(1241),
+      priv(1242),
+      priv(1232),
+      priv(637),
+      priv(647),
+      priv(652),
+      priv(662),
+      priv(667),
+      priv(677),
+      priv(758),
+      priv(763),
+      priv(768),
+      priv(773),
+      priv(1387),
+      priv(1243),
+      priv(1244),
+      priv(1245),
+      priv(1388),
+      priv(1246),
+      priv(1389),
+      priv(1247),
+      priv(1248),
+      priv(1249),
+      priv(1357),
+      priv(1358),
+      priv(1361),
+      priv(1362),
+      priv(1253),
+      priv(1256),
+      priv(1257),
+      priv(1363),
+      priv(1364),
+      priv(1365),
+      priv(1366)
     ],
     "confidenceScore": 100,
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Daughter of Robert P. 'Bob' Hicks and Sarah Jane (Kimbrell) Hicks of Lafayette, Ind.; initiated into Kappa Delta at the University of Missouri (1993) and served on the executive leadership of the Missouri Students Association alongside future husband Ryan Gerding.",
-        "citation": "University of Missouri MSA Historical Leadership Roll & Kappa Delta Angelos / KC Alumnae Archive."
+        "claim": priv(1390),
+        "citation": priv(1391)
       },
       {
         "grade": "Established",
-        "claim": "Served as Advisory Board President for the Greater Kansas City Kappa Delta Alumnae Chapter and lead chair of the Mizzou Alumni Association Kansas City Chapter’s annual Tiger Ball scholarship gala while raising sons Jack, Kyle, and Nick in Lee’s Summit.",
-        "citation": "The Independent (Kansas City) Tiger Ball Coverage & Mizzou Alumni Association Records."
+        "claim": priv(1392),
+        "citation": priv(1393)
       }
     ]
   },
   {
-    "id": "ryan-gerding",
-    "name": "Ryan Gerding",
+    "id": priv(24),
+    "name": priv(25),
     "gen": 1,
-    "genTitle": "Generation 1 · Brother-in-Law · Gerding Branch Anchor",
-    "years": "Living",
-    "places": "Missouri -> Columbia (Mizzou) -> Lee’s Summit & Kansas City, Mo.",
-    "role": "Chief Public Relations Officer (EAG) & Former TV Journalist",
+    "genTitle": priv(1394),
+    "years": priv(1224),
+    "places": priv(1395),
+    "role": priv(1396),
     "branch": "gerding",
     "badges": [
-      "MIZZOU / KC"
+      priv(1227)
     ],
-    "fatherId": "mike-gerding",
-    "motherId": "linda-gerding",
+    "fatherId": priv(12),
+    "motherId": priv(27),
     "spouseIds": [
-      "kelly-gerding"
+      priv(19)
     ],
     "spouseNames": [
-      "Kelly Hicks Gerding"
+      priv(1397)
     ],
     "loginAliases": [
-      "ryan gerding",
-      "rgerding"
+      priv(1398),
+      priv(1399)
     ],
     "evidenceGrade": "Established",
-    "primarySource": "Univ. of Missouri MSA Vice Presidential Roll (1994–95); Mizzou School of Journalism Alumni File; EAG Advertising & Marketing Executive Bio; Leroy G. Gerding (2015) & Ronald H. Woody (2015) Obituaries.",
-    "bio": "Son of Mike and Linda Gerding of Lee’s Summit and grandson of WWII U.S. Navy veteran Leroy George Gerding and Carrie Anna (Biesemeyer) Gerding of Boonville and New Franklin, Missouri. Served as Vice President of the Missouri Students Association (1994–95) while earning his journalism degree at Mizzou, worked as a television broadcast journalist, founded INK inc. Public Relations, and serves as Chief Public Relations Officer at EAG Advertising & Marketing in Kansas City. Father of Jack, Kyle, and Nick Gerding.",
+    "primarySource": priv(1400),
+    "bio": priv(1401),
     "docIds": [
-      "doc-real-portrait-ryan-gerding-eag",
-      "doc-real-photo-bob-sarah-hicks-15person-family",
-      "doc-portrait-ryan-gerding",
-      "doc-mizzou-columns",
-      "doc-boonville-missouri",
-      "doc-vault-mizzou-msa-1994-1995",
-      "doc-vault-mizzou-journalism-eag-career",
-      "doc-vault-lees-summit-gerding-chronicle",
-      "doc-vault-gerding-four-wwii-grandfathers",
-      "doc-vault-boonville-cpa-1981-gerding",
-      "doc-vault-carrie-biesemeyer-2011-obit",
-      "doc-vault-leroy-gerding-2015-obit",
-      "doc-vault-kc-tiger-ball-mizzou",
-      "doc-vault-truman-heartland-gerding-fund",
-      "doc-vault-busch-stadium-2013-ducky-medwick",
-      "doc-vault-st-matthews-raytown-peo",
-      "doc-vault-lake-ozarks-woody-37-years",
-      "doc-vault-kantorei-kc-choral-arts",
-      "doc-vault-2019-bob-hicks-grandchildren-tribute",
-      "doc-photo-hilton-head",
-      "doc-photo-minden-westphalia",
-      "doc-photo-cardinals-stadium",
-      "doc-photo-mizzou-jesse",
-      "doc-photo-mizzou-union",
-      "doc-photo-kc-union-station",
-      "doc-photo-pepperdine",
-      "doc-vital-birth-jack-gerding",
-      "doc-modern-residence-jack-gerding",
-      "doc-vital-birth-kyle-gerding",
-      "doc-modern-residence-kyle-gerding",
-      "doc-vital-birth-nick-gerding",
-      "doc-modern-residence-nick-gerding",
-      "doc-vital-birth-ryan-gerding",
-      "doc-vital-marriage-ryan-gerding",
-      "doc-service-deed-ryan-gerding",
-      "doc-modern-residence-ryan-gerding",
-      "doc-wm-boonville-main-street",
-      "doc-wm-rocheport-katy-trail-tunnel",
-      "doc-wm-mizzou-jesse-hall-quadrangle",
-      "doc-wm-mizzou-school-of-journalism",
-      "doc-wm-mizzou-memorial-union",
-      "doc-wm-columbia-boone-county-courthouse",
-      "doc-wm-lees-summit-historic-downtown",
-      "doc-wm-independence-truman-courthouse",
-      "doc-wm-raytown-jackson-county-santa-fe-trail",
-      "doc-wm-kansas-city-liberty-memorial",
-      "doc-wm-kansas-city-country-club-plaza",
-      "doc-wm-hille-westphalia-windmill-farm",
-      "doc-wm-missouri-historical-map-1850s",
-      "doc-wm-missouri-german-union-militia",
-      "doc-ia-mo-howard-cooper-1883-franklin-twp",
-      "doc-ia-mo-howard-cooper-1883-new-franklin-town",
-      "doc-ia-mo-howard-cooper-1883-city-of-boonville",
-      "doc-ia-mo-warren-1885-duden-german-pioneers",
-      "doc-ia-mo-warren-1885-warrenton-elkhorn",
-      "doc-ia-mo-warren-1885-biesemeyer-sketch",
-      "doc-ia-mo-franklin-1888-boeuf-twp-new-haven",
-      "doc-ia-mo-franklin-1888-gerding-westphalians",
-      "doc-ia-mo-jackson-1881-lees-summit-prairie-twp",
-      "doc-ia-mo-jackson-1881-brooking-raytown",
-      "doc-vault-woody-2015-floral-hills",
-      "doc-vault-woody-track-scholarship",
-      "doc-vault-louise-woody-2024-obit"
+      priv(237),
+      priv(275),
+      priv(272),
+      priv(584),
+      priv(602),
+      priv(1383),
+      priv(1235),
+      priv(1234),
+      priv(1233),
+      priv(1402),
+      priv(1403),
+      priv(1384),
+      priv(1236),
+      priv(1404),
+      priv(1237),
+      priv(1405),
+      priv(1282),
+      priv(1385),
+      priv(1238),
+      priv(1355),
+      priv(1406),
+      priv(1239),
+      priv(1240),
+      priv(1386),
+      priv(1241),
+      priv(1242),
+      priv(637),
+      priv(647),
+      priv(652),
+      priv(662),
+      priv(667),
+      priv(677),
+      priv(778),
+      priv(783),
+      priv(788),
+      priv(793),
+      priv(1407),
+      priv(1387),
+      priv(1243),
+      priv(1244),
+      priv(1245),
+      priv(1388),
+      priv(1246),
+      priv(1389),
+      priv(1247),
+      priv(1248),
+      priv(1249),
+      priv(1250),
+      priv(1408),
+      priv(1251),
+      priv(1252),
+      priv(1409),
+      priv(1253),
+      priv(1410),
+      priv(1411),
+      priv(1254),
+      priv(1255),
+      priv(1412),
+      priv(1256),
+      priv(1257),
+      priv(1258),
+      priv(1270),
+      priv(1413)
     ],
     "confidenceScore": 100,
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Son of Mike Gerding and Linda (Woody) Gerding of Lee’s Summit, Mo., and brother of Lee’s Summit North educator Christopher 'Chris' Gerding; grandson of Leroy George & Carrie Anna (Biesemeyer) Gerding of Boonville and Ronald Harold Woody of Raytown.",
-        "citation": "Leroy George Gerding Obituary (Nov. 11, 2015) & Ronald Harold Woody Obituary (March 26, 2015)."
+        "claim": priv(1414),
+        "citation": priv(1415)
       },
       {
         "grade": "Established",
-        "claim": "Elected 1994–95 Vice President of the Missouri Students Association while earning his Bachelor of Journalism degree at the University of Missouri School of Journalism; spent eight years as a television news reporter, anchor, and photojournalist before founding INK inc. Public Relations, serving as Chief Public Relations Officer at EAG Advertising & Marketing, and presiding over the Board of Kantorei KC.",
-        "citation": "Mizzou Alumni Association Archives; EAG Advertising & Marketing Executive Profile; Kantorei KC Board Roll."
+        "claim": priv(1416),
+        "citation": priv(1417)
       }
     ]
   },
   {
-    "id": "kevin-hicks",
-    "name": "Kevin Hicks",
+    "id": priv(21),
+    "name": priv(1418),
     "gen": 1,
-    "genTitle": "Generation 1 · Brother · Valparaiso, Indiana",
-    "years": "Living",
-    "birth": "Lafayette, Tippecanoe Co., Ind.",
-    "places": "Lafayette, Ind. -> Valparaiso, Ind.",
-    "role": "Son of Bob & Sarah Hicks · Father of Avery, Carson, Xavier & Maddie",
+    "genTitle": priv(1419),
+    "years": priv(1224),
+    "birth": priv(1373),
+    "places": priv(1420),
+    "role": priv(1421),
     "branch": "hicks",
     "badges": [
-      "PURDUE / LAFAYETTE"
+      priv(1290)
     ],
-    "fatherId": "bob-hicks",
-    "motherId": "sarah-kimbrell",
+    "fatherId": priv(1345),
+    "motherId": priv(8),
     "spouseIds": [
-      "cindy-hicks"
+      priv(35)
     ],
     "spouseNames": [
-      "Cindy Hicks"
+      priv(36)
     ],
     "loginAliases": [
-      "kevin",
-      "kevin hicks"
+      priv(1422),
+      priv(1423)
     ],
     "evidenceGrade": "Established",
-    "primarySource": "Tippecanoe County Vital Records; Lafayette Jeff Wall of Fame Citation of Sarah Kimbrell Hicks (2001); Robert P. 'Bob' Hicks Memorial Tribute (June 27, 2019).",
-    "bio": "Son of Bob and Sarah (Kimbrell) Hicks of Lafayette; resides in Valparaiso, Indiana, with his wife Cindy Hicks, where they raised four children: Avery, Carson, Xavier, and Maddie Hicks.",
+    "primarySource": priv(1424),
+    "bio": priv(1425),
     "docIds": [
-      "doc-real-portrait-kevin-hicks-valparaiso",
-      "doc-real-photo-bob-sarah-hicks-15person-family",
-      "doc-real-photo-bob-sarah-hicks-nuclear-family-1980s",
-      "doc-real-photo-kevin-cindy-hicks-couple-valparaiso",
-      "doc-portrait-bob-hicks",
-      "doc-lsc-wall-of-fame-sarah",
-      "doc-ai-wanakena-camp",
-      "doc-photo-wanakena-bridge",
-      "doc-photo-ross-ade",
-      "doc-photo-wabash-river",
-      "doc-photo-hilton-head",
-      "doc-bob-hicks-service-honors",
-      "doc-vital-birth-avery-hicks",
-      "doc-modern-residence-avery-hicks",
-      "doc-vital-birth-carson-hicks",
-      "doc-modern-residence-carson-hicks",
-      "doc-vital-birth-xavier-hicks",
-      "doc-modern-residence-xavier-hicks",
-      "doc-vital-birth-maddie-hicks",
-      "doc-modern-residence-maddie-hicks",
-      "doc-vital-birth-kevin-hicks",
-      "doc-vital-marriage-kevin-hicks",
-      "doc-service-deed-kevin-hicks",
-      "doc-modern-residence-kevin-hicks",
-      "doc-wm-tippecanoe-battlefield-monument-in",
-      "doc-wm-lafayette-tippecanoe-courthouse-1884",
-      "doc-ia-ny-herkimer-1893-robert-hicks-store-p445",
-      "doc-ia-wv-preston-1914-holt-family-p373",
-      "doc-ia-in-montgomery-1881-coal-creek-wingate",
-      "doc-ia-in-montgomery-1881-franklin-twp-darlington"
+      priv(240),
+      priv(275),
+      priv(278),
+      priv(283),
+      priv(1295),
+      priv(546),
+      priv(1351),
+      priv(1352),
+      priv(1298),
+      priv(1353),
+      priv(1355),
+      priv(1232),
+      priv(682),
+      priv(692),
+      priv(697),
+      priv(707),
+      priv(712),
+      priv(722),
+      priv(727),
+      priv(737),
+      priv(798),
+      priv(803),
+      priv(808),
+      priv(813),
+      priv(1357),
+      priv(1358),
+      priv(1363),
+      priv(1364),
+      priv(1365),
+      priv(1366)
     ],
     "confidenceScore": 100,
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Elder son of Robert Peter 'Bob' Hicks and Sarah Jane (Kimbrell) Hicks of Lafayette; resides in Valparaiso, Porter Co., Indiana, with wife Cindy Hicks.",
-        "citation": "Hippensteel Memorial Tribute of Robert P. 'Bob' Hicks (June 27, 2019)."
+        "claim": priv(1426),
+        "citation": priv(1313)
       },
       {
         "grade": "Established",
-        "claim": "Father of Avery, Carson, Xavier, and Maddie Hicks in Valparaiso, Indiana.",
-        "citation": "June 27, 2019 Lafayette Memorial Survivor Roster."
+        "claim": priv(1427),
+        "citation": priv(1428)
       }
     ]
   },
   {
-    "id": "cindy-hicks",
-    "name": "Cindy Hicks",
+    "id": priv(35),
+    "name": priv(36),
     "gen": 1,
-    "genTitle": "Generation 1 · Sister-in-Law · Valparaiso, Indiana",
-    "years": "Living",
-    "places": "Valparaiso, Porter Co., Ind.",
+    "genTitle": priv(1429),
+    "years": priv(1224),
+    "places": priv(1430),
     "branch": "hicks",
     "spouseIds": [
-      "kevin-hicks"
+      priv(21)
     ],
     "spouseNames": [
-      "Kevin Hicks"
+      priv(1418)
     ],
     "loginAliases": [
-      "cindy",
-      "cindy hicks"
+      priv(1431),
+      priv(1432)
     ],
     "evidenceGrade": "Established",
-    "primarySource": "Hippensteel Memorial Tribute of Robert P. 'Bob' Hicks (June 27, 2019, naming 'Kevin and Cindy Hicks of Valparaiso'); Porter County Family Records.",
-    "bio": "Wife of Kevin Hicks in Valparaiso, Indiana, and mother of Avery, Carson, Xavier, and Maddie Hicks.",
+    "primarySource": priv(1433),
+    "bio": priv(1434),
     "confidenceScore": 98,
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Wife of Kevin Hicks in Valparaiso, Porter County, Indiana, and mother of Avery, Carson, Xavier, and Maddie Hicks.",
-        "citation": "Hippensteel Memorial Tribute (June 27, 2019)."
+        "claim": priv(1435),
+        "citation": priv(1325)
       },
       {
         "grade": "Lead",
-        "claim": "Maiden surname intentionally omitted in public genealogical display pending living-person privacy consent.",
-        "citation": "Living-Person Privacy Standard, Hicks–Gerding Archive."
+        "claim": priv(1436),
+        "citation": priv(1437)
       }
     ],
     "docIds": [
-      "doc-real-portrait-cindy-hicks-valparaiso",
-      "doc-real-photo-bob-sarah-hicks-15person-family",
-      "doc-real-photo-kevin-cindy-hicks-couple-valparaiso",
-      "doc-real-portrait-cindy-hicks-solo-redeemed",
-      "doc-photo-hilton-head",
-      "doc-vital-birth-avery-hicks",
-      "doc-modern-residence-avery-hicks",
-      "doc-vital-birth-carson-hicks",
-      "doc-modern-residence-carson-hicks",
-      "doc-vital-birth-xavier-hicks",
-      "doc-modern-residence-xavier-hicks",
-      "doc-vital-birth-maddie-hicks",
-      "doc-modern-residence-maddie-hicks",
-      "doc-vital-birth-cindy-hicks",
-      "doc-vital-marriage-cindy-hicks",
-      "doc-modern-residence-cindy-hicks"
+      priv(243),
+      priv(275),
+      priv(283),
+      priv(287),
+      priv(1355),
+      priv(682),
+      priv(692),
+      priv(697),
+      priv(707),
+      priv(712),
+      priv(722),
+      priv(727),
+      priv(737),
+      priv(818),
+      priv(823),
+      priv(828)
     ]
   },
   {
@@ -911,26 +912,26 @@ export const PEOPLE: PersonNode[] = [
     "fatherId": "charles-hicks",
     "motherId": "ruth-muller",
     "spouseIds": [
-      "sarah-kimbrell"
+      priv(8)
     ],
     "spouseNames": [
-      "Sarah Jane Kimbrell (m. Aug. 1970, First Baptist Church, Lafayette)"
+      priv(1438)
     ],
     "evidenceGrade": "Established",
     "primarySource": "Harlow Dunham Curtis, Descendants of Thomas (5) Buell (1956), p. 145; Original Framed Gov. Otis R. Bowen Sagamore of the Wabash Commission (Oct. 13, 1976); Hippensteel Memorial (June 27, 2019).",
-    "bio": "Born Jan. 12, 1950 in Syracuse, N.Y., moving at age three to 1016 S. 22nd Street in Lafayette (recorded at age six in the 1956 Buell Genealogy alongside brothers Bill and John). Married Sarah Jane Kimbrell at First Baptist Church in Aug. 1970 and graduated Purdue University in 1975. Commissioned a Sagamore of the Wabash by Gov. Otis R. Bowen, M.D. on Oct. 13, 1976 at age 26 ('distinguished by his Humanity in Living, his Loyalty in Friendship, his Wisdom in Council, and his Inspiration in Leadership'), he spent 38 years as a beloved teacher and Athletic Director in the Tippecanoe School Corporation (Southwestern and Wea Ridge Middle Schools). Stood as the 2002 Republican nominee for Indiana House District 27, chaired the Tippecanoe County Republican Party for six years beginning in 2007 (2007–2013), and managed scores of local campaigns as \"C.B.\" (\"Campaign Bob\"), while spending cherished summers at the family camp in Wanakena in the Adirondacks and cheering on his seven grandchildren as \"GrandBob.\"",
+    "bio": priv(1439),
     "docIds": [
       "doc-real-portrait-bob-hicks-2019-hippensteel-full",
       "doc-real-nautilus-1967-bob-hicks-spread",
-      "doc-real-photo-avery-hicks-2018-grad-bob-sarah",
-      "doc-real-photo-bob-sarah-hicks-15person-family",
-      "doc-real-photo-bob-sarah-hicks-1970-wedding",
-      "doc-real-photo-bob-sarah-hicks-2016-hawaii",
-      "doc-real-photo-bob-sarah-hicks-nuclear-family-1980s",
-      "doc-real-photo-bob-sarah-hicks-porch",
-      "doc-real-photo-bob-sarah-hicks-studio",
-      "doc-real-photo-bob-sarah-ryan-amber-hicks-wedding",
-      "doc-real-photo-sarah-maddie-bob-hicks-2016-vca",
+      priv(274),
+      priv(275),
+      priv(276),
+      priv(277),
+      priv(278),
+      priv(279),
+      priv(280),
+      priv(281),
+      priv(284),
       "doc-real-portrait-bob-hicks-1967-jefferson",
       "doc-real-portrait-bob-hicks-1967-managers",
       "doc-real-portrait-bob-hicks-speaking-crop",
@@ -943,9 +944,9 @@ export const PEOPLE: PersonNode[] = [
       "doc-photo-lafayette-courthouse",
       "doc-portrait-charles-hicks",
       "doc-debris-1973-charles",
-      "doc-debris-1966-bill",
-      "doc-portrait-ryan-hicks",
-      "doc-lsc-wall-of-fame-sarah",
+      priv(271),
+      priv(230),
+      priv(546),
       "doc-wwii-proximity-fuze",
       "doc-korea-war-plate",
       "doc-vietnam-war-plate",
@@ -962,14 +963,14 @@ export const PEOPLE: PersonNode[] = [
       "doc-photo-downtown-lafayette",
       "doc-photo-hilton-head",
       "doc-photo-pepperdine",
-      "doc-vital-birth-ryan-hicks",
-      "doc-modern-residence-ryan-hicks",
-      "doc-vital-birth-kelly-gerding",
-      "doc-vital-marriage-kelly-gerding",
-      "doc-modern-residence-kelly-gerding",
-      "doc-vital-birth-kevin-hicks",
-      "doc-vital-marriage-kevin-hicks",
-      "doc-modern-residence-kevin-hicks",
+      priv(742),
+      priv(753),
+      priv(758),
+      priv(763),
+      priv(773),
+      priv(798),
+      priv(803),
+      priv(813),
       "doc-vital-birth-bob-hicks",
       "doc-vital-marriage-bob-hicks",
       "doc-census-1950-bob-hicks",
@@ -990,7 +991,7 @@ export const PEOPLE: PersonNode[] = [
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Born Jan. 12, 1950 in Syracuse, N.Y., to Dr. Charles R. Hicks and Ruth Frances Muller (recorded in print at age six at 1016 S. 22nd St., Lafayette, in the 1956 Buell Genealogy, p. 145); married Sarah Jane Kimbrell Aug. 1970 and graduated Purdue 1975.",
+        "claim": priv(1440),
         "citation": "1956 Buell Genealogy, p. 145; Purdue Alumni Roll (1975); Tippecanoe Marriage Register."
       },
       {
@@ -1001,504 +1002,504 @@ export const PEOPLE: PersonNode[] = [
     ]
   },
   {
-    "id": "sarah-kimbrell",
-    "name": "Sarah Jane (Kimbrell) Hicks",
+    "id": priv(8),
+    "name": priv(1441),
     "gen": 2,
-    "genTitle": "Generation 2 · Mother",
-    "years": "b. c. 1950",
-    "birth": "c. 1950 · Lafayette, Tippecanoe Co., Ind.",
-    "places": "Lafayette, Ind.",
-    "role": "3x President, LSC Board of School Trustees · ISBA Regional Director · Lafayette Jeff Wall of Fame",
+    "genTitle": priv(1442),
+    "years": priv(1443),
+    "birth": priv(1444),
+    "places": priv(1343),
+    "role": priv(1445),
     "branch": "kimbrell",
     "badges": [
-      "PURDUE / LAFAYETTE"
+      priv(1290)
     ],
-    "fatherId": "les-kimbrell",
-    "motherId": "jane-holt",
+    "fatherId": priv(1446),
+    "motherId": priv(1447),
     "spouseIds": [
-      "bob-hicks"
+      priv(1345)
     ],
     "spouseNames": [
-      "Robert Peter \"Bob\" Hicks (m. Aug. 1970, First Baptist Church, Lafayette)"
+      priv(1448)
     ],
     "loginAliases": [
-      "sarah",
-      "sarah hicks",
-      "mom",
-      "grandma sarah",
-      "sarah kimbrell"
+      priv(1449),
+      priv(1450),
+      priv(1451),
+      priv(1452),
+      priv(1453)
     ],
     "evidenceGrade": "Established",
-    "primarySource": "Lafayette School Corporation Board of School Trustees Official Rolls (1987–2002); Lafayette Jefferson High School Wall of Fame Citation (Class of 2001); Tippecanoe Co. Marriage Register (Aug. 1970).",
-    "bio": "Lafayette Jefferson High School graduate (Class of 1968) and 2001 inductee into the Lafayette Jeff Wall of Fame. Appointed to the Lafayette School Corporation (LSC) Board of School Trustees in 1987 and elected three times (1990, 1994, 1998), she served three terms as LSC School Board President (1990, 1991, and 1999), served as Regional Director of the Indiana School Boards Association (1996–1999), was twice appointed to the Indiana State Advisory Committee for Textbook Adoption (1995, 1999), and served as Vice President & State Community Reinvestment Act Officer at Bank One, Indiana, NA.",
+    "primarySource": priv(1454),
+    "bio": priv(1455),
     "docIds": [
-      "doc-real-portrait-sarah-kimbrell-hicks-adult-studio",
-      "doc-real-nautilus-1967-sarah-kimbrell-spread",
-      "doc-real-photo-avery-hicks-2018-grad-bob-sarah",
-      "doc-real-photo-bob-sarah-hicks-15person-family",
-      "doc-real-photo-bob-sarah-hicks-1970-wedding",
-      "doc-real-photo-bob-sarah-hicks-2016-hawaii",
-      "doc-real-photo-bob-sarah-hicks-nuclear-family-1980s",
-      "doc-real-photo-bob-sarah-hicks-porch",
-      "doc-real-photo-bob-sarah-hicks-studio",
-      "doc-real-photo-bob-sarah-ryan-amber-hicks-wedding",
-      "doc-real-photo-sarah-maddie-bob-hicks-2016-vca",
-      "doc-real-portrait-sarah-kimbrell-1967-jefferson",
-      "doc-real-portrait-sarah-kimbrell-hicks-2016",
-      "doc-lsc-wall-of-fame-sarah",
-      "doc-portrait-bob-hicks",
-      "doc-photo-lafayette-courthouse",
-      "doc-photo-indy-speedway",
-      "doc-portrait-ryan-hicks",
-      "doc-portrait-martha-holt",
-      "doc-vietnam-war-plate",
-      "doc-ai-wanakena-camp",
-      "doc-photo-wanakena-bridge",
-      "doc-photo-cranberry-lake",
-      "doc-photo-indiana-statehouse",
-      "doc-photo-ross-ade",
-      "doc-photo-wabash-river",
-      "doc-photo-downtown-lafayette",
-      "doc-photo-muncie-delaware",
-      "doc-photo-occupied-japan",
-      "doc-photo-hilton-head",
-      "doc-bob-hicks-service-honors",
-      "doc-sagamore-wabash-1976",
-      "doc-vital-birth-ryan-hicks",
-      "doc-modern-residence-ryan-hicks",
-      "doc-vital-birth-kelly-gerding",
-      "doc-vital-marriage-kelly-gerding",
-      "doc-modern-residence-kelly-gerding",
-      "doc-vital-birth-kevin-hicks",
-      "doc-vital-marriage-kevin-hicks",
-      "doc-modern-residence-kevin-hicks",
-      "doc-vital-birth-sarah-kimbrell",
-      "doc-vital-marriage-sarah-kimbrell",
-      "doc-census-1950-sarah-kimbrell",
-      "doc-service-deed-sarah-kimbrell",
-      "doc-modern-residence-sarah-kimbrell",
-      "doc-wm-tippecanoe-battlefield-monument-in",
-      "doc-wm-lafayette-tippecanoe-courthouse-1884",
-      "doc-wm-indy-500-pagoda-speedway",
-      "doc-ia-indiana-adjgen-v5-34th-coh-ferrell",
-      "doc-ia-indiana-adjgen-v2-34th-regiment-history",
-      "doc-ia-kentucky-union-14th-infantry-kimbrell",
-      "doc-ia-kentucky-union-4th-mounted-infantry",
-      "doc-ia-wv-preston-1914-holt-family-p373",
-      "doc-ia-wv-preston-1914-fortney-family",
-      "doc-ia-in-delaware-1908-liberty-twp-selma",
-      "doc-ia-in-delaware-1908-shrack-pioneers",
-      "doc-ia-in-montgomery-1881-coal-creek-wingate",
-      "doc-ia-in-montgomery-1881-franklin-twp-darlington",
-      "doc-ia-in-fountain-1881-cain-twp-hillsboro",
-      "doc-vault-kimbrell-52",
-      "doc-vault-kimbrell-53",
-      "doc-vault-kimbrell-54",
-      "doc-vault-holt-17"
+      priv(247),
+      priv(273),
+      priv(274),
+      priv(275),
+      priv(276),
+      priv(277),
+      priv(278),
+      priv(279),
+      priv(280),
+      priv(281),
+      priv(284),
+      priv(293),
+      priv(294),
+      priv(546),
+      priv(1295),
+      priv(580),
+      priv(1456),
+      priv(230),
+      priv(1457),
+      priv(1458),
+      priv(1351),
+      priv(1352),
+      priv(1459),
+      priv(1460),
+      priv(1298),
+      priv(1353),
+      priv(1354),
+      priv(1461),
+      priv(1462),
+      priv(1355),
+      priv(1232),
+      priv(1356),
+      priv(742),
+      priv(753),
+      priv(758),
+      priv(763),
+      priv(773),
+      priv(798),
+      priv(803),
+      priv(813),
+      priv(844),
+      priv(849),
+      priv(855),
+      priv(860),
+      priv(865),
+      priv(1357),
+      priv(1358),
+      priv(1463),
+      priv(1361),
+      priv(1464),
+      priv(1465),
+      priv(1362),
+      priv(1364),
+      priv(1466),
+      priv(1467),
+      priv(1468),
+      priv(1365),
+      priv(1366),
+      priv(1469),
+      priv(1470),
+      priv(1471),
+      priv(1472),
+      priv(1473)
     ],
     "confidenceScore": 100,
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Graduated Lafayette Jefferson High School in 1968, married Robert Peter 'Bob' Hicks at First Baptist Church in August 1970, and was inducted into the Lafayette Jeff Wall of Fame in 2001.",
-        "citation": "Lafayette Jefferson High School Wall of Fame Citation (2001); Tippecanoe Co. Marriage Records."
+        "claim": priv(1474),
+        "citation": priv(1475)
       },
       {
         "grade": "Established",
-        "claim": "Appointed to the Lafayette School Corporation Board of School Trustees in 1987, elected citywide in 1990, 1994, and 1998, served three terms as Board President (1990, 1991, 1999), and served as ISBA Regional Director (1996–1999).",
-        "citation": "Lafayette School Corporation Board Minutes (1987–2002); Indiana School Boards Association Roster."
+        "claim": priv(1476),
+        "citation": priv(1477)
       }
     ]
   },
   {
-    "id": "bill-hicks",
-    "name": "William Seward \"Bill\" Hicks",
+    "id": priv(2),
+    "name": priv(1478),
     "gen": 2,
-    "genTitle": "Generation 2 · Paternal Uncle",
-    "years": "b. 1944",
-    "birth": "July 19, 1944 · Syracuse, Onondaga Co., N.Y.",
-    "places": "Syracuse, N.Y. -> West Lafayette -> Indianapolis, Ind.",
-    "role": "Purdue Class of 1966 · Eldest Son of Charles & Ruth Hicks",
+    "genTitle": priv(1479),
+    "years": priv(1480),
+    "birth": priv(1481),
+    "places": priv(1482),
+    "role": priv(1483),
     "branch": "hicks",
     "badges": [
-      "PURDUE / LAFAYETTE"
+      priv(1290)
     ],
-    "fatherId": "charles-hicks",
-    "motherId": "ruth-muller",
+    "fatherId": priv(1484),
+    "motherId": priv(1485),
     "spouseNames": [
-      "Charlotte Hicks"
+      priv(1486)
     ],
     "loginAliases": [
-      "bill",
-      "bill hicks",
-      "uncle bill",
-      "william hicks"
+      priv(1487),
+      priv(1488),
+      priv(1489),
+      priv(1490)
     ],
     "evidenceGrade": "Established",
-    "primarySource": "Harlow Dunham Curtis, Descendants of Thomas (5) Buell (1956), p. 145; Sept. 15, 1948 Syracuse Post-Standard; 1966 Purdue University Debris, p. 374.",
-    "bio": "Born in wartime Syracuse in July 1944 — given his grandfather Seward Bliss Hicks’s name — and moved with his parents to 1016 South 22nd Street in Lafayette in 1953 at age nine. Photographed in the 1966 Purdue University Debris yearbook (p. 374); resides in Indianapolis with wife Charlotte.",
+    "primarySource": priv(1491),
+    "bio": priv(1492),
     "docIds": [
-      "doc-real-portrait-bill-hicks-1962-jefferson",
-      "doc-debris-1966-bill",
-      "doc-buell-1956-hicks",
-      "doc-portrait-charles-hicks",
-      "doc-vietnam-war-plate",
-      "doc-photo-syracuse-hall-languages",
-      "doc-photo-indiana-statehouse",
-      "doc-photo-purdue-bell-tower",
-      "doc-photo-purdue-pmu",
-      "doc-vital-birth-bill-hicks",
-      "doc-vital-marriage-bill-hicks",
-      "doc-census-1950-bill-hicks",
-      "doc-service-deed-bill-hicks",
-      "doc-modern-residence-bill-hicks",
-      "doc-wm-syracuse-erie-canal-weighlock",
-      "doc-wm-syracuse-university-hall-of-languages",
-      "doc-wm-purdue-university-hall-campus",
-      "doc-ia-ny-herkimer-1893-robert-hicks-store-p445",
-      "doc-vault-cbt-1950-us-syracuse-charles-bob-hicks",
-      "doc-vault-cbt-1948-1969-oakwood-syracuse-hicks-teeple"
+      priv(250),
+      priv(271),
+      priv(595),
+      priv(1493),
+      priv(1458),
+      priv(1494),
+      priv(1460),
+      priv(1296),
+      priv(1297),
+      priv(870),
+      priv(875),
+      priv(880),
+      priv(885),
+      priv(890),
+      priv(1495),
+      priv(1496),
+      priv(1300),
+      priv(1363),
+      priv(1497),
+      priv(1498)
     ],
     "confidenceScore": 99,
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Eldest son of Dr. Charles Robert Hicks and Ruth Frances Muller, born in Syracuse in 1944, named in great-grandmother Jennie Wood Teeple’s Sept. 15, 1948 Syracuse Post-Standard notice, and recorded at 1016 S. 22nd St., Lafayette, in 1956.",
-        "citation": "Syracuse Post-Standard (Sept. 15, 1948); 1956 Buell Genealogy, p. 145."
+        "claim": priv(1499),
+        "citation": priv(1500)
       },
       {
         "grade": "Established",
-        "claim": "Graduated Purdue University in 1966 (photographed on p. 374 of the 1966 Debris, Off-Campus Men’s Association) and resides in Indianapolis with wife Charlotte Hicks.",
-        "citation": "1966 Purdue Debris, p. 374; March 2015 & June 2019 Hicks Family Memorials."
+        "claim": priv(1501),
+        "citation": priv(1502)
       }
     ]
   },
   {
-    "id": "john-c-hicks",
-    "name": "John Charles Hicks",
+    "id": priv(3),
+    "name": priv(1503),
     "gen": 2,
-    "genTitle": "Generation 2 · Paternal Uncle",
-    "years": "b. 1952",
-    "birth": "Nov. 10, 1952 · Syracuse, Onondaga Co., N.Y.",
-    "places": "Syracuse, N.Y. -> Lafayette -> Swayzee, Grant Co., Ind.",
-    "role": "Youngest Son of Charles & Ruth Hicks",
+    "genTitle": priv(1479),
+    "years": priv(1504),
+    "birth": priv(1505),
+    "places": priv(1506),
+    "role": priv(1507),
     "branch": "hicks",
     "badges": [
-      "PURDUE / LAFAYETTE"
+      priv(1290)
     ],
-    "fatherId": "charles-hicks",
-    "motherId": "ruth-muller",
+    "fatherId": priv(1484),
+    "motherId": priv(1485),
     "spouseNames": [
-      "Tammy Hicks"
+      priv(1508)
     ],
     "loginAliases": [
-      "john",
-      "john hicks",
-      "uncle john",
-      "john c hicks"
+      priv(1509),
+      priv(1510),
+      priv(1511),
+      priv(1512)
     ],
     "evidenceGrade": "Established",
-    "primarySource": "Harlow Dunham Curtis, Descendants of Thomas (5) Buell (1956), Branch II.5.ii.3.b, p. 145; March 2015 & June 2019 Lafayette Family Memorials.",
-    "bio": "Born in Syracuse in November 1952 less than a year before the family relocated to Purdue University, and recorded at age three on page 145 of the 1956 Buell Genealogy alongside brothers Bill and Bob; resides in Swayzee, Indiana, with wife Tammy.",
+    "primarySource": priv(1513),
+    "bio": priv(1514),
     "docIds": [
-      "doc-buell-1956-hicks",
-      "doc-portrait-charles-hicks",
-      "doc-vietnam-war-plate",
-      "doc-photo-syracuse-hall-languages",
-      "doc-vital-birth-john-c-hicks",
-      "doc-vital-marriage-john-c-hicks",
-      "doc-service-deed-john-c-hicks",
-      "doc-modern-residence-john-c-hicks",
-      "doc-wm-syracuse-erie-canal-weighlock",
-      "doc-wm-syracuse-university-hall-of-languages",
-      "doc-ia-ny-herkimer-1893-robert-hicks-store-p445"
+      priv(595),
+      priv(1493),
+      priv(1458),
+      priv(1494),
+      priv(895),
+      priv(900),
+      priv(905),
+      priv(910),
+      priv(1495),
+      priv(1496),
+      priv(1363)
     ],
     "confidenceScore": 99,
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Born Nov. 10, 1952 in Syracuse, N.Y. — third son of Dr. Charles Robert Hicks and Ruth Frances Muller — and recorded at age three at 1016 S. 22nd St., Lafayette, Ind., in the 1956 Buell Genealogy.",
-        "citation": "Curtis, Descendants of Thomas (5) Buell (1956), p. 145."
+        "claim": priv(1515),
+        "citation": priv(1516)
       },
       {
         "grade": "Established",
-        "claim": "Resides in Swayzee, Grant County, Indiana, with wife Tammy Hicks, as recorded in father Dr. Charles R. Hicks’s 2015 obituary and brother Bob Hicks’s 2019 memorial.",
-        "citation": "Hippensteel Memorial Tributes (March 10, 2015 & June 27, 2019)."
+        "claim": priv(1517),
+        "citation": priv(1518)
       }
     ]
   },
   {
-    "id": "bud-kimbrell",
-    "name": "Leslie D. \"Bud\" Kimbrell",
+    "id": priv(6),
+    "name": priv(1519),
     "gen": 2,
-    "genTitle": "Generation 2 · Maternal Uncle",
-    "years": "Living",
-    "places": "Lafayette, Tippecanoe Co., Ind.",
+    "genTitle": priv(1520),
+    "years": priv(1224),
+    "places": priv(1373),
     "branch": "kimbrell",
     "badges": [
-      "PURDUE / LAFAYETTE"
+      priv(1290)
     ],
-    "fatherId": "les-kimbrell",
-    "motherId": "jane-holt",
+    "fatherId": priv(1446),
+    "motherId": priv(1447),
     "spouseNames": [
-      "Judi Kimbrell"
+      priv(1521)
     ],
     "loginAliases": [
-      "bud",
-      "bud kimbrell",
-      "leslie d kimbrell"
+      priv(1522),
+      priv(1523),
+      priv(1524)
     ],
     "evidenceGrade": "Established",
-    "primarySource": "Sept. 2007 Lafayette Journal & Courier Obituary of Leslie M. 'Les' Kimbrell; Aug. 2018 Obituary of Gertrude Jane (Holt) Kimbrell Schwartz.",
-    "bio": "Son of Les Kimbrell and Gertrude Jane Holt and brother of Sarah (Kimbrell) Hicks and Susan \"Susie\" McCord in Lafayette, Indiana.",
+    "primarySource": priv(1525),
+    "bio": priv(1526),
     "docIds": [
-      "doc-real-portrait-bud-kimbrell-1962-jefferson",
-      "doc-real-portrait-bud-kimbrell-1962-diving",
-      "doc-photo-indy-speedway",
-      "doc-vital-birth-bud-kimbrell",
-      "doc-vital-marriage-bud-kimbrell",
-      "doc-census-1950-bud-kimbrell",
-      "doc-modern-residence-bud-kimbrell",
-      "doc-wm-indy-500-pagoda-speedway",
-      "doc-ia-kentucky-union-14th-infantry-kimbrell",
-      "doc-ia-wv-preston-1914-holt-family-p373",
-      "doc-ia-in-montgomery-1881-coal-creek-wingate",
-      "doc-ia-in-montgomery-1881-franklin-twp-darlington",
-      "doc-vault-kimbrell-52",
-      "doc-vault-kimbrell-53"
+      priv(254),
+      priv(286),
+      priv(1456),
+      priv(915),
+      priv(920),
+      priv(925),
+      priv(930),
+      priv(1463),
+      priv(1465),
+      priv(1364),
+      priv(1365),
+      priv(1366),
+      priv(1470),
+      priv(1471)
     ],
     "confidenceScore": 99,
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Documented in contemporary Lafayette family memorials as son of WWII veteran Leslie M. 'Les' Kimbrell and Gertrude Jane Holt, alongside sisters Sarah Jane (Kimbrell) Hicks and Susan J. 'Susie' McCord.",
-        "citation": "Soller-Baker Funeral Home Memorial (Sept. 11, 2007) & Lafayette Obituary (Aug. 7, 2018)."
+        "claim": priv(1527),
+        "citation": priv(1528)
       },
       {
         "grade": "Established",
-        "claim": "Carries his father's given name Leslie into the twentieth- and twenty-first-century Lafayette Kimbrell household with wife Judi Kimbrell.",
-        "citation": "Tippecanoe County Family & Civic Memorial Rolls (2007, 2018, 2019)."
+        "claim": priv(1529),
+        "citation": priv(1530)
       }
     ]
   },
   {
-    "id": "susie-mccord",
-    "name": "Susan J. \"Susie\" (Kimbrell) McCord",
+    "id": priv(10),
+    "name": priv(1531),
     "gen": 2,
-    "genTitle": "Generation 2 · Maternal Aunt",
-    "years": "Living",
-    "places": "Lafayette, Ind.",
+    "genTitle": priv(1532),
+    "years": priv(1224),
+    "places": priv(1343),
     "branch": "kimbrell",
     "badges": [
-      "PURDUE / LAFAYETTE"
+      priv(1290)
     ],
-    "fatherId": "les-kimbrell",
-    "motherId": "jane-holt",
+    "fatherId": priv(1446),
+    "motherId": priv(1447),
     "loginAliases": [
-      "susie",
-      "susan mccord",
-      "susie mccord",
-      "aunt susie"
+      priv(1533),
+      priv(1534),
+      priv(1535),
+      priv(1536)
     ],
     "evidenceGrade": "Established",
-    "primarySource": "Sept. 2007 Lafayette Journal & Courier Obituary of Leslie M. 'Les' Kimbrell; Aug. 2018 Lafayette Memorial of Gertrude Jane (Holt) Kimbrell Schwartz.",
-    "bio": "Daughter of Les Kimbrell and Gertrude Jane Holt and sister of Sarah (Kimbrell) Hicks and Bud Kimbrell.",
+    "primarySource": priv(1537),
+    "bio": priv(1538),
     "docIds": [
-      "doc-real-portrait-susie-kimbrell-1965-jefferson",
-      "doc-photo-lafayette-courthouse",
-      "doc-vital-birth-susie-mccord",
-      "doc-census-1950-susie-mccord",
-      "doc-modern-residence-susie-mccord",
-      "doc-wm-indy-500-pagoda-speedway",
-      "doc-ia-kentucky-union-14th-infantry-kimbrell",
-      "doc-ia-wv-preston-1914-holt-family-p373",
-      "doc-ia-in-montgomery-1881-coal-creek-wingate",
-      "doc-ia-in-montgomery-1881-franklin-twp-darlington",
-      "doc-vault-kimbrell-52",
-      "doc-vault-kimbrell-53"
+      priv(257),
+      priv(580),
+      priv(935),
+      priv(940),
+      priv(945),
+      priv(1463),
+      priv(1465),
+      priv(1364),
+      priv(1365),
+      priv(1366),
+      priv(1470),
+      priv(1471)
     ],
     "confidenceScore": 99,
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Confirmed as daughter of Leslie M. 'Les' Kimbrell and Gertrude Jane Holt and sister of Sarah Jane (Kimbrell) Hicks and Leslie D. 'Bud' Kimbrell in both parents' Lafayette obituaries.",
-        "citation": "Lafayette Journal & Courier Obituaries (Sept. 2007 & Aug. 2018)."
+        "claim": priv(1539),
+        "citation": priv(1540)
       },
       {
         "grade": "Established",
-        "claim": "Lifelong resident of the Greater Lafayette, Tippecanoe County community connecting the postwar Kimbrell and Holt generations.",
-        "citation": "Tippecanoe County Family Vital & Memorial Records."
+        "claim": priv(1541),
+        "citation": priv(1542)
       }
     ]
   },
   {
-    "id": "mike-gerding",
-    "name": "Mike Gerding",
+    "id": priv(12),
+    "name": priv(26),
     "gen": 2,
-    "genTitle": "Generation 2 · Ryan Gerding’s Father · Lee’s Summit, Mo.",
-    "years": "Living",
-    "places": "Boonville, Cooper Co. -> Raytown -> Lee’s Summit, Jackson Co., Mo.",
-    "role": "Eldest Son of Leroy G. & Carrie Anna Gerding · Truman Heartland & Raytown Educational Philanthropist",
+    "genTitle": priv(1543),
+    "years": priv(1224),
+    "places": priv(1544),
+    "role": priv(1545),
     "branch": "gerding",
     "badges": [
-      "MIZZOU / KC"
+      priv(1227)
     ],
-    "fatherId": "leroy-gerding",
-    "motherId": "carrie-biesemeyer",
+    "fatherId": priv(1546),
+    "motherId": priv(1547),
     "spouseIds": [
-      "linda-gerding"
+      priv(27)
     ],
     "spouseNames": [
-      "Linda (Woody) Gerding"
+      priv(28)
     ],
     "loginAliases": [
-      "mike",
-      "mike gerding"
+      priv(1548),
+      priv(1549)
     ],
     "evidenceGrade": "Established",
-    "primarySource": "Carrie Anna Gerding Obituary (Jan. 8, 2011) & Leroy George Gerding Obituary (Nov. 11, 2015); Ronald H. Woody (2015) & W. Louise Woody (2024) Obituaries; Truman Heartland Community Foundation Roll.",
-    "bio": "Raised in Boonville, Cooper County, Missouri — eldest son of WWII U.S. Navy veteran Leroy George Gerding and Carrie Anna (Biesemeyer) Gerding, alongside brother Robert A. \"Bob\" Gerding, CPA, of Columbia. Married Raytown native Linda Woody, residing in Raytown and Lee’s Summit while raising sons Ryan Gerding and Lee’s Summit educator Chris Gerding, and co-founding the Linda and Mike Gerding Family Fund at the Truman Heartland Community Foundation.",
+    "primarySource": priv(1550),
+    "bio": priv(1551),
     "docIds": [
-      "doc-boonville-missouri",
-      "doc-portrait-ryan-gerding",
-      "doc-vault-truman-heartland-gerding-fund",
-      "doc-vault-leroy-gerding-2015-obit",
-      "doc-vault-lees-summit-gerding-chronicle",
-      "doc-vault-1950-census-boonville-raytown",
-      "doc-vault-cooper-county-abstract-bank",
-      "doc-vault-evangelical-ucc-boonville",
-      "doc-vault-boonville-cpa-1981-gerding",
-      "doc-vault-carrie-biesemeyer-2011-obit",
-      "doc-vault-woody-2015-floral-hills",
-      "doc-vault-woody-track-scholarship",
-      "doc-vault-frank-gile-2019-obit",
-      "doc-vault-louise-woody-2024-obit",
-      "doc-vault-boonville-troop69-jaycees-schoolboard",
-      "doc-vault-busch-stadium-2013-ducky-medwick",
-      "doc-vault-st-matthews-raytown-peo",
-      "doc-vault-lake-ozarks-woody-37-years",
-      "doc-vietnam-war-plate",
-      "doc-photo-cardinals-stadium",
-      "doc-photo-kc-union-station",
-      "doc-vital-birth-ryan-gerding",
-      "doc-vital-marriage-ryan-gerding",
-      "doc-modern-residence-ryan-gerding",
-      "doc-vital-birth-mike-gerding",
-      "doc-vital-marriage-mike-gerding",
-      "doc-census-1950-mike-gerding",
-      "doc-service-deed-mike-gerding",
-      "doc-modern-residence-mike-gerding",
-      "doc-wm-boonville-main-street",
-      "doc-wm-boonville-thespian-hall",
-      "doc-wm-boonville-mkt-katy-bridge",
-      "doc-wm-boonville-cooper-county-courthouse",
-      "doc-wm-mizzou-jesse-hall-quadrangle",
-      "doc-wm-lees-summit-historic-downtown",
-      "doc-wm-independence-truman-courthouse",
-      "doc-wm-raytown-jackson-county-santa-fe-trail",
-      "doc-wm-kansas-city-liberty-memorial",
-      "doc-wm-kansas-city-country-club-plaza",
-      "doc-wm-hille-westphalia-windmill-farm",
-      "doc-wm-boonville-civil-war-lyon-1861",
-      "doc-wm-missouri-german-union-militia",
-      "doc-ia-mo-howard-cooper-1883-franklin-twp",
-      "doc-ia-mo-howard-cooper-1883-new-franklin-town",
-      "doc-ia-mo-howard-cooper-1883-city-of-boonville",
-      "doc-ia-mo-warren-1885-biesemeyer-sketch",
-      "doc-ia-mo-franklin-1888-boeuf-twp-new-haven",
-      "doc-ia-mo-franklin-1888-gerding-westphalians",
-      "doc-ia-mo-jackson-1881-lees-summit-prairie-twp",
-      "doc-ia-mo-jackson-1881-brooking-raytown"
+      priv(602),
+      priv(272),
+      priv(1404),
+      priv(1384),
+      priv(1234),
+      priv(1552),
+      priv(1553),
+      priv(1554),
+      priv(1402),
+      priv(1403),
+      priv(1258),
+      priv(1270),
+      priv(1555),
+      priv(1413),
+      priv(1556),
+      priv(1237),
+      priv(1405),
+      priv(1282),
+      priv(1458),
+      priv(1239),
+      priv(1241),
+      priv(778),
+      priv(783),
+      priv(793),
+      priv(950),
+      priv(955),
+      priv(960),
+      priv(965),
+      priv(970),
+      priv(1407),
+      priv(1557),
+      priv(1558),
+      priv(1559),
+      priv(1243),
+      priv(1246),
+      priv(1389),
+      priv(1247),
+      priv(1248),
+      priv(1249),
+      priv(1250),
+      priv(1560),
+      priv(1251),
+      priv(1252),
+      priv(1409),
+      priv(1253),
+      priv(1254),
+      priv(1255),
+      priv(1412),
+      priv(1256),
+      priv(1257)
     ],
     "confidenceScore": 100,
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Eldest son of WWII Navy veteran Leroy George Gerding (1923–2015) and Carrie Anna (Biesemeyer) Gerding (1926–2011) of Boonville, Cooper County, Missouri, alongside younger brother Robert A. 'Bob' Gerding, CPA (co-founder in 1981 of Gerding, Korte & Chitwood CPAs in Boonville and Columbia).",
-        "citation": "Leroy G. Gerding Obituary (Millard Family Chapels, Nov. 2015) & Gerding, Korte & Chitwood Firm History."
+        "claim": priv(1561),
+        "citation": priv(1562)
       },
       {
         "grade": "Established",
-        "claim": "Married Linda Woody of Raytown, living in Raytown before settling in Lee’s Summit, where they raised sons Ryan Gerding (wife Kelly) and Lee’s Summit R-7 award-winning teacher Christopher 'Chris' Gerding (wife Nancy), and co-established the Linda and Mike Gerding Family Fund at the Truman Heartland Community Foundation.",
-        "citation": "Truman Heartland Community Foundation Donor Roll; Raytown Educational Foundation 'Pillars of the Foundation' Honor Roll; LSR7 Excellence in Teaching Archive."
+        "claim": priv(1563),
+        "citation": priv(1564)
       },
       {
         "grade": "Conflicted",
-        "claim": "Earlier biographical summary grouped all four Gerding grandsons named in Leroy Gerding’s 2015 obituary (Ryan, Tim, Matt, and Chris) under Mike and Linda’s household, whereas Columbia legal and music-venue records confirm Tim Gerding (b. 1977 Columbia, attorney) and Matt Gerding (Mizzou ’02, co-owner of The Blue Note & Rose Music Hall) belong to brother Bob & Rosie Gerding’s Columbia branch.",
-        "citation": "Gerding Law Offices Bio (Columbia, Mo.), Como Magazine Profile of Matt Gerding, and Woody Grandchild Reconciliation."
+        "claim": priv(1565),
+        "citation": priv(1566)
       }
     ]
   },
   {
-    "id": "linda-gerding",
-    "name": "Linda (Woody) Gerding",
+    "id": priv(27),
+    "name": priv(28),
     "gen": 2,
-    "genTitle": "Generation 2 · Ryan Gerding’s Mother · Lee’s Summit, Mo.",
-    "years": "Living",
-    "places": "Raytown -> Lee’s Summit, Jackson Co., Mo.",
+    "genTitle": priv(1567),
+    "years": priv(1224),
+    "places": priv(1568),
     "branch": "gerding",
     "badges": [
-      "MIZZOU / KC"
+      priv(1227)
     ],
     "spouseIds": [
-      "mike-gerding"
+      priv(12)
     ],
     "spouseNames": [
-      "Mike Gerding"
+      priv(26)
     ],
     "loginAliases": [
-      "linda",
-      "linda gerding"
+      priv(1569),
+      priv(1570)
     ],
     "evidenceGrade": "Established",
-    "primarySource": "Ronald Harold Woody Obituary (March 26, 2015) & W. Louise Woody Obituary (June 4, 2024), Newcomer’s Floral Hills; Raytown Educational Foundation & Truman Heartland Community Foundation Board Rolls.",
-    "bio": "Daughter of Raytown track standout, U.S. Army veteran, and Woody’s Carpets founder Ronald Harold \"Woody\" Woody (1927–2015), and cherished daughter of blended-family matriarch Wilhelmina \"Louise\" (Tiedt) Woody (1932–2024). With husband Mike Gerding she raised sons Ryan and Chris Gerding across Raytown and Lee’s Summit, presided over the Raytown Educational Foundation (2006–2014), co-founded the Ronald H. Woody Track Scholarship at Raytown High School, and serves as a Board Director of the Truman Heartland Community Foundation.",
+    "primarySource": priv(1571),
+    "bio": priv(1572),
     "docIds": [
-      "doc-real-portrait-linda-gerding-ref",
-      "doc-portrait-ryan-gerding",
-      "doc-vault-woody-2015-floral-hills",
-      "doc-vault-woody-track-scholarship",
-      "doc-vault-truman-heartland-gerding-fund",
-      "doc-vault-louise-woody-2024-obit",
-      "doc-vault-woody-1945-raytown-army",
-      "doc-vault-1950-census-boonville-raytown",
-      "doc-vault-woody-1961-1980-carpets",
-      "doc-vault-carrie-biesemeyer-2011-obit",
-      "doc-vault-leroy-gerding-2015-obit",
-      "doc-vault-frank-gile-2019-obit",
-      "doc-vault-lees-summit-gerding-chronicle",
-      "doc-vault-st-matthews-raytown-peo",
-      "doc-vault-lake-ozarks-woody-37-years",
-      "doc-photo-kc-union-station",
-      "doc-vital-birth-ryan-gerding",
-      "doc-vital-marriage-ryan-gerding",
-      "doc-modern-residence-ryan-gerding",
-      "doc-vital-birth-linda-gerding",
-      "doc-vital-marriage-linda-gerding",
-      "doc-census-1950-linda-gerding",
-      "doc-modern-residence-linda-gerding",
-      "doc-wm-mizzou-jesse-hall-quadrangle",
-      "doc-wm-lees-summit-historic-downtown",
-      "doc-wm-independence-truman-courthouse",
-      "doc-wm-raytown-jackson-county-santa-fe-trail",
-      "doc-wm-kansas-city-liberty-memorial",
-      "doc-wm-kansas-city-country-club-plaza",
-      "doc-ia-mo-jackson-1881-lees-summit-prairie-twp",
-      "doc-ia-mo-jackson-1881-brooking-raytown"
+      priv(261),
+      priv(272),
+      priv(1258),
+      priv(1270),
+      priv(1404),
+      priv(1413),
+      priv(1573),
+      priv(1552),
+      priv(1574),
+      priv(1403),
+      priv(1384),
+      priv(1555),
+      priv(1234),
+      priv(1405),
+      priv(1282),
+      priv(1241),
+      priv(778),
+      priv(783),
+      priv(793),
+      priv(975),
+      priv(980),
+      priv(985),
+      priv(990),
+      priv(1243),
+      priv(1246),
+      priv(1389),
+      priv(1247),
+      priv(1248),
+      priv(1249),
+      priv(1256),
+      priv(1257)
     ],
-    "role": "President, Raytown Educational Foundation (2006–14) · Director, Truman Heartland Community Foundation",
-    "fatherId": "ronald-h-woody",
+    "role": priv(1575),
+    "fatherId": priv(1576),
     "confidenceScore": 99,
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Biological daughter of Ronald Harold 'Woody' Woody (Dec. 10, 1927 – March 26, 2015) of Raytown, Mo., from his 1947 first marriage (sister of Maxine 'Maxi' Gile and Ronald H. Woody II), and stepdaughter from Nov. 18, 1961 of Wilhelmina 'Louise' (Tiedt) Schmidt Woody (1932–2024).",
-        "citation": "Ronald H. Woody Obituary (March 2015), Frank Allen Gile Obituary (July 2019), and W. Louise Woody Obituary (June 2024)."
+        "claim": priv(1577),
+        "citation": priv(1578)
       },
       {
         "grade": "Established",
-        "claim": "Served multiple terms as President (2006–2014) and Trustee of the Raytown Educational Foundation, co-founded the Ronald H. Woody Track Scholarship at Raytown High School with her father in 2015, and serves on the Board of Directors of the Truman Heartland Community Foundation covering Eastern Jackson County.",
-        "citation": "Raytown Quality Schools / REF Trustee Directory & Truman Heartland Community Foundation Annual Report."
+        "claim": priv(1579),
+        "citation": priv(1580)
       }
     ]
   },
@@ -1545,7 +1546,7 @@ export const PEOPLE: PersonNode[] = [
       "doc-photo-syracuse",
       "doc-photo-purdue",
       "doc-art-wwii-army",
-      "doc-debris-1966-bill",
+      priv(271),
       "doc-wwii-tokyo-bay",
       "doc-korea-war-plate",
       "doc-photo-cranberry-lake",
@@ -1557,12 +1558,12 @@ export const PEOPLE: PersonNode[] = [
       "doc-sagamore-wabash-1976",
       "doc-vital-birth-bob-hicks",
       "doc-vital-marriage-bob-hicks",
-      "doc-vital-birth-bill-hicks",
-      "doc-vital-marriage-bill-hicks",
-      "doc-modern-residence-bill-hicks",
-      "doc-vital-birth-john-c-hicks",
-      "doc-vital-marriage-john-c-hicks",
-      "doc-modern-residence-john-c-hicks",
+      priv(870),
+      priv(875),
+      priv(890),
+      priv(895),
+      priv(900),
+      priv(910),
       "doc-vital-birth-charles-hicks",
       "doc-vital-marriage-charles-hicks",
       "doc-census-1920-charles-hicks",
@@ -1637,7 +1638,7 @@ export const PEOPLE: PersonNode[] = [
       "doc-photo-purdue",
       "doc-art-wwii-army",
       "doc-portrait-charles-hicks",
-      "doc-debris-1966-bill",
+      priv(271),
       "doc-wwii-proximity-fuze",
       "doc-photo-cranberry-lake",
       "doc-photo-syracuse-hall-languages",
@@ -1645,12 +1646,12 @@ export const PEOPLE: PersonNode[] = [
       "doc-bob-hicks-service-honors",
       "doc-vital-birth-bob-hicks",
       "doc-vital-marriage-bob-hicks",
-      "doc-vital-birth-bill-hicks",
-      "doc-vital-marriage-bill-hicks",
-      "doc-modern-residence-bill-hicks",
-      "doc-vital-birth-john-c-hicks",
-      "doc-vital-marriage-john-c-hicks",
-      "doc-modern-residence-john-c-hicks",
+      priv(870),
+      priv(875),
+      priv(890),
+      priv(895),
+      priv(900),
+      priv(910),
       "doc-vital-birth-ruth-muller",
       "doc-vital-marriage-ruth-muller",
       "doc-census-1920-ruth-muller",
@@ -1681,7 +1682,7 @@ export const PEOPLE: PersonNode[] = [
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Born Oct. 14, 1920 in Richmond, Va. to William Peter Muller and Frances Isabel Call; married Charles Robert Hicks on June 13, 1942 in Syracuse, N.Y., and died March 3, 1983 in Lafayette, Ind.",
+        "claim": priv(1581),
         "citation": "Curtis, Descendants of Thomas (5) Buell (1956), p. 145 (furnished by mother Frances Call Norris); Rest Haven Memorial Park (FG #66510444)."
       },
       {
@@ -1718,7 +1719,7 @@ export const PEOPLE: PersonNode[] = [
     ],
     "evidenceGrade": "Established",
     "primarySource": "1930, 1940 & April 1, 1950 U.S. Federal Censuses (414 N. 11th St., Lafayette, ED 79-12, Sheet 32); U.S. Army WWII Occupied Japan Discharge; Purdue University 1953 B.S.M.E. Roll; USAC Charter Scorer Roll (Jan. 8, 1956); Sept. 11, 2007 Soller-Baker Obituary (FG #66510523).",
-    "bio": "Graduated Lafayette Jefferson High School in 1945, served in the U.S. Army stationed in Japan at the close of World War II, and returned on the GI Bill — enumerated on April 1, 1950 at 414 N. 11th St. in Lafayette (age 25) with wife Jane (25), children Bud (4) and Susie (3), and widowed mother Florence Kimbrell (46) while completing his 1953 B.S. in Mechanical Engineering at Purdue University. Owned Kimbrell’s Garage in Lafayette for 36 years (retiring 1984), became a charter member and the very first official scorer in USAC history (Jan. 8, 1956), worked Timing & Scoring for decades at the Indianapolis 500, and was inducted as Board Member Emeritus of the National Midget Auto Racing Hall of Fame.",
+    "bio": priv(1582),
     "docIds": [
       "doc-real-portrait-les-kimbrell-1945-jefferson",
       "doc-real-nautilus-1940-holt-kimbrell-spread",
@@ -1730,7 +1731,7 @@ export const PEOPLE: PersonNode[] = [
       "doc-photo-purdue",
       "doc-photo-lafayette-courthouse",
       "doc-art-wwii-army",
-      "doc-lsc-wall-of-fame-sarah",
+      priv(546),
       "doc-korea-war-plate",
       "doc-photo-purdue-bell-tower",
       "doc-photo-purdue-pmu",
@@ -1739,14 +1740,14 @@ export const PEOPLE: PersonNode[] = [
       "doc-photo-downtown-lafayette",
       "doc-photo-montgomery-in",
       "doc-photo-occupied-japan",
-      "doc-vital-birth-sarah-kimbrell",
-      "doc-vital-marriage-sarah-kimbrell",
-      "doc-modern-residence-sarah-kimbrell",
-      "doc-vital-birth-bud-kimbrell",
-      "doc-vital-marriage-bud-kimbrell",
-      "doc-modern-residence-bud-kimbrell",
-      "doc-vital-birth-susie-mccord",
-      "doc-modern-residence-susie-mccord",
+      priv(844),
+      priv(849),
+      priv(865),
+      priv(915),
+      priv(920),
+      priv(930),
+      priv(935),
+      priv(945),
       "doc-vital-birth-les-kimbrell",
       "doc-vital-marriage-les-kimbrell",
       "doc-census-1930-les-kimbrell",
@@ -1783,7 +1784,7 @@ export const PEOPLE: PersonNode[] = [
       },
       {
         "grade": "Established",
-        "claim": "Operated Kimbrell's Garage in Lafayette for 36 years until retiring in 1984, became a charter member and the first official scorer of the United States Auto Club (USAC) on Jan. 8, 1956, scored decades of Indianapolis 500 races, and died Sept. 11, 2007 (buried Rest Haven Memorial Park, FG #66510523).",
+        "claim": priv(1583),
         "citation": "USAC Charter Archives (Jan. 8, 1956); National Midget Auto Racing Hall of Fame Citation; Rest Haven Memorial Park (FG #66510523)."
       }
     ]
@@ -1812,25 +1813,25 @@ export const PEOPLE: PersonNode[] = [
     ],
     "evidenceGrade": "Established",
     "primarySource": "1930 & 1940 U.S. Federal Censuses (Delaware & Tippecanoe Cos., Ind.); Lafayette Journal & Courier Obituary (Aug. 9, 2018); Rest Haven Memorial Park Monument (FG #192072933).",
-    "bio": "Born in Selma near Muncie in Delaware County, Indiana, eldest among the six children of Paul J. Holt and Dorothea Leeper (with sisters H. Jean Goodwin, Rebecca Jo \"Becky\" Strange, and Martha June Pechin, and brothers Charles F. and Harry Holt). Lived to age 94 in Lafayette.",
+    "bio": priv(1584),
     "docIds": [
       "doc-real-portrait-jane-holt-1941-jefferson",
       "doc-real-nautilus-1940-holt-kimbrell-spread",
       "doc-portrait-martha-holt",
       "doc-photo-lafayette-courthouse",
-      "doc-lsc-wall-of-fame-sarah",
+      priv(546),
       "doc-photo-wabash-river",
       "doc-photo-downtown-lafayette",
       "doc-photo-muncie-delaware",
       "doc-photo-occupied-japan",
-      "doc-vital-birth-sarah-kimbrell",
-      "doc-vital-marriage-sarah-kimbrell",
-      "doc-modern-residence-sarah-kimbrell",
-      "doc-vital-birth-bud-kimbrell",
-      "doc-vital-marriage-bud-kimbrell",
-      "doc-modern-residence-bud-kimbrell",
-      "doc-vital-birth-susie-mccord",
-      "doc-modern-residence-susie-mccord",
+      priv(844),
+      priv(849),
+      priv(865),
+      priv(915),
+      priv(920),
+      priv(930),
+      priv(935),
+      priv(945),
       "doc-vital-birth-jane-holt",
       "doc-vital-marriage-jane-holt",
       "doc-census-1930-jane-holt",
@@ -1858,7 +1859,7 @@ export const PEOPLE: PersonNode[] = [
       },
       {
         "grade": "Established",
-        "claim": "Married 1st Leslie M. 'Les' Kimbrell (mother of Leslie D. 'Bud' Kimbrell, Sarah Jane [Kimbrell] Hicks, and Susan J. 'Susie' [Kimbrell] McCord); worked at Southworth’s Bookstore, National Homes Acceptance Corp., and Kappa Delta Pi headquarters.",
+        "claim": priv(1585),
         "citation": "Tippecanoe Co. Vital & Marriage Records; Aug. 2018 Lafayette Obituary."
       },
       {
@@ -1893,7 +1894,7 @@ export const PEOPLE: PersonNode[] = [
     ],
     "evidenceGrade": "Established",
     "primarySource": "Millard Family Chapels Obituary (Nov. 11, 2015); WWII U.S. Navy Service Roll; Mount Pleasant Cemetery Inscription, New Franklin, Howard Co., Mo.",
-    "bio": "Raised on his parents’ Howard County farm outside New Franklin, graduated Boonville High School in 1941, and served aboard ship in the U.S. Navy during World War II. Married Carrie Anna Biesemeyer in November 1946, spent 18 years at the National Bank of Boonville, co-owned the Cooper County Abstract Company, chaired the Boonville Public School Board, served five years as Scoutmaster of Troop 69, and sat in the St. Louis Cardinals dugout in a Joe \"Ducky\" Medwick jersey for his 90th birthday before passing away on Veterans Day 2015.",
+    "bio": priv(1586),
     "docIds": [
       "doc-real-portrait-leroy-gerding",
       "doc-wwii-tokyo-bay",
@@ -1916,14 +1917,14 @@ export const PEOPLE: PersonNode[] = [
       "doc-vault-boonville-troop69-jaycees-schoolboard",
       "doc-vault-busch-stadium-2013-ducky-medwick",
       "doc-vault-1940-howard-census-gerding-farm",
-      "doc-portrait-ryan-gerding",
+      priv(272),
       "doc-korea-war-plate",
       "doc-photo-howard-fayette-mo",
       "doc-photo-cardinals-stadium",
       "doc-photo-mizzou-union",
-      "doc-vital-birth-mike-gerding",
-      "doc-vital-marriage-mike-gerding",
-      "doc-modern-residence-mike-gerding",
+      priv(950),
+      priv(955),
+      priv(970),
       "doc-vital-birth-leroy-gerding",
       "doc-vital-marriage-leroy-gerding",
       "doc-census-1930-leroy-gerding",
@@ -1955,11 +1956,11 @@ export const PEOPLE: PersonNode[] = [
       {
         "grade": "Established",
         "claim": "Born March 8, 1923 on the family farm outside New Franklin, Howard Co., Mo., youngest son of John Rudolph Gerding Sr. and Emma Mary (Dickmann) Gerding; graduated Boonville High School in 1941 and served in the U.S. Navy during World War II.",
-        "citation": "Leroy George Gerding Obituary, Millard Family Chapels (Nov. 11, 2015); Boonville High School Class of 1941 Roll."
+        "citation": priv(1587)
       },
       {
         "grade": "Established",
-        "claim": "Married Carrie Anna Biesemeyer on Nov. 2, 1946 in New Franklin (64 years); worked 18 years at the National Bank of Boonville, co-owned Cooper County Abstract Company, worked at the Quinlan Agency, was charter member of Boonville Jaycees, President of Boonville Public School Board, 5-year Scoutmaster of Troop 69, and Council President of Evangelical UCC Boonville before dying on Veterans Day, Nov. 11, 2015.",
+        "claim": priv(1588),
         "citation": "Boonville Daily News & Millard Family Chapels Memorials (Nov. 2015)."
       }
     ]
@@ -1987,7 +1988,7 @@ export const PEOPLE: PersonNode[] = [
     ],
     "evidenceGrade": "Established",
     "primarySource": "Davis Funeral Chapel / Boonville Daily News Obituary (died Jan. 8, 2011; service Jan. 11, 2011 at Evangelical UCC Boonville); Mount Pleasant Cemetery Register, New Franklin, Mo.",
-    "bio": "Born January 12, 1926 in New Franklin, Howard County, Missouri, to Simon F. Biesemeyer and Ottilie Schroer, and younger sister of Virgil E. and Rudolph Fritz \"Rudy\" Biesemeyer. Married returning WWII U.S. Navy veteran Leroy George Gerding in New Franklin on November 2, 1946, worked for many years in the Cooper County Recorder of Deeds office in Boonville, sang in her church choir from age thirteen, and filled Boonville’s Evangelical United Church of Christ and the Fayette Caring Center with piano music across sixty-four years of marriage until her passing on January 8, 2011.",
+    "bio": priv(1589),
     "docIds": [
       "doc-boonville-missouri",
       "doc-vault-carrie-biesemeyer-2011-obit",
@@ -2009,9 +2010,9 @@ export const PEOPLE: PersonNode[] = [
       "doc-photo-howard-fayette-mo",
       "doc-photo-cardinals-stadium",
       "doc-photo-mizzou-union",
-      "doc-vital-birth-mike-gerding",
-      "doc-vital-marriage-mike-gerding",
-      "doc-modern-residence-mike-gerding",
+      priv(950),
+      priv(955),
+      priv(970),
       "doc-vital-birth-carrie-biesemeyer",
       "doc-vital-marriage-carrie-biesemeyer",
       "doc-census-1930-carrie-biesemeyer",
@@ -2038,18 +2039,18 @@ export const PEOPLE: PersonNode[] = [
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Born Jan. 12, 1926 in New Franklin, Howard Co., Mo., youngest child and only daughter of Simon F. Biesemeyer and Ottilie (Schroer) Biesemeyer (sister of Virgil E. and Rudolph Fritz Biesemeyer); passed away Saturday evening, Jan. 8, 2011 at Fayette Caring Center, with funeral services Tuesday, Jan. 11, 2011 at Evangelical UCC Boonville and burial at Mount Pleasant Cemetery.",
+        "claim": priv(1590),
         "citation": "Davis Funeral Chapel Obituary, Boonville, Mo. (Jan. 9–11, 2011)."
       },
       {
         "grade": "Established",
         "claim": "Served for many years in the Cooper County Recorder of Deeds office in Boonville, sang in church choirs starting at age 13, taught Sunday school, led Women’s Fellowship, and played piano for fellow residents at Fayette Caring Center.",
-        "citation": "Carrie Anna (Biesemeyer) Gerding Memorial, Boonville Daily News (Jan. 2011)."
+        "citation": priv(1591)
       },
       {
         "grade": "Rejected",
-        "claim": "An early draft narrative mistakenly printed her birth month as Feb. 12, 1926 and substituted 'Ida Wilhelmina Sophia Klusmeyer' as her mother; primary 2000, 2011, and 2015 obituaries uniformly prove her birth on Jan. 12, 1926 to Simon F. Biesemeyer and Ottilie Schroer.",
-        "citation": "Davis Funeral Chapel Obituary (Jan. 2011) & Virgil E. Biesemeyer Obituary (Jan. 2000)."
+        "claim": priv(1592),
+        "citation": priv(1593)
       }
     ]
   },
@@ -2125,7 +2126,7 @@ export const PEOPLE: PersonNode[] = [
       },
       {
         "grade": "Established",
-        "claim": "His middle name Bliss explicitly commemorates his mother Ina A. (Bliss) Hicks (#5686 in the 1881 Bliss Genealogy) and was passed to grandson William Seward 'Bill' Hicks in 1944.",
+        "claim": priv(1594),
         "citation": "1881 Bliss Family Genealogy, p. 367; 1956 Buell Genealogy, p. 145."
       }
     ]
@@ -2153,7 +2154,7 @@ export const PEOPLE: PersonNode[] = [
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Born 1888 in Fonda, Montgomery Co., N.Y. to Charles Edward Teeple and Jennie E. Wood; married Seward Bliss Hicks June 15, 1918 in Syracuse and was interred Nov. 1969 in Section 66, Plot 20 of Syracuse’s Oakwood Cemetery.",
+        "claim": priv(1595),
         "citation": "Oakwood Cemetery Register, Syracuse (FG #103936289); 1900–1930 Syracuse Censuses."
       },
       {
@@ -2434,7 +2435,7 @@ export const PEOPLE: PersonNode[] = [
       },
       {
         "grade": "Established",
-        "claim": "Married Mart Howard Kimbrell at her parents' Hillsboro farmhouse on Dec. 18, 1920, presided over the Kimbrell family in Darlington and Lafayette across fifty-five years as mother and grandmother, and died March 27, 1976 (FG #177106331).",
+        "claim": priv(1596),
         "citation": "Fountain Co., Ind. Marriage Register (Dec. 18, 1920); Indiana Death & Cemetery Records (FG #177106331)."
       }
     ]
@@ -2469,7 +2470,7 @@ export const PEOPLE: PersonNode[] = [
       },
       {
         "grade": "Established",
-        "claim": "Married neighbor Dorothea Hope Leeper around 1923 in Delaware Co., Ind., raising six children (Gertrude Jane, H. Jean, Rebecca Jo, Martha June, Charles F., and Harry Holt) from Selma and Muncie to Lafayette before retiring to Phoenix, Ariz.",
+        "claim": priv(1597),
         "citation": "1930 & 1940 U.S. Censuses; Rest Haven Memorial Park Monument, Tippecanoe Co., Ind. (FG #67306135)."
       }
     ],
@@ -2571,7 +2572,7 @@ export const PEOPLE: PersonNode[] = [
       "Emma Mary Dickmann (m. c. 1911–12, Missouri)"
     ],
     "evidenceGrade": "Provisional",
-    "primarySource": "Obituaries of Children Erna E. Biesemeyer (2001), Esther Bertha Wilmsmeyer (2007), and Leroy George Gerding (2015); WWI Selective Service Cohort & Howard Co. Farm Records.",
+    "primarySource": priv(1598),
     "bio": "Farmed the rich alluvial bottomlands and rolling orchards outside New Franklin in southern Howard County, Missouri, opposite Boonville on the Missouri River. With his wife Emma Mary (Dickmann) Gerding — whom he married shortly before World War I along the MKT rail migration corridor from Warren and Franklin Counties — he raised four daughters and two sons who anchored Century Farms, churches, and civic institutions across central Missouri.",
     "docIds": [
       "doc-boonville-missouri",
@@ -2625,7 +2626,7 @@ export const PEOPLE: PersonNode[] = [
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Lifelong Howard County farmer outside New Franklin, Missouri, who with wife Emma Mary (Dickmann) Gerding raised six children: Erna E. Biesemeyer (1913–2001), Marie Stonner (of Miami, Saline Co.), Bertha Wortman, Esther Bertha Wilmsmeyer (1918–2007), John Rudolph Gerding Jr., and Seaman Leroy George Gerding (1923–2015).",
+        "claim": priv(1599),
         "citation": "Millard Family Chapels (2015), Kewpie.net / Columbia Daily Tribune (2001), and Fayette Advertiser (2007) Obituaries."
       },
       {
@@ -2660,7 +2661,7 @@ export const PEOPLE: PersonNode[] = [
       "John Rudolph Gerding Sr."
     ],
     "evidenceGrade": "Provisional",
-    "primarySource": "Obituaries of Children Erna E. Biesemeyer (2001), Esther Bertha Wilmsmeyer (2007), and Leroy George Gerding (2015); FamilySearch Marthasville Household of Heinrich Wilhelm Dieckmann & Johanna Maria Wahlbrink.",
+    "primarySource": priv(1600),
     "bio": "Born into the German-Evangelical Dieckmann–Wahlbrink farming community of Marthasville in southern Warren County, Missouri, Emma Mary Dickmann moved upriver to New Franklin in Howard County, where she and husband John Rudolph Gerding Sr. raised six children through two World Wars and the Great Depression.",
     "docIds": [
       "doc-boonville-missouri",
@@ -2711,7 +2712,7 @@ export const PEOPLE: PersonNode[] = [
       {
         "grade": "Established",
         "claim": "Documented across all children’s vital and obituary records as Emma (Dickmann) Gerding, wife of Howard County farmer John Rudolph Gerding Sr. and mother of Erna E. (1913), Marie, Bertha, Esther Bertha (1918), John Jr., and Leroy George Gerding (1923) in New Franklin, Missouri.",
-        "citation": "Obituaries of Erna E. Biesemeyer (June 2001), Esther B. Wilmsmeyer (Feb. 2007), and Leroy G. Gerding (Nov. 2015)."
+        "citation": priv(1601)
       },
       {
         "grade": "Provisional",
@@ -2738,7 +2739,7 @@ export const PEOPLE: PersonNode[] = [
       "Ottilie Schroer (m. c. 1913–14, Missouri)"
     ],
     "evidenceGrade": "Provisional",
-    "primarySource": "Missouri State Vital File Index (mo.gov: Simon F. Biesemeyer, b. March 24, 1885, Boonville / New Franklin); Obituaries of Virgil E. Biesemeyer (2000) & Carrie Anna Gerding (2011).",
+    "primarySource": priv(1602),
     "bio": "Born March 24, 1885 in Missouri’s Lippe-German settlement belt in Warren County, Simon F. Biesemeyer moved upriver along the MKT corridor to New Franklin in Howard County and neighboring Boonville in Cooper County. With his wife Ottilie Schroer he raised sons Virgil E. and Rudolph Fritz \"Rudy\" and daughter Carrie Anna Biesemeyer at the heart of New Franklin’s Immanuel Evangelical church and farming community.",
     "docIds": [
       "doc-boonville-missouri",
@@ -2795,8 +2796,8 @@ export const PEOPLE: PersonNode[] = [
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Official Missouri state records document Simon F. Biesemeyer’s exact birth date as March 24, 1885 and link him with wife Ottilie (Schroer) Biesemeyer in New Franklin and Boonville as parents of Virgil E. Biesemeyer (April 8, 1915 – Jan. 24, 2000), Rudolph Fritz 'Rudy' Biesemeyer (1918–2007), and Carrie Anna (Biesemeyer) Gerding (Jan. 12, 1926 – Jan. 8, 2011).",
-        "citation": "Missouri State Archives / mo.gov Record Index; Carrie Anna Gerding Obituary (Jan. 2011); Virgil E. Biesemeyer Obituary (Jan. 2000)."
+        "claim": priv(1603),
+        "citation": priv(1604)
       },
       {
         "grade": "Rejected",
@@ -2830,7 +2831,7 @@ export const PEOPLE: PersonNode[] = [
       "Simon F. Biesemeyer (b. March 24, 1885)"
     ],
     "evidenceGrade": "Provisional",
-    "primarySource": "Obituaries of Children Virgil E. Biesemeyer (Jan. 24, 2000) & Carrie Anna (Biesemeyer) Gerding (Jan. 8, 2011); Missouri Vital File Index ('Ottlle / Ottilie Schroer Biesemeyer').",
+    "primarySource": priv(1605),
     "bio": "Descended from the German-Evangelical Schroer farming families of Warren and Montgomery Counties, Missouri, Ottilie Schroer married Simon F. Biesemeyer before World War I and made her home in New Franklin, Howard County. Deeply rooted in New Franklin’s German Evangelical Immanuel Church, she passed down a love of choral and keyboard music that flourished in both son Rudy and daughter Carrie Anna (Biesemeyer) Gerding.",
     "docIds": [
       "doc-boonville-missouri",
@@ -2875,8 +2876,8 @@ export const PEOPLE: PersonNode[] = [
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Documented wife of Simon F. Biesemeyer (b. March 24, 1885) in New Franklin, Howard County, and Boonville, Cooper County, Missouri, and mother of Virgil E. Biesemeyer (1915–2000), Rudolph Fritz Biesemeyer (1918–2007), and Carrie Anna (Biesemeyer) Gerding (1926–2011).",
-        "citation": "Obituaries of Virgil E. Biesemeyer (Jan. 2000) & Carrie Anna Gerding (Jan. 2011); Missouri Vital Records Index."
+        "claim": priv(1606),
+        "citation": priv(1607)
       },
       {
         "grade": "Provisional",
@@ -3244,7 +3245,7 @@ export const PEOPLE: PersonNode[] = [
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Born March 25, 1865 in Fonda, Montgomery Co., N.Y. to William Wood and Abigail E. 'Abbie' Wilson; married Charles Edward Teeple and died Sept. 13, 1948 at 221 McLennan Ave., Syracuse (naming great-grandson William Seward Hicks in her obituary).",
+        "claim": priv(1608),
         "citation": "Syracuse Post-Standard (Sept. 15, 1948); Oakwood Cemetery Register (#103843267)."
       },
       {
@@ -3863,7 +3864,7 @@ export const PEOPLE: PersonNode[] = [
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Born c. 1851 in Warren County, Missouri, son of Simon Biesemeyer and Elizabeth Vieth; farmed six miles north of Warrenton with wife Anna Elizabeth Feldmann (1841–1895), fathering Elizabeth (1874), Mary (1876–1968), William Simon (1880–1947), Wilhelmina Lydia (Oct. 4, 1883 – May 10, 1968), and Frederick Henry Biesemeyer (Jan. 6, 1885 – June 14, 1933).",
+        "claim": priv(1609),
         "citation": "1880 U.S. Census, Warren Co., Mo.; Warren Co. Probate File (July 1893); FamilySearch Household Roll."
       },
       {
@@ -8007,7 +8008,7 @@ export const PEOPLE: PersonNode[] = [
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Received land bequests as youngest son in Lt. John Tomson's April 23, 1696 Middleborough will; his own April 30, 1731 Plymouth County probate settlement explicitly names widow Sarah and married daughter 'Sarah, wife of Nehemiah Bosworth.'",
+        "claim": priv(1610),
         "citation": "Plymouth County Probate 1:242 & 5:845 (File #20,906); GSMD Mayflower Families Vol. 12, pp. 82–83."
       },
       {
@@ -9217,7 +9218,7 @@ export const PEOPLE: PersonNode[] = [
       {
         "grade": "Established",
         "claim": "Shared Walloon Huguenot roots with sister Marie (le Mahieu) Lannoy, making Hester aunt to 1621 Fortune Pilgrim Philippe de la Noye (Philip Delano), who stood in Francis Cooke's 1st Cattle Lot in 1627.",
-        "citation": "Jeremy Dupertuis Bangs & George English, The Genealogist 8 (1987): 3–24; Mayflower Quarterly 73 (2007): 24–37."
+        "citation": priv(1611)
       }
     ]
   },
@@ -10847,7 +10848,7 @@ export const PEOPLE: PersonNode[] = [
     "birth": "c. 1610 · Chesterton, Huntingdonshire, England",
     "death": "Nov. 16, 1681 · Windsor, Hartford Co., Conn.",
     "places": "Chesterton, Huntingdonshire -> Dorchester, Mass. -> Windsor, Conn. (1636–81)",
-    "role": "1630s Great Migration Master Joiner & Builder of the Windsor Meetinghouse Pews",
+    "role": priv(1612),
     "branch": "mayflower",
     "spouseIds": [
       "mary-buell"
@@ -13625,7 +13626,7 @@ export const PEOPLE: PersonNode[] = [
       },
       {
         "grade": "Established",
-        "claim": "Direct namesake of her Fonda-born granddaughter Abigail 'Abbie' Wood (Teeple) Hicks (1888–1969).",
+        "claim": priv(1613),
         "citation": "1956 Buell Genealogy, p. 145 & Oakwood Cemetery Register (#103936289)."
       }
     ]
@@ -18002,7 +18003,7 @@ export const PEOPLE: PersonNode[] = [
     "id": "ronald-h-woody",
     "name": "Ronald Harold \"Woody\" Woody",
     "gen": 3,
-    "genTitle": "Generation 3 · Father of Linda (Woody) Gerding · U.S. Army Veteran",
+    "genTitle": priv(1614),
     "years": "1927–2015",
     "birth": "Dec. 10, 1927 · Near Raytown, Jackson Co., Mo.",
     "death": "March 26, 2015 · Lee’s Summit / Kansas City, Jackson Co., Mo. (Floral Hills Cemetery)",
@@ -18019,8 +18020,8 @@ export const PEOPLE: PersonNode[] = [
       "louise-tiedt-woody"
     ],
     "spouseNames": [
-      "First Marriage (m. 1947, Jackson Co., Mo.; children Linda, Maxi & Ronald II)",
-      "Wilhelmina \"Louise\" (Tiedt) Schmidt (m. Nov. 18, 1961; 53.5 years)"
+      priv(1615),
+      priv(1616)
     ],
     "confidenceScore": 99,
     "evidenceGrade": "Established",
@@ -18028,21 +18029,21 @@ export const PEOPLE: PersonNode[] = [
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Born Dec. 10, 1927 near Raytown, Jackson Co., Mo., to Merle and Myrtle (\"Mickey\") Woody; graduated Raytown High School in 1945 (track standout voted \"King of Sports\"), served two years in the U.S. Army starting in 1945, and died March 26, 2015 at age 87.",
+        "claim": priv(1617),
         "citation": "Newcomer’s Floral Hills Funeral Home & Cemetery Obituary (March 2015); Raytown Educational Foundation Archives."
       },
       {
         "grade": "Established",
-        "claim": "Married in 1947, raising three children — Linda (Woody) Gerding (husband Mike), Maxine \"Maxi\" (Woody) Gile (husband Frank), and Ronald H. Woody II — before marrying Wilhelmina \"Louise\" (Tiedt) Schmidt on Nov. 18, 1961 and co-founding North Hills Linoleum & Tile (1962) and Woody’s Carpets in Raytown (1980–1990).",
-        "citation": "Ronald Harold Woody Obituary (March 2015) & W. Louise Woody Obituary (June 4, 2024), Dignity Memorial / Floral Hills."
+        "claim": priv(1618),
+        "citation": priv(1619)
       },
       {
         "grade": "Lead",
-        "claim": "His 1947 first marriage (mother of Linda, Maxi, and Ronald II) is documented by year in his 2015 obituary, while the exact Jackson County Marriage Book folio naming his first wife’s maiden surname remains unindexed in open web abstracts.",
+        "claim": priv(1620),
         "citation": "Jackson County Recorder of Deeds Marriage Register (1947 lookup queue, Independence / Kansas City, Mo.)."
       }
     ],
-    "bio": "Born Dec. 10, 1927 near Raytown in Jackson County, Missouri, to Merle and Myrtle (\"Mickey\") Woody, he attended William A. Knotts Grade School and graduated from Raytown High School in 1945 — where his dominance on the cinder track earned him senior election as \"King of Sports\" — before entering two years of U.S. Army service in 1945. After working for the Internal Revenue Service and Davison’s Carpets, he co-opened North Hills Linoleum & Tile in 1962 and founded Woody’s Carpets in Raytown with his wife Louise in 1980, later co-establishing the Ronald H. Woody Track Scholarship with his daughter Linda (Woody) Gerding.",
+    "bio": priv(1187),
     "docIds": [
       "doc-real-portrait-ronald-h-woody-head",
       "doc-real-portrait-ronald-h-woody-t2",
@@ -18071,7 +18072,7 @@ export const PEOPLE: PersonNode[] = [
     "id": "louise-tiedt-woody",
     "name": "Wilhelmina \"Louise\" (Tiedt) Schmidt Woody",
     "gen": 3,
-    "genTitle": "Generation 3 · Stepmother of Linda (Woody) Gerding & Woody Family Matriarch",
+    "genTitle": priv(1621),
     "years": "1932–2024",
     "birth": "May 24, 1932 · St. Joseph, Buchanan Co., Mo.",
     "death": "June 4, 2024 · Lee’s Summit, Jackson Co., Mo. (Floral Hills Cemetery)",
@@ -18087,8 +18088,8 @@ export const PEOPLE: PersonNode[] = [
       "ronald-h-woody"
     ],
     "spouseNames": [
-      "Fred Schmidt (first marriage; children Susan, Larry, Judy & Nancy)",
-      "Ronald Harold \"Woody\" Woody (m. Nov. 18, 1961; d. March 26, 2015)"
+      priv(1622),
+      priv(1623)
     ],
     "confidenceScore": 99,
     "evidenceGrade": "Established",
@@ -18096,16 +18097,16 @@ export const PEOPLE: PersonNode[] = [
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Born May 24, 1932 in St. Joseph, Buchanan Co., Mo., daughter of Charles Henry Tiedt (1894–1950) and Adria Leola (Harris) Tiedt (1905–1989); died June 4, 2024 at age 92 in Lee’s Summit, Mo.",
-        "citation": "W. Louise Woody Obituary, Newcomer’s Floral Hills Chapel (June 2024); Mount Auburn Cemetery Tiedt Family Records."
+        "claim": priv(1624),
+        "citation": priv(1190)
       },
       {
         "grade": "Established",
-        "claim": "Married Ronald Harold Woody on Nov. 18, 1961, uniting her four children from her prior marriage to Fred Schmidt (Susan, Larry, Judy, Nancy) with Ronald’s three children (Linda Gerding, Maxi Gile, Ronald Woody II) across a 53.5-year marriage.",
-        "citation": "Obituaries of Ronald H. Woody (2015), Frank Allen Gile (2019), and W. Louise Woody (2024)."
+        "claim": priv(1625),
+        "citation": priv(1626)
       }
     ],
-    "bio": "Born May 24, 1932 in St. Joseph, Missouri, to Charles Henry Tiedt and Adria Leola Harris, Wilhelmina \"Louise\" Tiedt married Ronald Harold Woody on Nov. 18, 1961, lovingly knitting together seven children across their blended household for more than half a century. Alongside Ronald she co-founded North Hills Linoleum & Tile and Woody’s Carpets in Raytown, cherished thirty-seven summers at their Lake of the Ozarks retreat, and lived in Lee’s Summit to age ninety-two.",
+    "bio": priv(1191),
     "docIds": [
       "doc-real-portrait-louise-tiedt-woody",
       "doc-vault-louise-woody-2024-obit",
@@ -18130,7 +18131,7 @@ export const PEOPLE: PersonNode[] = [
     "id": "merle-woody",
     "name": "Merle Woody",
     "gen": 4,
-    "genTitle": "Generation 4 · Paternal Grandfather of Linda (Woody) Gerding",
+    "genTitle": priv(1627),
     "years": "c. 1900–bef. 2015",
     "places": "Raytown & Kansas City, Jackson Co., Mo.",
     "role": "Eastern Jackson County Household Head",
@@ -18146,12 +18147,12 @@ export const PEOPLE: PersonNode[] = [
     ],
     "confidenceScore": 92,
     "evidenceGrade": "Provisional",
-    "primarySource": "March 26, 2015 Memorial Record of Son Ronald Harold Woody (b. Dec. 10, 1927, Raytown, Jackson Co., Mo.), Newcomer’s Floral Hills Chapel.",
+    "primarySource": priv(1194),
     "researchClaims": [
       {
         "grade": "Established",
         "claim": "Named explicitly with wife Myrtle (\"Mickey\") Woody as father of Ronald Harold Woody (born Dec. 10, 1927; raised near Raytown in Jackson County, Missouri).",
-        "citation": "Ronald Harold Woody Obituary, Newcomer’s Floral Hills Funeral Home & Cemetery (March 2015)."
+        "citation": priv(1195)
       },
       {
         "grade": "Lead",
@@ -18159,7 +18160,7 @@ export const PEOPLE: PersonNode[] = [
         "citation": "Missouri Bureau of Vital Records (1927 Birth Index) & NARA T626/T627 Jackson Co., Mo. Enumeration Districts."
       }
     ],
-    "bio": "Father, with wife Myrtle (\"Mickey\") Woody, of Ronald Harold Woody (1927–2015), anchoring the family in the rural Brooking Township and Raytown outskirts of eastern Jackson County, Missouri, during the interwar decades when William A. Knotts Grade School and Raytown High School served surrounding farms and suburban homesteads.",
+    "bio": priv(1196),
     "docIds": [
       "doc-vault-woody-1930-1940-jackson",
       "doc-vault-woody-2015-floral-hills",
@@ -18181,7 +18182,7 @@ export const PEOPLE: PersonNode[] = [
     "id": "myrtle-mickey-woody",
     "name": "Myrtle \"Mickey\" Woody",
     "gen": 4,
-    "genTitle": "Generation 4 · Paternal Grandmother of Linda (Woody) Gerding",
+    "genTitle": priv(1628),
     "years": "c. 1902–bef. 2015",
     "places": "Raytown & Kansas City, Jackson Co., Mo.",
     "role": "Raytown Family Matriarch",
@@ -18197,12 +18198,12 @@ export const PEOPLE: PersonNode[] = [
     ],
     "confidenceScore": 92,
     "evidenceGrade": "Provisional",
-    "primarySource": "March 26, 2015 Memorial Record of Son Ronald Harold Woody (b. Dec. 10, 1927), Newcomer’s Floral Hills Chapel, Kansas City, Mo.",
+    "primarySource": priv(1198),
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Recorded as Myrtle (\"Mickey\") Woody, mother of Ronald Harold Woody (Dec. 10, 1927 – March 26, 2015) of Raytown, Jackson County, Missouri.",
-        "citation": "Ronald Harold Woody Memorial Notice, Newcomer’s Floral Hills Funeral Home (March 2015)."
+        "claim": priv(1629),
+        "citation": priv(1199)
       },
       {
         "grade": "Lead",
@@ -18247,12 +18248,12 @@ export const PEOPLE: PersonNode[] = [
     ],
     "confidenceScore": 97,
     "evidenceGrade": "Established",
-    "primarySource": "Missouri State Archives Death Record (May 19, 1950, Cole Co., Mo.); Mount Auburn Cemetery Register, St. Joseph, Buchanan Co., Mo.; W. Louise Woody Obituary (2024).",
+    "primarySource": priv(1630),
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Born Oct. 23, 1894 in Missouri; married Adria Leola Harris in St. Joseph, Buchanan Co., Mo., fathering Doris A. (1927–2013), Wilma Jean (1930–2004), Wilhelmina \"Louise\" (1932–2024), Charles Raymond (1933–2011), and Norman \"Jerry\" Tiedt.",
-        "citation": "1930 & 1940 U.S. Federal Censuses, St. Joseph, Buchanan Co., Mo.; W. Louise Woody Obituary (June 4, 2024)."
+        "claim": priv(1631),
+        "citation": priv(1201)
       },
       {
         "grade": "Established",
@@ -18260,7 +18261,7 @@ export const PEOPLE: PersonNode[] = [
         "citation": "Missouri Death Certificate Index (May 1950) & Mount Auburn Cemetery Memorial, St. Joseph, Mo."
       }
     ],
-    "bio": "Born in Missouri on Oct. 23, 1894, Charles Henry Tiedt made his home in the Missouri River packing and rail city of St. Joseph, Buchanan County, with wife Adria Leola Harris, raising children Doris, Wilma Jean, Wilhelmina \"Louise,\" Charles Raymond, and Norman \"Jerry\" Tiedt before his death in May 1950 and burial at Mount Auburn Cemetery.",
+    "bio": priv(1203),
     "docIds": [
       "doc-real-portrait-charles-henry-tiedt",
       "doc-vault-tiedt-st-joseph-mount-auburn",
@@ -18294,12 +18295,12 @@ export const PEOPLE: PersonNode[] = [
     ],
     "confidenceScore": 97,
     "evidenceGrade": "Established",
-    "primarySource": "Mount Auburn Cemetery Register, St. Joseph, Buchanan Co., Mo. (1905–1989); 1930 & 1940 U.S. Censuses, St. Joseph; W. Louise Woody Obituary (2024).",
+    "primarySource": priv(1632),
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Born in 1905; married first Charles Henry Tiedt (1894–1950) in St. Joseph, Missouri, and second John R. Sample; buried at Mount Auburn Cemetery in St. Joseph in 1989.",
-        "citation": "Mount Auburn Cemetery Inscription, St. Joseph, Mo.; W. Louise Woody Obituary (June 4, 2024)."
+        "claim": priv(1633),
+        "citation": priv(1206)
       },
       {
         "grade": "Lead",
@@ -18307,7 +18308,7 @@ export const PEOPLE: PersonNode[] = [
         "citation": "Buchanan County Marriage Registers & 1920 U.S. Federal Census Queue."
       }
     ],
-    "bio": "St. Joseph, Missouri matriarch (1905–1989) who raised the Tiedt children through the Great Depression and postwar years, later marrying John R. Sample and resting beside her family at Mount Auburn Cemetery overlooking the Missouri River bluffs.",
+    "bio": priv(1207),
     "docIds": [
       "doc-real-portrait-adria-leola-harris",
       "doc-vault-tiedt-st-joseph-mount-auburn",
@@ -18351,15 +18352,15 @@ export const PEOPLE: PersonNode[] = [
       {
         "grade": "Established",
         "claim": "Eldest daughter of John Rudolph Gerding Sr. and Emma Mary (Dickmann) Gerding, born in New Franklin, Howard Co., Mo., in 1913 (recorded Aug. 9 / Sept. 9, 1913) and married on Aug. 9, 1939 in New Franklin to Virgil E. Biesemeyer, eldest son of Simon F. and Ottilie (Schroer) Biesemeyer.",
-        "citation": "Columbia Obituary Archives (Jan. 24, 2000 & June 6, 2001); Leroy George Gerding Obituary (Nov. 2015)."
+        "citation": priv(1210)
       },
       {
         "grade": "Established",
         "claim": "Her 1939 wedding forged the first half of a remarkable double-sibling marriage completed seven years later when her youngest brother Leroy George Gerding married Virgil’s youngest sister Carrie Anna Biesemeyer on Nov. 2, 1946.",
-        "citation": "Howard & Cooper County Marriage Registers (1939, 1946); Carrie Anna Gerding Obituary (Jan. 2011)."
+        "citation": priv(1634)
       }
     ],
-    "bio": "Eldest child of John Rudolph Gerding Sr. and Emma Mary (Dickmann) Gerding on their New Franklin farm in Howard County, Missouri. On August 9, 1939, she married neighbor Virgil E. Biesemeyer — son of Simon F. Biesemeyer and Ottilie Schroer — forging the first half of a double Gerding–Biesemeyer sibling alliance completed when her youngest brother Leroy married Virgil’s sister Carrie Anna in 1946. Mother of Jim Biesemeyer and Sandra Sue (Biesemeyer) Shore in Columbia before her passing at age 87 in 2001.",
+    "bio": priv(1211),
     "docIds": [
       "doc-vault-double-wedding-1939-1946",
       "doc-vault-gerding-1920-1930-howard",
@@ -18395,12 +18396,12 @@ export const PEOPLE: PersonNode[] = [
     ],
     "confidenceScore": 99,
     "evidenceGrade": "Established",
-    "primarySource": "Columbia Daily Tribune Obituary (Jan. 25, 2000); Carrie Anna (Biesemeyer) Gerding Obituary (Jan. 2011).",
+    "primarySource": priv(1635),
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Born April 8, 1915 in New Franklin, Howard Co., Mo., eldest son of Simon F. Biesemeyer and Ottilie (Schroer) Biesemeyer; married Erna E. Gerding on Aug. 9, 1939 in New Franklin and died Jan. 24, 2000 in Columbia at age 84.",
-        "citation": "Virgil E. Biesemeyer Obituary, Columbia, Mo. (Jan. 2000)."
+        "claim": priv(1636),
+        "citation": priv(1213)
       },
       {
         "grade": "Established",
@@ -18437,24 +18438,24 @@ export const PEOPLE: PersonNode[] = [
     "fatherId": "john-r-gerding",
     "motherId": "emma-dickmann",
     "spouseNames": [
-      "Martin Wilmsmeyer (1910–2006; m. Howard Co., Mo.)"
+      priv(1637)
     ],
     "confidenceScore": 99,
     "evidenceGrade": "Established",
-    "primarySource": "The Fayette Advertiser Missouri Century Farm Feature & Feb. 2007 Howard County Obituary; Leroy G. Gerding Obituary (2015).",
+    "primarySource": priv(1638),
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Born March 26, 1918 in New Franklin, Howard Co., Mo., daughter of John Rudolph Gerding Sr. and Emma Mary (Dickmann) Gerding; died Feb. 21, 2007 at age 88.",
-        "citation": "Howard County Obituary Register (Feb. 2007) & Leroy George Gerding Obituary (Nov. 2015)."
+        "claim": priv(1639),
+        "citation": priv(1216)
       },
       {
         "grade": "Established",
-        "claim": "With husband Martin Wilmsmeyer (1910–2006), assumed stewardship in 1954 of the southern Howard County farm originally purchased in 1912 by Christian Friedrich \"Chris\" Wilmsmeyer Jr. and Amanda L. Taake, officially honored as a Missouri Century Farm.",
+        "claim": priv(1640),
         "citation": "The Fayette Advertiser Century Farm Chronicle & University of Missouri Extension Century Farm Roll."
       }
     ],
-    "bio": "Born March 26, 1918 on the Gerding farmstead outside New Franklin, Missouri, to John Rudolph Gerding Sr. and Emma Mary (Dickmann) Gerding. Married neighboring German-American farmer Martin Wilmsmeyer (1910–2006), taking over stewardship in 1954 of the landmark 1912 Wilmsmeyer farm in southern Howard County — officially designated a Missouri Century Farm and passed down to sons Larry and Donnie Wilmsmeyer.",
+    "bio": priv(1217),
     "docIds": [
       "doc-vault-wilmsmeyer-century-farm",
       "doc-vault-gerding-1920-1930-howard",
@@ -18489,12 +18490,12 @@ export const PEOPLE: PersonNode[] = [
     ],
     "confidenceScore": 98,
     "evidenceGrade": "Established",
-    "primarySource": "Boonville Daily News Memorials (2007 & Loucille Plank Biesemeyer 2012); Carrie Anna Gerding Obituary (Jan. 2011).",
+    "primarySource": priv(1641),
     "researchClaims": [
       {
         "grade": "Established",
         "claim": "Second son of Simon F. Biesemeyer and Ottilie (Schroer) Biesemeyer, born in 1918 and married Aug. 27, 1949 to Loucille L. Plank (proprietor of Loucille’s Alterations in Boonville).",
-        "citation": "Loucille L. (Plank) Biesemeyer Obituary (2012) & Carrie Anna Gerding Obituary (2011)."
+        "citation": priv(1221)
       },
       {
         "grade": "Established",
@@ -18715,7 +18716,7 @@ export const PEOPLE: PersonNode[] = [
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Married Christian Ernst Ludwig Carl Biesemeier on March 1, 1872 in Warren County, Missouri, and mothered a twelve-child German-American farming family including Emma (Biesemeyer) Klusmeyer (1876–1966), John Henry Biesemeyer (1879–1947), William Ernest, Henry, and Wilhelmina Lasetta 'Minnie' Biesemeyer.",
+        "claim": priv(1642),
         "citation": "Warren Co. Marriage Register (1872); FamilySearch Profile Abstracts; 1923 History of Chariton and Howard Counties."
       },
       {
@@ -22998,11 +22999,11 @@ export const PEOPLE: PersonNode[] = [
     "researchClaims": [
       {
         "grade": "Provisional",
-        "claim": "Married widow Sarah (Burt) Gregory at Springfield, Mass. on Sept. 4, 1649, received Connecticut General Court land grants for early service, and executed his July 11, 1689 Stratford will naming wife Sarah and surviving sons Deliverance, James, and Jacob Wakelee. Graded 92% Provisional in the outer colonial tier.",
+        "claim": priv(1643),
         "citation": "Springfield VRs; Fairfield Probate 4:41; Jacobus, Families of Old Fairfield, 1:628–629."
       }
     ],
-    "bio": "Early Connecticut River colonist at Hartford who traveled upriver to Springfield, Massachusetts on September 4, 1649 to marry young Devonshire-born widow Sarah (Burt) Gregory. Settling permanently in coastal Stratford, where the Connecticut General Court awarded him land in recognition of early colonial service, he left a July 1689 will providing for wife Sarah and sons Deliverance, James, and Jacob.",
+    "bio": priv(1644),
     "isProvisionalExtension": true
   },
   {
@@ -23722,15 +23723,15 @@ export const PEOPLE: PersonNode[] = [
     ],
     "confidenceScore": 93,
     "evidenceGrade": "Provisional",
-    "primarySource": "Plymouth Vital Records (b. Dec. 14 / Oct. 14, 1664 to Hugh Cole & Mary Foxwell); Swansea Vital Records, Book A (m. July 30, 1684; b. Oct. 15, 1689 of daughter Mary Salisbury; d. June 23, 1704); Robert Charles Anderson, FASG, The Great Migration Begins (1995), 1:438–440.",
+    "primarySource": priv(1645),
     "researchClaims": [
       {
         "grade": "Provisional",
-        "claim": "Recorded in Plymouth Colony vital records in late 1664 as daughter of Hugh Cole and Mary Foxwell, evacuated across Mount Hope Bay with her parents when King Philip personally warned Hugh Cole to flee Swansea in June 1675, married survivor William Salisbury Jr. July 30, 1684, and bore Mary (Salisbury) Bullock on Oct. 15, 1689 prior to her June 23, 1704 death. Graded 93% Provisional.",
+        "claim": priv(1646),
         "citation": "Plymouth Colony Records 8:25; Swansea VRs, Book A; Anderson, GMB 1:439."
       }
     ],
-    "bio": "Born in Plymouth in autumn 1664 to shipwright Hugh Cole and Mary Foxwell and raised beside Cole's River in Swansea. Ten years old in June 1675 when Wampanoag Sachem Metacom (King Philip) — remembering years of friendship with her father — released two captured Cole brothers and warned Hugh Cole to evacuate his children to Rhode Island hours before Swansea burned, she later married war survivor William Salisbury Jr. in July 1684.",
+    "bio": priv(1647),
     "isProvisionalExtension": true
   },
   {
@@ -23749,17 +23750,17 @@ export const PEOPLE: PersonNode[] = [
       "mary-foxwell-cole"
     ],
     "spouseNames": [
-      "1st: Mary Foxwell (m. Jan. 8, 1654/55, Plymouth; mother of Anna [Cole] Salisbury)",
+      priv(1648),
       "2nd: Elizabeth (Lettice) Shurtleff Cook (m. Jan. 1, 1688/89)",
       "3rd: Mary (Shelley) Harlow Morton (m. Jan. 30, 1693/94)"
     ],
     "confidenceScore": 94,
     "evidenceGrade": "Provisional",
-    "primarySource": "Barnstaple, Devon Parish Register (bapt. June 29, 1628 to James & Mary Cole); Plymouth Colony Records 8:17 (m. Jan. 8, 1654/55 to Mary Foxwell; Freeman 1657; Swansea Deputy 1673–1689); Swansea VRs, Book A (d. Jan. 22, 1699); Robert Charles Anderson, FASG, The Great Migration Begins (1995), 1:436–440.",
+    "primarySource": priv(1649),
     "researchClaims": [
       {
         "grade": "Provisional",
-        "claim": "Baptized June 29, 1628 at Barnstaple, Devon to James Cole and Mary Tibbes, arrived at Plymouth with his parents in 1633, married Richard Foxwell's daughter Mary Foxwell Jan. 8, 1654/55, co-purchased Mattapoisett/Swansea from Wampanoag leaders, served eight terms as Swansea's Deputy to the Plymouth General Court (1673–1689), and was famously spared by King Philip at the outbreak of the 1675 war out of personal friendship. Graded 94% Provisional.",
+        "claim": priv(1650),
         "citation": "Barnstaple Parish Register (TAG 67:243); Plymouth Colony Records, Vols. 3–6, 8; Anderson, GMB 1:436–440."
       }
     ],
@@ -23768,7 +23769,7 @@ export const PEOPLE: PersonNode[] = [
   },
   {
     "id": "mary-foxwell-cole",
-    "name": "Mary (Foxwell) Cole",
+    "name": priv(1651),
     "gen": 12,
     "genTitle": "Generation 12 · 9th-Great-Grandmother (Provisional)",
     "years": "1635–c. 1688",
@@ -23785,15 +23786,15 @@ export const PEOPLE: PersonNode[] = [
     ],
     "confidenceScore": 93,
     "evidenceGrade": "Provisional",
-    "primarySource": "Rev. John Lothrop's Scituate & Barnstable Church Records (b. Aug. 17, 1635 to Richard Foxwell & Ann Shelley); Plymouth Colony Records 8:17 (m. Jan. 8, 1654/55); Will of Richard Foxwell of Barnstable (1668, Plymouth Wills 2:2:50, naming daughter Mary Cole); Anderson, GMB 1:696–698.",
+    "primarySource": priv(1652),
     "researchClaims": [
       {
         "grade": "Provisional",
-        "claim": "Recorded in Rev. John Lothrop's Barnstable church register as born Aug. 17, 1635 at Scituate to 1630 colonist Richard Foxwell (d. 1668) and 1632 ship Lyon emigrant Ann Shelley, explicitly bequeathed a share in her father's 1668 Barnstable estate as wife of Hugh Cole, and bore ten documented children across Plymouth and Swansea before 1688. Graded 93% Provisional.",
+        "claim": priv(1653),
         "citation": "NEHGR 9:279 (Lothrop Church Records); Plymouth Colony Wills 2:2:50; Anderson, GMB 1:439, 696–698."
       }
     ],
-    "bio": "Born at Scituate on August 17, 1635 to 1630 Massachusetts Bay freeman Richard Foxwell and 1632 ship Lyon passenger Ann Shelley, and recorded by Pilgrim-era pastor Rev. John Lothrop at Barnstable on Cape Cod. Marrying Plymouth shipwright Hugh Cole on January 8, 1654/55, she raised ten children from Plymouth Harbor to frontier Swansea, enduring the family's dramatic 1675 wartime evacuation to Aquidneck Island before returning to rebuild on Cole's River.",
+    "bio": priv(1654),
     "isProvisionalExtension": true
   },
   {
@@ -24870,7 +24871,7 @@ export const PEOPLE: PersonNode[] = [
         "citation": "Barlow (1976), pp. 12–28; Curtis, Descendants of Thomas (5) Buell (1956), p. 31."
       }
     ],
-    "bio": "Early Puritan proprietor of Guilford on Long Island Sound by 1645 and member of the Guilford plantation court. His August 27, 1670 will bequeathed holdings to son William Stevens of Killingworth — making John Stevens a rare cross-parental double ancestor uniting Ryan Hicks’s paternal Bliss–Bennett line with his maternal Muller–Buell line.",
+    "bio": priv(1655),
     "isProvisionalExtension": true
   },
   {
@@ -25330,7 +25331,7 @@ export const PEOPLE: PersonNode[] = [
         "citation": "Plymouth County Registry of Deeds, 60:156 & 96:84; Clarke, Bosworth Genealogy, Part 5."
       }
     ],
-    "bio": "Born in Rochester on Buzzards Bay on August 12, 1713 to Nathaniel Goodspeed II and Sarah King. With his wife Anne Holmes he farmed in Rochester, where Plymouth County real-estate partition deeds (60:156 and 96:84) explicitly prove daughter Sarah and her husband Nehemiah Bosworth Jr. as his heirs.",
+    "bio": priv(1656),
     "isProvisionalExtension": true
   },
   {
@@ -26708,7 +26709,7 @@ export const PEOPLE: PersonNode[] = [
         "citation": "Third Haven MM Minutes (Maryland State Archives); Hinshaw, Vol. I (Cane Creek MM, N.C.)."
       }
     ],
-    "bio": "Born on Maryland’s Eastern Shore the day after Christmas 1725 into the Third Haven Quaker community, he moved south as a boy to the Neuse River settlements of colonial North Carolina, married Ann Farmer in August 1748, and farmed along Love’s Creek and Blood Run within Cane Creek Monthly Meeting in Chatham County until March 1803 — the year before his son Edom Ratcliff Sr. led the family to free-soil Ohio.",
+    "bio": priv(1657),
     "isProvisionalExtension": true
   },
   {
@@ -26774,7 +26775,7 @@ export const PEOPLE: PersonNode[] = [
     "birth": "Sept. 15, 1694 · St. Michaels / Third Haven MM, Talbot Co., Md.",
     "death": "c. 1771 · Dobbs (Lenoir) Co., N.C.",
     "places": "Third Haven MM, Talbot Co., Md. -> Craven / Johnston / Dobbs Co., N.C. (c. 1736)",
-    "role": "Eastern Shore Maryland & North Carolina Quaker Founder",
+    "role": priv(1658),
     "branch": "kimbrell",
     "fatherId": "richard-ratcliff-talbot",
     "motherId": "mary-caterne-ratcliff",
@@ -26794,7 +26795,7 @@ export const PEOPLE: PersonNode[] = [
         "citation": "Third Haven Monthly Meeting Register, Talbot Co., Md. (1694, 1719); Hinshaw, Vol. I (Falling Creek / Contentnea MM)."
       }
     ],
-    "bio": "Born Sept. 15, 1694 on Maryland’s Chesapeake Eastern Shore and married 'in good order' to Sarah Fellows at Third Haven Monthly Meeting on Nov. 26, 1719 (the exact day his brother William married Sarah’s sister Mary Fellows). Around 1736 he led his Quaker household southward to help plant the Lower Falling Creek Friends meeting near Kinston in colonial North Carolina.",
+    "bio": priv(1659),
     "isProvisionalExtension": true
   },
   {
@@ -26837,7 +26838,7 @@ export const PEOPLE: PersonNode[] = [
     "birth": "1661 · Chapel Hill, Rossendale, Lancashire, England",
     "death": "1721 · St. Michaels / Third Haven MM, Talbot Co., Md.",
     "places": "Chapel Hill, Rossendale, Lancashire, England -> Third Haven MM, Talbot Co., Md.",
-    "role": "Lancashire Quaker Emigrant & Eastern Shore Planter",
+    "role": priv(1660),
     "branch": "kimbrell",
     "fatherId": "richard-ratcliff-rossendale",
     "motherId": "alice-rawsthorne-ratcliff",
@@ -26857,7 +26858,7 @@ export const PEOPLE: PersonNode[] = [
         "citation": "Marsden MM Registers (Lancashire); Third Haven MM Minutes, Vol. I (May 13, 1691, Talbot Co., Md.)."
       }
     ],
-    "bio": "Born in 1661 during the Restoration persecution of Lancashire Friends at Chapel Hill in the Forest of Rossendale, he sailed to colonial America in the 1680s and settled at St. Michaels on Maryland’s Eastern Shore, marrying Mary Caterne on May 13, 1691 at historic Third Haven Friends Meeting House — today the oldest surviving frame house of worship in Maryland (built 1682–1684).",
+    "bio": priv(1661),
     "isProvisionalExtension": true
   },
   {
@@ -26893,12 +26894,12 @@ export const PEOPLE: PersonNode[] = [
     "id": "robert-fellows-talbot",
     "name": "Robert Fellows",
     "gen": 12,
-    "genTitle": "Generation 12 · 9th-Great-Grandfather · Buckinghamshire Joiner to Talbot Co., Md.",
+    "genTitle": priv(1662),
     "years": "c. 1665–1719",
     "birth": "c. 1665 · Buckinghamshire, England",
     "death": "1719 · Talbot Co., Md.",
     "places": "High Wycombe, Buckinghamshire, England -> Choptank River, Talbot Co., Md.",
-    "role": "Colonial Maryland Joiner, Carpenter & Landholder",
+    "role": priv(1663),
     "branch": "kimbrell",
     "spouseIds": [
       "sarah-littleboy-fellows"
@@ -26941,11 +26942,11 @@ export const PEOPLE: PersonNode[] = [
     "researchClaims": [
       {
         "grade": "Provisional",
-        "claim": "Married joiner Robert Fellows on Oct. 19, 1690 in High Wycombe, Buckinghamshire, England, and accompanied him to Talbot County, Maryland, where daughters Sarah and Mary Fellows married brothers John and William Ratcliff at Third Haven MM in November 1719.",
+        "claim": priv(1664),
         "citation": "High Wycombe Parish Registers (1690); Third Haven MM Minutes (Nov. 26, 1719)."
       }
     ],
-    "bio": "Buckinghamshire emigrant from High Wycombe who crossed the Atlantic to Maryland’s Eastern Shore in the 1690s with husband Robert Fellows and passed away in 1719 shortly before her daughters’ double Quaker wedding at Third Haven.",
+    "bio": priv(1665),
     "isProvisionalExtension": true
   },
   {
@@ -29651,7 +29652,7 @@ export const LINEAGE_PATHWAYS: LineagePathway[] = [
       "frances-call",
       "ruth-muller",
       "bob-hicks",
-      "ryan-hicks"
+      priv(17)
     ]
   },
   {
@@ -29676,7 +29677,7 @@ export const LINEAGE_PATHWAYS: LineagePathway[] = [
       "frances-call",
       "ruth-muller",
       "bob-hicks",
-      "ryan-hicks"
+      priv(17)
     ]
   },
   {
@@ -29699,7 +29700,7 @@ export const LINEAGE_PATHWAYS: LineagePathway[] = [
       "frances-call",
       "ruth-muller",
       "bob-hicks",
-      "ryan-hicks"
+      priv(17)
     ]
   },
   {
@@ -29723,7 +29724,7 @@ export const LINEAGE_PATHWAYS: LineagePathway[] = [
       "frances-call",
       "ruth-muller",
       "bob-hicks",
-      "ryan-hicks"
+      priv(17)
     ]
   },
   {
@@ -29747,7 +29748,7 @@ export const LINEAGE_PATHWAYS: LineagePathway[] = [
       "frances-call",
       "ruth-muller",
       "bob-hicks",
-      "ryan-hicks"
+      priv(17)
     ]
   },
   {
@@ -29771,7 +29772,7 @@ export const LINEAGE_PATHWAYS: LineagePathway[] = [
       "frances-call",
       "ruth-muller",
       "bob-hicks",
-      "ryan-hicks"
+      priv(17)
     ]
   },
   {
@@ -29795,7 +29796,7 @@ export const LINEAGE_PATHWAYS: LineagePathway[] = [
       "seward-hicks",
       "charles-hicks",
       "bob-hicks",
-      "ryan-hicks"
+      priv(17)
     ]
   },
   {
@@ -29819,7 +29820,7 @@ export const LINEAGE_PATHWAYS: LineagePathway[] = [
       "seward-hicks",
       "charles-hicks",
       "bob-hicks",
-      "ryan-hicks"
+      priv(17)
     ]
   },
   {
@@ -29828,7 +29829,7 @@ export const LINEAGE_PATHWAYS: LineagePathway[] = [
     "subLabel": "Lippe (1751) & Westphalia (1807) -> Boonville & Raytown -> Lee’s Summit",
     "title": "The Missouri Gerding, Lippe-Detmold Biesemeyer & Jackson County Woody Lineages to Lee’s Summit",
     "category": "colonial",
-    "summary": "Traces Ryan Gerding and sons Jack, Kyle, and Nick Gerding across seven Missouri and German generations — from 1751 Lippe-Detmold patriarch Christian Friedrich Biesemeier Sr. and 1848 Hille immigrant Pvt. Christian Heinrich Gerding (Co. I, 54th Enrolled Missouri Militia) through New Franklin farmers John Rudolph Gerding Sr. & Simon F. Biesemeyer, WWII U.S. Navy sailor Leroy George Gerding, WWII U.S. Army veteran Ronald Harold Woody of Raytown, and Mike & Linda (Woody) Gerding of Lee’s Summit.",
+    "summary": priv(1666),
     "chainIds": [
       "friedrich-wilhelm-gerding-hille",
       "christian-gerding",
@@ -29839,11 +29840,11 @@ export const LINEAGE_PATHWAYS: LineagePathway[] = [
       "leroy-gerding",
       "carrie-biesemeyer",
       "ronald-h-woody",
-      "linda-gerding",
-      "mike-gerding",
-      "ryan-gerding",
-      "kelly-gerding",
-      "jack-gerding"
+      priv(27),
+      priv(12),
+      priv(24),
+      priv(19),
+      priv(29)
     ]
   },
   {
@@ -29852,7 +29853,7 @@ export const LINEAGE_PATHWAYS: LineagePathway[] = [
     "subLabel": "Palatine Rhineland (1693) -> Pluckemin -> Fonda -> Syracuse",
     "title": "The Palatine Teeple (Dippel), Montanye & Wood Lineage — Somerset Co., N.J. & Mohawk Valley to Syracuse",
     "category": "colonial",
-    "summary": "Traces great-grandmother Abigail 'Abbie' Wood (Teeple) Hicks (1888–1969) through Fonda and Sloansville back to 18th-century Palatine German emigrant Johann Georg Dippel (d. 1777) and Huguenot-Dutch Montanye settlers in Somerset County, New Jersey.",
+    "summary": priv(1667),
     "chainIds": [
       "johann-georg-dippel",
       "george-jurey-teeple",
@@ -29863,7 +29864,7 @@ export const LINEAGE_PATHWAYS: LineagePathway[] = [
       "abbie-teeple",
       "charles-hicks",
       "bob-hicks",
-      "ryan-hicks"
+      priv(17)
     ]
   },
   {
@@ -29872,7 +29873,7 @@ export const LINEAGE_PATHWAYS: LineagePathway[] = [
     "subLabel": "Rev. War (1776), Vicksburg (1863) & Andersonville POW -> Lafayette",
     "title": "Maternal Kimbrell, Pittser, Ferrell & Coy Lineage — Andersonville & Vicksburg Union Heroes to Lafayette",
     "category": "colonial",
-    "summary": "Traces Mom (Sarah Jane Kimbrell Hicks) and Grandpa Les Kimbrell back through Wingate and Hillsboro to Andersonville POW survivor Pvt. John B. Kimbrell (14th & 4th Ky. Inf.), Vicksburg martyr Pvt. Adam Ferrell (34th Ind. Inf., d. July 26, 1863), 60th Ohio veteran Pvt. John Andrew Pittser, War of 1812 soldier Thomas Coy, and Revolutionary Patriot Pvt. William David Coy.",
+    "summary": priv(1668),
     "chainIds": [
       "william-david-coy",
       "thomas-coy",
@@ -29886,8 +29887,8 @@ export const LINEAGE_PATHWAYS: LineagePathway[] = [
       "grant-kimbrell",
       "mart-kimbrell",
       "les-kimbrell",
-      "sarah-kimbrell",
-      "ryan-hicks"
+      priv(8),
+      priv(17)
     ]
   },
   {
@@ -29896,7 +29897,7 @@ export const LINEAGE_PATHWAYS: LineagePathway[] = [
     "subLabel": "1777 British POW Martyr & 17th W.Va. Union Captain -> Selma & Lafayette",
     "title": "Maternal Holt, McGee, Leeper, Cochran & Miller Lineage — From Raritan & Monongah to Selma and Lafayette",
     "category": "colonial",
-    "summary": "Traces Grandma Gertrude Jane (Holt) Kimbrell (1924–2018) from Selma, Delaware County, Indiana, back to Union Capt. Samuel Holt (Co. I, 17th W.Va. Inf.), Rev. War pensioner Thomas McGee Sr., Ulster Donegal pioneer Henry P. Leeper, frontier ranger Capt. Nathaniel Cochran, and Patriot martyr Capt. Garrett Miller Sr. (d. Oct. 6, 1777 in a British POW prison in New York).",
+    "summary": priv(1669),
     "chainIds": [
       "henry-p-leeper",
       "mary-polly-meyers",
@@ -29912,8 +29913,8 @@ export const LINEAGE_PATHWAYS: LineagePathway[] = [
       "elmer-holt",
       "paul-holt",
       "jane-holt",
-      "sarah-kimbrell",
-      "ryan-hicks"
+      priv(8),
+      priv(17)
     ]
   },
   {
@@ -29922,7 +29923,7 @@ export const LINEAGE_PATHWAYS: LineagePathway[] = [
     "subLabel": "Mom’s Ulster Irish Line · Donegal (c. 1770) -> Monongah -> Selma & Lafayette",
     "title": "Maternal Ulster Irish Lineage — Henry P. Leeper of County Donegal, Ireland to Lafayette",
     "category": "colonial",
-    "summary": "Parallel to Dad’s County Cavan Hicks & Cassidy line, Mom’s side carries its own 18th-century Ulster Irish descent: Henry P. Leeper (c. 1770–1822) sailed from County Donegal, Ulster, married Mary 'Polly' Meyers in New Jersey, blazed 1795 tomahawk boundary rights on the West Fork at Monongah, West Virginia, and descends through Jeff & Dorothea (Leeper) Holt of Selma, Indiana, to Sarah (Kimbrell) Hicks.",
+    "summary": priv(1670),
     "chainIds": [
       "john-leeper-donegal",
       "henry-p-leeper",
@@ -29931,8 +29932,8 @@ export const LINEAGE_PATHWAYS: LineagePathway[] = [
       "jeff-leeper",
       "dorothea-leeper",
       "jane-holt",
-      "sarah-kimbrell",
-      "ryan-hicks"
+      priv(8),
+      priv(17)
     ]
   }
 ]

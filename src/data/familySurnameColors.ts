@@ -1,8 +1,9 @@
+import { priv } from './treePrivate'
 import type { PersonNode } from './familyTreePeople'
 
 /** Extract a person's canonical birth / maiden surname for consistent color-coding across the entire site. */
 export function getPersonSurname(person: PersonNode): string {
-  // 1. Check for parenthesized maiden surname, e.g. "Sarah Jane (Kimbrell) Hicks" -> "Kimbrell"
+  // 1. Check for parenthesized maiden surname, e.g. "Ruth Frances (Muller) Hicks" -> "Muller"
   // Ignore parenthesized alternate given names when followed by "de la ..." (e.g. "Abram (Abraham) de la Montagne")
   if (!/\)\s+de\s+la\s+/i.test(person.name)) {
     const parenMatches = Array.from(person.name.matchAll(/\(([^)]+)\)/g)).map((m) => m[1].trim())
@@ -88,14 +89,14 @@ function normalizeSurname(raw: string): string {
 export function getPersonFirstName(person: PersonNode): string {
   const overrides: Record<string, string> = {
     'bob-hicks': 'Bob',
-    'bill-hicks': 'Bill',
+    [priv(2)]: priv(513),
     'les-kimbrell': 'Les',
-    'bud-kimbrell': 'Bud',
-    'susie-kimbrell': 'Susie',
+    [priv(6)]: priv(7),
+    [priv(514)]: priv(11),
     'jane-holt': 'Jane',
-    'mike-gerding': 'Mike',
-    'maddie-hicks': 'Maddie',
-    'nick-gerding': 'Nick',
+    [priv(12)]: priv(13),
+    [priv(43)]: priv(44),
+    [priv(33)]: priv(34),
   }
   if (overrides[person.id]) return overrides[person.id]
 

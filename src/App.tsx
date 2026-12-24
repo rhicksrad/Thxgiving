@@ -1,5 +1,5 @@
 import { lazy, Suspense, type ComponentType } from 'react'
-import { HashRouter, Navigate, Route, Routes } from 'react-router'
+import { HashRouter, Link, Navigate, Route, Routes } from 'react-router'
 import { AuthProvider, useAuth } from './auth'
 import { isConfigured } from './lib/api'
 import Layout from './components/Layout'
@@ -34,7 +34,13 @@ const Mine = page(() => import('./pages/Mine'))
 const Messages = page(() => import('./pages/Messages'))
 const Gifts = page(() => import('./pages/Gifts'))
 const Pickem = page(() => import('./pages/Pickem'))
-const FamilyTree = page(() => import('./pages/FamilyTree'))
+// The tree's code reads living relatives' details as it loads, so they have to arrive first.
+const FamilyTree = page(async () => {
+  const { loadTreePrivate } = await import('./data/treePrivate')
+  const problem = await loadTreePrivate()
+  if (problem) return { default: () => <TreeUnavailable message={problem} /> }
+  return import('./pages/FamilyTree')
+})
 
 export default function App() {
   if (!isConfigured) return <SetupNeeded />
@@ -49,18 +55,6 @@ export default function App() {
 
 function Gate() {
   const { signedIn, loading, member, me } = useAuth()
-  if (import.meta.env.DEV && !signedIn) {
-    return (
-      <Layout>
-        <Suspense fallback={<div className="loading">Loading…</div>}>
-          <Routes>
-            <Route path="/tree" element={<FamilyTree />} />
-            <Route path="*" element={<Navigate to="/tree" replace />} />
-          </Routes>
-        </Suspense>
-      </Layout>
-    )
-  }
   if (loading || (signedIn && member === null)) return <Splash />
   if (!signedIn) return <Suspense fallback={<Splash />}><Login /></Suspense>
   if (!member) return <NotOnList phone={me?.phone ?? ''} />
@@ -84,6 +78,21 @@ function Gate() {
         </Routes>
       </Suspense>
     </Layout>
+  )
+}
+
+function TreeUnavailable({ message }: { message: string }) {
+  return (
+    <div className="center-screen">
+      <div className="card narrow stack">
+        <h1 className="display">Family tree</h1>
+        <p>{message}</p>
+        <div className="row">
+          <button className="btn gold" onClick={() => window.location.reload()}>Try again</button>
+          <Link className="btn" to="/">Home</Link>
+        </div>
+      </div>
+    </div>
   )
 }
 

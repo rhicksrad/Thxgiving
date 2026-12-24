@@ -1,3 +1,4 @@
+import { priv } from '../data/treePrivate'
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState, type ComponentType } from 'react'
 import { useSearchParams } from 'react-router'
 import '../styles/familyTree.css'
@@ -85,26 +86,26 @@ const DOCK_ITEMS: { id: ActiveTab; label: string }[] = [
 ]
 
 const EGO_SWITCHER_IDS = [
-  'ryan-hicks',
-  'sarah-kimbrell',
-  'kelly-gerding',
-  'ryan-gerding',
-  'kevin-hicks',
-  'cindy-hicks',
-  'jack-gerding',
-  'kyle-gerding',
-  'nick-gerding',
-  'avery-hicks',
-  'carson-hicks',
-  'xavier-hicks',
-  'maddie-hicks',
+  priv(17),
+  priv(8),
+  priv(19),
+  priv(24),
+  priv(21),
+  priv(35),
+  priv(29),
+  priv(31),
+  priv(33),
+  priv(37),
+  priv(39),
+  priv(41),
+  priv(43),
   'bob-hicks',
   'charles-hicks',
   'les-kimbrell',
-  'bill-hicks',
-  'john-c-hicks',
-  'mike-gerding',
-  'linda-gerding',
+  priv(2),
+  priv(3),
+  priv(12),
+  priv(27),
 ]
 
 export default function FamilyTree() {
@@ -246,7 +247,7 @@ export default function FamilyTree() {
     return out
   }, [profileList, lookupSignedUrl])
 
-  const egoPerson = PEOPLE_MAP[egoPersonId] ?? PEOPLE_MAP['ryan-hicks']
+  const egoPerson = PEOPLE_MAP[egoPersonId] ?? PEOPLE_MAP[priv(17)]
 
   const resolveAvatar = useCallback(
     (pid: string) => {
@@ -438,8 +439,9 @@ export default function FamilyTree() {
                       {[
                         { id: 'all', label: 'All Artifacts (Default)' },
                         { id: 'real-people', label: 'Real Family Photos' },
-                        { id: 'originals', label: 'Photographs, Scans & Maps' },
-                        { id: 'scan', label: 'Census, Manifests & Plates' },
+                        { id: 'originals', label: 'All Real Pictures' },
+                        { id: 'scan', label: 'Scanned Pages & Photos' },
+                        { id: 'summary', label: 'Summaries & Records to Find' },
                         { id: 'mayflower', label: 'Mayflower & Plymouth' },
                         { id: 'colonial', label: 'Colonial & Revolution' },
                         { id: 'herkimer', label: 'Cavan, NY & Heartland' },

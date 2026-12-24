@@ -1,3 +1,4 @@
+import { priv } from '../data/treePrivate'
 import {
   useCallback,
   useEffect,
@@ -108,6 +109,8 @@ type ExtendedPersonNode = PersonNode & {
   researchClaims?: ResearchClaimNote[]
 }
 
+const REAL_PICTURE_COUNT = ARCHIVAL_DOCS.filter((d) => d.mediaKind !== 'summary').length
+
 const GRADE_COLORS: Record<EvidenceGradeLabel, { bg: string; fg: string; dot: string }> = {
   Established: { bg: 'rgba(54, 128, 92, 0.13)', fg: '#256446', dot: '#36805C' },
   Provisional: { bg: 'rgba(186, 130, 42, 0.15)', fg: '#8A5B14', dot: '#C4882B' },
@@ -122,31 +125,10 @@ function inferPersonGrade(p: ExtendedPersonNode): EvidenceGradeLabel {
   return 'Established'
 }
 
-function inferConfidenceScore(p: ExtendedPersonNode, docsCount: number): number {
-  if (typeof p.confidenceScore === 'number') return p.confidenceScore
-  const g = inferPersonGrade(p)
-  if (g === 'Provisional') return 91
-  if (p.gen <= 4) return 99
-  if (docsCount >= 4) return 98
-  if (docsCount >= 2) return 96
-  return 95
-}
-
 function inferPrimaryCitation(p: ExtendedPersonNode, docs: ArchivalDoc[]): string {
   if (p.primarySource) return p.primarySource
-  if (docs.length > 0) {
-    return `${docs[0].title} (${docs[0].repository})`
-  }
-  if (p.branch === 'mayflower') {
-    return 'GSMD Mayflower Families Through Five Generations (Silver Books) & Plymouth Colony Vital/Probate Records'
-  }
-  if (p.branch === 'bliss') {
-    return 'Vital Record of Rehoboth (1642–1896), NEHGR Scholarly Corrections & Herkimer Co. Federal Census Schedules'
-  }
-  if (p.branch === 'gerding') {
-    return 'U.S. Federal Census Schedules (Cooper & Warren Co., Mo.), Boonville Parish Registers & Family Archives'
-  }
-  return 'U.S. Federal Census Schedules, County Vital/Marriage Registers & Corroborated Gravestone Inscriptions'
+  const shown = docs.find((d) => d.mediaKind !== 'summary')
+  return shown ? `${shown.title} (${shown.repository})` : 'No source named yet'
 }
 
 function buildPersonClaims(p: ExtendedPersonNode, docs: ArchivalDoc[]): ResearchClaimNote[] {
@@ -375,7 +357,6 @@ export function PersonSlideOverDrawer({
   const heroImageUrl = liveAvatarByPersonId?.[person.id] ?? personVisual.imageUrl
   const relLabel = getRelationshipToEgo(egoPersonId, person.id)
   const grade = inferPersonGrade(person)
-  const confPct = inferConfidenceScore(person, personDocs.length)
   const gradeStyle = GRADE_COLORS[grade]
   const claims = buildPersonClaims(person, personDocs)
   const currentStopId = activeStopId || journeyStops[0]?.id || ''
@@ -419,7 +400,7 @@ export function PersonSlideOverDrawer({
               </span>
             )}
             {isProvisionalNode(person) && (
-              <span className="utv-avatar-qbadge" title="75–94% Provisional Confidence">
+              <span className="utv-avatar-qbadge" title="Not proven yet">
                 ?
               </span>
             )}
@@ -445,9 +426,9 @@ export function PersonSlideOverDrawer({
               <span
                 className="utv-surname-pill"
                 style={{ background: gradeStyle.bg, color: gradeStyle.fg }}
-                title={`Genealogical verification confidence: ${confPct}% (${grade})`}
+                title={`How the tree grades this link: ${grade}`}
               >
-                {confPct}% · {grade}
+                {grade}
               </span>
               <span>{person.years}</span>
               <span>·</span>
@@ -525,12 +506,12 @@ export function PersonSlideOverDrawer({
                 <div className="utv-provisional-callout-head">
                   <span className="utv-prov-qcircle">?</span>
                   <strong>
-                    Provisional Ancestor · {confPct}% Confidence (75%–95% Dotted-Border Tier)
+                    Not proven yet
                   </strong>
                 </div>
                 <p className="utv-provisional-callout-body">
                   {person.researchClaims?.[0]?.claim ??
-                    `Included in the 75%–94% provisional outer-ring expansion based on ${inferPrimaryCitation(person, personDocs)}. Marked with a dotted border and "?" pending an explicit primary parish or probate bridge elevating certainty above 95%.`}
+                    `This link still needs a record that proves it. The tree goes by: ${inferPrimaryCitation(person, personDocs)}.`}
                 </p>
               </div>
             )}
@@ -826,7 +807,7 @@ export function PersonSlideOverDrawer({
         {tab === 'sources' && (
           <div className="utv-sources-flow">
             <div className="utv-section-kicker">
-              Attached Record Images, Facsimiles &amp; Photographs ({personDocs.length})
+              Pictures, pages &amp; summary cards ({personDocs.length})
             </div>
             <div className="utv-doc-grid">
               {personDocs.map((doc) => (
@@ -839,7 +820,7 @@ export function PersonSlideOverDrawer({
                   {doc.imageUrl && <img src={doc.imageUrl} alt={doc.title} loading="lazy" />}
                   <div className="utv-doc-card-body">
                     <div className="utv-doc-year">
-                      {doc.year} · {doc.mediaKind}
+                      {doc.year} · {doc.mediaKind === 'summary' ? 'not a scan' : doc.mediaKind}
                     </div>
                     <div className="utv-doc-title">{doc.title}</div>
                     <div className="utv-doc-repo">{doc.repository}</div>
@@ -859,10 +840,10 @@ export function PersonSlideOverDrawer({
               <span className="tb-branch-dot" style={{ background: gradeStyle.dot }} />
               <div>
                 <div style={{ fontWeight: 700, color: gradeStyle.fg, fontSize: 12.5 }}>
-                  Evidentiary Status: {grade} · {confPct}% Primary-Record Confidence
+                  How the tree grades this link: {grade}
                 </div>
                 <div style={{ fontSize: 11.5, opacity: 0.85, marginTop: 2 }}>
-                  Primary Citation: {inferPrimaryCitation(person, personDocs)}
+                  Source the tree names: {inferPrimaryCitation(person, personDocs)}
                 </div>
               </div>
             </div>
@@ -911,8 +892,8 @@ export function PersonSlideOverDrawer({
               <div>
                 <strong>Master GEDCOM ID:</strong> <code>@{person.id}@</code> in{' '}
                 <a
-                  href="./docs/tree/hicks-family-master.ged"
-                  download="hicks-family-master.ged"
+                  href={priv(2215)}
+                  download={priv(2216)}
                   style={{ color: surnameColor, fontWeight: 600 }}
                 >
                   hicks-family-master.ged
@@ -1347,7 +1328,7 @@ export function MuseumArtifactLightbox({
               </div>
               {isAiGeneratedVisual(doc.imageUrl, doc.id, doc.repository) && (
                 <div className="utv-ai-fineprint is-lightbox">
-                  AI-generated historical illustration · Grounded in verified archival records
+                  AI-generated illustration, not a real likeness
                 </div>
               )}
             </div>
@@ -1491,7 +1472,7 @@ const PLACE_HUBS: PlaceHub[] = [
     lng: -87.0611,
     imageUrl: './docs/tree/purdue-bell-tower.jpg',
     summary:
-      'Northwestern Indiana home of Kevin & Cindy Hicks and fourth-generation Purdue Boilermaker Avery Hicks alongside Carson, Xavier, and Maddie Hicks.',
+      priv(2217),
     keywords: ['valparaiso', 'porter co'],
   },
   {
@@ -1612,7 +1593,7 @@ const PLACE_HUBS: PlaceHub[] = [
     lng: -74.9183,
     imageUrl: './docs/tree/wanakena-footbridge-adirondacks.jpg',
     summary:
-      'Northern Adirondack pine woods along the Oswegatchie River and Cranberry Lake at Wanakena — Bob and Sarah Hicks’s cherished annual summer family camp eighty miles north of old Salisbury Center.',
+      priv(2218),
     keywords: ['wanakena', 'cranberry lake', 'st. lawrence co'],
   },
   {
@@ -1640,7 +1621,7 @@ const PLACE_HUBS: PlaceHub[] = [
   {
     id: 'hub-boston-bay',
     label: 'Boston, Hingham, Salem & Weymouth',
-    regionSub: 'Massachusetts Bay & North Shore',
+    regionSub: priv(2219),
     lat: 42.345,
     lng: -70.985,
     imageUrl: './docs/tree/summary-art/cp-1648-hingham-ship-church.jpg',
@@ -1700,7 +1681,7 @@ const PLACE_HUBS: PlaceHub[] = [
     lng: -92.64,
     imageUrl: './docs/tree/boonville-missouri-river.jpg',
     summary:
-      'Central Missouri Katy Trail & Boonslick heartland: New Franklin & Immanuel Evangelical Church (John Rudolph & Emma Dickmann Gerding; Simon & Ottilie Schroer Biesemeyer), Boonville (WWII Navy veteran Leroy & Carrie Gerding), Lake of the Ozarks, and Mizzou’s Francis Quadrangle in Columbia (where Kelly Hicks and Ryan Gerding met).',
+      priv(2220),
     keywords: ['boonville', 'cooper co', 'new franklin', 'howard co., mo', 'fayette, mo', 'columbia, mo', 'mizzou', 'boone co., mo', 'ozarks'],
   },
   {
@@ -1711,7 +1692,7 @@ const PLACE_HUBS: PlaceHub[] = [
     lng: -94.42,
     imageUrl: './docs/tree/wm-lees-summit-historic-downtown.jpg',
     summary:
-      'Western Missouri communities: Raytown (Merle & Mickey Woody, WWII Army veteran Ronald H. & W. Louise Woody, early home of Mike & Linda Woody Gerding), St. Joseph (Charles Henry Tiedt & Adria Harris), Sterling/David City, Nebraska (Cpl. Conrad Biesemeier), and Lee’s Summit (home of Mike & Linda Gerding and Ryan, Kelly, Jack, Kyle & Nick Gerding).',
+      priv(2221),
     keywords: ['lee’s summit', "lee's summit", 'raytown', 'kansas city', 'jackson co., mo', 'st. joseph', 'buchanan co', 'bates co., mo', 'nebraska', 'neb.'],
   },
   {
@@ -1787,8 +1768,8 @@ const TIMELAPSE_MILESTONES: { start: number; end: number; headline: string }[] =
   { start: 1867, end: 1913, headline: '1875–1910 · Salisbury Center General Store, Katy Railroad to New Franklin & Hoosier Farmsteads' },
   { start: 1914, end: 1940, headline: '1918–1940 · Syracuse, Boonville, Raytown, Wingate, Hillsboro & Selma Converge Toward Mid-Century' },
   { start: 1941, end: 1951, headline: '1941–1948 · WWII: Mark 53 Proximity Fuze in Syracuse/Rochester, U.S. Navy Fleet & Tokyo Bay' },
-  { start: 1952, end: 1979, headline: '1953–1976 · Two Workshops on the Wabash; Bob & Sarah Wed (1970); Sagamore of the Wabash (Oct. 13, 1976)' },
-  { start: 1980, end: 2027, headline: '1981–2026 · Next Generation Out in the World: Purdue, U.S. Navy (Xavier) & Opera in Berlin (Nick)' },
+  { start: 1952, end: 1979, headline: priv(2222) },
+  { start: 1980, end: 2027, headline: priv(2223) },
 ]
 
 // Strict Euro-American Family Corridor bounds — crops out empty Russia, China, Asia,
@@ -3682,7 +3663,7 @@ export function CohesiveSummaryView({
 
                 <div className="tb-popover-kicker">Downloads &amp; Export</div>
                 <a
-                  href="./docs/tree/hicks-family-story-farsi.pdf"
+                  href={priv(2224)}
                   download="Hicks-Family-Story-Farsi.pdf"
                   className="tb-pop-item"
                   style={{ textDecoration: 'none' }}
@@ -3691,8 +3672,8 @@ export function CohesiveSummaryView({
                   <span>📕 داستان خانواده به فارسی (Farsi PDF)</span>
                 </a>
                 <a
-                  href="./docs/tree/hicks-family-master.ged"
-                  download="hicks-family-master.ged"
+                  href={priv(2215)}
+                  download={priv(2216)}
                   className="tb-pop-item"
                   style={{ textDecoration: 'none' }}
                   onClick={() => setSummaryOptOpen(false)}
@@ -3862,11 +3843,11 @@ export function CohesiveSummaryView({
                             type="button"
                             className="utv-book-img-btn"
                             onClick={() => onOpenDoc?.('doc-sagamore-wabash-1976')}
-                            title="Inspect Bob Hicks’s original Oct. 13, 1976 Sagamore of the Wabash certificate in full resolution"
+                            title={priv(2225)}
                           >
                             <img
                               src="./docs/tree/bob-hicks-sagamore-of-the-wabash-1976.jpg"
-                              alt="Original framed October 13, 1976 State of Indiana Sagamore of the Wabash commission awarded to Robert P. Hicks and signed by Governor Otis R. Bowen, M.D."
+                              alt={priv(2226)}
                               className="utv-book-img is-framed-doc"
                               loading="lazy"
                             />
@@ -3879,7 +3860,7 @@ export function CohesiveSummaryView({
                             </span>
                             {lang === 'fa'
                               ? 'فرمانِ قاب‌شده و ممهور به مهر برجستهٔ طلاییِ «ساگامورِ واباش» به نام رابرت پی. هیکس (Robert P. Hicks) با امضای فرماندار ایندیانا، دکتر اوتیس آر. بوئن — به‌پاسِ «انسانیت در زیستن، وفاداری در دوستی، خِرَد در مشورت و الهام‌بخشی در رهبری».'
-                              : 'Original gold-sealed Sagamore of the Wabash commission bestowed upon twenty-six-year-old Robert P. Hicks at Indianapolis on October 13, 1976, and signed by Governor Otis R. Bowen, M.D., citing “his Humanity in Living, his Loyalty in Friendship, his Wisdom in Council, and his Inspiration in Leadership.”'}
+                              : priv(2227)}
                           </figcaption>
                         </figure>
                       )}
@@ -3891,12 +3872,12 @@ export function CohesiveSummaryView({
                           <button
                             type="button"
                             className="utv-book-img-btn"
-                            onClick={() => onOpenDoc?.('doc-kyle-gerding-mid-america-emmy')}
-                            title="Inspect Kyle Gerding’s 50th Annual Mid-America Emmy Award broadcast card in full resolution"
+                            onClick={() => onOpenDoc?.(priv(186))}
+                            title={priv(2228)}
                           >
                             <img
-                              src="./docs/tree/kyle-gerding-mid-america-emmy.jpg"
-                              alt="50th Annual Mid-America Emmy Awards presentation card honoring Kyle Gerding and Andrea Firestone at KSDK St. Louis in Category 203 Evening Newscast — Larger Markets (1–49) for House Explosion 5PM"
+                              src={priv(184)}
+                              alt={priv(2229)}
                               className="utv-book-img is-framed-doc"
                               loading="lazy"
                             />
@@ -3908,8 +3889,8 @@ export function CohesiveSummaryView({
                                 : 'Next-Generation Milestone · 50th Annual Mid-America Emmy Awards'}
                             </span>
                             {lang === 'fa'
-                              ? 'لوحِ معرفیِ پنجاهمین دورهٔ جوایز اِمی (Mid-America Emmys) در بخش ۲۰۳ «خبر شامگاهی — بازارهای بزرگ»: برنامهٔ «House Explosion 5PM» از شبکهٔ KSDK سنت‌لوئیس به تهیه‌کنندگیِ کایل گردینگ (Kyle Gerding) و آندریا فایرستون — پیش از همکار شدن کایل با مادرش کِلی (هیکس) گردینگ در یک سازمان خبری.'
-                              : '50th Annual Mid-America Emmy Awards presentation card honoring Kyle Gerding and Andrea Firestone at KSDK (5 On Your Side, St. Louis) in Category 203: Evening Newscast — Larger Markets (1–49) for “House Explosion 5PM,” ahead of Kyle teaming up at a news organization alongside his mother Kelly (Hicks) Gerding.'}
+                              ? priv(2230)
+                              : priv(2231)}
                           </figcaption>
                         </figure>
                       )}
@@ -4010,11 +3991,13 @@ export function CohesiveSummaryView({
                 <em>Conflicted</em>, or <em>Rejected</em>; (3) treat any online tree, index, or
                 memorial biography as a lead until corroborated by an original record; (4) maintain
                 one master GEDCOM 5.5.1 file citing the source for every fact; and (5) preserve
-                record facsimiles and life stories side by side.
+                record facsimiles and life stories side by side. Those are the aims, not a promise: many
+                links are still marked as not proven, and some of what is written here hasn’t been checked.
               </p>
               <p className="utv-colophon-p">
-                Principal repositories cited across {PEOPLE.length} documented relatives and{' '}
-                {ARCHIVAL_DOCS.length.toLocaleString()} preserved plates include FamilySearch parish
+                The tree has {PEOPLE.length} people and {REAL_PICTURE_COUNT.toLocaleString()} real
+                pictures and pages. The other {(ARCHIVAL_DOCS.length - REAL_PICTURE_COUNT).toLocaleString()}{' '}
+                entries are summary cards drawn from the tree, not records. Sources it names include FamilySearch parish
                 &amp; probate microfilms, National Archives (NARA) Castle Garden passenger manifests
                 and federal census schedules (1790–1950), GSMD <em>Mayflower Families</em> Silver
                 Books, <em>NEHGR</em> &amp; <em>TAG</em> scholarly corrections, Internet Archive

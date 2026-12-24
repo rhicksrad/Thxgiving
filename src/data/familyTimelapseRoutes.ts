@@ -1,3 +1,4 @@
+import { priv } from './treePrivate'
 import { BESPOKE_PORTRAITS } from './familyBespokePortraits'
 import { getPersonFirstName, getPersonSurname, getSurnameHex } from './familySurnameColors'
 import { getPersonVisual, isAiGeneratedVisual } from './familyTreeDocs'
@@ -198,9 +199,9 @@ const MAYFLOWER_1620_FORMATION: string[] = [
 const HICKS_1953_PURDUE_FORMATION: string[] = [
   'charles-hicks',
   'ruth-muller',
-  'bill-hicks',
+  priv(2),
   'bob-hicks',
-  'john-c-hicks',
+  priv(3),
 ]
 
 const CAVAN_FAMINE_FORMATION: string[] = [
@@ -231,15 +232,15 @@ const QUAKER_1804_OHIO_FORMATION: string[] = [
 ]
 
 const CORE_SPOTLIGHT_IDS = new Set<string>([
-  'jack-gerding',
-  'kyle-gerding',
-  'nick-gerding',
-  'kelly-gerding',
-  'ryan-gerding',
+  priv(29),
+  priv(31),
+  priv(33),
+  priv(19),
+  priv(24),
   'bob-hicks',
-  'sarah-kimbrell',
-  'mike-gerding',
-  'linda-gerding',
+  priv(8),
+  priv(12),
+  priv(27),
   'charles-hicks',
   'ruth-muller',
   'les-kimbrell',
@@ -248,14 +249,14 @@ const CORE_SPOTLIGHT_IDS = new Set<string>([
   'carrie-biesemeyer',
   'ronald-h-woody',
   'louise-tiedt-woody',
-  'bill-hicks',
-  'john-c-hicks',
-  'kevin-hicks',
-  'avery-hicks',
-  'carson-hicks',
-  'xavier-hicks',
-  'maddie-hicks',
-  'ryan-hicks',
+  priv(2),
+  priv(3),
+  priv(21),
+  priv(37),
+  priv(39),
+  priv(41),
+  priv(43),
+  priv(17),
 ])
 
 function hashString(str: string): number {
@@ -1552,7 +1553,7 @@ function buildCuratedHistoricalLegs(
     ]
   }
 
-  // 8. 1953 SYRACUSE -> PURDUE / LAFAYETTE FAMILY MOVE (Charles, Ruth, Bill, Bob, John C. Hicks)
+  // 8. 1953 SYRACUSE -> PURDUE / LAFAYETTE FAMILY MOVE (Charles and Ruth Hicks with their sons)
   if (HICKS_1953_PURDUE_FORMATION.includes(person.id)) {
     const legs: PersonMotionLeg[] = []
 
@@ -1581,7 +1582,7 @@ function buildCuratedHistoricalLegs(
       id: `${person.id}-syracuse-purdue-1953`,
       kind: 'overland',
       anchorYear: 1953,
-      departYear: person.id === 'john-c-hicks' ? 1952.0 : 1950.8,
+      departYear: person.id === priv(3) ? 1952.0 : 1950.8,
       arriveYear: 1955.8,
       fromLabel: 'Syracuse, Onondaga Co., N.Y.',
       toLabel: 'Purdue University & Lafayette, Ind.',
@@ -1596,9 +1597,9 @@ function buildCuratedHistoricalLegs(
       ]),
     })
 
-    if (person.id === 'bill-hicks' && coordsDistanceDeg(WP.lafayetteIn, finalCoord) > 0.35) {
+    if (person.id === priv(2) && coordsDistanceDeg(WP.lafayetteIn, finalCoord) > 0.35) {
       legs.push({
-        id: 'bill-hicks-purdue-indianapolis',
+        id: priv(515),
         kind: 'overland',
         anchorYear: 1969,
         departYear: 1966.5,
@@ -1610,9 +1611,9 @@ function buildCuratedHistoricalLegs(
       })
     }
 
-    if (person.id === 'john-c-hicks' && coordsDistanceDeg(WP.lafayetteIn, finalCoord) > 0.35) {
+    if (person.id === priv(3) && coordsDistanceDeg(WP.lafayetteIn, finalCoord) > 0.35) {
       legs.push({
-        id: 'john-c-hicks-lafayette-swayzee',
+        id: priv(516),
         kind: 'overland',
         anchorYear: 1977,
         departYear: 1974.5,

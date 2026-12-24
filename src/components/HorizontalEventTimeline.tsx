@@ -822,23 +822,23 @@ export function HorizontalEventTimeline({
                       </span>
                     </div>
                     <p className="utv-civil-allegiance-lead">
-                      <strong>Exhaustive Direct, Brother, Uncle &amp; First-Cousin Audit Across Every Branch:</strong> Expanding beyond direct ancestors to every verified brother, stepbrother, brother-in-law, uncle, and male first cousin across 8 states reveals <strong>47 uniformed Union soldiers &amp; sailors</strong> (plus <strong>1 July 1863 Union Draft registrant</strong> and <strong>7 verified 2nd-cousin Union soldiers</strong> = <strong>54 uniformed Union men</strong>) and <strong>0 Confederates</strong>—even across bitterly divided slaveholding Border States (<strong>Kentucky</strong>, <strong>breakaway Western Virginia</strong>, and <strong>Missouri</strong>):
+                      <strong>Direct ancestors, brothers, uncles &amp; first cousins found so far:</strong> The tree counts <strong>47 uniformed Union soldiers &amp; sailors</strong> (plus <strong>1 July 1863 Union Draft registrant</strong> and <strong>7 verified 2nd-cousin Union soldiers</strong> = <strong>54 uniformed Union men</strong>) and has found <strong>no Confederates</strong>. A few of these men, John B. Kimbrell among them, still need a record tying the soldier to the family—even across bitterly divided slaveholding Border States (<strong>Kentucky</strong>, <strong>breakaway Western Virginia</strong>, and <strong>Missouri</strong>):
                     </p>
                     <div className="utv-civil-state-grid">
                       <div className="utv-civil-state-item">
-                        <strong>Ryan Hicks Paternal · NY, MI, OH &amp; W.Va. (15 Uniformed + 1 Draft · 0 CSA)</strong>
+                        <strong>Hicks side · NY, MI, OH &amp; W.Va. (15 Uniformed + 1 Draft · 0 CSA)</strong>
                         <span>Pvt. James B. Hicks (16th N.Y. Heavy Art.), brother Robert Hicks Sr. (July 1863 N.Y. Draft), Lt. Samuel L. Bliss (N.Y. Militia), Seaman Jesse M. Buell (U.S. Navy), Sarah Dockstader Bliss’s 3 brothers—Pvt. Daniel Doxtader (36th Ind., d. Nashville 1862), Pvt. Philander Doxtader (115th N.Y., arm lost Deep Bottom) &amp; Shiloh survivor Sgt. Albert Doxtader (36th Ind.)—plus Pvt. Dexter E. Buell (14th N.Y. Heavy Art.), Maj. M. D. L. Buell (144th Ohio), 1st Lt. Homer D. Call (76th N.Y. POW), and Henry Call’s 6 Purinton 1st cousins (led by 1st Lt. Alfred B. Purinton, 4th Mich. Cav. at Jefferson Davis’s capture, Pvt. Joel Purinton [61st N.Y., d. 1864], and Pvts. Thomas &amp; Oscar Purinton in the 6th W.Va. Inf.).</span>
                       </div>
                       <div className="utv-civil-state-item">
-                        <strong>Ryan Hicks Maternal · IN, OH, KY &amp; W.Va. (27 Uniformed Union · 0 CSA)</strong>
+                        <strong>Kimbrell &amp; Holt side · IN, OH, KY &amp; W.Va. (27 Uniformed Union · 0 CSA)</strong>
                         <span>Direct ancestors Pvt. Adam Ferrell (34th Ind., d. Vicksburg 1863), Pvt. John A. Pittser (60th Ohio), Andersonville survivor Pvt. John B. Kimbrell (14th Ky. Cav. &amp; 4th Ky. Mtd. Inf.) &amp; Capt. Samuel Holt (6th &amp; 17th W.Va. Inf.), plus 23 brothers &amp; 1st cousins: brother Cpl. David B. Kimbrell (8th Ky. Inf., Lookout Mountain), uncle Cpl. Edom Ratcliff III (101st Ind.), Gold-Star kin Pvt. George A. Coy (123rd Ind., d. 1864), Pvt. John Coy (Ind. Inf.), Andersonville martyr Pvt. Joseph N. Stutler (W.Va., d. 1864) &amp; Pvt. William H. Cochran (4th W.Va. Cav., d. 1865), alongside 17 more Pitzer, Shrack, Stutler, Upton, McGee, Gandy, Howard, Hartley, Orr &amp; Cochran Union soldiers.</span>
                       </div>
                       <div className="utv-civil-state-item">
-                        <strong>Mike Gerding German-Missouri · MO &amp; IA (5 Uniformed Union · 0 CSA / 0 MSG)</strong>
+                        <strong>Gerding side · MO &amp; IA (5 Uniformed Union · 0 CSA / 0 MSG)</strong>
                         <span>Pvt. Christian Heinrich Gerding (Co. I, 54th Enrolled Mo. Militia), Cpl. Conrad Biesemeier (Co. D, 5th Iowa Cav.), Gold-Star brother Pvt. Friedrich Christian Biesemeier (Co. D, 5th Iowa Cav., mortally wounded Pulaski, d. Jan. 14, 1865), Gerding son-in-law Cpl. August Phillip Altheide (Co. D, 4th Mo. Cav., Pea Ridge), and Schroer brother-in-law Pvt. Herman Rudolph Lefholz (Co. K, 49th Mo. Inf., Spanish Fort).</span>
                       </div>
                       <div className="utv-civil-state-item">
-                        <strong>Linda (Woody) Gerding Branch · Western Missouri (0 Civil War Combatants)</strong>
+                        <strong>Woody side · Western Missouri (0 Civil War Combatants)</strong>
                         <span>Tiedt ancestors immigrated from Germany post-war; pre-1900 offline vital-record brick walls behind Merle/Mickey Woody &amp; Adria Harris link to 0 Union or Confederate soldiers, with military service beginning in WWII (Ronald H. Woody, U.S. Army 1945–47).</span>
                       </div>
                     </div>

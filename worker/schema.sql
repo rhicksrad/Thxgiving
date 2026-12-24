@@ -386,3 +386,13 @@ create table if not exists pickem_live (
   detail     text,
   updated_at text not null
 );
+-- Family tree: the words and pictures about living relatives, which stay out of the public code (tree.js).
+-- The site's code asks for text by number, priv(n). Once filled in, this table is the only copy: edit rows here.
+create table if not exists tree_private (
+  n     integer primary key,
+  value text not null
+);
+create table if not exists tree_private_files (
+  path text primary key, -- the path the tree uses, e.g. ./docs/tree/photo.jpg
+  key  text not null     -- where it is in R2
+);

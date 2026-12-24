@@ -8,6 +8,7 @@ Everything behind the site, on Cloudflare's free plan:
 | [`schema.sql`](schema.sql) | The D1 (SQLite) database. Safe to re-run; the deploy workflow runs it every time |
 | [`files.js`](files.js) | Photos and videos in R2: uploads, signed links, deletes |
 | [`dm.js`](dm.js) | Private messages: stores only locked text (see below) |
+| [`tree.js`](tree.js) | The family tree's words and pictures about living relatives, which stay out of the public code |
 | [`live.js`](live.js) | The Durable Object that sends every change to everyone's screen over a WebSocket |
 | [`wrangler.toml`](wrangler.toml) | Which D1 database, R2 bucket and Durable Object it uses |
 
@@ -77,6 +78,7 @@ All JSON. "Family" = signed in, and the number is on the family list.
 | `GET /me/key`, `PUT /me/key` | family | Your sealed private-message key; a new key pair |
 | `GET /dm`, `POST /dm`, `GET /dm/unread`, `GET /dm/keys` | family | Your conversations; start one; unread count; public keys |
 | `GET/POST /dm/:id/messages`, `POST /dm/:id/read`, `DELETE /dm/messages/:id` | people in it (delete: yours) | Private messages (sealed) |
+| `GET /tree/private` | family | What the tree's `priv(n)` numbers stand for, and signed links to its private pictures |
 | `GET /activity` | family | The latest from everyone else, for the bell |
 | `GET /live?token=…` | family | WebSocket of every change: `{ table, op: insert/update/delete, row }` |
 | `POST /sign`, `PUT /o/<path>`, `POST /delete`, `POST /hashes`, `GET /usage` | family (uploads, deletes: your folder) | Files in R2 |

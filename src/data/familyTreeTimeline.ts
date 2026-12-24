@@ -1,3 +1,4 @@
+import { priv } from './treePrivate'
 export type CrisisCategory = 'war' | 'famine' | 'migration' | 'modern'
 
 export interface WorldTimelineEvent {
@@ -247,7 +248,7 @@ export const WORLD_TIMELINE: WorldTimelineEvent[] = [
     worldContext:
       'Virulent pre-antibiotic waves of rural diphtheria and scarlet fever preceded the American Civil War (1861–1865), which tore Border States like Kentucky, western Virginia, and Missouri house against house and claimed more than 620,000 lives from Vicksburg and Andersonville to Petersburg.',
     familyParticipation:
-      'Exhaustive Direct, Brother, Uncle & First-Cousin Audit — 100% Union (47 uniformed immediate-kin Union servicemen + 1 July 1863 Union Draft registrant + 7 verified 2nd-cousin Union soldiers = 55 Union men, 0 Confederate): (1) Ryan Hicks’s Paternal NY / New England Lines (15 uniformed + 1 draft, 0 CSA): Pvt. James B. Hicks (16th N.Y. Heavy Art.), brother Robert Hicks Sr. (July 1863 N.Y. Draft), Lt. Samuel L. Bliss (N.Y. Militia), Seaman Jesse M. Buell (U.S. Navy), Sarah Dockstader Bliss’s 3 brothers (Pvt. Daniel Doxtader [36th Ind., d. Nashville 1862], amputee Pvt. Philander Doxtader [115th N.Y.] & Shiloh survivor Sgt. Albert Doxtader), Pvt. Dexter E. Buell (14th N.Y. Heavy Art.), Maj. M. D. L. Buell (144th Ohio), 1st Lt. Homer D. Call (76th N.Y. POW), and Henry DeWitt Call’s 6 Purinton 1st cousins (including 1st Lt. Alfred B. Purinton [4th Mich. Cav., capture of Jefferson Davis] and Pvts. Thomas & Oscar Purinton in the 6th W.Va. Inf.). (2) Ryan Hicks’s Maternal IN, OH, KY & W.Va. Lines (27 uniformed Union, 0 CSA): Vicksburg martyr Pvt. Adam Ferrell (34th Ind.), Pvt. John A. Pittser (60th Ohio), Andersonville survivor Pvt. John B. Kimbrell (14th Ky. Cav. & 4th Ky. Mtd. Inf.) & brother Cpl. David B. Kimbrell (8th Ky. Inf., Lookout Mountain), Capt. Samuel Holt (6th & 17th W.Va. Inf.), plus 22 Ratcliff, Coy, Pitzer, Shrack, Stutler, Upton, McGee, Gandy, Howard, Hartley, Orr & Cochran brothers and 1st cousins (including Gold-Star dead Pvt. George A. Coy, Pvt. John Coy, Andersonville martyr Pvt. Joseph N. Stutler & Pvt. William H. Cochran). (3) Mike Gerding’s German-Missouri Lines (5 uniformed Union, 0 CSA/MSG): Pvt. Christian H. Gerding (54th Enrolled Mo. Militia), Cpl. Conrad Biesemeier & Gold-Star brother Pvt. Friedrich Christian Biesemeier (5th Iowa Cav., DOW Jan. 1865), Cpl. August Altheide (4th Mo. Cav., Pea Ridge), and Pvt. Herman Lefholz (49th Mo. Inf., Spanish Fort). (4) Linda (Woody) Gerding’s Missouri Branch: 0 verified Civil War combatants on either side prior to Ronald H. Woody’s 1945–47 WWII U.S. Army service.',
+      priv(2200),
     ancestorIds: [
       'pvt-adam-ferrell',
       'john-b-kimbrell',
@@ -317,13 +318,13 @@ export const WORLD_TIMELINE: WorldTimelineEvent[] = [
     metricBadge: 'Purdue ’53 & ’75 · Mizzou MSA (1994) · 15 Generations United',
     imageUrl: './docs/tree/purdue-university-hall.jpg',
     imageCaption:
-      'Purdue University in West Lafayette — where both Les Kimbrell (B.S.M.E. ’53) and Prof. Charles R. Hicks arrived in 1953, followed by Bill (’66) and Bob Hicks (’75).',
+      priv(2201),
     imageDocId: 'doc-photo-purdue',
     worldContext:
       'Across the Korean War (1950–53), the Vietnam era, and the GI Bill boom, Midwest land-grant universities and civic institutions knitted veterans’ children from Upstate New York, Indiana, and Missouri into one extended American family.',
     familyParticipation:
-      'In 1953 — the final year of the Korean War — Les Kimbrell completed his GI Bill Mechanical Engineering degree at Purdue in the exact same year Dr. Charles R. Hicks moved his young family from Syracuse to 1016 S. 22nd Street to join the Purdue faculty. Seventeen years later their children Bob Hicks and Sarah Kimbrell married at First Baptist Church (Aug. 1970), and in the early 1990s their daughter Kelly Hicks met Leroy Gerding’s grandson Ryan Gerding in student government beneath the Columns at Mizzou.',
-    ancestorIds: ['bob-hicks', 'sarah-kimbrell', 'kelly-gerding', 'ryan-gerding', 'kevin-hicks', 'ryan-hicks'],
+      priv(2202),
+    ancestorIds: ['bob-hicks', priv(8), priv(19), priv(24), priv(21), priv(17)],
     docId: 'doc-portrait-bob-hicks',
   },
 ]
@@ -609,7 +610,7 @@ export const FAMILY_WARS: WarRollChapter[] = [
       'Union defenders across every family quadrant — 47 verified direct, brother, stepbrother, uncle, and first-cousin Union soldiers & sailors (plus 7 second cousins and 0 Confederates) across 8 states, including 8 Gold-Star wartime Union dead.',
     heroDocId: 'doc-civil-war-16th-ny',
     historicalOverview:
-      'Exhaustive Brother, Uncle & First-Cousin Audit — 100% Union (47 uniformed immediate-kin Union servicemen + 1 July 1863 Union Draft registrant + 7 verified 2nd-cousin Union soldiers; 0 Confederate): Checking every verified brother, stepbrother, brother-in-law, uncle, and male first cousin across all branches confirms 15 uniformed Union servicemen (+1 Union draftee) on Ryan Hicks’s paternal NY/MI/W.Va. lines, 27 uniformed Union servicemen on Ryan Hicks’s maternal IN/OH/KY/W.Va. lines, and 5 uniformed Union servicemen on Mike Gerding’s German-Missouri lines — with 0 Confederates or Missouri State Guardsmen anywhere on the verified tree, even across three slaveholding Border States (Kentucky, Western Virginia, and Missouri). Eight immediate kin gave their lives in Union uniform (Pvt. Adam Ferrell at Vicksburg, Pvt. Friedrich Christian Biesemeier after Pulaski, Pvt. Daniel Doxtader at Nashville, Pvt. Joseph N. Stutler inside Andersonville Prison, Pvt. George A. Coy, Pvt. John Coy, Pvt. Joel C. Purinton & Pvt. William H. Cochran), and seven relatives from both sides of Ryan’s parents’ tree served inside the single 6th West Virginia Union Infantry Regiment.',
+      priv(2203),
     soldiers: [
       {
         personId: 'pvt-adam-ferrell',
@@ -678,7 +679,7 @@ export const FAMILY_WARS: WarRollChapter[] = [
         unitOrProgram: 'Company I, 54th Regiment Enrolled Missouri Militia (Capt. Peter King / Col. D. Q. Gale)',
         yearsServed: '1862–1864 (Enrolled Aug. 15, 1862)',
         theater: 'Missouri River & Pacific Railroad Corridor (Franklin & Warren Counties, Mo.)',
-        relationNote: 'Ryan Gerding’s 3rd-Great-Grandfather (Mike Gerding’s 2nd-Great-Grandfather)',
+        relationNote: priv(2204),
         serviceStory:
           'Born in Hille, Westphalia, and landed at New Orleans from Bremen on Feb. 11, 1848, he stood with Franklin County’s fiercely pro-Union German farm communities, enrolling Aug. 15, 1862 at Washington, Mo., in Capt. Peter King’s Co. I, 54th E.M.M. to guard Missouri River landings and rail bridges through Price’s 1864 Missouri Raid.',
         docId: 'doc-vault-civil-war-54th-emm-muster',
@@ -738,7 +739,7 @@ export const FAMILY_WARS: WarRollChapter[] = [
         unitOrProgram: 'Company D, 5th Iowa Volunteer & Veteran Cavalry ("Curtis Horse")',
         yearsServed: '1861–Jan. 14, 1865 (Died of Wounds)',
         theater: 'Fort Donelson, Tennessee & Hood’s Nashville–Pulaski Campaign',
-        relationNote: 'Elder Brother of Christian Ernst Biesemeier (Mike Gerding Line)',
+        relationNote: priv(2205),
         serviceStory:
           'Enlisted alongside elder brother Cpl. Conrad Biesemeier in Co. D, 5th Iowa Cavalry; mortally wounded in action against Hood’s retreating Confederate army at Pulaski, Tennessee (Dec. 25, 1864), and died of his combat wounds on Jan. 14, 1865 at age twenty — while Missouri kin Cpl. August Phillip Altheide (Co. D, 4th Mo. Cav., Pea Ridge) and Pvt. Herman Rudolph Lefholz (Co. K, 49th Mo. Inf., Spanish Fort) also fought for the Union.',
         docId: 'doc-vault-5th-iowa-cavalry-conrad-biesemeier',
@@ -800,7 +801,7 @@ export const FAMILY_WARS: WarRollChapter[] = [
         unitOrProgram: 'Howard County Local Board · New Franklin, Mo.',
         yearsServed: '1917–1918',
         theater: 'Howard County, Missouri',
-        relationNote: 'Ryan Gerding’s Great-Grandfathers',
+        relationNote: priv(2206),
         serviceStory:
           'Registered in Sept. 1918 in Howard County while operating Missouri River grain and livestock farms during the Allied Food Administration push.',
         docId: 'doc-boonville-missouri',
@@ -821,12 +822,12 @@ export const FAMILY_WARS: WarRollChapter[] = [
     soldiers: [
       {
         personId: 'les-kimbrell',
-        rankAndName: 'Leslie M. "Les" Kimbrell (1924–2007)',
+        rankAndName: priv(2207),
         branchOfService: 'United States Army',
         unitOrProgram: 'Pacific Theater & Allied Occupation Forces in Japan',
         yearsServed: '1945–1946',
         theater: 'Japan (Pacific Theater)',
-        relationNote: 'Maternal Grandfather (Father of Sarah Kimbrell Hicks)',
+        relationNote: priv(2208),
         serviceStory:
           'Entered the U.S. Army out of Lafayette Jefferson High School (Class of 1945) and was stationed on the ground in Japan as World War II ended, returning home to earn his Mechanical Engineering degree at Purdue in 1953 under the GI Bill.',
         docId: 'doc-wwii-tokyo-bay',
@@ -838,9 +839,9 @@ export const FAMILY_WARS: WarRollChapter[] = [
         unitOrProgram: 'WWII Naval Fleet Operations',
         yearsServed: '1942–1946',
         theater: 'World War II Naval Service',
-        relationNote: 'Gerding Grandfather (Paternal Grandfather of Ryan Gerding)',
+        relationNote: priv(2209),
         serviceStory:
-          'Graduated Boonville High School in 1941 just months before Pearl Harbor, served his country in the U.S. Navy through World War II, came home to marry Carrie Anna Biesemeyer on Nov. 2, 1946, and fittingly passed away at age 92 on Veterans Day (Nov. 11, 2015).',
+          priv(2210),
         docId: 'doc-vault-leroy-gerding-2015-obit',
       },
       {
@@ -850,19 +851,19 @@ export const FAMILY_WARS: WarRollChapter[] = [
         unitOrProgram: 'WWII Close & Postwar U.S. Army Active Service',
         yearsServed: '1945–1947',
         theater: 'United States Army Mobilization',
-        relationNote: 'Woody Grandfather (Father of Linda Woody Gerding; Maternal Grandfather of Ryan Gerding)',
+        relationNote: priv(2211),
         serviceStory:
           'Graduated Raytown High School in the Class of 1945 (voted "King of Sports") and immediately enlisted in the U.S. Army, serving two years (1945–1947) before returning to Jackson County to launch North Hills Linoleum & Tile and Woody’s Carpets in Raytown.',
         docId: 'doc-vault-woody-1945-raytown-army',
       },
       {
         personId: 'charles-hicks',
-        rankAndName: 'Dr. Charles Robert Hicks (1920–2015)',
+        rankAndName: priv(2212),
         branchOfService: 'U.S. Naval Ordnance Division (Defense Engineering)',
         unitOrProgram: 'Mark 53 VT Radio-Proximity Fuze Quality Control, Eastman Kodak',
         yearsServed: '1942–1945',
         theater: 'Classified Naval Ordnance Production (New York)',
-        relationNote: 'Paternal Grandfather (Father of Bill, Bob & John Hicks)',
+        relationNote: priv(2213),
         serviceStory:
           'Recruited straight out of Syracuse University’s math and physics honors program into Eastman Kodak’s Naval Ordnance Division, he designed statistical acceptance-sampling tests for the classified VT Proximity Fuze — miniature radar-triggered shells that had to withstand 20,000 Gs in anti-aircraft guns to shoot down V-1 buzz bombs and Pacific kamikazes.',
         docId: 'doc-wwii-proximity-fuze',
@@ -902,7 +903,7 @@ export const FAMILY_WARS: WarRollChapter[] = [
         theater: 'Korea, Vietnam & Cold War Stations',
         relationNote: 'Extended Indiana & Missouri Branches',
         serviceStory:
-          'Across Muncie, Lafayette, and Boonville — where Leroy G. Gerding led Boy Scout Troop 69 and civic veteran ceremonies and Bob Hicks earned Indiana’s Sagamore of the Wabash in America’s 1976 Bicentennial year — service remained a defining family ethic.',
+          priv(2214),
         docId: 'doc-vietnam-war-plate',
       },
     ],

@@ -1,3 +1,4 @@
+import { priv } from '../data/treePrivate'
 import {
   useCallback,
   useEffect,
@@ -276,7 +277,7 @@ export function FanChartExplorer({
   const [branchFilter, setBranchFilter] = useState<string>('all')
   const [activePathId, setActivePathId] = useState<string>('path-hicks-brickwall')
 
-  const egoPerson = PEOPLE_MAP[egoPersonId] ?? PEOPLE_MAP['ryan-hicks']
+  const egoPerson = PEOPLE_MAP[egoPersonId] ?? PEOPLE_MAP[priv(17)]
 
   const resolveAvatar = useCallback(
     (p: PersonNode) =>
@@ -449,7 +450,7 @@ export function FanChartExplorer({
       }
     }
 
-    // Allied family branch not in direct upward fan (e.g. Gerding ancestors when viewing as Ryan Hicks)
+    // Allied family branch not in direct upward fan
     const inFan = new Set(wedges.map((w) => w.person.id))
     const alliedGerding = PEOPLE.filter(
       (p) => !seen.has(p.id) && !inFan.has(p.id) && p.branch === 'gerding'
@@ -1196,7 +1197,7 @@ export function FanChartExplorer({
                 <div className="tb-hover-prov-banner">
                   <span>?</span>
                   <span>
-                    Provisional ({hoveredWedge.person.confidenceScore ?? 82}% Confidence · Dotted Border)
+                    Not proven yet (dotted border)
                   </span>
                 </div>
               )}
@@ -1305,7 +1306,7 @@ export function FanChartExplorer({
                             <span style={{ fontWeight: 500, color }}>{surname}</span>
                             {isProv && (
                               <span className="tb-prov-mini-pill">
-                                ? {p.confidenceScore ?? 82}%
+                                Not proven
                               </span>
                             )}
                             {isDocumentedSlaveholder(p) && (
@@ -1485,7 +1486,7 @@ export function FanChartExplorer({
                         {p.name} <span style={{ fontWeight: 400, opacity: 0.72 }}>({p.years})</span>
                         {isProv && (
                           <span className="tb-prov-mini-pill">
-                            ? {p.confidenceScore ?? 82}% Provisional
+                            Not proven
                           </span>
                         )}
                         {isDocumentedSlaveholder(p) && (
@@ -1655,7 +1656,7 @@ export function CommandSearchModal({
           {results.matchedDocs.length > 0 && (
             <>
               <div className="tb-cmd-section-label" style={{ marginTop: 10 }}>
-                Archival Artifacts &amp; Scans ({results.matchedDocs.length})
+                Pictures, Pages &amp; Notes ({results.matchedDocs.length})
               </div>
               {results.matchedDocs.map((d) => (
                 <div key={d.id} className="tb-cmd-row">

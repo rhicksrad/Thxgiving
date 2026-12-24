@@ -1,3 +1,4 @@
+import { priv } from './treePrivate'
 export interface CrossedPathBranchGroup {
   branchLabel: string
   ancestorIds: string[]
@@ -42,7 +43,7 @@ export const CROSSED_PATHS_ENCOUNTERS: CrossedPathEncounter[] = [
       },
     ],
     narrative:
-      'On January 4–5, 1777 — the morning after fighting under George Washington at the Battle of Princeton — Pvt. Levi Bliss marched north with the 160 exhausted survivors of Col. Christopher Lippitt’s Rhode Island Continental Regiment directly into the crossroads village of Pluckemin, Somerset County, New Jersey, where local farm families fed and provisioned the column before it marched five miles past Basking Ridge into Morristown winter quarters. Living right in Pluckemin that winter were 83-year-old Palatine patriarch Johann Georg Dippel (who died there in 1777), his grandson George Teeple, and Edward Montanye — the ancestors of Seward Hicks’s future wife Abbie Teeple. Five miles up the exact same Somerset ridge road at Basking Ridge lived militia officer Capt. Garrett Miller Sr. (captured later in 1777 and killed in a British NY prison) and his teenaged soldier son Pvt. Peter Miller — Sarah (Kimbrell) Hicks’s maternal ancestors. Three completely separate quadrants of Ryan Hicks’s family tree physically converged on five miles of frozen New Jersey road nearly two centuries before Bob Hicks married Sarah Kimbrell in Lafayette.',
+      priv(129),
     primaryProof:
       'NPS Morristown / Ten Crucial Days Campaign Roll of Col. Christopher Lippitt’s R.I. Regt. (Jan. 3–18, 1777); Pluckemin & Raritan First Reformed Church Registers (Somerset Co., N.J.); Basking Ridge Gravestone & Militia Roll of Capt. Garrett Miller Sr.',
   },
@@ -51,7 +52,7 @@ export const CROSSED_PATHS_ENCOUNTERS: CrossedPathEncounter[] = [
     years: '1729–1776',
     location: 'Raritan First Reformed Church & Bedminster/Basking Ridge, Somerset Co., N.J.',
     interactionType: 'Same Colonial Country Parish Across Dad’s & Mom’s Sides',
-    yearsBeforeUnionBadge: '241 years before Bob Hicks married Sarah Kimbrell (1970)',
+    yearsBeforeUnionBadge: priv(130),
     headline: 'Dad’s Teeple–Montanye Ancestors and Mom’s Miller Ancestors Worshiped in the Same Somerset County Valley',
     imageUrl: './docs/tree/summary-art/cp-1729-raritan-dutch-church.jpg',
     docId: 'doc-art-cp-1729-raritan',
@@ -243,7 +244,7 @@ export const CROSSED_PATHS_ENCOUNTERS: CrossedPathEncounter[] = [
     years: 'June–December 1864',
     location: 'Siege of Petersburg & Bermuda Hundred, Virginia',
     interactionType: 'Manning Parallel Union Siege Lines From Two Different States',
-    yearsBeforeUnionBadge: '106 years before Bob Hicks married Sarah Kimbrell (1970)',
+    yearsBeforeUnionBadge: priv(131),
     headline: 'Cavan Immigrant Pvt. James B. Hicks (16th N.Y.) and Hoosier Pioneer Pvt. John Andrew Pittser (60th Ohio) Fought Side by Side at Petersburg',
     imageUrl: './docs/tree/summary-art/cp-1864-petersburg-trenches.jpg',
     docId: 'doc-art-cp-1864-petersburg',
@@ -273,16 +274,16 @@ export const CROSSED_PATHS_ENCOUNTERS: CrossedPathEncounter[] = [
     docId: 'doc-missouri-rhineland',
     branchesInvolved: [
       {
-        branchLabel: 'Mike Gerding’s Paternal Gerding & Dieckmann Pioneers (New Haven & Marthasville)',
+        branchLabel: priv(132),
         ancestorIds: ['christian-gerding', 'louise-keisker', 'heinrich-wilhelm-dieckmann'],
       },
       {
-        branchLabel: 'Mike Gerding’s Maternal Biesemeier & Schroer Pioneers (Pinckney & Holstein)',
+        branchLabel: priv(133),
         ancestorIds: ['christian-friedrich-biesemeier', 'christian-ernst-biesemeier', 'conrad-biesemeier-5th-iowa', 'william-heinrich-schroer'],
       },
     ],
     narrative:
-      'Decades before their descendants met at Immanuel Evangelical Church in New Franklin, Howard County, all four of Mike Gerding’s Westphalian and Lippe-Detmold ancestral families lived across a single ten-mile ferry crossing of the Missouri River: William Heinrich Schroer’s Ladbergen colony (1837) and Christian Friedrich Biesemeier’s Lippe family (1848–49) on the north bank at Pinckney and Holstein in Warren County, alongside William Dieckmann at nearby Marthasville and 1848 Minden immigrant Pvt. Christian Heinrich Gerding directly opposite on the south bluff at Boeuf Township / New Haven in Franklin County. All four households weathered the 1849 Missouri River cholera summer and Gen. Sterling Price’s 1864 Confederate raid along the river hills before the MKT ("Katy") Railroad drew the next generations upriver to New Franklin.',
+      priv(134),
     primaryProof:
       '1850 & 1860 U.S. Federal Censuses of Boeuf Twp. (Franklin Co.) & Pinckney/Elkhorn Twps. (Warren Co., Mo.); Enrolled Missouri Militia Service Roll (54th E.M.M., 1863–64); Lippe Emigration Archives.',
   },
@@ -291,7 +292,7 @@ export const CROSSED_PATHS_ENCOUNTERS: CrossedPathEncounter[] = [
     years: 'Spring & Autumn 1953',
     location: 'Purdue University Campus, West Lafayette, Indiana',
     interactionType: 'Graduating GI Bill Senior & Newly Arrived Purdue Professor in the Same Year',
-    yearsBeforeUnionBadge: '17 years before Bob Hicks married Sarah Jane Kimbrell (Aug. 1970)',
+    yearsBeforeUnionBadge: priv(135),
     headline: 'WWII Veteran Les Kimbrell Graduated From Purdue Engineering the Exact Year Dr. Charles R. Hicks Joined the Purdue Faculty',
     imageUrl: './docs/tree/purdue-university-arch.jpg',
     docId: 'doc-purdue-arch',
@@ -302,11 +303,11 @@ export const CROSSED_PATHS_ENCOUNTERS: CrossedPathEncounter[] = [
       },
       {
         branchLabel: 'Maternal Kimbrell Side (Purdue Mechanical Engineering Class of 1953)',
-        ancestorIds: ['les-kimbrell', 'sarah-kimbrell'],
+        ancestorIds: ['les-kimbrell', priv(8)],
       },
     ],
     narrative:
-      'Seventeen years before Robert Peter "Bob" Hicks and Sarah Jane Kimbrell stood together at First Baptist Church in downtown Lafayette in August 1970, their fathers crossed paths in the same pivotal academic year of 1953 on the Purdue University campus: WWII Army veteran Les Kimbrell completed his GI Bill Bachelor of Science in Mechanical Engineering in the Class of 1953 just as WWII Naval Ordnance proximity-fuze statistician Dr. Charles R. Hicks arrived from Syracuse to join the Purdue faculty (where Charles taught engineering design-of-experiments across the very quadrangle Les had just walked) and moved three-year-old Bob to 1016 South 22nd Street across the Wabash.',
+      priv(136),
     primaryProof:
       'Purdue University Commencement & Alumni Register (B.S.M.E. Class of 1953, Leslie M. Kimbrell); Purdue University Faculty Appointment Roll (1953, Dr. Charles R. Hicks).',
   },
@@ -315,7 +316,7 @@ export const CROSSED_PATHS_ENCOUNTERS: CrossedPathEncounter[] = [
     years: 'c. 1760–1849',
     location: 'Killashandra, Co. Cavan & Southern Co. Donegal (River Erne Basin, Ulster, Ireland)',
     interactionType: 'Both Parents’ Trees Emerging From Neighboring Ulster Counties 35 Miles Apart',
-    yearsBeforeUnionBadge: '200 years before Bob Hicks married Sarah Jane Kimbrell (1970)',
+    yearsBeforeUnionBadge: priv(137),
     headline: 'Dad’s County Cavan Hicks & Cassidy Ancestors and Mom’s County Donegal Pioneer Henry P. Leeper Originated Along the Same Northwest Ulster River Basin',
     imageUrl: './docs/tree/ai-drumbullion-cavan-1841.jpg',
     docId: 'doc-ai-drumbullion-1841',
@@ -330,7 +331,7 @@ export const CROSSED_PATHS_ENCOUNTERS: CrossedPathEncounter[] = [
       },
     ],
     narrative:
-      'Long before Bob Hicks and Sarah Jane Kimbrell met in Lafayette, both sides of the family shared roots in neighboring counties of northwestern Ulster, Ireland. While John Hix Snr. (b. c. 1760) and cartmaker Richard Hix worked the Erne headwater drumlins of Killashandra Parish in County Cavan, Mom’s 4th-great-grandfather Henry P. Leeper (c. 1770–1822) was born right down the River Erne corridor in neighboring County Donegal — sailing across the Atlantic in the post-Revolutionary wave, marrying Mary "Polly" Meyers in New Jersey, and blazing 1795 tomahawk boundary rights at Monongah on the West Fork of the Monongahela fifty-four years before the Cavan Hicks brothers boarded Liverpool packets for New York.',
+      priv(138),
     primaryProof:
       '1841 Census of Ireland, Killashandra Parish, Co. Cavan (NAI); Geo. A. Dunnington, History and Progress of the County of Marion, W.Va. (1880); WVU Harry T. Leeper & Thomas M. Leeper Family Papers.',
   },

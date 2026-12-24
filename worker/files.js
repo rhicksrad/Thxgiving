@@ -38,13 +38,18 @@ export async function sign(req, env, url) {
   const life = Math.min(Math.max(Number(ttl) || 3600, 60), MAX_TTL)
   const e = Math.ceil((Date.now() / 1000 + life) / 3600) * 3600
   const d = typeof download === 'string' ? download : ''
-  const urls = await Promise.all(paths.filter(validPath).map(async (p) => {
-    const s = await hmac(env, `${p}\n${e}\n${d}`)
-    const q = new URLSearchParams({ e: String(e), s, ...(d ? { d } : {}) })
-    return { path: p, url: `${url.origin}/f/${p.split('/').map(encodeURIComponent).join('/')}?${q}` }
-  }))
+  const urls = await Promise.all(paths.filter(validPath).map(async (p) => ({ path: p, url: await linkTo(env, url, p, e, d) })))
   return json({ urls })
 }
+
+async function linkTo(env, url, p, e, d) {
+  const s = await hmac(env, `${p}\n${e}\n${d}`)
+  const q = new URLSearchParams({ e: String(e), s, ...(d ? { d } : {}) })
+  return `${url.origin}/f/${p.split('/').map(encodeURIComponent).join('/')}?${q}`
+}
+
+/** One link, good for about `life` seconds. */
+export const signedUrl = (env, url, path, life) => linkTo(env, url, path, Math.ceil((Date.now() / 1000 + life) / 3600) * 3600, '')
 
 /** GET /f/<path>?e=…&s=…[&d=…] — anyone holding a signed link, until it expires. */
 export async function serve(req, env, url, path) {

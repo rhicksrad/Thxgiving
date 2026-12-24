@@ -1,3 +1,4 @@
+import { priv } from './treePrivate'
 // ============================================================================
 // GEOREFERENCED FULL-ART TWO-PAGE OPEN-BOOK HISTORICAL ATLAS (1555 → 2026)
 // Every 1600×900 (16:9) full-art book spread is generated 1:1 from our exact
@@ -321,7 +322,7 @@ export const OPEN_BOOK_EPOCH_SPREADS: readonly OpenBookEpochSpread[] = [
   {
     year: 1944,
     title: 'WWII Naval Ordnance Radar & Allied Liberation Plotting Book',
-    mediumTag: '1944 · Tactical Sea-Slate, Radar Grid & Phosphor-Amber Chart',
+    mediumTag: priv(206),
     src: './docs/tree/book-spreads/spread-1944.jpg',
     isDarkGround: true,
   },
