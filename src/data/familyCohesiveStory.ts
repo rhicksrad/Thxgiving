@@ -468,14 +468,14 @@ export const COHESIVE_STORY_CHAPTERS: CohesiveChapter[] = [
   {
     id: 'chapter-4',
     kicker: 'Chapter 4 · 1833–1930',
-    title: 'Up the Missouri River, forty-seven Union banners, and the Indiana prairies',
+    title: 'Up the Missouri River, Union banners, and the Indiana prairies',
     illustration: {
       docId: 'doc-summary-art-ch4',
       plateLabel: 'Plate IV · The Missouri Rhineland & Wabash Prairie, 1848–1920',
       imageUrl: './docs/tree/summary-art/ch4-missouri-union.jpg',
       alt: 'Etching and watercolor panorama of a sidewheel steamer passing the limestone bluffs of the Missouri River, Union cavalry and infantry marching under Stars-and-Stripes banners, and autumn Indiana farmsteads.',
       caption:
-        'Steaming past the limestone bluffs of Franklin and Warren Counties, Missouri (1848), forty-seven direct, brother, uncle, and first-cousin servicemen marching exclusively under Union blue across eight states (1861–1865, 0 Confederates), and the Wingate and Hillsboro farmsteads of west-central Indiana.',
+        'Steaming past the limestone bluffs of Franklin and Warren Counties, Missouri (1848), relatives in Union blue (1861–1865), and the Wingate and Hillsboro farmsteads of west-central Indiana.',
     },
     blocks: [
       para(
@@ -571,11 +571,11 @@ export const COHESIVE_STORY_CHAPTERS: CohesiveChapter[] = [
         p('william-harrison-leeper', 'William Harrison Leeper'),
         t(' marry '),
         p('eleanor-miller-leeper', 'Eleanor (“Nelley”) Miller'),
-        t('. During the Revolution, Nelley’s grandfather, Somerset County militia commander '),
+        t('. During the Revolution, the man the tree shows as Nelley’s grandfather, Orange County militia captain '),
         p('capt-garrett-miller', 'Captain Garrett Miller Sr.'),
-        t(', had perished on October 6, 1777, inside a British prisoner-of-war prison in New York while her teenage father '),
+        t(', died on October 6, 1777, in a British prison in New York, though that link still needs proof. Her teenage father '),
         p('pvt-peter-miller', 'Private Peter Miller'),
-        t(' fought on and later crossed the Alleghenies to Fairmont beside frontier ranger '),
+        t(' served in the New York campaign and later crossed the Alleghenies to Fairmont beside frontier ranger '),
         p('capt-nathaniel-cochran', 'Captain Nathaniel Cochran'),
         t(' and New Jersey pensioner '),
         p('thomas-mcgee-sr', 'Private Thomas McGee Sr.'),
@@ -861,7 +861,9 @@ export const COHESIVE_STORY_CHAPTERS: CohesiveChapter[] = [
       para(
         t('And the chronicle does not end in Lafayette—because the youngest generation is already carrying those sixteen centuries-old threads back out across the oceans, newsrooms, and stages of the world. Out of Valparaiso, '),
         p(priv(41), priv(46)),
-        t(' stepped into the uniform of the United States Navy, carrying the unbroken 1760 County Cavan Hicks surname back onto blue water four centuries after '),
+        t(' stepped into the uniform of the United States Navy'),
+        t(priv(2237)),
+        t(' carrying the unbroken 1760 County Cavan Hicks surname back onto blue water four centuries after '),
         p('john-howland', 'John Howland'),
         t(' caught a trailing topsail halyard in a mid-Atlantic gale, a century and a half after Union Seaman '),
         p('clara-buell', 'Jesse M. Buell'),

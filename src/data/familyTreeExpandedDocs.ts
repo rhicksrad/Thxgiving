@@ -17298,7 +17298,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "citation": "Monongalia Co., Va. Marriage Register (Feb. 23, 1818); Leeper Cemetery Inscription, Monongah (FG #77072232).",
     "sheetHeader": "CEMETERY MONUMENT, OBITUARY & VITAL REGISTER",
     "imageUrl": "./docs/tree/plates/doc-rec-eleanor-miller-leeper.svg",
-    "summary": "[Established] Daughter of Revolutionary War soldier Pvt. Peter Miller and granddaughter of British POW martyr Capt. Garrett Miller Sr.; married William Harrison Leeper in 1818.",
+    "summary": "[Established] Daughter of Revolutionary War soldier Pvt. Peter Miller and granddaughter of British prisoner Capt. Garrett Miller Sr.; married William Harrison Leeper in 1818.",
     "abstractNotes": "Primary Source: Monongalia Co., Va. Marriage Register (Feb. 23, 1818); Leeper Cemetery Inscription, Monongah (FG #77072232).",
     "relatedPersonIds": [
       "eleanor-miller-leeper",
@@ -17455,7 +17455,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "citation": "NARA Revolutionary War Pension & Service Records; Miller Family Cemetery, Fairmont, Marion Co., W.Va. (FG #43348252).",
     "sheetHeader": "MILITARY MUSTER, SERVICE & PENSION ARCHIVE",
     "imageUrl": "./docs/tree/plates/doc-rec-pvt-peter-miller.svg",
-    "summary": "[Established] Served as a teenage Revolutionary soldier while his father Capt. Garrett Miller Sr. died in a British POW prison in New York in Oct. 1777; migrated west after independence to settle near Fairmont on the Monongahela River, living to seventy-eight.",
+    "summary": "[Established] Served with New York troops as a teenager; migrated west after independence to settle near Fairmont on the Monongahela River, living to seventy-eight.",
     "abstractNotes": "Primary Source: NARA Revolutionary War Pension & Service Records; Miller Family Cemetery, Fairmont, Marion Co., W.Va. (FG #43348252).",
     "relatedPersonIds": [
       "pvt-peter-miller",
@@ -17524,7 +17524,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "citation": "Raritan First Reformed Church Baptismal Register (May 25, 1729); Revolutionary War Officers & POW Rolls; DAR Patriot Record (FG #61142480).",
     "sheetHeader": "MILITARY MUSTER, SERVICE & PENSION ARCHIVE",
     "imageUrl": "./docs/tree/plates/doc-rec-capt-garrett-miller.svg",
-    "summary": "[Established] Baptized on the Raritan in Somerset County, New Jersey, in May 1729 (within miles of the Teeple and Montanye homesteads!). Commanded Patriot militia during the 1776–77 campaigns around New York and New Jersey, was taken prisoner by British forces, and died in captivity in British-held New York on Oct. 6, 1777.",
+    "summary": "[Established] Baptized on the Raritan in Somerset County, New Jersey, in May 1729 (within miles of the Teeple and Montanye homesteads!). Captain in the Orange County, New York, militia; he was taken prisoner by British forces, and died in captivity in British-held New York on Oct. 6, 1777.",
     "abstractNotes": "Primary Source: Raritan First Reformed Church Baptismal Register (May 25, 1729); Revolutionary War Officers & POW Rolls; DAR Patriot Record (FG #61142480).",
     "relatedPersonIds": [
       "capt-garrett-miller",
@@ -18654,7 +18654,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "citation": "Library of Congress Prints & Photographs Online Catalog — Washington passing the Delaware, evening previous to the Battle of Trenton, Dec. 25th, 1776 / (1825), http://www.loc.gov/item/98501385/",
     "imageUrl": "./docs/tree/wm-battle-of-assunpink-trenton-1777.jpg",
     "summary": "Historical depiction of General George Washington’s decisive winter stand at Trenton and Assunpink Creek (Jan. 2, 1777), where Col. Christopher Lippitt’s Rhode Island Regiment — including 5th-great-grandfather Pvt. Levi Bliss (1747–1819), who volunteered an extra winter month after his enlistment expired — repulsed three British charges across the bridge before slipping east by night toward Princeton.",
-    "abstractNotes": "New Jersey Militiaman Pvt. Thomas McGee Sr. (1757–1849) and Somerset County’s Capt. Garrett Miller Sr. (1729–1777) also served in the New Jersey campaigns of 1776–77.",
+    "abstractNotes": "New Jersey Militiaman Pvt. Thomas McGee Sr. (1757–1849) and Orange County, N.Y., militia captain Garrett Miller Sr. (1729–1777) also served in the war.",
     "relatedPersonIds": [
       "levi-bliss",
       "thomas-mcgee-sr",
@@ -19431,7 +19431,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "citation": priv(1040),
     "imageUrl": "./docs/tree/wm-somerset-county-raritan-pluckemin-nj.jpg",
     "summary": "Historic Raritan Valley landmarks of Somerset County, New Jersey — eighteenth-century cradle where Palatine pioneer Johann Georg Dippel (d. 1777) founded the American Teeple family at Pluckemin, Edward Montanye farmed Bridgewater, and Patriot militia officer Capt. Garrett Miller Sr. (1729–1777) was baptized at Raritan First Reformed Church.",
-    "abstractNotes": "After the Revolution, George Teeple migrated north from Pluckemin to Schoharie County, New York, while Garrett Miller’s son Pvt. Peter Miller pioneered the Monongahela Valley in West Virginia.",
+    "abstractNotes": "After the Revolution, George Teeple migrated north from Pluckemin to Schoharie County, New York, while Pvt. Peter Miller, who may be Garrett Miller’s son, pioneered the Monongahela Valley in West Virginia.",
     "relatedPersonIds": [
       "johann-georg-dippel",
       "george-jurey-teeple",
@@ -27134,14 +27134,14 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
   },
   {
     "id": "doc-vault-kimbrell-32",
-    "title": "1880, 1900 & 1910 Indiana Federal Censuses & Burial Memorial: Gold-Star Widow Elizabeth Ann 'Betsey' (Coy) Ferrell",
+    "title": "1880, 1900 & 1910 Indiana Federal Censuses & Burial Memorial: Widow Elizabeth Ann 'Betsey' (Coy) Ferrell",
     "year": "1880–1917",
     "era": "modern",
     "mediaKind": "scan",
     "repository": "NARA Microfilm T9, T623 & T624 (Central Indiana) & Cemetery Register",
     "citation": "1880–1910 U.S. Federal Censuses, Indiana; Gravestone Inscription (d. July 22, 1917; FG #11660399)",
     "sheetHeader": "INDIANA FEDERAL CENSUS & GOLD-STAR WIDOW MEMORIAL ROLL (1880–1917)",
-    "summary": "Tracks Gold-Star Vicksburg widow Elizabeth Ann 'Betsey' (Coy) Ferrell across her later decades in central Indiana down to her death on July 22, 1917, at age eighty-three.",
+    "summary": "Tracks Vicksburg widow Elizabeth Ann 'Betsey' (Coy) Ferrell across her later decades in central Indiana down to her death on July 22, 1917, at age eighty-three.",
     "abstractNotes": "Reports Indiana birth (c. 1834, Adams Twp., Decatur Co.), father born Maryland (Thomas B. Coy), mother born Kentucky (Rosanna Warren); survived fallen husband Pvt. Adam Ferrell by 54 years.",
     "relatedPersonIds": [
       "betsey-coy",
@@ -28408,15 +28408,15 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
   },
   {
     "id": "doc-vault-holt-47",
-    "title": "Orange County Patriot Militia & Brooklyn British POW Mortality Record: Capt. Garrett Miller Sr. (Oct. 6, 1777)",
+    "title": "Orange County Militia & British Prison Record: Capt. Garrett Miller Sr. (Oct. 6, 1777)",
     "year": "1777",
     "era": "colonial",
     "mediaKind": "scan",
     "repository": "New York State Archives (New York in the Revolution) & DAR Patriot Index",
     "citation": "Orange Co., N.Y. Militia Rolls (Smith’s Clove / Cornwall Regt.) & British POW Mortality Record (Oct. 6, 1777; FG #61142480)",
-    "sheetHeader": "ROLL OF AMERICAN PRISONERS OF WAR · BRITISH PROVOST & BROOKLYN PRISONS (1777)",
-    "summary": "Documents Smith’s Clove mill owner Capt. Garrett Miller Sr.’s Patriot militia command in the Hudson Highlands, his capture by British troops, and his Oct. 6, 1777 death from smallpox in captivity in Brooklyn.",
-    "abstractNotes": "Capt. Garrett Miller Sr. (bapt. May 25, 1729 Somerset Co., N.J. – d. Oct. 6, 1777 Brooklyn, N.Y.): died of smallpox while imprisoned by the British on the very day Crown forces stormed Fort Montgomery.",
+    "sheetHeader": "ROLL OF AMERICAN PRISONERS OF WAR · BRITISH PROVOST PRISON, NEW YORK (1777)",
+    "summary": "Documents Smith’s Clove mill owner Capt. Garrett Miller Sr.’s Patriot militia command in the Hudson Highlands, his capture by British troops, and his Oct. 6, 1777 death from smallpox in the Provost prison in Manhattan.",
+    "abstractNotes": "Capt. Garrett Miller Sr. (bapt. May 25, 1729 Somerset Co., N.J. – d. Oct. 6, 1777 New York, N.Y.): died of smallpox while imprisoned by the British on the very day Crown forces stormed Fort Montgomery.",
     "relatedPersonIds": [
       "capt-garrett-miller",
       "pvt-peter-miller"
@@ -29310,7 +29310,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "citation": "Riker, Revised History of Harlem, pp. 645–47; Leiden Walloon Consistory Rolls.",
     "imageUrl": "./docs/tree/plates/doc-rec-isaac-vermilye.svg",
     "sheetHeader": "VERIFIED ESTABLISHED DOSSIER · CONFIDENCE 98%",
-    "summary": "Son of Walloon Huguenot exiles in London who settled in Leiden by the 1620s, raised his family in Leiden’s textile quarter, and at age sixty-one sailed across the Atlantic aboard the Purmerlander Kerck in October 1662, becoming Magistrate and stockade commander of New Harlem on upper Manhattan.",
+    "summary": "Son of Walloon Huguenot exiles in London who settled in Leiden by the 1620s, raised his family in Leiden’s textile quarter, and at age sixty-one sailed across the Atlantic aboard the Purmerlander Kerck in October 1662, becoming a magistrate of New Harlem on upper Manhattan.",
     "abstractNotes": "Evidentiary Finding (Established, 98%): Born in London’s Threadneedle Street Walloon Huguenot community (son of Jean Vermeille and Marie Roubley), lived thirty-five years in Leiden with wife Jacomina Jacobs, sailed to America in Oct. 1662, and served as Overseer/Magistrate of New Harlem.",
     "relatedPersonIds": [
       "isaac-vermilye",

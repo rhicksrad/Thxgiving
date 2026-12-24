@@ -2,16 +2,19 @@ import { priv } from '../data/treePrivate'
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState, type ComponentType } from 'react'
 import { useSearchParams } from 'react-router'
 import '../styles/familyTree.css'
+import '../styles/warsFan.css'
 import { useAuth } from '../auth'
 import { useSignedUrls } from '../lib/signedUrls'
 import { getPersonVisual } from '../data/familyTreeDocs'
 import { getPersonSurname, getSurnameHex } from '../data/familySurnameColors'
 import { PEOPLE_MAP } from '../data/familyTreePeople'
+import type { PlaceSearchSelection } from '../data/familyTreePlaces'
 import { resolveLoggedInPersonId } from '../data/familyTreeStories'
 import {
-  CommandSearchModal,
-  FanChartExplorer,
-} from '../components/FanChartExplorer'
+  ArchiveOmniSearchModal,
+  TopbarOmniSearchTrigger,
+} from '../components/ArchiveOmniSearch'
+import { FanChartExplorer } from '../components/FanChartExplorer'
 import { SiteMenu } from '../components/Layout'
 
 const SUBVIEW_RELOAD_KEY = 'tg:tree-subview-reload'
@@ -68,6 +71,7 @@ const WarmPlacesAtlasView = lazyTreeView(() =>
 const CohesiveSummaryView = lazyTreeView(() =>
   loadUnifiedViews().then((m) => ({ default: m.CohesiveSummaryView }))
 )
+const WarsFan = lazyTreeView(() => import('../components/WarsFan'))
 const PersonSlideOverDrawer = lazyTreeView(() =>
   loadUnifiedViews().then((m) => ({ default: m.PersonSlideOverDrawer }))
 )
@@ -78,12 +82,29 @@ const MuseumArtifactLightbox = lazyTreeView(() =>
 type ActiveTab = 'tree' | 'artifacts' | 'timeline' | 'places' | 'summary'
 
 const DOCK_ITEMS: { id: ActiveTab; label: string }[] = [
-  { id: 'tree', label: 'Tree' },
-  { id: 'artifacts', label: 'Artifacts' },
-  { id: 'timeline', label: 'Timeline' },
-  { id: 'places', label: 'Places' },
+  { id: 'tree', label: 'Who' },
+  { id: 'artifacts', label: 'What' },
+  { id: 'timeline', label: 'When' },
+  { id: 'places', label: 'Where' },
   { id: 'summary', label: 'Summary' },
 ]
+
+/** Every ?tab= a link may carry, old names included. */
+const TAB_BY_PARAM: Record<string, ActiveTab> = {
+  tree: 'tree',
+  who: 'tree',
+  wars: 'tree',
+  military: 'tree',
+  service: 'tree',
+  artifacts: 'artifacts',
+  what: 'artifacts',
+  timeline: 'timeline',
+  when: 'timeline',
+  places: 'places',
+  where: 'places',
+  summary: 'summary',
+}
+const WARS_PARAMS = ['wars', 'military', 'service']
 
 const EGO_SWITCHER_IDS = [
   priv(17),
@@ -110,25 +131,21 @@ const EGO_SWITCHER_IDS = [
 
 export default function FamilyTree() {
   const { me, profiles } = useAuth()
-  const [searchParams] = useSearchParams()
+  const [searchParams, setSearchParams] = useSearchParams()
 
   const autoEgoId = useMemo(
     () => resolveLoggedInPersonId(me?.display_name),
     [me?.display_name]
   )
 
-  const initialTabParam = searchParams.get('tab')
-  const validInitialTab: ActiveTab =
-    initialTabParam === 'tree' ||
-    initialTabParam === 'artifacts' ||
-    initialTabParam === 'timeline' ||
-    initialTabParam === 'places' ||
-    initialTabParam === 'summary'
-      ? initialTabParam
-      : 'tree'
+  const tabParam = searchParams.get('tab') ?? ''
   const initialLangParam = searchParams.get('lang') === 'fa' ? 'fa' : 'en'
 
-  const [activeTab, setActiveTab] = useState<ActiveTab>(validInitialTab)
+  const [activeTab, setActiveTab] = useState<ActiveTab>(TAB_BY_PARAM[tabParam] ?? 'tree')
+  const [treeSide, setTreeSide] = useState<'family' | 'wars'>(
+    WARS_PARAMS.includes(tabParam) ? 'wars' : 'family'
+  )
+  const [warId, setWarId] = useState<string | null>(() => searchParams.get('war'))
   const [surface, setSurface] = useState<'paper' | 'dark'>(readSavedSurface)
 
   useEffect(() => {
@@ -153,10 +170,12 @@ export default function FamilyTree() {
   const [artifactsMode, setArtifactsMode] = useState<'gallery' | 'index'>('gallery')
   const [artifactsCat, setArtifactsCat] = useState<string>('all')
   const [artifactsQuery, setArtifactsQuery] = useState<string>('')
-  const [timelineLens, setTimelineLens] = useState<'all' | 'wars' | 'crossed' | 'crises'>('all')
+  const [timelineLens, setTimelineLens] = useState<'all' | 'wars' | 'crossed' | 'crises' | 'lifespans'>('all')
   const [topOptionsOpen, setTopOptionsOpen] = useState<boolean>(false)
   const [egoMenuOpen, setEgoMenuOpen] = useState<boolean>(false)
   const [searchOpen, setSearchOpen] = useState<boolean>(false)
+  const [searchQuery, setSearchQuery] = useState<string>('')
+  const [focusedPlace, setFocusedPlace] = useState<PlaceSearchSelection | null>(null)
   const [egoPersonId, setEgoPersonId] = useState<string>(autoEgoId)
   const [hasManualEgo, setHasManualEgo] = useState<boolean>(false)
   const [selectedPersonId, setSelectedPersonId] = useState<string | null>(() => {
@@ -167,15 +186,13 @@ export default function FamilyTree() {
 
   // Honor external deep-link changes (?tab=, ?person=, ?doc=) from shared PDF or messages
   useEffect(() => {
-    const t = searchParams.get('tab')
-    if (
-      t === 'tree' ||
-      t === 'artifacts' ||
-      t === 'timeline' ||
-      t === 'places' ||
-      t === 'summary'
-    ) {
-      setActiveTab(t)
+    const t = searchParams.get('tab') ?? ''
+    if (TAB_BY_PARAM[t]) {
+      setActiveTab(TAB_BY_PARAM[t])
+      if (TAB_BY_PARAM[t] === 'tree') {
+        setTreeSide(WARS_PARAMS.includes(t) ? 'wars' : 'family')
+        setWarId(searchParams.get('war'))
+      }
     }
     const p = searchParams.get('person')
     if (p && PEOPLE_MAP[p]) {
@@ -187,6 +204,13 @@ export default function FamilyTree() {
     }
   }, [searchParams])
 
+  // Tabs and wars go through the address, so the back button works and any of them can be shared
+  const showTab = useCallback(
+    (tab: string, war?: string | null) => setSearchParams(war ? { tab, war } : { tab }),
+    [setSearchParams]
+  )
+  const openWar = useCallback((war: string | null) => showTab('wars', war), [showTab])
+
   // Background prefetch UnifiedTreeViews (articles drawer, Leaflet atlas & summary) right after initial paint
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -195,12 +219,22 @@ export default function FamilyTree() {
     return () => window.clearTimeout(timer)
   }, [])
 
-  // Global Cmd+K / Ctrl+K shortcut for instant search across relatives, towns, wars & manifests
+  // Global Cmd+K / Ctrl+K (or '/' outside text inputs) for instant search across people, places & documents
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
         setSearchOpen((o) => !o)
+        return
+      }
+      if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        const tgt = e.target as HTMLElement | null
+        const tag = tgt?.tagName?.toLowerCase()
+        if (tag === 'input' || tag === 'textarea' || tag === 'select' || tgt?.isContentEditable) {
+          return
+        }
+        e.preventDefault()
+        setSearchOpen(true)
       }
     }
     window.addEventListener('keydown', onKey)
@@ -289,19 +323,14 @@ export default function FamilyTree() {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="tree-tb-row-main">
-          {/* Left Cluster: Search ⌘K · Theme Toggle · Site Hamburger Menu */}
+          {/* Left Cluster: Omni-Search Bar (People · Places · Documents) · Theme Toggle · Site Hamburger Menu */}
           <div className="tree-tb-left">
-            <button
-              type="button"
-              className="tb-pill tb-search-pill tree-tb-pill"
-              onClick={() => setSearchOpen(true)}
-              title="Search all relatives and archival records (Ctrl+K / ⌘K)"
-              aria-label="Search relatives and records"
-            >
-              <span aria-hidden="true">⌕</span>
-              <span className="tb-hide-mobile">Search</span>
-              <kbd className="tb-kbd tb-hide-mobile">⌘K</kbd>
-            </button>
+            <TopbarOmniSearchTrigger
+              query={searchQuery}
+              open={searchOpen}
+              onOpen={() => setSearchOpen(true)}
+              onClear={() => setSearchQuery('')}
+            />
 
             <button
               type="button"
@@ -357,7 +386,7 @@ export default function FamilyTree() {
                           onClick={() => {
                             handleChangeEgo(p.id)
                             setEgoMenuOpen(false)
-                            setActiveTab('tree')
+                            showTab('tree')
                           }}
                         >
                           <img
@@ -434,18 +463,18 @@ export default function FamilyTree() {
                       }}
                     />
 
-                    <div className="tb-popover-kicker">Collection Filter</div>
+                    <div className="tb-popover-kicker">Kind of thing</div>
                     <div className="tb-ego-list">
                       {[
-                        { id: 'all', label: 'All Artifacts (Default)' },
-                        { id: 'real-people', label: 'Real Family Photos' },
-                        { id: 'originals', label: 'All Real Pictures' },
-                        { id: 'scan', label: 'Scanned Pages & Photos' },
-                        { id: 'summary', label: 'Summaries & Records to Find' },
-                        { id: 'mayflower', label: 'Mayflower & Plymouth' },
-                        { id: 'colonial', label: 'Colonial & Revolution' },
-                        { id: 'herkimer', label: 'Cavan, NY & Heartland' },
-                        { id: 'modern', label: 'Purdue, Lafayette & Missouri' },
+                        { id: 'all', label: 'Everything' },
+                        { id: 'real-people', label: 'Family photos' },
+                        { id: 'scan', label: 'Scanned pages and photos' },
+                        { id: 'census', label: 'Census records' },
+                        { id: 'vital', label: 'Births, marriages and deaths' },
+                        { id: 'war', label: 'War records' },
+                        { id: 'landmark', label: 'Photos of places' },
+                        { id: 'artwork', label: 'Paintings and drawings' },
+                        { id: 'summary', label: 'Summaries and records to find' },
                       ].map((c) => (
                         <button
                           key={c.id}
@@ -482,21 +511,24 @@ export default function FamilyTree() {
                     {timelineLens === 'all'
                       ? 'Options'
                       : timelineLens === 'wars'
-                        ? 'Soldiers'
+                        ? 'Wars'
                         : timelineLens === 'crossed'
                           ? 'Crossed Paths'
-                          : 'Voyages'}
+                          : timelineLens === 'lifespans'
+                            ? 'Lifespans'
+                            : 'Voyages'}
                   </span>
                   <span className="tb-caret">▾</span>
                 </button>
                 {topOptionsOpen && (
                   <div className="tb-popover" style={{ width: 235 }}>
-                    <div className="tb-popover-kicker">Timeline Story Filter</div>
+                    <div className="tb-popover-kicker">Show</div>
                     {[
-                      { id: 'all' as const, label: 'All History (Default)' },
-                      { id: 'wars' as const, label: 'Our Soldiers & Wars' },
-                      { id: 'crossed' as const, label: 'Crossed Paths Before Marriage' },
-                      { id: 'crises' as const, label: 'Famines, Epidemics & Voyages' },
+                      { id: 'all' as const, label: 'All history' },
+                      { id: 'wars' as const, label: 'Wars' },
+                      { id: 'crossed' as const, label: 'Crossed paths before marriage' },
+                      { id: 'crises' as const, label: 'Famines, epidemics and voyages' },
+                      { id: 'lifespans' as const, label: 'Everyone’s lifespan' },
                     ].map((opt) => (
                       <button
                         key={opt.id}
@@ -516,7 +548,7 @@ export default function FamilyTree() {
             )}
           </div>
 
-          {/* Right Cluster: 5-Section Navigation (Tree · Artifacts · Timeline · Places · Summary) */}
+          {/* Right Cluster: 5-Section Navigation (Who · What · When · Where · Summary) */}
           <nav
             className={`tree-tb-nav is-${surface}`}
             aria-label="Archive sections"
@@ -527,7 +559,7 @@ export default function FamilyTree() {
                 type="button"
                 className={`tb-dock-tab ${activeTab === item.id ? 'is-active' : ''}`}
                 onClick={() => {
-                  setActiveTab(item.id)
+                  showTab(item.id)
                   setTopOptionsOpen(false)
                 }}
               >
@@ -542,7 +574,37 @@ export default function FamilyTree() {
       {/* FULL-BLEED CANVAS STAGE BELOW UNIFIED TOP BAR                       */}
       {/* =================================================================== */}
       <div className="tree-canvas-stage">
-        {activeTab === 'tree' ? (
+        {activeTab === 'tree' && (
+          <div className={`tree-side-switch is-${surface}`} role="group" aria-label="Tree">
+            <button
+              type="button"
+              aria-pressed={treeSide === 'family'}
+              onClick={() => showTab('tree')}
+            >
+              Family
+            </button>
+            <button
+              type="button"
+              aria-pressed={treeSide === 'wars'}
+              onClick={() => showTab('wars')}
+            >
+              Wars
+            </button>
+          </div>
+        )}
+        {activeTab === 'tree' && treeSide === 'wars' ? (
+          <Suspense fallback={<div className={`tb-tree-shell is-${surface}`} />}>
+            <WarsFan
+              egoPersonId={egoPersonId}
+              liveAvatarByPersonId={liveAvatarByPersonId}
+              surface={surface}
+              warId={warId}
+              onOpenWar={openWar}
+              onSelectPerson={openPersonCard}
+              onOpenDoc={setLightboxDocId}
+            />
+          </Suspense>
+        ) : activeTab === 'tree' ? (
           <FanChartExplorer
             egoPersonId={egoPersonId}
             loggedInName={me?.display_name}
@@ -579,12 +641,23 @@ export default function FamilyTree() {
                   mode={artifactsMode}
                   catFilter={artifactsCat}
                   query={artifactsQuery}
+                  onClearQuery={() => setArtifactsQuery('')}
                   onSelectPerson={openPersonCard}
                   onOpenDoc={setLightboxDocId}
                 />
               )}
 
-              {activeTab === 'timeline' && (
+              {activeTab === 'timeline' && timelineLens === 'lifespans' && (
+                <FanChartExplorer
+                  only="lifespans"
+                  egoPersonId={egoPersonId}
+                  liveAvatarByPersonId={liveAvatarByPersonId}
+                  surface={surface}
+                  onOpenPersonCard={openPersonCard}
+                />
+              )}
+
+              {activeTab === 'timeline' && timelineLens !== 'lifespans' && (
                 <WarmTimelineView
                   surface={surface}
                   lens={timelineLens}
@@ -598,6 +671,8 @@ export default function FamilyTree() {
                 <WarmPlacesAtlasView
                   surface={surface}
                   liveAvatarByPersonId={liveAvatarByPersonId}
+                  focusedPlace={focusedPlace}
+                  onClearFocusedPlace={() => setFocusedPlace(null)}
                   onSelectPerson={openPersonCard}
                   onOpenDoc={setLightboxDocId}
                 />
@@ -616,17 +691,29 @@ export default function FamilyTree() {
         )}
       </div>
 
-      {/* Spotlight Command Search (⌘K / Ctrl+K) */}
-      <CommandSearchModal
+      {/* Omni-Search Bar & Palette Across People, Places & Archival Documents (⌘K / Ctrl+K / /) */}
+      <ArchiveOmniSearchModal
         open={searchOpen}
+        query={searchQuery}
         egoPersonId={egoPersonId}
+        liveAvatarByPersonId={liveAvatarByPersonId}
+        onChangeQuery={setSearchQuery}
         onClose={() => setSearchOpen(false)}
         onSelectPerson={openPersonCard}
         onCenterEgo={(pid) => {
           handleChangeEgo(pid)
-          setActiveTab('tree')
+          showTab('tree')
+        }}
+        onSelectPlace={(pl) => {
+          setFocusedPlace(pl)
+          showTab('places')
         }}
         onOpenDoc={setLightboxDocId}
+        onBrowseDocsInVault={(filterText) => {
+          setArtifactsCat('all')
+          setArtifactsQuery(filterText)
+          showTab('artifacts')
+        }}
       />
 
       {/* Right-Side Slide-Over Person Drawer Card (Matches Screenshot 1 — Non-Blocking!) */}
@@ -666,7 +753,7 @@ export default function FamilyTree() {
             onSelectPerson={openPersonCard}
             onCenterTreeOn={(pid) => {
               handleChangeEgo(pid)
-              setActiveTab('tree')
+              showTab('tree')
             }}
             onOpenDoc={setLightboxDocId}
           />

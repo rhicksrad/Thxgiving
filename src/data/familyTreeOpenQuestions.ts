@@ -59,8 +59,12 @@ export const OPEN_QUESTIONS: Record<string, OpenQuestion> = {
     kind: 'detail',
     note: 'Sources disagree about her birth year. The 1881 Bliss genealogy, p. 202, says Aug. 31, 1781. Families of Old Fairfield is cited for 1780, which also fits the age of 70 in the 1850 census.',
   },
+  'pvt-peter-miller': {
+    kind: 'link',
+    note: 'His father is not settled. The tree shows Captain Garrett Miller of Smith’s Clove, who died in a British prison in 1777. The WeRelate page for the same pensioner names Henry Miller and Margaret Hempen, and its list of Garrett’s children has no Peter. A will or baptism naming his father would settle it.',
+  },
   'levi-bliss': {
     kind: 'detail',
-    note: 'His service with Lippitt’s regiment is a family tradition. The 1881 Bliss genealogy, p. 109, says only “It is said he was in Capt. Peck’s company, in Col. Lippitt’s R. I. regiment, in 1776.” The regiment fought at Trenton and Princeton, but no muster roll found so far puts him there.',
+    note: 'His service with Lippitt’s regiment is a family tradition. The 1881 Bliss genealogy, p. 109, says only “It is said he was in Capt. Peck’s company, in Col. Lippitt’s R. I. regiment, in 1776.” The regiment fought at Trenton and Princeton, but no muster roll found so far puts him there. The Massachusetts rolls do list a Levi Bliss of Rehoboth in 1777 and 1778.',
   },
 }

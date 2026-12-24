@@ -173,7 +173,7 @@ export const WORLD_TIMELINE: WorldTimelineEvent[] = [
     worldContext:
       'At dawn on April 19, 1775, British regulars and Massachusetts militia exchanged fire on Lexington Green and Concord’s North Bridge, igniting an eight-year war of independence marked by winter privation, lethal British prison hulks in New York, and brutal frontier warfare along the Ohio and Monongahela.',
     familyParticipation:
-      'Ten direct grandfathers across both Mom’s and Dad’s branches took the field. On April 19, 1775, Drummer Abial Dunham Sr. marched from Attleborough on the Lexington Alarm. Levi Bliss of Rehoboth is said to have marched with Col. Lippitt’s R.I. Regiment through Trenton and Princeton; Pvt. Stoddard Totman served from Plymouth; Capt. John Blodgett and Capt. Najah Bennett led Connecticut militia companies in Stafford and Fairfield County. On Grandma Jane Holt’s side, New Jersey militia officer Capt. Garrett Miller Sr. died on Oct. 6, 1777 in a British POW prison in New York while his teenage son Pvt. Peter Miller fought on, frontier ranger Capt. Nathaniel Cochran survived Indian captivity on the Virginia border, and Pvt. Thomas McGee Sr. fought in New Jersey before pioneering Preston County. And on Grandpa Les Kimbrell’s side, Maryland patriot Pvt. William David Coy served in the Revolution before settling Switzerland County, Indiana.',
+      'Ancestors on both Mom’s and Dad’s sides fought. On April 19, 1775, Drummer Abial Dunham Sr. marched from Attleborough on the Lexington Alarm. Levi Bliss of Rehoboth is said to have marched with Col. Lippitt’s R.I. Regiment through Trenton and Princeton; Pvt. Stoddard Totman served from Plymouth; Capt. John Blodgett and Capt. Najah Bennett led Connecticut militia companies in Stafford and Fairfield County. On Grandma Jane Holt’s side, Pvt. Peter Miller fought at White Plains, Capt. Garrett Miller Sr., who may be his father, died on Oct. 6, 1777 in a British prison in New York, frontier ranger Capt. Nathaniel Cochran survived Indian captivity on the Virginia border, and Pvt. Thomas McGee Sr. fought in New Jersey before pioneering Preston County. And on Grandpa Les Kimbrell’s side, Maryland patriot Pvt. William David Coy served in the Revolution before settling Switzerland County, Indiana.',
     ancestorIds: [
       'abial-dunham-sr',
       'levi-bliss',
@@ -239,11 +239,11 @@ export const WORLD_TIMELINE: WorldTimelineEvent[] = [
     shortYear: '1861',
     category: 'war',
     categoryLabel: 'Epidemic & Civil War',
-    headline: 'The American Civil War (1861–1865) — 47 Direct, Brother & First-Cousin Union Soldiers (0 Confederate)',
-    metricBadge: '47 Uniformed Union Kin (+1 Draft & +7 2nd Cousins) · 0 Confederate · NY · MI · IN · OH · KY · WV · MO · IA',
+    headline: 'The American Civil War (1861–1865)',
+    metricBadge: 'Union soldiers in eight states',
     imageUrl: './docs/tree/civil-war-16th-ny-artillery.jpg',
     imageCaption:
-      '16th New York Heavy Artillery soldier — standing alongside 47 verified direct, brother, uncle, and first-cousin Union servicemen (and 0 Confederates), including 8 Gold-Star wartime Union dead across Vicksburg, Nashville, Andersonville, and Pulaski.',
+      '16th New York Heavy Artillery soldier — one of many relatives who fought for the Union.',
     imageDocId: 'doc-civil-war-16th-ny',
     worldContext:
       'Virulent pre-antibiotic waves of rural diphtheria and scarlet fever preceded the American Civil War (1861–1865), which tore Border States like Kentucky, western Virginia, and Missouri house against house and claimed more than 620,000 lives from Vicksburg and Andersonville to Petersburg.',
@@ -426,7 +426,7 @@ export const FAMILY_WARS: WarRollChapter[] = [
       'Levi Bliss is said to have marched in Col. Christopher Lippitt’s R.I. Regiment with Washington’s winter 1776–77 Trenton & Princeton army, while Capt. Garrett Miller Sr. died a British POW in New York in Oct. 1777.',
     heroDocId: 'doc-art-washington-delaware',
     historicalOverview:
-      'From the morning of April 19, 1775 through the freezing Delaware crossing, British POW prisons in New York, and frontier ranger patrols on the Monongahela, ten direct grandfathers across both paternal and maternal quadrants bore arms for American independence.',
+      'From the morning of April 19, 1775 through the freezing Delaware crossing, British POW prisons in New York, and frontier ranger patrols on the Monongahela, ancestors on both sides of the family fought for American independence.',
     soldiers: [
       {
         personId: 'abial-dunham-sr',
@@ -443,13 +443,13 @@ export const FAMILY_WARS: WarRollChapter[] = [
       {
         personId: 'capt-garrett-miller',
         rankAndName: 'Capt. Garrett Miller Sr. (1729–1777)',
-        branchOfService: 'New Jersey Patriot Militia',
-        unitOrProgram: 'Somerset County Militia Company Commander (British POW)',
+        branchOfService: 'New York Militia',
+        unitOrProgram: 'Upper Clove Company, Orange County Militia (British prisoner)',
         yearsServed: '1776–Oct. 6, 1777 (Died in Captivity)',
-        theater: 'New Jersey Campaigns & British POW Prison, New York',
+        theater: 'Hudson Highlands & the Provost prison, New York',
         relationNote: '6th-Great-Grandfather (Maternal Holt–Leeper–Miller Line)',
         serviceStory:
-          'Baptized on the Raritan in Somerset County, New Jersey, he took command in the Patriot militia during the New Jersey campaigns, was captured by British forces, and died a prisoner of war in British-occupied New York on Oct. 6, 1777 (FG #61142480).',
+          'Baptized on the Raritan in Somerset County, New Jersey, he moved to Smith’s Clove in Orange County, New York, was a captain in the militia there, was captured by the British, and died a prisoner of war in British-occupied New York on Oct. 6, 1777 (FG #61142480).',
         docId: 'doc-rec-capt-garrett-miller',
       },
       {
@@ -491,13 +491,13 @@ export const FAMILY_WARS: WarRollChapter[] = [
       {
         personId: 'pvt-peter-miller',
         rankAndName: 'Pvt. Peter Miller (1759–1838)',
-        branchOfService: 'New Jersey / Virginia Revolutionary Forces',
-        unitOrProgram: 'Patriot Militia & Continental Detachments',
-        yearsServed: '1776–1781',
-        theater: 'Mid-Atlantic & Western Frontier',
-        relationNote: '5th-Great-Grandfather (Son of Martyr Capt. Garrett Miller Sr.)',
+        branchOfService: 'New York Troops',
+        unitOrProgram: 'Enlisted at Tappan, May 1776',
+        yearsServed: '1776–1777',
+        theater: 'Long Island, White Plains & the Hudson Highlands',
+        relationNote: '5th-Great-Grandfather (his father is not proven)',
         serviceStory:
-          'Fought in the Revolution while his father Capt. Garrett Miller Sr. perished in a British New York prison in 1777; later migrated over the Alleghenies to Fairmont, Marion County, Virginia (W.Va.), where he lived to age 78 (FG #43348252).',
+          'Was at White Plains and helped build Fort Montgomery and West Point, by his own pension statement; later moved over the Alleghenies to Fairmont, Marion County, Virginia (W.Va.), where he lived to age 78 (FG #43348252).',
         docId: 'doc-rec-pvt-peter-miller',
       },
       {
@@ -604,10 +604,10 @@ export const FAMILY_WARS: WarRollChapter[] = [
     id: 'war-civil-1861',
     warTitle: 'The American Civil War',
     years: '1861–1865',
-    eraBadge: '47 Uniformed Union Kin (+1 Draft & +7 2nd Cousins) · 0 Confederate · 100% Union',
+    eraBadge: 'Union soldiers in eight states',
     heroImageUrl: './docs/tree/civil-war-16th-ny-artillery.jpg',
     heroCaption:
-      'Union defenders across every family quadrant — 47 verified direct, brother, stepbrother, uncle, and first-cousin Union soldiers & sailors (plus 7 second cousins and 0 Confederates) across 8 states, including 8 Gold-Star wartime Union dead.',
+      'Relatives on every side of the family fought for the Union. The full list is under Who, on the Wars side of the tree.',
     heroDocId: 'doc-civil-war-16th-ny',
     historicalOverview:
       privFix(2203, ['Exhaustive Brother', 'Brother'], ['Audit — 100% Union (', 'Search, All Union So Far ('], ['confirms', 'has found']),
@@ -734,7 +734,7 @@ export const FAMILY_WARS: WarRollChapter[] = [
       },
       {
         personId: 'christian-ernst-biesemeier',
-        rankAndName: 'Pvt. / Cpl. Friedrich Christian Biesemeier (1844–Jan. 14, 1865) · Gold-Star Union Martyr',
+        rankAndName: 'Pvt. / Cpl. Friedrich Christian Biesemeier (1844–Jan. 14, 1865) · Died of Wounds',
         branchOfService: 'United States Volunteer Cavalry (Union Army)',
         unitOrProgram: 'Company D, 5th Iowa Volunteer & Veteran Cavalry ("Curtis Horse")',
         yearsServed: '1861–Jan. 14, 1865 (Died of Wounds)',

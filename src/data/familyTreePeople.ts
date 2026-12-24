@@ -402,8 +402,8 @@ export const PEOPLE: PersonNode[] = [
     "gen": 0,
     "genTitle": priv(1316),
     "years": priv(1224),
-    "places": priv(1317),
-    "role": priv(1318),
+    "places": priv(2249),
+    "role": priv(2250),
     "branch": "hicks",
     "badges": [
       priv(1319),
@@ -416,8 +416,8 @@ export const PEOPLE: PersonNode[] = [
       priv(1321)
     ],
     "evidenceGrade": "Established",
-    "primarySource": priv(1322),
-    "bio": priv(1323),
+    "primarySource": priv(2251),
+    "bio": priv(2252),
     "docIds": [
       priv(223),
       priv(275),
@@ -1722,6 +1722,8 @@ export const PEOPLE: PersonNode[] = [
     "bio": priv(1582),
     "docIds": [
       "doc-real-portrait-les-kimbrell-1945-jefferson",
+      "doc-nara-uss-zane-leland-kimbrell-1945",
+      "doc-photo-uss-zane-ag109",
       "doc-real-nautilus-1940-holt-kimbrell-spread",
       "doc-real-nautilus-1945-les-kimbrell-spread",
       "doc-real-portrait-les-kimbrell-1940-jefferson",
@@ -2340,6 +2342,8 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "Dec. 18, 1920 Fountain Co., Ind. Marriage License & Parental Consent; 1910–1940 Montgomery & Tippecanoe Co., Ind. Federal Censuses; Waynetown Masonic Cemetery Monument (FG #176132024).",
     "bio": "Son of Mr. and Mrs. Grant Kimbrell of near Wingate; farmed near Wingate and Darlington in Montgomery County, Indiana, and married Florence Marie Pittser on Dec. 18, 1920 at the Pittser home near Hillsboro. Father of Leslie M., William Grant, Leland Max, Phyllis Marie (Mansfield), and Cleone Rose (Gruber).",
     "docIds": [
+      "doc-nara-uss-zane-leland-kimbrell-1945",
+      "doc-photo-uss-zane-ag109",
       "doc-fountain-1920-kimbrell",
       "doc-photo-montgomery-in",
       "doc-photo-fountain-in",
@@ -2403,6 +2407,8 @@ export const PEOPLE: PersonNode[] = [
     "primarySource": "1910 & 1920 Fountain Co., Ind. U.S. Federal Censuses; Dec. 18, 1920 Fountain Co. Marriage Register; Waynetown Masonic Cemetery / Indiana Memorial (FG #177106331).",
     "bio": "Raised west of Hillsboro in Fountain County, Indiana; sister of Georgia Pittser.",
     "docIds": [
+      "doc-nara-uss-zane-leland-kimbrell-1945",
+      "doc-photo-uss-zane-ag109",
       "doc-fountain-1920-kimbrell",
       "doc-photo-montgomery-in",
       "doc-photo-fountain-in",
@@ -3554,7 +3560,7 @@ export const PEOPLE: PersonNode[] = [
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Born Aug. 11, 1881 in Howard County, Indiana, son of Union Civil War veteran Pvt. John Andrew Pittser and Vicksburg Gold-Star daughter Nancy Jane Ferrell.",
+        "claim": "Born Aug. 11, 1881 in Howard County, Indiana, son of Union Civil War veteran Pvt. John Andrew Pittser and Vicksburg soldier’s daughter Nancy Jane Ferrell.",
         "citation": "1900 U.S. Census, Indiana; Indiana Death Certificate (Nov. 13, 1959); Rest Haven Memorial Park (FG #67428487)."
       },
       {
@@ -5533,13 +5539,14 @@ export const PEOPLE: PersonNode[] = [
   },
   {
     "id": "joel-call-sr",
-    "name": "Deacon Joel Call Sr.",
+    "name": "Capt. & Deacon Joel Call Sr.",
     "gen": 7,
     "genTitle": "Generation 7 · 4th-Great-Grandfather",
     "years": "1785–1860",
     "birth": "Feb. 21, 1785 · Colrain, Franklin Co., Mass.",
     "death": "June 1, 1860 · Truxton, Cortland Co., N.Y.",
     "places": "Colrain, Mass. -> Truxton, Cortland Co., N.Y.",
+    "role": "Capt., 124th N.Y. Militia (1822) & Baptist Deacon of Truxton",
     "branch": "mayflower",
     "fatherId": "deacon-john-call",
     "motherId": "lucy-chaffee",
@@ -5761,7 +5768,11 @@ export const PEOPLE: PersonNode[] = [
     "genTitle": "Generation 9 · 6th-Great-Grandfather",
     "years": "1737–1808",
     "places": "Plymouth -> Colrain, Mass.",
+    "role": "Plymouth County militiaman, April 1775 · Colrain settler",
     "branch": "mayflower",
+    "badges": [
+      "REV. WAR PATRIOT"
+    ],
     "fatherId": "samuel-totman",
     "motherId": "experience-rogers",
     "spouseIds": [
@@ -5771,8 +5782,8 @@ export const PEOPLE: PersonNode[] = [
       "Elizabeth Ward (1733–1818)"
     ],
     "evidenceGrade": "Established",
-    "primarySource": "Plymouth Vital Records, p. 347 (m. Jan. 22, 1756); Colrain Vital Records; GSMD Mayflower Families Vol. 19 (Thomas Rogers, 2nd ed.).",
-    "bio": "Moved his Plymouth household inland to the Berkshire foothills at Colrain.",
+    "primarySource": "Mass. Soldiers & Sailors of the Rev. War, Vol. 15 (Capt. Nathaniel Shaw’s co., Plympton, April 1775); Plymouth Vital Records, p. 347 (m. Jan. 22, 1756); Colrain Vital Records; GSMD Mayflower Families Vol. 19 (Thomas Rogers, 2nd ed.).",
+    "bio": "A Mayflower descendant from Plymouth who later moved his household to the hills at Colrain. A Joshua Totman of Plympton marched to Marshfield in April 1775 in the same company as his son Stoddard, and is probably him. The Sergeant Joshua Totman in Bailey’s Continental regiment, once shown here, was 23 in 1777, so he is a different man.",
     "confidenceScore": 97,
     "researchClaims": [
       {
@@ -7127,7 +7138,8 @@ export const PEOPLE: PersonNode[] = [
     "role": "Commander-in-Chief & Deputy Governor of Plymouth Colony",
     "branch": "mayflower",
     "badges": [
-      "PLYMOUTH COLONY"
+      "PLYMOUTH COLONY",
+      "WAR VETERAN"
     ],
     "fatherId": "gov-william-bradford",
     "motherId": "alice-carpenter",
@@ -7284,13 +7296,17 @@ export const PEOPLE: PersonNode[] = [
   },
   {
     "id": "jesse-bosworth",
-    "name": "Jesse Bosworth",
+    "name": "Cpl. Jesse Bosworth",
     "gen": 7,
     "genTitle": "Generation 7 · 4th-Great-Grandfather",
     "years": "1788–1869",
     "birth": "Aug. 13, 1788 · Bridgewater, Windsor Co., Vt.",
-    "places": "Bridgewater, Vt. -> Truxton, Cortland Co., N.Y.",
+    "places": "Bridgewater, Vt. -> Mass. -> Truxton, Cortland Co., N.Y.",
+    "role": "War of 1812 Corporal (Defense of Boston, 1814) & Cortland Co. Pioneer",
     "branch": "mayflower",
+    "badges": [
+      "WAR VETERAN"
+    ],
     "fatherId": "john-bosworth",
     "motherId": "silence-maxham",
     "spouseIds": [
@@ -7439,12 +7455,16 @@ export const PEOPLE: PersonNode[] = [
   },
   {
     "id": "nehemiah-bosworth-jr",
-    "name": "Nehemiah Bosworth Jr.",
+    "name": "Cpl. Nehemiah Bosworth Jr.",
     "gen": 9,
     "genTitle": "Generation 9 · 6th-Great-Grandfather",
     "years": "1731–1802",
     "places": "Halifax, Plympton & Rochester, Plymouth Co., Mass.",
+    "role": "Revolutionary War Corporal · Col. Ebenezer Sprout’s 4th Plymouth Co. Militia",
     "branch": "mayflower",
+    "badges": [
+      "REV. WAR PATRIOT"
+    ],
     "fatherId": "nehemiah-bosworth-sr",
     "motherId": "sarah-tomson",
     "spouseIds": [
@@ -13211,14 +13231,18 @@ export const PEOPLE: PersonNode[] = [
   },
   {
     "id": "george-teeple-sloansville",
-    "name": "George Teeple",
+    "name": "Pvt. George Teeple",
     "gen": 8,
     "genTitle": "Generation 8 · 5th-Great-Grandfather",
     "years": "1758–1810",
     "birth": "Feb. 17, 1758 · Pluckemin, Somerset Co., N.J.",
     "death": "May 27, 1810 · Sloansville, Schoharie Co., N.Y.",
     "places": "Pluckemin, Somerset Co., N.J. -> Sloansville, Schoharie Co., N.Y.",
+    "role": "Revolutionary War Patriot · 1st Bn. Somerset Co. N.J. Militia",
     "branch": "teeple",
+    "badges": [
+      "REV. WAR PATRIOT"
+    ],
     "fatherId": "george-jurey-teeple",
     "motherId": "mary-margaret-shipman",
     "spouseIds": [
@@ -13300,14 +13324,18 @@ export const PEOPLE: PersonNode[] = [
   },
   {
     "id": "edward-montanye",
-    "name": "Edward Montanye",
+    "name": "Pvt. Edward Montanye",
     "gen": 9,
     "genTitle": "Generation 9 · 6th-Great-Grandfather",
     "years": "1732–1800",
     "birth": "Bapt. April 9, 1732 · Raritan First Reformed Church, Somerset Co., N.J.",
     "death": "1800 · Bridgewater, Somerset Co., N.J.",
     "places": "Raritan & Bridgewater, Somerset Co., N.J.",
+    "role": "Revolutionary War Patriot · Capt. Jacob Ten Eyck’s Co., Somerset Co. N.J. Militia",
     "branch": "teeple",
+    "badges": [
+      "REV. WAR PATRIOT"
+    ],
     "spouseIds": [
       "elizabeth-wintersteen"
     ],
@@ -14665,8 +14693,11 @@ export const PEOPLE: PersonNode[] = [
     "birth": "April 16, 1739 · Oxford, Worcester Co., Mass.",
     "death": "April 14, 1808 · Colrain, Franklin Co., Mass.",
     "places": "Oxford, Mass. -> Woodstock, Conn. -> Colrain, Franklin Co., Mass.",
-    "role": "Revolutionary-Era Baptist Deacon of Colrain",
+    "role": "Revolutionary War Patriot Militia Soldier & Baptist Deacon of Colrain",
     "branch": "mayflower",
+    "badges": [
+      "REV. WAR PATRIOT"
+    ],
     "fatherId": "samuel-call-charlestown",
     "motherId": "abigail-sprague",
     "spouseIds": [
@@ -15737,7 +15768,7 @@ export const PEOPLE: PersonNode[] = [
     "id": "betsey-coy",
     "name": "Elizabeth Ann \"Betsey\" (Coy) Ferrell",
     "gen": 7,
-    "genTitle": "Generation 7 · 4th-Great-Grandmother · Civil War Gold-Star Widow",
+    "genTitle": "Generation 7 · 4th-Great-Grandmother · Civil War Widow",
     "years": "c. 1834–1917",
     "birth": "c. 1834 · Adams Twp., Decatur Co., Ind.",
     "death": "July 22, 1917 · Indiana (FG #11660399)",
@@ -15785,7 +15816,7 @@ export const PEOPLE: PersonNode[] = [
       },
       {
         "grade": "Established",
-        "claim": "Left a twenty-nine-year-old Gold-Star Civil War widow when Pvt. Adam Ferrell died at Vicksburg on July 26, 1863, she proved her marriage and minor children's births in her NARA Union widow's pension file and lived fifty-four years of resilience until July 22, 1917 (FG #11660399).",
+        "claim": "Left a twenty-nine-year-old Civil War widow when Pvt. Adam Ferrell died at Vicksburg on July 26, 1863, she proved her marriage and minor children's births in her NARA Union widow's pension file and lived fifty-four years of resilience until July 22, 1917 (FG #11660399).",
         "citation": "NARA Civil War Widow's & Minor Pension File (Adam Ferrell, Co. H, 34th Ind. Inf.); FG #11660399."
       }
     ]
@@ -17322,7 +17353,7 @@ export const PEOPLE: PersonNode[] = [
     ],
     "evidenceGrade": "Established",
     "primarySource": "Monongalia Co., Va. Marriage Bond (Feb. 23, 1818); Leeper Family Cemetery Inscription, Monongah (FG #77072232); NARA Pension File #SW7456 (Peter Miller).",
-    "bio": "Daughter of Revolutionary War soldier Pvt. Peter Miller and granddaughter of British POW martyr Capt. Garrett Miller Sr.; married William Harrison Leeper in 1818.",
+    "bio": "Daughter of Revolutionary War soldier Pvt. Peter Miller and granddaughter of British prisoner Capt. Garrett Miller Sr.; married William Harrison Leeper in 1818.",
     "docIds": [
       "doc-rec-eleanor-miller-leeper",
       "doc-rec-lambert-myers-leeper",
@@ -17695,8 +17726,8 @@ export const PEOPLE: PersonNode[] = [
       "Mary Miller (1762–1845)"
     ],
     "evidenceGrade": "Established",
-    "primarySource": "NARA Revolutionary War Pension File #SW7456 (allowed March 1831, Monongalia Co., Va.); Sons of the Revolution in the State of West Virginia; Woodlawn Cemetery Monument, Fairmont, W.Va. (FG #43348252).",
-    "bio": "Served as a teenage Revolutionary soldier while his father Capt. Garrett Miller Sr. died in a British POW prison in New York in Oct. 1777; migrated west after independence to settle near Fairmont on the Monongahela River, living to seventy-eight.",
+    "primarySource": "NARA Revolutionary War Pension File #SW7456 (certificate issued March 1833, Monongalia Co., Va.); Sons of the Revolution in the State of West Virginia; Woodlawn Cemetery Monument, Fairmont, W.Va. (FG #43348252).",
+    "bio": "Served with New York troops as a teenager and was at the battle of White Plains; he later helped build Fort Montgomery and West Point. He migrated west after independence to settle near Fairmont on the Monongahela River, living to seventy-eight.",
     "docIds": [
       "doc-rec-pvt-peter-miller",
       "doc-rec-eleanor-miller-leeper",
@@ -17716,7 +17747,7 @@ export const PEOPLE: PersonNode[] = [
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Swore in Pension File #SW7456 (allowed 1831 at $40/yr) that he was born May 15, 1759 in Woodbury, N.J., fought as a teenager in the New Jersey/New York Patriot militia at Long Island and White Plains, and labored constructing the Hudson River fortifications at Fort Montgomery and West Point while his father Capt. Garrett Miller Sr. perished as a British POW in Oct. 1777.",
+        "claim": "Swore in Pension File #SW7456 (declared 1832, allowed 1833 at $40 a year) that he was born May 15, 1759 in New Jersey, enlisted at Tappan in May 1776, was on Long Island and at White Plains, and later helped build Fort Montgomery and West Point.",
         "citation": "NARA Revolutionary War Pension File #SW7456 (Peter & Mary Miller, Monongalia Co., Va.)."
       },
       {
@@ -17777,12 +17808,12 @@ export const PEOPLE: PersonNode[] = [
     "id": "capt-nathaniel-cochran",
     "name": "Capt. Nathaniel Cochran",
     "gen": 8,
-    "genTitle": "Generation 8 · 5th-Great-Grandfather · Revolutionary Ranger & Captive Survivor",
+    "genTitle": "Generation 8 · 5th-Great-Grandfather · Revolutionary Ranger & 5-Year Detroit/Quebec POW Survivor",
     "years": "1757–1808",
     "birth": "Feb. 27, 1757 · Near Philadelphia, Pa. / Winchester Frontier",
-    "death": "April 19, 1808 · Monongah / White Day, Monongalia (now Marion) Co., Va. (DAR Monument; FG #64735157)",
-    "places": "Virginia Frontier -> British POW Quebec/Detroit -> Marion Co., Va. (W.Va.)",
-    "role": "Revolutionary War Scout, Indian Captive Survivor & Frontier Militia Captain",
+    "death": "April 19, 1808 · Worthington / Monongah, Monongalia (now Marion) Co., Va. (DAR & SAR Monuments; FG #64735157)",
+    "places": "Booth’s Creek, Va. -> Shawnee Gauntlet, Fort Detroit, Maumee, Niagara & British Quebec Prison -> Marion Co., Va. (W.Va.)",
+    "role": "Revolutionary War Ranger Scout, 4-Yr 8-Mo Shawnee/British POW Survivor & Captain, 11th Regt. Va. Militia (1802)",
     "branch": "holt",
     "badges": [
       "REV. WAR PATRIOT"
@@ -17791,11 +17822,11 @@ export const PEOPLE: PersonNode[] = [
       "elizabeth-ford-cochran"
     ],
     "spouseNames": [
-      "Elizabeth Ford (m. c. 1789, Monongalia Co., Va.)"
+      "Elizabeth Ford (m. Feb. 10, 1789, Mercersburg, Pa.)"
     ],
     "evidenceGrade": "Established",
-    "primarySource": "NARA Revolutionary War Widow’s Pension File W.6733 (Elizabeth Cochran); Alexander Scott Withers, Chronicles of Border Warfare (1831); Mercersburg, Pa. Marriage Record (Feb. 10, 1789); DAR Monument, Marion Co., W.Va. (FG #64735157).",
-    "bio": "Celebrated Revolutionary frontier scout in Capt. James Booth’s rangers: wounded and captured in 1778 while warning West’s Fort of an impending attack, marched to British Detroit and prison on the St. Lawrence before escaping home to command a Monongahela militia company (commemorated by a historic DAR monument in Marion County, West Virginia).",
+    "primarySource": "NARA Revolutionary War Widow’s Pension File W.6733 (Elizabeth Cochran, d. May 20, 1863 aged 94); Alexander Scott Withers, Chronicles of Border Warfare (1831); Mercersburg, Pa. Marriage Record (Feb. 10, 1789); Gov. James Monroe Militia Captaincy Commission (11th Va. Regt., 1802); Worthington DAR/SAR Monuments (FG #64735157).",
+    "bio": "Celebrated Revolutionary frontier scout in Capt. James Booth’s rangers: ambushed hoeing Booth’s cornfield on June 16, 1778 (Booth killed; Cochran shot across the breastbone inches from his heart and through the forearm), spared after surviving the Shawnee gauntlet, recaptured in the Maumee Old Towns escaping Fort Detroit, sold to the British past Niagara Falls, and locked for 4 years and 8 months in Quebec prisons for refusing to turn coat — before walking home across winter mountains on Feb. 10, 1783, marrying Elizabeth Ford on Feb. 10, 1789, and receiving a Virginia Militia Captain’s commission from Gov. James Monroe in 1802.",
     "docIds": [
       "doc-rec-capt-nathaniel-cochran",
       "doc-rec-mary-ann-cochran",
@@ -17870,7 +17901,7 @@ export const PEOPLE: PersonNode[] = [
     "genTitle": "Generation 10 · 6th-Great-Grandfather · Died as British POW in New York (1777)",
     "years": "1729–1777",
     "birth": "Bapt. May 25, 1729 · Raritan First Reformed Dutch Church, Somerset Co., N.J.",
-    "death": "Oct. 6, 1777 · British Military Prison, Brooklyn / New York, N.Y. (Smallpox in Captivity; FG #61142480)",
+    "death": "Oct. 6, 1777 · British Provost prison, Manhattan, New York, N.Y. (Smallpox in Captivity; FG #61142480)",
     "places": "Raritan & Basking Ridge, Somerset Co., N.J. -> Orange Co., N.Y. -> British POW New York",
     "role": "Revolutionary War Militia Captain & Prisoner-of-War Martyr",
     "branch": "holt",
@@ -17904,7 +17935,7 @@ export const PEOPLE: PersonNode[] = [
       },
       {
         "grade": "Established",
-        "claim": "Commissioned Captain in the Orange County, New York Patriot Militia protecting the Hudson Highlands corridor; captured by British forces during the 1777 Hudson campaign and died of smallpox in a British military prison in Brooklyn/New York on Oct. 6, 1777 — the exact day Fort Montgomery fell.",
+        "claim": "Commissioned Captain in the Orange County, New York Patriot Militia protecting the Hudson Highlands corridor; captured by British forces during the 1777 Hudson campaign and died of smallpox in the British Provost prison in New York on Oct. 6, 1777.",
         "citation": "New York in the Revolution & British POW Mortality Records (Oct. 6, 1777); DAR Patriot Record (FG #61142480)."
       },
       {
@@ -19964,7 +19995,7 @@ export const PEOPLE: PersonNode[] = [
     "birth": "c. 1601 · London Walloon Refugee Community, England",
     "death": "1676 · New Harlem, Manhattan, N.Y.",
     "places": "London, England -> Leiden, Holland -> Amstel (Delaware) & New Harlem, Manhattan (1662–76)",
-    "role": "1662 Purmerlander Kerck Emigrant, Militia Officer & Magistrate of New Harlem",
+    "role": "1662 Purmerlander Kerck Emigrant & Magistrate of New Harlem",
     "branch": "teeple",
     "spouseIds": [
       "jacomina-jacobs-vermilye"
@@ -19987,7 +20018,7 @@ export const PEOPLE: PersonNode[] = [
         "citation": "New Harlem Town Records & Riker, Revised History of Harlem, p. 221."
       }
     ],
-    "bio": "Son of Walloon Huguenot exiles in London who settled in Leiden by the 1620s, raised his family in Leiden’s textile quarter, and at age sixty-one sailed across the Atlantic aboard the Purmerlander Kerck in October 1662, becoming Magistrate and stockade commander of New Harlem on upper Manhattan.",
+    "bio": "Son of Walloon Huguenot exiles in London who settled in Leiden by the 1620s, raised his family in Leiden’s textile quarter, and at age sixty-one sailed across the Atlantic aboard the Purmerlander Kerck in October 1662, becoming a magistrate of New Harlem on upper Manhattan.",
     "docIds": [
       "doc-vault-cbt-1626-1637-leiden-new-amsterdam-montagne",
       "doc-rec-maria-vermilye",
@@ -21745,7 +21776,7 @@ export const PEOPLE: PersonNode[] = [
       },
       {
         "grade": "Established",
-        "claim": "Elder sister of Eleanor 'Nelley' (Miller) Leeper (1795–1834) — meaning Paul Jones Holt and his wife Dorothea Hope Leeper were distant cousins sharing a verified double descent from Revolutionary patriots Pvt. Peter Miller and British POW martyr Capt. Garrett Miller Sr.!",
+        "claim": "Elder sister of Eleanor 'Nelley' (Miller) Leeper (1795–1834) — meaning Paul Jones Holt and his wife Dorothea Hope Leeper were distant cousins sharing a verified double descent from Revolutionary soldier Pvt. Peter Miller.",
         "citation": "The Preston County Journal, Aug. 8, 1889; Monongalia Co. Marriage Bonds (1808 & 1818)."
       }
     ],
@@ -22248,6 +22279,9 @@ export const PEOPLE: PersonNode[] = [
     "places": "Stone Arabia & German Flatts, Mohawk Valley, N.Y.",
     "role": "Tryon County Revolutionary Militia Private & Mohawk Valley Farmer",
     "branch": "bliss",
+    "badges": [
+      "REV. WAR PATRIOT"
+    ],
     "fatherId": "george-adam-dockstader",
     "motherId": "anna-catharina-stahring",
     "spouseIds": [
@@ -23808,7 +23842,7 @@ export const PEOPLE: PersonNode[] = [
     ],
     "confidenceScore": 93,
     "evidenceGrade": "Provisional",
-    "primarySource": "Barnstaple, Devon Parish Register (m. May 1, 1625: 'James Cole & Mary Tibbes'; bapt. June 29, 1628 of son Hugh); Records of the Colony of New Plymouth 1:4, 21 (1633 Plymouth Tax & Freeman Roll; 1637 Pequot War Volunteer; Ordinary Licenses 1638–1668); TAG 67:242–245 (1992); Robert Charles Anderson, FASG, The Great Migration Begins (1995), 1:436–440.",
+    "primarySource": "Barnstaple, Devon Parish Register (m. May 1, 1625: 'James Cole & Mary Tibbes'; bapt. June 29, 1628 of son Hugh); Records of the Colony of New Plymouth 1:4, 21 (1633 Plymouth Tax & Freeman Roll; 1637 Pequot War list, among men who would go “if they be prest”; Ordinary Licenses 1638–1668); TAG 67:242–245 (1992); Robert Charles Anderson, FASG, The Great Migration Begins (1995), 1:436–440.",
     "researchClaims": [
       {
         "grade": "Provisional",
@@ -25404,13 +25438,13 @@ export const PEOPLE: PersonNode[] = [
   },
   {
     "id": "elizabeth-bursley-goodspeed",
-    "name": "Elizabeth (Bursley) Goodspeed Sharp",
+    "name": "Elizabeth (Bursley) Goodspeed Clapp",
     "gen": 12,
     "genTitle": "Generation 12 · 9th-Great-Grandmother",
     "years": "1649–aft. 1685",
     "birth": "Bapt. March 25, 1649 · Barnstable, Cape Cod, Plymouth Colony",
-    "death": "aft. 1685 · Brookline (Muddy River) / Barnstable, Mass.",
-    "places": "Barnstable, Cape Cod -> Muddy River (Brookline), Mass.",
+    "death": "aft. 1685 · probably Barnstable, Mass.",
+    "places": "Barnstable, Cape Cod, Mass.",
     "role": "Daughter of 1623 Wessagusset Pioneer Mr. John Bursley & Granddaughter of Rev. Joseph Hull",
     "branch": "mayflower",
     "spouseIds": [
@@ -25418,7 +25452,7 @@ export const PEOPLE: PersonNode[] = [
     ],
     "spouseNames": [
       "1st: Nathaniel Goodspeed I (m. Nov. 1666, Barnstable; d. May 1670)",
-      "2nd: John Sharp of Muddy River / Brookline (m. Oct. 1675; slain April 21, 1676 at Sudbury Fight)"
+      "2nd: Increase Clapp of Barnstable (m. Oct. 3, 1675)"
     ],
     "confidenceScore": 92,
     "evidenceGrade": "Provisional",
@@ -25431,11 +25465,11 @@ export const PEOPLE: PersonNode[] = [
       },
       {
         "grade": "Provisional",
-        "claim": "Widowed at twenty-one upon Nathaniel Goodspeed's May 1670 death and widowed a second time when second husband John Sharp fell with Capt. Samuel Wadsworth in the April 21, 1676 Sudbury Fight during King Philip's War.",
-        "citation": "Otis, Barnstable Families 1:134, 396; Goodspeed (1907), p. 129."
+        "claim": "Widowed at twenty-one when Nathaniel Goodspeed died in May 1670; married Increase Clapp on Oct. 3, 1675. An earlier version of this page said she married John Sharp, who was killed at Sudbury in 1676. The Goodspeed genealogy names Clapp.",
+        "citation": "Goodspeed genealogy (1907)."
       }
     ],
-    "bio": "Baptized at Barnstable by Rev. John Lothrop in March 1649, daughter of 1623 Weymouth 'Old Planter' Mr. John Bursley and Joanna Hull (and granddaughter of Oxford cleric Rev. Joseph Hull). Twice widowed before twenty-eight — losing Nathaniel Goodspeed in 1670 and second husband John Sharp in the 1676 Sudbury Fight — she successfully raised young Nathaniel Goodspeed II.",
+    "bio": "Baptized at Barnstable by Rev. John Lothrop in March 1649, daughter of 1623 Weymouth 'Old Planter' Mr. John Bursley and Joanna Hull (and granddaughter of Oxford cleric Rev. Joseph Hull). Widowed when Nathaniel Goodspeed died in 1670, she married Increase Clapp in 1675 and raised young Nathaniel Goodspeed II.",
     "badges": [
       "PLYMOUTH COLONY"
     ],
@@ -26566,8 +26600,11 @@ export const PEOPLE: PersonNode[] = [
     "birth": "Feb. 24, 1731 · Tailfingen, Duchy of Württemberg, Germany",
     "death": "June 10, 1816 · Martinsburg area, Berkeley Co., Va. (now W.Va.)",
     "places": "Tailfingen, Württemberg -> Pennsylvania -> Berkeley Co., Va. (now W.Va.)",
-    "role": "German Immigrant Yeoman & Shenandoah Valley Landowner",
+    "role": "German Immigrant Yeoman & Revolutionary War Virginia Army Supplier",
     "branch": "kimbrell",
+    "badges": [
+      "REV. WAR PATRIOT"
+    ],
     "spouseIds": [
       "margaret-pitzer-berkeley"
     ],
@@ -28208,8 +28245,11 @@ export const PEOPLE: PersonNode[] = [
     "birth": "1733 · Greenwich, Fairfield Co., Conn.",
     "death": "aft. 1790 · Minisink / Orange Co., N.Y.",
     "places": "Greenwich, Fairfield Co., Conn. -> Westchester & Minisink, Orange Co., N.Y.",
-    "role": "Colonial Connecticut & Hudson Highlands Yeoman",
+    "role": "French & Indian War Provincial Drummer (1759) & N.Y. Revolutionary Militia Soldier",
     "branch": "holt",
+    "badges": [
+      "REV. WAR PATRIOT"
+    ],
     "fatherId": "abraham-rundle-sr-greenwich",
     "motherId": "rebecca-mead-rundle",
     "spouseIds": [
@@ -28328,8 +28368,11 @@ export const PEOPLE: PersonNode[] = [
     "birth": "c. 1740 · Germany",
     "death": "Nov. 15, 1842 · Mount Hope / Otisville, Orange Co., N.Y. (Aged ~102)",
     "places": "Germany -> Little Britain, Lancaster Co., Pa. -> Mount Hope / Deerpark, Orange Co., N.Y. (bef. 1763)",
-    "role": "German Immigrant Pioneer of Mount Hope, Orange County, N.Y.",
+    "role": "1775 Goshen Revolutionary Association Signer & Pioneer of Mount Hope, Orange Co., N.Y.",
     "branch": "holt",
+    "badges": [
+      "REV. WAR PATRIOT"
+    ],
     "spouseIds": [
       "eve-kortright-writer"
     ],

@@ -681,7 +681,7 @@ export const HISTORICAL_TERRITORIES: readonly HistoricalTerritorySpec[] = [
   {
     id: 'cw-union-border-1863',
     name: 'Union Border States (MO · KY · W.Va. · MD)',
-    ownerLabel: 'West Virginia Breaks From Confederacy & Joins Union June 20, 1863 — 100% Union Family Service!',
+    ownerLabel: 'West Virginia Breaks From Confederacy & Joins Union June 20, 1863',
     startYear: 1863.46,
     endYear: 1865.6,
     fadeIn: 0.25,
@@ -918,7 +918,7 @@ export const HISTORICAL_CONFLICTS: readonly HistoricalConflictSpec[] = [
     lat: 40.71,
     lng: -73.98,
     kind: 'siege',
-    ancestorNote: 'Somerset Co. commander Capt. Garrett Miller Sr. died Oct. 6, 1777 inside British captivity',
+    ancestorNote: 'Capt. Garrett Miller Sr. died Oct. 6, 1777 inside British captivity',
     primaryPersonId: 'capt-garrett-miller',
     accentHex: '#9E2622',
   },

@@ -49,7 +49,8 @@ export interface HorizontalTimelineEvent {
     quote: string
     citation: string
   }
-  showCivilWarUnionBreakdown?: boolean
+  /** The war in familyWars.ts, when the family fought in it */
+  warId?: string
   participants: EventParticipantRole[]
 }
 
@@ -128,7 +129,7 @@ export const TIMELINE_ERA_ZONES: readonly TimelineEraZone[] = [
     yearsLabel: '1861–1913',
     startYear: 1861,
     endYear: 1913,
-    eraTitle: 'The Civil War (100% Union Blue) & Transcontinental Heartland Railroads',
+    eraTitle: 'The Civil War & Transcontinental Heartland Railroads',
     worldOngoings:
       '1861–65 Civil War across free & divided Border States · Vicksburg, Petersburg & Fort Fisher · MKT "Katy" Railroad & Midwest Courthouse Towns',
     backdropImageUrl: './docs/tree/summary-art/ch4-missouri-union.jpg',
@@ -744,26 +745,27 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
     eraZoneId: 'era-3-revolution-tambora',
     kind: 'war',
     lenses: ['wars'],
-    categoryBadge: 'LEXINGTON ALARM',
+    categoryBadge: '22–0 DIRECT PATRIOTS · LEXINGTON',
     accentHex: '#B23A2C',
-    headline: 'April 19, 1775: The Lexington Alarm & Siege of British Boston',
-    stakesBadge: 'Drummer Abial Dunham Sr. marched April 19, 1775 · 4 New England Patriot lines',
+    headline: '1775–1783 Revolutionary War Breakdown: 22 Direct Patriots, 0 Direct Tories — and 10 Loyalist Brothers & Cousins',
+    stakesBadge: '22 Direct Patriots (19 Soldiers + 3 Civil) · 44 Patriot Kin vs. 10 Loyalist Kin · 0 Hessians',
     popupHook:
-      'When riders shouted the Lexington Alarm on April 19, 1775, Attleborough drummer Abial Dunham Sr. slung his drum and marched straight toward British-held Boston.',
+      'Drummer Abial Dunham marched April 19, 1775 launching 22–0 direct Patriot allegiance — though a confiscated Pluckemin horse, mill seizures & Mohawk raids turned 10 kin into Canadian Loyalists.',
     imageUrl: './docs/tree/summary-art/ch2-rehoboth-lexington.jpg',
     imageCaption:
-      'April 19, 1775 militia muster across Bristol and Plymouth Counties, where Drummer Abial Dunham Sr. and Pvt. Stoddard Totman answered the opening call of the Revolution.',
+      'April 19, 1775 militia muster across Bristol and Plymouth Counties — opening an eight-year struggle that both sides of the family fought in.',
     imageDocId: 'doc-summary-art-ch2',
+    warId: 'revolution',
     worldWhyItHappened: [
-      'Following the Boston Tea Party and Parliament’s Coercive Acts shutting Boston Harbor and suspending Massachusetts self-government, provincial towns organized armed minuteman companies and cached gunpowder.',
-      'Before dawn on April 19, 1775, Gen. Thomas Gage’s 700 British regulars marched out to seize colonial stores at Concord, sparking gunfire on Lexington Green and Concord’s North Bridge and triggering express riders across every New England town.',
+      'Following the Boston Tea Party and Parliament’s Coercive Acts shutting Boston Harbor and suspending Massachusetts self-government, provincial towns organized armed minuteman companies and cached gunpowder — while in New Jersey, New York’s Mohawk Valley, and the Southern backcountry, neighbors braced for America’s first internal civil war between Patriots, Crown Loyalists ("Tories"), and religious pacifists.',
+      'Before dawn on April 19, 1775, Gen. Thomas Gage’s 700 British regulars marched out to seize colonial stores at Concord, sparking gunfire on Lexington Green and Concord’s North Bridge and triggering express riders across every colony.',
     ],
     familyHowAndWhy: [
-      'Our New England farmers and artisans were heirs to five generations of town-meeting self-rule and jumped immediately when the alarm riders reached Bristol and Plymouth Counties. In Attleborough (carved from old Rehoboth), 35-year-old Drummer Abial Dunham Sr. grabbed his drum and marched nine days on the April 19, 1775 alarm in Capt. Moses Willmarth’s company, Col. John Dagget’s regiment, helping ring British troops inside Boston.',
-      'Down on Plymouth Bay, 19-year-old Mayflower descendant Pvt. Stoddard Totman enlisted into the Massachusetts coastal regiments; in Stafford, Connecticut, veteran officer Capt. John Blodgett mobilized frontier militia; and along Long Island Sound, Capt. Najah Bennett took command in the 4th Connecticut Militia while Killingworth cousin Elnathan Stevens moderated town revolutionary committees.',
+      'In New England, Abial Dunham marched from Attleborough as a drummer on April 19, 1775. Joshua and Stoddard Totman turned out with the Plympton company that same week. Nehemiah Bosworth and his son John served from Plymouth County, and Deacon John Call was with the northern army when Burgoyne surrendered at Saratoga. The rolls also show a Levi Bliss of Rehoboth on duty along the Rhode Island coast in 1777 and 1778.',
+      'In New Jersey, George Teeple and Edward Montanye were in the Somerset County militia, but George’s brother Peter joined the British after American cavalry took his horse. Philip Roblin, son-in-law of Captain Garrett Miller, and some of the Casselmans and Dockstaders were on the British side too. Most of them ended up in Ontario.',
     ],
     primaryProof:
-      'Massachusetts Soldiers and Sailors of the Revolutionary War, Vol. V, p. 38 (Abiel Dunham, Drummer, Lexington Alarm Roll of April 19, 1775); Conn. Men in the Revolution.',
+      'Mass. Soldiers & Sailors 5:38, 41 (Abiel Dunham, April 19, 1775); NARA Rev. Pensions S.31433 (Totman), W.6733 (Cochran), SW7456 (P. Miller); NJ Somerset Militia Rolls; Haldimand / Montreal Loyalist Claims (1788).',
     participants: [
       {
         personId: 'abial-dunham-sr',
@@ -816,7 +818,7 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
     ],
     familyHowAndWhy: [
       'January 4–5, 1777 may have brought three branches of the family to the same few miles of road. Marching north from the smoke of Princeton were the 160 ragged survivors of Col. Christopher Lippitt’s Rhode Island Continental Regiment. The Bliss genealogy says Dad’s paternal ancestor Levi Bliss is said to have been one of them, though no roll naming him has been found yet.',
-      'Washington halted that exhausted column overnight in the tiny crossroads village of Pluckemin, Somerset County, New Jersey — where local farm families fed the troops. Living right in Pluckemin that winter were 83-year-old Johann Georg Dippel, George Teeple, and Edward Montanye (Dad’s future Teeple line). And five miles up that exact road at Basking Ridge lived militia commander Capt. Garrett Miller Sr. and teenage Pvt. Peter Miller (Mom’s maternal line)! Later that year British troops captured Capt. Garrett Miller Sr.; refusing to abandon the Patriot cause, he died a prisoner of war in British-occupied New York on October 6, 1777.',
+      'Washington halted that exhausted column overnight in the tiny crossroads village of Pluckemin, Somerset County, New Jersey — where local farm families fed the troops. Living right in Pluckemin that winter were 83-year-old Johann Georg Dippel, George Teeple, and Edward Montanye (Dad’s future Teeple line). And five miles up that exact road at Basking Ridge lived militia captain Garrett Miller Sr. (Mom’s maternal line), who died a prisoner of war in British-occupied New York on October 6, 1777.',
     ],
     primaryProof:
       'NPS Morristown / Ten Crucial Days Roll of Col. Christopher Lippitt’s R.I. Regt. (Jan. 1777); 1881 Bliss Genealogy, p. 193; Basking Ridge Presbyterian Patriot Gravestone of Capt. Garrett Miller (d. Oct. 6, 1777, POW NY).',
@@ -837,7 +839,7 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
         personId: 'pvt-peter-miller',
         roleInEvent: '18-Year-Old Patriot Private Carrying On After Father’s POW Death',
         branchTag: priv(153),
-        detail: 'Fought through the New Jersey war years after losing his father in British captivity, then migrated over the Alleghenies to Marion Co. (W.Va.).',
+        detail: 'Served with New York troops in 1776 and 1777, then migrated over the Alleghenies to Marion Co. (W.Va.).',
       },
       {
         personId: 'george-teeple-sloansville',
@@ -877,17 +879,23 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
       'The western war raged without quarter until after Cornwallis’s surrender at Yorktown (1781) and the 1783 Treaty of Paris ceded all territory east of the Mississippi to the new United States.',
     ],
     familyHowAndWhy: [
-      'Mom’s maternal West Virginia ancestors fought in the thick of this trans-Allegheny theater. Enlisting at nineteen on the Monongahela frontier, scout Nathaniel Cochran was ambushed while warning neighboring cabins, forced to run the gauntlet, and sold as a prisoner to the British garrison at Fort Detroit — escaping years of captivity to command a Virginia frontier ranger company back home on the West Fork.',
-      'Simultaneously in Montgomery County, Maryland, Grandpa Les Kimbrell’s 4th-great-grandfather Pvt. William David Coy served in the Maryland Patriot militia (marrying Mary Ann Dennis in Nov. 1779). Victory in 1783 unlocked the western river valleys, drawing William David Coy down the Ohio into Kentucky and Switzerland County, Indiana, and uniting Cochran, Miller, and McGee families along the Monongahela.',
+      'Maternal West Virginia ancestors fought in the thick of this trans-Allegheny theater. Hoeing corn alongside Capt. James Booth on Booth’s Creek on June 16, 1778, 21-year-old Virginia Ranger Nathaniel Cochran saw Booth shot dead and took two musket balls himself (across the breastbone inches from his heart and through the forearm). Spared when a Shawnee chief declared the Great Spirit guarded his heart, he ran the gauntlet, marched to Fort Detroit, broke free into the Maumee Old Towns before recapture, was sold to the British past Niagara Falls, refused to turn coat across 4 years and 8 months locked in Quebec prisons, and walked hundreds of miles home across winter mountains on Feb. 10, 1783 — later receiving an 1802 Virginia Militia Captain’s commission from Gov. James Monroe.',
+      'Nearby on the West Fork, Pvt. John Adam Stutler Jr. (DAR #A134129) defended Nutter’s Fort and wed Sarah Abigail Hughes (niece and cousin of legendary border scouts Thomas, Elias, and Jesse Hughes), while in Montgomery County, Maryland, Pvt. William David Coy served in the Maryland Patriot militia before migrating down the Ohio into Kentucky and Indiana.',
     ],
     primaryProof:
-      'Revolutionary War Pension & Virginia Frontier Ranger Files of Capt. Nathaniel Cochran (Marion Co., W.Va., FG #64735157) & Pvt. William David Coy (Maryland → Switzerland Co., Ind., FG #6902427).',
+      'NARA Revolutionary War Widow’s Pension File W.6733 (Capt. Nathaniel Cochran & Elizabeth Ford Cochran); Withers, Chronicles of Border Warfare (1831); DAR #A134129 (Stutler) & Md. Militia Rolls (William David Coy).',
     participants: [
       {
         personId: 'capt-nathaniel-cochran',
-        roleInEvent: 'Monongahela Frontier Scout, Detroit POW Escapee & Ranger Captain',
+        roleInEvent: 'Shot Twice on Booth’s Creek, Survived Gauntlet, Detroit Escape & 4 Years in Quebec Prison',
         branchTag: priv(155),
-        detail: 'Survived capture and British imprisonment at Detroit before leading West Fork frontier rangers in present-day Marion Co., W.Va.',
+        detail: 'Ambushed June 16, 1778, recaptured in Maumee Old Towns fleeing Detroit, sold at Niagara, held in Quebec until walking home Feb. 10, 1783; commissioned Captain by Gov. James Monroe (1802).',
+      },
+      {
+        personId: 'john-adam-stutler',
+        roleInEvent: 'Virginia Frontier Militia Soldier (DAR #A134129) · West Fork Defenses',
+        branchTag: priv(155),
+        detail: 'Defended northwestern Virginia valleys and wed Sarah Abigail Hughes of the celebrated border-scout Hughes clan.',
       },
       {
         personId: 'william-david-coy',
@@ -1208,25 +1216,25 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
     lenses: ['wars'],
     categoryBadge: '100% UNION · 47 KIN · 0 CSA',
     accentHex: '#224B7D',
-    headline: 'The American Civil War — 47 Direct, Brother & First-Cousin Union Servicemen (and 0 Confederates) Across 8 States',
-    stakesBadge: '47 Uniformed Union Kin (+1 Draft & +7 2nd Cousins) · 0 Confederate · 8 Gold-Star Wartime Dead',
+    headline: 'The American Civil War',
+    stakesBadge: 'Union soldiers in eight states',
     popupHook:
-      'A search for every brother, stepbrother, uncle, and male first cousin across Free and divided Border States has found 47 uniformed Union servicemen (+7 second cousins) and no Confederates so far.',
+      'Everyone we have found so far fought for the Union, in eight states.',
     imageUrl: './docs/tree/civil-war-16th-ny-artillery.jpg',
     imageCaption:
-      'Union volunteer artilleryman — representing 47 verified direct, brother, uncle, and first-cousin Union soldiers & sailors (plus 7 second cousins and 0 Confederates) across NY, MI, IN, OH, KY, W.Va., MO, and IA.',
+      'Union volunteer artilleryman of the 16th New York, James B. Hicks’s regiment.',
     imageDocId: 'doc-civil-war-16th-ny',
-    showCivilWarUnionBreakdown: true,
+    warId: 'civil-war',
     worldWhyItHappened: [
       'When eleven Southern slaveholding states seceded after Abraham Lincoln’s election and fired on Fort Sumter in April 1861, the survival of the United States and the fate of four million enslaved people hung on whether the free states could hold the strategic Border States — Maryland, western Virginia, Kentucky, and Missouri.',
       'Inside those Border States, the war was an intimate neighborhood struggle that regularly split brothers and cousins onto opposite sides: Confederate raiders burned B&O Railroad bridges in western Virginia, Confederate armies invaded Kentucky, and bushwhackers terrorized pro-Union German farmsteads along the Missouri River.',
     ],
     familyHowAndWhy: [
-      'Checking not only direct grandfathers but every brother, stepbrother, brother-in-law, uncle, and male first cousin across the tree has found 47 uniformed Union servicemen (plus July 1863 Union draft registrant Robert Hicks Sr. and 7 verified second-cousin Union soldiers) and no Confederates so far. A few of these men still need a record tying the soldier to the family. On the paternal New York & New England side (15 uniformed + 1 draft), Cavan immigrant Pvt. James B. Hicks (16th N.Y. Heavy Art.), Lt. Samuel L. Bliss, and Seaman Jesse M. Buell (U.S. Navy) stood alongside Sarah Dockstader Bliss’s three brothers — Gold-Star Pvt. Daniel Doxtader (36th Ind., d. Nashville 1862), Deep Bottom amputee Pvt. Philander Doxtader (115th N.Y.), and Shiloh survivor Sgt. Albert Doxtader — plus Henry DeWitt Call’s six Purinton first cousins, including 1st Lt. Alfred B. Purinton (4th Mich. Cav., present at the May 10, 1865 capture of Confederate President Jefferson Davis) and Pvts. Thomas & Oscar Purinton, who served in the exact same 6th West Virginia Union Infantry as maternal ancestor Capt. Samuel Holt!',
-      'Across Indiana, Ohio, and the slaveholding Border States of Kentucky, West Virginia, and Missouri, free-soil Quaker, upland mountaineer, and German "Forty-Eighter" convictions show in every soldier found so far (32 uniformed Union kin, 0 Confederate): Vicksburg martyr Pvt. Adam Ferrell (34th Ind.), Pvt. John A. Pittser (60th Ohio), Pvt. John B. Kimbrell (14th Ky. Cav.) and his brother Cpl. David B. Kimbrell (8th Ky. Inf., Lookout Mountain), Capt. Samuel Holt (6th & 17th W.Va. Inf.) with 14 McGee, Gandy, Howard, Hartley, Orr, Stutler, Upton & Cochran brothers and cousins (including Andersonville martyr Pvt. Joseph N. Stutler), and in Missouri/Iowa Pvt. Christian H. Gerding (54th Enrolled Mo. Militia), Cpl. Conrad Biesemeier & Gold-Star brother Pvt. Friedrich Christian Biesemeier (5th Iowa Cav., DOW Jan. 1865), Cpl. August Altheide (4th Mo. Cav., Pea Ridge), and Pvt. Herman Lefholz (49th Mo. Inf.).',
+      'Everyone we have found so far fought for the Union. Adam Ferrell of the 34th Indiana died at Vicksburg in July 1863. Samuel Holt guarded the B&O Railroad in West Virginia with his stepbrother Uriah Orr. James B. Hicks, born in County Cavan, joined a New York artillery regiment when he was nearly fifty. Three brothers of Sarah (Dockstader) Bliss went: Daniel died at Nashville, Philander lost an arm in Virginia, and Albert came home a sergeant.',
+      'In Missouri, Christian Gerding turned out with the local militia, and two Biesemeier brothers rode with the 5th Iowa Cavalry. The younger one, Christian, died of wounds in January 1865. John B. Kimbrell drove a wagon for the 14th Kentucky Cavalry, though we still need a record that ties that soldier to our John.',
     ],
     primaryProof:
-      'NARA CMSR & Pension Files; Official AG Rosters of NY, MI, IN (Terrell), OH, KY (Speed), W.Va., MO & IA (5th Iowa Cav.): 47 verified immediate-kin Union servicemen (+1 Union draftee, +7 2nd cousins), 0 CSA/MSG.',
+      'State adjutant generals’ reports and rosters; 1890 veterans census. Each person’s source is under Who, on the Wars side of the tree.',
     participants: [
       {
         personId: 'capt-samuel-holt',
@@ -1557,16 +1565,16 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
     ],
     familyHowAndWhy: [
       priv(187),
-      priv(188),
+      priv(2253),
     ],
     primaryProof:
-      priv(189),
+      priv(2254),
     participants: [
       {
         personId: priv(41),
-        roleInEvent: priv(190),
+        roleInEvent: priv(2255),
         branchTag: priv(191),
-        detail: priv(192),
+        detail: priv(2256),
       },
       {
         personId: priv(31),

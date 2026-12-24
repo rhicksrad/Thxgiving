@@ -1,4 +1,4 @@
-import { priv, privFix } from '../data/treePrivate'
+import { priv } from '../data/treePrivate'
 import {
   useCallback,
   useEffect,
@@ -33,8 +33,10 @@ import {
   FARSI_SUBTITLE,
 } from '../data/familyCohesiveStoryFarsi'
 import {
+  PLACE_HUBS,
   buildPersonStandardJourney,
   type PersonJourneyStop,
+  type PlaceSearchSelection,
 } from '../data/familyTreePlaces'
 import {
   getPersonFirstName,
@@ -912,11 +914,19 @@ export function PersonSlideOverDrawer({
 // ============================================================================
 // 3. ARTIFACTS GALLERY & INDEX VIEW (MATCHES SCREENSHOT 2)
 // ============================================================================
+/** What a record is, going by its title */
+const RECORD_KINDS: Record<string, RegExp> = {
+  census: /\bcensus/i,
+  vital: /\b(birth|baptis\w*|marriage|death|burial|vital|headstone|grave\w*|cemetery)\b/i,
+  war: /\b(war|muster|pension|draft|regiment|roster|military|u\.s\. (army|navy))\b|u\.s\.s\./i,
+}
+
 export function WarmArtifactsView({
   surface,
   mode,
   catFilter = 'all',
   query = '',
+  onClearQuery,
   onSelectPerson,
   onOpenDoc,
 }: {
@@ -924,6 +934,7 @@ export function WarmArtifactsView({
   mode: 'gallery' | 'index'
   catFilter?: string
   query?: string
+  onClearQuery?: () => void
   onSelectPerson: (personId: string) => void
   onOpenDoc: (docId: string) => void
 }) {
@@ -935,27 +946,23 @@ export function WarmArtifactsView({
   )
 
   const filteredDocs = useMemo(() => {
-    const q = query.trim().toLowerCase()
+    const tokens = query
+      .trim()
+      .toLowerCase()
+      .split(/\s+/)
+      .filter((t) => t.length > 0)
     return ARCHIVAL_DOCS.filter((d) => {
       if (!d.imageUrl) return false
       if (catFilter === 'real-people' && !REAL_FAMILY_PHOTO_DOC_IDS.has(d.id)) return false
       if (catFilter === 'originals' && d.imageUrl.endsWith('.svg')) return false
-      if (
-        catFilter !== 'all' &&
-        catFilter !== 'real-people' &&
-        catFilter !== 'originals' &&
-        d.era !== catFilter &&
-        d.mediaKind !== catFilter
-      )
-        return false
-      if (!q) return true
-      return (
-        d.title.toLowerCase().includes(q) ||
-        d.year.toLowerCase().includes(q) ||
-        d.repository.toLowerCase().includes(q) ||
-        d.citation.toLowerCase().includes(q) ||
-        d.summary.toLowerCase().includes(q)
-      )
+      if (['scan', 'landmark', 'artwork', 'summary'].includes(catFilter) && d.mediaKind !== catFilter) return false
+      if (RECORD_KINDS[catFilter] && !RECORD_KINDS[catFilter].test(d.title)) return false
+      if (tokens.length === 0) return true
+      const relNames = d.relatedPersonIds
+        .map((pid) => PEOPLE_MAP[pid]?.name ?? '')
+        .join(' ')
+      const hay = `${d.title} ${d.year} ${d.repository} ${d.citation} ${d.summary} ${d.abstractNotes} ${relNames}`.toLowerCase()
+      return tokens.every((tk) => hay.includes(tk))
     })
   }, [catFilter, query])
 
@@ -967,6 +974,23 @@ export function WarmArtifactsView({
 
   return (
     <div className={`utv-page-scroll is-${surface}`}>
+      {query.trim() && (
+        <div className="utv-vault-filter-banner">
+          <span>
+            Showing <strong>{filteredDocs.length}</strong> archival{' '}
+            {filteredDocs.length === 1 ? 'document' : 'documents'} matching “{query.trim()}”
+          </span>
+          {onClearQuery && (
+            <button
+              type="button"
+              className="utv-vault-clear-btn"
+              onClick={onClearQuery}
+            >
+              Show all documents ✕
+            </button>
+          )}
+        </div>
+      )}
       {mode === 'gallery' ? (
         <>
           <div className="utv-museum-table">
@@ -1442,317 +1466,6 @@ export function WarmTimelineView({
 // ============================================================================
 // 6. FULL-BLEED PLACES WORLD ATLAS VIEW (MATCHES SCREENSHOT 4)
 // ============================================================================
-interface PlaceHub {
-  id: string
-  label: string
-  regionSub: string
-  lat: number
-  lng: number
-  imageUrl: string
-  summary: string
-  keywords: string[]
-}
-
-const PLACE_HUBS: PlaceHub[] = [
-  {
-    id: 'hub-lafayette',
-    label: 'Lafayette, Purdue & Wingate',
-    regionSub: 'Tippecanoe, Montgomery, Fountain & Clinton Co., Indiana',
-    lat: 40.4167,
-    lng: -86.8753,
-    imageUrl: './docs/tree/purdue-university-hall.jpg',
-    summary:
-      'Heartland convergence of all four branches: Purdue University, 1016 S. 22nd St., Lafayette School Corporation, Tippecanoe School Corporation, and nearby Wingate, Hillsboro, Darlington, and Kirklin.',
-    keywords: ['lafayette', 'purdue', 'tippecanoe', 'wingate', 'hillsboro', 'darlington', 'fountain co', 'montgomery co., ind', 'clinton co., ind', 'kirklin', 'frankfort, ind', 'russiaville', 'howard co., ind', 'delphi', 'indianapolis'],
-  },
-  {
-    id: 'hub-valparaiso',
-    label: 'Valparaiso & NW Indiana',
-    regionSub: 'Porter Co., Indiana',
-    lat: 41.4731,
-    lng: -87.0611,
-    imageUrl: './docs/tree/purdue-bell-tower.jpg',
-    summary:
-      privFix(2217, ['fourth-generation', 'third-generation']),
-    keywords: ['valparaiso', 'porter co'],
-  },
-  {
-    id: 'hub-selma-muncie',
-    label: 'Selma, Muncie & SE Indiana',
-    regionSub: 'Delaware, Decatur, Grant & Switzerland Co., Indiana',
-    lat: 40.1934,
-    lng: -85.2689,
-    imageUrl: './docs/tree/muncie-delaware-courthouse.jpg',
-    summary:
-      'East-central and southeastern Hoosier farmsteads of the Holt, Leeper, Shrack, Ferrell, and Coy families across Selma, Muncie, Swayzee, Decatur County, Switzerland County, and the Wabash-Vermilion border.',
-    keywords: ['selma', 'muncie', 'delaware co., ind', 'decatur', 'vicksburg', 'switzerland co', 'swayzee', 'grant co., ind', 'vermillion co', 'danville'],
-  },
-  {
-    id: 'hub-ohio',
-    label: 'Highland, Clinton & Greene Co., Ohio',
-    regionSub: 'Southern Ohio Free-Soil Quaker & Pioneer Corridor',
-    lat: 39.3512,
-    lng: -83.6918,
-    imageUrl: './docs/tree/fountain-county-courthouse-in.jpg',
-    summary:
-      'Free-soil southern Ohio farmsteads settled after 1804 by North Carolina Quakers Edom Ratcliff Sr. & Jr., Berkeley Co. pioneer John C. Pitzer, Union soldier Pvt. John Andrew Pittser (60th Ohio Inf.), and Samuel Thompson Shrack.',
-    keywords: ['highland co', 'clinton co., ohio', 'dodson twp', 'lynchburg', 'greene co., ohio', 'jamestown, greene', 'cincinnati', 'ross co', 'carroll co., ohio', 'delaware co., ohio', 'butler co., ohio', ', ohio'],
-  },
-  {
-    id: 'hub-kentucky',
-    label: 'Estill, Clark & Madison Co., Ky.',
-    regionSub: 'Bluegrass & Kentucky River Hills',
-    lat: 37.7626,
-    lng: -84.0868,
-    imageUrl: './docs/tree/wm-kentucky-river-palisades-clark-estill.jpg',
-    summary:
-      'Kentucky River palisades and mountain hollows of Union soldier Pvt. John B. Kimbrell (14th Ky. Cav.), Tempa Curtis, Ulysses Grant Kimbrell, Martin Van Buren Howard, Mary Elizabeth Fritts, and early Coy pioneers.',
-    keywords: ['estill', 'powell co', 'clay city', 'clark co., ky', 'madison co., ky', 'garrard', 'kentucky', ', ky.'],
-  },
-  {
-    id: 'hub-west-virginia',
-    label: 'Monongah, Fairmont & Preston Co.',
-    regionSub: 'Marion, Monongalia, Preston, Harrison & Berkeley Co., W.Va.',
-    lat: 39.4851,
-    lng: -80.1426,
-    imageUrl: './docs/tree/wm-monongahela-river-fairmont-bridge-wv.jpg',
-    summary:
-      'Monongahela and Cheat River ridges of County Donegal tomahawk-right settler Henry P. Leeper (1795), Squire Edward Hartley, Union Capt. Samuel Holt (17th W.Va. Inf.), frontier ranger Capt. Nathaniel Cochran, Rev. William Stutler, Pvt. Peter Miller, and John C. Pitzer.',
-    keywords: ['preston co', 'masontown', 'newburg', 'marion co., w.va', 'marion co., va', 'monongah', 'fairmont', 'monongalia', 'harrison co., va', 'berkeley co', 'w.va', 'west virginia'],
-  },
-  {
-    id: 'hub-maryland-va',
-    label: 'Maryland & Tidewater Virginia',
-    regionSub: 'Prince George’s & Montgomery Co., Md. · Jamestown & Petersburg, Va.',
-    lat: 38.7985,
-    lng: -76.9682,
-    imageUrl: './docs/tree/jamestown-1607-church-tower.jpg',
-    summary:
-      'Potomac and Chesapeake settlements: Piscataway in Prince George’s & Montgomery Co., Maryland (Samuel Upton, Mary Ann Lanham, Pvt. William David Coy), Stephen Hopkins’s 1610–1614 Jamestown years, and the 1864 Petersburg Union siege lines.',
-    keywords: ['piscataway', "prince george's", 'prince george’s', 'montgomery co., md', 'frederick co., md', 'talbot co', 'third haven', 'baltimore', 'maryland', ', md.', 'fairfax co', 'frederick co., va', 'jamestown, va', 'jamestown (1610', 'petersburg'],
-  },
-  {
-    id: 'hub-north-carolina',
-    label: 'Chatham & Dobbs Co., N.C.',
-    regionSub: 'North Carolina Quaker Piedmont',
-    lat: 35.7212,
-    lng: -79.2754,
-    imageUrl: './docs/tree/colonial-blacksmith-forge.jpg',
-    summary:
-      'Chatham and Dobbs County Quaker clearings of Edom Ratcliff Sr. (1761–1823), Rachel Cashatt, and Edom Ratcliff Jr. prior to their 1804 anti-slavery Quaker migration north to free-state Highland County, Ohio.',
-    keywords: ['chatham co', 'dobbs co', 'wayne co., n.c', 'cane creek', 'contentnea', 'orange co., n.c', 'north carolina', ', n.c.'],
-  },
-  {
-    id: 'hub-pennsylvania',
-    label: 'Bucks Co. & Pennsylvania',
-    regionSub: 'Buckingham Quaker MM, Middletown Twp., Solebury & Philadelphia, Pa.',
-    lat: 40.3368,
-    lng: -75.0596,
-    imageUrl: './docs/tree/colonial-blacksmith-forge.jpg',
-    summary:
-      'Pennsylvania Quaker and German pioneer corridor: 1682 Ship Amity settlers James Paxson Jr. & Jane Gurden in Middletown Twp., Solebury farmer Henry Paxson (1683–1756) & Ann Plumley at Buckingham Monthly Meeting, Joseph Hartley Sr. & Elizabeth Paxson/Wasson, and the Cumberland & Washington County wagon roads west.',
-    keywords: ['solebury', 'middletown twp', 'neshaminy', 'lahaska', 'buckingham mm', 'bucks co', 'philadelphia', 'cumberland co., pa', 'washington co., pa', 'pennsylvania', ', pa.'],
-  },
-  {
-    id: 'hub-new-jersey',
-    label: 'Somerset Co., New Jersey',
-    regionSub: 'Pluckemin, Raritan, Bridgewater & Basking Ridge, N.J.',
-    lat: 40.6654,
-    lng: -74.6391,
-    imageUrl: './docs/tree/summary-art/cp-1777-pluckemin-artillery.jpg',
-    summary:
-      'Shared colonial valley where Dad’s Teeple/Dippel & Montanye ancestors (Pluckemin & Bridgewater) and Mom’s William Miller, British POW martyr Capt. Garrett Miller Sr., Pvt. Peter Miller, and Polly Meyers (Raritan & Basking Ridge) lived five miles apart.',
-    keywords: ['pluckemin', 'basking ridge', 'raritan', 'bridgewater', 'bedminster', 'somerset co., n.j', 'morristown', 'woodbury, n.j', 'new jersey', ', n.j.'],
-  },
-  {
-    id: 'hub-nyc-harlem',
-    label: 'New Amsterdam, Harlem & Brooklyn',
-    regionSub: 'Manhattan, Flatbush & Castle Garden, New York City',
-    lat: 40.758,
-    lng: -73.965,
-    imageUrl: './docs/tree/ai-castle-garden-packet-1851.jpg',
-    summary:
-      'Three centuries on Manhattan and Long Island: Dr. Johannes de la Montagne’s 1637 Vredendahl farm in New Harlem, Isaac & Johannes Vermilye, Theunis Idens Van Huyse in Bloomingdale & Flatbush, and the 1849–1851 Castle Garden landings of the Cavan Hicks brothers.',
-    keywords: ['new amsterdam', 'new harlem', 'harlem', 'vredendahl', 'bloomingdale', 'manhattan', 'flatbush', 'new utrecht', 'kings co', 'brooklyn', 'castle garden', 'new york harbor', 'orange co., n.y', 'goshen, orange'],
-  },
-  {
-    id: 'hub-herkimer',
-    label: 'Salisbury, Mohawk Valley & Albany',
-    regionSub: 'Herkimer, Fulton, Montgomery, Schoharie & Fort Orange, N.Y.',
-    lat: 43.1412,
-    lng: -74.7925,
-    imageUrl: './docs/tree/ai-salisbury-center-1889.jpg',
-    summary:
-      'Adirondack foothill, Mohawk, and Hudson settlements of Salisbury Center, Stratford, Norway, Oppenheim, German Flatts, Fonda, Sloansville, and Fort Orange (Albany) — uniting Cavan Hicks immigrants with Bliss, Dockstader, Teeple, and de la Montagne pioneers.',
-    keywords: ['salisbury', 'herkimer', 'oppenheim', 'stone arabia', 'west camp', 'hudson, columbia', 'columbia co., n.y', 'stratford, fulton', 'emmonsburg', 'norway, herkimer', 'town of norway', 'german flatts', 'fonda', 'st. johnsville', 'sloansville', 'schoharie', 'little falls', 'fairfield, herkimer', 'fort orange', 'albany'],
-  },
-  {
-    id: 'hub-wanakena',
-    label: 'Wanakena & Northern Adirondacks',
-    regionSub: 'Cranberry Lake & Oswegatchie River, St. Lawrence Co., N.Y.',
-    lat: 44.1389,
-    lng: -74.9183,
-    imageUrl: './docs/tree/wanakena-footbridge-adirondacks.jpg',
-    summary:
-      priv(2218),
-    keywords: ['wanakena', 'cranberry lake', 'st. lawrence co'],
-  },
-  {
-    id: 'hub-syracuse',
-    label: 'Syracuse, Truxton & Erie Canal',
-    regionSub: 'Onondaga, Cortland, Wayne & Allegany Co., New York',
-    lat: 43.0481,
-    lng: -76.1474,
-    imageUrl: './docs/tree/syracuse-clinton-square-1900.jpg',
-    summary:
-      'Salt City, Erie Canal, and central/western NY hills of Seward & Abbie (Teeple) Hicks, Dr. Charles R. & Ruth (Muller) Hicks (221 McLennan Ave. & Syracuse University), and the Call, Buell, Bosworth, Spencer, and Jutton lines in Truxton, Lyons, and Rushford.',
-    keywords: ['syracuse', 'onondaga', 'truxton', 'cortland', 'dewitt', 'fabius', 'lyons', 'wayne co', 'rushford', 'allegany co'],
-  },
-  {
-    id: 'hub-plymouth',
-    label: 'Plymouth & Cape Cod',
-    regionSub: 'Plymouth, Duxbury, Eastham, Middleborough & Barnstable, Mass.',
-    lat: 41.9584,
-    lng: -70.6673,
-    imageUrl: './docs/tree/mayflower-harbor-1882.jpg',
-    summary:
-      '1620 harbor of all ten Mayflower passengers — Bradford, Howland, Tilley (3), Cooke, Hopkins (2), and Rogers (2) — and the Cape Cod & Plymouth Colony towns of Eastham, Barnstable, Middleborough, Plympton, Halifax, Duxbury, and Rochester.',
-    keywords: ['plymouth', 'mayflower', 'eastham', 'cape cod', 'provincetown', 'barnstable', 'middleborough', 'plympton', 'halifax', 'duxbury', 'rocky nook', 'scituate', 'rochester, mass'],
-  },
-  {
-    id: 'hub-boston-bay',
-    label: 'Boston, Hingham, Salem & Weymouth',
-    regionSub: priv(2219),
-    lat: 42.345,
-    lng: -70.985,
-    imageUrl: './docs/tree/summary-art/cp-1648-hingham-ship-church.jpg',
-    summary:
-      'Massachusetts Bay settlements surrounding Boston Harbor: Hingham Old Ship Parish (Rev. Peter Hobart & William Ripley), Weymouth & Dorchester (Thomas & Welthian Richards, Thomas Bliss), Charlestown & Malden (Call & Blodgett), and Salem Village & Chelmsford (Samuel Abbe & Edward Spalding).',
-    keywords: ['boston', 'dorchester', 'weymouth', 'hingham', 'charlestown', 'malden', 'woburn', 'cambridge, mass', 'braintree', 'mount wollaston', 'salem', 'wenham', 'ipswich', 'chelmsford'],
-  },
-  {
-    id: 'hub-rehoboth',
-    label: 'Rehoboth, Swansea & Attleborough',
-    regionSub: 'Bristol Co., Massachusetts & Rhode Island Border',
-    lat: 41.8404,
-    lng: -71.2495,
-    imageUrl: './docs/tree/king-philips-war-1675.jpg',
-    summary:
-      '1643 Seekonk ring-town co-founded by blacksmith Thomas Bliss, Richard Bowen, and Richard Bullock; frontier Swansea (where Elizabeth Tilley Howland died in 1687); and Attleborough (where Drummer Abial Dunham marched on April 19, 1775).',
-    keywords: ['rehoboth', 'swansea', 'attleborough', 'attleboro', 'norton, bristol', 'rhode island'],
-  },
-  {
-    id: 'hub-pioneer-valley-vt',
-    label: 'Springfield, Colrain, Berkshires & Vt.',
-    regionSub: 'Western Massachusetts & Green Mountains, Vermont',
-    lat: 42.58,
-    lng: -72.72,
-    imageUrl: './docs/tree/colrain-franklin-county-ma.jpg',
-    summary:
-      'Connecticut River and western hill towns: Longmeadow & Springfield (Quartermaster George Colton), Colrain (Pvt. Stoddard Totman, Joel Call Sr., Abial Dunham Jr.), Cheshire in the Berkshires (Jacob Bliss’s "freedom job"), and Woodstock/Bridgewater, Vermont (Pvt. John Bosworth).',
-    keywords: ['longmeadow', 'springfield', 'colrain', 'lanesborough', 'lanesboro', 'cheshire', 'berkshire', 'oxford, mass', 'oxford, worcester', 'woodstock, vt', 'bridgewater, vt', 'vermont'],
-  },
-  {
-    id: 'hub-connecticut',
-    label: 'Windsor, Killingworth, Windham & Fairfield',
-    regionSub: 'Connecticut Colony',
-    lat: 41.68,
-    lng: -72.45,
-    imageUrl: './docs/tree/windsor-connecticut-colonial.jpg',
-    summary:
-      'Four corners of colonial Connecticut: Windsor & Killingworth (master joiner William Buell, Deputy Edward Griswold, and the William Stevens 7th-cousin bridge), Windham & Stafford (physician Hannah Bradford Ripley, Joshua Ripley, Deacon Thomas Bingham, Samuel Abbe, Capt. John Blodgett), and Fairfield/Weston (Capt. Najah Bennett).',
-    keywords: ['windsor', 'lyme', 'hadley', 'greenwich', 'stamford', 'killingworth', 'kenilworth', 'windham', 'norwich', 'stafford', 'somers, conn', 'saybrook', 'guilford', 'new haven, conn', 'weston', 'easton', 'stratfield', 'stratford, conn', 'fairfield co'],
-  },
-  {
-    id: 'hub-mo-rhineland',
-    label: 'Missouri Rhineland (Franklin & Warren Co.)',
-    regionSub: 'Washington, New Haven, Pinckney, Holstein & Marthasville, Mo.',
-    lat: 38.63,
-    lng: -91.18,
-    imageUrl: './docs/tree/wm-new-haven-missouri-river.jpg',
-    summary:
-      '1833–1849 German Evangelical settlements on opposite limestone bluffs of the lower Missouri River: Pvt. Christian Heinrich & Louise (Keisker) Gerding in Boeuf Twp./New Haven (Franklin Co.) and the Biesemeier, Schroer, and Dieckmann pioneers in Pinckney, Holstein, Marthasville, and Warrenton (Warren Co.).',
-    keywords: ['boeuf', 'new haven, franklin', 'new haven, mo', 'washington, franklin', 'franklin co., mo', 'pinckney', 'holstein', 'marthasville', 'warrenton', 'elkhorn', 'warren co., mo', 'new orleans'],
-  },
-  {
-    id: 'hub-boonville-mizzou',
-    label: 'Boonville, New Franklin & Mizzou',
-    regionSub: 'Cooper, Howard & Boone Co., Central Missouri',
-    lat: 38.9736,
-    lng: -92.64,
-    imageUrl: './docs/tree/boonville-missouri-river.jpg',
-    summary:
-      priv(2220),
-    keywords: ['boonville', 'cooper co', 'new franklin', 'howard co., mo', 'fayette, mo', 'columbia, mo', 'mizzou', 'boone co., mo', 'ozarks'],
-  },
-  {
-    id: 'hub-kc-lees-summit',
-    label: 'Lee’s Summit, Raytown & St. Joseph',
-    regionSub: 'Jackson & Buchanan Co., Western Missouri (& Neb.)',
-    lat: 38.96,
-    lng: -94.42,
-    imageUrl: './docs/tree/wm-lees-summit-historic-downtown.jpg',
-    summary:
-      priv(2221),
-    keywords: ['lee’s summit', "lee's summit", 'raytown', 'kansas city', 'jackson co., mo', 'st. joseph', 'buchanan co', 'bates co., mo', 'nebraska', 'neb.'],
-  },
-  {
-    id: 'hub-cavan',
-    label: 'County Cavan, Ulster',
-    regionSub: 'Drumbullion, Drumconlester & Killashandra, Ireland',
-    lat: 54.0169,
-    lng: -7.5298,
-    imageUrl: './docs/tree/ai-drumbullion-cavan-1841.jpg',
-    summary:
-      'Dad’s Ulster drumlin and Erne lake homeland: Kilkannan (1707), Drumbullion Houses 22–25 (John Hix Snr., master cartmaker Richard & Ann Hix), Drumconlester (William Cassidy), and Killashandra Parish Church (March 15, 1849 marriage of Robert Hicks & Mary Anne Cassidy).',
-    keywords: ['cavan', 'drumbullion', 'killeshandra', 'killashandra', 'drumconlester', 'corradarren', 'kilkannan', 'belturbet'],
-  },
-  {
-    id: 'hub-donegal',
-    label: 'County Donegal, Ulster',
-    regionSub: 'Northwestern Ulster, Ireland (Mom’s Leeper Line)',
-    lat: 54.6542,
-    lng: -8.1096,
-    imageUrl: './docs/tree/cavan-belturbet-erne.jpg',
-    summary:
-      'Mom’s Ulster Irish homeland thirty-five miles down the River Erne corridor from County Cavan: c. 1770 birthplace of 5th-great-grandfather Henry P. Leeper before his crossing to New Jersey and 1795 tomahawk-right settlement at Monongah, West Virginia.',
-    keywords: ['donegal', 'londonderry', 'derry, ulster'],
-  },
-  {
-    id: 'hub-england',
-    label: 'England & South Wales',
-    regionSub: 'Yorkshire, Northamptonshire, Bedfordshire, Warwickshire, Somerset & Gower',
-    lat: 52.3555,
-    lng: -1.1743,
-    imageUrl: './docs/tree/austerfield-st-helena-church.jpg',
-    summary:
-      'English and Welsh ancestral parishes: Austerfield & Scrooby (Bradford & Robinson), Henlow & Fenstanton (Tilley, Hurst & Howland), Daventry & Watford (Bliss & Rogers), Honington (Spencer, Hyatt & Griswold), Wrington (Carpenter), Shipley (Jutton), East Anglia (Hobart, Ripley, Blodgett, Call), and Gower, Wales (Richard Bowen).',
-    keywords: ['england', 'yorkshire', 'sheffield', 'wellingley', 'tickhill', 'austerfield', 'nottinghamshire', 'scrooby', 'sturton', 'northamptonshire', 'daventry', 'watford', 'preston parva', 'bedfordshire', 'henlow', 'cranfield', 'huntingdonshire', 'fenstanton', 'chesterton', 'hampshire', 'hursley', 'clatford', 'wherwell', 'warwickshire', 'honington', 'brailes', 'solihull', 'kenilworth', 'sussex', 'shipley', 'somerset, england', 'over stowey', 'tolland', 'wedmore', 'taunton', 'wrington', 'pitminster', 'dorset', 'upway', 'fordington', 'chardstock', 'devon', 'harberton', 'buckinghamshire', 'wingrave', 'marsh gibbon', 'high wycombe', 'boveney', 'oxfordshire', 'banbury', 'oxford, england', 'lancashire', 'rossendale', 'derbyshire', 'worcestershire', 'ribbesford', 'essex, england', 'shalford', 'leicestershire', 'earl shilton', 'suffolk', 'stowmarket', 'norfolk', 'kent', 'bermondsey', 'london', 'scotland', 'dundee', 'wales', 'glamorgan'],
-  },
-  {
-    id: 'hub-netherlands-france',
-    label: 'Leiden, Flanders & Huguenot France',
-    regionSub: 'The Netherlands · Walloon Lille & Avesnes · Sedan & Saintes, France',
-    lat: 50.95,
-    lng: 3.45,
-    imageUrl: './docs/tree/leiden-pieterskerk.jpg',
-    summary:
-      'Refugee cities of Reformed Europe: Leiden’s Pieterskerk & Delfshaven (1609–1620 Pilgrim congregation & Leiden University), Walloon Lille & Avesnes-sur-Helpe (Hester Mahieu & Jessé de Forest), and French Huguenot Sedan & Saintes (Marie du Cloux & Dr. Johannes Mousnier de la Montagne).',
-    keywords: ['leiden', 'holland', 'netherlands', 'delfshaven', 'lille', 'avesnes', 'montcornet', 'walloon', 'flanders', 'sedan', 'saintes', 'france', 'guiana'],
-  },
-  {
-    id: 'hub-germany',
-    label: 'Westphalia, Lippe & Rhineland',
-    regionSub: 'Hille, Minden, Extertal (Lippe-Detmold), Krefeld, Palatinate & Württemberg',
-    lat: 51.85,
-    lng: 8.55,
-    imageUrl: './docs/tree/wm-hille-westphalia-windmill-farm.jpg',
-    summary:
-      'German ancestral homelands: Hille & Minden-Ravensberg (Gerding, Stelze, Dieckmann, Keisker, Schroer), Hummerbruch & Extertal in Lippe-Detmold (Biesemeier), Krefeld on the Rhine (Peter D. Muller Sr.), the Palatinate & Westerwald (Dippel/Teeple & Dockstader), and Tailfingen, Württemberg (Bitzer/Pitzer).',
-    keywords: ['westphalia', 'hille', 'minden', 'lippe', 'detmold', 'extertal', 'hummerbruch', 'kleekamp', 'ladbergen', 'tecklenburg', 'overbeck', 'lengerich', 'kraichgau', 'adelshofen', 'hesse', 'altenkirchen', 'prussia', 'germany', 'berlin', 'heidelberg', 'krefeld', 'crefelt', 'palatine', 'palatinate', 'westerwald', 'württemberg', 'wurttemberg', 'tailfingen', 'bremen'],
-  },
-]
-
 const TIMELAPSE_MILESTONES: { start: number; end: number; headline: string }[] = [
   { start: 1530, end: 1607, headline: 'Elizabethan England, Reformed Flanders & German Parishes before the Atlantic Wager' },
   { start: 1608, end: 1619, headline: '1608–1619 · Scrooby & Leiden Exile around the Pieterskerk; Stephen Hopkins at Bermuda & Jamestown' },
@@ -1765,7 +1478,7 @@ const TIMELAPSE_MILESTONES: { start: number; end: number; headline: string }[] =
   { start: 1790, end: 1815, headline: '1795–1805 · Henry P. Leeper’s Donegal→Monongah Tomahawk Rights; N.C. Quakers Move to Free-Soil Ohio' },
   { start: 1816, end: 1846, headline: '1816–1845 · Erie Canal & Mohawk Foothills, Indiana Frontier Clearings & First Lippe Pioneers in Missouri' },
   { start: 1847, end: 1860, headline: '1848–1851 · Cavan Hicks Brothers Sail Liverpool Packets to N.Y.; Christian Gerding Steams Up the Missouri' },
-  { start: 1861, end: 1866, headline: '1861–1865 · Civil War: 47 Direct, Brother & First-Cousin Soldiers March Under 100% Union Blue (0 Confederate)' },
+  { start: 1861, end: 1866, headline: '1861–1865 · Civil War: Our Soldiers in Eight Union States' },
   { start: 1867, end: 1913, headline: '1875–1910 · Salisbury Center General Store, Katy Railroad to New Franklin & Hoosier Farmsteads' },
   { start: 1914, end: 1940, headline: '1918–1940 · Syracuse, Boonville, Raytown, Wingate, Hillsboro & Selma Converge Toward Mid-Century' },
   { start: 1941, end: 1951, headline: '1941–1948 · WWII: Mark 53 Proximity Fuze in Syracuse/Rochester, U.S. Navy Fleet & Tokyo Bay' },
@@ -1776,7 +1489,7 @@ const TIMELAPSE_MILESTONES: { start: number; end: number; headline: string }[] =
 // Strict Euro-American Family Corridor bounds — crops out empty Russia, China, Asia,
 // South America, and wrapping world copies so 100% of screen area frames our family geography.
 const EURO_AMERICAN_BOUNDS: L.LatLngBoundsExpression = [
-  [22.0, -106.5],
+  [18.0, -126.5],
   [59.5, 19.5],
 ]
 
@@ -1786,7 +1499,7 @@ const TRANSATLANTIC_FIT_BOUNDS: L.LatLngBoundsExpression = [
 ]
 
 const NORTH_AMERICA_MAX_BOUNDS: L.LatLngBoundsExpression = [
-  [20.5, -108.0],
+  [18.0, -126.5],
   [55.5, -51.0],
 ]
 
@@ -1810,11 +1523,15 @@ export type SplitAtlasMode = 'auto' | 'split' | 'single'
 export function WarmPlacesAtlasView({
   surface,
   liveAvatarByPersonId,
+  focusedPlace,
+  onClearFocusedPlace,
   onSelectPerson,
   onOpenDoc,
 }: {
   surface: 'paper' | 'dark'
   liveAvatarByPersonId?: Record<string, string>
+  focusedPlace?: PlaceSearchSelection | null
+  onClearFocusedPlace?: () => void
   onSelectPerson: (personId: string) => void
   onOpenDoc: (docId: string) => void
 }) {
@@ -2474,10 +2191,85 @@ export function WarmPlacesAtlasView({
       const marker = L.marker([hub.lat, hub.lng], { icon }).addTo(targetGroup)
       marker.on('click', () => {
         setSelectedHubId(hub.id)
+        onClearFocusedPlace?.()
         targetMap.flyTo([hub.lat, hub.lng], Math.max(targetMap.getZoom(), 6), { duration: 0.65 })
       })
     })
-  }, [hubsWithCounts, selectedHubId, surface, zoomLevel, eastZoomLevel, isTimeMode, isSplitActive])
+
+    if (focusedPlace && focusedPlace.kind === 'town') {
+      const offTheater = focusedPlace.lng > 30 || focusedPlace.lng < -128
+      const useEast =
+        !offTheater &&
+        isSplitActive &&
+        focusedPlace.lng >= ATLANTIC_SPLIT_LNG &&
+        Boolean(eastMap && eastGroup)
+      const targetGroup = useEast ? eastGroup! : group
+      const pinIcon = L.divIcon({
+        className: 'utv-hub-marker',
+        html: `
+          <div title="${focusedPlace.title}" style="display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-50%);pointer-events:auto;">
+            <div style="width:28px;height:28px;border-radius:50%;background:#E06D53;color:#FFFFFF;font-size:14px;display:flex;align-items:center;justify-content:center;border:2.5px solid #FAF8F3;box-shadow:0 0 0 5px rgba(224,109,83,0.28),0 8px 18px rgba(0,0,0,0.34);">
+              ★
+            </div>
+            <div style="margin-top:4px;padding:2px 8px;border-radius:999px;background:#1A1917;color:#FAF8F3;border:1px solid rgba(240,160,75,0.65);font-family:'Libre Franklin',sans-serif;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,0.3);">
+              ${focusedPlace.title}
+            </div>
+          </div>
+        `,
+        iconSize: [0, 0],
+      })
+      L.marker([focusedPlace.lat, focusedPlace.lng], {
+        icon: pinIcon,
+        zIndexOffset: 900,
+      }).addTo(targetGroup)
+    }
+  }, [hubsWithCounts, selectedHubId, focusedPlace, onClearFocusedPlace, surface, zoomLevel, eastZoomLevel, isTimeMode, isSplitActive])
+
+  const flyToExactCoordinates = useCallback(
+    (lat: number, lng: number, zoom: number) => {
+      const offTheater = lng > 30 || lng < -128
+      setAtlasEngineMode('gis')
+      setIsPlaying(false)
+      setIsTimeMode(false)
+      setFollowCamera(false)
+      if (offTheater) {
+        setSplitAtlasMode('single')
+      }
+      window.setTimeout(() => {
+        const m = mapRef.current
+        const em = eastMapRef.current
+        if (!m) return
+        m.invalidateSize({ animate: false })
+        em?.invalidateSize({ animate: false })
+        const targetZoom = Math.min(12.5, Math.max(6.25, zoom))
+        if (offTheater) {
+          m.setMaxBounds([
+            [-75, -190],
+            [80, 190],
+          ])
+          m.flyTo([lat, lng], Math.min(10, Math.max(5.5, zoom)), { duration: 0.9 })
+        } else if (isSplitActiveRef.current && lng >= ATLANTIC_SPLIT_LNG && em) {
+          em.flyTo([lat, lng], targetZoom, { duration: 0.85 })
+        } else {
+          m.flyTo([lat, lng], targetZoom, { duration: 0.85 })
+        }
+      }, 65)
+    },
+    []
+  )
+
+  useEffect(() => {
+    if (!focusedPlace) return
+    setSidebarCollapsed(false)
+    setIsPlaying(false)
+    setIsTimeMode(false)
+    setEraFilter('all')
+    setSelectedHubId(focusedPlace.hubId)
+    if (focusedPlace.preferGis || atlasEngineMode === 'gis') {
+      flyToExactCoordinates(focusedPlace.lat, focusedPlace.lng, focusedPlace.zoom)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [focusedPlace?.seq])
 
   // Live summary counts, milestone headline & Live Family Chronicle feed at `playYear`
   const timeHudStats = useMemo(() => {
@@ -2601,7 +2393,9 @@ export function WarmPlacesAtlasView({
 
   const fitAll = () => {
     setSelectedHubId(null)
+    onClearFocusedPlace?.()
     setFollowCamera(false)
+    mapRef.current?.setMaxBounds(isSplitActive ? NORTH_AMERICA_MAX_BOUNDS : EURO_AMERICAN_BOUNDS)
     if (isSplitActive) {
       mapRef.current?.fitBounds(NORTH_AMERICA_FIT_BOUNDS, { padding: [22, 26], maxZoom: 5.5, animate: true })
       eastMapRef.current?.fitBounds(OLD_WORLD_FIT_BOUNDS, { padding: [22, 26], maxZoom: 5.75, animate: true })
@@ -3268,10 +3062,74 @@ export function WarmPlacesAtlasView({
                 <button
                   type="button"
                   className="utv-psb-back-btn"
-                  onClick={() => setSelectedHubId(null)}
+                  onClick={() => {
+                    setSelectedHubId(null)
+                    onClearFocusedPlace?.()
+                  }}
                 >
                   ← {isTimeMode ? 'Back to Live Family Chronicle' : `All ${hubsWithCounts.length} Family Places`}
                 </button>
+
+                {focusedPlace &&
+                  focusedPlace.kind === 'town' &&
+                  focusedPlace.hubId === selectedHub.id && (
+                    <div className="utv-focused-town-card">
+                      <div className="utv-focused-town-head">
+                        <span className="utv-focused-town-kicker">📍 Pinpointed Place</span>
+                        {onClearFocusedPlace && (
+                          <button
+                            type="button"
+                            className="utv-focused-town-close"
+                            onClick={onClearFocusedPlace}
+                            title="Dismiss pinpointed town card"
+                          >
+                            ✕
+                          </button>
+                        )}
+                      </div>
+                      <div className="utv-focused-town-main">
+                        <img
+                          src={focusedPlace.imageUrl}
+                          alt={focusedPlace.title}
+                          className="utv-focused-town-img"
+                        />
+                        <div style={{ minWidth: 0, flex: 1 }}>
+                          <div className="utv-focused-town-title">{focusedPlace.title}</div>
+                          <div className="utv-focused-town-coords">
+                            {Math.abs(focusedPlace.lat).toFixed(3)}°{' '}
+                            {focusedPlace.lat >= 0 ? 'N' : 'S'},{' '}
+                            {Math.abs(focusedPlace.lng).toFixed(3)}°{' '}
+                            {focusedPlace.lng >= 0 ? 'E' : 'W'}
+                          </div>
+                        </div>
+                      </div>
+                      <p className="utv-focused-town-desc">{focusedPlace.summary}</p>
+                      <div className="utv-focused-town-actions">
+                        <button
+                          type="button"
+                          className="utv-focused-town-btn is-primary"
+                          onClick={() =>
+                            flyToExactCoordinates(
+                              focusedPlace.lat,
+                              focusedPlace.lng,
+                              focusedPlace.zoom
+                            )
+                          }
+                        >
+                          🗺️ Zoom Street Map Here
+                        </button>
+                        {focusedPlace.docId && (
+                          <button
+                            type="button"
+                            className="utv-focused-town-btn"
+                            onClick={() => onOpenDoc(focusedPlace.docId!)}
+                          >
+                            📜 Open Record
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  )}
 
                 <div className="utv-psb-hub-photo">
                   <img src={selectedHub.imageUrl} alt={selectedHub.label} />

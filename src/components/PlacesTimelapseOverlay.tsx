@@ -1,3 +1,4 @@
+import { priv } from '../data/treePrivate'
 import React, {
   useCallback,
   useEffect,
@@ -200,7 +201,10 @@ export function getOffTheaterEntriesAtYear(
         track,
         state: snap.state,
         age: snap.age,
-        theaterTag: snap.lng < -128 || snap.lng > 100 ? 'WWII Pacific Theater' : 'Pacific Coast',
+        theaterTag:
+          snap.lng < -128 || snap.lng > 100
+            ? 'WWII Pacific Theater'
+            : priv(2257),
         activityText: snap.activityText,
       })
     }
@@ -1490,7 +1494,10 @@ export function PlacesTimelapseOverlay({
           track,
           state: snap.state,
           age: snap.age,
-          theaterTag: snap.lng < -128 || snap.lng > 100 ? 'WWII Pacific Theater' : 'Pacific Coast',
+          theaterTag:
+          snap.lng < -128 || snap.lng > 100
+            ? 'WWII Pacific Theater'
+            : priv(2257),
           activityText: snap.activityText,
         })
         continue
