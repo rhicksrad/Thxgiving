@@ -1,4 +1,4 @@
-import { priv, privFix } from './treePrivate'
+import { priv } from './treePrivate'
 export type TimelineLensKey = 'all' | 'wars' | 'crossed' | 'crises'
 
 export type EventDispatchKind = 'war' | 'crisis' | 'migration' | 'crossed' | 'modern'
@@ -1298,10 +1298,7 @@ export const HORIZONTAL_TIMELINE_EVENTS: readonly HorizontalTimelineEvent[] = [
     ],
     familyHowAndWhy: [
       'Three family stories unfolded during those months. At Vicksburg, Mississippi, young Indiana father Pvt. Adam Ferrell (Co. H, 34th Indiana Infantry) died in Union service on July 26, 1863 — twenty-two days after Vicksburg fell — leaving widow Betsey Coy and young daughter Nancy Jane Ferrell behind as he was laid in Vicksburg National Cemetery.',
-      privFix(168, [
-        'In Georgia, Kentucky Union soldier Pvt. John B. Kimbrell (14th & 4th Ky. Inf.) was captured and endured the open stockade hell of Andersonville Prison; walking home gaunt to Kentucky in 1865, he and Tempa Curtis named their newborn son born July 12, 1865 Ulysses Grant Kimbrell!',
-        'In Kentucky, Pvt. John B. Kimbrell served with the 14th Kentucky Cavalry until September 1863. He is probably the John who, with Tempa Curtis, named a son born July 12, 1865 Ulysses Grant Kimbrell.',
-      ]),
+      priv(168),
     ],
     primaryProof:
       'Vicksburg National Cemetery Roll (Pvt. Adam Ferrell, d. July 26, 1863); 1890 Veterans Schedule, Powell Co., Ky. (John B. Kimbrell); Official Records Series I Vol. XL (Petersburg 1864: 60th Ohio & 16th N.Y. Heavy Art.).',

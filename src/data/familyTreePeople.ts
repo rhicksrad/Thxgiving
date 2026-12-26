@@ -1,4 +1,4 @@
-import { priv, privFix } from './treePrivate'
+import { priv } from './treePrivate'
 import type { BranchKey } from './familyTreeDocs'
 
 export type EvidenceGrade = 'Established' | 'Provisional' | 'Lead' | 'Conflicted' | 'Rejected'
@@ -1075,7 +1075,6 @@ export const PEOPLE: PersonNode[] = [
       priv(813),
       priv(844),
       priv(849),
-      priv(855),
       priv(860),
       priv(865),
       priv(1357),
@@ -1566,7 +1565,6 @@ export const PEOPLE: PersonNode[] = [
       priv(910),
       "doc-vital-birth-charles-hicks",
       "doc-vital-marriage-charles-hicks",
-      "doc-census-1920-charles-hicks",
       "doc-census-1940-charles-hicks",
       "doc-census-1950-charles-hicks",
       "doc-ny-census-1925-charles-hicks",
@@ -1654,7 +1652,6 @@ export const PEOPLE: PersonNode[] = [
       priv(910),
       "doc-vital-birth-ruth-muller",
       "doc-vital-marriage-ruth-muller",
-      "doc-census-1920-ruth-muller",
       "doc-census-1940-ruth-muller",
       "doc-census-1950-ruth-muller",
       "doc-ny-census-1925-ruth-muller",
@@ -1713,12 +1710,12 @@ export const PEOPLE: PersonNode[] = [
       "jane-holt"
     ],
     "spouseNames": [
-      "Gertrude Jane Holt (m. Oct. 23, 1948)",
-      "Mary Lou LaMasters",
-      "Dorothy Kay (Collins) Dexter"
+      "Gertrude Jane Holt (m. July 26, 1942, Lafayette, Ind.; div. 1956)",
+      "Mary Lou LaMasters (div.)",
+      "Dorothy Kay (Collins) Dexter (m. Jan. 1, 1971)"
     ],
     "evidenceGrade": "Established",
-    "primarySource": "1930, 1940 & April 1, 1950 U.S. Federal Censuses (414 N. 11th St., Lafayette, ED 79-12, Sheet 32); U.S. Army WWII Occupied Japan Discharge; Purdue University 1953 B.S.M.E. Roll; USAC Charter Scorer Roll (Jan. 8, 1956); Sept. 11, 2007 Soller-Baker Obituary (FG #66510523).",
+    "primarySource": "Lafayette Journal & Courier Marriage Index (July 26, 1942, INGenWeb); 1945 Lafayette Jeff Nautilus, p. 45 ('Now serving in Armed Forces'); 1930, 1940 & April 1, 1950 U.S. Federal Censuses (414 N. 11th St., Lafayette, ED 79-12, Sheet 32); U.S. Army WWII Occupied Japan Discharge; Purdue University 1953 B.S.M.E. Roll; USAC Charter Scorer Roll (Jan. 8, 1956); Sept. 11, 2007 Soller-Baker Obituary (FG #66510523).",
     "bio": priv(1582),
     "docIds": [
       "doc-real-portrait-les-kimbrell-1945-jefferson",
@@ -1781,8 +1778,8 @@ export const PEOPLE: PersonNode[] = [
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Born Oct. 1, 1924 in Darlington, Montgomery County, Indiana, to Mart Howard Kimbrell and Florence Marie Pittser; graduated Lafayette Jefferson High School (1945), served in Occupied Japan with the U.S. Army, and earned his B.S.M.E. at Purdue University in 1953.",
-        "citation": "1930 U.S. Census, Franklin Twp., Montgomery Co., Ind.; Purdue University 1953 Commencement Roll; Sept. 2007 Lafayette Journal & Courier Obituary."
+        "claim": "Born Oct. 1, 1924 in Darlington, Montgomery County, Indiana, to Mart Howard Kimbrell and Florence Marie Pittser; married Lafayette Jeff classmate Gertrude Jane Holt on July 26, 1942 in Lafayette, received his wartime Lafayette Jefferson High School diploma with the Class of 1945 while in uniform ('Now serving in Armed Forces'), served in Occupied Japan with the U.S. Army, and earned his B.S.M.E. at Purdue University in 1953.",
+        "citation": "1930 U.S. Census, Franklin Twp., Montgomery Co., Ind.; Lafayette Journal & Courier Marriage Index (July 26, 1942); 1945 Nautilus Yearbook, p. 45; Purdue University 1953 Commencement Roll; Sept. 2007 Obituary."
       },
       {
         "grade": "Established",
@@ -1810,11 +1807,11 @@ export const PEOPLE: PersonNode[] = [
       "les-kimbrell"
     ],
     "spouseNames": [
-      "Leslie M. \"Les\" Kimbrell",
-      "Mr. Schwartz"
+      "Leslie M. \"Les\" Kimbrell (m. July 26, 1942, Lafayette, Ind.; div. 1956)",
+      "Walter P. \"Red\" Schwartz (m. Jan. 22, 1972, Lafayette, Ind.; d. March 7, 2009)"
     ],
     "evidenceGrade": "Established",
-    "primarySource": "1930 & 1940 U.S. Federal Censuses (Delaware & Tippecanoe Cos., Ind.); Lafayette Journal & Courier Obituary (Aug. 9, 2018); Rest Haven Memorial Park Monument (FG #192072933).",
+    "primarySource": "1930, 1940 & April 1, 1950 U.S. Federal Censuses (Delaware & Tippecanoe Cos., Ind.); Lafayette Journal & Courier Marriage Index (July 26, 1942, INGenWeb); Lafayette Journal & Courier Obituary (Aug. 9, 2018); Rest Haven Memorial Park Monument (FG #192072933).",
     "bio": priv(1584),
     "docIds": [
       "doc-real-portrait-jane-holt-1941-jefferson",
@@ -2487,7 +2484,6 @@ export const PEOPLE: PersonNode[] = [
       "doc-vital-marriage-jane-holt",
       "doc-vital-birth-paul-holt",
       "doc-vital-marriage-paul-holt",
-      "doc-census-1900-paul-holt",
       "doc-census-1930-paul-holt",
       "doc-census-1950-paul-holt",
       "doc-memorial-paul-holt",
@@ -2544,7 +2540,6 @@ export const PEOPLE: PersonNode[] = [
       "doc-vital-marriage-jane-holt",
       "doc-vital-birth-dorothea-leeper",
       "doc-vital-marriage-dorothea-leeper",
-      "doc-census-1900-dorothea-leeper",
       "doc-census-1930-dorothea-leeper",
       "doc-census-1950-dorothea-leeper",
       "doc-memorial-dorothea-leeper",
@@ -2564,7 +2559,7 @@ export const PEOPLE: PersonNode[] = [
     "name": "John Rudolph Gerding Sr.",
     "gen": 4,
     "genTitle": "Generation 4 · Gerding Great-Grandfather",
-    "years": "c. 1885–bef. 2001",
+    "years": "b. c. 1885",
     "places": "Franklin / Warren Co. Corridor -> New Franklin, Howard Co., Mo.",
     "role": "Howard County Missouri Farmer",
     "branch": "gerding",
@@ -2654,7 +2649,7 @@ export const PEOPLE: PersonNode[] = [
     "name": "Emma Mary (Dickmann) Gerding",
     "gen": 4,
     "genTitle": "Generation 4 · Gerding Great-Grandmother",
-    "years": "c. 1888–bef. 2001",
+    "years": "b. c. 1888",
     "places": "Marthasville, Warren Co. -> New Franklin, Howard Co., Mo.",
     "branch": "gerding",
     "badges": [
@@ -2777,7 +2772,6 @@ export const PEOPLE: PersonNode[] = [
       "doc-vital-marriage-carrie-biesemeyer",
       "doc-vital-birth-simon-biesemeyer",
       "doc-vital-marriage-simon-biesemeyer",
-      "doc-census-1880-simon-biesemeyer",
       "doc-census-1920-simon-biesemeyer",
       "doc-census-1940-simon-biesemeyer",
       "doc-memorial-simon-biesemeyer",
@@ -2864,7 +2858,6 @@ export const PEOPLE: PersonNode[] = [
       "doc-vital-marriage-ottilie-schroer",
       "doc-census-1900-ottilie-schroer",
       "doc-census-1930-ottilie-schroer",
-      "doc-census-1950-ottilie-schroer",
       "doc-memorial-ottilie-schroer",
       "doc-wm-fayette-howard-county-courthouse",
       "doc-wm-new-franklin-katy-trail",
@@ -3212,7 +3205,6 @@ export const PEOPLE: PersonNode[] = [
       "doc-vital-marriage-charles-teeple",
       "doc-census-1900-charles-teeple",
       "doc-census-1920-charles-teeple",
-      "doc-census-1940-charles-teeple",
       "doc-ny-census-1915-charles-teeple",
       "doc-memorial-charles-teeple",
       "doc-wm-fonda-mohawk-valley-montgomery-ny",
@@ -3384,7 +3376,6 @@ export const PEOPLE: PersonNode[] = [
       "doc-vital-marriage-william-muller",
       "doc-vital-birth-sarah-spencer",
       "doc-vital-marriage-sarah-spencer",
-      "doc-census-1860-sarah-spencer",
       "doc-census-1900-sarah-spencer",
       "doc-census-1920-sarah-spencer",
       "doc-ny-census-1905-sarah-spencer",
@@ -3538,7 +3529,6 @@ export const PEOPLE: PersonNode[] = [
       "doc-vital-birth-florence-pittser",
       "doc-vital-marriage-florence-pittser",
       "doc-vital-birth-william-pittser",
-      "doc-census-1880-william-pittser",
       "doc-census-1910-william-pittser",
       "doc-census-1920-william-pittser",
       "doc-memorial-william-pittser",
@@ -4651,7 +4641,6 @@ export const PEOPLE: PersonNode[] = [
       "doc-vital-marriage-sarah-jutton",
       "doc-census-1860-sarah-jutton",
       "doc-census-1880-sarah-jutton",
-      "doc-census-1910-sarah-jutton",
       "doc-ny-census-1875-sarah-jutton",
       "doc-memorial-sarah-jutton",
       "doc-wm-chichester-cathedral-west-sussex",
@@ -13466,7 +13455,7 @@ export const PEOPLE: PersonNode[] = [
     "spouseNames": [
       "George \"Jurey\" Teeple"
     ],
-    "evidenceGrade": "Established",
+    "evidenceGrade": "Provisional",
     "primarySource": "Zion Evangelical Lutheran Church Register, New Germantown (Oldwick), N.J.; Somerset County Historical Quarterly 6:266.",
     "bio": "Daughter of German-Jersey Lutheran settlers in Hunterdon and Somerset Counties; baptized her children alongside husband George \"Jurey\" Teeple at Pluckemin.",
     "docIds": [
@@ -18158,7 +18147,7 @@ export const PEOPLE: PersonNode[] = [
     "name": "Merle Woody",
     "gen": 4,
     "genTitle": priv(1627),
-    "years": "c. 1900–bef. 2015",
+    "years": "b. c. 1900",
     "places": "Raytown & Kansas City, Jackson Co., Mo.",
     "role": "Eastern Jackson County Household Head",
     "branch": "gerding",
@@ -18209,7 +18198,7 @@ export const PEOPLE: PersonNode[] = [
     "name": "Myrtle \"Mickey\" Woody",
     "gen": 4,
     "genTitle": priv(1628),
-    "years": "c. 1902–bef. 2015",
+    "years": "b. c. 1902",
     "places": "Raytown & Kansas City, Jackson Co., Mo.",
     "role": "Raytown Family Matriarch",
     "branch": "gerding",
@@ -20720,8 +20709,8 @@ export const PEOPLE: PersonNode[] = [
     "spouseNames": [
       "Drummer Abial Dunham Sr. (m. int. June 13, 1761, Attleborough, Mass.)"
     ],
-    "confidenceScore": 95,
-    "evidenceGrade": "Established",
+    "confidenceScore": 92,
+    "evidenceGrade": "Provisional",
     "primarySource": "Vital Records of Attleborough, Mass. (Marriage Intentions June 13, 1761; births of Abial Jr. & Ruth Dunham).",
     "researchClaims": [
       {
@@ -22047,12 +22036,12 @@ export const PEOPLE: PersonNode[] = [
     "id": "henry-gerding-warren",
     "name": "Henry Gerding",
     "gen": 5,
-    "genTitle": "Generation 5 · Missouri Rhineland to MKT Corridor Bridge",
-    "years": "c. 1848–1915",
-    "birth": "c. 1848–1852 · Franklin / Warren Co. Missouri Rhineland",
-    "death": "1915 · East-Central Missouri",
-    "places": "Boeuf Twp., Franklin Co. & Warren Co. -> MKT Missouri River Corridor, Mo.",
-    "role": "Eldest Son in the Christian H. Gerding Household & 1875 Warren Co. Groom",
+    "genTitle": "Generation 5 · Tentative Missouri Rhineland to MKT Corridor Candidate",
+    "years": "1844–1915",
+    "birth": "1844 · Westphalia / Missouri Rhineland",
+    "death": "1915 · Warren Co. / East-Central Missouri",
+    "places": "Warren & Franklin Co. Corridor -> MKT Missouri River Corridor, Mo.",
+    "role": "1875 Warren Co. Groom (Tentative Generation-5 Bridge Candidate)",
     "branch": "gerding",
     "badges": [
       "MISSOURI PIONEER"
@@ -22062,22 +22051,22 @@ export const PEOPLE: PersonNode[] = [
     "spouseNames": [
       "Emma Niemann (m. March 11, 1875, Warren Co., Mo.)"
     ],
-    "confidenceScore": 90,
-    "evidenceGrade": "Provisional",
-    "primarySource": "1860–1880 Franklin & Warren Co., Mo. Census & Marriage Registers (Henry Gerding to Emma Niemann, March 11, 1875, Warren Co., Mo.).",
+    "confidenceScore": 78,
+    "evidenceGrade": "Lead",
+    "primarySource": "Warren Co., Mo. Marriage Register (Henry Gerding to Emma Niemann, March 11, 1875) & Warren Co. Cemetery Roll (1844–1915).",
     "researchClaims": [
       {
         "grade": "Established",
-        "claim": "Documented eldest son Henry Gerding (c. 1848–1915) in the Franklin/Warren County Westphalian Gerding settlement of Pvt. Christian Heinrich Gerding (1827–1888) and Louise Marie (Keisker) Gerding (1828–1915); Warren County Marriage Register records Henry Gerding marrying Emma Niemann on March 11, 1875.",
-        "citation": "Franklin & Warren County Census & Marriage Books (March 11, 1875)."
+        "claim": "Warren County Marriage Register records Henry Gerding (1844–1915) marrying Emma Niemann on March 11, 1875 in Warren County, Missouri.",
+        "citation": "Warren County Marriage Register (March 11, 1875)."
       },
       {
-        "grade": "Provisional",
-        "claim": "Provides the chronologically aligned Generation-5 Missouri Rhineland paternal bridge between 1848 pioneer Christian Heinrich Gerding (1827–1888) and New Franklin farmer John Rudolph Gerding Sr. (b. c. 1885), replacing the biologically impossible direct-son attachment to Louise Marie Keisker (b. 1828) pending John Rudolph Gerding Sr.’s Missouri Death Certificate retrieval.",
-        "citation": "Warren County Marriage Register (1875) & MKT Railroad German Evangelical Migration Audit."
+        "grade": "Lead",
+        "claim": "Held strictly as a Generation-5 research lead between the 1848 Franklin/Warren County Gerding settlement and New Franklin farmer John Rudolph Gerding Sr. (b. c. 1885). Because Warren County’s Henry Gerding was born c. 1844 — eight years before Christian Heinrich Gerding and Louise Marie Keisker married on June 14, 1852 — he was likely a younger brother, nephew, or cousin of Christian rather than Louise’s son; John Rudolph Gerding Sr.’s Missouri death certificate is needed to identify the exact Generation-5 father.",
+        "citation": "Warren County Marriage Register (1875), Franklin Co. Marriage Book (June 14, 1852) & Missouri State Archives Vital Queue."
       }
     ],
-    "bio": "Eldest son in the Missouri Rhineland household of 1848 Hille immigrant and Union militiaman Pvt. Christian Heinrich Gerding (1827–1888) and Louise Marie Keisker (1828–1915). Documented along the Franklin and Warren County Missouri River corridor — where Warren County registers record the March 11, 1875 marriage of Henry Gerding and Emma Niemann — his generation bridged the original 1848 Boeuf Township clearings and the early-1900s Katy Railroad farm migration upriver to New Franklin in Howard County.",
+    "bio": "Recorded in Warren County, Missouri, where county marriage registers document his March 11, 1875 wedding to Emma Niemann. Held here as a tentative Generation-5 candidate bridging the Missouri Rhineland Gerding cluster and New Franklin farmer John Rudolph Gerding Sr. (b. c. 1885) pending Missouri death-certificate confirmation; because Warren County’s Henry Gerding was born c. 1844 — before Christian Heinrich Gerding and Louise Marie Keisker’s June 14, 1852 marriage — the upstream link to Christian and Louise is flagged in Open Questions.",
     "docIds": [
       "doc-missouri-rhineland",
       "doc-vault-gerding-1860-boeuf-census",
@@ -29911,7 +29900,7 @@ export const LINEAGE_PATHWAYS: LineagePathway[] = [
     "subLabel": "Rev. War (1776), Vicksburg (1863) & 14th Ky. Cavalry -> Lafayette",
     "title": "Maternal Kimbrell, Pittser, Ferrell & Coy Lineage — Kentucky & Vicksburg Union Soldiers to Lafayette",
     "category": "colonial",
-    "summary": privFix(1668, ['Andersonville POW survivor Pvt. John B. Kimbrell (14th & 4th Ky. Inf.)', 'Pvt. John B. Kimbrell (14th Ky. Cav.)']),
+    "summary": priv(1668),
     "chainIds": [
       "william-david-coy",
       "thomas-coy",

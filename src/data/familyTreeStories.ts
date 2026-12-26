@@ -1,4 +1,4 @@
-import { priv, privFix } from './treePrivate'
+import { priv } from './treePrivate'
 import { BRANCH_META } from './familyTreeDocs'
 import { PEOPLE, PEOPLE_MAP, type PersonNode } from './familyTreePeople'
 
@@ -29,6 +29,18 @@ export function getLifespanRange(person: PersonNode): { start: number; end: numb
   if (y.toLowerCase().includes('living')) {
     const approxStart = person.gen === 0 ? 2003 : person.gen === 1 ? 1976 : 1948
     return { start: approxStart, end: 2026, isLiving: true }
+  }
+  const aftRangeMatch = y.match(/(\d{4})\s*(?:\/\d{2})?\s*[–-]\s*aft\.\s*(\d{4})/i)
+  if (aftRangeMatch) {
+    const start = Number(aftRangeMatch[1])
+    const aftYr = Number(aftRangeMatch[2])
+    return { start, end: Math.min(2020, Math.max(aftYr + 8, start + 68)), isLiving: false }
+  }
+  const befRangeMatch = y.match(/(\d{4})\s*(?:\/\d{2})?\s*[–-]\s*bef\.\s*(\d{4})/i)
+  if (befRangeMatch) {
+    const start = Number(befRangeMatch[1])
+    const befYr = Number(befRangeMatch[2])
+    return { start, end: Math.min(befYr - 1, start + 72), isLiving: false }
   }
   const rangeMatch = y.match(/(\d{4})\s*(?:\/\d{2})?\s*[–-]\s*(\d{4})/)
   if (rangeMatch) {
@@ -275,11 +287,11 @@ export const CURATED_RESIDENCES: Record<string, CensusAddressEntry[]> = {
       "sourceCitation": "1930 U.S. Federal Census, Montgomery Co., Ind. (NARA T626); 2007 Obituary"
     },
     {
-      "year": "1940–Spring 1945",
-      "recordType": "1940 U.S. Census & Lafayette Jeff Graduation",
+      "year": "1940–July 26, 1942",
+      "recordType": "1940 U.S. Census & Wartime Lafayette Marriage",
       "addressOrPlace": "Lafayette & Lafayette Jefferson High School, Tippecanoe Co., Indiana",
-      "householdOrNote": "Moved north to Lafayette with parents Mart and Florence and four younger siblings; graduated from Lafayette Jefferson High School in the Class of 1945.",
-      "sourceCitation": "1940 U.S. Census (NARA T627); Lafayette Jefferson High School Roll (1945)"
+      "householdOrNote": "Moved north to Lafayette with parents Mart and Florence and four younger siblings; married high school classmate Gertrude Jane Holt in Lafayette on July 26, 1942 and received his wartime Lafayette Jefferson High School diploma with the Class of 1945 while serving in uniform ('Now serving in Armed Forces').",
+      "sourceCitation": "1940 U.S. Census (NARA T627); Lafayette Journal & Courier Marriage Index (July 26, 1942, INGenWeb); 1945 Nautilus Yearbook, p. 45"
     },
     {
       "year": "1945–1946",
@@ -289,11 +301,11 @@ export const CURATED_RESIDENCES: Record<string, CensusAddressEntry[]> = {
       "sourceCitation": "U.S. Army WWII Honorable Discharge & Sept. 2007 Memorial"
     },
     {
-      "year": "Oct. 23, 1948 & 1953",
-      "recordType": "Marriage Register & Purdue University B.S.M.E.",
-      "addressOrPlace": "Lafayette & Purdue University School of Mechanical Engineering, West Lafayette, Ind.",
+      "year": "April 1, 1950 & 1953",
+      "recordType": "1950 U.S. Census & Purdue University B.S.M.E.",
+      "addressOrPlace": "414 N. 11th St., Lafayette & Purdue University School of Mechanical Engineering, West Lafayette, Ind.",
       "householdOrNote": priv(1763),
-      "sourceCitation": "Indiana Marriage Register (Oct. 23, 1948); Purdue University Alumni Register (1953)"
+      "sourceCitation": "1950 U.S. Federal Census (ED 79-12, Sheet 32); Purdue University Alumni Register (1953)"
     },
     {
       "year": "1948–1984 & Jan. 8, 1956",
@@ -9936,13 +9948,7 @@ export const FEATURED_ARTICLES: Record<string, Omit<PersonNytArticle, 'residence
     "paragraphs": [
       "Born in 1888 in the Montgomery County seat of Fonda — where the Cayadutta Creek tumbles down from Johnstown into the Mohawk River beside the four-track New York Central main line — Abigail 'Abbie' Wood Teeple received both the given name and the family surname of her maternal grandparents, William Wood and Abigail E. 'Abbie' (Wilson) Wood, whose granite stones stand on the bluff at Caughnawaga Cemetery. Behind her father Charles Edward Teeple stretched an even older colonial river story: five generations of Schoharie and Raritan Valley farmers reaching back to 1710 Hessian Palatine emigrant Johann Georg Dippel and Leiden-trained New Amsterdam physician Dr. Johannes de la Montagne.",
       "As a girl in the 1890s, Abbie moved west with her parents and younger brother William Harold Teeple (1894–1955) to Syracuse’s south side, growing up along West Borden Avenue near woodland-draped Oakwood Cemetery across the 1900, 1905, 1910, and 1915 state and federal enumerations. On June 15, 1918, amid wartime Liberty Loan parades in downtown Clinton Square, she married Salisbury Center native Seward Bliss Hicks, joining her Mohawk Valley Dutch-Palatine roots to his Ulster Cavan and colonial Rehoboth Bliss ancestry. Their son Charles Robert Hicks arrived in April 1920 and grew up surrounded by books, mathematics, and the tight-knit Teeple-Wood and Hicks households on Syracuse’s south and valley avenues.",
-      privFix(2176, [
-        'Although a compressed note in a mid-century cousin’s genealogy later left the impression that both parents of young Charles Hicks had died in 1940, the burial ledgers',
-        'The burial ledgers',
-      ], [
-        'preserve the fuller chronology of Abbie’s endurance. Widowed when Seward Bliss Hicks died at forty-four in 1940, she saw',
-        'record Abbie’s later life. With Seward, she saw',
-      ])
+      priv(2176)
     ],
     "pullQuote": {
       "quote": priv(2177),
@@ -9967,12 +9973,12 @@ export const FEATURED_ARTICLES: Record<string, Omit<PersonNytArticle, 'residence
   "jennie-wood": {
     "rubric": "Family Matriarchs · Fonda to 221 McLennan Avenue, Syracuse · Generation 5",
     "headline": "The House on McLennan Avenue That Kept a Future Professor in College",
-    "deck": "Born beside the Mohawk River as Lee’s army crumbled before Petersburg in March 1865, Jennie E. (Wood) Teeple presided for twenty-eight years of widowhood in Syracuse — opening 221 McLennan Avenue to grandson Charles R. Hicks when tragedy struck in 1940.",
+    "deck": "Born beside the Mohawk River as Lee’s army crumbled before Petersburg in March 1865, Jennie E. (Wood) Teeple presided for twenty-eight years of widowhood in Syracuse — making 221 McLennan Avenue a three-generation family home with daughter Abbie, son-in-law Seward Bliss Hicks, and grandson Charles R. Hicks.",
     "dateline": "SYRACUSE, N.Y.",
     "paragraphs": [
       "Born on March 25, 1865, in Fonda on the north bank of the Mohawk River — just fifteen days before Appomattox ended the Civil War — Jennie E. Wood grew up in the Montgomery County home of William Wood (1836–1887) and St. Johnsville native Abigail E. 'Abbie' (Wilson) Wood (1839–1914), watching packet boats glide along the Erie Canal across the river at Fultonville. Enumerated at age five on the 1870 federal census and fifteen on the 1880 census in Mohawk Township, she lost her fifty-one-year-old father in October 1887 right around the season she married Sloansville-born neighbor Charles Edward Teeple.",
       "Relocating with Charles to Syracuse in the 1890s, Jennie anchored the family residences on West Borden Avenue and later at 221 McLennan Avenue on Syracuse’s south side, raising daughter Abbie Wood Teeple and son William Harold Teeple while maintaining close ties back to her widowed mother Abbie Wilson Wood in Fonda until 1914. Widowed herself at fifty-five when Charles Edward Teeple died on November 30, 1920, Jennie stood at the center of three generations of Syracuse family life across the 1920s and 1930s.",
-      privFix(2178, ['When her son-in-law Seward Bliss Hicks died in 1940 while', 'While'], ['became young Charles’s anchor', 'was young Charles’s home'])
+      priv(2178)
     ],
     "pullQuote": {
       "quote": "CHARLES R. HICKS · 221 McLennan Ave., Syracuse — Liberal Arts-Education, Sigma Pi Sigma, Pi Mu Epsilon (Director), Kappa Phi Kappa.",
@@ -11383,7 +11389,7 @@ export const FEATURED_ARTICLES: Record<string, Omit<PersonNytArticle, 'residence
     "paragraphs": [
       "When Florence Marie Pittser entered the world on April 2, 1903, on her parents' farmstead outside Hillsboro in Fountain County, Indiana, three of her four grandparents — Union veteran John Andrew Pittser, Vicksburg war orphan Nancy Jane Ferrell, and Ohio-born pioneer couple James Madison and Nervina Swisher — were still living within an afternoon's buggy ride across the Clinton and Boone County prairies. Growing up alongside younger sister Georgia Pittser in the household of William Andrew Pittser and Ida Mae Swisher, Florence learned rural self-reliance in kitchens where Civil War memories and Quaker thrift remained everyday inheritances.",
       "At seventeen, with her father William Pittser's written consent entered into the Fountain County marriage ledger, she stood in her parents' farmhouse parlor west of Hillsboro on December 18, 1920, to marry eighteen-year-old neighbor Mart Howard Kimbrell of Wingate. Before her twenty-second birthday she was raising newborn Leslie M. Kimbrell in Darlington, soon welcoming sons William Grant and Leland Max and daughters Phyllis Marie and Cleone Rose across the lean agricultural years between the wars.",
-      privFix(2197, ['Widowed at forty-eight', 'A Gold-Star Mother on October 17, 1945 when eighteen-year-old son Fireman 2nd Class (BE) Leland Max Kimbrell, USNR, was lost at sea aboard U.S.S. Zane (AG-109) en route home from Leyte to Eniwetok (10° 32′ N, 145° 14′ E), and widowed at forty-eight'])
+      priv(2197)
     ],
     "pullQuote": {
       "quote": "In her single Hillsboro pedigree converged a 60th Ohio rifleman, a 34th Indiana soldier buried above Vicksburg, North Carolina anti-slavery Quakers, and a Maryland Revolutionary militiaman.",

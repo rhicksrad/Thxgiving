@@ -423,7 +423,7 @@ export const REAL_PORTRAIT_ARCHIVAL_DOCS: ArchivalDoc[] = [
     repository: "Internet Archive \u00b7 Allen County Public Library Genealogy Center (nautilus1940jeff)",
     citation: "1940 Jefferson High School Nautilus Yearbook (Lafayette, Ind.), Freshmen, p. 42 (Leaf 52): 'J. Holt' (Row 5, Col. 3) & 'L. Kimbrell' (Row 7, Col. 7)",
     imageUrl: "./docs/tree/nautilus-1940-holt-kimbrell-spread.jpg",
-    summary: "Full 1940 Lafayette Jefferson High School Nautilus freshman portrait spread preserving 15-year-old classmates Gertrude Jane Holt ('J. Holt') and Leslie Martin 'Les' Kimbrell ('L. Kimbrell') photographed on the exact same page seven years before their marriage.",
+    summary: "Full 1940 Lafayette Jefferson High School Nautilus portrait spread preserving fifteen-year-old classmates Gertrude Jane Holt ('J. Holt') and Leslie Martin 'Les' Kimbrell ('L. Kimbrell') photographed on the exact same page two years before their July 26, 1942 Lafayette marriage.",
     abstractNotes: "Verified archival visual / primary plate from Internet Archive \u00b7 Allen County Public Library Genealogy Center (nautilus1940jeff) (1940 Jefferson High School Nautilus Yearbook (Lafayette, Ind.), Freshmen, p. 42 (Leaf 52): 'J. Holt' (Row 5, Col. 3) & 'L. Kimbrell' (Row 7, Col. 7)). Visually inspected and cross-referenced against vital, academic, parish, or memorial records.",
     relatedPersonIds: ["les-kimbrell", "jane-holt"],
   },

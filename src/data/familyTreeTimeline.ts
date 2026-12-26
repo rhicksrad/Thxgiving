@@ -1,4 +1,4 @@
-import { priv, privFix } from './treePrivate'
+import { priv } from './treePrivate'
 export type CrisisCategory = 'war' | 'famine' | 'migration' | 'modern'
 
 export interface WorldTimelineEvent {
@@ -248,7 +248,7 @@ export const WORLD_TIMELINE: WorldTimelineEvent[] = [
     worldContext:
       'Virulent pre-antibiotic waves of rural diphtheria and scarlet fever preceded the American Civil War (1861–1865), which tore Border States like Kentucky, western Virginia, and Missouri house against house and claimed more than 620,000 lives from Vicksburg and Andersonville to Petersburg.',
     familyParticipation:
-      privFix(2200, ['Exhaustive Direct', 'Direct'], ['Audit — 100% Union (', 'Search, All Union So Far ('], ['Andersonville survivor Pvt. John B. Kimbrell (14th Ky. Cav. & 4th Ky. Mtd. Inf.)', 'Pvt. John B. Kimbrell (14th Ky. Cav.)']),
+      priv(2200),
     ancestorIds: [
       'pvt-adam-ferrell',
       'john-b-kimbrell',
@@ -610,7 +610,7 @@ export const FAMILY_WARS: WarRollChapter[] = [
       'Relatives on every side of the family fought for the Union. The full list is under Who, on the Wars side of the tree.',
     heroDocId: 'doc-civil-war-16th-ny',
     historicalOverview:
-      privFix(2203, ['Exhaustive Brother', 'Brother'], ['Audit — 100% Union (', 'Search, All Union So Far ('], ['confirms', 'has found']),
+      priv(2203),
     soldiers: [
       {
         personId: 'pvt-adam-ferrell',

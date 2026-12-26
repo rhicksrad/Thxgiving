@@ -517,14 +517,14 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
   {
     "id": "doc-photo-muncie-delaware",
     "title": "Muncie & Delaware County Civic District — Birth County of Gertrude Jane Holt",
-    "year": "1900–1948 · Delaware Co., Ind.",
+    "year": "1900–1942 · Delaware Co., Ind.",
     "era": "modern",
     "mediaKind": "landmark",
     "repository": "Wikimedia Commons · Historic Muncie, Delaware County, Indiana",
     "citation": "County center adjoining Selma & Liberty Township in eastern Indiana",
     "imageUrl": "./docs/tree/muncie-delaware-courthouse.jpg",
     "summary": "Eastern Indiana home county where Paul J. Holt and Dorothea Leeper raised Gertrude Jane Holt (1924–2018) and her five siblings between Selma and Muncie.",
-    "abstractNotes": "Connected to Lafayette when Jane Holt married WWII veteran Les Kimbrell on Oct. 23, 1948.",
+    "abstractNotes": "Connected to Lafayette when Jane Holt married Les Kimbrell in Lafayette on July 26, 1942.",
     "relatedPersonIds": [
       "jane-holt",
       "paul-holt",
@@ -2203,22 +2203,6 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     ]
   },
   {
-    "id": priv(855),
-    "title": priv(856),
-    "year": "1950 U.S. Census",
-    "era": "modern",
-    "mediaKind": "scan",
-    "repository": "U.S. National Archives (NARA) · 1950 Federal Census",
-    "citation": "1950 U.S. Federal Census, Lafayette, Ind. (National Archives Microfilm Publication)",
-    "sheetHeader": "UNITED STATES FEDERAL CENSUS · 1950 POPULATION SCHEDULE",
-    "imageUrl": priv(857),
-    "summary": priv(858),
-    "abstractNotes": priv(859),
-    "relatedPersonIds": [
-      priv(8)
-    ]
-  },
-  {
     "id": priv(860),
     "title": priv(861),
     "year": "20th–21st C. · Ledger",
@@ -2717,22 +2701,6 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     ]
   },
   {
-    "id": "doc-census-1920-charles-hicks",
-    "title": "1920 U.S. Federal Census: Dr. Charles Robert Hicks (Age ~0) in Syracuse, N.Y.",
-    "year": "1920 U.S. Census",
-    "era": "modern",
-    "mediaKind": "scan",
-    "repository": "U.S. National Archives (NARA) · 1920 Federal Census",
-    "citation": "1920 U.S. Federal Census, Syracuse, N.Y. (National Archives Microfilm Publication)",
-    "sheetHeader": "UNITED STATES FEDERAL CENSUS · 1920 POPULATION SCHEDULE",
-    "imageUrl": "./docs/tree/plates/doc-census-1920-charles-hicks.svg",
-    "summary": "1920 U.S. Federal Census enumeration establishing Dr. Charles Robert Hicks’s residence in Syracuse, N.Y. at approx. age 0.",
-    "abstractNotes": "1920 U.S. Federal Census population schedule placing Dr. Charles Robert Hicks (approx. age 0) in Syracuse, N.Y.. Establishes continuous residence along the Syracuse, N.Y. -> West Lafayette, Ind. migration path.",
-    "relatedPersonIds": [
-      "charles-hicks"
-    ]
-  },
-  {
     "id": "doc-census-1940-charles-hicks",
     "title": "1940 U.S. Federal Census: Dr. Charles Robert Hicks (Age ~20) in Syracuse, N.Y.",
     "year": "1940 U.S. Census",
@@ -2791,7 +2759,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "sheetHeader": "MILITARY MUSTER, COMMISSION & WAR SERVICE ROLL",
     "imageUrl": "./docs/tree/plates/doc-service-deed-charles-hicks.svg",
     "summary": "Documented military service and muster dossier for Dr. Charles Robert Hicks in West Lafayette, Ind..",
-    "abstractNotes": "Primary service, occupational, or land-tenure record for Dr. Charles Robert Hicks: Orphaned at twenty when both parents died in Syracuse in 1940, he lived at 221 McLennan Avenue while completing his 1942 Syracuse A.B., married Ruth Frances Muller, and spent WWII engineering statistical quality control ",
+    "abstractNotes": "Primary service, occupational, or land-tenure record for Dr. Charles Robert Hicks: Raised at 221 McLennan Avenue in Syracuse with parents Seward Bliss and Abbie (Teeple) Hicks and grandmother Jennie Wood Teeple while completing his 1942 Syracuse A.B., married Ruth Frances Muller on June 13, 1942, and spent WWII engineering statistical quality control.",
     "relatedPersonIds": [
       "charles-hicks"
     ]
@@ -2846,22 +2814,6 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
       "ruth-muller",
       "william-muller",
       "frances-call"
-    ]
-  },
-  {
-    "id": "doc-census-1920-ruth-muller",
-    "title": "1920 U.S. Federal Census: Ruth Frances (Muller) Hicks (Age ~0) in Richmond, Va.",
-    "year": "1920 U.S. Census",
-    "era": "modern",
-    "mediaKind": "scan",
-    "repository": "U.S. National Archives (NARA) · 1920 Federal Census",
-    "citation": "1920 U.S. Federal Census, Richmond, Va. (National Archives Microfilm Publication)",
-    "sheetHeader": "UNITED STATES FEDERAL CENSUS · 1920 POPULATION SCHEDULE",
-    "imageUrl": "./docs/tree/plates/doc-census-1920-ruth-muller.svg",
-    "summary": "1920 U.S. Federal Census enumeration establishing Ruth Frances (Muller) Hicks’s residence in Richmond, Va. at approx. age 0.",
-    "abstractNotes": "1920 U.S. Federal Census population schedule placing Ruth Frances (Muller) Hicks (approx. age 0) in Richmond, Va.. Establishes continuous residence along the Richmond, Va. -> Syracuse & Cortland, N.Y. -> Lafayette, Ind. migration path.",
-    "relatedPersonIds": [
-      "ruth-muller"
     ]
   },
   {
@@ -2965,15 +2917,15 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
   {
     "id": "doc-vital-marriage-les-kimbrell",
     "title": "Marriage Ledger Entry: Leslie M. \"Les\" Kimbrell & Gertrude Jane Holt",
-    "year": "Oct. 23, 1948 · Marriage",
+    "year": "July 26, 1942 · Marriage",
     "era": "modern",
     "mediaKind": "scan",
-    "repository": "WWII Occupied Japan Civil & Church Marriage Registers",
-    "citation": "Marriage Register & Compiled Family Roll · WWII Occupied Japan (Oct. 23, 1948)",
+    "repository": "Tippecanoe County Marriage Register & Lafayette Journal & Courier Index",
+    "citation": "Lafayette Journal & Courier Newspaper Marriage Index (July 26, 1942, INGenWeb)",
     "sheetHeader": "PARISH & CIVIL MARRIAGE SOLEMNIZATION REGISTER",
     "imageUrl": "./docs/tree/plates/doc-vital-marriage-les-kimbrell.svg",
-    "summary": "Marriage record uniting Leslie M. \"Les\" Kimbrell and Gertrude Jane Holt (m. Oct. 23, 1948) in WWII Occupied Japan.",
-    "abstractNotes": "Documents the marriage covenant of Leslie M. \"Les\" Kimbrell (Gertrude Jane Holt (m. Oct. 23, 1948); Mary Lou LaMasters; Dorothy Kay (Collins) Dexter) in WWII Occupied Japan, uniting allied branches of the archive.",
+    "summary": "Marriage summary uniting Leslie M. \"Les\" Kimbrell and Gertrude Jane Holt (m. July 26, 1942; div. 1956) in Lafayette, Tippecanoe County, Indiana.",
+    "abstractNotes": "Summarizes the marriages of Leslie M. \"Les\" Kimbrell (Gertrude Jane Holt, m. July 26, 1942, div. 1956; Mary Lou LaMasters, div.; Dorothy Kay (Collins) Dexter, m. Jan. 1, 1971) in Lafayette, Tippecanoe Co., Indiana.",
     "relatedPersonIds": [
       "les-kimbrell",
       "mart-kimbrell",
@@ -3081,15 +3033,15 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
   {
     "id": "doc-vital-marriage-jane-holt",
     "title": "Marriage Ledger Entry: Gertrude Jane (Holt) Kimbrell Schwartz & Leslie M. \"Les\" Kimbrell",
-    "year": "c. 1948 · Marriage",
+    "year": "July 26, 1942 · Marriage",
     "era": "modern",
     "mediaKind": "scan",
-    "repository": "Lafayette, Ind. Civil & Church Marriage Registers",
-    "citation": "Marriage Register & Compiled Family Roll · Lafayette, Ind. (c. 1948)",
+    "repository": "Tippecanoe County Marriage Register & Lafayette Journal & Courier Index",
+    "citation": "Lafayette Journal & Courier Newspaper Marriage Index (July 26, 1942, INGenWeb); Aug. 9, 2018 Obituary",
     "sheetHeader": "PARISH & CIVIL MARRIAGE SOLEMNIZATION REGISTER",
     "imageUrl": "./docs/tree/plates/doc-vital-marriage-jane-holt.svg",
-    "summary": "Marriage record uniting Gertrude Jane (Holt) Kimbrell Schwartz and Leslie M. \"Les\" Kimbrell in Lafayette, Ind..",
-    "abstractNotes": "Documents the marriage covenant of Gertrude Jane (Holt) Kimbrell Schwartz (Leslie M. \"Les\" Kimbrell; Mr. Schwartz) in Lafayette, Ind., uniting allied branches of the archive.",
+    "summary": "Marriage summary uniting Gertrude Jane Holt and Leslie M. \"Les\" Kimbrell on July 26, 1942 in Lafayette, Ind. (later m. 2nd Walter P. \"Red\" Schwartz, Jan. 22, 1972).",
+    "abstractNotes": "Summarizes the marriages of Gertrude Jane (Holt) Kimbrell Schwartz (1st Leslie M. \"Les\" Kimbrell, m. July 26, 1942, div. 1956; 2nd Walter P. \"Red\" Schwartz, m. Jan. 22, 1972, d. March 7, 2009) in Lafayette, Ind.",
     "relatedPersonIds": [
       "jane-holt",
       "paul-holt",
@@ -4085,22 +4037,6 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     ]
   },
   {
-    "id": "doc-census-1900-paul-holt",
-    "title": "1900 U.S. Federal Census: Paul J. Holt (Age ~0) in Selma & Muncie, Delaware Co., Ind.",
-    "year": "1900 U.S. Census",
-    "era": "modern",
-    "mediaKind": "scan",
-    "repository": "U.S. National Archives (NARA) · 1900 Federal Census",
-    "citation": "1900 U.S. Federal Census, Selma & Muncie, Delaware Co., Ind. (National Archives Microfilm Publication)",
-    "sheetHeader": "UNITED STATES FEDERAL CENSUS · 1900 POPULATION SCHEDULE",
-    "imageUrl": "./docs/tree/plates/doc-census-1900-paul-holt.svg",
-    "summary": "1900 U.S. Federal Census enumeration establishing Paul J. Holt’s residence in Selma & Muncie, Delaware Co., Ind. at approx. age 0.",
-    "abstractNotes": "1900 U.S. Federal Census population schedule placing Paul J. Holt (approx. age 0) in Selma & Muncie, Delaware Co., Ind.. Establishes continuous residence along the Selma & Muncie, Delaware Co., Ind. migration path.",
-    "relatedPersonIds": [
-      "paul-holt"
-    ]
-  },
-  {
     "id": "doc-census-1930-paul-holt",
     "title": "1930 U.S. Federal Census: Paul J. Holt (Age ~30) in Selma & Muncie, Delaware Co., Ind.",
     "year": "1930 U.S. Census",
@@ -4176,22 +4112,6 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "imageUrl": "./docs/tree/plates/doc-vital-marriage-dorothea-leeper.svg",
     "summary": "Marriage record uniting Dorothea (Leeper) Holt and Paul J. Holt in Selma & Muncie, Delaware Co., Ind..",
     "abstractNotes": "Documents the marriage covenant of Dorothea (Leeper) Holt (Paul J. Holt) in Selma & Muncie, Delaware Co., Ind., uniting allied branches of the archive.",
-    "relatedPersonIds": [
-      "dorothea-leeper"
-    ]
-  },
-  {
-    "id": "doc-census-1900-dorothea-leeper",
-    "title": "1900 U.S. Federal Census: Dorothea (Leeper) Holt (Age ~0) in Selma & Muncie, Delaware Co., Ind.",
-    "year": "1900 U.S. Census",
-    "era": "modern",
-    "mediaKind": "scan",
-    "repository": "U.S. National Archives (NARA) · 1900 Federal Census",
-    "citation": "1900 U.S. Federal Census, Selma & Muncie, Delaware Co., Ind. (National Archives Microfilm Publication)",
-    "sheetHeader": "UNITED STATES FEDERAL CENSUS · 1900 POPULATION SCHEDULE",
-    "imageUrl": "./docs/tree/plates/doc-census-1900-dorothea-leeper.svg",
-    "summary": "1900 U.S. Federal Census enumeration establishing Dorothea (Leeper) Holt’s residence in Selma & Muncie, Delaware Co., Ind. at approx. age 0.",
-    "abstractNotes": "1900 U.S. Federal Census population schedule placing Dorothea (Leeper) Holt (approx. age 0) in Selma & Muncie, Delaware Co., Ind.. Establishes continuous residence along the Selma & Muncie, Delaware Co., Ind. migration path.",
     "relatedPersonIds": [
       "dorothea-leeper"
     ]
@@ -4493,22 +4413,6 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     ]
   },
   {
-    "id": "doc-census-1880-simon-biesemeyer",
-    "title": "1880 U.S. Federal Census: Simon F. Biesemeyer (Age ~0) in Warren County",
-    "year": "1880 U.S. Census",
-    "era": "modern",
-    "mediaKind": "scan",
-    "repository": "U.S. National Archives (NARA) · 1880 Federal Census",
-    "citation": "1880 U.S. Federal Census, Warren County (National Archives Microfilm Publication)",
-    "sheetHeader": "UNITED STATES FEDERAL CENSUS · 1880 POPULATION SCHEDULE",
-    "imageUrl": "./docs/tree/plates/doc-census-1880-simon-biesemeyer.svg",
-    "summary": "1880 U.S. Federal Census enumeration establishing Simon F. Biesemeyer’s residence in Warren County at approx. age 0.",
-    "abstractNotes": "1880 U.S. Federal Census population schedule placing Simon F. Biesemeyer (approx. age 0) in Warren County. Establishes continuous residence along the Warren County -> New Franklin, Howard Co., Mo. migration path.",
-    "relatedPersonIds": [
-      "simon-biesemeyer"
-    ]
-  },
-  {
     "id": "doc-census-1920-simon-biesemeyer",
     "title": "1920 U.S. Federal Census: Simon F. Biesemeyer (Age ~40) in New Franklin, Howard Co., Mo.",
     "year": "1920 U.S. Census",
@@ -4616,22 +4520,6 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "imageUrl": "./docs/tree/plates/doc-census-1930-ottilie-schroer.svg",
     "summary": "1930 U.S. Federal Census enumeration establishing Ottilie (Schroer) Biesemeyer’s residence in Warren & Howard Counties (New Franklin), Mo. at approx. age 42.",
     "abstractNotes": "1930 U.S. Federal Census population schedule placing Ottilie (Schroer) Biesemeyer (approx. age 42) in Warren & Howard Counties (New Franklin), Mo.. Establishes continuous residence along the Warren & Howard Counties (New Franklin), Mo. migration path.",
-    "relatedPersonIds": [
-      "ottilie-schroer"
-    ]
-  },
-  {
-    "id": "doc-census-1950-ottilie-schroer",
-    "title": "1950 U.S. Federal Census: Ottilie (Schroer) Biesemeyer (Age ~62) in Warren & Howard Counties (New Franklin), Mo.",
-    "year": "1950 U.S. Census",
-    "era": "modern",
-    "mediaKind": "scan",
-    "repository": "U.S. National Archives (NARA) · 1950 Federal Census",
-    "citation": "1950 U.S. Federal Census, Warren & Howard Counties (New Franklin), Mo. (National Archives Microfilm Publication)",
-    "sheetHeader": "UNITED STATES FEDERAL CENSUS · 1950 POPULATION SCHEDULE",
-    "imageUrl": "./docs/tree/plates/doc-census-1950-ottilie-schroer.svg",
-    "summary": "1950 U.S. Federal Census enumeration establishing Ottilie (Schroer) Biesemeyer’s residence in Warren & Howard Counties (New Franklin), Mo. at approx. age 62.",
-    "abstractNotes": "1950 U.S. Federal Census population schedule placing Ottilie (Schroer) Biesemeyer (approx. age 62) in Warren & Howard Counties (New Franklin), Mo.. Establishes continuous residence along the Warren & Howard Counties (New Franklin), Mo. migration path.",
     "relatedPersonIds": [
       "ottilie-schroer"
     ]
@@ -5211,22 +5099,6 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     ]
   },
   {
-    "id": "doc-census-1940-charles-teeple",
-    "title": "1940 U.S. Federal Census: Charles Edward Teeple (Age ~56) in Syracuse, Onondaga Co., N.Y.",
-    "year": "1940 U.S. Census",
-    "era": "herkimer",
-    "mediaKind": "scan",
-    "repository": "U.S. National Archives (NARA) · 1940 Federal Census",
-    "citation": "1940 U.S. Federal Census, Syracuse, Onondaga Co., N.Y. (National Archives Microfilm Publication)",
-    "sheetHeader": "UNITED STATES FEDERAL CENSUS · 1940 POPULATION SCHEDULE",
-    "imageUrl": "./docs/tree/plates/doc-census-1940-charles-teeple.svg",
-    "summary": "1940 U.S. Federal Census enumeration establishing Charles Edward Teeple’s residence in Syracuse, Onondaga Co., N.Y. at approx. age 56.",
-    "abstractNotes": "1940 U.S. Federal Census population schedule placing Charles Edward Teeple (approx. age 56) in Syracuse, Onondaga Co., N.Y.. Establishes continuous residence along the Syracuse, Onondaga Co., N.Y. migration path.",
-    "relatedPersonIds": [
-      "charles-teeple"
-    ]
-  },
-  {
     "id": "doc-ny-census-1915-charles-teeple",
     "title": "1915 New York State Census: Charles Edward Teeple in Syracuse, Onondaga Co., N.Y.",
     "year": "1915 N.Y. Census",
@@ -5516,22 +5388,6 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
       "sarah-spencer",
       "william-spencer",
       "sarah-jutton"
-    ]
-  },
-  {
-    "id": "doc-census-1860-sarah-spencer",
-    "title": "1860 U.S. Federal Census: Sarah A. (Spencer) Muller (Age ~2) in Syracuse, Onondaga Co., N.Y.",
-    "year": "1860 U.S. Census",
-    "era": "colonial",
-    "mediaKind": "scan",
-    "repository": "U.S. National Archives (NARA) · 1860 Federal Census",
-    "citation": "1860 U.S. Federal Census, Syracuse, Onondaga Co., N.Y. (National Archives Microfilm Publication)",
-    "sheetHeader": "UNITED STATES FEDERAL CENSUS · 1860 POPULATION SCHEDULE",
-    "imageUrl": "./docs/tree/plates/doc-census-1860-sarah-spencer.svg",
-    "summary": "1860 U.S. Federal Census enumeration establishing Sarah A. (Spencer) Muller’s residence in Syracuse, Onondaga Co., N.Y. at approx. age 2.",
-    "abstractNotes": "1860 U.S. Federal Census population schedule placing Sarah A. (Spencer) Muller (approx. age 2) in Syracuse, Onondaga Co., N.Y.. Establishes continuous residence along the Syracuse, Onondaga Co., N.Y. migration path.",
-    "relatedPersonIds": [
-      "sarah-spencer"
     ]
   },
   {
@@ -5842,22 +5698,6 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "imageUrl": "./docs/tree/plates/doc-vital-birth-william-pittser.svg",
     "summary": "Primary birth and parentage abstract for William Pittser in Hillsboro, Fountain Co., Ind., linking Recorded in Parish Frontier and Recorded in Family Register.",
     "abstractNotes": "Establishes the birth and parentage of William Pittser (fl. 1880–1925) in Hillsboro, Fountain Co., Ind.. Farmed west of Hillsboro in Fountain County, Indiana; hosted and co-signed the December 18, 1920 marriage of eldest daughter Florence Marie Pittser to Mart Howard Kimbrell.",
-    "relatedPersonIds": [
-      "william-pittser"
-    ]
-  },
-  {
-    "id": "doc-census-1880-william-pittser",
-    "title": "1880 U.S. Federal Census: William Pittser (Age ~0) in Hillsboro, Fountain Co., Ind.",
-    "year": "1880 U.S. Census",
-    "era": "modern",
-    "mediaKind": "scan",
-    "repository": "U.S. National Archives (NARA) · 1880 Federal Census",
-    "citation": "1880 U.S. Federal Census, Hillsboro, Fountain Co., Ind. (National Archives Microfilm Publication)",
-    "sheetHeader": "UNITED STATES FEDERAL CENSUS · 1880 POPULATION SCHEDULE",
-    "imageUrl": "./docs/tree/plates/doc-census-1880-william-pittser.svg",
-    "summary": "1880 U.S. Federal Census enumeration establishing William Pittser’s residence in Hillsboro, Fountain Co., Ind. at approx. age 0.",
-    "abstractNotes": "1880 U.S. Federal Census population schedule placing William Pittser (approx. age 0) in Hillsboro, Fountain Co., Ind.. Establishes continuous residence along the Hillsboro, Fountain Co., Ind. migration path.",
     "relatedPersonIds": [
       "william-pittser"
     ]
@@ -7544,22 +7384,6 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "imageUrl": "./docs/tree/plates/doc-census-1880-sarah-jutton.svg",
     "summary": "1880 U.S. Federal Census enumeration establishing Sarah (Jutton) Spencer’s residence in Syracuse, Onondaga Co., N.Y. at approx. age 46.",
     "abstractNotes": "1880 U.S. Federal Census population schedule placing Sarah (Jutton) Spencer (approx. age 46) in Syracuse, Onondaga Co., N.Y.. Establishes continuous residence along the England -> Syracuse, Onondaga Co., N.Y. migration path.",
-    "relatedPersonIds": [
-      "sarah-jutton"
-    ]
-  },
-  {
-    "id": "doc-census-1910-sarah-jutton",
-    "title": "1910 U.S. Federal Census: Sarah (Jutton) Spencer (Age ~76) in Syracuse, Onondaga Co., N.Y.",
-    "year": "1910 U.S. Census",
-    "era": "colonial",
-    "mediaKind": "scan",
-    "repository": "U.S. National Archives (NARA) · 1910 Federal Census",
-    "citation": "1910 U.S. Federal Census, Syracuse, Onondaga Co., N.Y. (National Archives Microfilm Publication)",
-    "sheetHeader": "UNITED STATES FEDERAL CENSUS · 1910 POPULATION SCHEDULE",
-    "imageUrl": "./docs/tree/plates/doc-census-1910-sarah-jutton.svg",
-    "summary": "1910 U.S. Federal Census enumeration establishing Sarah (Jutton) Spencer’s residence in Syracuse, Onondaga Co., N.Y. at approx. age 76.",
-    "abstractNotes": "1910 U.S. Federal Census population schedule placing Sarah (Jutton) Spencer (approx. age 76) in Syracuse, Onondaga Co., N.Y.. Establishes continuous residence along the England -> Syracuse, Onondaga Co., N.Y. migration path.",
     "relatedPersonIds": [
       "sarah-jutton"
     ]
@@ -27509,7 +27333,7 @@ export const EXPANDED_ARCHIVAL_DOCS: ArchivalDoc[] = [
     "repository": "U.S. Army WWII Discharge Records & Purdue University Archives, West Lafayette, Indiana",
     "citation": "Lafayette Jeff Class of 1945; U.S. Army Pacific Occupation Discharge (1945–46); Purdue University Commencement Program, B.S.M.E. (1953)",
     "sheetHeader": "WORLD WAR II OCCUPIED JAPAN SERVICE & PURDUE ENGINEERING DIPLOMA ROLL (1945–1953)",
-    "summary": "Documents maternal grandfather Les Kimbrell's wartime sequence from his 1945 graduation at Lafayette Jefferson High School into U.S. Army occupation duty in postwar Japan, his Oct. 23, 1948 marriage to Gertrude Jane Holt, and his 1953 GI Bill B.S. in Mechanical Engineering at Purdue University.",
+    "summary": "Documents maternal grandfather Les Kimbrell's wartime sequence from his July 26, 1942 Lafayette marriage to Gertrude Jane Holt and wartime 1945 Lafayette Jefferson High School diploma ('Now serving in Armed Forces') into U.S. Army occupation duty in postwar Japan and his 1953 GI Bill B.S. in Mechanical Engineering at Purdue University.",
     "abstractNotes": priv(1166),
     "relatedPersonIds": [
       "les-kimbrell",

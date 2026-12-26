@@ -11,8 +11,11 @@ const NOT_A_SCAN = 'Made from this family tree. Not a record or a scan.'
 
 const SUMMARY_TITLES: [RegExp, string][] = [
   [/^Primary Record Abstract: /, 'Family tree summary: '],
+  [/^Family tree summary: /, 'Family tree summary: '],
   [/^Birth & Parentage Record: /, 'Birth and parents: '],
+  [/^Birth and parents: /, 'Birth and parents: '],
   [/^Marriage Ledger Entry: /, 'Marriage: '],
+  [/^Marriage: /, 'Marriage: '],
   [/^Burial & Estate Record: /, 'Death and burial: '],
   [/^Civic & Land Record: /, 'Work and home: '],
   [/^Family Branch & Residence Record: /, 'Family and home: '],
@@ -31,11 +34,51 @@ function factsAbout(p: PersonNode): string[] {
   ].filter((x): x is string => Boolean(x))
 }
 
-/** The first or last year in someone's "1858–1942", when it is a plain year. */
-function lifeYears(p: PersonNode): { born?: number; died?: number } {
+const MONTHS: Record<string, number> = {
+  jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6,
+  jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12,
+}
+
+function parseExactBirthTuple(birth?: string): [number, number, number] | undefined {
+  if (!birth) return undefined
+  const m = birth.match(/([A-Za-z]+)\.?\s+(\d{1,2}),?\s+(\d{4})/)
+  if (!m) return undefined
+  const mon = MONTHS[m[1].slice(0, 3).toLowerCase()]
+  return mon ? [Number(m[3]), mon, Number(m[2])] : undefined
+}
+
+function statutoryCensusDay(year: number, isNyState: boolean): [number, number, number] {
+  if (isNyState) return year === 1892 ? [year, 2, 15] : [year, 6, 1]
+  if (year === 1920) return [year, 1, 1]
+  if (year === 1910) return [year, 4, 15]
+  if (year >= 1930) return [year, 4, 1]
+  return [year, 6, 1]
+}
+
+/** Lifespan bounds for filtering impossible census cards, honoring exact birth dates and aft./bef. qualifiers. */
+function lifeYears(p: PersonNode): {
+  born?: number
+  bornTuple?: [number, number, number]
+  died?: number
+} {
+  const bornTuple = parseExactBirthTuple(p.birth)
   const [from = '', to = ''] = p.years.split('–')
   const year = (s: string) => Number(s.match(/\d{4}/)?.[0]) || undefined
-  return { born: year(from), died: /aft/i.test(to) ? undefined : year(to) }
+  const born =
+    bornTuple?.[0] ??
+    (p.birth ? year(p.birth) : undefined) ??
+    (/^\s*d\./i.test(from) ? undefined : year(from))
+  const died =
+    to
+      ? /\b(aft|bef)\b/i.test(to)
+        ? undefined
+        : year(to)
+      : /^\s*d\./i.test(from)
+        ? year(from)
+        : p.death && !/\b(aft|bef)\b/i.test(p.death)
+          ? year(p.death)
+          : undefined
+  return { born, bornTuple, died }
 }
 
 /** Relabels a generated card for what it is. Null when the card can't be true (a census outside someone's life). */
@@ -45,10 +88,20 @@ export function describeCard(doc: ArchivalDoc): ArchivalDoc | null {
   const census = doc.id.match(/^doc-(ny-)?census-(\d{4})-/)
 
   if (census && person) {
+    const isNy = Boolean(census[1])
     const year = Number(census[2])
-    const { born, died } = lifeYears(person)
+    const { born, bornTuple, died } = lifeYears(person)
     if ((born && year < born) || (died && year > died)) return null
-    const which = census[1] ? `${year} New York State census` : `${year} U.S. census`
+    if (bornTuple) {
+      const [cy, cm, cd] = statutoryCensusDay(year, isNy)
+      if (
+        bornTuple[0] > cy ||
+        (bornTuple[0] === cy && (bornTuple[1] > cm || (bornTuple[1] === cm && bornTuple[2] > cd)))
+      ) {
+        return null
+      }
+    }
+    const which = isNy ? `${year} New York State census` : `${year} U.S. census`
     return withPicture({
       ...doc,
       title: `Record to find: ${which} for ${person.name}`,

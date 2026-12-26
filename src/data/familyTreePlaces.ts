@@ -1,4 +1,4 @@
-import { priv, privFix } from './treePrivate'
+import { priv } from './treePrivate'
 import { PEOPLE_MAP, type PersonNode } from './familyTreePeople'
 import { getLifespanRange } from './familyTreeStories'
 
@@ -1268,7 +1268,7 @@ export const PLACE_HUBS: PlaceHub[] = [
     lng: -87.0611,
     imageUrl: './docs/tree/purdue-bell-tower.jpg',
     summary:
-      privFix(2217, ['fourth-generation', 'third-generation']),
+      priv(2217),
     keywords: ['valparaiso', 'porter co'],
   },
   {

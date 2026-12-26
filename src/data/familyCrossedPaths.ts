@@ -1,4 +1,4 @@
-import { priv, privFix } from './treePrivate'
+import { priv } from './treePrivate'
 export interface CrossedPathBranchGroup {
   branchLabel: string
   ancestorIds: string[]
@@ -43,7 +43,7 @@ export const CROSSED_PATHS_ENCOUNTERS: CrossedPathEncounter[] = [
       },
     ],
     narrative:
-      privFix(129, ['Pvt. Levi Bliss marched north with', 'Levi Bliss is said to have marched north with']),
+      priv(129),
     primaryProof:
       'NPS Morristown / Ten Crucial Days Campaign Roll of Col. Christopher Lippitt’s R.I. Regt. (Jan. 3–18, 1777); Pluckemin & Raritan First Reformed Church Registers (Somerset Co., N.J.); Basking Ridge Gravestone & Militia Roll of Capt. Garrett Miller Sr.',
   },

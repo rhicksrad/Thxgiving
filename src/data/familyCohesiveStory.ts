@@ -1,4 +1,4 @@
-import { priv, privFix } from './treePrivate'
+import { priv } from './treePrivate'
 export type StorySegment =
   | { kind: 'text'; value: string }
   | { kind: 'person'; personId: string; label: string }
@@ -502,7 +502,7 @@ export const COHESIVE_STORY_CHAPTERS: CohesiveChapter[] = [
         t(' and seven children from Extertal in Lippe-Detmold to Pinckney, dying there in the July 1849 cholera epidemic. Together those German Evangelical townships west of St. Louis—Boeuf Township, New Haven, Pinckney, Holstein, and Marthasville—formed the Missouri Rhineland.')
       ),
       para(
-        t(privFix(0, ['an exhaustive audit of', 'a search for'], ['leaves zero ambiguity about which side our family fought on: one hundred percent of every documented Civil War serviceman', 'has so far found only one side: every Civil War serviceman identified'])),
+        t(priv(0)),
         p('sarah-dockstader', 'Sarah Dockstader Bliss'),
         t(' lost one brother at Nashville while two more survived Shiloh wounds and a Virginia battlefield amputation; '),
         p('henry-call', 'Henry DeWitt Call'),
@@ -730,11 +730,11 @@ export const COHESIVE_STORY_CHAPTERS: CohesiveChapter[] = [
         p('virgil-biesemeyer', 'Virgil Biesemeyer'),
         t(' in 1939. In Raytown outside Kansas City, 1945 track standout '),
         p('ronald-h-woody', 'Ronald Harold Woody'),
-        t(' enlisted straight out of Raytown High School for two years in the United States Army (1945–1947), while in Indiana eighteen-year-old Lafayette Jeff graduate '),
+        t(' enlisted straight out of Raytown High School for two years in the United States Army (1945–1947), while in Indiana Lafayette Jeff classmates '),
         p('les-kimbrell', 'Les Kimbrell'),
-        t(' shipped out with the United States Army into Tokyo Bay and Occupied Japan, returning to marry '),
+        t(' and '),
         p('jane-holt', 'Gertrude Jane Holt'),
-        t(' in October 1948 and enter Purdue on the GI Bill. Co-founding the American Society for Quality Control in 1946, '),
+        t(' married in Lafayette on July 26, 1942 before Les earned his wartime 1945 diploma in uniform, shipped out with the United States Army into Tokyo Bay and Occupied Japan, and came home to enter Purdue on the GI Bill. Co-founding the American Society for Quality Control in 1946, '),
         p('charles-hicks', 'Charles'),
         t(' and '),
         p('ruth-muller', 'Ruth'),
